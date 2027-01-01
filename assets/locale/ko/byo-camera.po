@@ -76,13 +76,23 @@ msgstr "타이머"
 msgid "Camera"
 msgstr "카메라"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "플래시"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "타이머"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "사진과 동영상을 촬영하려면 카메라를 연결하세요."
 msgid "No Camera Found"
 msgstr "카메라를 찾을 수 없음"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "녹음"
@@ -124,6 +135,7 @@ msgstr "타이머 취소"
 msgid "Stop Recording"
 msgstr "녹음 정지"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "동영상 녹화"
@@ -212,3 +224,6 @@ msgstr "소리가 더 이상 녹음되지 않습니다. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "동영상이 소리 없이 녹화되고 있습니다. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "타이머"

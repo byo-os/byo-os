@@ -24,7 +24,9 @@ pub static PAPERS: [Paper; 10] = [
     paper("A5", "A5", (419.53, 595.28)),
     paper("A6", "A6", (297.64, 419.53)),
     paper("B5", "B5", (498.9, 708.66)),
+    // Translators: A size of paper (11 × 17 inches)
     paper("Tabloid", tr_later!("Tabloid"), (792.0, 1224.0)),
+    // Translators: A paper size
     paper("Executive", tr_later!("Executive"), (522.0, 756.0)),
     paper("Env10", tr_later!("Envelope No. 10"), (297.0, 684.0)),
 ];

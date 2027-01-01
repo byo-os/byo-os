@@ -42,10 +42,12 @@ msgstr "項目をここに移動"
 msgid "Icons"
 msgstr "アイコン"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "ツリー"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "カラム"
@@ -58,6 +60,7 @@ msgstr "アイコンを大きく"
 msgid "Decrease Icon Size"
 msgstr "アイコンを小さく"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "スタック"
@@ -71,6 +74,7 @@ msgstr "隠しファイルを表示"
 msgid "Up"
 msgstr "上へ"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "ホーム"
@@ -132,6 +136,7 @@ msgstr "ファイルを開けません"
 msgid "{path} or {other}"
 msgstr "{path}または{other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "実行"

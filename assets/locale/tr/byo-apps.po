@@ -18,14 +18,17 @@ msgstr "“{name}” servisi artık çalışmıyor."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Masaüstünün bir bölümü beklenmedik şekilde kapandı"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Bildir…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "“{name}” beklenmedik şekilde kapandı"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Yeniden Aç"

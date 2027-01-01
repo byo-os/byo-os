@@ -6,6 +6,7 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. What a loudspeaker plays, as a source of sound to record
 #: apps/mixer/src/board.rs
 msgid "Monitor"
 msgstr "監聽"
@@ -28,6 +29,7 @@ msgstr "調低音量"
 msgid "Mixer"
 msgstr "混音器"
 
+#. Where people connect apps and devices with cables, as in an old telephone exchange
 #: apps/mixer/src/draw.rs
 #: apps/mixer/src/main.rs
 msgid "Switchboard"
@@ -74,10 +76,12 @@ msgstr "取消靜音"
 msgid "Volume"
 msgstr "音量"
 
+#. For sound, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Output"
 msgstr "輸出"
 
+#. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
 msgstr "輸入"
@@ -115,17 +119,32 @@ msgid "{count} stream"
 msgid_plural "{count} streams"
 msgstr[0] "{count} 個串流"
 
+#. Where sound comes from: apps and microphones
 #: apps/mixer/src/draw.rs
 msgid "Sources"
 msgstr "來源"
 
+#. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
 msgstr "目的地"
 
 #: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+#, fuzzy
+#| msgid "Mono"
+msgctxt "sound"
 msgid "Mono"
 msgstr "黑白"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr ""
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"
@@ -162,3 +181,6 @@ msgstr "顯示輸入音量大小"
 #: apps/mixer/src/settings.rs
 msgid "Turns on the microphone while Audio Mixer is open"
 msgstr "在「混音器」打開時開啟麥克風"
+
+#~ msgid "Mono"
+#~ msgstr "黑白"

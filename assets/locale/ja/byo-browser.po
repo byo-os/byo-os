@@ -164,6 +164,7 @@ msgstr "戻る/進む"
 msgid "Remove Bookmark"
 msgstr "ブックマークを取り除く"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "ブックマークに追加"
@@ -192,6 +193,7 @@ msgstr "{number} / {total}"
 msgid "Pages can’t be displayed"
 msgstr "ページを表示できません"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "プライベート"
@@ -342,6 +344,7 @@ msgstr "ホームページ"
 msgid "Match the desktop"
 msgstr "デスクトップに合わせる"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "標準"
@@ -373,6 +376,12 @@ msgstr "ダウンロードの保存先"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "ダウンロードフォルダー"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

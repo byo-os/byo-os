@@ -15,6 +15,7 @@ msgstr "Pinceau"
 msgid "Calligraphy Pen"
 msgstr "Plume de calligraphie"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "Marqueur"
@@ -45,6 +46,7 @@ msgstr "Rogner à la sélection"
 msgid "Move everything"
 msgstr "Tout déplacer"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "Opaque"
@@ -53,6 +55,7 @@ msgstr "Opaque"
 msgid "Leave out Color 2"
 msgstr "Exclure la couleur 2"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "Transparent"
@@ -141,6 +144,7 @@ msgstr "Taille du canevas"
 msgid "Resize Image"
 msgstr "Redimensionner l’image"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "Modifier"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "Impossible d’ouvrir le fichier"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "Élevée"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "Maximale"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "Dessin"
@@ -358,6 +372,7 @@ msgstr "Afficher la grille de pixels"
 msgid "At 600% and above"
 msgstr "À partir de 600 %"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "Enregistrement"
@@ -366,6 +381,7 @@ msgstr "Enregistrement"
 msgid "JPEG quality"
 msgstr "Qualité JPEG"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "Contour"
@@ -374,6 +390,7 @@ msgstr "Contour"
 msgid "Filled with Outline"
 msgstr "Rempli avec contour"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "Rempli"
@@ -390,6 +407,7 @@ msgstr "Sélection rectangulaire"
 msgid "Eraser"
 msgstr "Gomme"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "Remplir"
@@ -438,10 +456,20 @@ msgstr "Ellipse"
 msgid "Rounded Rectangle"
 msgstr "Rectangle arrondi"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "Exacte"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "Mots apparentés"
+
+#~ msgid "High"
+#~ msgstr "Élevée"
+
+#~ msgid "Similar"
+#~ msgstr "Mots apparentés"

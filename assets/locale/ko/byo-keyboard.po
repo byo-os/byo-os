@@ -19,10 +19,12 @@ msgstr "키보드 보기"
 msgid "On-Screen Keyboard"
 msgstr "화면 키보드"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "이동"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "교정"
@@ -51,6 +53,7 @@ msgstr "스티커"
 msgid "Don’t Suggest Again"
 msgstr "다시 제안하지 않기"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "전체 너비"
@@ -63,10 +66,12 @@ msgstr "왼손용"
 msgid "Right-Handed"
 msgstr "오른손용"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "분할"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "떠 있음"

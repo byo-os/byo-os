@@ -43,6 +43,7 @@ msgstr "Sembolü Yukarı Taşı"
 msgid "Move Symbol Down"
 msgstr "Sembolü Aşağı Taşı"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "Ad veya sembol"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "Sonuçlar"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "Eklendi"
@@ -198,6 +205,7 @@ msgstr "1Y"
 msgid "5Y"
 msgstr "5Y"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "İzleme Listesi"
@@ -429,6 +437,7 @@ msgstr "Kripto fiyatları çevrimiçi alınsın mı?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "Kabul ederseniz Borsa’yı açtığınızda veya kullandığınızda fiyatlar en sık birkaç dakikada bir bu sunucudan istenir. İstekler bu uygulamanın adını ve seçtiğiniz para birimini içerir."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "Anahtar"
@@ -473,9 +482,13 @@ msgid "Previous close"
 msgstr "Önceki kapanış"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "İşlem hacmi"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -656,6 +669,9 @@ msgstr "{label} bu sembol için fiyat sunmuyor."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} okunamayan bir yanıt gönderdi."
+
+#~ msgid "Volume"
+#~ msgstr "İşlem hacmi"
 
 #~ msgid "High"
 #~ msgstr "Yüksek"

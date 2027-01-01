@@ -22,6 +22,7 @@ msgstr "الساعة"
 msgid "The time and the day, which wander around slowly."
 msgstr "الوقت واليوم، يتجولان على مهل."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "رسالة"
@@ -42,6 +43,7 @@ msgstr "إلى الزاوية"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "شعارنا يرتد من حافة إلى حافة. هل سيصيب الزاوية؟"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "شفق"
@@ -58,6 +60,7 @@ msgstr "انسياب"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "آلاف الخطوط الناعمة تدور مع ريح لا يشعر بها أحد."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "مرحبًا"
@@ -90,6 +93,7 @@ msgstr "ليل المدينة"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "أضواء تُضاء وتنطفئ خلف النوافذ، وأحيانًا يهوي نجم."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "فقاعات الصابون"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "فقاعات تطفو أمام خلفية شاشتك."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "دوامة ضوء"
@@ -171,6 +176,7 @@ msgstr "مطر الرموز"
 msgid "Green characters fall. You know the movie."
 msgstr "رموز خضراء تتساقط. أنت تعرف الفيلم."
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "الحياة"
@@ -195,6 +201,7 @@ msgstr "ألعاب نارية"
 msgid "Above a lake, without the noise."
 msgstr "فوق بحيرة، ومن دون ضجيج."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "لقد فزت"
@@ -203,6 +210,7 @@ msgstr "لقد فزت"
 msgid "The best part of a card game, without having to play it."
 msgstr "أجمل ما في لعبة الورق، دون الحاجة إلى لعبها."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "السباكة"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "خلفية شاشتك تشعر بالحر الشديد."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "أساسية"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "كلاسيكيات"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "هادئة"
 
@@ -348,6 +363,7 @@ msgstr "حروف زجاجية"
 msgid "Terminal Prompt"
 msgstr "مؤشر الطرفية"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "تفتّح"
@@ -356,6 +372,7 @@ msgstr "تفتّح"
 msgid "Bloom, Rose"
 msgstr "تفتّح، وردي"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "أمواج"
@@ -416,6 +433,7 @@ msgstr "أكوا، غرافيت"
 msgid "Afterglow"
 msgstr "وهج الغروب"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "مزجج"
@@ -592,6 +610,7 @@ msgstr "نسيج الجذر"
 msgid "Corduroy"
 msgstr "كوردروي"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "محبوك"
@@ -640,6 +659,7 @@ msgstr "حروف صغيرة"
 msgid "Lost Pointers"
 msgstr "مؤشرات تائهة"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "تجريدية"
@@ -651,3 +671,9 @@ msgstr "مشاهد"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "نقوش"
+
+#~ msgid "Basic"
+#~ msgstr "أساسية"
+
+#~ msgid "Calm"
+#~ msgstr "هادئة"

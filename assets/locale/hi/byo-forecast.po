@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "अगर आप सहमत होते हैं, तो हर जगह का पूर्वानुमान इस सर्वर से तब तक माँगा जाता है जब तक वह यहाँ या मेन्यू बार में दिखती है, ज़्यादा से ज़्यादा हर आधे घंटे में। अनुरोधों में इस ऐप का नाम होता है। आपकी जगहों के नाम नहीं भेजे जाते, और आपका अपना स्थान पता नहीं किया जाता।"
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "पूर्वानुमान पाएँ"
 
@@ -133,6 +139,7 @@ msgstr "बारिश"
 msgid "Humidity"
 msgstr "नमी"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "दबाव"
@@ -221,6 +228,7 @@ msgstr "सेल्सियस"
 msgid "Fahrenheit"
 msgstr "फ़ारेनहाइट"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "नॉट"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "उत्तर-पश्चिम"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "शांत"
 
@@ -398,14 +409,17 @@ msgstr "सूर्योदय"
 msgid "Sunset"
 msgstr "सूर्यास्त"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "सूर्य"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "पूरे दिन निकला रहेगा"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "पूरे दिन नहीं निकलेगा"
@@ -425,3 +439,6 @@ msgstr "आज {low} और {high} के बीच"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "आने वाले कल {low} और {high} के बीच, {text}"
+
+#~ msgid "Calm"
+#~ msgstr "शांत"

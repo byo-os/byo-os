@@ -74,6 +74,7 @@ msgstr "مسح الترجمة"
 msgid "Needs Work"
 msgstr "بحاجة إلى مراجعة"
 
+#. Shows only texts without a translation
 #: apps/translations/src/draw.rs
 msgid "Untranslated"
 msgstr "غير المترجمة"
@@ -131,6 +132,7 @@ msgstr "استخدام الاقتراح الثالث"
 msgid "Suggest Translation"
 msgstr "اقتراح ترجمة"
 
+#. The verb: has mistakes in a text corrected
 #: apps/translations/src/draw.rs
 msgid "Proofread"
 msgstr "تدقيق"
@@ -176,6 +178,12 @@ msgstr "افتح ملف PO، أو ابدأ ترجمة من قالب."
 msgid "{number} of {count}"
 msgstr "{number} من {count}"
 
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
+
 #: apps/translations/src/draw.rs
 msgid "Order in File"
 msgstr "الترتيب في الملف"
@@ -184,14 +192,17 @@ msgstr "الترتيب في الملف"
 msgid "Untranslated First"
 msgstr "غير المترجمة أولاً"
 
+#. How texts are sorted
 #: apps/translations/src/draw.rs
 msgid "Alphabetical"
 msgstr "أبجديًا"
 
+#. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "فرز"
 
+#. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
 msgstr "المترجمة"
@@ -220,7 +231,11 @@ msgstr "هذا قالب. أنشئ ترجمة منه لترجمة نصوصه."
 msgid "New Translation…"
 msgstr "ترجمة جديدة…"
 
+#. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "text"
 msgid "Original"
 msgstr "الأصل"
 
@@ -471,7 +486,11 @@ msgstr "اختر لغة"
 msgid "The plural forms aren’t valid"
 msgstr "صيغ الجمع غير صالحة"
 
+#. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
+#, fuzzy
+#| msgid "Translator"
+msgctxt "person"
 msgid "Translator"
 msgstr "مترجم"
 
@@ -590,6 +609,12 @@ msgstr "عدد الأسطر لا يطابق الأصل."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "يوجد حرف غير مرئي."
+
+#~ msgid "Original"
+#~ msgstr "الأصل"
+
+#~ msgid "Translator"
+#~ msgstr "مترجم"
 
 #~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
 #~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."

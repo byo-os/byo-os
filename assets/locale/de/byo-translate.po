@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "Übersetzung"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "Übersetzen"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "Sprachen tauschen"
 msgid "Copy Translation"
 msgstr "Übersetzung kopieren"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "Favorit"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "Einstellungen für Schreibwerkzeuge …"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Übersetzen"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "Übersetzungen"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "Übersetzung"
 msgid "Stop Speaking"
 msgstr "Vorlesen stoppen"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "Vorlesen"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "Alle Dateien"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "Grundlagen"
 
@@ -317,3 +333,6 @@ msgstr "Meine Tasche wurde gestohlen."
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "Bitte rufen Sie die Polizei."
+
+#~ msgid "Basics"
+#~ msgstr "Grundlagen"

@@ -214,7 +214,11 @@ msgstr "تعذر قفل الشاشة"
 msgid "Passwords can’t be checked on this computer."
 msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "قفل"
 
@@ -240,6 +244,7 @@ msgstr "رمز PIN غير صحيح"
 msgid "Too many attempts. Enter your password."
 msgstr "محاولات كثيرة جدًا. أدخل كلمة السر."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "قفل الشاشة"
@@ -292,6 +297,7 @@ msgstr "محاولات كثيرة جدًا. أعد المحاولة لاحقًا
 msgid "Authentication failed ({result})"
 msgstr "فشلت المصادقة ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "النقش"
@@ -448,6 +454,7 @@ msgstr "يمكنك الآن فتح قفل الشاشة بمفتاح الأمان
 msgid "You can unlock the screen with your face now."
 msgstr "يمكنك الآن فتح قفل الشاشة بوجهك."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "مفتاح الأمان"
@@ -487,3 +494,6 @@ msgstr "استخدم 16 رقمًا على الأكثر."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "رمز PIN هذا سهل التخمين جدًا."
+
+#~ msgid "Lock"
+#~ msgstr "قفل"

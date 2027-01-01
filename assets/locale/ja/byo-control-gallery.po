@@ -30,14 +30,11 @@ msgstr "バナナ"
 msgid "Cherry"
 msgstr "さくらんぼ"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "コントロールギャラリー"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "実行"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "オンまたはオフ"
 msgid "Checkboxes"
 msgstr "チェックボックス"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "混在"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "無効"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "スイッチ"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "最初はオンです。"
@@ -79,6 +80,7 @@ msgstr "いずれか1つ"
 msgid "Pop-up menu"
 msgstr "ポップアップメニュー"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "セグメント"
@@ -103,6 +105,7 @@ msgstr "数字"
 msgid "Slider"
 msgstr "スライダー"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "ステッパー"
@@ -151,6 +154,7 @@ msgstr "場所いっぱい"
 msgid "Bubble"
 msgstr "バブル"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "テキスト"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "空"
 
@@ -172,6 +177,7 @@ msgstr "空"
 msgid "Your name"
 msgstr "名前"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "変更できません"
@@ -220,10 +226,12 @@ msgstr "危険な操作の確認"
 msgid "Delete and Cancel"
 msgstr "「削除」と「キャンセル」"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "保存"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "ボタン3つ"
@@ -264,6 +272,7 @@ msgstr "昼食"
 msgid "All day"
 msgstr "終日"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "コントロール"
@@ -323,3 +332,9 @@ msgstr "パスワードを保存"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "新規イベント"
+
+#~ msgid "Go"
+#~ msgstr "実行"
+
+#~ msgid "Empty"
+#~ msgstr "空"

@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "سرور"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "مدل"
 
@@ -157,6 +160,7 @@ msgstr "دیکته در دسترس نیست"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "صدایی از میکروفون نمی‌آید. بررسی کنید که متصل باشد و بی‌صدا نشده باشد."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "در حال نوشتن…"
@@ -169,6 +173,7 @@ msgstr "کادر متنی را انتخاب کنید"
 msgid "Starting…"
 msgstr "در حال شروع…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "در حال گوش دادن"
@@ -176,3 +181,6 @@ msgstr "در حال گوش دادن"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "نمی‌توان مدل گفتار را باز کرد."
+
+#~ msgid "Model"
+#~ msgstr "مدل"

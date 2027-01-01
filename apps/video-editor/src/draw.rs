@@ -10,7 +10,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::{device, share};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, App, Held, Sheet};
 use crate::export::{self, CODECS, CONTAINERS, Container, PRESETS, Preset, SOUNDS, SoundKind};
@@ -72,6 +72,7 @@ pub static MENUS: [(&str, &[Item]); 5] = [
     (
         trc_later!("menu", "Clip"),
         &[
+            // Translators: The verb: cut off the edges of a picture
             ("crop", tr_later!("Crop"), "Ctrl+Shift+C"),
             ("left", tr_later!("Rotate Left"), "Ctrl+L"),
             ("right", tr_later!("Rotate Right"), "Ctrl+R"),
@@ -90,6 +91,7 @@ pub static MENUS: [(&str, &[Item]); 5] = [
         trc_later!("menu", "Playback"),
         &[
             ("play", tr_later!("Play or Pause"), "Space"),
+            // Translators: Plays the video backwards
             ("backwards", tr_later!("Rewind"), "J"),
             ("pause", tr_later!("Pause"), "K"),
             ("faster", tr_later!("Fast Forward"), "L"),
@@ -117,8 +119,9 @@ pub static MENUS: [(&str, &[Item]); 5] = [
 
 /// Proportions to choose from, by name
 const RATIOS: [(&str, &str); 6] = [
-    ("free", tr_later!("Free")),
-    ("original", tr_later!("Original")),
+    // Translators: Any proportions when cropping
+    ("free", tr_later!("crop", "Free")),
+    ("original", tr_later!("shape", "Original")),
     ("16:9", tr_later!("16:9 (widescreen)")),
     ("9:16", tr_later!("9:16 (portrait)")),
     ("1:1", tr_later!("1:1 (square)")),
@@ -598,6 +601,7 @@ fn bar(app: &App) -> Vec<Part> {
         icon(
             "crop",
             "sf:crop fd:transform-crop",
+            // Translators: The verb: cut off the edges of a picture
             tr!("Crop"),
             app.cropping.is_some(),
         ),
@@ -934,6 +938,7 @@ fn instead(app: &App, has_picture: bool) -> Option<Part> {
                 page.text("instead-note", &note, &class);
             }
             if is_missing {
+                // Translators: Lets someone choose a file that can’t be found any more
                 button("find", tr!("Locate…"), "default", false).draw(page);
             }
         });
@@ -998,6 +1003,7 @@ fn crop_rows(app: &App) -> Vec<Part> {
     let mut rows = vec![
         text(
             "details-title",
+            // Translators: The verb: cut off the edges of a picture
             tr!("Crop"),
             "text-sm font-semibold text-fg shrink-0",
         ),
@@ -1143,7 +1149,7 @@ fn speed(clip: &Clip) -> Part {
         speeds.sort_unstable();
     }
     let label = |s: i64| match s {
-        100 => tr!("Normal").to_owned(),
+        100 => trc!("speed", "Normal").to_owned(),
         _ => format!("{} ×", formats::number(s as f64 / 100.0, 2)),
     };
     let labels: Vec<_> = speeds.iter().map(|s| (s.to_string(), label(*s))).collect();
@@ -1771,7 +1777,7 @@ fn sound_options(app: &App) -> Vec<Part> {
 fn picture_options(app: &App, sides: &[u32], rates: &[i64]) -> Vec<Part> {
     let options = &app.options;
     let (w, h) = app.project.canvas(&app.library);
-    let mut choices = vec![("0".to_owned(), tr!("Original").to_owned())];
+    let mut choices = vec![("0".to_owned(), trc!("size", "Original").to_owned())];
     let smaller = sides
         .iter()
         .filter(|s| **s < w.min(h) || options.side == Some(**s));
@@ -1781,7 +1787,7 @@ fn picture_options(app: &App, sides: &[u32], rates: &[i64]) -> Vec<Part> {
     };
     let side = options.side.unwrap_or(0).to_string();
     let mut rows = vec![select("x-side", tr!("Resolution"), &names(&choices), &side)];
-    let mut choices = vec![("0".to_owned(), tr!("Original").to_owned())];
+    let mut choices = vec![("0".to_owned(), trc!("speed", "Original").to_owned())];
     choices.extend(
         rates
             .iter()
@@ -1816,10 +1822,12 @@ fn video_options(app: &App) -> Vec<Part> {
         ),
         select("x-codec", tr!("Codec"), &codecs, options.codec.name()),
         Part::new("view", "row-x-mode", |_, page| {
+            // Translators: What the exported video should have: a certain quality or a certain file size
             row("x-mode", tr!("Target"), page, |page| {
                 let props = [
                     val(
                         "options",
+                        // Translators: How good the exported video looks
                         format!("quality={}\nsize={}", tr!("Quality"), tr!("File size")),
                     ),
                     val("value", if is_sized { "size" } else { "quality" }),

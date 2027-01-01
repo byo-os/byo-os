@@ -8,7 +8,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::devices;
 use crate::hardware::{Hardware, local};
@@ -93,6 +93,7 @@ impl Hardware {
                 let time = formats::time(&now, "%-d %B %Y at %H:%M");
                 row("clock-time-r", tr!("Date and time"), &time, page, |page| {
                     if can_change && !is_automatic {
+                        // Translators: A button to change the date and time
                         button("clock-set", tr!("Set…"), "default", page);
                     }
                 });
@@ -270,6 +271,7 @@ impl Hardware {
             );
             let choices = &options(&[
                 ("auto", tr!("Based on region")),
+                // Translators: Units such as kilometers
                 ("metric", tr!("Metric")),
                 ("us", tr!("US")),
                 ("uk", tr!("UK")),
@@ -311,6 +313,7 @@ impl Hardware {
             let state = match text(printer, "state") {
                 "printing" => tr!("Printing"),
                 "paused" => tr!("Paused"),
+                // Translators: The state of a printer
                 _ => tr!("Ready"),
             };
             let place = text(printer, "place");
@@ -586,28 +589,33 @@ fn choose(id: &str, filters: &str, out: &SharedOut) {
 /// What helps people to see and hear, and is also on other pages
 pub fn draw_accessibility(look: &[Prop], keys: &[Prop], page: &mut Page) {
     looks::reading(look, page);
-    card("access-input", tr!("Input"), page, |page| {
-        if devices::on_desktop() && get(look, "pointer-theme") != Some("system") {
-            let now = get(look, "pointer-size").and_then(|s| s.parse().ok());
-            let now = now.unwrap_or(1.0);
+    card(
+        "access-input",
+        trc!("keyboard and mouse", "Input"),
+        page,
+        |page| {
+            if devices::on_desktop() && get(look, "pointer-theme") != Some("system") {
+                let now = get(look, "pointer-size").and_then(|s| s.parse().ok());
+                let now = now.unwrap_or(1.0);
+                row(
+                    "pointer-size",
+                    tr!("Pointer size"),
+                    &looks::percent(now),
+                    page,
+                    |page| {
+                        slider("pointer-size", pointer::SIZES, now, page);
+                    },
+                );
+            }
             row(
-                "pointer-size",
-                tr!("Pointer size"),
-                &looks::percent(now),
+                "key-navigation-r",
+                tr!("Keyboard navigation"),
+                "",
                 page,
                 |page| {
-                    slider("pointer-size", pointer::SIZES, now, page);
+                    switch("key-navigation", has(keys, "keyboard-navigation"), page);
                 },
             );
-        }
-        row(
-            "key-navigation-r",
-            tr!("Keyboard navigation"),
-            "",
-            page,
-            |page| {
-                switch("key-navigation", has(keys, "keyboard-navigation"), page);
-            },
-        );
-    });
+        },
+    );
 }

@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "今後許可しない"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "入力"
 
@@ -198,7 +201,11 @@ msgstr "エージェントがリクエストの上限に達しました"
 msgid "The agent declined to continue"
 msgstr "エージェントが続行を拒否しました"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "停止しました"
 
@@ -277,3 +284,9 @@ msgstr "モード"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "画像"
+
+#~ msgid "Input"
+#~ msgstr "入力"
+
+#~ msgid "Stopped"
+#~ msgstr "停止しました"

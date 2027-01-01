@@ -7,7 +7,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{device, formats};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, App, Mode};
 
@@ -228,6 +228,7 @@ fn all_tools(app: &App) -> Vec<Tool> {
             } else {
                 "sf:bolt.slash.fill fd:flashlight-off"
             },
+            // Translators: The light of a camera
             label: tr!("Flash"),
             is_on,
             is_disabled: false,
@@ -237,7 +238,8 @@ fn all_tools(app: &App) -> Vec<Tool> {
     all.push(Tool {
         name: "timer-menu",
         icon: "sf:timer fd:chronometer",
-        label: tr!("Timer"),
+        // Translators: Waits some seconds before the photo is taken
+        label: trc!("camera", "Timer"),
         is_on: app.settings.number("timer") > 0.0,
         is_disabled: !is_free,
         opens_menu: true,
@@ -245,7 +247,7 @@ fn all_tools(app: &App) -> Vec<Tool> {
     all.push(Tool {
         name: "grid",
         icon: "sf:grid fd:view-grid",
-        label: tr!("Grid"),
+        label: trc!("lines", "Grid"),
         is_on: app.settings.is("grid"),
         is_disabled: false,
         opens_menu: false,
@@ -624,6 +626,7 @@ fn shutter(app: &App, page: &mut Page) {
         _ if app.countdown.is_some() => tr!("Cancel"),
         _ if is_live => tr!("Stop"),
         Mode::Photo => tr!("Take Photo"),
+        // Translators: A button that starts recording a video
         Mode::Video => tr!("Record"),
     };
     let is_phone = device::is_phone("w");
@@ -807,6 +810,7 @@ fn menus(app: &App) -> Vec<Part> {
     let label = |name: &str, label: &'static str| match name {
         "shutter" if app.countdown.is_some() => tr!("Cancel Timer"),
         "shutter" if app.live.is_some() => tr!("Stop Recording"),
+        // Translators: A button that starts recording a video
         "shutter" if app.mode == Mode::Video => tr!("Record Video"),
         _ => label,
     };

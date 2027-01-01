@@ -25,6 +25,11 @@ msgid "Failed"
 msgstr "ناموفق"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "هنوز چیزی رونوشت نشده است"
 
@@ -32,18 +37,25 @@ msgstr "هنوز چیزی رونوشت نشده است"
 msgid "App {number, number}"
 msgstr "برنامهٔ {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "صفحه"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "انتخاب"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "پنجره"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "ضبط"
@@ -96,6 +108,7 @@ msgstr "رویدادی در پیش نیست"
 msgid "Reminders"
 msgstr "یادآورها"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "عقب‌افتاده"
@@ -440,6 +453,7 @@ msgstr "دیسکی یافت نشد"
 msgid "free on {name}"
 msgstr "آزاد در {name}"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "{size} آزاد"
@@ -487,3 +501,6 @@ msgstr "مانند نوار منو"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "مکان"
+
+#~ msgid "Selection"
+#~ msgstr "انتخاب"

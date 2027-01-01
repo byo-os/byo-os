@@ -164,6 +164,7 @@ msgstr "Bakåt och framåt"
 msgid "Remove Bookmark"
 msgstr "Ta bort bokmärke"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "Bokmärke"
@@ -192,6 +193,7 @@ msgstr "{number} av {total}"
 msgid "Pages can’t be displayed"
 msgstr "Sidor kan inte visas"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "Privat"
@@ -343,6 +345,7 @@ msgstr "Startsida"
 msgid "Match the desktop"
 msgstr "Samma som skrivbordet"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "Standard"
@@ -374,6 +377,12 @@ msgstr "Spara hämtade filer i"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "Mappen Hämtade filer"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

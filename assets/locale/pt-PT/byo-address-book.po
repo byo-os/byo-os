@@ -10,6 +10,7 @@ msgstr ""
 msgid "No name"
 msgstr "Sem nome"
 
+#. The street with the number of the house
 #: apps/contacts/src/card.rs
 msgid "Street"
 msgstr "Rua"
@@ -26,14 +27,31 @@ msgstr "Código postal"
 msgid "City"
 msgstr "Localidade"
 
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr ""
+
 #: apps/contacts/src/card.rs
 msgid "Country"
 msgstr "País"
 
 #: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr ""
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
+msgstr ""
+
+#: apps/contacts/src/card.rs
 msgid "Website"
 msgstr "Site"
 
+#. What comes before a name, such as “Dr.”
 #: apps/contacts/src/card.rs
 msgid "Prefix"
 msgstr "Prefixo"
@@ -52,6 +70,7 @@ msgstr "Nome do meio"
 msgid "Last name"
 msgstr "Apelido"
 
+#. What comes after a name, such as Jr. or PhD
 #: apps/contacts/src/card.rs
 msgid "Suffix"
 msgstr "Sufixo"
@@ -162,6 +181,7 @@ msgid_plural "{count} cards"
 msgstr[0] "{count} cartão"
 msgstr[1] "{count} cartões"
 
+#. Makes one contact out of several
 #: apps/contacts/src/draw.rs
 msgid "Merge"
 msgstr "Fundir"
@@ -185,6 +205,7 @@ msgid_plural "{count} contacts"
 msgstr[0] "{count} contacto"
 msgstr[1] "{count} contactos"
 
+#. The phone number of a mobile phone
 #: apps/contacts/src/draw.rs
 msgid "Mobile"
 msgstr "Telemóvel"
@@ -223,27 +244,41 @@ msgstr "Fax de casa"
 msgid "Work fax"
 msgstr "Fax do trabalho"
 
+#. A small device for messages, and its number
 #: apps/contacts/src/draw.rs
 msgid "Pager"
 msgstr "Pager"
 
+#. A phone number in a car
 #: apps/contacts/src/draw.rs
 msgid "Car"
 msgstr "Carro"
 
+#. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
 msgid "Call"
 msgstr "Ligar"
 
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Mail"
+msgctxt "button"
 msgid "Mail"
 msgstr "Correio"
 
+#. Shows the address on a map
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Map"
+msgctxt "button"
 msgid "Map"
 msgstr "Mapa"
 
+#. Writes a message to this person
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Message"
+msgctxt "button"
 msgid "Message"
 msgstr "Mensagem"
 
@@ -260,6 +295,14 @@ msgstr "Aniversário"
 #: apps/contacts/src/draw.rs
 msgid "Notes"
 msgstr "Notas"
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Mail"
+msgctxt "button"
+msgid "Email"
+msgstr "Correio"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -285,6 +328,7 @@ msgstr "Escolher fotografia…"
 msgid "Remove Photo"
 msgstr "Remover fotografia"
 
+#. What an address or number of a contact is called, such as “Home” or “Work”
 #: apps/contacts/src/draw.rs
 msgid "Label"
 msgstr "Etiqueta"
@@ -352,3 +396,12 @@ msgstr "Livro de endereços predefinido"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "Para novos contactos, se não houver nenhum livro de endereços selecionado"
+
+#~ msgid "Mail"
+#~ msgstr "Correio"
+
+#~ msgid "Map"
+#~ msgstr "Mapa"
+
+#~ msgid "Message"
+#~ msgstr "Mensagem"

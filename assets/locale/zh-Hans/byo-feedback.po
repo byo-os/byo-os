@@ -87,6 +87,7 @@ msgstr[0] "此报告对 GitHub 来说过长。请缩短约 {count} 个字符，�
 msgid "Nothing is sent until you confirm."
 msgstr "在你确认之前不会发送任何内容。"
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "重新打开"

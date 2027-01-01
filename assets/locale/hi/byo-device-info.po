@@ -87,9 +87,16 @@ msgid "Server"
 msgstr "सर्वर"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "सिंगल-बोर्ड कंप्यूटर"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -101,6 +108,7 @@ msgstr "मॉडल"
 msgid "Processor"
 msgstr "प्रोसेसर"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -136,6 +144,7 @@ msgstr "ऑपरेटिंग सिस्टम"
 msgid "Kernel"
 msgstr "कर्नेल"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -168,6 +177,7 @@ msgstr "प्रोसेसर"
 msgid "Cores"
 msgstr "कोर"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -181,15 +191,18 @@ msgstr "अधिकतम फ़्रीक्वेंसी"
 msgid "Minimum frequency"
 msgstr "न्यूनतम फ़्रीक्वेंसी"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "गवर्नर"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "सुविधाएँ"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -216,12 +229,16 @@ msgstr "कैश की गई फ़ाइलें"
 msgid "Waiting to be written"
 msgstr "लिखे जाने की प्रतीक्षा में"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "साझा"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "इंस्टॉल है"
 
@@ -239,6 +256,7 @@ msgstr "गति"
 msgid "Part number"
 msgstr "पार्ट नंबर"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -248,16 +266,18 @@ msgstr "ड्राइवर"
 msgid "Driver version"
 msgstr "ड्राइवर संस्करण"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "उपयोग में"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "उपयोग में मेमोरी"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "बस"
@@ -283,6 +303,8 @@ msgstr "{size} इंच ({width} × {height} से॰मी॰)"
 msgid "Native resolution"
 msgstr "मूल रिज़ॉल्यूशन"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -350,6 +372,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "ईथरनेट"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "ब्रिज"
@@ -377,6 +400,7 @@ msgstr "पते"
 msgid "Router"
 msgstr "राउटर"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "सिग्नल"
@@ -415,6 +439,7 @@ msgstr "DNS सर्वर"
 msgid "Adapter {name}"
 msgstr "अडैप्टर {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "इंटरफ़ेस"
@@ -428,6 +453,7 @@ msgstr "चिप"
 msgid "Unknown device"
 msgstr "अज्ञात डिवाइस"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -437,6 +463,7 @@ msgstr "पावर"
 msgid "USB version"
 msgstr "USB संस्करण"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "पोर्ट"
@@ -446,6 +473,9 @@ msgid "Card manufacturer"
 msgstr "कार्ड निर्माता"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "लिंक"
 
@@ -466,10 +496,12 @@ msgstr "गेम कंट्रोलर"
 msgid "Mouse"
 msgstr "माउस"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "बटन"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -520,12 +552,14 @@ msgstr "पूरी चार्ज"
 msgid "Battery ({name})"
 msgstr "बैटरी ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "स्तर"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -544,6 +578,7 @@ msgstr "साइकल की संख्या"
 msgid "Voltage"
 msgstr "वोल्टेज"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "तकनीक"
@@ -582,6 +617,7 @@ msgstr "तापमान"
 msgid "Kernel build"
 msgstr "कर्नेल बिल्ड"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "पैकेज"
@@ -613,6 +649,7 @@ msgid_plural "{count} bytes"
 msgstr[0] "{count} बाइट"
 msgstr[1] "{count} बाइट"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "गतिविधि"
@@ -633,6 +670,13 @@ msgstr "कोर {number}"
 msgid "Usage"
 msgstr "उपयोग"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "उपलब्ध"
@@ -645,10 +689,12 @@ msgstr "उपयोग में स्वैप"
 msgid "Removable, read-only"
 msgstr "हटाने योग्य, सिर्फ़ पढ़ने के लिए"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "हटाने योग्य"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "सिर्फ़ पढ़ने के लिए"
@@ -690,6 +736,7 @@ msgstr "एफ़िशिएंसी"
 msgid "Level {number}"
 msgstr "स्तर {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "फ़्रीक्वेंसी"
@@ -707,10 +754,12 @@ msgstr "L1 इंस्ट्रक्शन"
 msgid "L1 data"
 msgstr "L1 डेटा"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "मॉड्यूल"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -724,6 +773,7 @@ msgstr "चालू, मुख्य डिस्प्ले"
 msgid "Resolution"
 msgstr "रिज़ॉल्यूशन"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -747,6 +797,7 @@ msgstr "बाहरी"
 msgid "Location"
 msgstr "स्थान"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "चैनल"
@@ -759,6 +810,7 @@ msgstr "सिग्नल और नॉइज़"
 msgid "Security"
 msgstr "सुरक्षा"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "अडैप्टर"
@@ -783,11 +835,14 @@ msgstr "केस {percent}"
 msgid "Output and input"
 msgstr "आउटपुट और इनपुट"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "आउटपुट"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -809,6 +864,7 @@ msgstr "इनपुट चैनल"
 msgid "Sample rate"
 msgstr "सैंपल रेट"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "स्लॉट"
@@ -829,6 +885,7 @@ msgstr "माउस या ट्रैकपैड"
 msgid "Touch or pen"
 msgstr "टच या पेन"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "हालत"
@@ -973,6 +1030,11 @@ msgstr "स्केल"
 msgid "Muted"
 msgstr "म्यूट किया गया"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "उपयोग में"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "वॉल्यूम"
@@ -1040,9 +1102,16 @@ msgstr "डेस्कटॉप के कॉम्पोनेंट"
 msgid "Not responding"
 msgstr "जवाब नहीं दे रहा"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "चल रहा है"
+
+#~ msgid "Installed"
+#~ msgstr "इंस्टॉल है"
+
+#~ msgid "Link"
+#~ msgstr "लिंक"
 
 #~ msgid "Received"
 #~ msgstr "प्राप्त"

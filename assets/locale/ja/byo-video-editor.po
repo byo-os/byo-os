@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "クリップ"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "トリミング"
@@ -89,6 +90,7 @@ msgstr "再生"
 msgid "Play or Pause"
 msgstr "再生/一時停止"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "巻き戻し"
@@ -125,11 +127,16 @@ msgstr "最後へ移動"
 msgid "Show Details"
 msgstr "詳細を表示"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "空き"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "オリジナル"
 
@@ -185,6 +192,7 @@ msgstr "オーディオのみ"
 msgid "The picture is black here."
 msgstr "ここの映像は黒です。"
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "探す…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "フェードアウト"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "標準"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "形式"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "解像度"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "オリジナル"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "フレームレート"
 msgid "Codec"
 msgstr "コーデック"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "目標"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "音質"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "ファイルのサイズ"
@@ -679,6 +707,15 @@ msgstr "ffmpegからの報告：{error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpegがエラーメッセージなしで失敗しました。"
+
+#~ msgid "Free"
+#~ msgstr "空き"
+
+#~ msgid "Original"
+#~ msgstr "オリジナル"
+
+#~ msgid "Normal"
+#~ msgstr "標準"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

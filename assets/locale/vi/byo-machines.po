@@ -251,6 +251,7 @@ msgstr "Khởi động từ ảnh đĩa quang"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Ảnh chụp nhanh chứa đĩa, nhưng không chứa nội dung đang mở trong bộ nhớ."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Ảnh chụp nhanh"
@@ -267,7 +268,11 @@ msgstr "Cổng trên máy tính này, sau đó là cổng trong máy ảo. Chỉ
 msgid "Forwarded ports"
 msgstr "Cổng được chuyển tiếp"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Chia sẻ"
 
@@ -563,6 +568,7 @@ msgstr "Không thể mở"
 msgid "Shutting down…"
 msgstr "Đang tắt máy…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Đang chạy"
@@ -621,6 +627,7 @@ msgstr "Không thể tạo máy: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” không phải là ảnh đĩa."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Ảnh chụp nhanh"
@@ -681,6 +688,7 @@ msgstr "Thư mục mặc định cho máy mới"
 msgid "Closing the window with running machines"
 msgstr "Khi đóng cửa sổ có máy đang chạy"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Hỏi"
@@ -701,6 +709,7 @@ msgstr "Gửi ⌘ đến máy dưới dạng"
 msgid "Command or Windows key"
 msgstr "Phím Command hoặc Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -720,6 +729,9 @@ msgstr "Bạn không có quyền dùng KVM. Hãy thêm tài khoản của bạn 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM không khả dụng. Có thể ảo hóa phần cứng đã bị tắt trong cài đặt firmware của máy tính này."
+
+#~ msgid "Sharing"
+#~ msgstr "Chia sẻ"
 
 #~ msgid "Image"
 #~ msgstr "Hình ảnh"

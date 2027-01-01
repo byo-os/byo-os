@@ -164,6 +164,7 @@ msgstr "กลับและไปข้างหน้า"
 msgid "Remove Bookmark"
 msgstr "เอาที่คั่นหน้าออก"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "ที่คั่นหน้า"
@@ -192,6 +193,7 @@ msgstr "{number} จาก {total}"
 msgid "Pages can’t be displayed"
 msgstr "แสดงหน้าเว็บไม่ได้"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "ส่วนตัว"
@@ -342,6 +344,7 @@ msgstr "หน้าแรก"
 msgid "Match the desktop"
 msgstr "เหมือนกับเดสก์ท็อป"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "มาตรฐาน"
@@ -373,6 +376,12 @@ msgstr "บันทึกรายการดาวน์โหลดไปท
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "โฟลเดอร์ดาวน์โหลด"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

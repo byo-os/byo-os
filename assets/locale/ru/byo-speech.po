@@ -30,7 +30,11 @@ msgstr "Не найдено устройство вывода звука."
 msgid "The audio format {other} isn’t supported."
 msgstr "Формат звука {other} не поддерживается."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Речь"
 
@@ -42,6 +46,7 @@ msgstr "Нет голоса для языка {language}."
 msgid "The text can’t be read aloud"
 msgstr "Не удалось озвучить текст"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Озвучивание"
@@ -61,3 +66,6 @@ msgstr "Остановить речь"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Установить голос…"
+
+#~ msgid "Speech"
+#~ msgstr "Речь"

@@ -72,6 +72,7 @@ msgstr "Misuratore colore"
 msgid "Area around the pointer"
 msgstr "Area intorno al puntatore"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "Mantieni"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} pixel"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "Apertura"
 
@@ -113,10 +117,12 @@ msgstr "Copia colore"
 msgid "Hold two colors to compare their contrast"
 msgstr "Mantieni due colori per confrontarne il contrasto"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "Testo"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "Sfondo"
@@ -164,3 +170,6 @@ msgstr "Solo per testo grande"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "Troppo basso per il testo"
+
+#~ msgid "Aperture"
+#~ msgstr "Apertura"

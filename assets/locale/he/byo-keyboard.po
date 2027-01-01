@@ -19,10 +19,12 @@ msgstr "הצגת המקלדת"
 msgid "On-Screen Keyboard"
 msgstr "מקלדת על המסך"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "קדימה"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "הגהה"
@@ -51,6 +53,7 @@ msgstr "מדבקה"
 msgid "Don’t Suggest Again"
 msgstr "לא להציע שוב"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "רוחב מלא"
@@ -63,10 +66,12 @@ msgstr "ליד שמאל"
 msgid "Right-Handed"
 msgstr "ליד ימין"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "מפוצלת"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "צף"

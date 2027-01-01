@@ -44,6 +44,7 @@ impl Allow {
         match self {
             Always => tr!("Always"),
             Once => tr!("Ask the first time"),
+            // Translators: An option in the settings: ask each time
             Ask => tr!("Ask"),
             Never => tr!("Never"),
         }
@@ -98,6 +99,7 @@ const fn strong(feature: Feature) -> Feature {
 /// They are together as people think of them, not as programs do it.
 pub static SECTIONS: [(&str, &[Feature]); 4] = [
     (
+        // Translators: Heading: things for everyday life
         tr_later!("Everyday"),
         &[
             feature(
@@ -173,6 +175,7 @@ pub static SECTIONS: [(&str, &[Feature]); 4] = [
                 tr_later!("Use my printers"),
                 "",
                 [Always, Always, Ask],
+                // Translators: What a device has done here: “Printed”, in a list of what happened
                 tr_later!("Printed"),
             ),
             feature(

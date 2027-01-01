@@ -31,10 +31,12 @@ msgstr "Разрешить неизвестной программе подкл�
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "Разрешить «{name}» подключиться к {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Один раз"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "До перезагрузки"

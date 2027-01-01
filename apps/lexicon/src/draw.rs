@@ -9,7 +9,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::{share, split};
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, Found, Lexicon, Place};
 
@@ -350,9 +350,15 @@ fn dictionaries(lexicon: &Lexicon) -> Part {
                 }
                 if !installed.is_empty() {
                     let ids: Vec<_> = installed.iter().map(|d| format!("dict-{}", d.id)).collect();
-                    form::card_in_order("installed", tr!("Installed"), &ids, page, |page| {
-                        installed.iter().for_each(|d| installed_row(d, page));
-                    });
+                    form::card_in_order(
+                        "installed",
+                        trc!("dictionaries", "Installed"),
+                        &ids,
+                        page,
+                        |page| {
+                            installed.iter().for_each(|d| installed_row(d, page));
+                        },
+                    );
                 }
                 lexicon.downloads.draw(&lexicon.languages, installed, page);
             });

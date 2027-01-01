@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "پر کردن صفحه"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "جابه‌جایی و تغییر اندازه"
 
@@ -165,6 +170,7 @@ msgstr "انتقال به {screen}"
 msgid "Bring All to Front"
 msgstr "آوردن همه به جلو"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "پنجره"

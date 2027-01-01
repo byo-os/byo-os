@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "사용 가능"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "‘{text}’에 대한 결과 없음"
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "설치됨"
 
@@ -69,3 +75,9 @@ msgstr "해당 파일이 삭제됩니다."
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "‘{name}’ 사전을 제거할 수 없습니다: {error}"
+
+#~ msgid "Available"
+#~ msgstr "사용 가능"
+
+#~ msgid "Installed"
+#~ msgstr "설치됨"

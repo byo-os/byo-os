@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "אם תסכימו, תחזיות יתבקשו מהשרת הזה עבור כל מקום בזמן שהוא מוצג כאן או בשורת התפריטים, לכל היותר פעם בחצי שעה. הבקשות כוללות את שם היישום הזה. שמות המקומות שלכם לא נשלחים, והמיקום שלכם לא נבדק."
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "קבלת תחזית"
 
@@ -133,6 +139,7 @@ msgstr "גשם"
 msgid "Humidity"
 msgstr "לחות"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "לחץ"
@@ -221,6 +228,7 @@ msgstr "צלזיוס"
 msgid "Fahrenheit"
 msgstr "פרנהייט"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "קשרים"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "צפון־מערב"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "רגוע"
 
@@ -398,14 +409,17 @@ msgstr "זריחה"
 msgid "Sunset"
 msgstr "שקיעה"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "שמש"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "מעל האופק כל היום"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "מתחת לאופק כל היום"
@@ -425,3 +439,6 @@ msgstr "היום בין {low} ל-{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "מחר בין {low} ל-{high}, {text}"
+
+#~ msgid "Calm"
+#~ msgstr "רגוע"

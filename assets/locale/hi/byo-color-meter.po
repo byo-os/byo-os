@@ -72,6 +72,7 @@ msgstr "कलर मीटर"
 msgid "Area around the pointer"
 msgstr "पॉइंटर के आस-पास का हिस्सा"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "होल्ड करें"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} पिक्सेल"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "अपर्चर"
 
@@ -113,10 +117,12 @@ msgstr "रंग कॉपी करें"
 msgid "Hold two colors to compare their contrast"
 msgstr "कंट्रास्ट की तुलना करने के लिए दो रंग होल्ड करें"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "टेक्स्ट"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "बैकग्राउंड"
@@ -164,3 +170,6 @@ msgstr "सिर्फ़ बड़े टेक्स्ट के लिए"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "टेक्स्ट के लिए बहुत कम"
+
+#~ msgid "Aperture"
+#~ msgstr "अपर्चर"

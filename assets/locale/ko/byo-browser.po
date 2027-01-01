@@ -164,6 +164,7 @@ msgstr "뒤로 및 앞으로"
 msgid "Remove Bookmark"
 msgstr "책갈피 제거"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "책갈피"
@@ -192,6 +193,7 @@ msgstr "{total}개 중 {number}번째"
 msgid "Pages can’t be displayed"
 msgstr "페이지를 표시할 수 없습니다"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "비공개"
@@ -342,6 +344,7 @@ msgstr "홈페이지"
 msgid "Match the desktop"
 msgstr "바탕 화면과 동일하게"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "표준"
@@ -373,6 +376,12 @@ msgstr "다운로드 저장 위치"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "다운로드 폴더"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

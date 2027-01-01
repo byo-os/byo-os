@@ -38,6 +38,7 @@ msgstr "Yol Olarak Kopyala"
 msgid "Move Item Here"
 msgstr "Ögeyi Buraya Taşı"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "Yığınlar"
@@ -58,6 +59,7 @@ msgstr "Varsayılan Simge Boyutu"
 msgid "Show Hidden Files"
 msgstr "Gizli Dosyaları Göster"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "Elle"
@@ -90,6 +92,7 @@ msgstr "Uygulama"
 msgid "Change Wallpaper…"
 msgstr "Duvar Kâğıdını Değiştir…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "Ana Klasör"

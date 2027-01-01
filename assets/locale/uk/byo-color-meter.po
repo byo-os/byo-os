@@ -72,6 +72,7 @@ msgstr "Колориметр"
 msgid "Area around the pointer"
 msgstr "Ділянка навколо вказівника"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "Зафіксувати"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} пікселів"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "Апертура"
 
@@ -113,10 +117,12 @@ msgstr "Копіювати колір"
 msgid "Hold two colors to compare their contrast"
 msgstr "Зафіксуйте два кольори, щоб порівняти їхній контраст"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "Текст"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "Тло"
@@ -164,3 +170,6 @@ msgstr "Лише для великого тексту"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "Замало для тексту"
+
+#~ msgid "Aperture"
+#~ msgstr "Апертура"

@@ -10,6 +10,7 @@ msgstr ""
 msgid "Text Field"
 msgstr "Champ de texte"
 
+#. Keys of a keyboard
 #: apps/trackpad/src/draw.rs
 msgid "Keys"
 msgstr "Touches"

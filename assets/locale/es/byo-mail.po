@@ -50,6 +50,7 @@ msgstr "No se han podido eliminar algunos datos de la cuenta: {error}"
 msgid "Forwarded message"
 msgstr "Mensaje reenviado"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "De"
@@ -58,6 +59,7 @@ msgstr "De"
 msgid "Subject"
 msgstr "Asunto"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Para"
@@ -196,6 +198,7 @@ msgstr "Marcar como leído"
 msgid "Mark as Unread"
 msgstr "Marcar como no leído"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Marcar con indicador"
@@ -208,6 +211,7 @@ msgstr "Quitar indicador"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "El indicador debe ser “seen” o “flagged”."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Archivar"
 msgid "Move to Junk"
 msgstr "Trasladar a No deseado"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Pasar"
@@ -412,6 +417,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Archivados"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "No deseado"

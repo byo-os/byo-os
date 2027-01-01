@@ -1172,6 +1172,7 @@ impl App {
         let mount = if self.is_mounted() {
             tr!("Unmount")
         } else {
+            // Translators: The verb: makes what is on a disk available
             tr!("Mount")
         };
         let first = match is_locked {
@@ -1182,6 +1183,7 @@ impl App {
             first,
             ("eject", tr!("Eject"), can("eject")),
             ("-", "", true),
+            // Translators: Checks and repairs a disk, as in Disk Utility of macOS
             ("check", tr!("First Aid"), can("check")),
             ("rename", tr!("Rename…"), can("rename")),
             ("-", "", true),

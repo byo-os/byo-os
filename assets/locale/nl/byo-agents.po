@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "Beëindigd"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "Toon eerdere"
 
@@ -154,7 +160,11 @@ msgstr "Voeg bestanden toe"
 msgid "{used} of {total}"
 msgstr "{used} van {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "Zet in wachtrij"
 
@@ -259,6 +269,7 @@ msgstr "De lijst kan niet worden geladen: {error}"
 msgid "Downloaded on start"
 msgstr "Wordt bij het starten gedownload"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "Geïnstalleerd"
@@ -354,6 +365,9 @@ msgid "The terminal output is no longer available"
 msgstr "De terminaluitvoer is niet meer beschikbaar"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "Voltooid"
 
@@ -365,10 +379,12 @@ msgstr "Beëindigd met status {code}"
 msgid "Ended by signal {signal}"
 msgstr "Beëindigd door signaal {signal}"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "Wacht"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "Actief"
@@ -377,7 +393,11 @@ msgstr "Actief"
 msgid "Failed"
 msgstr "Mislukt"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Gestopt"
 
@@ -389,6 +409,7 @@ msgstr "Iets"
 msgid "With {name}"
 msgstr "Met {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "Gedachten"
@@ -437,6 +458,7 @@ msgstr "Log in bij {name} om door te gaan"
 msgid "Restart"
 msgstr "Herstart"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "Plan"
@@ -521,10 +543,12 @@ msgstr "Link"
 msgid "{number}, from line {line}"
 msgstr "{number}, vanaf regel {line}"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "Regels"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Variabele"
@@ -562,3 +586,12 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "nog {count}"
 msgstr[1] "nog {count}"
+
+#~ msgid "Queue"
+#~ msgstr "Zet in wachtrij"
+
+#~ msgid "Finished"
+#~ msgstr "Voltooid"
+
+#~ msgid "Stopped"
+#~ msgstr "Gestopt"

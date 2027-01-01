@@ -4,11 +4,13 @@ use byo_kit::{tr, tr_later};
 /// Skin tones that a picture can have, as in Unicode. Without one, it is yellow.
 pub const TONES: [(&str, &str); 6] = [
     ("", tr_later!("Yellow")),
-    ("light", tr_later!("Light")),
+    ("light", tr_later!("skin tone", "Light")),
+    // Translators: A skin tone
     ("medium-light", tr_later!("Medium-light")),
-    ("medium", tr_later!("Medium")),
+    ("medium", tr_later!("skin tone", "Medium")),
+    // Translators: A skin tone
     ("medium-dark", tr_later!("Medium-dark")),
-    ("dark", tr_later!("Dark")),
+    ("dark", tr_later!("skin tone", "Dark")),
 ];
 
 const START: &str = "back-";
@@ -74,6 +76,7 @@ pub fn picture(name: &str, is_second: bool) -> String {
 pub fn label(name: &str) -> String {
     let known = match name {
         "castle" => tr!("Castle"),
+        // Translators: A pattern on the back of playing cards, not the suit
         "diamonds" => tr!("Diamonds"),
         "fish" => tr!("Fish"),
         "leaves" => tr!("Leaves"),

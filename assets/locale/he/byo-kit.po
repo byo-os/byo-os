@@ -18,6 +18,7 @@ msgstr "מילונים"
 msgid "Voices"
 msgstr "קולות"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "מודלים"
@@ -224,6 +225,7 @@ msgstr "השם הזה שמור לשימוש Windows"
 msgid "Names can’t contain “/”"
 msgstr "שמות לא יכולים להכיל ״/״"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "ציבורי"
@@ -342,6 +344,7 @@ msgstr[2] "נותרו {count} ימים"
 msgid "Contacts"
 msgstr "אנשי קשר"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "אירועים"
@@ -370,6 +373,7 @@ msgstr "היסטוריה"
 msgid "Other Devices"
 msgstr "מכשירים אחרים"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "בשינה"
@@ -426,6 +430,7 @@ msgstr "בחירת תיקייה"
 msgid "Sidebar"
 msgstr "סרגל הצד"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "הגהה"
@@ -486,7 +491,11 @@ msgstr "סיכום"
 msgid "Open in Translate"
 msgstr "פתיחה בתרגום"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "תרגום"
 
@@ -573,6 +582,9 @@ msgstr "בינוני"
 msgctxt "size"
 msgid "Large"
 msgstr "גדול"
+
+#~ msgid "Translate"
+#~ msgstr "תרגום"
 
 #~ msgid "Speech Models"
 #~ msgstr "מודלים של דיבור"

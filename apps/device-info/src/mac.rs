@@ -97,6 +97,7 @@ fn plain(text: String) -> String {
         return format!("Metal {version}").trim_end().to_owned();
     }
     match rest {
+        // Translators: How a device is connected
         "builtin" => tr!("Built-in").to_owned(),
         "usb" | "hdmi" | "pci" => rest.to_uppercase(),
         "displayport" => "DisplayPort".to_owned(),
@@ -221,7 +222,7 @@ impl Mac {
             n if n.contains("book") => tr_later!("Laptop"),
             n if n.contains("imac") => tr_later!("All in one"),
             n if n.contains("virtual") => tr_later!("Virtual machine"),
-            _ => tr_later!("Desktop"),
+            _ => tr_later!("computer", "Desktop"),
         };
         let cores = self.sysctl("hw.physicalcpu");
         let processor = self.chip().map(|chip| match cores {
@@ -232,6 +233,7 @@ impl Mac {
         let cards: Vec<String> = cards.filter_map(card_name).collect();
         vec![
             Group::new(tr_later!("This computer"))
+                // Translators: The model of a computer or a part, such as a product name
                 .row(tr_later!("Model"), name.or_else(|| self.sysctl("hw.model")))
                 .kind(kind)
                 .row(
@@ -240,6 +242,7 @@ impl Mac {
                 )
                 .row(tr_later!("Processor"), processor)
                 .row(tr_later!("Memory"), self.installed())
+                // Translators: The graphics card of the computer
                 .row(tr_later!("Graphics"), cards.join(", "))
                 .row(tr_later!("Firmware"), hardware("boot_rom_version"))
                 .private(tr_later!("Model number"), hardware("model_number"))
@@ -252,6 +255,7 @@ impl Mac {
                 )
                 .row(tr_later!("Operating system"), self.system_name())
                 .row(tr_later!("Kernel"), software("kernel_version"))
+                // Translators: How long the computer has been running since it was started
                 .row(tr_later!("Uptime"), live.up()),
         ]
     }
@@ -289,8 +293,10 @@ impl Mac {
             .row(tr_later!("Name"), self.chip())
             .row(tr_later!("Architecture"), std::env::consts::ARCH.to_owned())
             .row(tr_later!("Cores"), count("hw.physicalcpu"))
+            // Translators: How many things a processor can do at once
             .row(tr_later!("Threads"), count("hw.logicalcpu"))
             .row(
+                // Translators: How fast the processor runs
                 tr_later!("Frequency"),
                 self.amount("hw.cpufrequency").map(hertz),
             );
@@ -330,6 +336,7 @@ impl Mac {
             live.activity(),
             caches,
             live.each_core(),
+            // Translators: What a processor can do
             Group::new(tr_later!("Features")).row(tr_later!("Supported"), features),
         ]
     }
@@ -339,13 +346,14 @@ impl Mac {
         let first = kinds.first().unwrap_or(&Value::Null);
         let mut groups = vec![
             Group::new(tr_later!("Memory"))
-                .row(tr_later!("Installed"), self.installed())
+                .row(tr_later!("memory", "Installed"), self.installed())
                 .row(tr_later!("Kind"), get(first, "dimm_type"))
                 .row(tr_later!("Manufacturer"), get(first, "dimm_manufacturer")),
             live.in_memory(),
         ];
         // Only those with a processor from Intel have modules.
         for module in kinds.iter().flat_map(items) {
+            // Translators: A memory module
             let name = name_of(module).unwrap_or_else(|| tr!("Module").into());
             groups.push(
                 Group::new(name)
@@ -368,9 +376,11 @@ impl Mac {
             let get = |name: &str| get(card, name).map(plain);
             let metal = get("spdisplays_mtlgpufamilysupport").or_else(|| get("spdisplays_metal"));
             let memory = get("spdisplays_vram").or_else(|| get("spdisplays_vram_shared"));
+            // Translators: The graphics card of the computer
             Group::new(card_name(card).unwrap_or_else(|| tr!("Graphics").into()))
                 .row(tr_later!("Manufacturer"), get("spdisplays_vendor"))
                 .row(tr_later!("Cores"), get("sppci_cores"))
+                // Translators: Apple’s software for graphics. Don’t translate it
                 .row(tr_later!("Metal"), metal)
                 .row(tr_later!("Memory"), memory)
                 .row(tr_later!("Connection"), get("sppci_bus"))
@@ -407,6 +417,7 @@ impl Mac {
                 .row(tr_later!("Scaled to"), resolution.map(times))
                 .row(tr_later!("Connection"), get("spdisplays_connection_type"))
                 .row(tr_later!("Status"), state.to_owned())
+                // Translators: When a battery or display was made. A year follows
                 .row(tr_later!("Manufactured"), year)
                 .private(tr_later!("Serial number"), serial.filter(|s| s != "0"))
         });
@@ -430,6 +441,7 @@ impl Mac {
             Group::new(name.unwrap_or_else(|| tr!("Disk").into()))
                 .row(tr_later!("Kind"), tr!("SSD (NVMe)").to_owned())
                 .row(tr_later!("Size"), size)
+                // Translators: Whether a disk works as it should
                 .row(tr_later!("Health"), get(disk, "smart_status"))
                 .row(tr_later!("Device"), get(disk, "bsd_name"))
                 .row(tr_later!("Firmware"), get(disk, "device_revision"))
@@ -458,6 +470,7 @@ impl Mac {
                     .row(tr_later!("Kind"), kind)
                     .row(tr_later!("Location"), place.to_owned())
                     .row(tr_later!("Connection"), get(drive, "protocol"))
+                    // Translators: Whether a disk works as it should
                     .row(tr_later!("Health"), get(drive, "smart_status")),
             );
         }
@@ -498,6 +511,7 @@ impl Mac {
                 .private(tr_later!("Router"), inside("IPv4", "Router"))
                 .private(tr_later!("DNS servers"), inside("DNS", "ServerAddresses"))
                 .row(tr_later!("Kind"), on_air("spairport_network_phymode"))
+                // Translators: The channel of a Wi-Fi network
                 .row(tr_later!("Channel"), on_air("spairport_network_channel"))
                 .row(
                     tr_later!("Signal and noise"),
@@ -536,6 +550,7 @@ impl Mac {
             let adapter = answer.get("controller_properties").unwrap_or(&Value::Null);
             let get_plain = |name: &str| get(adapter, name).map(plain);
             groups.push(
+                // Translators: The Bluetooth hardware of the computer
                 Group::new(tr_later!("Adapter"))
                     .row(tr_later!("Status"), get_plain("controller_state"))
                     .row(tr_later!("Chip"), get_plain("controller_chipset"))
@@ -589,7 +604,9 @@ impl Mac {
                 is("coreaudio_default_audio_input_device"),
             ) {
                 (true, true) => tr!("Output and input"),
+                // Translators: For sound, such as loudspeakers
                 (true, false) => tr!("Output"),
+                // Translators: For sound, such as a microphone
                 (false, true) => tr!("Input"),
                 _ => "",
             };
@@ -662,7 +679,9 @@ impl Mac {
             let get = |name: &str| get(device, name).map(plain);
             Group::new(name_of(device).unwrap_or_else(|| tr!("Unknown device").into()))
                 .row(tr_later!("Kind"), get("sppci_device_type"))
+                // Translators: Where a card is plugged in
                 .row(tr_later!("Slot"), get("sppci_slot_name"))
+                // Translators: Software for hardware, not a person
                 .row(tr_later!("Driver"), get("sppci_driver_installed"))
                 .row(tr_later!("Link speed"), get("sppci_link-speed"))
                 .row(tr_later!("Link width"), get("sppci_link-width"))
@@ -743,13 +762,16 @@ impl Mac {
         vec![
             Group::new(tr_later!("Battery"))
                 .bar(
+                    // Translators: How full a battery is
                     tr_later!("Level"),
                     level.map(|l| percent(l / 100.0)),
                     level.map(|l| l / 100.0),
                 )
                 .row(tr_later!("Status"), state)
+                // Translators: Whether a disk works as it should
                 .bar(tr_later!("Health"), left, share)
                 .row(
+                    // Translators: How worn the battery is
                     tr_later!("Condition"),
                     get(health, "sppower_battery_health"),
                 )
@@ -772,6 +794,7 @@ impl Mac {
                     is_plugged.then(|| tr!("Connected").to_owned()),
                 )
                 .row(tr_later!("Name"), get(charger, "sppower_ac_charger_name"))
+                // Translators: Electrical power, such as in watts
                 .row(tr_later!("Power"), watts.map(|w| format!("{w} W")))
                 .private(
                     tr_later!("Serial number"),

@@ -43,6 +43,7 @@ msgstr "Sposta simbolo in alto"
 msgid "Move Symbol Down"
 msgstr "Sposta simbolo in basso"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "Nome o simbolo"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "Risultati"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "Aggiunto"
@@ -198,6 +205,7 @@ msgstr "1A"
 msgid "5Y"
 msgstr "5A"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "Titoli seguiti"
@@ -429,6 +437,7 @@ msgstr "Ottenere online i prezzi delle criptovalute?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "Se acconsenti, i prezzi vengono richiesti a questo server quando apri o usi Borsa, al massimo ogni pochi minuti. Le richieste includono il nome di questa app e la valuta che hai scelto."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "Chiave"
@@ -473,9 +482,13 @@ msgid "Previous close"
 msgstr "Chiusura precedente"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "Volume"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -656,6 +669,9 @@ msgstr "{label} non ha prezzi per questo simbolo."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} ha inviato una risposta illeggibile."
+
+#~ msgid "Volume"
+#~ msgstr "Volume"
 
 #~ msgid "High"
 #~ msgstr "Alta"

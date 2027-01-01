@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "Schijf"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "Ontgrendel…"
 msgid "Eject"
 msgstr "Verwijder"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "Eerste hulp"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "Partitioneer"
@@ -72,6 +75,7 @@ msgstr "Koppel los"
 msgid "Erase"
 msgstr "Wis"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "Deze schijf is leeg of heeft een onbekende structuur. Wis de schijf om d
 msgid "Free space"
 msgstr "Vrije ruimte"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "Gebruikt"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "Beschikbaar"
@@ -142,10 +148,15 @@ msgstr "Harde schijf"
 msgid "Not available"
 msgstr "Niet beschikbaar"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "Geverifieerd"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "Raakt defect"
@@ -232,6 +243,14 @@ msgstr "Voeg partitie toe"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "Wis ‘{name}’"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Windows-herstelpartitie"
 msgid "Boot Loader Partition"
 msgstr "Bootloaderpartitie"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -633,11 +653,13 @@ msgstr "Namen mogen niet met ‘-’ of ‘%’ beginnen."
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "‘{name}’ is in gebruik door {by, select, swap {het systeem als swapruimte} pool {een ZFS-pool} group {een volumegroep} raid {een RAID} btrfs {een Btrfs-bestandssysteem op meerdere schijven} other {een ander apparaat}}."
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "Intern"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
 msgstr "Extern"
 
@@ -645,6 +667,7 @@ msgstr "Extern"
 msgid "Disk Images"
 msgstr "Schijfkopieën"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "Virtueel"
@@ -967,7 +990,11 @@ msgstr "Het bestandssysteem repareren"
 msgid "Erasing"
 msgstr "Wissen"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "Lezen"
 
@@ -975,7 +1002,11 @@ msgstr "Lezen"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "De schijfkopie is {size}. Dat is groter dan ‘{name}’ ({space})."
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "Schrijven"
 
@@ -989,9 +1020,22 @@ msgid_plural "Only {done} of {count} changes were made."
 msgstr[0] "Slechts {done} van {count} wijziging is aangebracht."
 msgstr[1] "Slechts {done} van {count} wijzigingen zijn aangebracht."
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Openen"
+
+#~ msgid "Verified"
+#~ msgstr "Geverifieerd"
+
+#~ msgid "External"
+#~ msgstr "Extern"
+
+#~ msgid "Reading"
+#~ msgstr "Lezen"
+
+#~ msgid "Writing"
+#~ msgstr "Schrijven"
 
 #~ msgid "Format"
 #~ msgstr "Bestandssysteem"

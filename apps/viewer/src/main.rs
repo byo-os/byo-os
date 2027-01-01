@@ -105,6 +105,7 @@ const MENUS: [(&str, &[Item]); 5] = [
     (
         trc_later!("menu", "Tools"),
         &[
+            // Translators: Drawing and writing on a picture or PDF
             ("markup", tr_later!("Markup"), "Ctrl+Shift+A"),
             ("fill", tr_later!("Filled Shapes"), ""),
             ("sign", tr_later!("New Signature…"), ""),
@@ -117,6 +118,7 @@ const MENUS: [(&str, &[Item]); 5] = [
         &[
             ("previous", tr_later!("Previous"), "Alt+Left"),
             ("next", tr_later!("Next"), "Alt+Right"),
+            // Translators: Goes to the first page
             ("first", tr_later!("First"), ""),
             ("last", tr_later!("Last"), ""),
         ],
@@ -404,6 +406,7 @@ impl Viewer {
             byo_kit::here!(),
             settings::DOMAIN,
             APP,
+            // Translators: The name of the app for pictures and PDFs, not a person
             byo_kit::tr_later!("Viewer"),
             &settings::CARDS,
         );
@@ -1086,6 +1089,7 @@ impl Viewer {
                     val("accept", tr!("Save")),
                     val(
                         "name",
+                        // Translators: The name of a copy of a file
                         format!("{}.{ending}", tr!("{name} copy", name = start)),
                     ),
                 ]);

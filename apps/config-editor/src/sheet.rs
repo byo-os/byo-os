@@ -138,8 +138,10 @@ impl Sheet {
 
     fn title(&self) -> &'static str {
         match self.about {
+            // Translators: A key is the name of a setting in a file
             About::NewKey(_) => tr!("New Key"),
             About::Edit(_) => tr!("Edit"),
+            // Translators: The verb, such as on a button
             _ => tr!("Import"),
         }
     }
@@ -159,6 +161,7 @@ impl Sheet {
         let alert = Alert::new(&title).text(&lines.collect::<Vec<_>>().join("\n"));
         let alert = match self.about {
             About::Warning => alert,
+            // Translators: All settings of one app, not an internet domain
             About::NewDomain => alert.field(&self.given, tr!("Domain")).cancel(),
             _ => alert.field(&self.given, tr!("Name")).cancel(),
         };
@@ -196,6 +199,7 @@ impl Sheet {
         if self.has_name() {
             all.push(Part::new("text-field", "sheet-name", |id, page| {
                 let hint = match self.about {
+                    // Translators: All settings of one app, not an internet domain
                     About::Import(_) => tr!("Domain"),
                     _ => tr!("Name"),
                 };
@@ -285,6 +289,7 @@ impl Sheet {
                     true => tr!("This domain already has settings. You can replace all of them, or add only the keys from the file.").to_owned(),
                     false => tr!("Choose the domain that the settings are for.").to_owned(),
                 },
+                // Translators: The verb, such as on a button
                 if is_there { tr!("Replace") } else { tr!("Import") },
             ),
         }

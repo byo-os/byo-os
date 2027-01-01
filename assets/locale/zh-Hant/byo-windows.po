@@ -20,6 +20,7 @@ msgstr "縮放"
 msgid "Full Screen"
 msgstr "全螢幕"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "已最大化"
@@ -64,6 +65,7 @@ msgstr "選單列"
 msgid "Edited"
 msgstr "已編輯"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "遠端"

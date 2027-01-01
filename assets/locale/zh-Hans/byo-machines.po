@@ -251,6 +251,7 @@ msgstr "从光盘镜像启动"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "快照包含磁盘，但不包含内存中打开的内容。"
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "快照"
@@ -267,7 +268,11 @@ msgstr "先填写这台电脑上的端口，再填写虚拟机中的端口。只
 msgid "Forwarded ports"
 msgstr "转发的端口"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "共享"
 
@@ -563,6 +568,7 @@ msgstr "无法打开"
 msgid "Shutting down…"
 msgstr "正在关机…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "正在运行"
@@ -621,6 +627,7 @@ msgstr "无法创建虚拟机：{error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}”不是光盘或磁盘镜像。"
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "快照"
@@ -681,6 +688,7 @@ msgstr "新虚拟机的默认文件夹"
 msgid "Closing the window with running machines"
 msgstr "关闭窗口时，正在运行的虚拟机"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "询问"
@@ -701,6 +709,7 @@ msgstr "将 ⌘ 发送到虚拟机时作为"
 msgid "Command or Windows key"
 msgstr "Command 或 Windows 键"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -720,6 +729,9 @@ msgstr "你没有权限使用 KVM。请将你的账户添加到“kvm”组，�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM 不可用。硬件虚拟化可能已在这台电脑的固件设置中关闭。"
+
+#~ msgid "Sharing"
+#~ msgstr "共享"
 
 #~ msgid "Image"
 #~ msgstr "图像"

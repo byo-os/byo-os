@@ -8,7 +8,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::{device, share, split};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::menus::icon_button;
 use crate::play::{Now, Sleep, State, What};
@@ -146,6 +146,7 @@ fn navigation(app: Option<&App>) -> [Prop; 10] {
 const PLACES: [(View, &str, &str); 5] = [
     (
         View::Latest,
+        // Translators: The newest episodes
         tr_later!("Latest"),
         "sf:clock fd:document-open-recent",
     ),
@@ -200,6 +201,7 @@ fn sides(app: &App) -> Vec<Part> {
     }
     let heading = [
         val("index", PLACES.len().to_string()),
+        // Translators: Heading of the list of podcasts that someone follows
         val("label", tr!("Following")),
         flag("heading"),
         flag("collapsible"),
@@ -497,7 +499,8 @@ fn skip_button(id: &str, is_forward: bool, size: u32, page: &mut Page) {
 /// The buttons for the speed and for sleeping, which open a menu
 fn choices(app: &App, start: &str, page: &mut Page) {
     let sleep = match app.sleep {
-        None => tr!("Sleep").to_owned(),
+        // Translators: A button for the timer that stops playing after some time
+        None => trc!("timer", "Sleep").to_owned(),
         Some(Sleep::At(_, minutes)) => tr!("Sleep: {minutes} min", minutes),
         Some(Sleep::End | Sleep::Part(_)) => tr!("Sleep: at End").to_owned(),
     };
@@ -519,7 +522,7 @@ fn slider(start: &str, now: &Now, page: &mut Page) {
         val("step", "0.1"),
         val("value", format!("{:.1}", now.position.min(now.duration))),
         val("events", "input,change"),
-        val("aria-label", tr!("Position")),
+        val("aria-label", trc!("time", "Position")),
         flag("plain"),
     ];
     page.view(

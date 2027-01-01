@@ -251,6 +251,7 @@ msgstr "Starta från avbilden"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Ögonblicksbilder innehåller skivan, men inte det som är öppet i minnet."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Ögonblicksbilder"
@@ -267,7 +268,11 @@ msgstr "Porten på den här datorn och sedan den i maskinen. Endast den här dat
 msgid "Forwarded ports"
 msgstr "Vidarebefordrade portar"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Delning"
 
@@ -564,6 +569,7 @@ msgstr "Kan inte öppnas"
 msgid "Shutting down…"
 msgstr "Stängs av …"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Körs"
@@ -622,6 +628,7 @@ msgstr "Det gick inte att skapa maskinen: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "”{name}” är inte en skivavbild."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Ögonblicksbild"
@@ -682,6 +689,7 @@ msgstr "Förvald mapp för nya maskiner"
 msgid "Closing the window with running machines"
 msgstr "När fönstret stängs medan maskiner körs"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Fråga"
@@ -702,6 +710,7 @@ msgstr "Skicka ⌘ till maskiner som"
 msgid "Command or Windows key"
 msgstr "Kommando- eller Windows-tangenten"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "Du har inte behörighet att använda KVM. Lägg till ditt konto i gruppe
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM är inte tillgängligt. Maskinvaruvirtualisering kan vara avstängd i inställningarna för datorns fasta programvara."
+
+#~ msgid "Sharing"
+#~ msgstr "Delning"
 
 #~ msgid "Image"
 #~ msgstr "Bild"

@@ -577,6 +577,7 @@ impl App {
                 let alert = alert
                     .text(text)
                     .field("", "byo-notes")
+                    // Translators: A button that starts a program
                     .button("run", tr!("Run"))
                     .cancel();
                 self.question(Question::Command(id), alert);

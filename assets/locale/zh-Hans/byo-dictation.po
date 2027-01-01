@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "服务器"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "型号"
 
@@ -157,6 +160,7 @@ msgstr "听写不可用"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "麦克风没有声音。请检查麦克风是否已连接且未静音。"
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "正在书写…"
@@ -169,6 +173,7 @@ msgstr "选择一个文本输入框"
 msgid "Starting…"
 msgstr "正在启动…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "正在聆听"
@@ -176,3 +181,6 @@ msgstr "正在聆听"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "无法打开语音模型。"
+
+#~ msgid "Model"
+#~ msgstr "型号"

@@ -205,12 +205,13 @@ impl Source for AlphaVantage {
                 .as_ref()
                 .map(|b| (tr!("Previous close"), unit.show(b.close))),
         );
-        rows.push((tr!("Volume"), words::large(last.volume)));
+        rows.push((trc!("shares", "Volume"), words::large(last.volume)));
         let line = since(&closes(&bars), Range::Month);
         Some(Quote {
             unit,
             price: last.close,
             since: before.as_ref().map_or(String::new(), |b| {
+                // Translators: How much the price has changed since {day}, such as “Wed, 23 Dec”
                 tr!("since {day}", day = words::day(b.at))
             }),
             before: before.map(|b| b.close),

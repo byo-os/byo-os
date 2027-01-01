@@ -22,6 +22,7 @@ pub static CARDS: [Card; 2] = [
         ],
     },
     Card {
+        // Translators: Windows on the screen, not the system of Microsoft
         title: tr_later!("Windows"),
         settings: &[setting(
             "open-in-tabs",

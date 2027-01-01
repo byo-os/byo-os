@@ -43,6 +43,7 @@ msgstr "Verplaats symbool omhoog"
 msgid "Move Symbol Down"
 msgstr "Verplaats symbool omlaag"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "Naam of symbool"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "Resultaten"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "Toegevoegd"
@@ -198,6 +205,7 @@ msgstr "1J"
 msgid "5Y"
 msgstr "5J"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "Volglijst"
@@ -429,6 +437,7 @@ msgstr "Cryptokoersen online ophalen?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "Als je akkoord gaat, worden bij deze server koersen opgevraagd als je Aandelen opent of gebruikt, hooguit om de paar minuten. Verzoeken bevatten de naam van deze app en de valuta die je hebt gekozen."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "Sleutel"
@@ -473,9 +482,13 @@ msgid "Previous close"
 msgstr "Vorige slotkoers"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "Volume"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -656,6 +669,9 @@ msgstr "{label} heeft geen koersen voor dit symbool."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} stuurde een antwoord dat niet kan worden gelezen."
+
+#~ msgid "Volume"
+#~ msgstr "Volume"
 
 #~ msgid "High"
 #~ msgstr "Hoog"

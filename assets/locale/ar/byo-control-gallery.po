@@ -30,14 +30,11 @@ msgstr "موز"
 msgid "Cherry"
 msgstr "كرز"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "معرض عناصر التحكم"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "انتقال"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "تشغيل أو إيقاف"
 msgid "Checkboxes"
 msgstr "خانات الاختيار"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "حالة مختلطة"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "معطل"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "مفتاح تبديل"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "يكون مُشغَّلاً في البداية."
@@ -79,6 +80,7 @@ msgstr "واحد من عدة خيارات"
 msgid "Pop-up menu"
 msgstr "قائمة منبثقة"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "مقاطع"
@@ -103,6 +105,7 @@ msgstr "الأرقام"
 msgid "Slider"
 msgstr "شريط تمرير القيمة"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "زيادة وإنقاص"
@@ -151,6 +154,7 @@ msgstr "بحجم المكان المتاح"
 msgid "Bubble"
 msgstr "فقاعة"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "بعض النص"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "فارغ"
 
@@ -172,6 +177,7 @@ msgstr "فارغ"
 msgid "Your name"
 msgstr "اسمك"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "لا يمكن لأحد تغييره"
@@ -220,10 +226,12 @@ msgstr "سؤال خطِر"
 msgid "Delete and Cancel"
 msgstr "حذف وإلغاء"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "الحفظ"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "ثلاثة أزرار"
@@ -264,6 +272,7 @@ msgstr "الغداء"
 msgid "All day"
 msgstr "طوال اليوم"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "عناصر التحكم"
@@ -323,3 +332,9 @@ msgstr "تذكّر كلمة السر"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "حدث جديد"
+
+#~ msgid "Go"
+#~ msgstr "انتقال"
+
+#~ msgid "Empty"
+#~ msgstr "فارغ"

@@ -179,18 +179,23 @@ msgstr "Bảng màu"
 msgid "Customize…"
 msgstr "Tùy chỉnh…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "Không hoạt động"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "Đang hoạt động"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "Đã chọn"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -371,6 +376,7 @@ msgstr "Cực nhỏ"
 msgid "Extra large"
 msgstr "Cực lớn"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "Cực lớn"
@@ -446,6 +452,7 @@ msgstr "Bạc"
 msgid "Teal"
 msgstr "Xanh mòng két"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "Xanh hải quân"
@@ -510,6 +517,7 @@ msgstr "Hình ảnh trong Chế độ tối"
 msgid "Use Same Image"
 msgstr "Dùng cùng hình ảnh"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "Tỷ lệ"
@@ -627,10 +635,12 @@ msgstr "Văn bản và điều khiển sắc nét. Chỉ những gì ứng dụn
 msgid "Fractional scaling"
 msgstr "Tỷ lệ phân số"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "Sắc nét"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "Đồng đều"
@@ -655,6 +665,7 @@ msgstr "Phần mềm, không kết hợp lớp"
 msgid "Software, Simplified"
 msgstr "Phần mềm, đơn giản hóa"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -677,10 +688,12 @@ msgstr "4 sắc xám"
 msgid "Black and White"
 msgstr "Đen trắng"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "Bình thường"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -780,6 +793,7 @@ msgstr "Menu ứng dụng"
 msgid "Top of screen"
 msgstr "Đầu màn hình"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -787,9 +801,9 @@ msgstr "Trong cửa sổ"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "Nổi"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -993,12 +1007,13 @@ msgstr "Âm lượng"
 msgid "Unmute"
 msgstr "Bật tiếng"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "Đầu ra"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "Nội dung nhập"
 
@@ -1062,7 +1077,7 @@ msgid "Low Power"
 msgstr "Nguồn điện thấp"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Cân bằng"
 
@@ -1158,6 +1173,7 @@ msgstr "Các trường một dòng bắt đầu ở chế độ chèn"
 msgid "Text editing"
 msgstr "Sửa văn bản"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "Tiêu chuẩn"
@@ -1185,6 +1201,7 @@ msgstr "Khi cuộn"
 msgid "Overscroll"
 msgstr "Cuộn quá mức"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "Nảy"
@@ -1228,6 +1245,7 @@ msgstr "Hoạt ảnh cửa sổ"
 msgid "Fade and zoom"
 msgstr "Mờ dần và thu phóng"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "Phai màu"
@@ -1399,6 +1417,7 @@ msgstr "Cài đặt không khả dụng vì byo-settings không chạy"
 msgid "Nudge Flat"
 msgstr "Nudge phẳng"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "Bản gốc"
@@ -1411,6 +1430,7 @@ msgstr "Bo góc"
 msgid "Squircle"
 msgstr "Vuông tròn"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "Tròn"
@@ -1444,6 +1464,7 @@ msgstr "Vị trí Dock"
 msgid "App menu style"
 msgstr "Kiểu menu ứng dụng"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "Tiêu đề"
@@ -1480,6 +1501,7 @@ msgstr "Hình nền của chủ đề"
 msgid "Same for all"
 msgstr "Giống nhau cho tất cả"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "Khác nhau"
@@ -1543,6 +1565,7 @@ msgstr "Màn hình nền và Dock"
 msgid "Menus"
 msgstr "Menu"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1603,6 +1626,7 @@ msgstr "Hộp thư đến"
 msgid "Photos"
 msgstr "Ảnh"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "Thư mục chính"
@@ -1651,6 +1675,7 @@ msgstr "Cà chua"
 msgid "Not Next to It"
 msgstr "Không ở bên cạnh"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "Phía trên"
@@ -1663,6 +1688,7 @@ msgstr "Phía dưới"
 msgid "Not on the same network"
 msgstr "Không ở cùng mạng"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "Đã khóa"
@@ -1755,11 +1781,13 @@ msgstr "Không thể nhập tệp VPN trên máy tính này"
 msgid "Couldn’t import the file"
 msgstr "Không thể nhập tệp"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "Mở tệp nén"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "Giải nén"
@@ -1767,6 +1795,13 @@ msgstr "Giải nén"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "Hiển thị nội dung"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1791,6 +1826,7 @@ msgstr "Chỉ khi chúng trực tuyến"
 msgid "Pause indexing"
 msgstr "Tạm dừng lập chỉ mục"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1834,6 +1870,7 @@ msgstr "Xuất hiện ở góc trong vài giây. Nhấn để mở hoặc kéo �
 msgid "Include window shadows"
 msgstr "Bao gồm bóng cửa sổ"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "Bản ghi"
@@ -1890,6 +1927,7 @@ msgid "After {count} minute"
 msgid_plural "After {count} minutes"
 msgstr[0] "Sau {count} phút"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "Màn hình khóa"
@@ -1971,6 +2009,7 @@ msgstr "Các mục đã ghim không được tính"
 msgid "Maximum number"
 msgstr "Số lượng tối đa"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "Giữ trong"
@@ -1991,6 +2030,7 @@ msgstr "30 ngày"
 msgid "1 year"
 msgstr "1 năm"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "Mãi mãi"
@@ -2115,6 +2155,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "bảng điều khiển thanh tác vụ taskbar"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2161,6 +2202,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "màn hình độ phân giải sắp xếp"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "Nguồn điện"
 
@@ -2232,10 +2276,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "hệ thống máy tính"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "Giới thiệu"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2352,10 +2398,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "sandbox hạn chế tệp mạng quyền truy cập ứng dụng"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "Khóa màn hình"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2857,16 +2905,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "chữ hoa câu bàn phím trên màn hình shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "Phím tắt dấu chấm"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "dấu chấm chạm hai lần phím cách bàn phím trên màn hình"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2925,6 +2976,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "dự đoán câu từ ai trí tuệ nhân tạo mô hình ngôn ngữ bàn phím trên màn hình"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2954,11 +3006,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab terminal mã phím bổ trợ"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "Tiếng bấm phím"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3534,6 +3588,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "chia sẻ in thiết bị khác"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3554,6 +3609,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "dừng chỉ mục pin"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3917,6 +3973,7 @@ msgstr "Tab ở dưới cùng"
 msgid "Separate page"
 msgstr "Trang riêng"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3956,10 +4013,15 @@ msgstr "Màn hình và chế độ ngủ"
 msgid "Sleep when plugged in"
 msgstr "Ngủ khi cắm nguồn"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "Ngủ"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "Ngẫu nhiên"
@@ -3972,6 +4034,7 @@ msgstr "Mỗi lần một kiểu khác."
 msgid "Start Now"
 msgstr "Bắt đầu ngay"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "Lời nhắn"
@@ -3980,7 +4043,11 @@ msgstr "Lời nhắn"
 msgid "Choose Folder…"
 msgstr "Chọn thư mục…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "Bắt đầu"
 
@@ -4025,10 +4092,12 @@ msgstr "Học từ mới"
 msgid "Words stay on this device"
 msgstr "Các từ được giữ lại trên thiết bị này"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Nhấn phím cách hai lần để chèn dấu chấm"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Dùng dấu ngoặc kép và dấu gạch ngang kiểu in ấn"
@@ -4062,9 +4131,15 @@ msgstr "Tay trái"
 msgid "Right Hand"
 msgstr "Tay phải"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "Tách đôi"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Nổi"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4126,6 +4201,7 @@ msgstr "Luôn có sẵn cho địa chỉ và mật khẩu"
 msgid "Add keyboard"
 msgstr "Thêm bàn phím"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "Dự đoán"
@@ -4153,6 +4229,12 @@ msgstr "Trên điện thoại, và trên thiết bị khác khi bạn chọn m�
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "Luôn ở trên màn hình, ngay cả khi không có chỗ nhập văn bản"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4182,6 +4264,7 @@ msgstr "Tải về các từ thông dụng nhất của khoảng 40 ngôn ngữ"
 msgid "Word lists"
 msgstr "Danh sách từ"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "Tải…"
@@ -4203,12 +4286,12 @@ msgstr "Từ đã học"
 msgid "Removed suggestions"
 msgstr "Gợi ý đã gỡ bỏ"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "Khôi phục"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "Phím"
@@ -4258,6 +4341,7 @@ msgstr "Phím điều hướng và cụm phím số"
 msgid "Additional keys"
 msgstr "Phím bổ sung"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "Phản hồi"
@@ -4265,6 +4349,12 @@ msgstr "Phản hồi"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "Bàn phím máy tính dành cho chuột hoặc màn hình cảm ứng"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4312,6 +4402,7 @@ msgstr "Không gian làm việc"
 msgid "Shared ones switch on all displays at once"
 msgstr "Không gian dùng chung chuyển đổi cùng lúc trên mọi màn hình"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "Riêng biệt"
@@ -4329,6 +4420,7 @@ msgstr "Hiển thị số và tên của từng màn hình ngay trên màn hình
 msgid "Display numbers"
 msgstr "Số màn hình"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "Nhận dạng"
@@ -4357,10 +4449,12 @@ msgstr "Dùng làm"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "Điện thoại có màn hình chính và các ứng dụng lấp đầy màn hình. Chúng không được sắp xếp cùng các màn hình khác."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "Dọc"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "Ngang"
@@ -4398,10 +4492,18 @@ msgstr[0] "Độ phân giải trước đó sẽ được khôi phục sau {coun
 msgid "Keep This Resolution?"
 msgstr "Giữ độ phân giải này?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "Giữ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4415,10 +4517,12 @@ msgstr "WEP (không an toàn)"
 msgid "WPA Enterprise"
 msgstr "WPA Enterprise"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "Yếu"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "Trung bình"
@@ -4427,6 +4531,7 @@ msgstr "Trung bình"
 msgid "Good"
 msgstr "Tốt"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "Rất tốt"
@@ -4491,6 +4596,7 @@ msgstr "Không thể áp dụng các thay đổi"
 msgid "Automatic (DHCP)"
 msgstr "Tự động (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "Thủ công"
@@ -4603,6 +4709,7 @@ msgstr "Mạng tính phí theo dung lượng"
 msgid "Connection"
 msgstr "Kết nối"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "Tín hiệu"
@@ -4612,6 +4719,7 @@ msgstr "Tín hiệu"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "Kênh"
@@ -4636,6 +4744,7 @@ msgstr "Địa chỉ IPv6"
 msgid "Hardware address"
 msgstr "Địa chỉ phần cứng"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "Giao diện"
@@ -4653,6 +4762,9 @@ msgid "Unpair…"
 msgstr "Hủy ghép đôi…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "Tham gia"
 
@@ -4705,10 +4817,12 @@ msgstr "Để dùng lại, bạn sẽ cần ghép đôi lại."
 msgid "Its settings will be deleted."
 msgstr "Các cài đặt của mục này sẽ bị xóa."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "Quên"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Bạn sẽ cần mật khẩu để kết nối lại mạng này."
@@ -4721,6 +4835,7 @@ msgstr "Tai nghe có micrô"
 msgid "Headphones"
 msgstr "Tai nghe"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "Loa"
@@ -4733,7 +4848,11 @@ msgstr "Chuột"
 msgid "Game controller"
 msgstr "Tay cầm chơi game"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "Máy tính bảng"
 
@@ -4765,6 +4884,7 @@ msgstr "Nhấn Control hai lần"
 msgid "Press Alt Twice"
 msgstr "Nhấn Alt hai lần"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "Trực tiếp"
@@ -4773,10 +4893,17 @@ msgstr "Trực tiếp"
 msgid "Online Service"
 msgstr "Dịch vụ trực tuyến"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "Nhanh"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "Chính xác"
@@ -4793,6 +4920,7 @@ msgstr "Lời bạn nói được chuyển thành văn bản trên máy tính n�
 msgid "Use the microphone for dictation"
 msgstr "Dùng micrô để đọc chính tả"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "Phím tắt"
@@ -4820,6 +4948,9 @@ msgstr "Văn bản xuất hiện trong khi bạn nói nếu máy tính đủ nha
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Kiểu máy"
 
@@ -4849,7 +4980,11 @@ msgstr "Giọng"
 msgid "Not Installed"
 msgstr "Chưa cài đặt"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "Mẫu"
 
@@ -4881,6 +5016,7 @@ msgstr "Thêm ngôn ngữ"
 msgid "Date and time"
 msgstr "Ngày và giờ"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "Đặt…"
@@ -4966,6 +5102,7 @@ msgstr "Độ F"
 msgid "Temperature"
 msgstr "Nhiệt độ"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "Hệ mét"
@@ -4990,6 +5127,7 @@ msgstr "Không tìm thấy máy in nào"
 msgid "Printing"
 msgstr "In ấn"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "Sẵn sàng"
@@ -5038,10 +5176,16 @@ msgstr "Mở Cài đặt hệ thống"
 msgid "VPN files"
 msgstr "Tệp VPN"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "Hiện đại"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5054,6 +5198,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Máy trạm"
@@ -5075,9 +5220,22 @@ msgstr "Khớp cài đặt với chủ đề…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "Nếu không đủ chỗ, các biểu tượng ở trên cùng sẽ bị ẩn trước"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "Thứ tự"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5324,6 +5482,7 @@ msgstr "Dải động cao"
 msgid "Dock Hiding"
 msgstr "Ẩn Dock"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "Thu nhỏ"
@@ -5396,6 +5555,7 @@ msgstr "Đơn vị đo"
 msgid "First Day of the Week"
 msgstr "Ngày đầu tuần"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Tab"
@@ -5524,6 +5684,7 @@ msgstr "Sửa văn bản"
 msgid "Keyboard Navigation"
 msgstr "Điều hướng bằng bàn phím"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5665,6 +5826,7 @@ msgstr "Chuyển bằng Shift"
 msgid "Chinese Punctuation"
 msgstr "Dấu câu tiếng Trung"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "Học"
@@ -5674,6 +5836,7 @@ msgstr "Học"
 msgid "Provider"
 msgstr "Nhà cung cấp"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5687,10 +5850,12 @@ msgstr "Mã PIN"
 msgid "4 to 16 digits"
 msgstr "4 đến 16 chữ số"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "Hình mở khóa"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Kém an toàn hơn mã PIN"
@@ -5763,6 +5928,7 @@ msgstr "Các nguồn trực tuyến có thể thấy địa chỉ IP của bạn
 msgid "Source"
 msgstr "Nguồn"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "Chủ đề"
@@ -5951,6 +6117,27 @@ msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Được phép nhận văn bản"
+
+#~ msgid "Power"
+#~ msgstr "Nguồn điện"
+
+#~ msgid "Sleep"
+#~ msgstr "Ngủ"
+
+#~ msgid "Start"
+#~ msgstr "Bắt đầu"
+
+#~ msgid "Join"
+#~ msgstr "Tham gia"
+
+#~ msgid "Tablet"
+#~ msgstr "Máy tính bảng"
+
+#~ msgid "Model"
+#~ msgstr "Kiểu máy"
+
+#~ msgid "Sample"
+#~ msgstr "Mẫu"
 
 #~ msgid "Image"
 #~ msgstr "Hình ảnh"

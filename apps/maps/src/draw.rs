@@ -65,6 +65,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("dark", tr_later!("Dark Map"), ""),
             ("buildings", tr_later!("Buildings"), ""),
             ("buildings-3d", "3D Buildings", ""),
+            // Translators: Names of places on the map
             ("labels", tr_later!("Labels"), ""),
             LINE,
             ("toolbar", tr_later!("Customize Toolbar…"), ""),
@@ -90,8 +91,10 @@ pub const MENUS: [(&str, &[Item]); 4] = [
 fn choices(name: &str) -> &'static [(&'static str, &'static str)] {
     match name {
         "style" => &[
-            ("standard", tr_later!("Standard")),
+            // Translators: The ordinary look of the map, next to “Quiet”
+            ("standard", tr_later!("map", "Standard")),
             ("quiet", trc_later!("map", "Quiet")),
+            // Translators: A style of the map
             ("classic", tr_later!("Classic")),
         ],
         "points" => &[
@@ -339,10 +342,12 @@ fn bar(maps: &Maps) -> Vec<Part> {
         ),
         icon_button("out", "sf:minus fd:zoom-out", tr!("Zoom Out"), false),
         icon_button("in", "sf:plus fd:zoom-in", tr!("Zoom In"), false),
+        // Translators: Adds this to the favorites, or removes it
         icon_button("favorite", star, tr!("Favorite"), maps.chosen.is_none()),
         icon_button(
             "directions",
             "sf:arrow.triangle.turn.up.right.diamond fd:route",
+            // Translators: How to get to a place, a route
             tr!("Directions"),
             false,
         ),
@@ -429,7 +434,12 @@ fn shelf(maps: &Maps) -> Part {
     let props = [
         val(
             "options",
-            format!("favorites={}\nrecent={}", tr!("Favorites"), tr!("Recent")),
+            // Translators: Places that someone has looked at lately
+            format!(
+                "favorites={}\nrecent={}",
+                tr!("Favorites"),
+                trc!("places", "Recent")
+            ),
         ),
         val("value", maps.shelf.name()),
         val("class", "w-full"),
@@ -472,6 +482,7 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
             }
             page.text("at", &spot.place.label(), "text-xs text-fg-faint w-full");
             page.view("side-buttons", "w-full flex-row flex-wrap gap-2", |page| {
+                // Translators: How to get to a place, a route
                 button("to", tr!("Directions"), "primary", page);
                 let label = match favorite {
                     Some(_) => tr!("Remove from Favorites"),
@@ -514,7 +525,7 @@ fn stop(maps: &Maps, i: usize, page: &mut Page) {
     let (count, id) = (maps.ends.len(), maps.end_ids[i]);
     let hint = match i {
         // Translators: Where a route starts, above a field for the place
-        0 => tr!("From"),
+        0 => trc!("route", "From"),
         i if i + 1 == count => trc!("route", "To"),
         _ => trc!("route", "Stop"),
     };
@@ -579,6 +590,7 @@ fn directions(maps: &Maps) -> Vec<Part> {
     let head = Part::new("view", "route-head", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
             let class = "flex-1 min-w-0 text-base font-semibold text-fg truncate";
+            // Translators: How to get to a place, a route
             page.text("route-title", tr!("Directions"), class);
             close(page);
         });

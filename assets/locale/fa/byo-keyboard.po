@@ -19,10 +19,12 @@ msgstr "نمایش صفحه‌کلید"
 msgid "On-Screen Keyboard"
 msgstr "صفحه‌کلید روی صفحه"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "برو"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "ویراستاری"
@@ -51,6 +53,7 @@ msgstr "برچسب"
 msgid "Don’t Suggest Again"
 msgstr "دیگر پیشنهاد نشود"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "تمام‌عرض"
@@ -63,10 +66,12 @@ msgstr "چپ‌دست"
 msgid "Right-Handed"
 msgstr "راست‌دست"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "دوبخشی"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "شناور"

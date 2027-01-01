@@ -22,6 +22,7 @@ msgstr "Perusahaan"
 msgid "Department"
 msgstr "Departemen"
 
+#. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
 msgstr "Pekerjaan"

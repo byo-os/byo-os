@@ -158,10 +158,12 @@ msgstr "새 창에서 열 폴더"
 msgid "Home folder"
 msgstr "홈 폴더"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "셸"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "새 탭에 적용됩니다"

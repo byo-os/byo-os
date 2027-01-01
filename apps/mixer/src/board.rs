@@ -91,6 +91,7 @@ fn cards(model: &Model, is_left: bool) -> Vec<Card> {
     };
     if is_left && needs_monitors(model) {
         let monitors = model.devices(true);
+        // Translators: What a loudspeaker plays, as a source of sound to record
         all.extend(monitors.map(|d| card(&d.id, &d.name, tr!("Monitor"), SPEAKER)));
     }
     all

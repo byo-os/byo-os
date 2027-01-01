@@ -15,6 +15,7 @@ msgstr "ब्रश"
 msgid "Calligraphy Pen"
 msgstr "कैलीग्राफ़ी पेन"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "मार्कर"
@@ -45,6 +46,7 @@ msgstr "चुने गए हिस्से तक क्रॉप करे�
 msgid "Move everything"
 msgstr "सब कुछ खिसकाएँ"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "अपारदर्शी"
@@ -53,6 +55,7 @@ msgstr "अपारदर्शी"
 msgid "Leave out Color 2"
 msgstr "रंग 2 छोड़ें"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "पारदर्शी"
@@ -141,6 +144,7 @@ msgstr "कैनवस का आकार"
 msgid "Resize Image"
 msgstr "इमेज का आकार बदलें"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "बदलें"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "फ़ाइल नहीं खोली जा सकी"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "उच्च"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "अधिकतम"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "ड्रॉइंग"
@@ -358,6 +372,7 @@ msgstr "पिक्सेल ग्रिड दिखाएँ"
 msgid "At 600% and above"
 msgstr "600% और उससे ऊपर"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "सेव करना"
@@ -366,6 +381,7 @@ msgstr "सेव करना"
 msgid "JPEG quality"
 msgstr "JPEG क्वालिटी"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "आउटलाइन"
@@ -374,6 +390,7 @@ msgstr "आउटलाइन"
 msgid "Filled with Outline"
 msgstr "आउटलाइन के साथ भरा हुआ"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "भरा हुआ"
@@ -390,6 +407,7 @@ msgstr "आयताकार चयन"
 msgid "Eraser"
 msgstr "इरेज़र"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "भरें"
@@ -438,10 +456,20 @@ msgstr "दीर्घवृत्त"
 msgid "Rounded Rectangle"
 msgstr "गोल कोनों वाला आयत"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "सटीक"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "मिलते-जुलते शब्द"
+
+#~ msgid "High"
+#~ msgstr "उच्च"
+
+#~ msgid "Similar"
+#~ msgstr "मिलते-जुलते शब्द"

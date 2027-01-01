@@ -6,6 +6,7 @@ msgstr ""
 "Language: es_419\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "Abrir archivos"
@@ -26,6 +27,7 @@ msgstr "Terminal"
 msgid "Can’t open the terminal"
 msgstr "No se puede abrir la terminal"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "Abrir apps"
@@ -66,6 +68,7 @@ msgstr "Trackpad"
 msgid "Can’t control this device"
 msgstr "No se puede controlar este dispositivo"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "Esta persona no podrá conectarse a tus dispositivos ni ver cuándo est�
 msgid "Block “{title}”?"
 msgstr "¿Bloquear a “{title}”?"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "Bloquear"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "Elige cómo volverás a entrar si pierdes todos tus dispositivos."
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "También recibirás un código por correo."
 
@@ -383,6 +393,7 @@ msgstr "Alguien confirma tu identidad"
 msgid "Trusted person"
 msgstr "Persona de confianza"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "Recuperación"
@@ -563,6 +574,7 @@ msgstr "No disponible sin un servidor"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "Si pierdes todos tus dispositivos, no podrás recuperar la cuenta."
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "Definir…"
@@ -638,10 +650,15 @@ msgstr "Ni siquiera quien consiga agregar un dispositivo a tu cuenta podrá cont
 msgid "Remote access"
 msgstr "Acceso remoto"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "Definida"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "Sin definir"
@@ -718,6 +735,7 @@ msgstr "Menores"
 msgid "For All My Devices"
 msgstr "Para todos mis dispositivos"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -797,6 +815,7 @@ msgstr "Solo en la misma red, sin servidor"
 msgid "Set Up for a Child…"
 msgstr "Configurar para un menor…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "Perdido"
@@ -930,6 +949,7 @@ msgstr "Comparte carpetas y calendarios, y pon límites a los menores."
 msgid "Add Member…"
 msgstr "Agregar miembro…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -985,6 +1005,7 @@ msgstr "Alguien"
 msgid "Decline"
 msgstr "Rechazar"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1015,6 +1036,8 @@ msgstr "Salir del grupo…"
 msgid "To leave, make someone else an organizer first."
 msgstr "Para salir, asigna primero el rol de organizador a otra persona."
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1028,6 +1051,7 @@ msgstr "El menor ve lo que decides."
 msgid "Update BYO/OS to allow this."
 msgstr "Actualiza BYO/OS para permitirlo."
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "Decisiones"
@@ -1213,6 +1237,7 @@ msgstr "Quiere conectarse"
 msgid "Needs help"
 msgstr "Necesita ayuda"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "Cuenta recuperada"
@@ -1221,6 +1246,7 @@ msgstr "Cuenta recuperada"
 msgid "New role"
 msgstr "Nuevo rol"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "Solicitud enviada"
@@ -1235,8 +1261,9 @@ msgid "Groups"
 msgstr "Grupos"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "Bloqueado"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1255,6 +1282,7 @@ msgstr "Nuevo grupo…"
 msgid "Add Person…"
 msgstr "Agregar persona…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "Finalizar"
@@ -1304,6 +1332,7 @@ msgstr "Confirmaste su identidad. Sus otros dispositivos todavía pueden rechaza
 msgid "They have chosen you to confirm that it’s them."
 msgstr "Te eligió para confirmar su identidad."
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "Ayudar…"
@@ -1325,6 +1354,10 @@ msgid "Unblock"
 msgstr "Desbloquear"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "Permisos personalizados"
 
@@ -1340,6 +1373,7 @@ msgstr "También carpetas compartidas e impresoras"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "Asegúrate de que estos son realmente sus dispositivos. Tienen que estar en el mismo lugar o en una llamada."
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1381,6 +1415,7 @@ msgstr "No se puede cambiar cuándo se pide la frase de contraseña"
 msgid "Can’t stop the session"
 msgstr "No se puede detener la sesión"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "Organizador"
@@ -1533,10 +1568,12 @@ msgstr "Algo que esta versión no conoce"
 msgid "Ask the first time"
 msgstr "Preguntar la primera vez"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "Solicitar"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "Uso diario"
@@ -1633,6 +1670,7 @@ msgstr "Actualizó una copia de una carpeta compartida"
 msgid "Use my printers"
 msgstr "Usar mis impresoras"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "Imprimió"
@@ -1828,6 +1866,7 @@ msgstr "Un adulto tiene que permitirlo primero."
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "Ya no podrás abrir lo que se comparte. Los demás seguirán entre tus contactos. Para volver, alguien tiene que invitarte."
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "Salir"
@@ -2153,6 +2192,7 @@ msgstr "Confirma solo si ambos muestran los mismos números:"
 msgid "Confirm on the other device."
 msgstr "Confirma en el otro dispositivo."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "Los números coinciden"
@@ -2169,6 +2209,7 @@ msgstr "Los perdí…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "Ingresa el código que se envió a tu dirección de correo electrónico. Si aún tienes otros dispositivos, tendrás que confirmar este en cada uno de ellos."
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "Código"
@@ -2483,6 +2524,7 @@ msgstr "No está en línea; se bloqueará en cuanto lo esté."
 msgid "Remove from Account…"
 msgstr "Quitar de la cuenta…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "Bloquear"
@@ -2731,6 +2773,7 @@ msgstr "También se pasan las personas, los grupos y las carpetas compartidas qu
 msgid "Don’t Move"
 msgstr "No pasar"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "Pasar"
@@ -2856,6 +2899,9 @@ msgid "Install App"
 msgstr "Instalar app"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bloquear pantalla"
 
@@ -2900,6 +2946,7 @@ msgstr "Como invitado"
 msgid "Online"
 msgstr "En línea"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "En reposo"
@@ -3124,6 +3171,12 @@ msgstr "El otro dispositivo no responde."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "El otro dispositivo tiene una versión distinta de BYO/OS. Actualiza los dos y vuelve a intentarlo."
+
+#~ msgid "Set"
+#~ msgstr "Definida"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Bloquear pantalla"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "En un dispositivo nuevo, abre Configuración y elige \"Configurar cuenta\" e \"Iniciar sesión…\"."

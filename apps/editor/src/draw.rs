@@ -7,7 +7,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::share;
-use byo_kit::{tr, tr_later, tr_now, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trn};
 
 use crate::doc::{self, Document, Kind, LISTED};
 use crate::settings::MONO;
@@ -246,6 +246,7 @@ fn recents(n: u64, label: &str, recent: &[String], page: &mut Page) {
 
 fn label_of(block: Block) -> &'static str {
     let found = BLOCKS.iter().find(|(.., b)| *b == block);
+    // Translators: The style of ordinary text, as opposed to headings
     tr_now!(found.map_or(tr_later!("Body"), |(_, label, _)| *label))
 }
 
@@ -436,7 +437,8 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
                     field(format!("with{n}"), &find.first.1, tr!("Replace with"));
                 page.put("text-field", &field_id, &props);
                 for (name, label) in [
-                    ("replace-one", tr!("Replace")),
+                    // Translators: Replaces the text that was found
+                    ("replace-one", trc!("text", "Replace")),
                     ("replace-all", tr!("Replace All")),
                 ] {
                     let mut props = vec![val("label", label), val("size", "sm")];
@@ -676,6 +678,7 @@ fn buttons(ask: &Ask, alert: Alert) -> Alert {
             .button("yes", tr!("Set Link"))
             .button("remove", tr!("Remove Link"))
             .cancel(),
+        // Translators: The button that goes to the line that was entered
         Ask::Line => alert.button("yes", tr!("Go")).cancel(),
         Ask::Error(..) => alert,
     }
@@ -733,6 +736,7 @@ fn question(tab: &Tab, ask: &Ask) -> (String, String) {
             tr!("Revert “{name}” to the saved version?", name),
             tr!("Changes you made since you last saved will be lost.").into(),
         ),
+        // Translators: A web address. The noun
         Ask::Link => text(tr!("Link"), tr!("Enter a web or email address.")),
         Ask::Line => {
             let count = tab.counts.lines;

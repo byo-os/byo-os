@@ -58,6 +58,7 @@ msgstr "เปลี่ยนเป็นข้อความธรรมดา
 msgid "Clear Menu"
 msgstr "ล้างเมนู"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -129,6 +130,12 @@ msgstr "ตรงตามตัวพิมพ์เล็กใหญ่"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "แทนที่ด้วย"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -205,6 +212,7 @@ msgstr "ตั้งค่าลิงก์"
 msgid "Remove Link"
 msgstr "เอาลิงก์ออก"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "ไป"
@@ -266,10 +274,12 @@ msgstr "ย้อนกลับ “{name}” เป็นเวอร์ชั�
 msgid "Changes you made since you last saved will be lost."
 msgstr "การเปลี่ยนแปลงที่คุณทำหลังจากบันทึกครั้งล่าสุดจะหายไป"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "ลิงก์"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "ป้อนที่อยู่เว็บหรือที่อยู่อีเมล"
@@ -315,6 +325,9 @@ msgid "Go to Line…"
 msgstr "ไปที่บรรทัด…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "รหัส"
 
@@ -431,6 +444,7 @@ msgstr "สัญลักษณ์"
 msgid "characters in an old encoding"
 msgstr "อักขระในการเข้ารหัสแบบเก่า"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "สี"
@@ -439,6 +453,7 @@ msgstr "สี"
 msgid "superscript and subscript"
 msgstr "ตัวยกและตัวห้อย"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "รูปภาพ"
@@ -451,6 +466,7 @@ msgstr "หัวกระดาษและท้ายกระดาษ"
 msgid "footnotes"
 msgstr "เชิงอรรถ"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "ความคิดเห็น"
@@ -475,10 +491,12 @@ msgstr "ทุกอย่างหลังจากขนาดสูงสุ
 msgid "list levels"
 msgstr "ระดับของรายการ"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "การจัดแนว"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "การเยื้อง"
@@ -495,6 +513,7 @@ msgstr "ข้อความธรรมดา"
 msgid "Wrap lines"
 msgstr "ตัดบรรทัดอัตโนมัติ"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "หน้าต่าง"
@@ -518,3 +537,6 @@ msgstr "รูปแบบการจบบรรทัดที่ปะปน
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "อักขระควบคุม"
+
+#~ msgid "Code"
+#~ msgstr "รหัส"

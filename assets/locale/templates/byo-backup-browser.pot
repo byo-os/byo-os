@@ -46,6 +46,7 @@ msgstr ""
 msgid "Show Files"
 msgstr ""
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr ""
@@ -129,6 +130,7 @@ msgstr ""
 msgid "Earlier versions"
 msgstr ""
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr ""
@@ -257,6 +259,7 @@ msgstr ""
 msgid "{free} of {total} available"
 msgstr ""
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr ""
 msgid "Backup Key"
 msgstr ""
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr ""
@@ -481,6 +485,13 @@ msgstr ""
 msgid "{name} ({size} available)"
 msgstr ""
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr ""
@@ -674,6 +685,7 @@ msgstr ""
 msgid "Size in GB"
 msgstr ""
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr ""
@@ -776,6 +788,7 @@ msgstr ""
 msgid "Upload speed"
 msgstr ""
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr ""

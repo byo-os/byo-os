@@ -26,6 +26,7 @@ const FAMILIES: [(&str, &[&str]); 5] = [
     // Only ours
     (tr_later!("Modern"), &[]),
     (
+        // Translators: A group of themes that look like Windows, named after the city
         tr_later!("Redmond"),
         &[
             "redmond-vintage",
@@ -48,6 +49,7 @@ const FAMILIES: [(&str, &[&str]); 5] = [
         &["mountain-view-classic", "mountain-view-studio", "paper"],
     ),
     (
+        // Translators: A group of themes that look like Unix workstations of the 1990s
         tr_later!("Workstations"),
         &["redwood-classic", "workstation-classic"],
     ),

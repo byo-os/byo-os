@@ -6,16 +6,19 @@ msgstr ""
 "Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
+#. The simple mode of the calculator, next to Scientific
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Basic"
 msgstr "أساسية"
 
+#. The calculator with functions such as sine and logarithm
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Scientific"
 msgstr "علمية"
 
+#. A mode of the calculator, with binary and hexadecimal numbers
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Programmer"
@@ -33,6 +36,7 @@ msgstr "لا يمكن القسمة على صفر"
 msgid "Not a real number"
 msgstr "ليس عددًا حقيقيًا"
 
+#. The result of a calculation such as 0 ÷ 0
 #: apps/calculator/src/decimal.rs
 msgid "Undefined"
 msgstr "غير معرّف"
@@ -70,10 +74,17 @@ msgctxt "menu"
 msgid "Memory"
 msgstr "الذاكرة"
 
+#. Shows the number in the memory of the calculator
 #: apps/calculator/src/draw.rs
 msgid "Recall"
 msgstr "استدعاء"
 
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr ""
+
+#. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs
 msgid "Subtract"
 msgstr "طرح"
@@ -111,6 +122,7 @@ msgstr "ثماني"
 msgid "Binary"
 msgstr "ثنائي"
 
+#. Whole numbers that can be negative; nothing to do with signatures
 #: apps/calculator/src/draw.rs
 msgid "Signed"
 msgstr "بإشارة"
@@ -128,6 +140,7 @@ msgstr "النمط"
 msgid "Can’t paste this here"
 msgstr "لا يمكن لصق هذا هنا"
 
+#. Puts the old result into the calculation
 #: apps/calculator/src/draw.rs
 #: apps/calculator/src/lib.rs
 msgid "Use"

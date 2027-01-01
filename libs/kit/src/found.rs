@@ -66,6 +66,7 @@ const HEADINGS: [(&str, &str); 11] = [
     ("file", tr_later!("Files")),
     ("setting", tr_later!("Settings")),
     ("contact", tr_later!("Contacts")),
+    // Translators: Events in a calendar
     ("event", tr_later!("Events")),
     ("reminder", tr_later!("Reminders")),
     ("mail", tr_later!("Mail")),

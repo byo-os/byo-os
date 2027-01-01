@@ -6,12 +6,13 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "मनचाहा"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "मूल"
 
@@ -154,6 +155,7 @@ msgstr "एल्बम"
 msgid "Video"
 msgstr "वीडियो"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "इंपोर्ट किए गए"
@@ -175,9 +177,9 @@ msgid "Lens"
 msgstr "लेंस"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "एक्सपोज़र"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -200,6 +202,7 @@ msgstr "स्थान"
 msgid "Folders"
 msgstr "फ़ोल्डर"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "एडजस्ट करें"
@@ -216,6 +219,7 @@ msgstr "क्रॉप करें"
 msgid "Tools"
 msgstr "टूल"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "बेहतर बनाएँ"
@@ -232,6 +236,7 @@ msgstr "सीधा करें"
 msgid "Aspect ratio"
 msgstr "आस्पेक्ट रेशियो"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "फ़्लिप करें"
@@ -304,6 +309,11 @@ msgstr "बिना शीर्षक एल्बम"
 msgid "Untitled Album {n}"
 msgstr "बिना शीर्षक एल्बम {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "एक्सपोज़र"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "कंट्रास्ट"
@@ -312,6 +322,7 @@ msgstr "कंट्रास्ट"
 msgid "Highlights"
 msgstr "हाइलाइट"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "शैडो"
@@ -324,26 +335,39 @@ msgstr "सैचुरेशन"
 msgid "Warmth"
 msgstr "गर्माहट"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "टिंट"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "मूल"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "चटकीला"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "गर्म"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "ठंडा"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "फ़ेड"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "ड्रामैटिक"
@@ -352,6 +376,7 @@ msgstr "ड्रामैटिक"
 msgid "Mono"
 msgstr "मोनो"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "नुआर"
@@ -360,11 +385,15 @@ msgstr "नुआर"
 msgid "Sepia"
 msgstr "सीपिया"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "पुस्तकालय"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "संपादित"
 
@@ -590,3 +619,9 @@ msgstr "1/{part} से॰"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} से॰"
+
+#~ msgid "Fade"
+#~ msgstr "फ़ेड"
+
+#~ msgid "Edited"
+#~ msgstr "संपादित"

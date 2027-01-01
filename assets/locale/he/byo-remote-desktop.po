@@ -75,6 +75,7 @@ msgstr "סיום ההפעלה…"
 msgid "Match Window Size"
 msgstr "התאמה לגודל החלון"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "צפייה בלבד"
@@ -289,10 +290,12 @@ msgstr "כשמחשב אחר מבקש את המסך הזה"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "רק אנשים שיכולים להתחבר למחשב הזה דרך SSH יכולים לשלוח בקשות"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "לשאול"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "דחייה"

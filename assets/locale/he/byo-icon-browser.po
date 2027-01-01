@@ -30,6 +30,7 @@ msgstr "חצים"
 msgid "Communication"
 msgstr "תקשורת"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "עריכה"
@@ -69,6 +70,13 @@ msgstr "אנשים"
 msgid "Text"
 msgstr "טקסט"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "תחבורה"
@@ -93,6 +101,7 @@ msgstr "צבע יחיד"
 msgid "Interface Elements"
 msgstr "רכיבי ממשק"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "פרצופים"
@@ -205,7 +214,11 @@ msgstr "לא נבחרה צלמית"
 msgid "Common sizes"
 msgstr "גדלים נפוצים"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "שימוש"
 
@@ -218,6 +231,9 @@ msgid "Equivalent icons"
 msgstr "צלמיות מקבילות"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "ייצוא"
 
@@ -344,6 +360,12 @@ msgstr "לא ניתן היה ליצור את התמונה"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "שירות הצלמיות לא סיפק תמונה."
+
+#~ msgid "Usage"
+#~ msgstr "שימוש"
+
+#~ msgid "Export"
+#~ msgstr "ייצוא"
 
 #~ msgid "Health"
 #~ msgstr "תקינות"

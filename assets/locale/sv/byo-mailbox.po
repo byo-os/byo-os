@@ -58,6 +58,7 @@ msgstr "Ångra skicka"
 msgid "The message couldn’t be sent"
 msgstr "Det gick inte att skicka meddelandet"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "Bifoga"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "Vidarebefordra"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "Läst"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "Flaggade"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "Sammanfatta"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "Arkivera"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "Skräppost"
 
@@ -175,6 +180,7 @@ msgstr "Helskärm"
 msgid "Folders"
 msgstr "Mappar"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "Flagga"
@@ -194,6 +200,10 @@ msgstr "Alla inkorgar"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "Inkorg"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Flaggade"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "inte säkert"
 msgid "Review…"
 msgstr "Granska …"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "låst"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "Lås upp"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "Till: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "Oläst"
 
@@ -404,6 +424,7 @@ msgstr "Punktlista"
 msgid "Numbered List"
 msgstr "Numrerad lista"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "Citat"
@@ -436,10 +457,12 @@ msgstr "Textstil"
 msgid "Lists"
 msgstr "Listor"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "Infoga"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "Till"
@@ -452,6 +475,7 @@ msgstr "Kopia"
 msgid "Bcc"
 msgstr "Hemlig kopia"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "Ämne"
@@ -460,6 +484,7 @@ msgstr "Ämne"
 msgid "Cc, Bcc"
 msgstr "Kopia, Hemlig kopia"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "Från"
@@ -618,6 +643,7 @@ msgstr "10 sekunder"
 msgid "30 seconds"
 msgstr "30 sekunder"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "Fråga"
@@ -634,6 +660,7 @@ msgstr "För servrar som inte meddelar nya mejl"
 msgid "Notifications for new mail"
 msgstr "Notiser för nya mejl"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "Läser"
@@ -650,6 +677,7 @@ msgstr "Läs in fjärrbilder"
 msgid "Senders can tell when you read their messages"
 msgstr "Avsändare kan se när du läser deras meddelanden"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "Skrivande"
@@ -666,6 +694,7 @@ msgstr "Ingen (endast på den här datorn)"
 msgid "Account"
 msgstr "Konto"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "Oförändrat"
@@ -766,7 +795,11 @@ msgstr "Certifikatet för {server} är inte betrott av den här datorn. Någon k
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "Du har litat på ett annat certifikat tidigare. Fortsätt inte om du inte vet att det har bytts ut."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "Signatur"
 
@@ -781,3 +814,12 @@ msgstr "Mejl från {address} raderas från den här datorn, inklusive ändringar
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Radera också det sparade lösenordet"
+
+#~ msgid "Junk"
+#~ msgstr "Skräppost"
+
+#~ msgid "Unread"
+#~ msgstr "Oläst"
+
+#~ msgid "Signature"
+#~ msgstr "Signatur"

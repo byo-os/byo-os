@@ -88,6 +88,7 @@ msgstr[1] "Questo rapporto è troppo lungo per GitHub. Accorcialo di circa {coun
 msgid "Nothing is sent until you confirm."
 msgstr "Nulla viene inviato finché non confermi."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Riapri"

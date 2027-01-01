@@ -57,6 +57,7 @@ msgstr ""
 msgid "The answer is empty"
 msgstr ""
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr ""
@@ -82,6 +83,7 @@ msgid "Summarize"
 msgstr ""
 
 #: services/assistant/src/prompts.rs
+msgctxt "button"
 msgid "Translate"
 msgstr ""
 

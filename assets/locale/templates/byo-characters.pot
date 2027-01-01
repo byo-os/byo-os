@@ -24,6 +24,7 @@ msgstr ""
 msgid "Travel and Places"
 msgstr ""
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr ""
@@ -36,6 +37,7 @@ msgstr ""
 msgid "Symbols and Signs"
 msgstr ""
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr ""
@@ -50,6 +52,7 @@ msgstr ""
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+msgctxt "characters"
 msgid "Currency"
 msgstr ""
 
@@ -74,6 +77,7 @@ msgstr ""
 msgid "Stars and Ornaments"
 msgstr ""
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr ""
@@ -126,6 +130,7 @@ msgstr ""
 msgid "Noncharacter"
 msgstr ""
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr ""
@@ -146,6 +151,7 @@ msgstr ""
 msgid "Modifier letter"
 msgstr ""
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr ""
@@ -178,6 +184,7 @@ msgstr ""
 msgid "Connector punctuation"
 msgstr ""
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr ""
@@ -210,7 +217,9 @@ msgstr ""
 msgid "Symbol"
 msgstr ""
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+msgctxt "characters"
 msgid "Space"
 msgstr ""
 
@@ -243,11 +252,26 @@ msgid "Yellow"
 msgstr ""
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr ""
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
+msgstr ""
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
 msgstr ""
 
 #: services/characters/src/view.rs

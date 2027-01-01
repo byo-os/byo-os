@@ -344,6 +344,7 @@ fn helper(app: &App, computer: &Computer) -> Option<Part> {
         step => step,
     };
     Some(Part::new("form-group", "helper", |id, page| {
+        // Translators: A small program that runs on the other computer
         form::card(id, tr!("Helper"), page, |page| {
             form::row("helper-row", label, note, page, |page| {
                 if !action.is_empty() {

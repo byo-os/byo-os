@@ -456,6 +456,7 @@ impl Mailer {
         let (flag, label) = match (get(props, "flag"), is_on) {
             (Some("seen"), true) => (SEEN, tr!("Mark as Read")),
             (Some("seen"), false) => (SEEN, tr!("Mark as Unread")),
+            // Translators: The verb: mark a message with a flag
             (Some("flagged"), true) => (FLAGGED, tr!("Flag")),
             (Some("flagged"), false) => (FLAGGED, tr!("Remove Flag")),
             _ => return Err(tr!("The flag must be “seen” or “flagged”.").into()),
@@ -474,9 +475,11 @@ impl Mailer {
         if let Some(role) = get(props, "role") {
             let role = Role::from_name(role).ok_or(tr!("The folder doesn’t exist."))?;
             let label = match role {
+                // Translators: The verb: moves messages to the archive
                 Role::Archive => tr!("Archive"),
                 Role::Junk => tr!("Move to Junk"),
                 Role::Trash => tr!("Delete"),
+                // Translators: What was done to messages and can be undone
                 _ => tr!("Move"),
             };
             return self.change(&ids, label, |live, key| {
@@ -487,6 +490,7 @@ impl Mailer {
         }
         let to = get(props, "to").and_then(split_folder);
         let (account, folder) = to.ok_or(tr!("The folder doesn’t exist."))?;
+        // Translators: What was done to messages and can be undone
         self.change(&ids, tr!("Move"), |live, key| {
             if live.mailbox.account.id != account {
                 return Err(tr!("Messages can’t be moved between accounts.").into());

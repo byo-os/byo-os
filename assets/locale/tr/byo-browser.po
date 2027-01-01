@@ -164,6 +164,7 @@ msgstr "Geri ve İleri"
 msgid "Remove Bookmark"
 msgstr "Yer İmini Çıkar"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "Yer İmi Ekle"
@@ -192,6 +193,7 @@ msgstr "{number}/{total}"
 msgid "Pages can’t be displayed"
 msgstr "Sayfalar görüntülenemiyor"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "Gizli"
@@ -343,6 +345,7 @@ msgstr "Ana sayfa"
 msgid "Match the desktop"
 msgstr "Masaüstüne uy"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "Standart"
@@ -374,6 +377,12 @@ msgstr "İndirilenleri kaydetme yeri"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "İndirilenler klasörü"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

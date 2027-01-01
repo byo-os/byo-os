@@ -59,6 +59,7 @@ msgstr "ไม่พบข้อผิดพลาด"
 msgid "The answer is empty"
 msgstr "คำตอบว่างเปล่า"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "พิสูจน์อักษร"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "สรุป"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "แปลภาษา"
 
@@ -203,3 +207,6 @@ msgstr "ส่งข้อความ"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "ใช้ {name} บนคอมพิวเตอร์เครื่องนี้"
+
+#~ msgid "Translate"
+#~ msgstr "แปลภาษา"

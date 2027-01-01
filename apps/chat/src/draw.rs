@@ -822,6 +822,7 @@ fn below(key: &str, message: &Message, look: &Look, page: &mut Page) {
     }
     let mut say = Vec::new();
     say.extend(look.is_last.then(|| look.time.clone()));
+    // Translators: Shown at a message that was changed after it was sent
     say.extend((message.edited && !message.gone).then(|| tr!("Edited").to_owned()));
     if look.is_last_own || has_failed {
         say.push(model::status(message, look.is_group));
@@ -1309,7 +1310,11 @@ fn shared_files(found: Option<&[Message]>, page: &mut Page) {
         .flat_map(|m| (0..).zip(&m.files).map(move |(n, f)| (n, &*m.id, f)));
     let files: Vec<(usize, &str, &File)> = files.take(100).collect();
     if files.is_empty() {
-        return page.text("files-none", tr!("None yet"), "text-sm text-fg-muted");
+        return page.text(
+            "files-none",
+            trc!("files", "None yet"),
+            "text-sm text-fg-muted",
+        );
     }
     page.view("files", class, |page| {
         for (n, message, file) in files {

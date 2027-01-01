@@ -58,8 +58,8 @@ mod unix {
     pub fn rights(info: &Metadata) -> Vec<Right> {
         let mode = info.permissions().mode();
         vec![
-            ("locked", tr_later!("Locked"), mode & 0o200 == 0),
-            ("runs", tr_later!("Executable"), mode & 0o100 != 0),
+            ("locked", tr_later!("file", "Locked"), mode & 0o200 == 0),
+            ("runs", tr_later!("state", "Executable"), mode & 0o100 != 0),
         ]
     }
 
@@ -209,7 +209,7 @@ mod windows {
     pub fn rights(info: &Metadata) -> Vec<Right> {
         vec![(
             "locked",
-            byo_kit::tr_later!("Locked"),
+            byo_kit::tr_later!("file", "Locked"),
             info.permissions().readonly(),
         )]
     }

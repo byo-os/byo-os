@@ -25,11 +25,15 @@ msgstr "Усі програми"
 msgid "Internet"
 msgstr "Інтернет"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "Офіс"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "Графіка"
 
@@ -37,6 +41,7 @@ msgstr "Графіка"
 msgid "Audio and Video"
 msgstr "Аудіо та відео"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "Розробка"
@@ -49,15 +54,20 @@ msgstr "Ігри"
 msgid "Education"
 msgstr "Навчання"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "Утиліти"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "Пришпилені"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "Домашня папка"
@@ -163,3 +173,9 @@ msgstr "Немає пришпилених програм"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "Згорнути"
+
+#~ msgid "Graphics"
+#~ msgstr "Графіка"
+
+#~ msgid "Pinned"
+#~ msgstr "Пришпилені"

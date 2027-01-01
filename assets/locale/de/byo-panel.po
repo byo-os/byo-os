@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "Stromsparen"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
-msgstr "Ausgeglichen"
+msgstr "Ausgewogen"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "Leistung"
 
@@ -121,14 +125,17 @@ msgstr "Menüs von {app}"
 msgid "Dark Mode"
 msgstr "Dunkelmodus"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "Lautlos"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "Drehen"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "Querformat"
@@ -137,10 +144,12 @@ msgstr "Querformat"
 msgid "Screenshot"
 msgstr "Bildschirmfoto"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "Aufnehmen"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "Sofort beenden …"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Bildschirm sperren"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app} (reagiert nicht)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done} von {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} von {total} {unit}"
 msgid "paused"
 msgstr "pausiert"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "wartet"
@@ -255,6 +273,7 @@ msgstr "Task-Manager öffnen"
 msgid "Now Playing"
 msgstr "Aktuelle Wiedergabe"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "Aufgaben"
@@ -263,6 +282,7 @@ msgstr "Aufgaben"
 msgid "Workspaces"
 msgstr "Arbeitsbereiche"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "Fenster"
@@ -319,3 +339,12 @@ msgstr "Neuer Arbeitsbereich"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Vollbild"
+
+#~ msgid "Balanced"
+#~ msgstr "Ausgeglichen"
+
+#~ msgid "Performance"
+#~ msgstr "Leistung"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Bildschirm sperren"

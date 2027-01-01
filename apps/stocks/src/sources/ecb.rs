@@ -311,6 +311,7 @@ impl Source for Ecb {
             price: last.value,
             before: before.map(|b| b.value),
             since: before.map_or(String::new(), |b| {
+                // Translators: How much the price has changed since {day}, such as “Wed, 23 Dec”
                 tr!("since {day}", day = crate::words::day(b.at))
             }),
             when: When::Rate(last.at),

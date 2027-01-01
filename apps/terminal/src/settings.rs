@@ -46,6 +46,7 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "shell",
                 "",
+                // Translators: The program that reads commands, such as bash
                 tr_later!("Shell"),
                 tr_later!("Applies to new tabs"),
                 Control::Field(tr_later!("Default")),

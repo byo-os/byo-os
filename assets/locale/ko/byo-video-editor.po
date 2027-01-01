@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "클립"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "자르기"
@@ -89,6 +90,7 @@ msgstr "재생"
 msgid "Play or Pause"
 msgstr "재생 또는 일시 정지"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "되감기"
@@ -125,11 +127,16 @@ msgstr "끝으로 이동"
 msgid "Show Details"
 msgstr "세부사항 보기"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "여유"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "원본"
 
@@ -185,6 +192,7 @@ msgstr "오디오만"
 msgid "The picture is black here."
 msgstr "이 부분에서는 화면이 검은색입니다."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "찾기…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "페이드 아웃"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "보통"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "형식"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "원본"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "해상도"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "원본"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "프레임률"
 msgid "Codec"
 msgstr "코덱"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "목표"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "품질"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "파일 크기"
@@ -679,6 +707,15 @@ msgstr "ffmpeg에서 보고한 오류: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg가 오류 메시지 없이 실패했습니다."
+
+#~ msgid "Free"
+#~ msgstr "여유"
+
+#~ msgid "Original"
+#~ msgstr "원본"
+
+#~ msgid "Normal"
+#~ msgstr "보통"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

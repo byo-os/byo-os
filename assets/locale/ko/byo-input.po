@@ -27,6 +27,7 @@ msgstr "반각 가타카나"
 msgid "Full-Width Latin"
 msgstr "전각 영문"
 
+#. The mode of an input method that types Latin letters
 #: services/input/src/japanese.rs
 msgid "Latin"
 msgstr "라틴 문자"

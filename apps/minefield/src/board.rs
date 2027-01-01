@@ -70,6 +70,7 @@ impl Level {
     pub fn label(self) -> &'static str {
         match self {
             Self::Beginner => tr!("Beginner"),
+            // Translators: How difficult a game is, between Beginner and Expert
             Self::Intermediate => tr!("Intermediate"),
             Self::Expert => tr!("Expert"),
             Self::Custom => tr!("Custom"),

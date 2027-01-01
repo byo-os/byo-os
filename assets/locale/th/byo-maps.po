@@ -69,6 +69,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "หากคุณยินยอม สถานที่ของเส้นทางครั้งต่อๆ ไปจะถูกส่งไปยังเซิร์ฟเวอร์นี้ด้วย คำขอแต่ละครั้งมีวิธีเดินทาง ชื่อของแอปนี้ และที่อยู่ IP ของคอมพิวเตอร์ ระบบจะไม่ส่งชื่อของสถานที่"
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "ขอเส้นทาง"
@@ -122,6 +127,7 @@ msgstr "แผนที่แบบมืด"
 msgid "Buildings"
 msgstr "อาคาร"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -152,8 +158,12 @@ msgstr "ขั้นตอนก่อนหน้า"
 msgid "Current Location"
 msgstr "ตำแหน่งปัจจุบัน"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "มาตรฐาน"
 
@@ -163,6 +173,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "เรียบง่าย"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -187,10 +198,12 @@ msgstr "แผนที่"
 msgid "Sidebar"
 msgstr "แถบด้านข้าง"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "รายการโปรด"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "เส้นทาง"
@@ -208,11 +221,19 @@ msgid "Places you searched for appear here"
 msgstr "สถานที่ที่คุณค้นหาจะปรากฏที่นี่"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "เอาออกจากรายการโปรด"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "จาก"
 
@@ -401,7 +422,11 @@ msgstr "ไมล์"
 msgid "Move the map"
 msgstr "เลื่อนแผนที่"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "ซูม"
 
@@ -481,6 +506,7 @@ msgstr "สนามบิน"
 msgid "Airfield"
 msgstr "ลานบิน"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "สถานี"
@@ -509,10 +535,12 @@ msgstr "ปราสาท"
 msgid "Monument"
 msgstr "อนุสาวรีย์"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "สถานที่ท่องเที่ยว"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "จุดชมวิว"
@@ -538,6 +566,9 @@ msgid "Tram stop"
 msgstr "ป้ายรถราง"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "ห้องสมุด"
 
@@ -589,6 +620,7 @@ msgstr "ร้านอาหาร"
 msgid "Café"
 msgstr "คาเฟ่"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "บาร์"
@@ -597,6 +629,7 @@ msgstr "บาร์"
 msgid "Groceries"
 msgstr "ของชำ"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "ร้านค้า"
@@ -605,6 +638,7 @@ msgstr "ร้านค้า"
 msgid "Post office"
 msgstr "ที่ทำการไปรษณีย์"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "ธนาคาร"
@@ -613,6 +647,7 @@ msgstr "ธนาคาร"
 msgid "Gas station"
 msgstr "ปั๊มน้ำมัน"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "ที่จอดรถ"
@@ -621,18 +656,22 @@ msgstr "ที่จอดรถ"
 msgid "Sports"
 msgstr "กีฬา"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "ว่ายน้ำ"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "สนามเด็กเล่น"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "ขับรถ"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "ปั่นจักรยาน"
@@ -923,6 +962,18 @@ msgstr "เซิร์ฟเวอร์ไม่ว่าง ลองอี�
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "เซิร์ฟเวอร์แจ้งข้อผิดพลาด ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "มาตรฐาน"
+
+#~ msgid "From"
+#~ msgstr "จาก"
+
+#~ msgid "Zoom"
+#~ msgstr "ซูม"
+
+#~ msgid "Library"
+#~ msgstr "ห้องสมุด"
 
 #~ msgid "Quiet"
 #~ msgstr "เรียบง่าย"

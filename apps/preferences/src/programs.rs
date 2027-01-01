@@ -84,6 +84,7 @@ const BADGES: PerApp = PerApp {
     name: "badge",
     all: "apps-badges",
     without: "apps-without-badge",
+    // Translators: The small numbers at the icons of apps
     title: tr_later!("Badges"),
     label: tr_later!("Show badges on app icons"),
     note: tr_later!("Such as the number of unread messages, also when the app is closed"),

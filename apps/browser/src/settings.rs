@@ -13,6 +13,7 @@ const STARTS: Control = Control::Select(&[
 
 const LOOKS: Control = Control::Select(&[
     ("theme", tr_later!("Match the desktop")),
+    // Translators: The ordinary look of the browser, next to “Match the desktop”
     ("plain", tr_later!("Standard")),
 ]);
 
@@ -76,7 +77,8 @@ pub static CARDS: [Card; 3] = [
         ],
     },
     Card {
-        title: tr_later!("Search"),
+        // Translators: A heading above settings for searching the web
+        title: tr_later!("noun", "Search"),
         settings: &[
             setting(
                 "search",

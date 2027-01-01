@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::matching::{self, DOCK_LOOK, DOCK_SIDE, LAUNCHER_LOOK};
 use crate::parts::{card, mark, picture, row, select, switch, wide_row};
@@ -120,8 +120,9 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
         row("bar-menus-r", tr!("App menus"), "", page, |page| {
             let options = &options(&[
                 ("global", tr!("Top of screen")),
+                // Translators: Where the menu bar of apps is
                 ("window", tr!("In windows")),
-                ("vertical", tr!("Floating")),
+                ("vertical", trc!("menu", "Floating")),
             ]);
             select("bar-menus", options, effective("menu-bar"), page);
         });
@@ -211,6 +212,7 @@ fn draw_launcher(style: &str, settings: &Settings, page: &mut Page) {
             switch("opt-launcher-on-desktop", is_on, page);
         });
         row("launcher-reset-r", tr!("Pinned apps"), "", page, |page| {
+            // Translators: A button that goes back to the defaults
             let mut props = vec![val("label", tr!("Reset")), val("size", "sm")];
             let is_usual = settings.get("launcher-pinned").is_empty();
             flag_if(&mut props, "disabled", is_usual);

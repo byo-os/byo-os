@@ -42,10 +42,12 @@ msgstr "העברת הפריט לכאן"
 msgid "Icons"
 msgstr "צלמיות"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "עץ"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "עמודות"
@@ -58,6 +60,7 @@ msgstr "הגדלת הצלמיות"
 msgid "Decrease Icon Size"
 msgstr "הקטנת הצלמיות"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "ערימות"
@@ -71,6 +74,7 @@ msgstr "הצגת קבצים מוסתרים"
 msgid "Up"
 msgstr "למעלה"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "תיקיית הבית"
@@ -132,6 +136,7 @@ msgstr "לא ניתן לפתוח את הקובץ"
 msgid "{path} or {other}"
 msgstr "{path} או {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "קדימה"

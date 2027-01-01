@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "Terjemahan"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "Terjemahkan"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "Tukar Bahasa"
 msgid "Copy Translation"
 msgstr "Salin Terjemahan"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "Favorit"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "Pengaturan Alat Penulisan…"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Terjemahkan"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "Terjemahan"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "Terjemahan"
 msgid "Stop Speaking"
 msgstr "Berhenti Berbicara"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "Ucapkan"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "Semua file"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "Dasar-dasar"
 
@@ -317,3 +333,6 @@ msgstr "Tas saya dicuri."
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "Tolong panggil polisi."
+
+#~ msgid "Basics"
+#~ msgstr "Dasar-dasar"

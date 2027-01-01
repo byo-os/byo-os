@@ -144,6 +144,7 @@ fn purpose(kind: &str) -> Option<(&'static str, bool)> {
             (tr!("Windows Recovery Partition"), true)
         }
         "bc13c2ff-59e6-4262-a352-b275fd6f7172" => (tr!("Boot Loader Partition"), true),
+        // Translators: Space on a disk that is used when memory is full
         "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f" | "0x82" => (tr!("Swap"), false),
         _ => return None,
     })

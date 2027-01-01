@@ -103,6 +103,7 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
         });
     });
     let note = tr!("Drop something on the shelf to hold it there, and drag it on later");
+    // Translators: A small panel that holds files while they are dragged from one place to another
     card_with_note("shelf", tr!("Shelf"), note, page, |page| {
         let note = tr!("At the edge, or when you shake what you’re dragging");
         row("shelf-show-r", tr!("Show the shelf"), note, page, |page| {

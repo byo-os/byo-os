@@ -36,6 +36,7 @@ impl Kind {
     pub fn label(self) -> &'static str {
         match self {
             Self::PublicDomain => tr!("Public domain"),
+            // Translators: A kind of software licenses that allow almost everything
             Self::Permissive => tr!("Permissive"),
             Self::Weak => tr!("Weak copyleft"),
             Self::Copyleft => tr!("Strong copyleft"),

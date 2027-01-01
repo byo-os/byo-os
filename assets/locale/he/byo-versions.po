@@ -82,6 +82,7 @@ msgstr "כל הפריטים בתיקייה הזו חדשים."
 msgid "Changes since the last commit"
 msgstr "שינויים מאז הקומיט האחרון"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "שינויים"
@@ -145,6 +146,7 @@ msgstr "התיקייה כבר לא קיימת."
 msgid "The file can’t be saved: {error}"
 msgstr "לא ניתן לשמור את הקובץ: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "תאריך שינוי"
@@ -153,15 +155,22 @@ msgstr "תאריך שינוי"
 msgid "Not tracked"
 msgstr "לא במעקב"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "השם השתנה"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "נמחקו"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "נוסף"
 
@@ -213,6 +222,7 @@ msgstr "הגרסה של {author} ({day}) תחליף את הגרסה הנוכחי
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "הגרסה של {author} ({day}) תחליף את הגרסה הנוכחית, שתישאר בהיסטוריית הגרסאות."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "שוחזר"
@@ -220,3 +230,9 @@ msgstr "שוחזר"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "נשמר בשם ״{name}״"
+
+#~ msgid "Deleted"
+#~ msgstr "נמחקו"
+
+#~ msgid "Added"
+#~ msgstr "נוסף"

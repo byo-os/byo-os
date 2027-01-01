@@ -140,7 +140,11 @@ impl Reader<'_> {
     fn call(&mut self, name: &str, group: &Group) {
         let line = group.span_open().start().line;
         let inside: Vec<TokenTree> = group.stream().into_iter().collect();
+        // `tr_later!("noun", "Archive")`
+        let has_context = name.starts_with("trc")
+            || name == "tr_later" && inside.get(2).and_then(string).is_some();
         let texts = match name {
+            "tr_later" if has_context => 2,
             "tr" | "tr_later" => 1,
             "trc" | "trc_later" | "trn" => 2,
             _ if INTERNAL.contains(&name) => return,
@@ -165,7 +169,7 @@ impl Reader<'_> {
         self.walk(rest.collect());
         let mut read = read.into_iter();
         let mut next = || read.next().unwrap_or_default();
-        let context = name.starts_with("trc").then(&mut next);
+        let context = has_context.then(&mut next);
         let id = next();
         let plural = (name == "trn").then(next);
         if !crate::checks::is_valid("en", &id) {
@@ -351,7 +355,7 @@ fn draw() {
     x.expect("There is one");
     val("org.Example", "Content-Type");
 }
-const ALL: [&str; 1] = [tr_later!("Later")];
+const ALL: [&str; 2] = [tr_later!("Later"), tr_later!("noun", "Archive")];
 #[cfg(test)]
 mod tests {
     const A: &str = "In A Test";
@@ -372,7 +376,8 @@ fn more() { tr!(name); }
                 "{count} a",
                 "Open",
                 "two lines",
-                "Later"
+                "Later",
+                "Archive"
             ]
         );
         let first = &found.entries[0];
@@ -381,6 +386,8 @@ fn more() { tr!(name); }
         assert!(found.entries[3].comments.is_empty());
         assert_eq!(found.entries[3].plural.as_deref(), Some("{count} b"));
         assert_eq!(found.entries[4].context.as_deref(), Some("verb"));
+        assert_eq!(found.entries[6].context, None);
+        assert_eq!(found.entries[7].context.as_deref(), Some("noun"));
         assert_eq!(found.mistakes.len(), 1, "{:?}", found.mistakes);
     }
 

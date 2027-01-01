@@ -86,9 +86,16 @@ msgid "Server"
 msgstr "服务器"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "单板计算机"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -100,6 +107,7 @@ msgstr "型号"
 msgid "Processor"
 msgstr "处理器"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -135,6 +143,7 @@ msgstr "操作系统"
 msgid "Kernel"
 msgstr "内核"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -167,6 +176,7 @@ msgstr "处理器"
 msgid "Cores"
 msgstr "核心数"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -180,15 +190,18 @@ msgstr "最高频率"
 msgid "Minimum frequency"
 msgstr "最低频率"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "调频策略"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "功能特性"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -215,12 +228,16 @@ msgstr "已缓存的文件"
 msgid "Waiting to be written"
 msgstr "等待写入"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "共享"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "已安装"
 
@@ -238,6 +255,7 @@ msgstr "速度"
 msgid "Part number"
 msgstr "部件号"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -247,16 +265,18 @@ msgstr "驱动程序"
 msgid "Driver version"
 msgstr "驱动程序版本"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "使用中"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "已使用的内存"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "总线"
@@ -282,6 +302,8 @@ msgstr "{size} 英寸（{width} × {height} 厘米）"
 msgid "Native resolution"
 msgstr "原生分辨率"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -349,6 +371,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "以太网"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "网桥"
@@ -376,6 +399,7 @@ msgstr "地址"
 msgid "Router"
 msgstr "路由器"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "信号"
@@ -414,6 +438,7 @@ msgstr "DNS 服务器"
 msgid "Adapter {name}"
 msgstr "适配器 {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "接口"
@@ -427,6 +452,7 @@ msgstr "芯片"
 msgid "Unknown device"
 msgstr "未知设备"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -436,6 +462,7 @@ msgstr "电源"
 msgid "USB version"
 msgstr "USB 版本"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "端口"
@@ -445,6 +472,9 @@ msgid "Card manufacturer"
 msgstr "显卡制造商"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "链接"
 
@@ -465,10 +495,12 @@ msgstr "游戏控制器"
 msgid "Mouse"
 msgstr "鼠标"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "按钮"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -519,12 +551,14 @@ msgstr "已充满"
 msgid "Battery ({name})"
 msgstr "电池（{name}）"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "电量"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -543,6 +577,7 @@ msgstr "循环计数"
 msgid "Voltage"
 msgstr "电压"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "技术"
@@ -581,6 +616,7 @@ msgstr "温度"
 msgid "Kernel build"
 msgstr "内核构建"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "软件包"
@@ -611,6 +647,7 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} 字节"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "活动"
@@ -631,6 +668,13 @@ msgstr "核心 {number}"
 msgid "Usage"
 msgstr "使用情况"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "可用"
@@ -643,10 +687,12 @@ msgstr "已使用的交换空间"
 msgid "Removable, read-only"
 msgstr "可移除，只读"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "可移除"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "只读"
@@ -688,6 +734,7 @@ msgstr "能效"
 msgid "Level {number}"
 msgstr "级别 {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "频率"
@@ -705,10 +752,12 @@ msgstr "L1 指令"
 msgid "L1 data"
 msgstr "L1 数据"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "模块"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -722,6 +771,7 @@ msgstr "开，主显示器"
 msgid "Resolution"
 msgstr "分辨率"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -745,6 +795,7 @@ msgstr "外置"
 msgid "Location"
 msgstr "位置"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "信道"
@@ -757,6 +808,7 @@ msgstr "信号与噪声"
 msgid "Security"
 msgstr "安全性"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "适配器"
@@ -781,11 +833,14 @@ msgstr "充电盒 {percent}"
 msgid "Output and input"
 msgstr "输出与输入"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "输出"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -807,6 +862,7 @@ msgstr "输入声道"
 msgid "Sample rate"
 msgstr "采样率"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "插槽"
@@ -827,6 +883,7 @@ msgstr "鼠标或触控板"
 msgid "Touch or pen"
 msgstr "触摸或笔"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "状况"
@@ -968,6 +1025,11 @@ msgstr "缩放比例"
 msgid "Muted"
 msgstr "已静音"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "使用中"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "音量"
@@ -1035,9 +1097,16 @@ msgstr "桌面组件"
 msgid "Not responding"
 msgstr "无响应"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "正在运行"
+
+#~ msgid "Installed"
+#~ msgstr "已安装"
+
+#~ msgid "Link"
+#~ msgstr "链接"
 
 #~ msgid "Received"
 #~ msgstr "已接收"

@@ -58,6 +58,7 @@ msgstr "5分後に再通知"
 msgid "Reminder"
 msgstr "リマインダー"
 
+#. The verb, on a button: mark a reminder as completed
 #: services/calendar/src/lib.rs
 msgid "Complete"
 msgstr "完了にする"

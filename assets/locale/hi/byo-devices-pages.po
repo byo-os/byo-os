@@ -6,6 +6,7 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "फ़ाइलें खोलें"
@@ -26,6 +27,7 @@ msgstr "टर्मिनल"
 msgid "Can’t open the terminal"
 msgstr "टर्मिनल नहीं खोला जा सकता"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "ऐप खोलें"
@@ -66,6 +68,7 @@ msgstr "ट्रैकपैड"
 msgid "Can’t control this device"
 msgstr "यह डिवाइस नियंत्रित नहीं किया जा सकता"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "यह व्यक्ति आपके डिवाइस से क�
 msgid "Block “{title}”?"
 msgstr "“{title}” को ब्लॉक करें?"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "ब्लॉक करें"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "चुनें कि अगर आपके सभी डिवाइस खो जाएँ, तो आप खाते में वापस कैसे आएँगे।"
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "आपको ईमेल से एक कोड भी मिलेगा।"
 
@@ -383,6 +393,7 @@ msgstr "कोई पुष्टि करता है कि यह आप �
 msgid "Trusted person"
 msgstr "भरोसेमंद व्यक्ति"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "रिकवरी"
@@ -563,6 +574,7 @@ msgstr "सर्वर के बिना उपलब्ध नहीं"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "अगर आपके सभी डिवाइस खो जाते हैं, तो आप अपना खाता रिकवर नहीं कर सकेंगे।"
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "सेट करें…"
@@ -638,10 +650,15 @@ msgstr "अगर कोई आपके खाते में अपना ड
 msgid "Remote access"
 msgstr "रिमोट ऐक्सेस"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "सेट है"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "सेट नहीं है"
@@ -718,6 +735,7 @@ msgstr "बच्चे"
 msgid "For All My Devices"
 msgstr "मेरे सभी डिवाइस के लिए"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -797,6 +815,7 @@ msgstr "सिर्फ़ उसी नेटवर्क में, बिन�
 msgid "Set Up for a Child…"
 msgstr "बच्चे के लिए सेटअप करें…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "खोया हुआ"
@@ -930,6 +949,7 @@ msgstr "फ़ोल्डर और कैलेंडर शेयर कर�
 msgid "Add Member…"
 msgstr "सदस्य जोड़ें…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -985,6 +1005,7 @@ msgstr "कोई"
 msgid "Decline"
 msgstr "अस्वीकार करें"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1015,6 +1036,8 @@ msgstr "समूह छोड़ें…"
 msgid "To leave, make someone else an organizer first."
 msgstr "छोड़ने के लिए पहले किसी और को आयोजक बनाएँ।"
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1028,6 +1051,7 @@ msgstr "आप जो तय करते हैं, वह बच्चे क�
 msgid "Update BYO/OS to allow this."
 msgstr "इसकी अनुमति देने के लिए BYO/OS अपडेट करें।"
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "तय किया गया"
@@ -1213,6 +1237,7 @@ msgstr "कनेक्ट करने का अनुरोध"
 msgid "Needs help"
 msgstr "सहायता चाहिए"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "रिकवर किया गया"
@@ -1221,6 +1246,7 @@ msgstr "रिकवर किया गया"
 msgid "New role"
 msgstr "नई भूमिका"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "पूछा गया"
@@ -1235,8 +1261,9 @@ msgid "Groups"
 msgstr "समूह"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "ब्लॉक किया गया"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1255,6 +1282,7 @@ msgstr "नया समूह…"
 msgid "Add Person…"
 msgstr "व्यक्ति जोड़ें…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "समाप्त करें"
@@ -1304,6 +1332,7 @@ msgstr "आपने पुष्टि की है कि यह वही �
 msgid "They have chosen you to confirm that it’s them."
 msgstr "उन्होंने आपको यह पुष्टि करने के लिए चुना है कि यह वही हैं।"
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "सहायता करें…"
@@ -1325,6 +1354,10 @@ msgid "Unblock"
 msgstr "अनब्लॉक करें"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "ब्लॉक किया गया"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "कस्टम अनुमतियाँ"
 
@@ -1340,6 +1373,7 @@ msgstr "शेयर किए गए फ़ोल्डर और प्रि�
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "पक्का करें कि ये सच में उन्हीं के डिवाइस हैं। आप दोनों को साथ में या कॉल पर होना होगा।"
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1381,6 +1415,7 @@ msgstr "यह नहीं बदला जा सकता कि पासफ
 msgid "Can’t stop the session"
 msgstr "सत्र नहीं रोका जा सकता"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "आयोजक"
@@ -1533,10 +1568,12 @@ msgstr "कुछ ऐसा जिसे यह संस्करण नही�
 msgid "Ask the first time"
 msgstr "पहली बार पूछें"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "पूछें"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "रोज़मर्रा"
@@ -1633,6 +1670,7 @@ msgstr "शेयर किए गए फ़ोल्डर की कॉपी 
 msgid "Use my printers"
 msgstr "मेरे प्रिंटर का उपयोग करना"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "प्रिंट किया"
@@ -1828,6 +1866,7 @@ msgstr "पहले किसी वयस्क को इसकी अनु�
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "आप अब इसकी शेयर की गई चीज़ें नहीं खोल सकेंगे। दूसरे आपके संपर्क बने रहेंगे। वापस आने के लिए किसी को आपको आमंत्रित करना होगा।"
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "छोड़ें"
@@ -2153,6 +2192,7 @@ msgstr "सिर्फ़ तभी पुष्टि करें जब द�
 msgid "Confirm on the other device."
 msgstr "दूसरे डिवाइस पर पुष्टि करें।"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "संख्याएँ एक जैसी हैं"
@@ -2169,6 +2209,7 @@ msgstr "वे खो गए हैं…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "आपके ईमेल पते पर भेजा गया कोड डालें। अगर आपके पास अब भी दूसरे डिवाइस हैं, तो आपको उनमें से हर एक पर इसकी पुष्टि करनी होगी।"
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "कोड"
@@ -2483,6 +2524,7 @@ msgstr "यह ऑनलाइन नहीं है, और ऑनलाइन
 msgid "Remove from Account…"
 msgstr "खाते से हटाएँ…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "लॉक करें"
@@ -2731,6 +2773,7 @@ msgstr "यहाँ के लोग, समूह और शेयर कि�
 msgid "Don’t Move"
 msgstr "न ले जाएँ"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "ले जाएँ"
@@ -2856,6 +2899,9 @@ msgid "Install App"
 msgstr "ऐप इंस्टॉल करें"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "स्क्रीन लॉक करें"
 
@@ -2900,6 +2946,7 @@ msgstr "मेहमान के रूप में"
 msgid "Online"
 msgstr "ऑनलाइन"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "स्लीप में"
@@ -3124,6 +3171,12 @@ msgstr "दूसरा डिवाइस जवाब नहीं दे र�
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "दूसरे डिवाइस पर BYO/OS का संस्करण अलग है। दोनों अपडेट करें, फिर दोबारा कोशिश करें।"
+
+#~ msgid "Set"
+#~ msgstr "सेट है"
+
+#~ msgid "Lock Screen"
+#~ msgstr "स्क्रीन लॉक करें"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "नए डिवाइस पर सेटिंग्ज़ खोलें, और “खाता सेटअप करें” और “साइन इन करें…” चुनें।"

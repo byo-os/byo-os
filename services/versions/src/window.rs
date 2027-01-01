@@ -330,6 +330,7 @@ impl Window {
         };
         jobs.push(Box::new(move |run| {
             let done = restore(run, &loaded, &version);
+            // Translators: The file is as it was in an older version
             Done::Restored(done.map(|()| tr!("Restored").to_owned()))
         }));
     }

@@ -30,10 +30,12 @@ msgstr "錄製所選部分"
 msgid "Manage Components…"
 msgstr "管理元件…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "錄製"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "擷取"
@@ -54,7 +56,11 @@ msgstr "剪貼簿"
 msgid "Other Folder…"
 msgstr "其他資料夾…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "計時器"
 
@@ -297,3 +303,6 @@ msgstr "無法使用聲音，因為 PipeWire 未執行"
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire 無法開始錄製：{error}"
+
+#~ msgid "Timer"
+#~ msgstr "計時器"

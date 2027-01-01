@@ -6,6 +6,7 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
+#. What a loudspeaker plays, as a source of sound to record
 #: apps/mixer/src/board.rs
 msgid "Monitor"
 msgstr "האזנה"
@@ -28,6 +29,7 @@ msgstr "הנמכת עוצמת השמע"
 msgid "Mixer"
 msgstr "מיקסר"
 
+#. Where people connect apps and devices with cables, as in an old telephone exchange
 #: apps/mixer/src/draw.rs
 #: apps/mixer/src/main.rs
 msgid "Switchboard"
@@ -74,10 +76,12 @@ msgstr "ביטול ההשתקה"
 msgid "Volume"
 msgstr "עוצמת השמע"
 
+#. For sound, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Output"
 msgstr "פלט"
 
+#. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
 msgstr "קלט"
@@ -117,17 +121,32 @@ msgstr[0] "זרם אחד"
 msgstr[1] "שני זרמים"
 msgstr[2] "{count} זרמים"
 
+#. Where sound comes from: apps and microphones
 #: apps/mixer/src/draw.rs
 msgid "Sources"
 msgstr "מקורות"
 
+#. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
 msgstr "יעדים"
 
 #: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+#, fuzzy
+#| msgid "Mono"
+msgctxt "sound"
 msgid "Mono"
 msgstr "מונוכרום"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr ""
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"
@@ -164,3 +183,6 @@ msgstr "הצגת עוצמת הקלט"
 #: apps/mixer/src/settings.rs
 msgid "Turns on the microphone while Audio Mixer is open"
 msgstr "מפעיל את המיקרופון כל עוד ״מיקסר שמע״ פתוח"
+
+#~ msgid "Mono"
+#~ msgstr "מונוכרום"

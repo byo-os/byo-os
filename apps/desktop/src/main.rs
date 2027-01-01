@@ -89,6 +89,7 @@ const MENUS: [(&str, &[Item]); 3] = [
         trc_later!("menu", "View"),
         &[
             ("sort", tr_later!("Sort By"), ""),
+            // Translators: Shows files of the same kind as one pile
             ("stacks", tr_later!("Stacks"), ""),
             ("", "", ""),
             ("larger", tr_later!("Increase Icon Size"), "Ctrl++"),
@@ -101,6 +102,7 @@ const MENUS: [(&str, &[Item]); 3] = [
 ];
 
 const SORTS: [(&str, &str); 5] = [
+    // Translators: Files are sorted by hand
     ("by-hand", tr_later!("Manual")),
     ("by-name", tr_later!("Name")),
     ("by-size", tr_later!("Size")),
@@ -491,6 +493,7 @@ impl Desktop {
                 for (i, path) in self.places.iter().enumerate() {
                     let name = path.file_name().map(|n| n.to_string_lossy());
                     let label = match i {
+                        // Translators: The folder with all files of a person
                         0 => tr!("Home").into(),
                         _ => name.unwrap_or(tr!("Computer").into()),
                     };

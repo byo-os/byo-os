@@ -87,6 +87,7 @@ msgstr[0] "รายงานนี้ยาวเกินไปสำหรั
 msgid "Nothing is sent until you confirm."
 msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยืนยัน"
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "เปิดใหม่"

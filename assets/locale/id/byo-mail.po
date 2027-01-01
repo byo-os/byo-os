@@ -50,6 +50,7 @@ msgstr "Beberapa data akun tidak dapat dihapus: {error}"
 msgid "Forwarded message"
 msgstr "Pesan yang diteruskan"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "Dari"
@@ -58,6 +59,7 @@ msgstr "Dari"
 msgid "Subject"
 msgstr "Subjek"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Kepada"
@@ -196,6 +198,7 @@ msgstr "Tandai sebagai Dibaca"
 msgid "Mark as Unread"
 msgstr "Tandai sebagai Belum Dibaca"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Beri Bendera"
@@ -208,6 +211,7 @@ msgstr "Hapus Bendera"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Penanda harus “seen” atau “flagged”."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Arsipkan"
 msgid "Move to Junk"
 msgstr "Pindahkan ke Sampah"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Pindahkan"
@@ -411,6 +416,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Arsip"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "Sampah"

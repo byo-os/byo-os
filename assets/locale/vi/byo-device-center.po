@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Device"
 msgstr "Thiết bị"
 
+#. The verb: shows the files of another device
 #: apps/devices/src/draw.rs
 msgid "Open Files"
 msgstr "Mở tệp"
@@ -27,6 +28,7 @@ msgstr "Mở tệp"
 msgid "Open Terminal"
 msgstr "Mở Terminal"
 
+#. The verb: shows the apps of another device
 #: apps/devices/src/draw.rs
 msgid "Open Apps"
 msgstr "Mở ứng dụng"
@@ -39,6 +41,7 @@ msgstr "Hiển thị màn hình"
 msgid "Use as Trackpad and Keyboard"
 msgstr "Dùng làm bàn di chuột và bàn phím"
 
+#. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
 msgstr "Đổ chuông"
@@ -55,10 +58,12 @@ msgstr "Toàn màn hình"
 msgid "This Device"
 msgstr "Thiết bị này"
 
+#. The state of a device
 #: apps/devices/src/draw.rs
 msgid "Not confirmed"
 msgstr "Chưa xác nhận"
 
+#. The state of a device that its owner can’t find
 #: apps/devices/src/draw.rs
 msgid "Lost"
 msgstr "Thất lạc"

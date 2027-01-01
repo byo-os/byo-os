@@ -43,6 +43,7 @@ msgstr "सिंबल को ऊपर ले जाएँ"
 msgid "Move Symbol Down"
 msgstr "सिंबल को नीचे ले जाएँ"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "नाम या सिंबल"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "नतीजे"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "जोड़ा गया"
@@ -198,6 +205,7 @@ msgstr "1व॰"
 msgid "5Y"
 msgstr "5व॰"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "वॉचलिस्ट"
@@ -429,6 +437,7 @@ msgstr "क्रिप्टो की क़ीमतें ऑनलाइन
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "अगर आप सहमत होते हैं, तो “स्टॉक” ऐप खोलने या उपयोग करने पर इस सर्वर से क़ीमतें माँगी जाती हैं, ज़्यादा से ज़्यादा हर कुछ मिनट में। अनुरोधों में इस ऐप का नाम और आपकी चुनी हुई मुद्रा होती है।"
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "कुंजी"
@@ -473,9 +482,13 @@ msgid "Previous close"
 msgstr "पिछला बंद भाव"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "वॉल्यूम"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -656,6 +669,9 @@ msgstr "{label} के पास इस सिंबल की कोई क़�
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} ने ऐसा जवाब भेजा जिसे पढ़ा नहीं जा सकता।"
+
+#~ msgid "Volume"
+#~ msgstr "वॉल्यूम"
 
 #~ msgid "High"
 #~ msgstr "उच्च"

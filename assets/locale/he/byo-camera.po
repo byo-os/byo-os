@@ -76,13 +76,23 @@ msgstr "טיימר"
 msgid "Camera"
 msgstr "מצלמה"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "פלאש"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "טיימר"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "חברו מצלמה כדי לצלם תמונות וסרטונים."
 msgid "No Camera Found"
 msgstr "לא נמצאה מצלמה"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "הקלטה"
@@ -124,6 +135,7 @@ msgstr "ביטול הטיימר"
 msgid "Stop Recording"
 msgstr "עצירת ההקלטה"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "צילום סרטון"
@@ -212,3 +224,6 @@ msgstr "השמע כבר לא מוקלט. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "הסרטון מוקלט ללא שמע. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "טיימר"

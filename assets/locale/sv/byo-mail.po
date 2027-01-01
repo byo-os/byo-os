@@ -50,6 +50,7 @@ msgstr "En del av kontots data kunde inte raderas: {error}"
 msgid "Forwarded message"
 msgstr "Vidarebefordrat meddelande"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "Från"
@@ -58,6 +59,7 @@ msgstr "Från"
 msgid "Subject"
 msgstr "Ämne"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Till"
@@ -196,6 +198,7 @@ msgstr "Markera som läst"
 msgid "Mark as Unread"
 msgstr "Markera som oläst"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Flagga"
@@ -208,6 +211,7 @@ msgstr "Ta bort flagga"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Flaggan måste vara ”seen” eller ”flagged”."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Arkivera"
 msgid "Move to Junk"
 msgstr "Flytta till skräppost"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Flytta"
@@ -412,6 +417,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Arkiv"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "Skräppost"

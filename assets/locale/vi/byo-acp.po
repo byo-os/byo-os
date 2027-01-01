@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "Không bao giờ cho phép"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "Nội dung nhập"
 
@@ -198,7 +201,11 @@ msgstr "Tác nhân đã đạt giới hạn yêu cầu"
 msgid "The agent declined to continue"
 msgstr "Tác nhân đã từ chối tiếp tục"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Đã dừng"
 
@@ -277,3 +284,9 @@ msgstr "Chế độ"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Hình ảnh"
+
+#~ msgid "Input"
+#~ msgstr "Nội dung nhập"
+
+#~ msgid "Stopped"
+#~ msgstr "Đã dừng"

@@ -30,6 +30,12 @@ msgstr "同意すると、今後の検索内容もこのサーバーに送信さ
 msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
 msgstr "同意すると、今後の検索内容もこのサーバーに送信されます。リクエストにはこのアプリの名前が含まれます。入力中は何も送信されません。本をダウンロードするとき、ファイルはInternet Archive（archive.org）のサーバーから取得され、そこにもIPアドレスが送信されます。"
 
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
 msgstr "サーバーに接続できませんでした。"
@@ -65,6 +71,7 @@ msgstr "接続が中断されました。"
 msgid "Podcasts"
 msgstr "ポッドキャスト"
 
+#. The newest episodes
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
@@ -85,8 +92,8 @@ msgstr "次に再生"
 msgid "Audiobooks"
 msgstr "オーディオブック"
 
+#. Heading of the list of podcasts that someone follows
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/pages.rs
 msgid "Following"
 msgstr "フォロー中"
 
@@ -111,7 +118,11 @@ msgstr "30秒進む"
 msgid "Skip Back 15 Seconds"
 msgstr "15秒戻る"
 
+#. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "timer"
 msgid "Sleep"
 msgstr "スリープ"
 
@@ -124,6 +135,9 @@ msgid "Sleep: at End"
 msgstr "スリープ：終了時"
 
 #: apps/podcasts/src/draw.rs
+#, fuzzy
+#| msgid "Position"
+msgctxt "time"
 msgid "Position"
 msgstr "再生位置"
 
@@ -425,6 +439,7 @@ msgstr "無料のオーディオブック"
 msgid "{duration} left"
 msgstr "残り{duration}"
 
+#. The state of an episode
 #: apps/podcasts/src/pages.rs
 msgid "Played"
 msgstr "再生済み"
@@ -434,6 +449,7 @@ msgid "{number} of {count} file"
 msgid_plural "{number} of {count} files"
 msgstr[0] "{number} / {count}ファイル"
 
+#. The state of a download that hasn’t begun yet
 #: apps/podcasts/src/pages.rs
 msgid "Waiting"
 msgstr "待機中"
@@ -443,10 +459,22 @@ msgid "Paused · {progress}"
 msgstr "一時停止中 · {progress}"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr ""
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr ""
+
+#: apps/podcasts/src/pages.rs
 msgid "{count} new"
 msgid_plural "{count} new"
 msgstr[0] "新着{count}件"
 
+#. Someone has listened to all of it
 #: apps/podcasts/src/pages.rs
 msgid "Finished"
 msgstr "完了"
@@ -507,6 +535,12 @@ msgstr "チャプター"
 #: apps/podcasts/src/pages.rs
 msgid "Transcript"
 msgstr "文字起こし"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -573,6 +607,12 @@ msgstr "ポッドキャストまたはそのウェブサイトのアドレスを
 msgid "Results"
 msgstr "検索結果"
 
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr ""
+
+#. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs
 msgid "Follow"
 msgstr "フォロー"
@@ -708,3 +748,9 @@ msgstr "{hours}時間"
 #: apps/podcasts/src/words.rs
 msgid "{hours} hr {minutes} min"
 msgstr "{hours}時間{minutes}分"
+
+#~ msgid "Sleep"
+#~ msgstr "スリープ"
+
+#~ msgid "Position"
+#~ msgstr "再生位置"

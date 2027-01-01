@@ -58,6 +58,7 @@ msgstr "Converti in solo testo"
 msgid "Clear Menu"
 msgstr "Cancella menu"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -130,6 +131,12 @@ msgstr "Maiuscole/minuscole"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "Sostituisci con"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -209,6 +216,7 @@ msgstr "Imposta link"
 msgid "Remove Link"
 msgstr "Rimuovi link"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "Vai"
@@ -270,10 +278,12 @@ msgstr "Ripristinare la versione salvata di “{name}”?"
 msgid "Changes you made since you last saved will be lost."
 msgstr "Le modifiche apportate dopo l’ultimo salvataggio andranno perse."
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "Link"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "Inserisci un indirizzo web o email."
@@ -319,6 +329,9 @@ msgid "Go to Line…"
 msgstr "Vai alla riga…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Codice"
 
@@ -435,6 +448,7 @@ msgstr "simboli"
 msgid "characters in an old encoding"
 msgstr "caratteri in una codifica obsoleta"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "colori"
@@ -443,6 +457,7 @@ msgstr "colori"
 msgid "superscript and subscript"
 msgstr "apici e pedici"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "immagini"
@@ -455,6 +470,7 @@ msgstr "intestazioni e piè di pagina"
 msgid "footnotes"
 msgstr "note a piè di pagina"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "commenti"
@@ -479,10 +495,12 @@ msgstr "tutto ciò che supera il limite di dimensioni"
 msgid "list levels"
 msgstr "livelli degli elenchi"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "allineamento"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "rientri"
@@ -499,6 +517,7 @@ msgstr "Solo testo"
 msgid "Wrap lines"
 msgstr "A capo automatico"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "Finestre"
@@ -522,3 +541,6 @@ msgstr "terminatori di riga misti"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "caratteri di controllo"
+
+#~ msgid "Code"
+#~ msgstr "Codice"

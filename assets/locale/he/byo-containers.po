@@ -43,11 +43,13 @@ msgstr "המנוע אינו פועל."
 msgid "You don’t have permission to use the engine."
 msgstr "אין לכם הרשאה להשתמש במנוע."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "נעצר"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "אימג׳ים"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "יומני רישום"
 msgid "Terminal"
 msgstr "מסוף"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "לא זמין"
 msgid "Not supported"
 msgstr "לא נתמך"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "מנועים"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "מנוע"
 msgid "Run Image"
 msgstr "הפעלת אימג׳"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "תאריך יצירה"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "בשימוש של"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "מצב"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "מעבד"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "מנהל התקן"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "תת־רשת"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "אימג׳"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "גלילה לתחתית"
 msgid "The container isn’t running."
 msgstr "המכולה אינה פועלת."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "אלא אם נעצרה"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "תיקיית עבודה"
 msgid "User"
 msgstr "משתמש"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "תחילת הפעולה"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "הסתיימה"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "הפעלות מחדש"
 
@@ -452,6 +475,7 @@ msgstr[0] "מעבד אחד"
 msgstr[1] "שני מעבדים"
 msgstr[2] "{count} מעבדים"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "הרשאות יתר"
@@ -472,6 +496,7 @@ msgstr "רק למכולות אחרות"
 msgid "Only on this computer"
 msgstr "רק במחשב הזה"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "עיגונים"
@@ -494,9 +519,11 @@ msgid "{source}, read-only"
 msgstr "{source}, לקריאה בלבד"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "ריק"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -678,15 +705,18 @@ msgstr "המנוע הזה לא יכול לפתוח קובצי Compose."
 msgid "Couldn’t open the browser: {error}"
 msgstr "לא ניתן היה לפתוח את הדפדפן: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "לא תקינה"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "בהפעלה"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "בהפעלה מחדש"
@@ -806,6 +836,7 @@ msgstr "זה אינו שם אימג׳ תקין."
 msgid "Pull an image"
 msgstr "משיכת אימג׳"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "משיכה"
@@ -896,6 +927,7 @@ msgstr "לפי האימג׳"
 msgid "Allow connections from other devices"
 msgstr "לאפשר חיבורים ממכשירים אחרים"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "אחד בכל שורה"
@@ -934,6 +966,15 @@ msgstr "לחצו על Enter כדי להתחיל הפעלה חדשה."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "שגיאה לא ידועה"
+
+#~ msgid "Ended"
+#~ msgstr "הסתיימה"
+
+#~ msgid "Restarted"
+#~ msgstr "הפעלות מחדש"
+
+#~ msgid "Empty"
+#~ msgstr "ריק"
 
 #~ msgid "Images"
 #~ msgstr "תמונות"

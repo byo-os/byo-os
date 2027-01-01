@@ -80,6 +80,7 @@ msgstr "Tất cả các mục trong thư mục này đều mới."
 msgid "Changes since the last commit"
 msgstr "Thay đổi từ commit gần nhất"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Thay đổi"
@@ -141,6 +142,7 @@ msgstr "Thư mục không còn tồn tại."
 msgid "The file can’t be saved: {error}"
 msgstr "Không thể lưu tệp: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Ngày sửa đổi"
@@ -149,15 +151,22 @@ msgstr "Ngày sửa đổi"
 msgid "Not tracked"
 msgstr "Không được theo dõi"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Đã đổi tên"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Đã xóa"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Đã thêm"
 
@@ -209,6 +218,7 @@ msgstr "Phiên bản của {author} từ {day} sẽ thay thế phiên bản hi�
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "Phiên bản của {author} từ {day} sẽ thay thế phiên bản hiện tại. Phiên bản hiện tại vẫn có trong lịch sử phiên bản."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Đã khôi phục"
@@ -216,3 +226,9 @@ msgstr "Đã khôi phục"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Đã lưu dưới tên “{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "Đã xóa"
+
+#~ msgid "Added"
+#~ msgstr "Đã thêm"

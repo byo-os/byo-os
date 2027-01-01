@@ -89,6 +89,7 @@ msgstr[2] "To zgłoszenie jest za długie dla GitHub. Skróć je o około {count
 msgid "Nothing is sent until you confirm."
 msgstr "Nic nie zostanie wysłane bez Twojego potwierdzenia."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Otwórz ponownie"

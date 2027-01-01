@@ -59,6 +59,7 @@ msgstr "Tidak ada kesalahan yang ditemukan"
 msgid "The answer is empty"
 msgstr "Jawaban kosong"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "Periksa Tulisan"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "Ringkas"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Terjemahkan"
 
@@ -203,3 +207,6 @@ msgstr "Kirim Teks"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "Gunakan {name} di Komputer Ini"
+
+#~ msgid "Translate"
+#~ msgstr "Terjemahkan"

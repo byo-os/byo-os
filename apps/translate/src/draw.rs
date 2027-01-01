@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::{share, split};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, Entry, List, State, Translate};
 use crate::words::{self, PHRASES};
@@ -43,10 +43,11 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         trc_later!("menu", "Translation"),
         &[
-            ("translate", tr_later!("Translate"), "Ctrl+Enter"),
+            ("translate", tr_later!("button", "Translate"), "Ctrl+Enter"),
             ("swap", tr_later!("Swap Languages"), "Ctrl+Shift+S"),
             LINE,
             ("copy-result", tr_later!("Copy Translation"), "Ctrl+Shift+C"),
+            // Translators: Adds this to the favorites, or removes it
             ("favorite", tr_later!("Favorite"), "Ctrl+D"),
             ("forget", tr_later!("Delete from History"), ""),
             LINE,
@@ -212,7 +213,8 @@ fn list(app: &mut Translate, page: &mut Page) {
                 ),
             ),
             val("value", which),
-            val("aria-label", tr!("Show")),
+            // Translators: A label for what the sidebar shows, such as the history
+            val("aria-label", trc!("label", "Show")),
             val("class", "w-full"),
         ];
         page.put("segmented", id, &props);
@@ -359,6 +361,7 @@ const FOOT: &str = "w-full flex-row items-center gap-2 px-3 py-2";
 fn speaker(app: &Translate, id: &str, name: &str, page: &mut Page) {
     let (icon, label) = match app.tools.is_speaking() {
         true => ("sf:stop.fill fd:media-playback-stop", tr!("Stop Speaking")),
+        // Translators: A button that reads the text aloud
         false => ("sf:speaker.wave.2 fd:audio-volume-high", tr!("Speak")),
     };
     button(id, icon, label, app.can(name), page);
@@ -381,7 +384,10 @@ fn texts(app: &mut Translate, page: &mut Page) {
             copier("do-copy-source", app.can("copy-source"), page);
             page.view("source-space", "flex-1", |_| ());
             if !app.is_live() || app.can_translate() && app.due.is_none() {
-                let mut props = vec![val("label", tr!("Translate")), val("variant", "primary")];
+                let mut props = vec![
+                    val("label", trc!("button", "Translate")),
+                    val("variant", "primary"),
+                ];
                 flag_if(&mut props, "disabled", !app.can("translate"));
                 page.put("button", "do-translate", &props);
             }

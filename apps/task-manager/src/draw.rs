@@ -6,6 +6,7 @@ use byo_kit::device;
 use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Sheet, flag_if};
+use byo_kit::trc;
 use byo_kit::{formats, tr, tr_later, tr_now, trc_later, trn};
 
 use crate::perf::cores_item;
@@ -43,6 +44,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("processes", tr_later!("Processes"), "Ctrl+2"),
             ("performance", tr_later!("Performance"), "Ctrl+3"),
             ("energy", tr_later!("Energy"), "Ctrl+4"),
+            // Translators: What takes the computer a while, such as copying files
             ("tasks", tr_later!("Tasks"), "Ctrl+5"),
             LINE,
             ("list", tr_later!("As List"), "Ctrl+Shift+L"),
@@ -74,7 +76,9 @@ const COLUMNS: [Column; 5] = [
 /// If energy is measured
 const MEASURED: [Column; 5] = [
     Column(Sort::Name, tr_later!("Name"), REST, false),
+    // Translators: Electrical power, such as in watts
     Column(Sort::Energy, tr_later!("Power"), 100, true),
+    // Translators: Column with the average energy use of a program
     Column(Sort::Average, tr_later!("Average"), 100, true),
     Column(Sort::Wakes, tr_later!("Wake-ups/s"), 100, true),
     Column(Sort::Pid, "PID", 80, false),
@@ -83,6 +87,7 @@ const MEASURED: [Column; 5] = [
 const GUESSED: [Column; 5] = [
     Column(Sort::Name, tr_later!("Name"), REST, false),
     Column(Sort::Energy, tr_later!("Energy impact"), 120, true),
+    // Translators: Column with the average energy use of a program
     Column(Sort::Average, tr_later!("Average"), 100, true),
     Column(Sort::Wakes, tr_later!("Wake-ups/s"), 100, true),
     Column(Sort::Pid, "PID", 80, false),
@@ -210,7 +215,7 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
     let modes = Part::new("button-group", "modes", |id, page| {
         let mut props = vec![
             val("name", "modes"),
-            val("label", tr!("View")),
+            val("label", trc!("noun", "View")),
             val("priority", "-1"),
         ];
         let can = is_possible(manager, "tree");
@@ -573,6 +578,7 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         (tr!("Process ID"), details.pid.to_string()),
         (tr!("User"), details.user.clone()),
         (tr!("Parent process"), parent),
+        // Translators: A label for when the process was started
         (tr!("Started"), describe_moment(details.started)),
         (
             tr!("Running for"),
@@ -581,6 +587,7 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         (tr!("Memory"), size(details.memory)),
         (tr!("Read from disk"), size(details.read)),
         (tr!("Written to disk"), size(details.written)),
+        // Translators: A noun: the file of the program
         (tr!("Executable"), details.program.clone()),
         (tr!("Command"), describe_command(&details.command)),
         (tr!("Working folder"), details.folder.clone()),

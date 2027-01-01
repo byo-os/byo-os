@@ -234,6 +234,7 @@ fn own_items(lines: &str) -> Vec<(String, String)> {
 /// Folders that aren't called what their path says
 fn special_name(path: &Path) -> Option<&'static str> {
     match path {
+        // Translators: The folder with all files of a person
         path if path == home() => Some(tr!("Home")),
         path if Some(path) == crate::ops::trash_files().as_deref() => Some(tr!("Trash")),
         path if path.parent().is_none() && crate::system::root().is_some() => Some(tr!("Computer")),

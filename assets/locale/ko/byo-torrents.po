@@ -56,6 +56,7 @@ msgstr "맨 위로 이동"
 msgid "Move to Bottom"
 msgstr "맨 아래로 이동"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "피어"
@@ -115,14 +116,16 @@ msgid_plural "{number} of {count} files, {size}"
 msgstr[0] "파일 {count}개 중 {number}개, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "다운로드됨"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "업로드됨"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, 비율 {ratio}"
@@ -135,6 +138,7 @@ msgstr "속도"
 msgid "Down {down}, up {up}"
 msgstr "다운로드 {down}, 업로드 {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected}개 연결됨, {sending}개 송신 중, {receiving}개 수신 중"
@@ -147,6 +151,7 @@ msgstr "{total} 중 {size}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "예, 트래커를 통해서만 피어를 찾습니다"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "비공개"
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr "토렌트 오류"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "다운로드됨"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "피어 {count}개에서"
@@ -347,9 +356,13 @@ msgid "No peers available"
 msgstr "사용 가능한 피어 없음"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "다운로드 중"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "시드 중"
@@ -358,6 +371,7 @@ msgstr "시드 중"
 msgid "Completed"
 msgstr "완료됨"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "오류"
@@ -501,3 +515,6 @@ msgstr "‘{name}’ 파일은 Transmission에서 지원하지 않는 BitTorrent
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "토렌트 {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "다운로드 중"

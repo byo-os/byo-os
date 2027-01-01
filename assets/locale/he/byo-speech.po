@@ -30,7 +30,11 @@ msgstr "לא נמצא התקן פלט שמע."
 msgid "The audio format {other} isn’t supported."
 msgstr "פורמט השמע {other} אינו נתמך."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "דיבור"
 
@@ -42,6 +46,7 @@ msgstr "אין קול עבור {language}."
 msgid "The text can’t be read aloud"
 msgstr "לא ניתן להקריא את הטקסט"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "הקראה"
@@ -61,3 +66,6 @@ msgstr "עצירת ההקראה"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "התקנת קול…"
+
+#~ msgid "Speech"
+#~ msgstr "דיבור"

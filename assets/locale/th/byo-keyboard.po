@@ -19,10 +19,12 @@ msgstr "แสดงแป้นพิมพ์"
 msgid "On-Screen Keyboard"
 msgstr "แป้นพิมพ์บนหน้าจอ"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "ไป"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "พิสูจน์อักษร"
@@ -51,6 +53,7 @@ msgstr "สติกเกอร์"
 msgid "Don’t Suggest Again"
 msgstr "ไม่ต้องแนะนำอีก"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "เต็มความกว้าง"
@@ -63,10 +66,12 @@ msgstr "ถนัดซ้าย"
 msgid "Right-Handed"
 msgstr "ถนัดขวา"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "แยก"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "ลอย"

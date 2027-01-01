@@ -30,7 +30,11 @@ msgstr "Geen apparaat voor geluidsuitvoer gevonden."
 msgid "The audio format {other} isn’t supported."
 msgstr "De audio-indeling {other} wordt niet ondersteund."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Spraak"
 
@@ -42,6 +46,7 @@ msgstr "Er is geen stem voor {language}."
 msgid "The text can’t be read aloud"
 msgstr "De tekst kan niet worden voorgelezen"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Voorlezen"
@@ -61,3 +66,6 @@ msgstr "Stop met voorlezen"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Installeer stem…"
+
+#~ msgid "Speech"
+#~ msgstr "Spraak"

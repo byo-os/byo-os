@@ -48,6 +48,7 @@ pub static DOMAINS: [(&str, &str); 68] = [
     ("keyboard", tr_later!("On-screen keyboard")),
     ("keys", tr_later!("Keyboard shortcuts")),
     ("launcher", tr_later!("Menu with all apps")),
+    // Translators: What is shown while the screen is locked. A noun
     ("lock", tr_later!("Lock screen")),
     ("machines", tr_later!("Virtual Machines")),
     ("mail", tr_later!("Mail")),
@@ -61,12 +62,14 @@ pub static DOMAINS: [(&str, &str); 68] = [
     ("passwords", tr_later!("Passwords")),
     ("photos", tr_later!("Photos")),
     ("player", tr_later!("Videos and music")),
+    // Translators: The name of the app for feeds and books, not a person
     ("reader", tr_later!("Reader")),
     ("region", tr_later!("Formats of dates, times and units")),
     ("reminders", tr_later!("Reminders")),
     ("remote-desktop", tr_later!("Remote Desktop")),
     ("screensaver", tr_later!("Screen saver and sleep")),
     ("search", tr_later!("File search")),
+    // Translators: Settings of the menu Share, which sends files and links to apps and people
     ("share", tr_later!("Sharing")),
     ("shelf", tr_later!("Shelf")),
     ("sidebars", tr_later!("Sidebars of apps")),

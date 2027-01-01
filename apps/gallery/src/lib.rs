@@ -38,6 +38,7 @@ impl Place {
 
     fn name(self) -> &'static str {
         match self {
+            // Translators: Buttons, switches, sliders and so on in windows
             Self::Controls => tr!("Controls"),
             Self::Buttons => tr!("Buttons"),
             Self::Fields => tr!("Fields"),

@@ -28,6 +28,7 @@ msgstr "App"
 msgid "Processes"
 msgstr "處理程序"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "效能"
 msgid "Energy"
 msgstr "能源"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "CPU"
 msgid "User"
 msgstr "使用者"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "電源"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "平均"
@@ -97,8 +101,9 @@ msgid "Pages"
 msgstr "頁面"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
-msgstr "檢視"
+msgstr "檢視方式"
 
 #: apps/task-manager/src/draw.rs
 msgid "{number}%"
@@ -168,6 +173,7 @@ msgstr "處理程序 ID"
 msgid "Parent process"
 msgstr "上層處理程序"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "啟動時間"
@@ -184,6 +190,7 @@ msgstr "從磁碟讀取"
 msgid "Written to disk"
 msgstr "寫入磁碟"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "可執行"
@@ -204,6 +211,7 @@ msgstr "{size} KB"
 msgid "{size} MB"
 msgstr "{size} MB"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "Socket"
@@ -228,6 +236,7 @@ msgstr "效能核心"
 msgid "Efficiency cores"
 msgstr "節能核心"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "{name}核心"
@@ -244,10 +253,12 @@ msgstr "L2 快取"
 msgid "L3 cache"
 msgstr "L3 快取"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "已快取"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "已認可"
@@ -302,6 +313,7 @@ msgstr "使用率"
 msgid "Speed"
 msgstr "速度"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "執行緒"
@@ -318,10 +330,15 @@ msgstr "使用率（%）"
 msgid "Utilization per core (%)"
 msgstr "每個核心的使用率（%）"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "使用中"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "置換空間"
@@ -364,6 +381,7 @@ msgstr "啟動後的寫入量"
 msgid "Received (solid), sent (dashed)"
 msgstr "已接收（實線）、已傳送（虛線）"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "介面"
@@ -398,6 +416,7 @@ msgstr "傳送"
 msgid "Charge (%)"
 msgstr "電量（%）"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "電量"
@@ -407,9 +426,16 @@ msgid "Charging power"
 msgstr "充電功率"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "整體"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "每個核心"
@@ -463,6 +489,7 @@ msgstr "無法使用總功率。在這部電腦上只有管理者可以讀取。
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "無法使用總功率。這部電腦目前未回報。"
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "機型"
@@ -475,6 +502,7 @@ msgstr "電壓"
 msgid "{number} V"
 msgstr "{number} V"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "健康度"
@@ -519,6 +547,7 @@ msgstr "{state}，剩下 {time}"
 msgid "Available"
 msgstr "可用空間"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "可用"
@@ -539,7 +568,11 @@ msgstr "每 5 秒"
 msgid "Every 10 seconds"
 msgstr "每 10 秒"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "打開檔案的應用程式"
 
@@ -552,6 +585,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "結束 App 和處理程序前先詢問"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "背景"
 
@@ -563,6 +599,7 @@ msgstr "{number} {unit}/秒"
 msgid "{done} of {total}"
 msgstr "{done}，共 {total}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "等待中"
@@ -570,6 +607,11 @@ msgstr "等待中"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "失敗"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -586,6 +628,12 @@ msgstr "沒有工作"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "下載、複製和其他耗時的工作會在執行時顯示在這裡。"
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -611,6 +659,18 @@ msgstr "{hours} 小時 {minutes} 分鐘"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} 天 {hours} 小時"
+
+#~ msgid "View"
+#~ msgstr "檢視"
+
+#~ msgid "In use"
+#~ msgstr "使用中"
+
+#~ msgid "Open with"
+#~ msgstr "打開檔案的應用程式"
+
+#~ msgid "Background"
+#~ msgstr "背景"
 
 #~ msgid "Read"
 #~ msgstr "已讀"

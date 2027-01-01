@@ -56,6 +56,7 @@ msgstr "نقل إلى الأعلى"
 msgid "Move to Bottom"
 msgstr "نقل إلى الأسفل"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "النظراء"
@@ -120,14 +121,16 @@ msgstr[4] "{number} من أصل {count} ملفًا، {size}"
 msgstr[5] "{number} من أصل {count} ملف، {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "منزّلة"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "المرفوع"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}، النسبة {ratio}"
@@ -140,6 +143,7 @@ msgstr "السرعة"
 msgid "Down {down}, up {up}"
 msgstr "التنزيل {down}، الرفع {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "المتصلون: {connected}، المرسِلون: {sending}، المستلمون: {receiving}"
@@ -152,6 +156,7 @@ msgstr "{size} من {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "نعم، لا يُعثر على النظراء إلا من خلال متتبعاته"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "خاص"
@@ -289,6 +294,10 @@ msgid "Torrent error"
 msgstr "خطأ في التورنت"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "منزّلة"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "من 0 نظير"
@@ -372,9 +381,13 @@ msgid "No peers available"
 msgstr "لا يوجد نظراء متوفرون"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "جارٍ التنزيل"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "البذر"
@@ -383,6 +396,7 @@ msgstr "البذر"
 msgid "Completed"
 msgstr "مكتملة"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "الأخطاء"
@@ -526,3 +540,6 @@ msgstr "يستخدم \"{name}\" الإصدار BitTorrent v2 فقط، ولا ي�
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "التورنت {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "جارٍ التنزيل"

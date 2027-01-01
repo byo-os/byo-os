@@ -16,6 +16,7 @@ msgstr ""
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr ""
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr ""
@@ -36,6 +37,7 @@ msgstr ""
 msgid "List…"
 msgstr ""
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr ""
@@ -93,6 +95,7 @@ msgstr ""
 msgid "Undo and Redo"
 msgstr ""
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -124,6 +127,7 @@ msgstr ""
 msgid "No keys"
 msgstr ""
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr ""
@@ -302,6 +306,7 @@ msgstr ""
 msgid "Menu with all apps"
 msgstr ""
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr ""
@@ -354,6 +359,7 @@ msgstr ""
 msgid "Videos and music"
 msgstr ""
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr ""
@@ -378,6 +384,7 @@ msgstr ""
 msgid "File search"
 msgstr ""
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr ""
@@ -2278,10 +2285,12 @@ msgstr ""
 msgid "The settings couldn’t be exported"
 msgstr ""
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr ""
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2410,6 +2419,7 @@ msgstr[1] ""
 msgid "Text"
 msgstr ""
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr ""
@@ -2418,6 +2428,7 @@ msgstr ""
 msgid "Boolean"
 msgstr ""
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr ""

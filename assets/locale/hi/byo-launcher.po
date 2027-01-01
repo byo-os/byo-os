@@ -25,11 +25,15 @@ msgstr "सभी ऐप"
 msgid "Internet"
 msgstr "इंटरनेट"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "ऑफ़िस"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "ग्राफ़िक्स"
 
@@ -37,6 +41,7 @@ msgstr "ग्राफ़िक्स"
 msgid "Audio and Video"
 msgstr "ऑडियो और वीडियो"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "डेवलपमेंट"
@@ -49,15 +54,20 @@ msgstr "गेम"
 msgid "Education"
 msgstr "शिक्षा"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "यूटिलिटी"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "पिन किए गए"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "होम"
@@ -163,3 +173,9 @@ msgstr "कोई पिन किया गया ऐप नहीं"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "मिनिमाइज़ करें"
+
+#~ msgid "Graphics"
+#~ msgstr "ग्राफ़िक्स"
+
+#~ msgid "Pinned"
+#~ msgstr "पिन किए गए"

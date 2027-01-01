@@ -50,6 +50,7 @@ msgstr "تعذر حذف بعض بيانات الحساب: {error}"
 msgid "Forwarded message"
 msgstr "رسالة معاد توجيهها"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "من"
@@ -58,6 +59,7 @@ msgstr "من"
 msgid "Subject"
 msgstr "الموضوع"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "إلى"
@@ -196,6 +198,7 @@ msgstr "تمييز كمقروءة"
 msgid "Mark as Unread"
 msgstr "تمييز كغير مقروءة"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "تمييز بعلم"
@@ -208,6 +211,7 @@ msgstr "إزالة العلم"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "يجب أن تكون العلامة \"seen\" أو \"flagged\"."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "أرشفة"
 msgid "Move to Junk"
 msgstr "نقل إلى البريد غير الهام"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "نقل"
@@ -416,6 +421,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "الأرشيف"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "البريد غير الهام"

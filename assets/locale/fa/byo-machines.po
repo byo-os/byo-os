@@ -251,6 +251,7 @@ msgstr "شروع از تصویر دیسک نوری"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "تصویرهای لحظه‌ای دیسک را در بر دارند، اما نه آنچه را در حافظه باز است."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "تصویرهای لحظه‌ای"
@@ -267,7 +268,11 @@ msgstr "درگاه این رایانه و سپس درگاه ماشین. فقط �
 msgid "Forwarded ports"
 msgstr "درگاه‌های هدایت‌شده"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "هم‌رسانی"
 
@@ -564,6 +569,7 @@ msgstr "باز نمی‌شود"
 msgid "Shutting down…"
 msgstr "در حال خاموش شدن…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "در حال اجرا"
@@ -622,6 +628,7 @@ msgstr "ماشین ایجاد نشد: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "«{name}» تصویر دیسک یا دیسک نوری نیست."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "تصویر لحظه‌ای"
@@ -682,6 +689,7 @@ msgstr "پوشهٔ پیش‌فرض برای ماشین‌های جدید"
 msgid "Closing the window with running machines"
 msgstr "بستن پنجره هنگام اجرای ماشین‌ها"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "پرسیدن"
@@ -702,6 +710,7 @@ msgstr "فرستادن ⌘ به ماشین‌ها به صورت"
 msgid "Command or Windows key"
 msgstr "کلید Command یا Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "اجازهٔ استفاده از KVM را ندارید. حسابتان �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM در دسترس نیست. شاید مجازی‌سازی سخت‌افزاری در تنظیمات میان‌افزار این رایانه خاموش باشد."
+
+#~ msgid "Sharing"
+#~ msgstr "هم‌رسانی"
 
 #~ msgid "Image"
 #~ msgstr "تصویر"

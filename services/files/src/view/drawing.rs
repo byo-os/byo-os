@@ -164,6 +164,7 @@ impl View {
                         val("value", text),
                         val(
                             "placeholder",
+                            // Translators: {name} is the folder in which one searches
                             tr!("Search “{name}”", name = name_of(folder)),
                         ),
                         val("purpose", "search"),
@@ -264,7 +265,9 @@ impl View {
                     let label = match mode {
                         Mode::Grid => tr!("Icons"),
                         Mode::List => tr!("List"),
+                        // Translators: Shows folders in a list that can be opened in place
                         Mode::Tree => tr!("Tree"),
+                        // Translators: A view of files with one column for each folder
                         Mode::Columns => tr!("Columns"),
                     };
                     let selected = (mode == self.mode).then(|| flag("selected"));
@@ -409,7 +412,8 @@ impl View {
         for sort in &self.columns_shown() {
             let (label, usual, more) = match sort {
                 Sort::Size => (tr!("Size"), 90, " right"),
-                Sort::Modified => (tr!("Modified"), 140, ""),
+                // Translators: When a file was changed last
+                Sort::Modified => (trc!("date", "Modified"), 140, ""),
                 Sort::Place => (tr!("Where"), 160, ""),
                 _ => (tr!("Kind"), 130, ""),
             };

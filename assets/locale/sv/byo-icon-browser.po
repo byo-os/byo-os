@@ -30,6 +30,7 @@ msgstr "Pilar"
 msgid "Communication"
 msgstr "Kommunikation"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "Redigering"
@@ -69,6 +70,13 @@ msgstr "Personer"
 msgid "Text"
 msgstr "Text"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "Transport"
@@ -93,6 +101,7 @@ msgstr "Enfärgade"
 msgid "Interface Elements"
 msgstr "Gränssnittselement"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "Ansikten"
@@ -203,7 +212,11 @@ msgstr "Ingen symbol har markerats"
 msgid "Common sizes"
 msgstr "Vanliga storlekar"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "Användning"
 
@@ -216,6 +229,9 @@ msgid "Equivalent icons"
 msgstr "Motsvarande symboler"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "Exportera"
 
@@ -341,6 +357,12 @@ msgstr "Det gick inte att skapa bilden"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Symboltjänsten tillhandahöll ingen bild."
+
+#~ msgid "Usage"
+#~ msgstr "Användning"
+
+#~ msgid "Export"
+#~ msgstr "Exportera"
 
 #~ msgid "Health"
 #~ msgstr "Hälsa"

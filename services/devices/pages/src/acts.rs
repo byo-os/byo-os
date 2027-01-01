@@ -475,6 +475,7 @@ impl Pages {
                                 What they have already received stays with them."
                     );
                     let title = tr!("Block “{title}”?", title);
+                    // Translators: The verb, on a button: block a person
                     self.ask_first(Question::Block(id), &title, text, tr!("Block"));
                 }
             }

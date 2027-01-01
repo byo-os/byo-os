@@ -38,6 +38,7 @@ msgstr "경로로 복사"
 msgid "Move Item Here"
 msgstr "여기로 항목 이동"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "스택"
@@ -58,6 +59,7 @@ msgstr "기본 아이콘 크기"
 msgid "Show Hidden Files"
 msgstr "숨김 파일 보기"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "수동"
@@ -90,6 +92,7 @@ msgstr "응용 프로그램"
 msgid "Change Wallpaper…"
 msgstr "배경화면 변경…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "홈"

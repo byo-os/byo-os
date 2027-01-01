@@ -16,7 +16,7 @@ use crate::rpc::{self, Connection, Event, Failure, Launch};
 use crate::session::{Setting, Tool};
 use crate::store::Known;
 use crate::words;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 /// The version of the protocol. Agents answer with the one that they speak.
 const VERSION: u64 = 1;
@@ -736,14 +736,16 @@ impl Engine {
                     "max_tokens" => tr!("The agent reached its output limit"),
                     "max_turn_requests" => tr!("The agent reached its request limit"),
                     "refusal" => tr!("The agent declined to continue"),
-                    "cancelled" => tr!("Stopped"),
+                    // Translators: Someone has stopped the agent
+                    "cancelled" => trc!("canceled", "Stopped"),
                     _ => "",
                 };
                 if !note.is_empty() {
                     chat.talk.note(note, false);
                 }
             }
-            Err(_) if chat.is_stopping => chat.talk.note(tr!("Stopped"), false),
+            // Translators: Someone has stopped the agent
+            Err(_) if chat.is_stopping => chat.talk.note(trc!("canceled", "Stopped"), false),
             Err(e) => chat.talk.note(words::reveal(&e.message), true),
         }
         chat.is_stopping = false;

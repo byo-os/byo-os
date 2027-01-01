@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "항상 허용 안 함"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "입력"
 
@@ -198,7 +201,11 @@ msgstr "에이전트가 요청 한도에 도달했습니다"
 msgid "The agent declined to continue"
 msgstr "에이전트가 계속하기를 거부했습니다"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "중단됨"
 
@@ -277,3 +284,9 @@ msgstr "모드"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "이미지"
+
+#~ msgid "Input"
+#~ msgstr "입력"
+
+#~ msgid "Stopped"
+#~ msgstr "중단됨"

@@ -76,6 +76,7 @@ impl Tab {
     const ALL: [(Self, &'static str, &'static str); 5] = [
         (Self::Apps, "apps", tr_later!("Apps")),
         (Self::Processes, "processes", tr_later!("Processes")),
+        // Translators: A page with charts of how busy the computer is
         (Self::Performance, "performance", tr_later!("Performance")),
         (Self::Energy, "energy", tr_later!("Energy")),
         (Self::Tasks, "tasks", tr_later!("Tasks")),

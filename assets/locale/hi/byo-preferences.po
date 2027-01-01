@@ -179,18 +179,23 @@ msgstr "रंग योजना"
 msgid "Customize…"
 msgstr "कस्टमाइज़ करें…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "निष्क्रिय"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "सक्रिय"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "चुना गया"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -373,6 +378,7 @@ msgstr "बहुत छोटा"
 msgid "Extra large"
 msgstr "बहुत बड़ा"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "बहुत बड़ा"
@@ -448,6 +454,7 @@ msgstr "सिल्वर"
 msgid "Teal"
 msgstr "टील"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "नेवी"
@@ -512,6 +519,7 @@ msgstr "गहरे मोड में इमेज"
 msgid "Use Same Image"
 msgstr "उसी इमेज का उपयोग करें"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "स्केलिंग"
@@ -629,10 +637,12 @@ msgstr "टेक्स्ट और कंट्रोल शार्प र�
 msgid "Fractional scaling"
 msgstr "फ़्रैक्शनल स्केलिंग"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "शार्प"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "एक समान"
@@ -657,6 +667,7 @@ msgstr "सॉफ़्टवेयर, बिना कंपोज़िटि
 msgid "Software, Simplified"
 msgstr "सॉफ़्टवेयर, सरल"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -679,10 +690,12 @@ msgstr "4 स्लेटी शेड"
 msgid "Black and White"
 msgstr "काला और सफ़ेद"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "सामान्य"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -782,6 +795,7 @@ msgstr "ऐप मेन्यू"
 msgid "Top of screen"
 msgstr "स्क्रीन के ऊपर"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -789,9 +803,9 @@ msgstr "विंडो में"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "फ़्लोटिंग"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -997,12 +1011,13 @@ msgstr "वॉल्यूम"
 msgid "Unmute"
 msgstr "अनम्यूट करें"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "आउटपुट"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "इनपुट"
 
@@ -1066,7 +1081,7 @@ msgid "Low Power"
 msgstr "कम पावर"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "संतुलित"
 
@@ -1162,6 +1177,7 @@ msgstr "एक पंक्ति वाले फ़ील्ड इंसर�
 msgid "Text editing"
 msgstr "टेक्स्ट संपादन"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "मानक"
@@ -1189,6 +1205,7 @@ msgstr "स्क्रोल करते समय"
 msgid "Overscroll"
 msgstr "ओवरस्क्रोल"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "बाउंस"
@@ -1232,6 +1249,7 @@ msgstr "विंडो ऐनिमेशन"
 msgid "Fade and zoom"
 msgstr "फ़ेड और ज़ूम"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "फ़ेड"
@@ -1403,6 +1421,7 @@ msgstr "सेटिंग्ज़ उपलब्ध नहीं हैं, �
 msgid "Nudge Flat"
 msgstr "Nudge फ़्लैट"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "मूल"
@@ -1415,6 +1434,7 @@ msgstr "गोल कोने"
 msgid "Squircle"
 msgstr "स्क्वर्कल"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "वृत्त"
@@ -1448,6 +1468,7 @@ msgstr "Dock की जगह"
 msgid "App menu style"
 msgstr "ऐप मेन्यू की शैली"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "शीर्षक"
@@ -1484,6 +1505,7 @@ msgstr "थीम का वॉलपेपर"
 msgid "Same for all"
 msgstr "सबके लिए एक जैसा"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "अलग"
@@ -1547,6 +1569,7 @@ msgstr "डेस्कटॉप और Dock"
 msgid "Menus"
 msgstr "मेन्यू"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1608,6 +1631,7 @@ msgstr "इनबॉक्स"
 msgid "Photos"
 msgstr "तस्वीरें"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "होम"
@@ -1656,6 +1680,7 @@ msgstr "टमाटर"
 msgid "Not Next to It"
 msgstr "इसके बगल में नहीं"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "ऊपर"
@@ -1668,6 +1693,7 @@ msgstr "नीचे"
 msgid "Not on the same network"
 msgstr "उसी नेटवर्क पर नहीं"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "लॉक किया गया"
@@ -1760,11 +1786,13 @@ msgstr "इस कंप्यूटर पर VPN फ़ाइलें इं�
 msgid "Couldn’t import the file"
 msgstr "फ़ाइल इंपोर्ट नहीं की जा सकी"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "आर्काइव खोलना"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "एक्स्ट्रैक्ट करें"
@@ -1772,6 +1800,13 @@ msgstr "एक्स्ट्रैक्ट करें"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "सामग्री दिखाएँ"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1796,6 +1831,7 @@ msgstr "सिर्फ़ जब वे ऑनलाइन हों"
 msgid "Pause indexing"
 msgstr "इंडेक्सिंग पॉज़ करें"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1839,6 +1875,7 @@ msgstr "कुछ सेकंड के लिए कोने में दि
 msgid "Include window shadows"
 msgstr "विंडो की छाया शामिल करें"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "रिकॉर्डिंग"
@@ -1896,6 +1933,7 @@ msgid_plural "After {count} minutes"
 msgstr[0] "{count} मिनट बाद"
 msgstr[1] "{count} मिनट बाद"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "लॉक स्क्रीन"
@@ -1977,6 +2015,7 @@ msgstr "पिन किए गए आइटम नहीं गिने जा
 msgid "Maximum number"
 msgstr "अधिकतम संख्या"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "इतने समय रखें"
@@ -1997,6 +2036,7 @@ msgstr "30 दिन"
 msgid "1 year"
 msgstr "1 साल"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "हमेशा"
@@ -2122,6 +2162,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "पैनल टास्कबार डॉक taskbar"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2168,6 +2209,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "स्क्रीन मॉनिटर रिज़ॉल्यूशन व्यवस्था screen monitor resolution"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "पावर"
 
@@ -2239,10 +2283,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "सिस्टम कंप्यूटर"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "परिचय"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2359,10 +2405,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "सैंडबॉक्स सीमित फ़ाइलें नेटवर्क ऐक्सेस ऐप sandbox"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "स्क्रीन लॉक करें"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2864,16 +2912,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "बड़े अक्षर वाक्य ऑन-स्क्रीन कीबोर्ड shift capital"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "पूर्ण विराम शॉर्टकट"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "पूर्ण विराम दो बार स्पेस ऑन-स्क्रीन कीबोर्ड"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2932,6 +2983,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "अनुमान वाक्य शब्द एआई ai भाषा मॉडल ऑन-स्क्रीन कीबोर्ड"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2961,11 +3013,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab ctrl alt टर्मिनल कोड"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "कुंजियों की क्लिक ध्वनि"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3541,6 +3595,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "शेयर प्रिंट दूसरे डिवाइस"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3561,6 +3616,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "रोकें इंडेक्स बैटरी"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3928,6 +3984,7 @@ msgstr "नीचे टैब"
 msgid "Separate page"
 msgstr "अलग पेज"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3968,10 +4025,15 @@ msgstr "डिस्प्ले और स्लीप"
 msgid "Sleep when plugged in"
 msgstr "पावर से कनेक्ट होने पर स्लीप"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "स्लीप"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "कोई भी"
@@ -3984,6 +4046,7 @@ msgstr "हर बार कोई और।"
 msgid "Start Now"
 msgstr "अभी शुरू करें"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "संदेश"
@@ -3992,7 +4055,11 @@ msgstr "संदेश"
 msgid "Choose Folder…"
 msgstr "फ़ोल्डर चुनें…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "शुरू करें"
 
@@ -4037,10 +4104,12 @@ msgstr "नए शब्द सीखें"
 msgid "Words stay on this device"
 msgstr "शब्द इसी डिवाइस पर रहते हैं"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "पूर्ण विराम डालने के लिए स्पेस बार दो बार दबाएँ"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "टाइपोग्राफ़िक उद्धरण चिह्न और डैश का उपयोग करता है"
@@ -4074,9 +4143,15 @@ msgstr "बायाँ हाथ"
 msgid "Right Hand"
 msgstr "दायाँ हाथ"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "बँटा हुआ"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "फ़्लोटिंग"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4138,6 +4213,7 @@ msgstr "पतों और पासवर्ड के लिए हमेश�
 msgid "Add keyboard"
 msgstr "कीबोर्ड जोड़ें"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "शब्द का अनुमान"
@@ -4165,6 +4241,12 @@ msgstr "फ़ोन पर, और बाक़ी जगह टेक्स्
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "स्क्रीन पर बना रहता है, भले ही टेक्स्ट डालने की कोई जगह न हो"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4194,6 +4276,7 @@ msgstr "लगभग 40 भाषाओं के सबसे आम शब्�
 msgid "Word lists"
 msgstr "शब्द सूचियाँ"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "पाएँ…"
@@ -4215,12 +4298,12 @@ msgstr "सीखे गए शब्द"
 msgid "Removed suggestions"
 msgstr "हटाए गए सुझाव"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "रीस्टोर करें"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "कुंजियाँ"
@@ -4270,6 +4353,7 @@ msgstr "नेविगेशन कुंजियाँ और नंबर �
 msgid "Additional keys"
 msgstr "अतिरिक्त कुंजियाँ"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "फ़ीडबैक"
@@ -4277,6 +4361,12 @@ msgstr "फ़ीडबैक"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "माउस या टचस्क्रीन के लिए कंप्यूटर का कीबोर्ड"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4324,6 +4414,7 @@ msgstr "वर्कस्पेस"
 msgid "Shared ones switch on all displays at once"
 msgstr "शेयर किए गए स्पेस सभी डिस्प्ले पर एक साथ बदलते हैं"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "अलग"
@@ -4341,6 +4432,7 @@ msgstr "हर डिस्प्ले पर उसका नंबर और 
 msgid "Display numbers"
 msgstr "डिस्प्ले नंबर"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "पहचानें"
@@ -4369,10 +4461,12 @@ msgstr "इस रूप में उपयोग करें"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "फ़ोन में होम स्क्रीन और स्क्रीन भरने वाले ऐप होते हैं। वे दूसरे डिस्प्ले के साथ व्यवस्थित नहीं होते।"
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "पोर्ट्रेट"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "लैंडस्केप"
@@ -4411,10 +4505,18 @@ msgstr[1] "अगर आप नया रिज़ॉल्यूशन नह�
 msgid "Keep This Resolution?"
 msgstr "यह रिज़ॉल्यूशन रखें?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "रखें"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4428,10 +4530,12 @@ msgstr "WEP (असुरक्षित)"
 msgid "WPA Enterprise"
 msgstr "WPA Enterprise"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "कमज़ोर"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "ठीक-ठाक"
@@ -4440,6 +4544,7 @@ msgstr "ठीक-ठाक"
 msgid "Good"
 msgstr "अच्छा"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "बहुत अच्छा"
@@ -4504,6 +4609,7 @@ msgstr "बदलाव लागू नहीं किए जा सके"
 msgid "Automatic (DHCP)"
 msgstr "स्वचालित (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "मैनुअल"
@@ -4616,6 +4722,7 @@ msgstr "सीमित डेटा वाला नेटवर्क"
 msgid "Connection"
 msgstr "कनेक्शन"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "सिग्नल"
@@ -4625,6 +4732,7 @@ msgstr "सिग्नल"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "चैनल"
@@ -4649,6 +4757,7 @@ msgstr "IPv6 पता"
 msgid "Hardware address"
 msgstr "हार्डवेयर पता"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "इंटरफ़ेस"
@@ -4666,6 +4775,9 @@ msgid "Unpair…"
 msgstr "अनपेयर करें…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "शामिल हों"
 
@@ -4718,10 +4830,12 @@ msgstr "इसे फिर से उपयोग करने के लिए
 msgid "Its settings will be deleted."
 msgstr "इसकी सेटिंग्ज़ डिलीट हो जाएँगी।"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "भूल जाएँ"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "इस नेटवर्क से फिर कनेक्ट करने के लिए आपको पासवर्ड चाहिए होगा।"
@@ -4734,6 +4848,7 @@ msgstr "हेडसेट"
 msgid "Headphones"
 msgstr "हेडफ़ोन"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "स्पीकर"
@@ -4746,7 +4861,11 @@ msgstr "माउस"
 msgid "Game controller"
 msgstr "गेम कंट्रोलर"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "टैबलेट"
 
@@ -4778,6 +4897,7 @@ msgstr "Control दो बार दबाएँ"
 msgid "Press Alt Twice"
 msgstr "Alt दो बार दबाएँ"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "लाइव"
@@ -4786,10 +4906,17 @@ msgstr "लाइव"
 msgid "Online Service"
 msgstr "ऑनलाइन सेवा"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "तेज़"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "संतुलित"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "सटीक"
@@ -4806,6 +4933,7 @@ msgstr "आप जो बोलते हैं, वह इसी कंप्�
 msgid "Use the microphone for dictation"
 msgstr "डिक्टेशन के लिए माइक्रोफ़ोन का उपयोग करें"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "शॉर्टकट"
@@ -4833,6 +4961,9 @@ msgstr "कंप्यूटर पर्याप्त तेज़ होन
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "मॉडल"
 
@@ -4862,7 +4993,11 @@ msgstr "आवाज़"
 msgid "Not Installed"
 msgstr "इंस्टॉल नहीं है"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "नमूना"
 
@@ -4894,6 +5029,7 @@ msgstr "भाषा जोड़ें"
 msgid "Date and time"
 msgstr "तारीख़ और समय"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "सेट करें…"
@@ -4979,6 +5115,7 @@ msgstr "फ़ारेनहाइट"
 msgid "Temperature"
 msgstr "तापमान"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "मीट्रिक"
@@ -5003,6 +5140,7 @@ msgstr "कोई प्रिंटर नहीं मिला"
 msgid "Printing"
 msgstr "प्रिंटिंग"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "तैयार"
@@ -5051,10 +5189,16 @@ msgstr "सिस्टम सेटिंग्ज़ खोलें"
 msgid "VPN files"
 msgstr "VPN फ़ाइलें"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "आधुनिक"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5067,6 +5211,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "वर्कस्टेशन"
@@ -5088,9 +5233,22 @@ msgstr "सेटिंग्ज़ थीम के अनुसार कर�
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "पर्याप्त जगह न होने पर सबसे ऊपर के आइकन पहले छिपते हैं"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "क्रम"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5337,6 +5495,7 @@ msgstr "हाई डायनैमिक रेंज"
 msgid "Dock Hiding"
 msgstr "Dock का छिपना"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "मिनिमाइज़ करना"
@@ -5409,6 +5568,7 @@ msgstr "माप की इकाइयाँ"
 msgid "First Day of the Week"
 msgstr "सप्ताह का पहला दिन"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "टैब"
@@ -5537,6 +5697,7 @@ msgstr "टेक्स्ट संपादन"
 msgid "Keyboard Navigation"
 msgstr "कीबोर्ड नेविगेशन"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5678,6 +5839,7 @@ msgstr "Shift से बदलना"
 msgid "Chinese Punctuation"
 msgstr "चीनी विराम चिह्न"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "सीखना"
@@ -5687,6 +5849,7 @@ msgstr "सीखना"
 msgid "Provider"
 msgstr "प्रदाता"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5700,10 +5863,12 @@ msgstr "PIN"
 msgid "4 to 16 digits"
 msgstr "4 से 16 अंक"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "पैटर्न"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PIN से कम सुरक्षित"
@@ -5776,6 +5941,7 @@ msgstr "ऑनलाइन स्रोत आपका IP पता देख �
 msgid "Source"
 msgstr "स्रोत"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "विषय"
@@ -5964,6 +6130,27 @@ msgstr "टेक्स्ट सिर्फ़ तभी भेजा जा�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "टेक्स्ट पाने की अनुमति है"
+
+#~ msgid "Power"
+#~ msgstr "पावर"
+
+#~ msgid "Sleep"
+#~ msgstr "स्लीप"
+
+#~ msgid "Start"
+#~ msgstr "शुरू करें"
+
+#~ msgid "Join"
+#~ msgstr "शामिल हों"
+
+#~ msgid "Tablet"
+#~ msgstr "टैबलेट"
+
+#~ msgid "Model"
+#~ msgstr "मॉडल"
+
+#~ msgid "Sample"
+#~ msgstr "नमूना"
 
 #~ msgid "Image"
 #~ msgstr "इमेज"

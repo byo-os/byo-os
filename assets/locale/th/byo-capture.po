@@ -30,10 +30,12 @@ msgstr "บันทึกวิดีโอส่วนที่เลือก
 msgid "Manage Components…"
 msgstr "จัดการส่วนประกอบ…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "บันทึกเสียง"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "จับภาพ"
@@ -54,7 +56,11 @@ msgstr "คลิปบอร์ด"
 msgid "Other Folder…"
 msgstr "โฟลเดอร์อื่น…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "ตัวตั้งเวลา"
 
@@ -297,3 +303,6 @@ msgstr "เสียงใช้งานไม่ได้เนื่องจ
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire เริ่มบันทึกไม่ได้: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "ตัวตั้งเวลา"

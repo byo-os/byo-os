@@ -18,6 +18,7 @@ msgstr "Nazwy nie mogą zawierać znaków nowego wiersza"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "Nazwy mogą zawierać tylko znaki a–z, 0–9, -, _ i ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "Tekst…"
@@ -38,6 +39,7 @@ msgstr "Data…"
 msgid "List…"
 msgstr "Lista…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "Tabela…"
@@ -95,6 +97,7 @@ msgstr "Przykład: appearance.accent"
 msgid "Undo and Redo"
 msgstr "Cofnij i ponów"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -127,6 +130,7 @@ msgstr "Brak zmienionych ustawień"
 msgid "No keys"
 msgstr "Brak kluczy"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "Dane"
@@ -308,6 +312,7 @@ msgstr "Skróty klawiszowe"
 msgid "Menu with all apps"
 msgstr "Menu ze wszystkimi aplikacjami"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "Ekran blokady"
@@ -360,6 +365,7 @@ msgstr "Zdjęcia"
 msgid "Videos and music"
 msgstr "Wideo i muzyka"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "Czytnik"
@@ -384,6 +390,7 @@ msgstr "Wygaszacz ekranu i usypianie"
 msgid "File search"
 msgstr "Wyszukiwanie plików"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "Udostępnianie"
@@ -2284,10 +2291,12 @@ msgstr "Importuj ustawienia"
 msgid "The settings couldn’t be exported"
 msgstr "Nie udało się wyeksportować ustawień"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "Importuj"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2417,6 +2426,7 @@ msgstr[2] "{count} domen"
 msgid "Text"
 msgstr "Tekst"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "Liczba"
@@ -2425,6 +2435,7 @@ msgstr "Liczba"
 msgid "Boolean"
 msgstr "Wartość logiczna"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "Tabela"

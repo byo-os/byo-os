@@ -6,7 +6,8 @@ use byo_kit::tr_later;
 
 pub static CARDS: [Card; 2] = [
     Card {
-        title: tr_later!("Translator"),
+        // Translators: A heading above the name and email of the person who translates
+        title: tr_later!("person", "Translator"),
         settings: &[
             setting("name", "", tr_later!("Name"), "", Control::Field("")),
             setting(

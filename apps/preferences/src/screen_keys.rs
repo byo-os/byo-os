@@ -6,7 +6,7 @@ use byo_kit::form::{Moves, card_in_order, movable_row, remove, reordered};
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::devices;
 use crate::layouts;
@@ -60,11 +60,13 @@ const WORDS: [Switch; 9] = [
     ("capitals", tr_later!("Auto-capitalization"), ""),
     (
         "full-stops",
+        // Translators: Pressing the space bar twice writes a period (.)
         tr_later!("Period shortcut"),
         tr_later!("Press the space bar twice to insert a period"),
     ),
     (
         "smart-punctuation",
+        // Translators: Turns straight quotes into curly ones and two hyphens into a dash
         tr_later!("Smart punctuation"),
         tr_later!("Uses typographic quotes and dashes"),
     ),
@@ -79,6 +81,7 @@ const KEYS: [Switch; 5] = [
 ];
 
 const FEEDBACK: [Switch; 3] = [
+    // Translators: Each letter is shown larger while its key is pressed
     ("previews", tr_later!("Character previews"), ""),
     ("sounds", tr_later!("Key clicks"), ""),
     (
@@ -92,7 +95,9 @@ const PLACES: [(&str, &str); 5] = [
     ("full", tr_later!("Full Width")),
     ("left", tr_later!("Left Hand")),
     ("right", tr_later!("Right Hand")),
+    // Translators: The on-screen keyboard in two halves, one for each hand
     ("split", tr_later!("Split")),
+    // Translators: The on-screen keyboard floats above everything else
     ("floating", tr_later!("Floating")),
 ];
 
@@ -363,6 +368,7 @@ fn draw_keyboards(settings: &Settings, typing: &Typing, page: &mut Page) {
         }
         if !pads.is_empty() {
             let options = &options(&[
+                // Translators: How words are typed on number keys: with one press for each letter (T9)
                 ("predictive", tr!("Predictive")),
                 ("multitap", tr!("Press Repeatedly")),
             ]);
@@ -384,20 +390,27 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
             "pinned" => tr!("Stays on the screen, even if nothing takes text"),
             _ => "",
         };
-        row("screen-keys-show-r", tr!("Show"), note, page, |page| {
-            let options = &options(&[
-                ("auto", tr!("Automatic")),
-                ("always", tr!("In Text Fields")),
-                ("pinned", tr!("Always")),
-                ("never", tr!("Never")),
-            ]);
-            select(
-                "opt-keyboard-show",
-                options,
-                settings.get("keyboard-show"),
-                page,
-            );
-        });
+        // Translators: A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+        row(
+            "screen-keys-show-r",
+            trc!("label", "Show"),
+            note,
+            page,
+            |page| {
+                let options = &options(&[
+                    ("auto", tr!("Automatic")),
+                    ("always", tr!("In Text Fields")),
+                    ("pinned", tr!("Always")),
+                    ("never", tr!("Never")),
+                ]);
+                select(
+                    "opt-keyboard-show",
+                    options,
+                    settings.get("keyboard-show"),
+                    page,
+                );
+            },
+        );
         row("screen-keys-size-r", tr!("Key size"), "", page, |page| {
             let options = &options(&[
                 ("small", tr!("Small")),
@@ -435,6 +448,7 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
         if list::find("words").is_some_and(|words| !words.is_there()) {
             let note = tr!("Download the most common words of about 40 languages");
             row("screen-list-r", tr!("Word lists"), note, page, |page| {
+                // Translators: The button that downloads word lists or a model
                 button("screen-get-words", tr!("Get…"), "", page);
             });
         }
@@ -451,6 +465,7 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
                     note,
                     page,
                     |page| {
+                        // Translators: The button that downloads word lists or a model
                         button("screen-get-model", tr!("Get…"), "", page);
                     },
                 );
@@ -468,11 +483,13 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
                 &note,
                 page,
                 |page| {
+                    // Translators: Lets the keyboard suggest the removed words again
                     button("screen-suggest-again", tr!("Restore"), "", page);
                 },
             );
         }
     });
+    // Translators: Keys of a keyboard
     card("screen-more", tr!("Keys"), page, |page| {
         switches(&KEYS, settings, page);
         let note = match settings.get("keyboard-modifiers") {
@@ -521,6 +538,7 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
             page,
         );
     });
+    // Translators: Sounds and vibration when keys are pressed
     card("screen-feedback", tr!("Feedback"), page, |page| {
         switches(&FEEDBACK, settings, page)
     });
@@ -528,44 +546,51 @@ pub fn draw(settings: &Settings, typing: &Typing, page: &mut Page) {
         return;
     }
     let note = tr!("A computer keyboard for the mouse or a touchscreen");
-    card_with_note("screen-panel", tr!("Desktop"), note, page, |page| {
-        switches(&[("panel", tr!("Show keyboard panel"), "")], settings, page);
-        let options = &options(&[
-            ("floating", tr!("Floating")),
-            ("docked", tr!("Docked")),
-            ("screen", tr!("Entire Screen")),
-        ]);
-        choice(
-            "panel-place",
-            tr!("Panel position"),
-            "",
-            options,
-            settings,
-            page,
-        );
-        let options = &byo_kit::out::options(&[
-            ("", tr!("None")),
-            ("navigation", tr!("Navigation Keys")),
-            ("numbers", tr!("Navigation Keys and Number Pad")),
-        ]);
-        choice(
-            "panel-keys",
-            tr!("Additional panel keys"),
-            "",
-            options,
-            settings,
-            page,
-        );
-        let more = [
-            ("function-keys", tr!("Function keys"), ""),
-            (
-                "panel-trackpad",
-                tr!("Trackpad below the keys"),
-                tr!("When the panel is docked or fills a screen"),
-            ),
-        ];
-        switches(&more, settings, page);
-    });
+    card_with_note(
+        "screen-panel",
+        trc!("computer", "Desktop"),
+        note,
+        page,
+        |page| {
+            switches(&[("panel", tr!("Show keyboard panel"), "")], settings, page);
+            let options = &options(&[
+                // Translators: The on-screen keyboard floats above everything else
+                ("floating", tr!("Floating")),
+                ("docked", tr!("Docked")),
+                ("screen", tr!("Entire Screen")),
+            ]);
+            choice(
+                "panel-place",
+                tr!("Panel position"),
+                "",
+                options,
+                settings,
+                page,
+            );
+            let options = &byo_kit::out::options(&[
+                ("", tr!("None")),
+                ("navigation", tr!("Navigation Keys")),
+                ("numbers", tr!("Navigation Keys and Number Pad")),
+            ]);
+            choice(
+                "panel-keys",
+                tr!("Additional panel keys"),
+                "",
+                options,
+                settings,
+                page,
+            );
+            let more = [
+                ("function-keys", tr!("Function keys"), ""),
+                (
+                    "panel-trackpad",
+                    tr!("Trackpad below the keys"),
+                    tr!("When the panel is docked or fills a screen"),
+                ),
+            ];
+            switches(&more, settings, page);
+        },
+    );
 }
 
 /// Those that there would be anyway aren't written down, so that they still follow the language of the system.

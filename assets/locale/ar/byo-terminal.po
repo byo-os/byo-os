@@ -163,10 +163,12 @@ msgstr "تُفتح النوافذ الجديدة في"
 msgid "Home folder"
 msgstr "المجلد الرئيسي"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Shell"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "ينطبق على علامات التبويب الجديدة"

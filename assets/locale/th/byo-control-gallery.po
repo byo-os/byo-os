@@ -30,14 +30,11 @@ msgstr "กล้วย"
 msgid "Cherry"
 msgstr "เชอร์รี"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "แกลเลอรีตัวควบคุม"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "ไป"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "เปิดหรือปิด"
 msgid "Checkboxes"
 msgstr "ช่องทำเครื่องหมาย"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "ผสม"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "ปิดใช้งาน"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "สวิตช์"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "เปิดอยู่ตั้งแต่เริ่ม"
@@ -79,6 +80,7 @@ msgstr "เลือกหนึ่งจากหลายตัวเลือ
 msgid "Pop-up menu"
 msgstr "เมนูป๊อปอัป"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "ตัวควบคุมแบบแบ่งส่วน"
@@ -103,6 +105,7 @@ msgstr "ตัวเลข"
 msgid "Slider"
 msgstr "แถบเลื่อนปรับค่า"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "ปุ่มเพิ่มลดค่า"
@@ -151,6 +154,7 @@ msgstr "ใหญ่เท่าพื้นที่ที่มี"
 msgid "Bubble"
 msgstr "ฟองอากาศ"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,13 +169,15 @@ msgid "Some text"
 msgstr "ข้อความบางส่วน"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
-msgstr "ว่าง"
+msgstr "ว่างเปล่า"
 
 #: apps/gallery/src/draw.rs
 msgid "Your name"
 msgstr "ชื่อของคุณ"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "เปลี่ยนไม่ได้"
@@ -220,10 +226,12 @@ msgstr "คำถามที่ต้องระวัง"
 msgid "Delete and Cancel"
 msgstr "ลบและยกเลิก"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "การบันทึก"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "สามปุ่ม"
@@ -264,6 +272,7 @@ msgstr "อาหารกลางวัน"
 msgid "All day"
 msgstr "ทั้งวัน"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "ตัวควบคุม"
@@ -323,3 +332,9 @@ msgstr "จำรหัสผ่าน"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "กิจกรรมใหม่"
+
+#~ msgid "Go"
+#~ msgstr "ไป"
+
+#~ msgid "Empty"
+#~ msgstr "ว่าง"

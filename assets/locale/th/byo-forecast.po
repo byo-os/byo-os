@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "หากคุณยินยอม ระบบจะขอพยากรณ์อากาศจากเซิร์ฟเวอร์นี้สำหรับแต่ละสถานที่ขณะที่แสดงอยู่ที่นี่หรือในแถบเมนู อย่างมากทุกครึ่งชั่วโมง คำขอมีชื่อของแอปนี้ ระบบจะไม่ส่งชื่อสถานที่ของคุณ และไม่ค้นหาตำแหน่งที่ตั้งของคุณเอง"
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "รับพยากรณ์อากาศ"
 
@@ -133,6 +139,7 @@ msgstr "ฝน"
 msgid "Humidity"
 msgstr "ความชื้น"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "ความกดอากาศ"
@@ -221,6 +228,7 @@ msgstr "เซลเซียส"
 msgid "Fahrenheit"
 msgstr "ฟาเรนไฮต์"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "นอต"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "ต.ต.เฉียงเหนือ"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "ลมสงบ"
 
@@ -398,14 +409,17 @@ msgstr "พระอาทิตย์ขึ้น"
 msgid "Sunset"
 msgstr "พระอาทิตย์ตก"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "ดวงอาทิตย์"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "ไม่ตกตลอดทั้งวัน"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "ไม่ขึ้นตลอดทั้งวัน"
@@ -425,3 +439,6 @@ msgstr "วันนี้ระหว่าง {low} ถึง {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "พรุ่งนี้ระหว่าง {low} ถึง {high} {text}"
+
+#~ msgid "Calm"
+#~ msgstr "ลมสงบ"

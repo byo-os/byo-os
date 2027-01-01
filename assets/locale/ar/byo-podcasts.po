@@ -30,6 +30,12 @@ msgstr "إذا وافقت، يستلم هذا الخادم أيضًا عمليا
 msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
 msgstr "إذا وافقت، يستلم هذا الخادم أيضًا عمليات بحثك اللاحقة. تتضمن الطلبات اسم هذا التطبيق. لا يُرسل أي شيء أثناء الكتابة. عند تنزيل كتاب، تأتي ملفاته من خوادم Internet Archive (archive.org)، التي تستلم عنوان IP الخاص بك أيضًا."
 
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
 msgstr "تعذر الوصول إلى الخادم."
@@ -65,6 +71,7 @@ msgstr "انقطع الاتصال."
 msgid "Podcasts"
 msgstr "البودكاست"
 
+#. The newest episodes
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
@@ -85,8 +92,8 @@ msgstr "التالي"
 msgid "Audiobooks"
 msgstr "الكتب الصوتية"
 
+#. Heading of the list of podcasts that someone follows
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/pages.rs
 msgid "Following"
 msgstr "أتابعها"
 
@@ -111,7 +118,11 @@ msgstr "التقدم 30 ثانية"
 msgid "Skip Back 15 Seconds"
 msgstr "الرجوع 15 ثانية"
 
+#. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "timer"
 msgid "Sleep"
 msgstr "إسبات"
 
@@ -124,6 +135,9 @@ msgid "Sleep: at End"
 msgstr "مؤقت النوم: عند النهاية"
 
 #: apps/podcasts/src/draw.rs
+#, fuzzy
+#| msgid "Position"
+msgctxt "time"
 msgid "Position"
 msgstr "الموضع"
 
@@ -435,6 +449,7 @@ msgstr "كتب صوتية مجانية"
 msgid "{duration} left"
 msgstr "متبقٍ {duration}"
 
+#. The state of an episode
 #: apps/podcasts/src/pages.rs
 msgid "Played"
 msgstr "مشغّلة"
@@ -449,6 +464,7 @@ msgstr[3] "{number} من أصل {count} ملفات"
 msgstr[4] "{number} من أصل {count} ملفًا"
 msgstr[5] "{number} من أصل {count} ملف"
 
+#. The state of a download that hasn’t begun yet
 #: apps/podcasts/src/pages.rs
 msgid "Waiting"
 msgstr "قيد الانتظار"
@@ -456,6 +472,17 @@ msgstr "قيد الانتظار"
 #: apps/podcasts/src/pages.rs
 msgid "Paused · {progress}"
 msgstr "متوقف مؤقتًا · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr ""
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr ""
 
 #: apps/podcasts/src/pages.rs
 msgid "{count} new"
@@ -467,6 +494,7 @@ msgstr[3] "{count} جديدة"
 msgstr[4] "{count} جديدة"
 msgstr[5] "{count} جديدة"
 
+#. Someone has listened to all of it
 #: apps/podcasts/src/pages.rs
 msgid "Finished"
 msgstr "انتهى"
@@ -527,6 +555,12 @@ msgstr "الفصول"
 #: apps/podcasts/src/pages.rs
 msgid "Transcript"
 msgstr "النص المنطوق"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -598,6 +632,12 @@ msgstr "أدخل عنوان بودكاست أو موقعه، أو اسمًا ل�
 msgid "Results"
 msgstr "النتائج"
 
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr ""
+
+#. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs
 msgid "Follow"
 msgstr "متابعة"
@@ -733,3 +773,9 @@ msgstr "{hours} س"
 #: apps/podcasts/src/words.rs
 msgid "{hours} hr {minutes} min"
 msgstr "{hours} س {minutes} د"
+
+#~ msgid "Sleep"
+#~ msgstr "إسبات"
+
+#~ msgid "Position"
+#~ msgstr "الموضع"

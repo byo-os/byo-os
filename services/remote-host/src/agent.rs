@@ -246,6 +246,7 @@ impl Agent {
             Kind::Session => {
                 // Its pictures go on without anyone, so that whoever comes next sees something at once.
                 agent.start_stream(SESSION);
+                // Translators: Stands in for the name of a screen that is shown on another computer
                 agent.page(|page| screen::make(SESSION, tr!("Remote"), size, false, page));
             }
             Kind::Share => {
@@ -1230,6 +1231,7 @@ fn ask(name: &str, page: &mut Page) {
     Alert::new(&tr!("Allow “{name}” to control this screen?", name))
         .text(text)
         .button("allow", tr!("Allow"))
+        // Translators: A button that lets someone see the screen, but not control it
         .button("look", tr!("View Only"))
         .button("cancel", tr!("Don’t Allow"))
         .with("default", "cancel")

@@ -30,6 +30,7 @@ msgstr "Pijlen"
 msgid "Communication"
 msgstr "Communicatie"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "Wijzigen"
@@ -69,6 +70,13 @@ msgstr "Mensen"
 msgid "Text"
 msgstr "Tekst"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "Vervoer"
@@ -93,6 +101,7 @@ msgstr "Eén kleur"
 msgid "Interface Elements"
 msgstr "Interface-elementen"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "Gezichten"
@@ -203,7 +212,11 @@ msgstr "Geen pictogram geselecteerd"
 msgid "Common sizes"
 msgstr "Gangbare grootten"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "Gebruik"
 
@@ -216,6 +229,9 @@ msgid "Equivalent icons"
 msgstr "Gelijkwaardige pictogrammen"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "Exporteer"
 
@@ -341,6 +357,12 @@ msgstr "Kan de afbeelding niet maken"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "De pictogramservice heeft geen afbeelding geleverd."
+
+#~ msgid "Usage"
+#~ msgstr "Gebruik"
+
+#~ msgid "Export"
+#~ msgstr "Exporteer"
 
 #~ msgid "Health"
 #~ msgstr "Gezondheid"

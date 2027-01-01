@@ -50,6 +50,7 @@ msgstr "खाते का कुछ डेटा डिलीट नहीं 
 msgid "Forwarded message"
 msgstr "फ़ॉरवर्ड किया गया संदेश"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "प्रेषक"
@@ -58,6 +59,7 @@ msgstr "प्रेषक"
 msgid "Subject"
 msgstr "विषय"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "प्रति"
@@ -196,6 +198,7 @@ msgstr "पढ़ा हुआ चिह्नित करें"
 msgid "Mark as Unread"
 msgstr "बिना पढ़ा चिह्नित करें"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "फ़्लैग करें"
@@ -208,6 +211,7 @@ msgstr "फ़्लैग हटाएँ"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "फ़्लैग “seen” या “flagged” होना चाहिए।"
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "आर्काइव करें"
 msgid "Move to Junk"
 msgstr "जंक में ले जाएँ"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "ले जाएँ"
@@ -412,6 +417,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "आर्काइव"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "जंक"

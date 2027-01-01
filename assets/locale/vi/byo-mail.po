@@ -50,6 +50,7 @@ msgstr "Không thể xóa một số dữ liệu của tài khoản: {error}"
 msgid "Forwarded message"
 msgstr "Thư được chuyển tiếp"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "Từ"
@@ -58,6 +59,7 @@ msgstr "Từ"
 msgid "Subject"
 msgstr "Chủ đề"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Đến"
@@ -196,6 +198,7 @@ msgstr "Đánh dấu là đã đọc"
 msgid "Mark as Unread"
 msgstr "Đánh dấu là chưa đọc"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Gắn cờ"
@@ -208,6 +211,7 @@ msgstr "Gỡ bỏ cờ"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Cờ phải là “seen” hoặc “flagged”."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Lưu trữ"
 msgid "Move to Junk"
 msgstr "Chuyển vào Thư rác"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Chuyển"
@@ -411,6 +416,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Lưu trữ"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "Thư rác"

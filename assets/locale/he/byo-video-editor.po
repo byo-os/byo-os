@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "קטע"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "חיתוך"
@@ -89,6 +90,7 @@ msgstr "השמעה"
 msgid "Play or Pause"
 msgstr "ניגון או השהיה"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "הרצה לאחור"
@@ -125,13 +127,18 @@ msgstr "מעבר לסוף"
 msgid "Show Details"
 msgstr "הצגת הפרטים"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "פנוי"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "מקור"
+msgstr "מקורי"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "שמע בלבד"
 msgid "The picture is black here."
 msgstr "התמונה כאן שחורה."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "איתור…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "היעלמות הדרגתית"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "רגיל"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "פורמט"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "מקור"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "רזולוציה"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "מקור"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "קצב פריימים"
 msgid "Codec"
 msgstr "מקודד"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "יעד"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "איכות"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "גודל הקובץ"
@@ -683,6 +711,15 @@ msgstr "ffmpeg דיווח: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg נכשל ללא הודעת שגיאה."
+
+#~ msgid "Free"
+#~ msgstr "פנוי"
+
+#~ msgid "Original"
+#~ msgstr "מקור"
+
+#~ msgid "Normal"
+#~ msgstr "רגיל"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "अनुवाद"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "अनुवादक"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "भाषाएँ अदल-बदल करें"
 msgid "Copy Translation"
 msgstr "अनुवाद कॉपी करें"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "पसंदीदा"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "लेखन टूल सेटिंग्ज़…"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "अनुवादक"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "अनुवाद"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "अनुवाद"
 msgid "Stop Speaking"
 msgstr "बोलना रोकें"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "बोलें"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "सभी फ़ाइलें"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "बुनियादी बातें"
 
@@ -317,3 +333,6 @@ msgstr "मेरा बैग चोरी हो गया।"
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "कृपया पुलिस को बुलाइए।"
+
+#~ msgid "Basics"
+#~ msgstr "बुनियादी बातें"

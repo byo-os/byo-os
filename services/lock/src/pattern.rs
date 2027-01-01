@@ -153,6 +153,7 @@ impl Pattern {
                 "pointerdown, pointermove, pointerup, pointercancel",
             ),
             val("touch-action", "none"),
+            // Translators: What someone draws with a finger to unlock the screen
             val("aria-label", tr!("Pattern")),
         ];
         page.put_with("view", id, &props, |page| {

@@ -16,6 +16,7 @@ msgstr "外付けディスク"
 msgid "Disk"
 msgstr "ディスク"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "使用中"

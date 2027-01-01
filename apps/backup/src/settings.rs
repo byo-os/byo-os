@@ -35,6 +35,7 @@ pub static CARDS: [Card; 1] = [Card {
             tr_later!("Upload speed"),
             "",
             Control::Select(&[
+                // Translators: How fast backups may be uploaded
                 ("0", tr_later!("Unlimited")),
                 ("500", tr_later!("500 KB/s")),
                 ("1000", tr_later!("1 MB/s")),

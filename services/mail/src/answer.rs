@@ -97,9 +97,11 @@ pub fn begin(how: How, headers: &Headers, mail: &Message, own: &[Person]) -> Sta
     if how == How::Forward {
         let mut text = format!("\n\n-------- {} --------\n", tr!("Forwarded message"));
         for (name, value) in [
+            // Translators: Who sent an email, in front of the name
             (tr!("From"), show(&from)),
             (tr!("Date"), date),
             (tr!("Subject"), headers.text("subject", 1000)),
+            // Translators: The people who get an email
             (tr!("To"), show(&headers.people("to"))),
             (tr!("Cc"), show(&headers.people("cc"))),
         ] {

@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "Doldur"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "Taşı ve Yeniden Boyutlandır"
 
@@ -165,6 +170,7 @@ msgstr "{screen} Ekranına Taşı"
 msgid "Bring All to Front"
 msgstr "Tümünü Öne Getir"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "Pencere"

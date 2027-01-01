@@ -86,9 +86,16 @@ msgid "Server"
 msgstr "サーバー"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "シングルボード"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -100,6 +107,7 @@ msgstr "モデル"
 msgid "Processor"
 msgstr "プロセッサ"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -135,6 +143,7 @@ msgstr "オペレーティングシステム"
 msgid "Kernel"
 msgstr "カーネル"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -167,6 +176,7 @@ msgstr "プロセッサ"
 msgid "Cores"
 msgstr "コア"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -180,15 +190,18 @@ msgstr "最大周波数"
 msgid "Minimum frequency"
 msgstr "最小周波数"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "ガバナー"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "機能"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -215,12 +228,16 @@ msgstr "キャッシュされたファイル"
 msgid "Waiting to be written"
 msgstr "書き込み待ち"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "共有"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -238,6 +255,7 @@ msgstr "速度"
 msgid "Part number"
 msgstr "部品番号"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -247,16 +265,18 @@ msgstr "ドライバー"
 msgid "Driver version"
 msgstr "ドライバーのバージョン"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "使用中"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "使用中のメモリ"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "バス"
@@ -282,6 +302,8 @@ msgstr "{size}インチ（{width} × {height} cm）"
 msgid "Native resolution"
 msgstr "ネイティブ解像度"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -349,6 +371,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "ブリッジ"
@@ -376,6 +399,7 @@ msgstr "アドレス"
 msgid "Router"
 msgstr "ルーター"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "信号"
@@ -414,6 +438,7 @@ msgstr "DNSサーバー"
 msgid "Adapter {name}"
 msgstr "アダプター{name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "インターフェイス"
@@ -427,6 +452,7 @@ msgstr "チップ"
 msgid "Unknown device"
 msgstr "不明なデバイス"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -436,6 +462,7 @@ msgstr "電源"
 msgid "USB version"
 msgstr "USBのバージョン"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "ポート"
@@ -445,6 +472,9 @@ msgid "Card manufacturer"
 msgstr "カードの製造元"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "リンク"
 
@@ -465,10 +495,12 @@ msgstr "ゲームコントローラー"
 msgid "Mouse"
 msgstr "マウス"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "ボタン"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -519,12 +551,14 @@ msgstr "フル充電"
 msgid "Battery ({name})"
 msgstr "バッテリー（{name}）"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "残量"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -543,6 +577,7 @@ msgstr "充放電回数"
 msgid "Voltage"
 msgstr "電圧"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "種類"
@@ -581,6 +616,7 @@ msgstr "温度"
 msgid "Kernel build"
 msgstr "カーネルのビルド"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "パッケージ"
@@ -611,6 +647,7 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count}バイト"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "アクティビティ"
@@ -631,6 +668,13 @@ msgstr "コア{number}"
 msgid "Usage"
 msgstr "使用率"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "空き"
@@ -643,10 +687,12 @@ msgstr "使用中のスワップ"
 msgid "Removable, read-only"
 msgstr "リムーバブル、読み出し専用"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "リムーバブル"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "読み出し専用"
@@ -688,6 +734,7 @@ msgstr "高効率"
 msgid "Level {number}"
 msgstr "レベル{number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "周波数"
@@ -705,10 +752,12 @@ msgstr "L1命令"
 msgid "L1 data"
 msgstr "L1データ"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "モジュール"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -722,6 +771,7 @@ msgstr "オン、メインディスプレイ"
 msgid "Resolution"
 msgstr "解像度"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -745,6 +795,7 @@ msgstr "外付け"
 msgid "Location"
 msgstr "場所"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "チャンネル"
@@ -757,6 +808,7 @@ msgstr "信号とノイズ"
 msgid "Security"
 msgstr "セキュリティ"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "アダプター"
@@ -781,11 +833,14 @@ msgstr "ケース{percent}"
 msgid "Output and input"
 msgstr "出力と入力"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "出力"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -807,6 +862,7 @@ msgstr "入力チャンネル"
 msgid "Sample rate"
 msgstr "サンプルレート"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "スロット"
@@ -827,6 +883,7 @@ msgstr "マウスまたはトラックパッド"
 msgid "Touch or pen"
 msgstr "タッチまたはペン"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "状態"
@@ -968,6 +1025,11 @@ msgstr "拡大率"
 msgid "Muted"
 msgstr "ミュート中"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "使用中"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "音量"
@@ -1035,9 +1097,16 @@ msgstr "デスクトップのコンポーネント"
 msgid "Not responding"
 msgstr "応答なし"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "実行中"
+
+#~ msgid "Installed"
+#~ msgstr "インストール済み"
+
+#~ msgid "Link"
+#~ msgstr "リンク"
 
 #~ msgid "Received"
 #~ msgstr "受信済み"

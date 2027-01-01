@@ -37,6 +37,7 @@ pub enum Tab {
 }
 
 const TABS: [(Tab, &str, &str); 3] = [
+    // Translators: A tab with sliders for the light and colors of a photo
     (Tab::Adjust, "adjust", tr_later!("Adjust")),
     (Tab::Filters, "filters", tr_later!("Filters")),
     (Tab::Crop, "crop", tr_later!("Crop")),
@@ -577,6 +578,7 @@ fn adjusting(editor: &Editor) -> Vec<Part> {
         .is_some_and(|l| l.enhanced == *values);
     let enhance = Part::new("button", "do-enhance", |id, page| {
         let mut props = vec![
+            // Translators: The verb, on a button: improves a photo automatically
             val("label", tr!("Enhance")),
             val("icon", "sf:wand.and.stars fd:tools-wizard"),
             val("class", "w-full shrink-0"),
@@ -661,6 +663,7 @@ fn turning(editor: &Editor) -> Part {
             page.view("edit-turns", "w-full flex-row flex-wrap gap-2", |page| {
                 button("do-left", tr!("Rotate Left"), "", page);
                 button("do-right", tr!("Rotate Right"), "", page);
+                // Translators: The verb: mirror a photo
                 button("do-flip", tr!("Flip"), "", page);
             });
             page.view("edit-crop-reset", "w-full flex-row", |page| {

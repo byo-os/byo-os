@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "Düşük Güç"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Dengeli"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "Başarım"
 
@@ -121,14 +125,17 @@ msgstr "{app} menüleri"
 msgid "Dark Mode"
 msgstr "Koyu Mod"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "Sessiz"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "Döndür"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "Yatay"
@@ -137,10 +144,12 @@ msgstr "Yatay"
 msgid "Screenshot"
 msgstr "Ekran Resmi"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "Ses Kaydet"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "Çıkmaya Zorla…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Ekranı Kilitle"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app} (yanıt vermiyor)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done}/{total}"
 
@@ -234,6 +251,7 @@ msgstr "{done}/{total} {unit}"
 msgid "paused"
 msgstr "duraklatıldı"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "bekliyor"
@@ -255,6 +273,7 @@ msgstr "Görev Yöneticisi’ni Aç"
 msgid "Now Playing"
 msgstr "Şu An Çalan"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "Görevler"
@@ -263,6 +282,7 @@ msgstr "Görevler"
 msgid "Workspaces"
 msgstr "Çalışma Alanları"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "Pencereler"
@@ -319,3 +339,12 @@ msgstr "Yeni Çalışma Alanı"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Tam Ekran"
+
+#~ msgid "Balanced"
+#~ msgstr "Dengeli"
+
+#~ msgid "Performance"
+#~ msgstr "Başarım"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Ekranı Kilitle"

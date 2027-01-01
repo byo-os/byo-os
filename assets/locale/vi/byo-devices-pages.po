@@ -6,6 +6,7 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "Mở tệp"
@@ -26,6 +27,7 @@ msgstr "Terminal"
 msgid "Can’t open the terminal"
 msgstr "Không thể mở terminal"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "Mở ứng dụng"
@@ -66,6 +68,7 @@ msgstr "Bàn di chuột"
 msgid "Can’t control this device"
 msgstr "Không thể điều khiển thiết bị này"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "Người này không thể kết nối với thiết bị của bạn ha
 msgid "Block “{title}”?"
 msgstr "Chặn “{title}”?"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "Chặn"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "Chọn cách lấy lại quyền truy cập nếu bạn mất tất cả thiết bị."
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "Bạn cũng nhận được một mã qua email."
 
@@ -383,6 +393,7 @@ msgstr "Một người xác nhận rằng đó là bạn"
 msgid "Trusted person"
 msgstr "Người tin cậy"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "Khôi phục"
@@ -563,6 +574,7 @@ msgstr "Không khả dụng nếu không có máy chủ"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "Nếu mất tất cả thiết bị, bạn không thể khôi phục tài khoản."
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "Đặt…"
@@ -636,10 +648,15 @@ msgstr "Ngay cả người đưa được một thiết bị vào tài khoản c
 msgid "Remote access"
 msgstr "Truy cập từ xa"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "Đã đặt"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "Chưa đặt"
@@ -716,6 +733,7 @@ msgstr "Trẻ em"
 msgid "For All My Devices"
 msgstr "Cho tất cả thiết bị của tôi"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -795,6 +813,7 @@ msgstr "Chỉ trong cùng một mạng, không cần máy chủ"
 msgid "Set Up for a Child…"
 msgstr "Thiết lập cho trẻ em…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "Thất lạc"
@@ -928,6 +947,7 @@ msgstr "Chia sẻ thư mục và lịch, đồng thời đặt giới hạn cho 
 msgid "Add Member…"
 msgstr "Thêm thành viên…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -983,6 +1003,7 @@ msgstr "Ai đó"
 msgid "Decline"
 msgstr "Từ chối"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1013,6 +1034,8 @@ msgstr "Rời nhóm…"
 msgid "To leave, make someone else an organizer first."
 msgstr "Để rời đi, trước tiên hãy chọn một người khác làm người tổ chức."
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1026,6 +1049,7 @@ msgstr "Trẻ thấy những gì bạn quyết định."
 msgid "Update BYO/OS to allow this."
 msgstr "Cập nhật BYO/OS để cho phép việc này."
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "Đã quyết định"
@@ -1211,6 +1235,7 @@ msgstr "Muốn kết nối"
 msgid "Needs help"
 msgstr "Cần trợ giúp"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "Đã khôi phục"
@@ -1219,6 +1244,7 @@ msgstr "Đã khôi phục"
 msgid "New role"
 msgstr "Vai trò mới"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "Đã hỏi"
@@ -1233,8 +1259,9 @@ msgid "Groups"
 msgstr "Nhóm"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "Đã chặn"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1253,6 +1280,7 @@ msgstr "Nhóm mới…"
 msgid "Add Person…"
 msgstr "Thêm người…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "Kết thúc"
@@ -1302,6 +1330,7 @@ msgstr "Bạn đã xác nhận đúng là họ. Các thiết bị khác của h�
 msgid "They have chosen you to confirm that it’s them."
 msgstr "Họ đã chọn bạn để xác nhận danh tính của họ."
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "Trợ giúp…"
@@ -1323,6 +1352,10 @@ msgid "Unblock"
 msgstr "Bỏ chặn"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Đã chặn"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "Quyền tùy chỉnh"
 
@@ -1338,6 +1371,7 @@ msgstr "Cả thư mục được chia sẻ và máy in"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "Hãy chắc chắn rằng đây thực sự là thiết bị của họ. Cả hai phải có mặt hoặc đang trong một cuộc gọi."
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1379,6 +1413,7 @@ msgstr "Không thể thay đổi thời điểm hỏi cụm mật khẩu"
 msgid "Can’t stop the session"
 msgstr "Không thể dừng phiên"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "Người tổ chức"
@@ -1531,10 +1566,12 @@ msgstr "Một việc mà phiên bản này không biết"
 msgid "Ask the first time"
 msgstr "Hỏi lần đầu"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "Hỏi"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "Hằng ngày"
@@ -1631,6 +1668,7 @@ msgstr "Đã cập nhật bản sao của một thư mục được chia sẻ"
 msgid "Use my printers"
 msgstr "Dùng máy in của tôi"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "Đã in"
@@ -1826,6 +1864,7 @@ msgstr "Trước tiên phải có người lớn cho phép."
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "Bạn không thể mở những gì nhóm chia sẻ nữa. Những người khác vẫn nằm trong liên hệ của bạn. Để quay lại, phải có người mời bạn."
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "Rời đi"
@@ -2148,6 +2187,7 @@ msgstr "Chỉ xác nhận nếu cả hai hiển thị cùng các con số:"
 msgid "Confirm on the other device."
 msgstr "Xác nhận trên thiết bị kia."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "Số khớp"
@@ -2164,6 +2204,7 @@ msgstr "Tôi đã mất các thiết bị…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "Nhập mã đã được gửi đến địa chỉ email của bạn. Nếu vẫn còn các thiết bị khác, bạn phải xác nhận thiết bị này trên từng thiết bị đó."
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "Mã"
@@ -2478,6 +2519,7 @@ msgstr "Thiết bị không trực tuyến và sẽ bị khóa ngay khi trực t
 msgid "Remove from Account…"
 msgstr "Gỡ bỏ khỏi tài khoản…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "Khóa"
@@ -2726,6 +2768,7 @@ msgstr "Những người, nhóm và thư mục được chia sẻ mà bạn có 
 msgid "Don’t Move"
 msgstr "Không chuyển"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "Chuyển"
@@ -2851,6 +2894,9 @@ msgid "Install App"
 msgstr "Cài đặt ứng dụng"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Khóa màn hình"
 
@@ -2895,6 +2941,7 @@ msgstr "Với tư cách khách"
 msgid "Online"
 msgstr "Trực tuyến"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "Đang ngủ"
@@ -3119,6 +3166,12 @@ msgstr "Thiết bị kia không phản hồi."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Thiết bị kia có phiên bản BYO/OS khác. Hãy cập nhật cả hai rồi thử lại."
+
+#~ msgid "Set"
+#~ msgstr "Đã đặt"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Khóa màn hình"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "Trên thiết bị mới, mở Cài đặt, rồi chọn \"Thiết lập tài khoản\" và \"Đăng nhập…\"."

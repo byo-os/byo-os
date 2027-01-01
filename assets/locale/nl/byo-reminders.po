@@ -26,13 +26,14 @@ msgid "Reminder"
 msgstr "Herinnering"
 
 #: apps/reminders/src/draw.rs
+msgctxt "state"
 msgid "Completed"
-msgstr "Voltooid"
+msgstr ""
 
 #: apps/reminders/src/draw.rs
-#: apps/reminders/src/settings.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "Met vlag"
+msgstr ""
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -99,10 +100,20 @@ msgstr "Toon voltooide"
 msgid "Full Screen"
 msgstr "Schermvullende weergave"
 
+#. The list of reminders with a date
 #: apps/reminders/src/draw.rs
 #: apps/reminders/src/settings.rs
 msgid "Scheduled"
 msgstr "Gepland"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Met vlag"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Voltooid"
 
 #: apps/reminders/src/draw.rs
 msgid "This Evening"
@@ -203,10 +214,12 @@ msgstr "Huisdieren"
 msgid "Garden"
 msgstr "Tuin"
 
+#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Repairs"
 msgstr "Reparaties"
 
+#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Geld"
@@ -220,9 +233,17 @@ msgstr "Ster"
 msgid "Reminders"
 msgstr "Herinneringen"
 
+#. The verb: mark a reminder as completed
+#. The verb: mark a reminder with a flag
 #: apps/reminders/src/draw.rs
 msgid "Flag"
 msgstr "Voeg vlag toe"
+
+#. The verb: mark a reminder as completed
+#: apps/reminders/src/draw.rs
+msgctxt "complete"
+msgid "Done"
+msgstr ""
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -284,14 +305,20 @@ msgstr "Herinnering"
 msgid "Notes"
 msgstr "Notities"
 
+#. Label: when something has to be done
 #: apps/reminders/src/draw.rs
 msgid "Due"
 msgstr "Einddatum"
 
+#. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Herhaal"
 
+#. A label for the date on which a reminder stops repeating
 #: apps/reminders/src/draw.rs
 msgid "Until"
 msgstr "Tot"
@@ -300,6 +327,7 @@ msgstr "Tot"
 msgid "Date or “{example}”"
 msgstr "Datum of ‘{example}’"
 
+#. A label for when to be reminded, such as “5 minutes before”
 #: apps/reminders/src/draw.rs
 msgid "Remind"
 msgstr "Herinner"
@@ -313,6 +341,7 @@ msgstr "Tags"
 msgid "home, garden"
 msgstr "thuis, tuin"
 
+#. A web address. The noun
 #: apps/reminders/src/draw.rs
 msgid "Link"
 msgstr "Link"
@@ -405,6 +434,7 @@ msgstr "Herinner me"
 msgid "For reminders with a date but no time"
 msgstr "Voor herinneringen met een datum maar zonder tijd"
 
+#. A heading above reminders that are late
 #: apps/reminders/src/shown.rs
 msgid "Overdue"
 msgstr "Verlopen"
@@ -485,11 +515,20 @@ msgstr "1 uur ervoor"
 msgid "1 day before"
 msgstr "1 dag ervoor"
 
+#. The priority of a reminder
 #: apps/reminders/src/words.rs
 msgid "Low"
 msgstr "Laag"
 
 #: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "Medium"
+msgstr ""
+
+#: apps/reminders/src/words.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "priority"
 msgid "High"
 msgstr "Hoog"
 
@@ -498,6 +537,7 @@ msgstr "Hoog"
 msgid "{day} at {time}"
 msgstr "{day} om {time}"
 
+#. It is repeated in some way that can’t be said in short
 #: apps/reminders/src/words.rs
 msgid "Repeats"
 msgstr "Herhaling"
@@ -521,6 +561,12 @@ msgstr "{every} op de laatste dag"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every} op dag {day}"
+
+#~ msgid "Repeat"
+#~ msgstr "Herhaal"
+
+#~ msgid "High"
+#~ msgstr "Hoog"
 
 #~ msgid "Home"
 #~ msgstr "Thuis"

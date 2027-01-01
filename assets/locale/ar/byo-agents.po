@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "انتهت"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "إظهار الأقدم"
 
@@ -158,7 +164,11 @@ msgstr "إرفاق ملفات"
 msgid "{used} of {total}"
 msgstr "{used} من {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "إضافة إلى الانتظار"
 
@@ -263,6 +273,7 @@ msgstr "تعذر تحميل القائمة: {error}"
 msgid "Downloaded on start"
 msgstr "يُنزّل عند البدء"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "مثبت"
@@ -370,6 +381,9 @@ msgid "The terminal output is no longer available"
 msgstr "لم تعد مخرجات الطرفية متوفرة"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "انتهى"
 
@@ -381,10 +395,12 @@ msgstr "انتهى بالحالة {code}"
 msgid "Ended by signal {signal}"
 msgstr "أنهته الإشارة {signal}"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "قيد الانتظار"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "قيد التشغيل"
@@ -393,7 +409,11 @@ msgstr "قيد التشغيل"
 msgid "Failed"
 msgstr "فشل"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "متوقف"
 
@@ -405,6 +425,7 @@ msgstr "شيء ما"
 msgid "With {name}"
 msgstr "باستخدام {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "الأفكار"
@@ -453,6 +474,7 @@ msgstr "سجّل الدخول إلى {name} للمتابعة"
 msgid "Restart"
 msgstr "إعادة التشغيل"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "الخطة"
@@ -537,10 +559,12 @@ msgstr "الرابط"
 msgid "{number}, from line {line}"
 msgstr "{number}، من السطر {line}"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "الأسطر"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "المتغير"
@@ -582,3 +606,12 @@ msgstr[2] "اثنان آخران"
 msgstr[3] "{count} أخرى"
 msgstr[4] "{count} آخر"
 msgstr[5] "{count} آخر"
+
+#~ msgid "Queue"
+#~ msgstr "إضافة إلى الانتظار"
+
+#~ msgid "Finished"
+#~ msgstr "انتهى"
+
+#~ msgid "Stopped"
+#~ msgstr "متوقف"

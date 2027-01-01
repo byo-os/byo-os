@@ -531,6 +531,7 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
                 "opaque".into(),
                 tr!("Move everything"),
                 !tools.leaves_out,
+                // Translators: When moving a selection, its background is moved, too
                 &words(tr!("Opaque")),
             ));
             let label = tr!("Leave out Color 2");
@@ -538,6 +539,7 @@ fn options(n: u64, window: &Window, tools: &Tools) -> Vec<Part> {
                 "through".into(),
                 label,
                 tools.leaves_out,
+                // Translators: Color 2 is left out when drawing
                 &words(tr!("Transparent")),
             ));
         }
@@ -1001,6 +1003,7 @@ fn sheet_parts(window: &Window) -> Vec<Part> {
     };
     let n = window.number;
     let action = match sizing.is_canvas {
+        // Translators: The verb, on a button: change the size of the canvas
         true => tr!("Change"),
         false => tr!("Resize"),
     };

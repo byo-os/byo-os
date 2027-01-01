@@ -33,7 +33,7 @@ const CATEGORIES: [(&str, &str); 7] = [
     ("serif", tr_later!("Serif")),
     (MONO, tr_later!("Monospaced")),
     ("handwriting", tr_later!("Handwriting")),
-    ("display", tr_later!("Display")),
+    ("display", tr_later!("font", "Display")),
     ("symbols", tr_later!("Symbols")),
     ("emoji", tr_later!("Emoji")),
 ];

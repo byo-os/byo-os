@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "พร้อมใช้งาน"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
@@ -69,3 +75,9 @@ msgstr "ไฟล์ของพจนานุกรมจะถูกลบ"
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "เอา “{name}” ออกไม่ได้: {error}"
+
+#~ msgid "Available"
+#~ msgstr "พร้อมใช้งาน"
+
+#~ msgid "Installed"
+#~ msgstr "ติดตั้งแล้ว"

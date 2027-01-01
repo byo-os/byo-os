@@ -43,6 +43,7 @@ msgstr "העברת הסימול למעלה"
 msgid "Move Symbol Down"
 msgstr "העברת הסימול למטה"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "שם או סימול"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "תוצאות"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "נוסף"
@@ -198,6 +205,7 @@ msgstr "שנה"
 msgid "5Y"
 msgstr "5 ש׳"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "רשימת מעקב"
@@ -430,6 +438,7 @@ msgstr "לקבל מחירי קריפטו מהאינטרנט?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "אם תסכימו, מחירים יתבקשו מהשרת הזה כשתפתחו את ״מניות״ או תשתמשו בו, לכל היותר פעם בכמה דקות. הבקשות כוללות את שם היישום הזה ואת המטבע שבחרתם."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "מפתח"
@@ -474,9 +483,13 @@ msgid "Previous close"
 msgstr "הסגירה הקודמת"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "מחזור"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -657,6 +670,9 @@ msgstr "ל-{label} אין מחירים לסימול הזה."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "לא ניתן לקרוא את התשובה ש-{label} שלח."
+
+#~ msgid "Volume"
+#~ msgstr "מחזור"
 
 #~ msgid "High"
 #~ msgstr "גבוהה"

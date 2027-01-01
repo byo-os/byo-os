@@ -19,7 +19,8 @@ const UNITS: Control = Control::Select(&[
 
 const WHEEL: Control = Control::Select(&[
     ("move", tr_later!("Move the map")),
-    ("zoom", tr_later!("Zoom")),
+    // Translators: What the mouse wheel does: “Move the map” or “Zoom”
+    ("zoom", tr_later!("button", "Zoom")),
 ]);
 
 const SIZES: Control = Control::Select(&[
@@ -30,8 +31,10 @@ const SIZES: Control = Control::Select(&[
 ]);
 
 const STYLES: Control = Control::Select(&[
-    ("standard", tr_later!("Standard")),
+    // Translators: The ordinary look of the map, next to “Quiet”
+    ("standard", tr_later!("map", "Standard")),
     ("quiet", trc_later!("map", "Quiet")),
+    // Translators: A style of the map
     ("classic", tr_later!("Classic")),
 ]);
 
@@ -79,6 +82,7 @@ pub static CARDS: [Card; 3] = [
                 tr_later!("Shown when zoomed in"),
                 Control::Switch,
             ),
+            // Translators: Names of places on the map
             setting("labels", "true", tr_later!("Labels"), "", Control::Switch),
         ],
     },

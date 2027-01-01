@@ -56,6 +56,7 @@ msgstr "Перемістити на початок"
 msgid "Move to Bottom"
 msgstr "Перемістити в кінець"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Піри"
@@ -117,14 +118,16 @@ msgstr[1] "{number} із {count} файлів, {size}"
 msgstr[2] "{number} із {count} файлів, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "Завантажено"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Вивантажено"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, рейтинг {ratio}"
@@ -137,6 +140,7 @@ msgstr "Швидкість"
 msgid "Down {down}, up {up}"
 msgstr "Завантаження {down}, вивантаження {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "під’єднано: {connected}, надсилають: {sending}, отримують: {receiving}"
@@ -149,6 +153,7 @@ msgstr "{size} із {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Так, пірів можна знайти лише через його трекери"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Приватне"
@@ -283,6 +288,10 @@ msgid "Torrent error"
 msgstr "Помилка торента"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Завантажено"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "Від {count} піра"
@@ -357,9 +366,13 @@ msgid "No peers available"
 msgstr "Немає доступних пірів"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "Завантаження"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "Роздавання"
@@ -368,6 +381,7 @@ msgstr "Роздавання"
 msgid "Completed"
 msgstr "Виконано"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Помилки"
@@ -511,3 +525,6 @@ msgstr "«{name}» використовує лише BitTorrent v2, який Tra
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Торент {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "Завантаження"

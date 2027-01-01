@@ -179,18 +179,23 @@ msgstr "Jeu de couleurs"
 msgid "Customize…"
 msgstr "Personnaliser…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "Inactive"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "Active"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "Sélectionné"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -373,6 +378,7 @@ msgstr "Très petit"
 msgid "Extra large"
 msgstr "Très grand"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "Énorme"
@@ -448,6 +454,7 @@ msgstr "Argent"
 msgid "Teal"
 msgstr "Bleu sarcelle"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "Bleu marine"
@@ -512,6 +519,7 @@ msgstr "Image en mode sombre"
 msgid "Use Same Image"
 msgstr "Utiliser la même image"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "Mise à l’échelle"
@@ -629,10 +637,12 @@ msgstr "Le texte et les contrôles sont nets. Seul ce que les apps dessinent ell
 msgid "Fractional scaling"
 msgstr "Échelle fractionnaire"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "Net"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "Uniforme"
@@ -657,6 +667,7 @@ msgstr "Logiciel, sans composition"
 msgid "Software, Simplified"
 msgstr "Logiciel, simplifié"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -679,10 +690,12 @@ msgstr "4 gris"
 msgid "Black and White"
 msgstr "Noir et blanc"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "Normal"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -782,6 +795,7 @@ msgstr "Menus des apps"
 msgid "Top of screen"
 msgstr "En haut de l’écran"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -789,9 +803,9 @@ msgstr "Dans les fenêtres"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "Flottants"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -997,12 +1011,13 @@ msgstr "Volume"
 msgid "Unmute"
 msgstr "Réactiver le son"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "Sortie"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "Saisie"
 
@@ -1066,7 +1081,7 @@ msgid "Low Power"
 msgstr "Économie d’énergie"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Équilibré"
 
@@ -1162,6 +1177,7 @@ msgstr "Les champs d’une seule ligne démarrent en mode insertion"
 msgid "Text editing"
 msgstr "Édition de texte"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "Standard"
@@ -1189,6 +1205,7 @@ msgstr "Pendant le défilement"
 msgid "Overscroll"
 msgstr "Défilement au-delà du bord"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "Rebond"
@@ -1232,6 +1249,7 @@ msgstr "Animations des fenêtres"
 msgid "Fade and zoom"
 msgstr "Fondu et zoom"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "Délavé"
@@ -1403,6 +1421,7 @@ msgstr "Les réglages ne sont pas disponibles car byo-settings n’est pas en co
 msgid "Nudge Flat"
 msgstr "Nudge Plat"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "Original"
@@ -1415,6 +1434,7 @@ msgstr "Arrondi"
 msgid "Squircle"
 msgstr "Squircle"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "Cercle"
@@ -1448,6 +1468,7 @@ msgstr "Position du Dock"
 msgid "App menu style"
 msgstr "Style des menus des apps"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "Titres"
@@ -1484,6 +1505,7 @@ msgstr "Fond d’écran du thème"
 msgid "Same for all"
 msgstr "La même pour toutes"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "Différentes"
@@ -1547,6 +1569,7 @@ msgstr "Bureau et Dock"
 msgid "Menus"
 msgstr "Menus"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1608,6 +1631,7 @@ msgstr "Boîte de réception"
 msgid "Photos"
 msgstr "Photos"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "Dossier personnel"
@@ -1656,6 +1680,7 @@ msgstr "Tomates"
 msgid "Not Next to It"
 msgstr "Pas à côté"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "Au-dessus"
@@ -1668,6 +1693,7 @@ msgstr "En dessous"
 msgid "Not on the same network"
 msgstr "N’est pas sur le même réseau"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "Verrouillé"
@@ -1760,11 +1786,13 @@ msgstr "Les fichiers VPN ne peuvent pas être importés sur cet ordinateur"
 msgid "Couldn’t import the file"
 msgstr "Impossible d’importer le fichier"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "Ouverture des archives"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "Décompresser"
@@ -1772,6 +1800,13 @@ msgstr "Décompresser"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "Afficher le contenu"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1796,6 +1831,7 @@ msgstr "Uniquement quand ils sont en ligne"
 msgid "Pause indexing"
 msgstr "Suspendre l’indexation"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1839,6 +1875,7 @@ msgstr "Apparaît dans le coin pendant quelques secondes. Appuyez dessus pour l�
 msgid "Include window shadows"
 msgstr "Inclure l’ombre des fenêtres"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "Enregistrements"
@@ -1896,6 +1933,7 @@ msgid_plural "After {count} minutes"
 msgstr[0] "Après {count} minute"
 msgstr[1] "Après {count} minutes"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "Écran verrouillé"
@@ -1977,6 +2015,7 @@ msgstr "Les éléments épinglés ne sont pas comptés"
 msgid "Maximum number"
 msgstr "Nombre maximal"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "Conserver pendant"
@@ -1997,6 +2036,7 @@ msgstr "30 jours"
 msgid "1 year"
 msgstr "1 an"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "Toujours"
@@ -2122,6 +2162,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "panneau barre des tâches"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2168,6 +2209,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "écran écrans moniteur moniteurs résolution disposition"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "Alimentation"
 
@@ -2239,10 +2283,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "système ordinateur"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "À propos"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2359,10 +2405,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "sandbox bac à sable restreindre fichiers réseau accès apps"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "Verrouiller l’écran"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2864,16 +2912,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "majuscules phrases clavier à l’écran maj"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "Raccourci pour le point"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "point double appui espace deux fois clavier à l’écran"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2932,6 +2983,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "prédire phrases mots ia ai modèle de langage clavier à l’écran"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2961,11 +3013,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "contrôle control ctrl option alt commande échap escape tabulation terminal code"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "Clics des touches"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3541,6 +3595,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "partager imprimer autres appareils"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3561,6 +3616,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "arrêter index batterie"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3928,6 +3984,7 @@ msgstr "Onglets en bas"
 msgid "Separate page"
 msgstr "Page séparée"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3968,10 +4025,15 @@ msgstr "Moniteur et suspension d’activité"
 msgid "Sleep when plugged in"
 msgstr "Suspendre l’activité sur secteur"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "Suspendre l’activité"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "Aléatoire"
@@ -3984,6 +4046,7 @@ msgstr "Un autre à chaque fois."
 msgid "Start Now"
 msgstr "Démarrer maintenant"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "Message"
@@ -3992,7 +4055,11 @@ msgstr "Message"
 msgid "Choose Folder…"
 msgstr "Choisir un dossier…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "Démarrer"
 
@@ -4037,10 +4104,12 @@ msgstr "Apprendre les nouveaux mots"
 msgid "Words stay on this device"
 msgstr "Les mots restent sur cet appareil"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Appuyez deux fois sur la barre d’espace pour insérer un point"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Utilise des guillemets et des tirets typographiques"
@@ -4074,9 +4143,15 @@ msgstr "Main gauche"
 msgid "Right Hand"
 msgstr "Main droite"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "Divisé"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Flottants"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4138,6 +4213,7 @@ msgstr "Toujours disponible pour les adresses et les mots de passe"
 msgid "Add keyboard"
 msgstr "Ajouter un clavier"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "Saisie prédictive"
@@ -4165,6 +4241,12 @@ msgstr "Sur les téléphones, et ailleurs quand vous sélectionnez un champ de t
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "Reste à l’écran, même si rien n’attend de texte"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4194,6 +4276,7 @@ msgstr "Télécharger les mots les plus courants d’environ 40 langues"
 msgid "Word lists"
 msgstr "Listes de mots"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "Obtenir…"
@@ -4215,12 +4298,12 @@ msgstr "Mots appris"
 msgid "Removed suggestions"
 msgstr "Suggestions retirées"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "Restaurer"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "Touches"
@@ -4270,6 +4353,7 @@ msgstr "Touches de navigation et pavé numérique"
 msgid "Additional keys"
 msgstr "Touches supplémentaires"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "Son et vibration"
@@ -4277,6 +4361,12 @@ msgstr "Son et vibration"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "Un clavier d’ordinateur pour la souris ou un écran tactile"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4324,6 +4414,7 @@ msgstr "Espaces de travail"
 msgid "Shared ones switch on all displays at once"
 msgstr "Les espaces partagés changent sur tous les moniteurs à la fois"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "Séparés"
@@ -4341,6 +4432,7 @@ msgstr "Affiche sur chaque moniteur son numéro et son nom"
 msgid "Display numbers"
 msgstr "Numéros des moniteurs"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "Identifier"
@@ -4369,10 +4461,12 @@ msgstr "Utiliser comme"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "Les téléphones ont un écran d’accueil et des apps qui remplissent l’écran. Ils ne sont pas disposés avec les autres moniteurs."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "Portrait"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "Paysage"
@@ -4411,10 +4505,18 @@ msgstr[1] "La résolution précédente sera restaurée dans {count} secondes, sa
 msgid "Keep This Resolution?"
 msgstr "Conserver cette résolution ?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "Conserver"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4428,10 +4530,12 @@ msgstr "WEP (non sécurisé)"
 msgid "WPA Enterprise"
 msgstr "WPA Entreprise"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "Faible"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "Correct"
@@ -4440,6 +4544,7 @@ msgstr "Correct"
 msgid "Good"
 msgstr "Bon"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "Excellent"
@@ -4504,6 +4609,7 @@ msgstr "Impossible d’appliquer les modifications"
 msgid "Automatic (DHCP)"
 msgstr "Automatique (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "Manuel"
@@ -4616,6 +4722,7 @@ msgstr "Réseau à données limitées"
 msgid "Connection"
 msgstr "Connexion"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "Signal"
@@ -4625,6 +4732,7 @@ msgstr "Signal"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "Canal"
@@ -4649,6 +4757,7 @@ msgstr "Adresse IPv6"
 msgid "Hardware address"
 msgstr "Adresse matérielle"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "Interface"
@@ -4666,6 +4775,9 @@ msgid "Unpair…"
 msgstr "Annuler le jumelage…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "Rejoindre"
 
@@ -4718,10 +4830,12 @@ msgstr "Pour l’utiliser à nouveau, vous devrez le jumeler une nouvelle fois."
 msgid "Its settings will be deleted."
 msgstr "Ses réglages seront supprimés."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "Oublier"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Le mot de passe vous sera demandé pour rejoindre à nouveau ce réseau."
@@ -4734,6 +4848,7 @@ msgstr "Casque-micro"
 msgid "Headphones"
 msgstr "Casque"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "Haut-parleur"
@@ -4746,7 +4861,11 @@ msgstr "Souris"
 msgid "Game controller"
 msgstr "Manette de jeu"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "Tablette"
 
@@ -4778,6 +4897,7 @@ msgstr "Appuyer deux fois sur Contrôle"
 msgid "Press Alt Twice"
 msgstr "Appuyer deux fois sur Alt"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "En direct"
@@ -4786,10 +4906,17 @@ msgstr "En direct"
 msgid "Online Service"
 msgstr "Service en ligne"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "Rapide"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Équilibré"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "Précis"
@@ -4806,6 +4933,7 @@ msgstr "Ce que vous dites est converti en texte sur cet ordinateur et n’est en
 msgid "Use the microphone for dictation"
 msgstr "Utiliser le microphone pour la dictée"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "Raccourci"
@@ -4833,6 +4961,9 @@ msgstr "Le texte apparaît pendant que vous parlez si l’ordinateur est assez r
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Modèle"
 
@@ -4862,7 +4993,11 @@ msgstr "Voix"
 msgid "Not Installed"
 msgstr "Non installé"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "Exemple"
 
@@ -4894,6 +5029,7 @@ msgstr "Ajouter une langue"
 msgid "Date and time"
 msgstr "Date et heure"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "Définir…"
@@ -4979,6 +5115,7 @@ msgstr "Fahrenheit"
 msgid "Temperature"
 msgstr "Température"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "Métriques"
@@ -5003,6 +5140,7 @@ msgstr "Aucune imprimante trouvée"
 msgid "Printing"
 msgstr "Impression"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "Prête"
@@ -5051,10 +5189,16 @@ msgstr "Ouvrir Réglages système"
 msgid "VPN files"
 msgstr "Fichiers VPN"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "Moderne"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5067,6 +5211,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Stations de travail"
@@ -5088,9 +5233,22 @@ msgstr "Adapter les réglages au thème…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "Si l’espace est insuffisant, les icônes du haut sont masquées en premier"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "Ordre"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5337,6 +5495,7 @@ msgstr "Plage dynamique élevée"
 msgid "Dock Hiding"
 msgstr "Masquage du Dock"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "Réduction"
@@ -5409,6 +5568,7 @@ msgstr "Unités de mesure"
 msgid "First Day of the Week"
 msgstr "Premier jour de la semaine"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Onglets"
@@ -5537,6 +5697,7 @@ msgstr "Édition de texte"
 msgid "Keyboard Navigation"
 msgstr "Navigation au clavier"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5678,6 +5839,7 @@ msgstr "Changement avec Maj"
 msgid "Chinese Punctuation"
 msgstr "Ponctuation chinoise"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "Apprentissage"
@@ -5687,6 +5849,7 @@ msgstr "Apprentissage"
 msgid "Provider"
 msgstr "Fournisseur"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5700,10 +5863,12 @@ msgstr "Code PIN"
 msgid "4 to 16 digits"
 msgstr "4 à 16 chiffres"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "Schéma"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Moins sûr qu’un code PIN"
@@ -5776,6 +5941,7 @@ msgstr "Les sources en ligne peuvent voir votre adresse IP"
 msgid "Source"
 msgstr "Source"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "Sujet"
@@ -5964,6 +6130,27 @@ msgstr "Le texte n’est envoyé que lorsque vous choisissez un outil d’écrit
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Autorisé à recevoir du texte"
+
+#~ msgid "Power"
+#~ msgstr "Alimentation"
+
+#~ msgid "Sleep"
+#~ msgstr "Suspendre l’activité"
+
+#~ msgid "Start"
+#~ msgstr "Démarrer"
+
+#~ msgid "Join"
+#~ msgstr "Rejoindre"
+
+#~ msgid "Tablet"
+#~ msgstr "Tablette"
+
+#~ msgid "Model"
+#~ msgstr "Modèle"
+
+#~ msgid "Sample"
+#~ msgstr "Exemple"
 
 #~ msgid "Image"
 #~ msgstr "Image"

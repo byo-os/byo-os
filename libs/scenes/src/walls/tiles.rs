@@ -199,6 +199,7 @@ pub static ALL: &[Wall] = &[
         corduroy,
     ),
     tile(
+        // Translators: A wallpaper that looks like wool
         ("knit", tr_later!("Knitted")),
         UNIX,
         &[0x5d7f8f, 0x3f5d6b, 0x86a8b7],

@@ -43,11 +43,13 @@ msgstr "Motorn körs inte."
 msgid "You don’t have permission to use the engine."
 msgstr "Du har inte behörighet att använda motorn."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "Stoppad"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "Avbilder"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "Loggar"
 msgid "Terminal"
 msgstr "Terminal"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "Inte tillgängligt"
 msgid "Not supported"
 msgstr "Stöds inte"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "Motorer"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "Motor"
 msgid "Run Image"
 msgstr "Kör avbild"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "Skapad"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Används av"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "Status"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "CPU"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "Drivrutin"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Delnät"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "Avbild"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "Rulla längst ned"
 msgid "The container isn’t running."
 msgstr "Containern körs inte."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "Om den inte har stoppats"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "Arbetsmapp"
 msgid "User"
 msgstr "Användare"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "Startades"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "Avslutad"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "Omstart"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "Omstartad"
 
@@ -450,6 +473,7 @@ msgid_plural "{count} CPUs"
 msgstr[0] "{count} CPU"
 msgstr[1] "{count} CPU:er"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "Privilegierad"
@@ -470,6 +494,7 @@ msgstr "Endast för andra containrar"
 msgid "Only on this computer"
 msgstr "Endast på den här datorn"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "Monteringar"
@@ -492,9 +517,11 @@ msgid "{source}, read-only"
 msgstr "{source}, skrivskyddad"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Tom"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -676,15 +703,18 @@ msgstr "Motorn kan inte öppna Compose-filer."
 msgid "Couldn’t open the browser: {error}"
 msgstr "Det gick inte att öppna webbläsaren: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "Fungerar inte som den ska"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "Startar"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "Startar om"
@@ -799,6 +829,7 @@ msgstr "Det här är inte ett giltigt avbildsnamn."
 msgid "Pull an image"
 msgstr "Hämta en avbild"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "Hämta"
@@ -886,6 +917,7 @@ msgstr "Avbildens eget"
 msgid "Allow connections from other devices"
 msgstr "Tillåt anslutningar från andra enheter"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "En per rad"
@@ -923,6 +955,15 @@ msgstr "Tryck på retur för att starta en ny session."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Okänt fel"
+
+#~ msgid "Ended"
+#~ msgstr "Avslutad"
+
+#~ msgid "Restarted"
+#~ msgstr "Omstartad"
+
+#~ msgid "Empty"
+#~ msgstr "Tom"
 
 #~ msgid "Images"
 #~ msgstr "Bilder"

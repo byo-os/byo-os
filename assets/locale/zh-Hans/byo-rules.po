@@ -39,10 +39,12 @@ msgstr "复原"
 msgid "Not responding"
 msgstr "无响应"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "活动"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "测试"
@@ -59,6 +61,7 @@ msgstr "应用连接"
 msgid "App Rules"
 msgstr "应用规则"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "来自 system.toml"
 msgid "Profile “{name}”"
 msgstr "配置文件“{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "正在运行"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "未运行"
@@ -236,21 +240,25 @@ msgstr "仅记录日志"
 msgid "Blocked"
 msgstr "已阻止"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "程序"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "操作"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "结果"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "显示决定某项操作的规则。包含你尚未应用的更改。"
 msgid "Shows which rule decides about an action."
 msgstr "显示决定某项操作的规则。"
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "接收方"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "任意"
@@ -318,6 +333,12 @@ msgstr "防火墙"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "桌面协议"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "发送事件"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "日程"
 
@@ -642,6 +666,7 @@ msgstr "读取事件"
 msgid "Send requests"
 msgstr "发送请求"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "请求"
@@ -662,6 +687,7 @@ msgstr "退出程序"
 msgid "Set environment variables"
 msgstr "设定环境变量"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "变量"
@@ -772,6 +798,9 @@ msgstr "由你的规则“{rule}”决定。"
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "没有涵盖此操作的规则。"
+
+#~ msgid "Event"
+#~ msgstr "日程"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "“{app}”的规则"

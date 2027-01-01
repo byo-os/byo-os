@@ -26,6 +26,7 @@ impl What {
     /// On its own, such as in a list
     pub fn name(&self) -> String {
         match self {
+            // Translators: What was sent, on its own in a list, next to “a link” and “files”
             Self::Text => tr!("text").into(),
             Self::Link => tr!("a link").into(),
             Self::Files => tr!("files").into(),

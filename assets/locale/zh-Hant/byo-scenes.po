@@ -22,6 +22,7 @@ msgstr "時鐘"
 msgid "The time and the day, which wander around slowly."
 msgstr "時間和日期，在螢幕上慢慢散步。"
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "訊息"
@@ -42,6 +43,7 @@ msgstr "正中角落"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "我們的標誌在邊緣之間彈來彈去。會不會剛好撞進角落呢？"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "極光"
@@ -58,6 +60,7 @@ msgstr "漂流"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "成千上萬道柔和筆觸，隨著無人察覺的風轉向。"
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "哈囉"
@@ -90,6 +93,7 @@ msgstr "城市夜景"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "窗裡的燈明明滅滅，偶爾有顆流星劃過。"
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "泡泡"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "泡泡在你的背景圖片前飄浮。"
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "流光"
@@ -171,6 +176,7 @@ msgstr "字元雨"
 msgid "Green characters fall. You know the movie."
 msgstr "綠色字元紛紛落下。你一定看過那部電影。"
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "生命"
@@ -195,6 +201,7 @@ msgstr "煙火"
 msgid "Above a lake, without the noise."
 msgstr "在湖面上綻放，而且不吵。"
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "你贏了"
@@ -203,6 +210,7 @@ msgstr "你贏了"
 msgid "The best part of a card game, without having to play it."
 msgstr "紙牌遊戲最精彩的部分，不用玩就看得到。"
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "水管工程"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "你的背景圖片太熱了。"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "基本"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "經典"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "寧靜"
 
@@ -348,6 +363,7 @@ msgstr "玻璃字母"
 msgid "Terminal Prompt"
 msgstr "終端機提示字元"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "綻放"
@@ -356,6 +372,7 @@ msgstr "綻放"
 msgid "Bloom, Rose"
 msgstr "綻放，玫瑰"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "湧浪"
@@ -416,6 +433,7 @@ msgstr "水漾，石墨"
 msgid "Afterglow"
 msgstr "餘暉"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "釉彩"
@@ -592,6 +610,7 @@ msgstr "根視窗編織紋"
 msgid "Corduroy"
 msgstr "燈芯絨"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "針織"
@@ -640,6 +659,7 @@ msgstr "小小字母"
 msgid "Lost Pointers"
 msgstr "迷路的指標"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "抽象"
@@ -651,3 +671,9 @@ msgstr "場景"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "圖樣"
+
+#~ msgid "Basic"
+#~ msgstr "基本"
+
+#~ msgid "Calm"
+#~ msgstr "寧靜"

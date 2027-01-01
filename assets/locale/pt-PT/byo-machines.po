@@ -251,6 +251,7 @@ msgstr "Arrancar a partir da imagem de CD/DVD"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Os instantâneos contêm o disco, mas não o que está aberto na memória."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Instantâneos"
@@ -267,7 +268,11 @@ msgstr "A porta neste computador, seguida da porta na máquina. Só este computa
 msgid "Forwarded ports"
 msgstr "Portas reencaminhadas"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Partilha"
 
@@ -564,6 +569,7 @@ msgstr "Não é possível abrir"
 msgid "Shutting down…"
 msgstr "A desligar…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Em execução"
@@ -622,6 +628,7 @@ msgstr "Não foi possível criar a máquina: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” não é uma imagem de CD/DVD nem de disco."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Instantâneo"
@@ -682,6 +689,7 @@ msgstr "Pasta predefinida para novas máquinas"
 msgid "Closing the window with running machines"
 msgstr "Fechar a janela com máquinas em execução"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Pedir"
@@ -702,6 +710,7 @@ msgstr "Enviar ⌘ às máquinas como"
 msgid "Command or Windows key"
 msgstr "Tecla Command ou Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "Não tem permissão para utilizar o KVM. Adicione a sua conta ao grupo �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "O KVM não está disponível. A virtualização por hardware pode estar desativada nas definições de firmware deste computador."
+
+#~ msgid "Sharing"
+#~ msgstr "Partilha"
 
 #~ msgid "Image"
 #~ msgstr "Imagem"

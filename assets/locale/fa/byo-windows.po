@@ -20,6 +20,7 @@ msgstr "بیشینه کردن"
 msgid "Full Screen"
 msgstr "تمام‌صفحه"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "بیشینه‌شده"
@@ -64,6 +65,7 @@ msgstr "نوار منو"
 msgid "Edited"
 msgstr "ویرایش‌شده"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "راه دور"

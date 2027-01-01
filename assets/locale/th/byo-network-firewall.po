@@ -31,10 +31,12 @@ msgstr "อนุญาตให้โปรแกรมที่ไม่รู
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "อนุญาตให้ “{name}” เชื่อมต่อกับ {to} หรือไม่"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "ครั้งเดียว"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "จนกว่าจะเริ่มระบบใหม่"

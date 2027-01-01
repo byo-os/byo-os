@@ -88,7 +88,7 @@ const TOPICS: &[(&str, &str)] = &[
     ("california", tr_later!("California")),
     ("samples", tr_later!("Sample Pictures")),
     ("deserts", tr_later!("Deserts")),
-    ("space", tr_later!("Space")),
+    ("space", tr_later!("sky", "Space")),
     ("weather", tr_later!("Sky and Weather")),
     ("quiet", tr_later!("Quiet Landscapes")),
     ("animals", tr_later!("Animals with Character")),

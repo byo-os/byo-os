@@ -14,6 +14,7 @@ msgstr "Копіювати сторінку"
 msgid "Search All Topics"
 msgstr "Шукати в усіх темах"
 
+#. Goes to the first page of the help
 #: apps/help/src/draw.rs
 msgid "Welcome"
 msgstr "Вітаємо"
@@ -22,10 +23,7 @@ msgstr "Вітаємо"
 msgid "Topics"
 msgstr "Теми"
 
-#: apps/help/src/draw.rs
-msgid "Go"
-msgstr "Перейти"
-
+#. The table of contents
 #: apps/help/src/draw.rs
 msgid "Contents"
 msgstr "Зміст"
@@ -164,6 +162,9 @@ msgstr "Сторінка відсутня або порожня"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Це тривало задовго"
+
+#~ msgid "Go"
+#~ msgstr "Перейти"
 
 #~ msgid "Manual"
 #~ msgstr "Вручну"

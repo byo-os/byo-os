@@ -89,6 +89,7 @@ msgstr[2] "Цей звіт задовгий для GitHub. Скоротіть й
 msgid "Nothing is sent until you confirm."
 msgstr "Нічого не буде надіслано без вашого підтвердження."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Відкрити знову"

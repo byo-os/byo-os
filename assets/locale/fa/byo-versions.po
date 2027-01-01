@@ -81,6 +81,7 @@ msgstr "همهٔ موارد این پوشه جدید هستند."
 msgid "Changes since the last commit"
 msgstr "تغییرات از آخرین کامیت"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "تغییرات"
@@ -143,6 +144,7 @@ msgstr "پوشه دیگر وجود ندارد."
 msgid "The file can’t be saved: {error}"
 msgstr "نمی‌توان پرونده را ذخیره کرد: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "تاریخ تغییر"
@@ -151,15 +153,22 @@ msgstr "تاریخ تغییر"
 msgid "Not tracked"
 msgstr "پیگیری‌نشده"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "تغییرنام‌یافته"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "حذف‌شده"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "اضافه‌شده"
 
@@ -211,6 +220,7 @@ msgstr "نسخهٔ {author} از {day} جایگزین نسخهٔ کنونی می
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "نسخهٔ {author} از {day} جایگزین نسخهٔ کنونی می‌شود که در تاریخچهٔ نسخه‌ها می‌ماند."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "بازیابی شد"
@@ -218,3 +228,9 @@ msgstr "بازیابی شد"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "با نام «{name}» ذخیره شد"
+
+#~ msgid "Deleted"
+#~ msgstr "حذف‌شده"
+
+#~ msgid "Added"
+#~ msgstr "اضافه‌شده"

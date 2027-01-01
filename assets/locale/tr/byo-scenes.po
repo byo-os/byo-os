@@ -22,6 +22,7 @@ msgstr "Saat"
 msgid "The time and the day, which wander around slowly."
 msgstr "Ortalıkta ağır ağır dolaşan saat ve gün."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "Mesaj"
@@ -42,6 +43,7 @@ msgstr "Tam Köşeye"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Logomuz bir kenardan ötekine gider. Köşeyi tutturacak mı?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "Kutup Işığı"
@@ -58,6 +60,7 @@ msgstr "Sürükleniş"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "Kimsenin hissetmediği bir rüzgârla dönen binlerce yumuşak çizgi."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "Merhaba"
@@ -90,6 +93,7 @@ msgstr "Şehirde Gece"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Pencerelerin ardında ışıklar yanıp söner, bazen de bir yıldız kayar."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "Sabun Köpükleri"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "Duvar kâğıdınızın önünde baloncuklar süzülür."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "Savruluş"
@@ -171,6 +176,7 @@ msgstr "Karakter Yağmuru"
 msgid "Green characters fall. You know the movie."
 msgstr "Yeşil karakterler yağar. Filmi biliyorsunuz."
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "Yaşam"
@@ -195,6 +201,7 @@ msgstr "Havai Fişekler"
 msgid "Above a lake, without the noise."
 msgstr "Bir gölün üzerinde, gürültüsü olmadan."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "Kazandınız"
@@ -203,6 +210,7 @@ msgstr "Kazandınız"
 msgid "The best part of a card game, without having to play it."
 msgstr "Bir kart oyununun en güzel yanı, üstelik oynamadan."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "Su Tesisatı"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "Duvar kâğıdınız fazla ısındı."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "Temel"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "Klasikler"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "Sakin"
 
@@ -348,6 +363,7 @@ msgstr "Cam Harfler"
 msgid "Terminal Prompt"
 msgstr "Terminal Komut İstemi"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "Çiçeklenme"
@@ -356,6 +372,7 @@ msgstr "Çiçeklenme"
 msgid "Bloom, Rose"
 msgstr "Çiçeklenme, Gül"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "Ölü Dalga"
@@ -416,6 +433,7 @@ msgstr "Su, Grafit"
 msgid "Afterglow"
 msgstr "Akşam Kızıllığı"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "Sırlı"
@@ -592,6 +610,7 @@ msgstr "Kök Dokuma"
 msgid "Corduroy"
 msgstr "Fitilli Kadife"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "Örgü"
@@ -640,6 +659,7 @@ msgstr "Minik Harfler"
 msgid "Lost Pointers"
 msgstr "Kayıp İmleçler"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "Soyut"
@@ -651,3 +671,9 @@ msgstr "Sahneler"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "Desenler"
+
+#~ msgid "Basic"
+#~ msgstr "Temel"
+
+#~ msgid "Calm"
+#~ msgstr "Sakin"

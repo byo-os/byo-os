@@ -6,14 +6,17 @@ msgstr ""
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#. An effect that makes the colors stronger
 #: libs/cameras/src/effects.rs
 msgid "Vivid"
 msgstr "Żywe"
 
+#. An effect that makes the picture more yellow
 #: libs/cameras/src/effects.rs
 msgid "Warm"
 msgstr "Ciepłe"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: libs/cameras/src/effects.rs
 msgid "Cool"
 msgstr "Chłodne"

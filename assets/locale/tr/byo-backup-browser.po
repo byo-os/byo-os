@@ -48,6 +48,7 @@ msgstr "Geçmiş"
 msgid "Show Files"
 msgstr "Dosyaları Göster"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Daha Eski"
@@ -131,6 +132,7 @@ msgstr "Dosyalarınızın eski hâllerini görün ve geri yükleyin."
 msgid "Earlier versions"
 msgstr "Eski sürümler"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Henüz yok"
@@ -259,6 +261,7 @@ msgstr "Diskler"
 msgid "{free} of {total} available"
 msgstr "{free}/{total} kullanılabilir"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -467,6 +470,7 @@ msgstr "QR kodu"
 msgid "Backup Key"
 msgstr "Yedekleme Anahtarı"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "Kimin için"
@@ -483,6 +487,13 @@ msgstr "Bu bilgisayar"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} kullanılabilir)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Sun"
@@ -676,6 +687,7 @@ msgstr "“{name}” için ayrılan boyutu değiştirin"
 msgid "Size in GB"
 msgstr "GB olarak boyut"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Değiştir"
@@ -778,6 +790,7 @@ msgstr "Ücretli olabilecek ağları kullan"
 msgid "Upload speed"
 msgstr "Karşıya yükleme hızı"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Sınırsız"

@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/licenses/src/catalog.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "รหัส"
 
@@ -185,6 +188,7 @@ msgstr "ผู้ถือลิขสิทธิ์อันดับต้น
 msgid "< {percent}"
 msgstr "< {percent}"
 
+#. Title of the window with information about an app
 #: apps/licenses/src/draw.rs
 msgid "About"
 msgstr "เกี่ยวกับ"
@@ -250,6 +254,7 @@ msgstr "ใช้ใน"
 msgid "Public domain"
 msgstr "สาธารณสมบัติ"
 
+#. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
 msgstr "แบบผ่อนปรน"
@@ -281,3 +286,6 @@ msgstr "งานที่นำไปรวมต้องเป็นโอเ
 #: apps/licenses/src/spdx.rs
 msgid "Unknown or custom terms"
 msgstr "ข้อกำหนดที่ไม่รู้จักหรือกำหนดเอง"
+
+#~ msgid "Code"
+#~ msgstr "รหัส"

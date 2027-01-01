@@ -56,6 +56,7 @@ msgstr "Placer en haut"
 msgid "Move to Bottom"
 msgstr "Placer en bas"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Pairs"
@@ -116,14 +117,16 @@ msgstr[0] "{number} sur {count} fichier, {size}"
 msgstr[1] "{number} sur {count} fichiers, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "Téléchargé"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Envoyé"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, ratio {ratio}"
@@ -136,6 +139,7 @@ msgstr "Vitesse"
 msgid "Down {down}, up {up}"
 msgstr "Réception {down}, envoi {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} connectés, {sending} en envoi, {receiving} en réception"
@@ -148,6 +152,7 @@ msgstr "{size} sur {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Oui, les pairs ne sont trouvés que par ses trackers"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Privé"
@@ -281,6 +286,10 @@ msgid "Torrent error"
 msgstr "Erreur de torrent"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Téléchargé"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "De {count} pair"
@@ -352,9 +361,13 @@ msgid "No peers available"
 msgstr "Aucun pair disponible"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "Téléchargement"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "Propagation"
@@ -363,6 +376,7 @@ msgstr "Propagation"
 msgid "Completed"
 msgstr "Terminés"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Erreurs"
@@ -506,3 +520,6 @@ msgstr "« {name} » utilise uniquement BitTorrent v2, que Transmission ne pre
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "Téléchargement"

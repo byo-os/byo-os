@@ -41,6 +41,7 @@ const ROWS: [(&str, &[&str]); 11] = [
     (tr_later!("Text"), &["text"]),
     (tr_later!("Fields and lists"), &["window"]),
     (tr_later!("Title bar"), &["title", "title-end"]),
+    // Translators: The color of the title of a window
     (tr_later!("Title"), &["title-text"]),
     (
         tr_later!("Inactive title bar"),
@@ -334,6 +335,7 @@ fn large(colors: &[String], page: &mut Page) {
                 });
             };
         let titles = [
+            // Translators: The title of a small window that doesn’t have the focus, to show its colors
             tr!("Inactive"),
             "inactive-title",
             "inactive-title-end",
@@ -346,6 +348,7 @@ fn large(colors: &[String], page: &mut Page) {
             page,
             &|_| (),
         );
+        // Translators: Title of a small picture of the active window
         let titles = [tr!("Active"), "title", "title-end", "title-text"];
         window(
             "front",
@@ -372,6 +375,7 @@ fn large(colors: &[String], page: &mut Page) {
                         ];
                         page.put_with("view", "preview-chosen", &chosen, |page| {
                             let text = readable(color("selected-text"), color("selection"), 3.0);
+                            // Translators: An example of text that is selected
                             words("preview-selected", tr!("Selected"), "", &text, page);
                         });
                     });
@@ -385,6 +389,7 @@ fn large(colors: &[String], page: &mut Page) {
                     ];
                     page.put_with("view", "preview-button", &button, |page| {
                         let text = readable(color("text"), face, 4.5);
+                        // Translators: An example of a button in a window
                         words("preview-label", tr!("Button"), "", &text, page);
                     });
                 });

@@ -52,6 +52,7 @@ msgstr[1] "Dolunaya {count} gün var"
 msgid "No Photos"
 msgstr "Fotoğraf Yok"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Zamanlayıcı"

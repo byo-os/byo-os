@@ -72,6 +72,7 @@ msgstr "เครื่องวัดสี"
 msgid "Area around the pointer"
 msgstr "พื้นที่รอบตัวชี้"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "ค้าง"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} พิกเซล"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "ช่องวัดสี"
 
@@ -113,10 +117,12 @@ msgstr "คัดลอกสี"
 msgid "Hold two colors to compare their contrast"
 msgstr "ค้างสองสีเพื่อเปรียบเทียบความคมชัด"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "ข้อความ"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "พื้นหลัง"
@@ -164,3 +170,6 @@ msgstr "เฉพาะข้อความขนาดใหญ่"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "ต่ำเกินไปสำหรับข้อความ"
+
+#~ msgid "Aperture"
+#~ msgstr "ช่องวัดสี"

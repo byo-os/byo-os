@@ -86,7 +86,7 @@ fn direction(name: &str) -> &str {
 pub fn wind(now: &Now, unit: &str) -> String {
     let wind = match &*now.wind {
         "" => return String::new(),
-        "0" => tr!("Calm").to_owned(),
+        "0" => trc!("wind", "Calm").to_owned(),
         wind => amount(wind, unit),
     };
     let has_from = now.wind != "0" && !now.wind_from.is_empty();
@@ -125,7 +125,9 @@ pub fn sun(day: &Day) -> Vec<(&'static str, &'static str, String)> {
             (tr!("Sunrise"), RISE, time(rise)),
             (tr!("Sunset"), SET, time(set)),
         ],
+        // Translators: The sun in the sky, not short for Sunday
         Sun::Up => vec![(tr!("Sun"), RISE, tr!("Up all day").to_owned())],
+        // Translators: The sun in the sky, not short for Sunday
         Sun::Down => vec![(tr!("Sun"), SET, tr!("Down all day").to_owned())],
         Sun::Unknown => Vec::new(),
     }

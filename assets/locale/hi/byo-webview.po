@@ -91,11 +91,15 @@ msgstr "दूसरे पेजों पर असर नहीं पड़�
 msgid "User name"
 msgstr "यूज़र का नाम"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "यहीं रहें"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "छोड़ें"
 
@@ -186,3 +190,6 @@ msgstr "कोई टेक्स्ट नहीं चुना गया"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "नया टेक्स्ट कॉपी करें"
+
+#~ msgid "Leave"
+#~ msgstr "छोड़ें"

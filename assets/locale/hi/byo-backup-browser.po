@@ -48,6 +48,7 @@ msgstr "इतिहास"
 msgid "Show Files"
 msgstr "फ़ाइलें दिखाएँ"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "इससे पहले का"
@@ -131,6 +132,7 @@ msgstr "अपनी फ़ाइलें पहले जैसी थीं �
 msgid "Earlier versions"
 msgstr "पुराने संस्करण"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "अभी कोई नहीं"
@@ -259,6 +261,7 @@ msgstr "डिस्क"
 msgid "{free} of {total} available"
 msgstr "{total} में से {free} उपलब्ध"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -467,6 +470,7 @@ msgstr "QR कोड"
 msgid "Backup Key"
 msgstr "बैकअप कुंजी"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "किसके लिए"
@@ -483,6 +487,13 @@ msgstr "यह कंप्यूटर"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} उपलब्ध)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "दें"
@@ -676,6 +687,7 @@ msgstr "“{name}” के लिए आकार बदलें"
 msgid "Size in GB"
 msgstr "आकार GB में"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "बदलें"
@@ -778,6 +790,7 @@ msgstr "ऐसे नेटवर्क का उपयोग करें ज�
 msgid "Upload speed"
 msgstr "अपलोड की गति"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "असीमित"

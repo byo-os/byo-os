@@ -6,7 +6,7 @@ use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::get;
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::{APP, App, Sheet};
 use crate::board::{self, HEIGHTS, LEAST_MINES, Level, Sight, Size, State, WIDTHS};
@@ -37,6 +37,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("new", tr_later!("New Game"), "Ctrl+N"),
             LINE,
             ("beginner", tr_later!("Beginner"), "Ctrl+1"),
+            // Translators: How difficult a game is, between Beginner and Expert
             ("intermediate", tr_later!("Intermediate"), "Ctrl+2"),
             ("expert", tr_later!("Expert"), "Ctrl+3"),
             ("custom", tr_later!("Custom…"), "Ctrl+4"),
@@ -354,7 +355,10 @@ fn bar(app: &App) -> Vec<Part> {
     };
     let level = app.saved.level;
     let levels = Part::new("toolbar-item", "levels", |id, page| {
-        let props = [val("label", tr!("Level")), val("sample", tr!("Beginner"))];
+        let props = [
+            val("label", trc!("game", "Level")),
+            val("sample", tr!("Beginner")),
+        ];
         page.put_with("toolbar-item", id, &props, |page| {
             let options = Level::ALL.map(|l| format!("{}={}", l.name(), l.label()));
             let props = [
@@ -450,6 +454,7 @@ pub fn custom(app: &mut App, page: &mut Page) {
     let all = [
         ("height", tr!("Height"), HEIGHTS, height),
         ("width", tr!("Width"), WIDTHS, width),
+        // Translators: How many mines there are in the game
         ("mines", tr!("Mines"), (LEAST_MINES, most), mines),
     ];
     let rows = all.map(|(name, label, (min, max), value)| {

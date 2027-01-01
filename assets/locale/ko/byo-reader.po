@@ -46,6 +46,7 @@ msgstr "보관함 보기"
 msgid "Export Highlights…"
 msgstr "하이라이트 내보내기…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "페이지"
 msgid "Continuous Scroll"
 msgstr "연속 스크롤"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "목차"
@@ -125,6 +127,11 @@ msgstr "책갈피"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "하이라이트"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "다음 섹션"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "책갈피 제거"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "링크 복사"
 msgid "Show Only Unread"
 msgstr "읽지 않은 항목만 보기"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "리더"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "읽지 않음"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "읽음"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "저장됨"
@@ -378,6 +394,7 @@ msgstr "다른 서버의 이미지가 로드되지 않았습니다."
 msgid "Load Images"
 msgstr "이미지 로드"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "보호됨"
@@ -386,6 +403,7 @@ msgstr "보호됨"
 msgid "Can’t Be Read"
 msgstr "읽을 수 없음"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "완료됨"
@@ -476,6 +494,7 @@ msgstr[0] "피드 {count}개를 가져오겠습니까?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "해당 서버에 새 기사가 있는지 정기적으로 확인하며, 서버에서 IP 주소를 볼 수 있습니다."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "가져오기"
@@ -564,6 +583,7 @@ msgstr "매일"
 msgid "Manually"
 msgstr "수동으로"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "읽는 중"
@@ -572,14 +592,19 @@ msgstr "읽는 중"
 msgid "Line spacing"
 msgstr "줄 간격"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "좁게"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "보통"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "넓게"
@@ -643,6 +668,9 @@ msgstr "텍스트 모양"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "리더에서 책을 여세요"
+
+#~ msgid "Normal"
+#~ msgstr "보통"
 
 #~ msgid "Highlights"
 #~ msgstr "하이라이트"

@@ -41,10 +41,12 @@ pub fn alarms(is_all_day: bool) -> &'static [(&'static str, &'static str)] {
 }
 
 pub const PRIORITIES: [(&str, &str, &str); 4] = [
+    // Translators: No priority
     ("none", tr_later!("None"), ""),
+    // Translators: The priority of a reminder
     ("low", tr_later!("Low"), "!"),
-    ("medium", tr_later!("Medium"), "!!"),
-    ("high", tr_later!("High"), "!!!"),
+    ("medium", tr_later!("priority", "Medium"), "!!"),
+    ("high", tr_later!("priority", "High"), "!!!"),
 ];
 
 /// Such as `!!`
@@ -110,6 +112,7 @@ pub fn rule(rule: &str) -> String {
             Some(("BYMONTHDAY", value)) => month_day = value.parse::<i32>().ok(),
             Some(("UNTIL" | "COUNT" | "WKST" | "BYMONTH", _)) | None => {}
             // Whatever it is, it isn't as simple as what is below.
+            // Translators: It is repeated in some way that can’t be said in short
             Some(_) => return tr!("Repeats").to_owned(),
         }
     }

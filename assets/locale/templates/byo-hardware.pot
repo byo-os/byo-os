@@ -12,6 +12,7 @@ msgstr ""
 msgid "Make sure that the device shows the code {code}."
 msgstr ""
 
+#. The verb: connects a Bluetooth device for the first time
 #: services/hardware/src/bluetooth.rs
 msgid "Pair"
 msgstr ""

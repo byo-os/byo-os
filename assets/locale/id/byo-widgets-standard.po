@@ -24,6 +24,11 @@ msgid "Failed"
 msgstr "Gagal"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "Belum ada yang disalin"
 
@@ -31,18 +36,25 @@ msgstr "Belum ada yang disalin"
 msgid "App {number, number}"
 msgstr "Aplikasi {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "Layar"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "Pilihan"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "Jendela"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "Rekam"
@@ -95,6 +107,7 @@ msgstr "Tidak Ada Acara Mendatang"
 msgid "Reminders"
 msgstr "Pengingat"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "Terlambat"
@@ -437,6 +450,7 @@ msgstr "Disk tidak ditemukan"
 msgid "free on {name}"
 msgstr "kosong di {name}"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "{size} kosong"
@@ -484,3 +498,6 @@ msgstr "Sama seperti di Bar Menu"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "Lokasi"
+
+#~ msgid "Selection"
+#~ msgstr "Pilihan"

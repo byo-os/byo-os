@@ -70,6 +70,7 @@ impl Disk {
             return Some("Read-only");
         }
         if self.is_used {
+            // Translators: Why a disk can’t be chosen
             return Some(tr!("In use"));
         }
         (self.size < LEAST).then_some(tr!("Too small"))

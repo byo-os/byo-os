@@ -38,6 +38,7 @@ msgstr "पाथ के रूप में कॉपी करें"
 msgid "Move Item Here"
 msgstr "आइटम यहाँ ले आएँ"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "स्टैक"
@@ -58,6 +59,7 @@ msgstr "आइकन का डिफ़ॉल्ट आकार"
 msgid "Show Hidden Files"
 msgstr "छिपी फ़ाइलें दिखाएँ"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "मैनुअल"
@@ -90,6 +92,7 @@ msgstr "ऐप्लिकेशन"
 msgid "Change Wallpaper…"
 msgstr "वॉलपेपर बदलें…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "होम"

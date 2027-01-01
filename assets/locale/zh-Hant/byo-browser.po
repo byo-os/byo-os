@@ -164,6 +164,7 @@ msgstr "上一頁和下一頁"
 msgid "Remove Bookmark"
 msgstr "移除書籤"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "加入書籤"
@@ -192,6 +193,7 @@ msgstr "{number} / {total}"
 msgid "Pages can’t be displayed"
 msgstr "無法顯示頁面"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "私密瀏覽"
@@ -342,6 +344,7 @@ msgstr "首頁"
 msgid "Match the desktop"
 msgstr "與桌面一致"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "標準"
@@ -373,6 +376,12 @@ msgstr "下載項目儲存位置"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "「下載項目」資料夾"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

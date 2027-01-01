@@ -47,6 +47,7 @@ msgstr "میزان بزرگ‌نمایی"
 msgid "Zoom"
 msgstr "بزرگ‌نمایی"
 
+#. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Markup"
@@ -93,6 +94,7 @@ msgstr "شکل‌های توپر"
 msgid "New Signature…"
 msgstr "امضای جدید…"
 
+#. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
 msgstr "نخستین"
@@ -101,6 +103,7 @@ msgstr "نخستین"
 msgid "Last"
 msgstr "آخرین"
 
+#. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
 msgid "Viewer"
 msgstr "مشاهده‌گر"
@@ -113,6 +116,7 @@ msgstr "برای دیدن، تصویر یا سندی را باز کنید"
 msgid "Save a Copy"
 msgstr "ذخیرهٔ یک رونوشت"
 
+#. The name of a copy of a file
 #: apps/viewer/src/main.rs
 msgid "{name} copy"
 msgstr "رونوشت {name}"
@@ -210,14 +214,17 @@ msgstr "شماره"
 msgid "Signature"
 msgstr "امضا"
 
+#. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
 msgstr "محو کردن"
 
+#. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
 msgid "Pixelate"
 msgstr "شطرنجی کردن"
 
+#. The verb: a tool that covers a part of a page with black
 #: apps/viewer/src/tools.rs
 msgid "Black Out"
 msgstr "سیاه کردن"
@@ -244,6 +251,7 @@ msgstr "ضخیم"
 msgid "Very thick"
 msgstr "بسیار ضخیم"
 
+#. The activity, not a picture: a group of tools
 #: apps/viewer/src/tools.rs
 msgid "Drawing"
 msgstr "ترسیم"
@@ -252,6 +260,7 @@ msgstr "ترسیم"
 msgid "Shapes"
 msgstr "شکل‌ها"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: apps/viewer/src/tools.rs
 msgid "Redaction"
 msgstr "پوشاندن اطلاعات"

@@ -157,10 +157,12 @@ msgstr ""
 msgid "Home folder"
 msgstr ""
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr ""
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr ""

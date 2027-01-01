@@ -33,6 +33,7 @@ static MODES: [Mode; 5] = [
     },
     Mode {
         id: "latin",
+        // Translators: The mode of an input method that types Latin letters
         name: tr_later!("Latin"),
         mark: "A",
     },

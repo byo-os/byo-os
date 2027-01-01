@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "שרת"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "דגם"
 
@@ -157,6 +160,7 @@ msgstr "ההכתבה לא זמינה"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "המיקרופון שקט. ודאו שהוא מחובר ואינו מושתק."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "בכתיבה…"
@@ -169,6 +173,7 @@ msgstr "בחרו שדה טקסט"
 msgid "Starting…"
 msgstr "בהתחלה…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "בהאזנה"
@@ -176,3 +181,6 @@ msgstr "בהאזנה"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "לא ניתן לפתוח את מודל הדיבור."
+
+#~ msgid "Model"
+#~ msgstr "דגם"

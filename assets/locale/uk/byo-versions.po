@@ -82,6 +82,7 @@ msgstr "Усі елементи в цій папці нові."
 msgid "Changes since the last commit"
 msgstr "Зміни від останнього коміту"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Зміни"
@@ -145,6 +146,7 @@ msgstr "Папки більше не існує."
 msgid "The file can’t be saved: {error}"
 msgstr "Не вдалося зберегти файл: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Змінено"
@@ -153,15 +155,22 @@ msgstr "Змінено"
 msgid "Not tracked"
 msgstr "Не відстежується"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Перейменовано"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Видалені"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Додано"
 
@@ -213,6 +222,7 @@ msgstr "Поточну версію буде замінено: автор — {a
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "Поточну версію буде замінено: автор — {author}, дата — {day}. Поточна залишиться в історії версій."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Відновлено"
@@ -220,3 +230,9 @@ msgstr "Відновлено"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Збережено як «{name}»"
+
+#~ msgid "Deleted"
+#~ msgstr "Видалені"
+
+#~ msgid "Added"
+#~ msgstr "Додано"

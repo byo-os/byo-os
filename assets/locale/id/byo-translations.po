@@ -74,6 +74,7 @@ msgstr "Bersihkan Terjemahan"
 msgid "Needs Work"
 msgstr "Perlu Diperiksa"
 
+#. Shows only texts without a translation
 #: apps/translations/src/draw.rs
 msgid "Untranslated"
 msgstr "Belum Diterjemahkan"
@@ -131,6 +132,7 @@ msgstr "Gunakan Saran Ketiga"
 msgid "Suggest Translation"
 msgstr "Sarankan Terjemahan"
 
+#. The verb: has mistakes in a text corrected
 #: apps/translations/src/draw.rs
 msgid "Proofread"
 msgstr "Periksa Tulisan"
@@ -176,6 +178,12 @@ msgstr "Buka file PO, atau mulai terjemahan dari template."
 msgid "{number} of {count}"
 msgstr "{number} dari {count}"
 
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
+
 #: apps/translations/src/draw.rs
 msgid "Order in File"
 msgstr "Urutan dalam File"
@@ -184,14 +192,17 @@ msgstr "Urutan dalam File"
 msgid "Untranslated First"
 msgstr "Belum Diterjemahkan Dahulu"
 
+#. How texts are sorted
 #: apps/translations/src/draw.rs
 msgid "Alphabetical"
 msgstr "Menurut Abjad"
 
+#. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Urutkan"
 
+#. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
 msgstr "Diterjemahkan"
@@ -220,7 +231,11 @@ msgstr "Ini adalah template. Buat terjemahan darinya untuk menerjemahkan teksnya
 msgid "New Translation…"
 msgstr "Terjemahan Baru…"
 
+#. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "text"
 msgid "Original"
 msgstr "Asli"
 
@@ -446,7 +461,11 @@ msgstr "Pilih bahasa"
 msgid "The plural forms aren’t valid"
 msgstr "Bentuk jamak tidak valid"
 
+#. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
+#, fuzzy
+#| msgid "Translator"
+msgctxt "person"
 msgid "Translator"
 msgstr "Penerjemah"
 
@@ -555,6 +574,12 @@ msgstr "Jumlah baris tidak sesuai dengan teks asli."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "Ada karakter yang tidak terlihat."
+
+#~ msgid "Original"
+#~ msgstr "Asli"
+
+#~ msgid "Translator"
+#~ msgstr "Penerjemah"
 
 #~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
 #~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."

@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "उपलब्ध"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "“{text}” के लिए कोई नतीजा नहीं"
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "इंस्टॉल है"
 
@@ -69,3 +75,9 @@ msgstr "इसकी फ़ाइलें डिलीट हो जाएँ�
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "“{name}” को हटाया नहीं जा सका: {error}"
+
+#~ msgid "Available"
+#~ msgstr "उपलब्ध"
+
+#~ msgid "Installed"
+#~ msgstr "इंस्टॉल है"

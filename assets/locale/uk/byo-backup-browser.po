@@ -48,6 +48,7 @@ msgstr "Історія"
 msgid "Show Files"
 msgstr "Показати файли"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Раніше"
@@ -131,6 +132,7 @@ msgstr "Переглядайте файли такими, якими вони б
 msgid "Earlier versions"
 msgstr "Попередні версії"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Ще немає"
@@ -259,6 +261,7 @@ msgstr "Диски"
 msgid "{free} of {total} available"
 msgstr "Доступно {free} із {total}"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -469,6 +472,7 @@ msgstr "QR-код"
 msgid "Backup Key"
 msgstr "Ключ резервної копії"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "Для"
@@ -485,6 +489,13 @@ msgstr "Цей комп’ютер"
 msgid "{name} ({size} available)"
 msgstr "{name} (доступно {size})"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Надати"
@@ -682,6 +693,7 @@ msgstr "Змінення розміру для «{name}»"
 msgid "Size in GB"
 msgstr "Розмір у ГБ"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Змінити"
@@ -785,6 +797,7 @@ msgstr "Використовувати мережі, які можуть бут�
 msgid "Upload speed"
 msgstr "Швидкість вивантаження"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Без обмежень"

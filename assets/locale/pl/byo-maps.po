@@ -71,6 +71,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "Jeśli się zgodzisz, do tego serwera będą wysyłane także miejsca kolejnych tras. Każde żądanie zawiera sposób podróżowania, nazwę tej aplikacji i adres IP komputera. Nazwy miejsc nie są wysyłane."
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "Wyznacz trasę"
@@ -124,6 +129,7 @@ msgstr "Ciemna mapa"
 msgid "Buildings"
 msgstr "Budynki"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -154,8 +160,12 @@ msgstr "Poprzedni krok"
 msgid "Current Location"
 msgstr "Bieżące położenie"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "Standardowe"
 
@@ -165,6 +175,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "Stonowana"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -189,10 +200,12 @@ msgstr "Mapy"
 msgid "Sidebar"
 msgstr "Pasek boczny"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "Ulubione"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "Trasa"
@@ -210,11 +223,19 @@ msgid "Places you searched for appear here"
 msgstr "Tutaj pojawią się wyszukiwane miejsca"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "Usuń z ulubionych"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "Od"
 
@@ -403,7 +424,11 @@ msgstr "Mile"
 msgid "Move the map"
 msgstr "Przesuwanie mapy"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "Powiększenie"
 
@@ -483,6 +508,7 @@ msgstr "Lotnisko"
 msgid "Airfield"
 msgstr "Lądowisko"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "Stacja"
@@ -511,10 +537,12 @@ msgstr "Zamek"
 msgid "Monument"
 msgstr "Pomnik"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "Atrakcja"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "Punkt widokowy"
@@ -540,6 +568,9 @@ msgid "Tram stop"
 msgstr "Przystanek tramwajowy"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "Biblioteka"
 
@@ -591,6 +622,7 @@ msgstr "Restauracja"
 msgid "Café"
 msgstr "Kawiarnia"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "Bar"
@@ -599,6 +631,7 @@ msgstr "Bar"
 msgid "Groceries"
 msgstr "Sklep spożywczy"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "Sklep"
@@ -607,6 +640,7 @@ msgstr "Sklep"
 msgid "Post office"
 msgstr "Poczta"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "Bank"
@@ -615,6 +649,7 @@ msgstr "Bank"
 msgid "Gas station"
 msgstr "Stacja paliw"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "Parking"
@@ -623,18 +658,22 @@ msgstr "Parking"
 msgid "Sports"
 msgstr "Sport"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "Pływalnia"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "Plac zabaw"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "Samochodem"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "Rowerem"
@@ -925,6 +964,18 @@ msgstr "Serwer jest zajęty. Spróbuj ponownie później."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Serwer zgłosił błąd ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Standardowe"
+
+#~ msgid "From"
+#~ msgstr "Od"
+
+#~ msgid "Zoom"
+#~ msgstr "Powiększenie"
+
+#~ msgid "Library"
+#~ msgstr "Biblioteka"
 
 #~ msgid "Quiet"
 #~ msgstr "Spokojna"

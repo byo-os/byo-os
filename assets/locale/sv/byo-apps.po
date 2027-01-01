@@ -18,14 +18,17 @@ msgstr "Tjänsten ”{name}” körs inte längre."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "En del av skrivbordet avslutades oväntat"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Rapportera …"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "”{name}” avslutades oväntat"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Öppna igen"

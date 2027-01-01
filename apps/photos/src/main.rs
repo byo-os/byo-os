@@ -41,8 +41,8 @@ use byo_kit::ranges;
 use byo_kit::routes;
 use byo_kit::settings::{Heard, OWN, Settings};
 use byo_kit::task::Task;
-use byo_kit::trash;
 use byo_kit::{tr, tr_later, tr_now, trn};
+use byo_kit::{trash, trc};
 use jiff::civil::Date;
 
 use draw::{Menu, Nothing, SIZES, Side};
@@ -637,10 +637,11 @@ impl App {
 
     fn name_of(&self, place: &Place) -> String {
         match place {
+            // Translators: All photos and videos that there are
             Place::All => tr!("Library").to_owned(),
             Place::Favorites => tr!("Favorites").to_owned(),
             Place::Videos => tr!("Videos").to_owned(),
-            Place::Edited => tr!("Edited").to_owned(),
+            Place::Edited => trc!("photos", "Edited").to_owned(),
             Place::Places => tr!("Places").to_owned(),
             Place::Album(id) => self
                 .library

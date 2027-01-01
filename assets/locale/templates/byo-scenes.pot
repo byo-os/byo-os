@@ -20,6 +20,7 @@ msgstr ""
 msgid "The time and the day, which wander around slowly."
 msgstr ""
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr ""
@@ -40,6 +41,7 @@ msgstr ""
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr ""
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr ""
@@ -56,6 +58,7 @@ msgstr ""
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr ""
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr ""
@@ -88,6 +91,7 @@ msgstr ""
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr ""
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -153,6 +157,7 @@ msgstr ""
 msgid "Bubbles float in front of your wallpaper."
 msgstr ""
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr ""
@@ -169,6 +174,7 @@ msgstr ""
 msgid "Green characters fall. You know the movie."
 msgstr ""
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr ""
@@ -193,6 +199,7 @@ msgstr ""
 msgid "Above a lake, without the noise."
 msgstr ""
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr ""
@@ -201,6 +208,7 @@ msgstr ""
 msgid "The best part of a card game, without having to play it."
 msgstr ""
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr ""
@@ -306,14 +314,17 @@ msgid "Your wallpaper gets too warm."
 msgstr ""
 
 #: libs/scenes/src/savers.rs
+msgctxt "screen savers"
 msgid "Basic"
 msgstr ""
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr ""
 
 #: libs/scenes/src/savers.rs
+msgctxt "mood"
 msgid "Calm"
 msgstr ""
 
@@ -346,6 +357,7 @@ msgstr ""
 msgid "Terminal Prompt"
 msgstr ""
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr ""
@@ -354,6 +366,7 @@ msgstr ""
 msgid "Bloom, Rose"
 msgstr ""
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr ""
@@ -414,6 +427,7 @@ msgstr ""
 msgid "Afterglow"
 msgstr ""
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr ""
@@ -590,6 +604,7 @@ msgstr ""
 msgid "Corduroy"
 msgstr ""
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr ""
@@ -638,6 +653,7 @@ msgstr ""
 msgid "Lost Pointers"
 msgstr ""
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr ""

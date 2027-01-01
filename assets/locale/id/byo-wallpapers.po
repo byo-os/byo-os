@@ -27,6 +27,9 @@ msgid "Deserts"
 msgstr "Gurun"
 
 #: services/wallpapers/src/collection.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "sky"
 msgid "Space"
 msgstr "Luar Angkasa"
 
@@ -51,6 +54,8 @@ msgstr "Pembuat tidak diketahui"
 msgid "Picture of the day"
 msgstr "Gambar hari ini"
 
+#. Pictures of nature
+#. Paintings of nature
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/museums.rs
 msgid "Landscapes"
@@ -79,6 +84,9 @@ msgid "Cities"
 msgstr "Kota"
 
 #: services/wallpapers/src/commons.rs
+#, fuzzy
+#| msgid "Architecture"
+msgctxt "buildings"
 msgid "Architecture"
 msgstr "Arsitektur"
 
@@ -159,3 +167,9 @@ msgstr "Hewan"
 #: services/wallpapers/src/museums.rs
 msgid "Impressionism"
 msgstr "Impresionisme"
+
+#~ msgid "Space"
+#~ msgstr "Luar Angkasa"
+
+#~ msgid "Architecture"
+#~ msgstr "Arsitektur"

@@ -81,6 +81,7 @@ pub static MENUS: [(&str, &[Item]); 5] = [
         &[
             ("page-containers", tr_later!("Containers"), "Ctrl+1"),
             ("page-images", trc_later!("container", "Images"), "Ctrl+2"),
+            // Translators: Storage of containers, not loudness
             ("page-volumes", tr_later!("Volumes"), "Ctrl+3"),
             ("page-networks", tr_later!("Networks"), "Ctrl+4"),
             LINE,
@@ -275,6 +276,7 @@ fn places(app: &App) -> (Vec<Part>, Vec<Prop>) {
             let props = [
                 val("index", PAGES.len().to_string()),
                 flag("heading"),
+                // Translators: Programs that run containers, such as Docker
                 val("label", tr!("Engines")),
             ];
             page.put("source-item", id, &props);
@@ -323,6 +325,7 @@ fn title_of_page(app: &App) -> String {
     match app.page {
         Which::Engine => app
             .engine()
+            // Translators: A program that runs containers, such as Docker
             .map_or(tr!("Engine").to_owned(), |e| shown(&e.name)),
         page => {
             let found = PAGES.iter().find(|(which, ..)| *which == page);
@@ -420,6 +423,7 @@ fn bar(app: &App) -> Vec<Part> {
             }
         }
         Which::Images => {
+            // Translators: A button that starts a container from an image
             all.push(button("run", play, tr!("Run")));
             all.push(trash);
             all.push(button(
@@ -571,6 +575,7 @@ fn stage(app: &App) -> Vec<Part> {
         let users = tr!("Used by");
         format!("name={name} 320\nsize={size} 90 right\ncreated={created} 120\nusers={users}")
     };
+    // Translators: Whether the container is running; not a country
     let (name, state, cpu) = (tr!("Name"), tr!("State"), tr!("CPU"));
     let (kind, columns) = match app.page {
         Which::Images => ("images", sizes()),
@@ -579,6 +584,7 @@ fn stage(app: &App) -> Vec<Part> {
             "networks",
             format!(
                 "name={name} 260\ndriver={} 90\nsubnet={} 160\nusers={}",
+                // Translators: Software for a kind of network, not a person
                 tr!("Driver"),
                 tr!("Subnet"),
                 tr!("Used by")
@@ -593,6 +599,7 @@ fn stage(app: &App) -> Vec<Part> {
             format!(
                 "name={name} 230\nstate={state} 130\nimage={} 200\nports={} 120\ncpu={cpu} 60 right\nmemory={} 80 right",
                 trc!("container", "Image"),
+                // Translators: Network ports
                 tr!("Ports"),
                 tr!("Memory")
             ),
@@ -1016,7 +1023,9 @@ fn info(app: &App, container: &Container) -> Part {
     let now = app.now();
     let restart = match &*details.restart {
         "always" => tr!("Always"),
+        // Translators: When the container is started again: always, unless someone has stopped it
         "unless-stopped" => tr!("Unless stopped"),
+        // Translators: When a container starts again
         "on-failure" => tr!("On failure"),
         _ => "",
     };
@@ -1044,12 +1053,14 @@ fn info(app: &App, container: &Container) -> Part {
             trc!("date", "Created"),
             ago(container.created, now),
         ),
+        // Translators: A label for when the container was started
         fact("started", tr!("Started"), ago(details.started, now)),
-        fact("ended", tr!("Ended"), ended),
+        fact("ended", trc!("date", "Ended"), ended),
         fact("restart", trc!("noun", "Restart"), restart.to_owned()),
         fact(
             "restarts",
-            tr!("Restarted"),
+            // Translators: A label for how often the container was restarted, such as “3 times”
+            trc!("count", "Restarted"),
             limit(
                 (details.restarts > 0)
                     .then(|| trn!("{count} time", "{count} times", details.restarts)),
@@ -1070,6 +1081,7 @@ fn info(app: &App, container: &Container) -> Part {
         ),
         fact(
             "privileged",
+            // Translators: A container that may do everything on this computer
             tr!("Privileged"),
             limit(
                 details
@@ -1098,6 +1110,7 @@ fn info(app: &App, container: &Container) -> Part {
         page.scroll("info", outside, "flex-col", |page| {
             facts("general", "", &general, page);
             if !ports.is_empty() {
+                // Translators: Network ports
                 form::card("info-ports", tr!("Ports"), page, |page| {
                     for (i, one) in ports.iter().enumerate() {
                         let row = format!("info-port-{i}");
@@ -1114,6 +1127,7 @@ fn info(app: &App, container: &Container) -> Part {
                     }
                 });
             }
+            // Translators: Folders that a container can use. A noun
             facts("mounts", tr!("Mounts"), &mounts, page);
             facts("networks", tr!("Networks"), &networks, page);
             variables(app, details, page);
@@ -1147,13 +1161,14 @@ fn variables(app: &App, details: &Details, page: &mut Page) {
         .enumerate()
         .map(|(i, (name, value))| {
             let value = match (app.shows_values, value.is_empty()) {
-                (_, true) => tr!("Empty").to_owned(),
+                (_, true) => trc!("state", "Empty").to_owned(),
                 (true, _) => value.clone(),
                 (false, _) => "••••••••".to_owned(),
             };
             fact(&i.to_string(), name, value)
         });
     let rows: Vec<_> = rows.collect();
+    // Translators: The environment variables of a container
     facts("variables", tr!("Environment"), &rows, page);
     let label = if app.shows_values {
         tr!("Hide Values")

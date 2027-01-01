@@ -57,6 +57,7 @@ fn mac(answer: &str) -> [Fact; 6] {
     let get = |name| line(answer, name).map(str::to_owned);
     [
         (tr!("Name"), get("kern.hostname")),
+        // Translators: The model of a computer or a part, such as a product name
         (tr!("Model"), get("hw.model")),
         (
             tr!("Processor"),
@@ -90,6 +91,7 @@ fn linux() -> [Fact; 6] {
     [
         (tr!("Name"), text("/proc/sys/kernel/hostname")),
         (
+            // Translators: The model of a computer or a part, such as a product name
             tr!("Model"),
             text("/sys/devices/virtual/dmi/id/product_name"),
         ),

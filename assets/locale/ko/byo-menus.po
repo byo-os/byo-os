@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "채우기"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "이동 및 크기 조절"
 
@@ -165,6 +170,7 @@ msgstr "{screen} 화면으로 이동"
 msgid "Bring All to Front"
 msgstr "모두 앞으로 가져오기"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "창"

@@ -123,6 +123,7 @@ pub fn chip_of_files(root: &Path) -> Vec<Fact> {
     }
     let mut facts = Vec::new();
     if !sockets.is_empty() {
+        // Translators: Places for processors on the board of the computer, not network connections
         facts.push(fact(tr!("Sockets"), sockets.len()));
     }
     if !cores.is_empty() {
@@ -152,6 +153,7 @@ pub fn chip_of_sysctl(text: &str) -> Vec<Fact> {
             let label = match name {
                 "Performance" => tr!("Performance cores").to_owned(),
                 "Efficiency" => tr!("Efficiency cores").to_owned(),
+                // Translators: {name} is a kind of core of the processor, such as Performance or Efficiency
                 name => tr!("{name} cores", name),
             };
             add(&label, get(&format!("{level}.physicalcpu")));
@@ -187,6 +189,7 @@ pub fn memory_of(text: &str) -> Vec<Fact> {
     };
     let cached = get("Cached").map(|c| c + get("SReclaimable").unwrap_or(0.0));
     let committed = get("Committed_AS");
+    // Translators: An amount of memory
     let facts = [(tr!("Cached"), cached), (tr!("Committed"), committed)];
     let facts = facts
         .into_iter()

@@ -20,6 +20,7 @@ msgstr "拡大/縮小"
 msgid "Full Screen"
 msgstr "フルスクリーン"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "最大化"
@@ -64,6 +65,7 @@ msgstr "メニューバー"
 msgid "Edited"
 msgstr "編集済み"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "リモート"

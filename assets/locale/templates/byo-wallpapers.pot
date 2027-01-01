@@ -25,6 +25,7 @@ msgid "Deserts"
 msgstr ""
 
 #: services/wallpapers/src/collection.rs
+msgctxt "sky"
 msgid "Space"
 msgstr ""
 
@@ -49,6 +50,8 @@ msgstr ""
 msgid "Picture of the day"
 msgstr ""
 
+#. Pictures of nature
+#. Paintings of nature
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/museums.rs
 msgid "Landscapes"
@@ -77,6 +80,7 @@ msgid "Cities"
 msgstr ""
 
 #: services/wallpapers/src/commons.rs
+msgctxt "buildings"
 msgid "Architecture"
 msgstr ""
 

@@ -46,6 +46,7 @@ msgstr "Hiển thị thư viện"
 msgid "Export Highlights…"
 msgstr "Xuất đoạn tô sáng…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "Trang"
 msgid "Continuous Scroll"
 msgstr "Cuộn liên tục"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "Mục lục"
@@ -125,6 +127,11 @@ msgstr "Dấu trang"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "Đoạn tô sáng"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "Phần tiếp theo"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "Gỡ bỏ dấu trang"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "Sao chép liên kết"
 msgid "Show Only Unread"
 msgstr "Chỉ hiển thị chưa đọc"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "Trình đọc"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Chưa đọc"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "Đã đọc"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "Đã lưu"
@@ -378,6 +394,7 @@ msgstr "Hình ảnh từ các máy chủ khác chưa được tải."
 msgid "Load Images"
 msgstr "Tải hình ảnh"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "Được bảo vệ"
@@ -386,6 +403,7 @@ msgstr "Được bảo vệ"
 msgid "Can’t Be Read"
 msgstr "Không thể đọc"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "Đã hoàn tất"
@@ -476,6 +494,7 @@ msgstr[0] "Nhập {count} nguồn tin?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "Máy chủ của chúng sẽ thường xuyên nhận yêu cầu về bài viết mới và thấy địa chỉ IP của bạn."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "Nhập"
@@ -564,6 +583,7 @@ msgstr "Hằng ngày"
 msgid "Manually"
 msgstr "Thủ công"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "Đang đọc"
@@ -572,14 +592,19 @@ msgstr "Đang đọc"
 msgid "Line spacing"
 msgstr "Giãn cách dòng"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "Hẹp"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "Bình thường"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "Rộng"
@@ -643,6 +668,9 @@ msgstr "Giao diện văn bản"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Mở một cuốn sách trong Trình đọc"
+
+#~ msgid "Normal"
+#~ msgstr "Bình thường"
 
 #~ msgid "Highlights"
 #~ msgstr "Vùng sáng"

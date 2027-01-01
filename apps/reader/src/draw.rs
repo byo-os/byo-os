@@ -216,7 +216,9 @@ fn places(app: &App) -> Vec<Place> {
             tr!("Today"),
             "sf:sun.max fd:view-calendar-day",
         ),
+        // Translators: The list of articles that weren’t read yet
         fixed(Choice::Unread, tr!("Unread"), "sf:tray fd:mail-unread"),
+        // Translators: The articles that someone has saved for later
         fixed(Choice::Saved, tr!("Saved"), "sf:bookmark fd:user-bookmarks"),
         fixed(Choice::Books, tr!("Books"), BOOK),
     ];
@@ -838,8 +840,10 @@ fn book(app: &mut App, i: usize) -> Part {
     };
     let state = app.states.get(&entry.key);
     let note = match state {
+        // Translators: A book that can’t be read because of copy protection
         _ if entry.is_protected => tr!("Protected").to_owned(),
         _ if entry.is_broken => tr!("Can’t Be Read").to_owned(),
+        // Translators: Someone has read the whole book
         Some(state) if state.is_finished => tr!("Finished").to_owned(),
         Some(state) if state.opened > 0 => words::share(state.share),
         _ => String::new(),

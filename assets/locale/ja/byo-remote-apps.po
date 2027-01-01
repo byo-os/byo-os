@@ -120,6 +120,7 @@ msgstr "アップデート…"
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr "そのコンピューターのアプリを一覧表示し、接続が切れている間もアプリを実行したままにします。"
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr "ヘルパー"
@@ -234,6 +235,7 @@ msgstr "「{name}」でコマンドを実行"
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr "コマンドはBYO/OSに対応するアプリである必要があります。接続が切れると終了します。"
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr "実行"

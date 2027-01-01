@@ -119,6 +119,7 @@ msgstr ""
 msgid "Message not available"
 msgstr ""
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr ""
@@ -208,6 +209,7 @@ msgid "Pictures and Files"
 msgstr ""
 
 #: apps/chat/src/draw.rs
+msgctxt "files"
 msgid "None yet"
 msgstr ""
 
@@ -329,6 +331,7 @@ msgstr ""
 msgid "Waiting for {people}"
 msgstr ""
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr ""
@@ -343,6 +346,7 @@ msgstr ""
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr ""
 
@@ -350,6 +354,7 @@ msgstr ""
 msgid "Read by {people}"
 msgstr ""
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr ""

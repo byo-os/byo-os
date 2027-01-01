@@ -86,9 +86,16 @@ msgid "Server"
 msgstr "เซิร์ฟเวอร์"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "บอร์ดเดี่ยว"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -100,6 +107,7 @@ msgstr "รุ่น"
 msgid "Processor"
 msgstr "หน่วยประมวลผล"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -135,6 +143,7 @@ msgstr "ระบบปฏิบัติการ"
 msgid "Kernel"
 msgstr "เคอร์เนล"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -167,6 +176,7 @@ msgstr "หน่วยประมวลผล"
 msgid "Cores"
 msgstr "คอร์"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -180,15 +190,18 @@ msgstr "ความถี่สูงสุด"
 msgid "Minimum frequency"
 msgstr "ความถี่ต่ำสุด"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "ตัวควบคุมความถี่"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "คุณสมบัติ"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -215,12 +228,16 @@ msgstr "ไฟล์ในแคช"
 msgid "Waiting to be written"
 msgstr "รอการเขียน"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "ใช้ร่วมกัน"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "ติดตั้งแล้ว"
 
@@ -238,6 +255,7 @@ msgstr "ความเร็ว"
 msgid "Part number"
 msgstr "หมายเลขชิ้นส่วน"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -247,16 +265,18 @@ msgstr "ไดรเวอร์"
 msgid "Driver version"
 msgstr "เวอร์ชันไดรเวอร์"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "ใช้อยู่"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "หน่วยความจำที่ใช้อยู่"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "บัส"
@@ -282,6 +302,8 @@ msgstr "{size} นิ้ว ({width} × {height} ซม.)"
 msgid "Native resolution"
 msgstr "ความละเอียดจริงของจอ"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -349,6 +371,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "อีเทอร์เน็ต"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "บริดจ์"
@@ -376,6 +399,7 @@ msgstr "ที่อยู่"
 msgid "Router"
 msgstr "เราเตอร์"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "สัญญาณ"
@@ -414,6 +438,7 @@ msgstr "เซิร์ฟเวอร์ DNS"
 msgid "Adapter {name}"
 msgstr "อะแดปเตอร์ {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "อินเทอร์เฟซ"
@@ -427,6 +452,7 @@ msgstr "ชิป"
 msgid "Unknown device"
 msgstr "อุปกรณ์ที่ไม่รู้จัก"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -436,6 +462,7 @@ msgstr "พลังงาน"
 msgid "USB version"
 msgstr "เวอร์ชัน USB"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "พอร์ต"
@@ -445,6 +472,9 @@ msgid "Card manufacturer"
 msgstr "ผู้ผลิตการ์ด"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "ลิงก์"
 
@@ -465,10 +495,12 @@ msgstr "อุปกรณ์ควบคุมเกม"
 msgid "Mouse"
 msgstr "เมาส์"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "ปุ่ม"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -519,12 +551,14 @@ msgstr "เต็ม"
 msgid "Battery ({name})"
 msgstr "แบตเตอรี่ ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "ระดับ"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -543,6 +577,7 @@ msgstr "จำนวนรอบการชาร์จ"
 msgid "Voltage"
 msgstr "แรงดันไฟฟ้า"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "เทคโนโลยี"
@@ -581,6 +616,7 @@ msgstr "อุณหภูมิ"
 msgid "Kernel build"
 msgstr "บิลด์เคอร์เนล"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "แพ็กเกจ"
@@ -611,6 +647,7 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} ไบต์"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "กิจกรรม"
@@ -631,6 +668,13 @@ msgstr "คอร์ {number}"
 msgid "Usage"
 msgstr "การใช้งาน"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "พร้อมใช้งาน"
@@ -643,10 +687,12 @@ msgstr "สวอปที่ใช้อยู่"
 msgid "Removable, read-only"
 msgstr "ถอดได้, อ่านอย่างเดียว"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "ถอดได้"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "อ่านอย่างเดียว"
@@ -688,6 +734,7 @@ msgstr "ประหยัดพลังงาน"
 msgid "Level {number}"
 msgstr "ระดับ {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "ความถี่"
@@ -705,10 +752,12 @@ msgstr "L1 คำสั่ง"
 msgid "L1 data"
 msgstr "L1 ข้อมูล"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "โมดูล"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -722,6 +771,7 @@ msgstr "เปิด, จอภาพหลัก"
 msgid "Resolution"
 msgstr "ความละเอียด"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -745,6 +795,7 @@ msgstr "ภายนอก"
 msgid "Location"
 msgstr "สถานที่"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "ช่องสัญญาณ"
@@ -757,6 +808,7 @@ msgstr "สัญญาณและสัญญาณรบกวน"
 msgid "Security"
 msgstr "ความปลอดภัย"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "อะแดปเตอร์"
@@ -781,11 +833,14 @@ msgstr "เคส {percent}"
 msgid "Output and input"
 msgstr "เอาต์พุตและอินพุต"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "เอาต์พุต"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -807,6 +862,7 @@ msgstr "ช่องสัญญาณอินพุต"
 msgid "Sample rate"
 msgstr "อัตราสุ่มสัญญาณ"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "สล็อต"
@@ -827,6 +883,7 @@ msgstr "เมาส์หรือแทร็คแพด"
 msgid "Touch or pen"
 msgstr "สัมผัสหรือปากกา"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "สภาพ"
@@ -968,6 +1025,11 @@ msgstr "อัตราส่วน"
 msgid "Muted"
 msgstr "ปิดเสียงอยู่"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "ใช้อยู่"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "ระดับเสียง"
@@ -1035,9 +1097,16 @@ msgstr "ส่วนประกอบของเดสก์ท็อป"
 msgid "Not responding"
 msgstr "ไม่ตอบสนอง"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "กำลังทำงาน"
+
+#~ msgid "Installed"
+#~ msgstr "ติดตั้งแล้ว"
+
+#~ msgid "Link"
+#~ msgstr "ลิงก์"
 
 #~ msgid "Received"
 #~ msgstr "รับแล้ว"

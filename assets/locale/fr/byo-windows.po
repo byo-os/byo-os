@@ -20,6 +20,7 @@ msgstr "Agrandir"
 msgid "Full Screen"
 msgstr "Plein écran"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "Agrandie"
@@ -64,6 +65,7 @@ msgstr "Barre des menus"
 msgid "Edited"
 msgstr "Modifié"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "À distance"

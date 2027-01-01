@@ -51,6 +51,7 @@ msgstr[0] "{count}日後に満月"
 msgid "No Photos"
 msgstr "写真なし"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "タイマー"

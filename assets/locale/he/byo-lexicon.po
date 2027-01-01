@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "זמין"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "אין תוצאות עבור ״{text}״"
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "מותקן"
 
@@ -69,3 +75,9 @@ msgstr "הקבצים שלו יימחקו."
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "לא ניתן היה להסיר את ״{name}״: {error}"
+
+#~ msgid "Available"
+#~ msgstr "זמין"
+
+#~ msgid "Installed"
+#~ msgstr "מותקן"

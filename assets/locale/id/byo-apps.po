@@ -18,14 +18,17 @@ msgstr "Layanan “{name}” tidak lagi berjalan."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Sebuah bagian desktop ditutup tiba-tiba"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Laporkan…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "“{name}” ditutup tiba-tiba"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Buka Lagi"

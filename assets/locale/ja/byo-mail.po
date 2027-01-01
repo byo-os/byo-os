@@ -50,6 +50,7 @@ msgstr "アカウントの一部のデータを削除できませんでした：
 msgid "Forwarded message"
 msgstr "転送されたメッセージ"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "差出人"
@@ -58,6 +59,7 @@ msgstr "差出人"
 msgid "Subject"
 msgstr "件名"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "宛先"
@@ -196,6 +198,7 @@ msgstr "既読にする"
 msgid "Mark as Unread"
 msgstr "未読にする"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "フラグを付ける"
@@ -208,6 +211,7 @@ msgstr "フラグを外す"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "フラグは「seen」または「flagged」である必要があります。"
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "アーカイブ"
 msgid "Move to Junk"
 msgstr "迷惑メールにする"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "移動"
@@ -411,6 +416,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "アーカイブ"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "迷惑メール"

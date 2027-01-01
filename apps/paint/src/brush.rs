@@ -23,6 +23,7 @@ impl Brush {
     pub const ALL: [(Self, &'static str, &'static str); 4] = [
         (Self::Round, "round", tr_later!("Brush")),
         (Self::Pen, "pen", tr_later!("Calligraphy Pen")),
+        // Translators: A thick pen to draw with
         (Self::Marker, "marker", tr_later!("Marker")),
         (Self::Crayon, "crayon", tr_later!("Crayon")),
     ];

@@ -121,6 +121,7 @@ msgstr "Meddelandet har raderats"
 msgid "Message not available"
 msgstr "Meddelandet är inte tillgängligt"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Redigerat"
@@ -210,6 +211,9 @@ msgid "Pictures and Files"
 msgstr "Bilder och filer"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Inga än"
 
@@ -331,6 +335,7 @@ msgstr "Väntar på de andra enheterna"
 msgid "Waiting for {people}"
 msgstr "Väntar på {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Skickat"
@@ -345,6 +350,7 @@ msgstr "Inte levererat"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Läst"
 
@@ -352,6 +358,7 @@ msgstr "Läst"
 msgid "Read by {people}"
 msgstr "Läst av {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Levererat"
@@ -383,3 +390,9 @@ msgstr "Spara bilder automatiskt"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Upp till 20 MB vardera"
+
+#~ msgid "None yet"
+#~ msgstr "Inga än"
+
+#~ msgid "Read"
+#~ msgstr "Läst"

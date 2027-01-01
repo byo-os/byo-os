@@ -43,6 +43,7 @@ msgstr "Pindahkan Simbol ke Atas"
 msgid "Move Symbol Down"
 msgstr "Pindahkan Simbol ke Bawah"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "Nama atau simbol"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "Hasil"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "Ditambahkan"
@@ -198,6 +205,7 @@ msgstr "1T"
 msgid "5Y"
 msgstr "5T"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "Daftar Pantauan"
@@ -428,6 +436,7 @@ msgstr "Dapatkan harga kripto secara daring?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "Jika Anda setuju, harga diminta dari server ini saat Anda membuka atau menggunakan Saham, paling sering setiap beberapa menit. Permintaan menyertakan nama aplikasi ini dan mata uang yang Anda pilih."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "Kunci"
@@ -472,9 +481,13 @@ msgid "Previous close"
 msgstr "Penutupan sebelumnya"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "Volume"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -655,6 +668,9 @@ msgstr "{label} tidak memiliki harga untuk simbol ini."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} mengirim jawaban yang tidak dapat dibaca."
+
+#~ msgid "Volume"
+#~ msgstr "Volume"
 
 #~ msgid "High"
 #~ msgstr "Tinggi"

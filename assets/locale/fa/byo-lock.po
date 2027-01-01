@@ -214,7 +214,11 @@ msgstr "نمی‌توان صفحه را قفل کرد"
 msgid "Passwords can’t be checked on this computer."
 msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "قفل کردن"
 
@@ -240,6 +244,7 @@ msgstr "پین نادرست است"
 msgid "Too many attempts. Enter your password."
 msgstr "تعداد تلاش‌ها بیش از حد بود. گذرواژهٔ خود را وارد کنید."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "قفل کردن صفحه"
@@ -292,6 +297,7 @@ msgstr "تلاش‌ها بیش از حد بود. بعداً دوباره تلا�
 msgid "Authentication failed ({result})"
 msgstr "احراز هویت ناموفق بود ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "الگو"
@@ -448,6 +454,7 @@ msgstr "اکنون می‌توانید قفل صفحه را با کلید امن
 msgid "You can unlock the screen with your face now."
 msgstr "اکنون می‌توانید قفل صفحه را با چهرهٔ خود باز کنید."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "کلید امنیتی"
@@ -487,3 +494,6 @@ msgstr "حداکثر ۱۶ رقم به کار ببرید."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "حدس زدن این پین بسیار آسان است."
+
+#~ msgid "Lock"
+#~ msgstr "قفل کردن"

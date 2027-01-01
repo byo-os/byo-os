@@ -4,12 +4,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr ""
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
 msgstr ""
 
@@ -152,6 +153,7 @@ msgstr ""
 msgid "Video"
 msgstr ""
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr ""
@@ -173,7 +175,7 @@ msgid "Lens"
 msgstr ""
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
 msgstr ""
 
@@ -198,6 +200,7 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr ""
@@ -214,6 +217,7 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr ""
@@ -230,6 +234,7 @@ msgstr ""
 msgid "Aspect ratio"
 msgstr ""
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr ""
@@ -302,6 +307,11 @@ msgstr ""
 msgid "Untitled Album {n}"
 msgstr ""
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr ""
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr ""
@@ -310,6 +320,7 @@ msgstr ""
 msgid "Highlights"
 msgstr ""
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr ""
@@ -322,26 +333,37 @@ msgstr ""
 msgid "Warmth"
 msgstr ""
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr ""
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr ""
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr ""
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr ""
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr ""
 
 #: apps/photos/src/look.rs
+msgctxt "photo"
 msgid "Fade"
 msgstr ""
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr ""
@@ -350,6 +372,7 @@ msgstr ""
 msgid "Mono"
 msgstr ""
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr ""
@@ -358,11 +381,13 @@ msgstr ""
 msgid "Sepia"
 msgstr ""
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr ""
 
 #: apps/photos/src/main.rs
+msgctxt "photos"
 msgid "Edited"
 msgstr ""
 

@@ -243,12 +243,14 @@ fn battery_from(read: &dyn Fn(&str) -> Option<String>) -> Option<Battery> {
     let cycles = number("cycle_count").filter(|c| *c > 0.0);
     let model = read("model_name").filter(|m| !m.is_empty());
     let facts = [
+        // Translators: The model of a computer or a part, such as a product name
         (tr!("Model"), model),
         (
             tr!("Voltage"),
             volts.map(|v| tr!("{number} V", number = formats::fixed(v, 1))),
         ),
         (
+            // Translators: How worn a battery is
             tr!("Health"),
             health.map(|(now, new)| describe_share(now / new)),
         ),
@@ -321,6 +323,7 @@ fn parse_ioreg(text: &str) -> (Option<Battery>, Option<f64>) {
             volts.map(|v| tr!("{number} V", number = formats::fixed(v, 1))),
         ),
         (
+            // Translators: How worn a battery is
             tr!("Health"),
             health.map(|(now, new)| describe_share((now / new).min(1.0))),
         ),

@@ -150,6 +150,7 @@ impl Provider {
             let leading = drawn(|page| page.symbol("icon", ICON, 16, "text-[#ff9a2e]"));
             let trailing = drawn(|page| left(page, "left", running, "text-xs font-semibold text-[#ff9a2e]"));
             let props = [
+                // Translators: Counts down a time and then rings
                 val("title", tr!("Timer")),
                 val("icon", ICON),
                 val("state", if running.paused.is_some() { "paused" } else { "running" }),

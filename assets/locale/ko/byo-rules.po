@@ -39,10 +39,12 @@ msgstr "되돌리기"
 msgid "Not responding"
 msgstr "응답 없음"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "활동"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "테스트"
@@ -59,6 +61,7 @@ msgstr "앱 연결"
 msgid "App Rules"
 msgstr "앱 규칙"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "system.toml에서 가져옴"
 msgid "Profile “{name}”"
 msgstr "‘{name}’ 프로필"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "실행 중"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "실행 중이 아님"
@@ -236,21 +240,25 @@ msgstr "기록만 됨"
 msgid "Blocked"
 msgstr "차단됨"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "프로그램"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "동작"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "결과"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "동작을 결정하는 규칙을 표시합니다. 적용하지 않은 �
 msgid "Shows which rule decides about an action."
 msgstr "동작을 결정하는 규칙을 표시합니다."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "받는 쪽"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "모두"
@@ -318,6 +333,12 @@ msgstr "방화벽"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "데스크톱 프로토콜"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "이벤트 보내기"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "이벤트"
 
@@ -642,6 +666,7 @@ msgstr "이벤트 읽기"
 msgid "Send requests"
 msgstr "요청 보내기"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "요청"
@@ -662,6 +687,7 @@ msgstr "프로그램 종료"
 msgid "Set environment variables"
 msgstr "환경 변수 설정"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "변수"
@@ -772,6 +798,9 @@ msgstr "내 규칙 ‘{rule}’에 따라 결정되었습니다."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "이에 해당하는 규칙이 없습니다."
+
+#~ msgid "Event"
+#~ msgstr "이벤트"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "‘{app}’ 규칙"

@@ -46,6 +46,7 @@ msgstr "Kitaplığı Göster"
 msgid "Export Highlights…"
 msgstr "Vurguları Dışa Aktar…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "Sayfalar"
 msgid "Continuous Scroll"
 msgstr "Sürekli Kaydırma"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "İçindekiler"
@@ -125,6 +127,11 @@ msgstr "Yer İmleri"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "Vurgular"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "Sonraki Bölüm"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "Yer İmini Çıkar"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "Bağlantıyı Kopyala"
 msgid "Show Only Unread"
 msgstr "Yalnızca Okunmamışları Göster"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "Okuyucu"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Okunmamış"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "Okundu"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "Kaydedilenler"
@@ -378,6 +394,7 @@ msgstr "Diğer sunuculardaki görüntüler yüklenmedi."
 msgid "Load Images"
 msgstr "Görüntüleri Yükle"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "Korumalı"
@@ -386,6 +403,7 @@ msgstr "Korumalı"
 msgid "Can’t Be Read"
 msgstr "Okunamıyor"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "Tamamlandı"
@@ -478,6 +496,7 @@ msgstr[1] "{count} akış içe aktarılsın mı?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "Sunucularından düzenli olarak yeni makaleler istenir ve sunucular IP adresinizi görür."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "İçe Aktar"
@@ -566,6 +585,7 @@ msgstr "Her gün"
 msgid "Manually"
 msgstr "Elle"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "Okunuyor"
@@ -574,14 +594,19 @@ msgstr "Okunuyor"
 msgid "Line spacing"
 msgstr "Satır aralığı"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "Dar"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "Normal"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "Geniş"
@@ -645,6 +670,9 @@ msgstr "Metin Görünüşü"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Okuyucu uygulamasında bir kitap açın"
+
+#~ msgid "Normal"
+#~ msgstr "Normal"
 
 #~ msgid "Highlights"
 #~ msgstr "Parlak Alanlar"

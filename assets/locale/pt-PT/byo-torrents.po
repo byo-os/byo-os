@@ -56,6 +56,7 @@ msgstr "Mover para o início"
 msgid "Move to Bottom"
 msgstr "Mover para o fim"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Pares"
@@ -116,14 +117,16 @@ msgstr[0] "{number} de {count} ficheiro, {size}"
 msgstr[1] "{number} de {count} ficheiros, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "Transferidos"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Carregado"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, rácio {ratio}"
@@ -136,6 +139,7 @@ msgstr "Velocidade"
 msgid "Down {down}, up {up}"
 msgstr "Transferência {down}, carregamento {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} ligados, {sending} a enviar, {receiving} a receber"
@@ -148,6 +152,7 @@ msgstr "{size} de {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Sim, os pares só são encontrados através dos respetivos trackers"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Privada"
@@ -281,6 +286,10 @@ msgid "Torrent error"
 msgstr "Erro do torrent"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Transferidos"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "De {count} par"
@@ -352,9 +361,13 @@ msgid "No peers available"
 msgstr "Nenhum par disponível"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "A transferir"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "A semear"
@@ -363,6 +376,7 @@ msgstr "A semear"
 msgid "Completed"
 msgstr "Concluídos"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Erros"
@@ -506,3 +520,6 @@ msgstr "“{name}” utiliza apenas BitTorrent v2, que o Transmission não supor
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "A transferir"

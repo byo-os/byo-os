@@ -9,6 +9,7 @@ const WRITING: &str = "assistant:writing";
 
 /// What can be done with a text, as Writing Tools call it
 pub(super) const TOOLS: [(&str, &str); 5] = [
+    // Translators: The verb: has mistakes in a text corrected
     ("proofread", tr_later!("Proofread")),
     ("rewrite", tr_later!("Rewrite")),
     ("shorten", tr_later!("Make Concise")),

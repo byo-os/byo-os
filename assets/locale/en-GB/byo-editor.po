@@ -10,6 +10,7 @@ msgstr ""
 msgid "Styles, links, lists, and the undo history will be lost."
 msgstr "Styles, links, lists and the undo history will be lost."
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "colours"

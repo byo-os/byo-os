@@ -69,6 +69,7 @@ impl Remote {
 
     fn label(&self) -> String {
         let name = match &*self.computer {
+            // Translators: Stands in for the name of another computer
             "" => tr!("Remote"),
             name => name,
         };

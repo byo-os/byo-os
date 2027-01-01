@@ -6,10 +6,12 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} frei"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "schreibgeschützt"
@@ -184,6 +186,7 @@ msgstr "Zur Seitenleiste hinzufügen"
 msgid "Move Item Here"
 msgstr "Objekt hierher bewegen"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Stapel"
@@ -249,6 +252,7 @@ msgid_plural "Delete {count} items?"
 msgstr[0] "{count} Objekt löschen?"
 msgstr[1] "{count} Objekte löschen?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Manuell"
@@ -358,6 +362,7 @@ msgstr "Heute um {time}"
 msgid "Yesterday at {time}"
 msgstr "Gestern um {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -446,6 +451,7 @@ msgstr "Die Suche ist nicht verfügbar. Der Suchdienst läuft nicht."
 msgid "Untitled Folder"
 msgstr "Ordner ohne Titel"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -634,12 +640,17 @@ msgid_plural "{count} files"
 msgstr[0] "{count} Datei"
 msgstr[1] "{count} Dateien"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Geändert"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Erstellt"
 
@@ -651,6 +662,9 @@ msgstr "Ort"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Original"
 
@@ -748,10 +762,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Der Dienst zum Erstellen von Archiven läuft nicht"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Geschützt"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Ausführbar"
 
@@ -841,10 +861,12 @@ msgstr "Darstellung"
 msgid "Icons"
 msgstr "Symbole"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Baum"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Spalten"
@@ -900,3 +922,18 @@ msgstr "das Archiv enthält keine Dateien"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "„{name}“ kann nicht erstellt werden: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Geändert"
+
+#~ msgid "Created"
+#~ msgstr "Erstellt"
+
+#~ msgid "Original"
+#~ msgstr "Original"
+
+#~ msgid "Locked"
+#~ msgstr "Geschützt"
+
+#~ msgid "Executable"
+#~ msgstr "Ausführbar"

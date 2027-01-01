@@ -18,6 +18,7 @@ msgstr "Từ điển"
 msgid "Voices"
 msgstr "Giọng nói"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "Mô hình"
@@ -222,6 +223,7 @@ msgstr "Tên này được Windows dành riêng"
 msgid "Names can’t contain “/”"
 msgstr "Tên không được chứa “/”"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "Công khai"
@@ -318,6 +320,7 @@ msgstr[0] "còn {count} ngày"
 msgid "Contacts"
 msgstr "Danh bạ"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "Sự kiện"
@@ -346,6 +349,7 @@ msgstr "Lịch sử"
 msgid "Other Devices"
 msgstr "Thiết bị khác"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "Đang ngủ"
@@ -402,6 +406,7 @@ msgstr "Chọn một thư mục"
 msgid "Sidebar"
 msgstr "Thanh bên"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "Sửa lỗi"
@@ -462,7 +467,11 @@ msgstr "Tóm tắt"
 msgid "Open in Translate"
 msgstr "Mở trong Dịch"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Dịch"
 
@@ -549,6 +558,9 @@ msgstr "Vừa"
 msgctxt "size"
 msgid "Large"
 msgstr "Lớn"
+
+#~ msgid "Translate"
+#~ msgstr "Dịch"
 
 #~ msgid "Speech Models"
 #~ msgstr "Mô hình giọng nói"

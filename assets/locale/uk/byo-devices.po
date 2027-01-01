@@ -308,6 +308,7 @@ msgstr "Приєднатися до «{group}» у ролі дитини?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "Тоді дорослі в ній вирішуватимуть, з ким ви можете з’єднуватися та до яких груп приєднуватися чи з яких виходити. Вони також можуть допомогти вам повернути доступ до облікового запису."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "Приєднатися"
@@ -367,6 +368,14 @@ msgstr "Ця людина не зможе змінювати групу."
 msgid "Unnamed Device"
 msgstr "Пристрій без назви"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "«{name}» зараз не може допомогти"
@@ -415,7 +424,11 @@ msgstr "Установлено «{about}»"
 msgid "Locked the screen"
 msgstr "Замкнено екран"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "Перезапущено"
 
@@ -671,10 +684,12 @@ msgstr "Обидва пристрої мають показувати однак
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "Він має показувати таке саме число. Якщо ви не додаєте пристрою, можливо, хтось інший знає ваш пароль."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "Числа збігаються"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "Числа не збігаються"
@@ -802,6 +817,7 @@ msgstr "Замкнути «{device}» як загублений пристрій
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "Його буде замкнено, щойно він з’явиться онлайн, а інші ваші пристрої нічого йому не даватимуть, доки ви не позначите його як знайдений."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "Замкнути"
@@ -1044,6 +1060,9 @@ msgstr "Система не відповідає."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Цей комп’ютер неможливо перезапустити з іншого місця."
+
+#~ msgid "Restarted"
+#~ msgstr "Перезапущено"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "паролі на цьому комп’ютері неможливо перевірити"

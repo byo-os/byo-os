@@ -30,7 +30,11 @@ msgstr "Не знайдено пристрою виходу звуку."
 msgid "The audio format {other} isn’t supported."
 msgstr "Аудіоформат {other} не підтримується."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Мовлення"
 
@@ -42,6 +46,7 @@ msgstr "Немає голосу для мови: {language}."
 msgid "The text can’t be read aloud"
 msgstr "Не вдалося прочитати текст уголос"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Читання вголос"
@@ -61,3 +66,6 @@ msgstr "Зупинити читання вголос"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Установити голос…"
+
+#~ msgid "Speech"
+#~ msgstr "Мовлення"

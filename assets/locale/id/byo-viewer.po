@@ -47,6 +47,7 @@ msgstr "Tingkat Zoom"
 msgid "Zoom"
 msgstr "Zoom"
 
+#. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Markup"
@@ -93,6 +94,7 @@ msgstr "Bentuk Berisi"
 msgid "New Signature…"
 msgstr "Tanda Tangan Baru…"
 
+#. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
 msgstr "Pertama"
@@ -101,6 +103,7 @@ msgstr "Pertama"
 msgid "Last"
 msgstr "Terakhir"
 
+#. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
 msgid "Viewer"
 msgstr "Penampil"
@@ -113,6 +116,7 @@ msgstr "Buka gambar atau dokumen untuk melihatnya"
 msgid "Save a Copy"
 msgstr "Simpan Salinan"
 
+#. The name of a copy of a file
 #: apps/viewer/src/main.rs
 msgid "{name} copy"
 msgstr "Salinan {name}"
@@ -210,14 +214,17 @@ msgstr "Nomor"
 msgid "Signature"
 msgstr "Tanda tangan"
 
+#. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
 msgstr "Buramkan"
 
+#. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
 msgid "Pixelate"
 msgstr "Pikselkan"
 
+#. The verb: a tool that covers a part of a page with black
 #: apps/viewer/src/tools.rs
 msgid "Black Out"
 msgstr "Hitamkan"
@@ -244,6 +251,7 @@ msgstr "Tebal"
 msgid "Very thick"
 msgstr "Sangat tebal"
 
+#. The activity, not a picture: a group of tools
 #: apps/viewer/src/tools.rs
 msgid "Drawing"
 msgstr "Menggambar"
@@ -252,6 +260,7 @@ msgstr "Menggambar"
 msgid "Shapes"
 msgstr "Bentuk"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: apps/viewer/src/tools.rs
 msgid "Redaction"
 msgstr "Penyensoran"

@@ -6,10 +6,12 @@ msgstr ""
 "Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} vrij"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "alleen-lezen"
@@ -184,6 +186,7 @@ msgstr "Voeg toe aan zijbalk"
 msgid "Move Item Here"
 msgstr "Verplaats onderdeel hierheen"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Stapels"
@@ -249,6 +252,7 @@ msgid_plural "Delete {count} items?"
 msgstr[0] "{count} onderdeel verwijderen?"
 msgstr[1] "{count} onderdelen verwijderen?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Handmatig"
@@ -358,6 +362,7 @@ msgstr "Vandaag om {time}"
 msgid "Yesterday at {time}"
 msgstr "Gisteren om {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -446,6 +451,7 @@ msgstr "Zoeken is niet beschikbaar. De zoekservice is niet actief."
 msgid "Untitled Folder"
 msgstr "Naamloze map"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -634,12 +640,17 @@ msgid_plural "{count} files"
 msgstr[0] "{count} bestand"
 msgstr[1] "{count} bestanden"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Gewijzigd"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Aangemaakt"
 
@@ -651,6 +662,9 @@ msgstr "Locatie"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Origineel"
 
@@ -748,10 +762,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "De service die archieven aanmaakt, is niet actief"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Vergrendeld"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Uitvoerbaar"
 
@@ -841,10 +861,12 @@ msgstr "Weergave"
 msgid "Icons"
 msgstr "Pictogrammen"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Boomstructuur"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Kolommen"
@@ -900,3 +922,18 @@ msgstr "het bevat geen bestanden"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "Kan ‘{name}’ niet aanmaken: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Gewijzigd"
+
+#~ msgid "Created"
+#~ msgstr "Aangemaakt"
+
+#~ msgid "Original"
+#~ msgstr "Origineel"
+
+#~ msgid "Locked"
+#~ msgstr "Vergrendeld"
+
+#~ msgid "Executable"
+#~ msgstr "Uitvoerbaar"

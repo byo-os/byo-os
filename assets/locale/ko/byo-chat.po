@@ -120,6 +120,7 @@ msgstr "삭제된 메시지"
 msgid "Message not available"
 msgstr "사용할 수 없는 메시지"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "편집됨"
@@ -208,6 +209,9 @@ msgid "Pictures and Files"
 msgstr "그림 및 파일"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "아직 없음"
 
@@ -328,6 +332,7 @@ msgstr "다른 기기 대기 중"
 msgid "Waiting for {people}"
 msgstr "{people} 대기 중"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "보냄"
@@ -342,6 +347,7 @@ msgstr "전달되지 않음"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "읽음"
 
@@ -349,6 +355,7 @@ msgstr "읽음"
 msgid "Read by {people}"
 msgstr "{people} 읽음"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "전달됨"
@@ -380,3 +387,9 @@ msgstr "그림 자동 저장"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "각각 최대 20 MB"
+
+#~ msgid "None yet"
+#~ msgstr "아직 없음"
+
+#~ msgid "Read"
+#~ msgstr "읽음"

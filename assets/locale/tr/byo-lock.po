@@ -214,7 +214,11 @@ msgstr "Ekran kilitlenemiyor"
 msgid "Passwords can’t be checked on this computer."
 msgstr "Bu bilgisayarda parolalar denetlenemiyor."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "Kilitle"
 
@@ -240,6 +244,7 @@ msgstr "PIN yanlış"
 msgid "Too many attempts. Enter your password."
 msgstr "Çok fazla deneme yapıldı. Parolanızı girin."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "Ekranı Kilitle"
@@ -292,6 +297,7 @@ msgstr "Çok fazla deneme yapıldı. Daha sonra yeniden deneyin."
 msgid "Authentication failed ({result})"
 msgstr "Kimlik doğrulanamadı ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "Desen"
@@ -448,6 +454,7 @@ msgstr "Artık ekran kilidini güvenlik anahtarınızla açabilirsiniz."
 msgid "You can unlock the screen with your face now."
 msgstr "Artık ekran kilidini yüzünüzle açabilirsiniz."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "Güvenlik anahtarı"
@@ -487,3 +494,6 @@ msgstr "En fazla 16 rakam kullanın."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Bu PIN’i tahmin etmek çok kolay."
+
+#~ msgid "Lock"
+#~ msgstr "Kilitle"

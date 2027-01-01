@@ -191,7 +191,7 @@ impl Linux {
             Some(11 | 30) => tr_later!("Tablet"),
             Some(13) => tr_later!("All in one"),
             Some(17 | 23 | 25 | 28 | 29) => tr_later!("Server"),
-            Some(3..=7 | 15 | 16 | 24 | 35 | 36) => tr_later!("Desktop"),
+            Some(3..=7 | 15 | 16 | 24 | 35 | 36) => tr_later!("computer", "Desktop"),
             // Small boards have none.
             _ if self.has("proc/device-tree/model") => tr_later!("Single board"),
             _ => tr_later!("Computer"),
@@ -291,6 +291,7 @@ impl Linux {
         let board: Vec<_> = board.into_iter().flatten().collect();
         vec![
             Group::new(tr_later!("This computer"))
+                // Translators: The model of a computer or a part, such as a product name
                 .row(tr_later!("Model"), self.model())
                 .kind(self.kind())
                 .row(tr_later!("Processor"), processor)
@@ -298,6 +299,7 @@ impl Linux {
                     tr_later!("Memory"),
                     (installed > 0).then(|| memory(installed)),
                 )
+                // Translators: The graphics card of the computer
                 .row(tr_later!("Graphics"), graphics.join(", "))
                 .row(tr_later!("Motherboard"), board.join(" "))
                 .row(tr_later!("Firmware"), bios.join(", "))
@@ -306,6 +308,7 @@ impl Linux {
                 .private(tr_later!("Name"), self.read("proc/sys/kernel/hostname"))
                 .row(tr_later!("Operating system"), self.system_name())
                 .row(tr_later!("Kernel"), kernel.map(|k| format!("Linux {k}")))
+                // Translators: How long the computer has been running since it was started
                 .row(tr_later!("Uptime"), live.up()),
         ]
     }
@@ -373,6 +376,7 @@ impl Linux {
                     known(packages.len()).filter(|_| packages.len() > 1),
                 )
                 .row(tr_later!("Cores"), known(cores.len()))
+                // Translators: How many things a processor can do at once
                 .row(tr_later!("Threads"), known(self.threads()))
                 .row(
                     tr_later!("Maximum frequency"),
@@ -382,10 +386,12 @@ impl Linux {
                     tr_later!("Minimum frequency"),
                     speeds(limit("cpuinfo_min_freq")),
                 )
+                // Translators: What decides how fast the processor runs (Linux cpufreq)
                 .row(tr_later!("Governor"), of(0, "cpufreq/scaling_governor")),
             now.activity(),
             self.caches(&numbers),
             now.each_core(),
+            // Translators: What a processor can do
             Group::new(tr_later!("Features")).row(tr_later!("Supported"), flags),
         ]
     }
@@ -478,11 +484,12 @@ impl Linux {
             .in_memory()
             .row(tr_later!("Cached files"), amount("Cached"))
             .row(tr_later!("Waiting to be written"), amount("Dirty"))
+            // Translators: Memory that several programs use together
             .row(tr_later!("Shared"), amount("Shmem"));
         let mut groups = vec![
             Group::new(tr_later!("Memory"))
                 .row(
-                    tr_later!("Installed"),
+                    tr_later!("memory", "Installed"),
                     (installed > 0).then(|| memory(installed)),
                 )
                 .row(tr_later!("Kind"), kind),
@@ -539,6 +546,7 @@ impl Linux {
             (None, Some(maker)) => maker,
             _ => self
                 .driver(&folder)
+                // Translators: The graphics card of the computer
                 .unwrap_or_else(|| tr!("Graphics").into()),
         }
     }
@@ -571,14 +579,17 @@ impl Linux {
                 Group::new(self.card_name(&card))
                     .row(tr_later!("Device"), name)
                     .row(tr_later!("Manufacturer"), maker)
+                    // Translators: Software for hardware, not a person
                     .row(tr_later!("Driver"), driver)
                     .row(tr_later!("Driver version"), number)
-                    .bar(tr_later!("In use"), busy.map(percent), busy)
+                    // Translators: The share that is used, in percent
+                    .bar(tr_later!("usage", "In use"), busy.map(percent), busy)
                     .bar(
                         tr_later!("Memory in use"),
                         amounts.map(|(all, used)| of(memory(used), memory(all))),
                         amounts.map(|(all, used)| used as f64 / all as f64),
                     )
+                    // Translators: What connects the hardware in a computer
                     .row(tr_later!("Bus"), self.pci_link(&folder))
                     .row(tr_later!("ID"), ids),
             );
@@ -658,6 +669,7 @@ impl Linux {
                     .row(tr_later!("Manufacturer"), maker)
                     .row(tr_later!("Native resolution"), mode)
                     .row(tr_later!("Size"), size)
+                    // Translators: When a display was made. A year follows
                     .row(tr_later!("Manufactured"), edid.year.map(|y| y.to_string()))
                     .row(tr_later!("Connected to"), output.to_owned())
                     .row(
@@ -754,6 +766,7 @@ impl Linux {
             let kind = match (is_wireless, is_real) {
                 (true, _) => tr!("Wi-Fi"),
                 (_, true) => tr!("Ethernet"),
+                // Translators: A kind of network connection
                 _ if self.has(&format!("{folder}/bridge")) => tr!("Bridge"),
                 _ if self.has(&format!("{folder}/tun_flags")) => tr!("VPN or virtual machine"),
                 _ if read("type").as_deref() == Some("65534") => tr!("VPN"),
@@ -787,6 +800,7 @@ impl Linux {
                 .private(tr_later!("Addresses"), traffic.addresses.join(", "))
                 .private(tr_later!("Router"), gateway(&routes, &name))
                 .row(tr_later!("Speed"), speed)
+                // Translators: How strong the Wi-Fi signal is
                 .row(tr_later!("Signal"), signal)
                 .row(
                     trc_later!("bytes", "Received"),
@@ -798,6 +812,7 @@ impl Linux {
                 )
                 .row(tr_later!("Device"), title)
                 .row(tr_later!("Manufacturer"), maker)
+                // Translators: Software for hardware, not a person
                 .row(tr_later!("Driver"), self.driver(&device))
                 .row(
                     tr_later!("MTU"),
@@ -834,9 +849,11 @@ impl Linux {
                 .row(tr_later!("Device"), read("product").or(device))
                 .row(tr_later!("Manufacturer"), read("manufacturer").or(maker))
                 .row(
+                    // Translators: Software for hardware, not a person
                     tr_later!("Driver"),
                     self.driver(&format!("{folder}/device")),
                 )
+                // Translators: A network interface, such as eth0
                 .row(tr_later!("Interface"), name)
                 .private(
                     tr_later!("MAC address"),
@@ -871,6 +888,7 @@ impl Linux {
                 .row(tr_later!("Chips"), codecs.join(", "))
                 .row(tr_later!("Device"), device_name)
                 .row(tr_later!("Manufacturer"), maker)
+                // Translators: Software for hardware, not a person
                 .row(tr_later!("Driver"), self.driver(&device).unwrap_or(driver))
         });
         cards.collect()
@@ -910,14 +928,17 @@ impl Linux {
                         .and_then(|c| self.usb.class(c, None)),
                 )
                 .row(tr_later!("Manufacturer"), maker_name)
+                // Translators: The model of a computer or a part, such as a product name
                 .row(tr_later!("Model"), table)
                 .row(tr_later!("Speed"), speed)
+                // Translators: Electrical power, such as in watts
                 .row(tr_later!("Power"), read("bMaxPower").filter(|p| p != "0mA"))
                 .row(tr_later!("USB version"), read("version"))
                 .row(
                     tr_later!("ID"),
                     known.map(|(m, d)| format!("{m:04x}:{d:04x}")),
                 )
+                // Translators: Where a USB device is plugged in
                 .row(tr_later!("Port"), name.clone())
                 .private(tr_later!("Serial number"), read("serial"))
         });
@@ -949,8 +970,9 @@ impl Linux {
                 .row(tr_later!("Kind"), kind)
                 .row(tr_later!("Manufacturer"), maker)
                 .row(tr_later!("Card manufacturer"), board)
+                // Translators: Software for hardware, not a person
                 .row(tr_later!("Driver"), self.driver(&device))
-                .row(tr_later!("Link"), self.pci_link(&device))
+                .row(tr_later!("connection", "Link"), self.pci_link(&device))
                 .row(
                     tr_later!("ID"),
                     number.map(|(m, d)| format!("{m:04x}:{d:04x}")),
@@ -982,6 +1004,7 @@ impl Linux {
             } else if has("sysrq") || has("leds") {
                 tr!("Keyboard")
             } else if has("kbd") {
+                // Translators: An input device with a few buttons, such as the power button
                 tr!("Buttons")
             } else {
                 tr!("Other")
@@ -995,6 +1018,7 @@ impl Linux {
                 Some(match bus {
                     0x03 => "USB",
                     0x05 => "Bluetooth",
+                    // Translators: How a device is connected
                     0x11 => tr!("Built-in"),
                     0x18 => tr!("Built-in (I²C)"),
                     0x19 => tr!("Motherboard"),
@@ -1070,6 +1094,7 @@ impl Linux {
                 false => tr!("Battery ({name})", name),
             };
             let group = Group::new(title)
+                // Translators: How full a battery is
                 .bar(tr_later!("Level"), level.map(percent), level)
                 .row(tr_later!("Status"), state)
                 .bar(tr_later!("Health"), health.map(percent), health)
@@ -1079,6 +1104,7 @@ impl Linux {
                     read("cycle_count").filter(|c| c != "0" && c != "-1"),
                 )
                 .row(
+                    // Translators: Electrical power, such as in watts
                     tr_later!("Power"),
                     watts
                         .filter(|w| *w > 0.05)
@@ -1089,10 +1115,12 @@ impl Linux {
                     volts.map(|v| format!("{} V", formats::fixed(v, 2))),
                 )
                 .row(
+                    // Translators: The chemistry of a battery, such as lithium-ion
                     tr_later!("Technology"),
                     read("technology").filter(|t| t != "Unknown"),
                 )
                 .row(tr_later!("Manufacturer"), read("manufacturer"))
+                // Translators: The model of a computer or a part, such as a product name
                 .row(tr_later!("Model"), read("model_name"))
                 .private(
                     tr_later!("Serial number"),
@@ -1204,6 +1232,7 @@ impl Linux {
                 self.read("proc/sys/kernel/version"),
             )
             .row(
+                // Translators: How many software packages are installed
                 tr_later!("Packages"),
                 (installed > 0).then(|| formats::number(installed as f64, 0)),
             )

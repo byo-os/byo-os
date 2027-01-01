@@ -51,6 +51,7 @@ fn title_of(item: &Item) -> String {
 
 pub fn title(app: &App, view: &View) -> String {
     match view {
+        // Translators: The newest episodes
         View::Latest => tr!("Latest").into(),
         View::Queue => tr!("Up Next").into(),
         View::Shows => tr!("Podcasts").into(),
@@ -181,6 +182,7 @@ fn details(app: &App, id: &str, item: &Item) -> String {
         .time()
         .map(|t| words::day(t.as_second(), app.now_at, &app.zone));
     let length = match mark.is_played {
+        // Translators: The state of an episode
         true => Some(tr!("Played").to_owned()),
         false => length(mark.position, app.library.duration(id)),
     };
@@ -210,6 +212,7 @@ fn progress(app: &App, number: u64) -> (String, Option<f64>, &'static str) {
         ),
     };
     match &download.state {
+        // Translators: The state of a download that hasn’t begun yet
         State::Waiting => (tr!("Waiting").into(), download.share(), ""),
         State::Running => (how_much, download.share(), ""),
         State::Paused => (
@@ -250,11 +253,18 @@ fn put_list(app: &App, pane: &Pane, page: &mut Page) {
             props.extend([
                 val(
                     "swipe",
-                    format!("add-queue={},sf:list.bullet fd:view-list", tr!("Up Next")),
+                    format!(
+                        "add-queue={},sf:list.bullet fd:view-list",
+                        trc!("button", "Up Next")
+                    ),
                 ),
                 val(
                     "swipe-start",
-                    format!("played={},sf:checkmark fd:emblem-default", tr!("Played")),
+                    // Translators: Marks an episode as played
+                    format!(
+                        "played={},sf:checkmark fd:emblem-default",
+                        trc!("button", "Played")
+                    ),
                 ),
             ]);
         }
@@ -300,6 +310,7 @@ pub fn row(app: &App, pane: &Pane, i: usize) -> Part {
                 return page.put("list-item", id, &[val("index", i.to_string())]);
             };
             let detail = match app.books.mark(path) {
+                // Translators: Someone has listened to all of it
                 mark if mark.is_finished => tr!("Finished").to_owned(),
                 _ => book.author.clone(),
             };
@@ -736,7 +747,8 @@ fn episode(app: &App, p: &str, id: &str, page: &mut Page) {
                     Tab::Transcript => "transcript",
                 },
             ),
-            val("aria-label", tr!("Show")),
+            // Translators: A label for what is shown about an episode, such as its chapters
+            val("aria-label", trc!("label", "Show")),
             val("events", "change"),
             val("class", "shrink-0 self-start"),
         ];
@@ -969,6 +981,7 @@ fn book_detail(book: &Book, mark: &books::Mark) -> String {
         .then(|| length(before + mark.position, known))
         .flatten();
     let files = (count > 1).then(|| trn!("{count} file", "{count} files", count));
+    // Translators: Someone has listened to all of it
     let finished = mark.is_finished.then(|| tr!("Finished").to_owned());
     let all: Vec<_> = finished.or(length).into_iter().chain(files).collect();
     all.join(" · ")
@@ -1007,7 +1020,11 @@ fn find(app: &App, p: &str, is_books: bool, page: &mut Page) {
             page.put("text-field", &format!("{p}-field-{}", app.field), &props);
             button(
                 &format!("{p}-do-find"),
-                if is_books { tr!("Search") } else { tr!("Find") },
+                if is_books {
+                    trc!("button", "Search")
+                } else {
+                    tr!("Find")
+                },
                 "",
                 page,
             );
@@ -1034,7 +1051,8 @@ fn find(app: &App, p: &str, is_books: bool, page: &mut Page) {
             let is_there = !is_books && app.library.by_url(&hit.url).is_some();
             let label = match (is_books, is_there) {
                 (true, _) => tr!("Download"),
-                (false, true) => tr!("Following"),
+                (false, true) => trc!("state", "Following"),
+                // Translators: The verb, on a button: follow a podcast
                 (false, false) => tr!("Follow"),
             };
             let id = format!("{p}-hit-{i}");

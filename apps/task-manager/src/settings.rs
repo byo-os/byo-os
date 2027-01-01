@@ -24,7 +24,8 @@ const TIMES: Control = Control::Select(&[
 pub static CARDS: [Card; 1] = [Card {
     title: "",
     settings: &[
-        setting("start", "apps", tr_later!("Open with"), "", TABS),
+        // Translators: Which page is shown when the app starts
+        setting("start", "apps", tr_later!("page", "Open with"), "", TABS),
         setting("every", "2", tr_later!("Update processes"), "", TIMES),
         setting(
             "confirm",

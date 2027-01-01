@@ -31,6 +31,7 @@ pub static CARDS: [Card; 1] = [Card {
             Control::Switch,
         ),
         // The one that was chosen last
+        // Translators: A program that runs containers, such as Docker
         setting("engine", "", tr_later!("Engine"), "", Control::Hidden),
         setting(
             "font-size",

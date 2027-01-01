@@ -78,6 +78,7 @@ msgstr[0] "Đã nhận {count} tệp"
 msgid "Copy Link"
 msgstr "Sao chép liên kết"
 
+#. Ends a link that others can use to get or send files
 #: services/folders/page/src/draw.rs
 msgid "Stop…"
 msgstr "Dừng…"
@@ -143,9 +144,15 @@ msgid "Everyone you’re connected with has this folder already."
 msgstr "Mọi người bạn đã kết nối đều đã có thư mục này."
 
 #: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr ""
+
+#: services/folders/page/src/draw.rs
 msgid "Not shared yet"
 msgstr "Chưa được chia sẻ"
 
+#. A label for the people and devices that a folder is shared with
 #: services/folders/page/src/draw.rs
 msgid "With"
 msgstr "Với"

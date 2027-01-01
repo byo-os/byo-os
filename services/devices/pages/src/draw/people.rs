@@ -2,7 +2,7 @@
 
 use super::*;
 use byo_kit::out::options_later;
-use byo_kit::{here, tr, tr_later, tr_now};
+use byo_kit::{here, tr, tr_later, tr_now, trc};
 
 /// Someone who wants something, or was asked
 struct Request {
@@ -24,6 +24,7 @@ fn requests(app: &Pages) -> Vec<Request> {
         let what = match &*p.state {
             "asks" => tr!("Wants to connect"),
             "accepted" if p.is_recovering && !p.is_confirmed => tr!("Needs help"),
+            // Translators: This person has recovered their account
             "accepted" if p.was_recovered => tr!("Recovered"),
             _ => return None,
         };
@@ -93,11 +94,13 @@ pub(super) fn everyone(app: &Pages) -> Vec<Part> {
     let rows = requests(app).into_iter();
     add(
         "dp-requests",
+        // Translators: A heading above people who want to connect
         tr!("Requests"),
         rows.map(|r| (r.icon, r.name, r.what)).collect(),
     );
     let rows = known(app).into_iter().map(|p| {
         let state = match &*p.state {
+            // Translators: This person was asked to connect, and hasn’t answered yet
             "asked" => tr!("Asked"),
             _ if p.is_verified => tr!("Verified"),
             _ => "",
@@ -117,7 +120,7 @@ pub(super) fn everyone(app: &Pages) -> Vec<Part> {
     let rows = blocked(app)
         .into_iter()
         .map(|p| (PERSON, p.name.clone(), ""));
-    add("dp-blocked", tr!("Blocked"), rows.collect());
+    add("dp-blocked", trc!("people", "Blocked"), rows.collect());
     all.extend(passes(app));
     let below = [
         ("guest", tr!("New Guest Pass…")),
@@ -143,6 +146,7 @@ fn passes(app: &Pages) -> Option<Part> {
                 button(&format!("dp-pass-{i}"), tr!("Show"), "", "sm", true, page);
                 button(
                     &format!("dp-end-pass-{i}"),
+                    // Translators: The verb, on a button: a guest pass ends now
                     tr!("End"),
                     "",
                     "sm",
@@ -214,6 +218,7 @@ pub(super) fn person(app: &Pages, person: &Person) -> Vec<Part> {
                     };
                     icon_row("dp-needs-help", icon, title, note, page, |page| {
                         if !person.is_confirmed {
+                            // Translators: The verb: helps a person to recover their account
                             small(app, "help", tr!("Help…"), page);
                         }
                     });
@@ -311,6 +316,7 @@ fn about(app: &Pages, person: &Person) -> Part {
             let note = tr!(
                 "Make sure that these are really their devices. You both have to be there, or in a call."
             );
+            // Translators: The keys of a person haven’t been compared yet
             form::wide_row("dp-compare", tr!("Not verified"), note, page, |page| {
                 small(app, "compare", tr!("Compare Numbers…"), page);
             });
@@ -353,6 +359,7 @@ fn in_groups(app: &Pages, person: &Person) -> Option<Part> {
         for (i, (group, member)) in all.iter().enumerate() {
             let role = family::label_of(&member.role);
             let is_invited = member.state == "invited";
+            // Translators: The state of a person who hasn’t joined a group yet
             let role = if is_invited { tr!("Invited") } else { role };
             form::wide_row(&format!("dp-shared-{i}"), &group.name, "", page, |page| {
                 if !group.is_organizer() {

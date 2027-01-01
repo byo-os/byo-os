@@ -8,12 +8,15 @@ use byo_kit::tr_later;
 
 /// What can be turned up and down, from -100 to 100: its name in files, and what it is called
 pub const VALUES: [(&str, &str); 7] = [
+    // Translators: A slider that makes a photo brighter or darker
     ("exposure", tr_later!("Exposure")),
     ("contrast", tr_later!("Contrast")),
     ("highlights", tr_later!("Highlights")),
+    // Translators: A slider that changes how light the dark parts of a photo are
     ("shadows", tr_later!("Shadows")),
     ("saturation", tr_later!("Saturation")),
     ("warmth", tr_later!("Warmth")),
+    // Translators: A slider that makes a photo more green or more purple
     ("tint", tr_later!("Tint")),
 ];
 const EXPOSURE: usize = 0;
@@ -79,6 +82,7 @@ const fn filter(
 pub static FILTERS: [Filter; 9] = [
     filter(
         "none",
+        // Translators: A photo without a filter
         tr_later!("Original"),
         1.0,
         0.0,
@@ -87,17 +91,20 @@ pub static FILTERS: [Filter; 9] = [
     ),
     filter(
         "vivid",
+        // Translators: A filter that makes the colors of photos stronger
         tr_later!("Vivid"),
         1.35,
         0.35,
         0.0,
         [1.0, 1.0, 1.0],
     ),
+    // Translators: A filter that makes photos more yellow
     filter("warm", tr_later!("Warm"), 1.1, 0.1, 0.0, [1.06, 1.0, 0.88]),
+    // Translators: A filter that makes colors more blue, the opposite of Warm
     filter("cool", tr_later!("Cool"), 1.0, 0.1, 0.0, [0.9, 0.99, 1.07]),
     filter(
         "fade",
-        tr_later!("Fade"),
+        tr_later!("photo", "Fade"),
         0.75,
         -0.2,
         0.09,
@@ -105,6 +112,7 @@ pub static FILTERS: [Filter; 9] = [
     ),
     filter(
         "dramatic",
+        // Translators: A filter for photos
         tr_later!("Dramatic"),
         0.7,
         0.8,
@@ -112,6 +120,7 @@ pub static FILTERS: [Filter; 9] = [
         [1.0, 1.0, 1.0],
     ),
     filter("mono", tr_later!("Mono"), 0.0, 0.0, 0.0, [1.0, 1.0, 1.0]),
+    // Translators: A black and white look with much contrast, as in old films
     filter("noir", tr_later!("Noir"), 0.0, 0.9, 0.0, [1.0, 1.0, 1.0]),
     filter(
         "sepia",

@@ -56,6 +56,7 @@ msgstr "移到顶部"
 msgid "Move to Bottom"
 msgstr "移到底部"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "节点"
@@ -115,14 +116,16 @@ msgid_plural "{number} of {count} files, {size}"
 msgstr[0] "{number}/{count} 个文件，{size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "已下载"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "已上传"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}，分享率 {ratio}"
@@ -135,6 +138,7 @@ msgstr "速度"
 msgid "Down {down}, up {up}"
 msgstr "下载 {down}，上传 {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} 个已连接，{sending} 个正在发送，{receiving} 个正在接收"
@@ -147,6 +151,7 @@ msgstr "{size}/{total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "是，仅通过其 Tracker 查找节点"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "无痕浏览"
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr "Torrent 错误"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "已下载"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "来自 {count} 个节点"
@@ -347,9 +356,13 @@ msgid "No peers available"
 msgstr "没有可用的节点"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "正在下载"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "正在做种"
@@ -358,6 +371,7 @@ msgstr "正在做种"
 msgid "Completed"
 msgstr "已完成"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "错误"
@@ -501,3 +515,6 @@ msgstr "“{name}”仅使用 BitTorrent v2，而 Transmission 不支持该版�
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "正在下载"

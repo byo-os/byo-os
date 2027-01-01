@@ -251,6 +251,7 @@ msgstr "डिस्क इमेज से शुरू करें"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "स्नैपशॉट में डिस्क होती है, लेकिन वह नहीं जो मेमोरी में खुला है।"
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "स्नैपशॉट"
@@ -267,7 +268,11 @@ msgstr "पहले इस कंप्यूटर का पोर्ट, फ
 msgid "Forwarded ports"
 msgstr "फ़ॉरवर्ड किए गए पोर्ट"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "शेयरिंग"
 
@@ -564,6 +569,7 @@ msgstr "नहीं खोली जा सकती"
 msgid "Shutting down…"
 msgstr "शट डाउन हो रही है…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "चल रहा है"
@@ -622,6 +628,7 @@ msgstr "मशीन नहीं बनाई जा सकी: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” डिस्क इमेज नहीं है।"
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "स्नैपशॉट"
@@ -682,6 +689,7 @@ msgstr "नई मशीनों के लिए डिफ़ॉल्ट फ�
 msgid "Closing the window with running machines"
 msgstr "मशीनें चलते समय विंडो बंद करने पर"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "पूछें"
@@ -702,6 +710,7 @@ msgstr "मशीनों को ⌘ इस रूप में भेजें
 msgid "Command or Windows key"
 msgstr "Command या Windows कुंजी"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "आपको KVM का उपयोग करने की अनुम
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM उपलब्ध नहीं है। हो सकता है कि इस कंप्यूटर की फ़र्मवेयर सेटिंग्ज़ में हार्डवेयर वर्चुअलाइज़ेशन बंद हो।"
+
+#~ msgid "Sharing"
+#~ msgstr "शेयरिंग"
 
 #~ msgid "Image"
 #~ msgstr "इमेज"

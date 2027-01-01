@@ -38,6 +38,7 @@ msgstr "Salin sebagai Jalur"
 msgid "Move Item Here"
 msgstr "Pindahkan Item ke Sini"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "Tumpukan"
@@ -58,6 +59,7 @@ msgstr "Ukuran Ikon Default"
 msgid "Show Hidden Files"
 msgstr "Tampilkan File Tersembunyi"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "Manual"
@@ -90,6 +92,7 @@ msgstr "Aplikasi"
 msgid "Change Wallpaper…"
 msgstr "Ubah Gambar Desktop…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "Rumah"

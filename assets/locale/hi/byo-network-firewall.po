@@ -31,10 +31,12 @@ msgstr "किसी अज्ञात प्रोग्राम को {to} 
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "“{name}” को {to} से कनेक्ट करने की अनुमति दें?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "एक बार"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "रीस्टार्ट होने तक"

@@ -16,6 +16,7 @@ msgstr "دیسک خارجی"
 msgid "Disk"
 msgstr "دیسک"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "در حال استفاده"

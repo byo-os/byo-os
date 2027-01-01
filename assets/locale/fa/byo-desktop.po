@@ -38,6 +38,7 @@ msgstr "رونوشت به صورت مسیر"
 msgid "Move Item Here"
 msgstr "انتقال مورد به اینجا"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "دسته‌ها"
@@ -58,6 +59,7 @@ msgstr "اندازهٔ پیش‌فرض نمادها"
 msgid "Show Hidden Files"
 msgstr "نمایش پرونده‌های پنهان"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "دستی"
@@ -90,6 +92,7 @@ msgstr "برنامه"
 msgid "Change Wallpaper…"
 msgstr "تغییر کاغذدیواری…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "خانه"

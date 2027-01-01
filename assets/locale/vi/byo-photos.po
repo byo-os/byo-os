@@ -6,14 +6,15 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "Tự do"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "Bản gốc"
+msgstr "Gốc"
 
 #: apps/photos/src/crop.rs
 msgid "Square"
@@ -153,6 +154,7 @@ msgstr "Album"
 msgid "Video"
 msgstr "Video"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "Đã nhập"
@@ -174,9 +176,9 @@ msgid "Lens"
 msgstr "Ống kính"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "Phơi sáng"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -199,6 +201,7 @@ msgstr "Vị trí"
 msgid "Folders"
 msgstr "Thư mục"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "Điều chỉnh"
@@ -215,6 +218,7 @@ msgstr "Cắt xén"
 msgid "Tools"
 msgstr "Công cụ"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "Cải thiện"
@@ -231,6 +235,7 @@ msgstr "Làm thẳng"
 msgid "Aspect ratio"
 msgstr "Tỷ lệ khung hình"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "Lật"
@@ -303,6 +308,11 @@ msgstr "Album chưa đặt tên"
 msgid "Untitled Album {n}"
 msgstr "Album chưa đặt tên {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Phơi sáng"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "Độ tương phản"
@@ -311,6 +321,7 @@ msgstr "Độ tương phản"
 msgid "Highlights"
 msgstr "Vùng sáng"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "Vùng tối"
@@ -323,26 +334,39 @@ msgstr "Độ bão hòa"
 msgid "Warmth"
 msgstr "Độ ấm"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "Sắc thái"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Bản gốc"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "Rực rỡ"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "Ấm"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "Lạnh"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "Phai màu"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "Kịch tính"
@@ -351,6 +375,7 @@ msgstr "Kịch tính"
 msgid "Mono"
 msgstr "Đơn sắc"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "Noir"
@@ -359,11 +384,15 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Nâu đỏ"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "Thư viện"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "Đã sửa"
 
@@ -584,3 +613,9 @@ msgstr "1/{part} giây"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} giây"
+
+#~ msgid "Fade"
+#~ msgstr "Phai màu"
+
+#~ msgid "Edited"
+#~ msgstr "Đã sửa"

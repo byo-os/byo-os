@@ -10,6 +10,7 @@ msgstr ""
 msgid "Text Field"
 msgstr "Текстове поле"
 
+#. Keys of a keyboard
 #: apps/trackpad/src/draw.rs
 msgid "Keys"
 msgstr "Клавіші"

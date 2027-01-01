@@ -51,6 +51,7 @@ msgstr[0] "พระจันทร์เต็มดวงในอีก {coun
 msgid "No Photos"
 msgstr "ไม่มีรูปถ่าย"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "ตัวตั้งเวลา"

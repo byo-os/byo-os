@@ -91,11 +91,15 @@ msgstr "Diğer sayfalar etkilenmedi."
 msgid "User name"
 msgstr "Kullanıcı adı"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "Sayfada Kal"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "Ayrıl"
 
@@ -186,3 +190,6 @@ msgstr "Seçili metin yok"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "Yeni Metni Kopyala"
+
+#~ msgid "Leave"
+#~ msgstr "Ayrıl"

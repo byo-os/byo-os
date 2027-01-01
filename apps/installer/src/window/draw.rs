@@ -238,6 +238,7 @@ fn what_is_there(target: &Target) -> String {
     let parts = &target.disk.parts;
     let name = |p: &crate::disks::Part| {
         let name = match (p.label.as_str(), p.format.as_str()) {
+            // Translators: Stands in for the name of a partition of a disk
             ("", "") => tr!("Unknown"),
             ("", format) => format,
             (label, _) => label,

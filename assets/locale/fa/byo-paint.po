@@ -15,6 +15,7 @@ msgstr "قلم‌مو"
 msgid "Calligraphy Pen"
 msgstr "قلم خوشنویسی"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "ماژیک"
@@ -45,6 +46,7 @@ msgstr "برش به اندازهٔ انتخاب"
 msgid "Move everything"
 msgstr "جابه‌جایی همه‌چیز"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "مات"
@@ -53,6 +55,7 @@ msgstr "مات"
 msgid "Leave out Color 2"
 msgstr "کنار گذاشتن رنگ ۲"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "شفاف"
@@ -141,6 +144,7 @@ msgstr "اندازهٔ بوم"
 msgid "Resize Image"
 msgstr "تغییر اندازهٔ تصویر"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "تغییر"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "پرونده باز نشد"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "بالا"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "حداکثر"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "ترسیم"
@@ -358,6 +372,7 @@ msgstr "نمایش شبکهٔ پیکسلی"
 msgid "At 600% and above"
 msgstr "در ۶۰۰٪ و بالاتر"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "ذخیره کردن"
@@ -366,6 +381,7 @@ msgstr "ذخیره کردن"
 msgid "JPEG quality"
 msgstr "کیفیت JPEG"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "خط دور"
@@ -374,6 +390,7 @@ msgstr "خط دور"
 msgid "Filled with Outline"
 msgstr "توپر با خط دور"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "توپر"
@@ -390,6 +407,7 @@ msgstr "انتخاب مستطیلی"
 msgid "Eraser"
 msgstr "پاک‌کن"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "پر کردن"
@@ -438,10 +456,20 @@ msgstr "بیضی"
 msgid "Rounded Rectangle"
 msgstr "مستطیل گرد"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "دقیق"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "مشابه"
+
+#~ msgid "High"
+#~ msgstr "بالا"
+
+#~ msgid "Similar"
+#~ msgstr "مشابه"

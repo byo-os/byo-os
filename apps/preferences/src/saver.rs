@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 use byo_scenes::savers::{self, About, Group};
 
 use crate::gallery::{self, Gallery, Of, SCENES};
@@ -51,7 +51,8 @@ pub fn draw_sleep(settings: &Settings, has_battery: bool, page: &mut Page) {
         }
         let label = match has_battery {
             true => tr!("Sleep when plugged in"),
-            false => tr!("Sleep"),
+            // Translators: A label for how long it takes until the computer sleeps
+            false => trc!("noun", "Sleep"),
         };
         time("sleep-power-r", label, "screensaver-sleep-power", page);
     });
@@ -75,6 +76,7 @@ pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>,
                 page.put("screensaver-view", "saver-live", &props);
                 let class = "flex-1 min-w-[140px] flex flex-col items-start gap-2";
                 page.view("saver-side", class, |page| {
+                    // Translators: A different screen saver each time
                     let label = chosen.map_or(tr!("Random"), |a| SCENES.of(a.label));
                     let note = chosen.map_or(tr!("Another one each time."), |a| SCENES.of(a.note));
                     page.text(
@@ -88,6 +90,7 @@ pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>,
             });
         });
         if id == "message" {
+            // Translators: The text that a screen saver shows. A noun
             row("saver-text-r", tr!("Message"), "", page, |page| {
                 let props = [
                     val("value", settings.get("screensaver-text")),
@@ -115,7 +118,8 @@ pub fn draw(settings: &Settings, gallery: &Gallery, theme: Option<(&str, &str)>,
         let note = tr!("When the computer isn’t in use");
         time_row(
             "saver-after-r",
-            tr!("Start"),
+            // Translators: A label for how long it takes until the screen saver starts
+            trc!("noun", "Start"),
             note,
             "screensaver-after",
             settings,

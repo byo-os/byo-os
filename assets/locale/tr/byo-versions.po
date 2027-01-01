@@ -81,6 +81,7 @@ msgstr "Bu klasördeki tüm ögeler yeni."
 msgid "Changes since the last commit"
 msgstr "Son işlemeden beri yapılan değişiklikler"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Değişiklikler"
@@ -143,6 +144,7 @@ msgstr "Klasör artık yok."
 msgid "The file can’t be saved: {error}"
 msgstr "Dosya kaydedilemiyor: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Değiştirilme"
@@ -151,15 +153,22 @@ msgstr "Değiştirilme"
 msgid "Not tracked"
 msgstr "İzlenmiyor"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Yeniden adlandırıldı"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Silinenler"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Eklendi"
 
@@ -211,6 +220,7 @@ msgstr "Şu anki sürümün yerine şu sürüm geçer: {author}, {day}. Şu anki
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "Şu anki sürümün yerine şu sürüm geçer: {author}, {day}. Şu anki sürüm, sürüm geçmişinde kalır."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Geri yüklendi"
@@ -218,3 +228,9 @@ msgstr "Geri yüklendi"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "“{name}” adıyla kaydedildi"
+
+#~ msgid "Deleted"
+#~ msgstr "Silinenler"
+
+#~ msgid "Added"
+#~ msgstr "Eklendi"

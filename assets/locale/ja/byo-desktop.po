@@ -38,6 +38,7 @@ msgstr "パスとしてコピー"
 msgid "Move Item Here"
 msgstr "項目をここに移動"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "スタック"
@@ -58,6 +59,7 @@ msgstr "アイコンをデフォルトのサイズに"
 msgid "Show Hidden Files"
 msgstr "隠しファイルを表示"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "手動"
@@ -90,6 +92,7 @@ msgstr "アプリケーション"
 msgid "Change Wallpaper…"
 msgstr "壁紙を変更…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "ホーム"

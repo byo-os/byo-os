@@ -56,6 +56,7 @@ msgstr "В начало"
 msgid "Move to Bottom"
 msgstr "В конец"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Пиры"
@@ -117,14 +118,16 @@ msgstr[1] "{number} из {count} файлов, {size}"
 msgstr[2] "{number} из {count} файлов, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "Загруженные"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Отправлено"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, рейтинг {ratio}"
@@ -137,6 +140,7 @@ msgstr "Скорость"
 msgid "Down {down}, up {up}"
 msgstr "Загрузка {down}, отправка {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "подключено: {connected}, отправляют: {sending}, получают: {receiving}"
@@ -149,6 +153,7 @@ msgstr "{size} из {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Да, пиры находятся только через его трекеры"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Частный доступ"
@@ -283,6 +288,10 @@ msgid "Torrent error"
 msgstr "Ошибка торрента"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Загруженные"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "От {count} пира"
@@ -357,9 +366,13 @@ msgid "No peers available"
 msgstr "Нет доступных пиров"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "Загрузка"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "Раздача"
@@ -368,6 +381,7 @@ msgstr "Раздача"
 msgid "Completed"
 msgstr "Выполненные"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Ошибки"
@@ -511,3 +525,6 @@ msgstr "«{name}» использует только BitTorrent v2, которы
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Торрент {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "Загрузка"

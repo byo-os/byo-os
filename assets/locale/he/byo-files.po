@@ -6,10 +6,12 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} פנויים"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "לקריאה בלבד"
@@ -188,6 +190,7 @@ msgstr "הוספה לסרגל הצד"
 msgid "Move Item Here"
 msgstr "העברת הפריט לכאן"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "ערימות"
@@ -254,6 +257,7 @@ msgstr[0] "למחוק פריט אחד?"
 msgstr[1] "למחוק שני פריטים?"
 msgstr[2] "למחוק {count} פריטים?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "ידני"
@@ -363,6 +367,7 @@ msgstr "היום ב-{time}"
 msgid "Yesterday at {time}"
 msgstr "אתמול ב-{time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -451,6 +456,7 @@ msgstr "החיפוש לא זמין. שירות החיפוש אינו פועל."
 msgid "Untitled Folder"
 msgstr "תיקייה ללא שם"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -645,12 +651,17 @@ msgstr[0] "קובץ אחד"
 msgstr[1] "שני קבצים"
 msgstr[2] "{count} קבצים"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "תאריך שינוי"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "תאריך יצירה"
 
@@ -662,6 +673,9 @@ msgstr "מיקום"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "מקור"
 
@@ -761,10 +775,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "השירות שיוצר ארכיונים אינו פועל"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "נעול"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "קובץ הפעלה"
 
@@ -855,10 +875,12 @@ msgstr "תצוגה"
 msgid "Icons"
 msgstr "צלמיות"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "עץ"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "עמודות"
@@ -914,3 +936,18 @@ msgstr "הוא לא מכיל קבצים"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "לא ניתן ליצור את ״{name}״: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "תאריך שינוי"
+
+#~ msgid "Created"
+#~ msgstr "תאריך יצירה"
+
+#~ msgid "Original"
+#~ msgstr "מקור"
+
+#~ msgid "Locked"
+#~ msgstr "נעול"
+
+#~ msgid "Executable"
+#~ msgstr "קובץ הפעלה"

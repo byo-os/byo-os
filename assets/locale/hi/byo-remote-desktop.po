@@ -75,6 +75,7 @@ msgstr "सत्र समाप्त करें…"
 msgid "Match Window Size"
 msgstr "विंडो के आकार से मिलाएँ"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "सिर्फ़ देखें"
@@ -289,10 +290,12 @@ msgstr "जब कोई दूसरा कंप्यूटर इस स्�
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "अनुरोध सिर्फ़ वही लोग भेज सकते हैं जो SSH से इस कंप्यूटर में लॉग इन कर सकते हैं"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "पूछें"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "अस्वीकार करें"

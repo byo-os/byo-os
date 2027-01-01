@@ -103,6 +103,7 @@ msgstr "En fazla sayı"
 msgid "Pinned items aren’t counted"
 msgstr "Sabitlenen ögeler sayılmaz"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/clipboard-history/src/preferences.rs
 msgid "Keep for"
 msgstr "Saklama süresi"
@@ -123,6 +124,7 @@ msgstr "30 gün"
 msgid "1 year"
 msgstr "1 yıl"
 
+#. How long what was copied is kept
 #: apps/clipboard-history/src/preferences.rs
 msgid "Forever"
 msgstr "Süresiz"

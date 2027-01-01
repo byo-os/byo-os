@@ -23,7 +23,8 @@ pub static CARDS: [Card; 2] = [
                 tr_later!("Scoring"),
                 "",
                 Control::Select(&[
-                    ("standard", tr_later!("Standard")),
+                    // Translators: The ordinary way to count points, next to “Vegas”
+                    ("standard", tr_later!("scoring", "Standard")),
                     ("vegas", tr_later!("Vegas")),
                     ("none", tr_later!("None")),
                 ]),

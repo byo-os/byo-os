@@ -28,6 +28,7 @@ msgstr "Приложения"
 msgid "Processes"
 msgstr "Процессы"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "Производительность"
 msgid "Energy"
 msgstr "Энергопотребление"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "ЦП"
 msgid "User"
 msgstr "Пользователь"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "Питание"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "В среднем"
@@ -97,6 +101,7 @@ msgid "Pages"
 msgstr "Страницы"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "Вид"
 
@@ -176,6 +181,7 @@ msgstr "ID процесса"
 msgid "Parent process"
 msgstr "Родительский процесс"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "Запущен"
@@ -192,6 +198,7 @@ msgstr "Прочитано с диска"
 msgid "Written to disk"
 msgstr "Записано на диск"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "Исполняемый"
@@ -212,6 +219,7 @@ msgstr "{size} КБ"
 msgid "{size} MB"
 msgstr "{size} МБ"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "Сокеты"
@@ -236,6 +244,7 @@ msgstr "Производительные ядра"
 msgid "Efficiency cores"
 msgstr "Энергоэффективные ядра"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "Ядра: {name}"
@@ -252,10 +261,12 @@ msgstr "Кэш L2"
 msgid "L3 cache"
 msgstr "Кэш L3"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "Кэшировано"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "Выделено"
@@ -310,6 +321,7 @@ msgstr "Загрузка"
 msgid "Speed"
 msgstr "Скорость"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "Потоки"
@@ -326,10 +338,15 @@ msgstr "Загрузка (%)"
 msgid "Utilization per core (%)"
 msgstr "Загрузка по ядрам (%)"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "Используется"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "Подкачка"
@@ -372,6 +389,7 @@ msgstr "Записано с момента запуска"
 msgid "Received (solid), sent (dashed)"
 msgstr "Получение (сплошная), отправка (пунктир)"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "Интерфейс"
@@ -406,6 +424,7 @@ msgstr "Отправлено"
 msgid "Charge (%)"
 msgstr "Заряд (%)"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "Заряд"
@@ -415,9 +434,16 @@ msgid "Charging power"
 msgstr "Мощность зарядки"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "В целом"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "Каждое ядро"
@@ -471,6 +497,7 @@ msgstr "Общая мощность недоступна. На этом комп
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "Общая мощность недоступна. Этот компьютер сейчас ее не сообщает."
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "Модель"
@@ -483,6 +510,7 @@ msgstr "Напряжение"
 msgid "{number} V"
 msgstr "{number} В"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "Состояние"
@@ -527,6 +555,7 @@ msgstr "{state}, осталось {time}"
 msgid "Available"
 msgstr "Доступно"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "Свободно"
@@ -547,7 +576,11 @@ msgstr "Каждые 5 секунд"
 msgid "Every 10 seconds"
 msgstr "Каждые 10 секунд"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "Открыть в приложении"
 
@@ -560,6 +593,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "Спрашивать перед завершением приложений и процессов"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "Фон"
 
@@ -571,6 +607,7 @@ msgstr "{number} {unit}/с"
 msgid "{done} of {total}"
 msgstr "{done} из {total}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "Ожидание"
@@ -578,6 +615,11 @@ msgstr "Ожидание"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "Ошибка"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -594,6 +636,12 @@ msgstr "Нет задач"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "Здесь появляются загрузки, копирования и другие длительные задачи, пока они выполняются."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -619,6 +667,18 @@ msgstr "{hours} ч {minutes} мин"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} д {hours} ч"
+
+#~ msgid "View"
+#~ msgstr "Вид"
+
+#~ msgid "In use"
+#~ msgstr "Используется"
+
+#~ msgid "Open with"
+#~ msgstr "Открыть в приложении"
+
+#~ msgid "Background"
+#~ msgstr "Фон"
 
 #~ msgid "Read"
 #~ msgstr "Прочитано"

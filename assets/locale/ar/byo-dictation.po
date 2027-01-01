@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "خادم"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "الطراز"
 
@@ -157,6 +160,7 @@ msgstr "الإملاء غير متوفر"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "لا يوجد صوت من الميكروفون. تحقق من أنه موصول وأن صوته غير مكتوم."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "جارٍ الكتابة…"
@@ -169,6 +173,7 @@ msgstr "حدد حقل نص"
 msgid "Starting…"
 msgstr "جارٍ البدء…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "جارٍ الاستماع"
@@ -176,3 +181,6 @@ msgstr "جارٍ الاستماع"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "تعذر فتح نموذج الكلام."
+
+#~ msgid "Model"
+#~ msgstr "الطراز"

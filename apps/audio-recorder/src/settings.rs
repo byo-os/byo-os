@@ -10,6 +10,7 @@ pub const DOMAIN: &str = "audio-recorder";
 const INPUTS: Control = Control::Select(&[("default", tr_later!("Default microphone"))]);
 
 const QUALITIES: Control = Control::Select(&[
+    // Translators: The quality for recordings of people who talk, next to “Music”
     ("voice", tr_later!("Speech")),
     ("music", tr_later!("Music")),
 ]);

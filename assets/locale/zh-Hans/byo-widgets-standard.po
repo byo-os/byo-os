@@ -24,6 +24,11 @@ msgid "Failed"
 msgstr "失败"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "尚未复制任何内容"
 
@@ -31,18 +36,25 @@ msgstr "尚未复制任何内容"
 msgid "App {number, number}"
 msgstr "应用 {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "屏幕"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "所选内容"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "窗口"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "录制"
@@ -95,6 +107,7 @@ msgstr "无后续日程"
 msgid "Reminders"
 msgstr "提醒事项"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "已过期"
@@ -437,6 +450,7 @@ msgstr "未找到磁盘"
 msgid "free on {name}"
 msgstr "{name} 的可用空间"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "{size} 可用"
@@ -484,3 +498,6 @@ msgstr "与菜单栏相同"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "位置"
+
+#~ msgid "Selection"
+#~ msgstr "所选内容"

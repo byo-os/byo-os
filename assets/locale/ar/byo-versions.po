@@ -85,6 +85,7 @@ msgstr "جميع العناصر في هذا المجلد جديدة."
 msgid "Changes since the last commit"
 msgstr "التغييرات منذ آخر إيداع"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "التغييرات"
@@ -151,6 +152,7 @@ msgstr "لم يعد المجلد موجودًا."
 msgid "The file can’t be saved: {error}"
 msgstr "تعذر حفظ الملف: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "التعديل"
@@ -159,15 +161,22 @@ msgstr "التعديل"
 msgid "Not tracked"
 msgstr "غير متتبَّع"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "أُعيدت تسميته"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "المحذوفة"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "مُضاف"
 
@@ -219,6 +228,7 @@ msgstr "سيحل الإصدار الذي أنشأه {author} بتاريخ {day} 
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "سيحل الإصدار الذي أنشأه {author} بتاريخ {day} محل الإصدار الحالي، الذي يبقى في محفوظات الإصدارات."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "استُعيد"
@@ -226,3 +236,9 @@ msgstr "استُعيد"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "حُفظ باسم \"{name}\""
+
+#~ msgid "Deleted"
+#~ msgstr "المحذوفة"
+
+#~ msgid "Added"
+#~ msgstr "مُضاف"

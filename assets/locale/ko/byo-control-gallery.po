@@ -30,14 +30,11 @@ msgstr "바나나"
 msgid "Cherry"
 msgstr "체리"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "컨트롤 갤러리"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "이동"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "켜거나 끄기"
 msgid "Checkboxes"
 msgstr "체크상자"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "혼합"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "비활성화됨"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "스위치"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "처음에는 켜져 있습니다."
@@ -79,6 +80,7 @@ msgstr "여럿 중 하나"
 msgid "Pop-up menu"
 msgstr "팝업 메뉴"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "세그먼트"
@@ -103,6 +105,7 @@ msgstr "숫자"
 msgid "Slider"
 msgstr "슬라이더"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "스테퍼"
@@ -151,6 +154,7 @@ msgstr "배치된 공간만큼 크게"
 msgid "Bubble"
 msgstr "버블"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "텍스트"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "비어 있음"
 
@@ -172,6 +177,7 @@ msgstr "비어 있음"
 msgid "Your name"
 msgstr "이름"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "변경할 수 없음"
@@ -220,10 +226,12 @@ msgstr "위험한 질문"
 msgid "Delete and Cancel"
 msgstr "삭제 및 취소"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "저장"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "버튼 세 개"
@@ -264,6 +272,7 @@ msgstr "점심 식사"
 msgid "All day"
 msgstr "하루 종일"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "컨트롤"
@@ -323,3 +332,9 @@ msgstr "암호 기억"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "새 이벤트"
+
+#~ msgid "Go"
+#~ msgstr "이동"
+
+#~ msgid "Empty"
+#~ msgstr "비어 있음"

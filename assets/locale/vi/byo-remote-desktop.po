@@ -75,6 +75,7 @@ msgstr "Kết thúc phiên…"
 msgid "Match Window Size"
 msgstr "Khớp với kích cỡ cửa sổ"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Chỉ xem"
@@ -289,10 +290,12 @@ msgstr "Khi máy tính khác yêu cầu xem màn hình này"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Chỉ những người có thể đăng nhập vào máy tính này qua SSH mới có thể gửi yêu cầu"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Hỏi"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Từ chối"

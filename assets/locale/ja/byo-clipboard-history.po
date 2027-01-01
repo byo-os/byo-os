@@ -103,6 +103,7 @@ msgstr "最大数"
 msgid "Pinned items aren’t counted"
 msgstr "固定した項目は数に含まれません"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/clipboard-history/src/preferences.rs
 msgid "Keep for"
 msgstr "保存期間"
@@ -123,6 +124,7 @@ msgstr "30日"
 msgid "1 year"
 msgstr "1年"
 
+#. How long what was copied is kept
 #: apps/clipboard-history/src/preferences.rs
 msgid "Forever"
 msgstr "無期限"

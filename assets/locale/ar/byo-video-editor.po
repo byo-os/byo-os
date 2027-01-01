@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "المقطع"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "اقتصاص"
@@ -89,6 +90,7 @@ msgstr "التشغيل"
 msgid "Play or Pause"
 msgstr "تشغيل أو إيقاف مؤقت"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "إرجاع سريع"
@@ -125,13 +127,18 @@ msgstr "الانتقال إلى النهاية"
 msgid "Show Details"
 msgstr "إظهار التفاصيل"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "متاحة"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "الأصل"
+msgstr "الأصلي"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "الصوت فقط"
 msgid "The picture is black here."
 msgstr "الصورة سوداء هنا."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "تحديد الموقع…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "اختفاء تدريجي"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "عادي"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "التنسيق"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "الأصل"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "الدقة"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "الأصل"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "معدل الإطارات"
 msgid "Codec"
 msgstr "برنامج الترميز"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "الهدف"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "الجودة"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "حجم الملف"
@@ -689,6 +717,15 @@ msgstr "أبلغ ffmpeg عن: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "فشل ffmpeg دون رسالة خطأ."
+
+#~ msgid "Free"
+#~ msgstr "متاحة"
+
+#~ msgid "Original"
+#~ msgstr "الأصل"
+
+#~ msgid "Normal"
+#~ msgstr "عادي"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

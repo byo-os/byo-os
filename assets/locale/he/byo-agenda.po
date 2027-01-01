@@ -81,6 +81,7 @@ msgid "Navigation"
 msgstr "ניווט"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "תצוגה"
 
@@ -116,18 +117,25 @@ msgstr "מיקום"
 msgid "All day"
 msgstr "כל היום"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "התחלה"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "סיום"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "חזרה"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "עד"
@@ -136,6 +144,7 @@ msgstr "עד"
 msgid "Date or “{example}”"
 msgstr "תאריך או ״{example}״"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "30 דקות לפני"
 msgid "1 hour before"
 msgstr "שעה לפני"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "קישור"
@@ -262,6 +272,7 @@ msgstr "אירועים חדשים"
 msgid "Duration"
 msgstr "משך"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "לא לאירועים של יום שלם"
@@ -289,6 +300,12 @@ msgstr "כל חודש"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "כל שנה"
+
+#~ msgid "View"
+#~ msgstr "תצוגה"
+
+#~ msgid "Repeat"
+#~ msgstr "חזרה"
 
 #~ msgid "Only this"
 #~ msgstr "רק זה"

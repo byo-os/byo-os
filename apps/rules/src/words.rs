@@ -70,18 +70,19 @@ pub const ACTIONS: [Action; 11] = [
         "event",
         tr_later!("Send events"),
         tr_later!("Object type"),
-        tr_later!("Event"),
+        tr_later!("program", "Event"),
     ),
     action(
         "tap",
         tr_later!("Read events"),
         tr_later!("Object type"),
-        tr_later!("Event"),
+        tr_later!("program", "Event"),
     ),
     action(
         "ask",
         tr_later!("Send requests"),
         tr_later!("Object type"),
+        // Translators: The kind of request that a program sends to another one
         tr_later!("Request"),
     ),
     action(
@@ -100,6 +101,7 @@ pub const ACTIONS: [Action; 11] = [
     action(
         "set",
         tr_later!("Set environment variables"),
+        // Translators: An environment variable of a program
         tr_later!("Variable"),
         "",
     ),

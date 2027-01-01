@@ -85,9 +85,16 @@ msgid "Server"
 msgstr ""
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr ""
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -99,6 +106,7 @@ msgstr ""
 msgid "Processor"
 msgstr ""
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -134,6 +142,7 @@ msgstr ""
 msgid "Kernel"
 msgstr ""
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -166,6 +175,7 @@ msgstr ""
 msgid "Cores"
 msgstr ""
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -179,15 +189,18 @@ msgstr ""
 msgid "Minimum frequency"
 msgstr ""
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr ""
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr ""
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -214,12 +227,14 @@ msgstr ""
 msgid "Waiting to be written"
 msgstr ""
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr ""
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+msgctxt "memory"
 msgid "Installed"
 msgstr ""
 
@@ -237,6 +252,7 @@ msgstr ""
 msgid "Part number"
 msgstr ""
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -246,9 +262,10 @@ msgstr ""
 msgid "Driver version"
 msgstr ""
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
 msgstr ""
 
@@ -256,6 +273,7 @@ msgstr ""
 msgid "Memory in use"
 msgstr ""
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr ""
@@ -281,6 +299,8 @@ msgstr ""
 msgid "Native resolution"
 msgstr ""
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -348,6 +368,7 @@ msgstr ""
 msgid "Ethernet"
 msgstr ""
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr ""
@@ -375,6 +396,7 @@ msgstr ""
 msgid "Router"
 msgstr ""
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr ""
@@ -413,6 +435,7 @@ msgstr ""
 msgid "Adapter {name}"
 msgstr ""
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr ""
@@ -426,6 +449,7 @@ msgstr ""
 msgid "Unknown device"
 msgstr ""
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -435,6 +459,7 @@ msgstr ""
 msgid "USB version"
 msgstr ""
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr ""
@@ -444,6 +469,7 @@ msgid "Card manufacturer"
 msgstr ""
 
 #: apps/device-info/src/linux.rs
+msgctxt "connection"
 msgid "Link"
 msgstr ""
 
@@ -464,10 +490,12 @@ msgstr ""
 msgid "Mouse"
 msgstr ""
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr ""
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -518,12 +546,14 @@ msgstr ""
 msgid "Battery ({name})"
 msgstr ""
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr ""
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -542,6 +572,7 @@ msgstr ""
 msgid "Voltage"
 msgstr ""
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr ""
@@ -580,6 +611,7 @@ msgstr ""
 msgid "Kernel build"
 msgstr ""
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr ""
@@ -611,6 +643,7 @@ msgid_plural "{count} bytes"
 msgstr[0] ""
 msgstr[1] ""
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr ""
@@ -631,6 +664,13 @@ msgstr ""
 msgid "Usage"
 msgstr ""
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr ""
@@ -643,10 +683,12 @@ msgstr ""
 msgid "Removable, read-only"
 msgstr ""
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr ""
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr ""
@@ -688,6 +730,7 @@ msgstr ""
 msgid "Level {number}"
 msgstr ""
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr ""
@@ -705,10 +748,12 @@ msgstr ""
 msgid "L1 data"
 msgstr ""
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr ""
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr ""
@@ -722,6 +767,7 @@ msgstr ""
 msgid "Resolution"
 msgstr ""
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -745,6 +791,7 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr ""
@@ -757,6 +804,7 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr ""
@@ -781,11 +829,14 @@ msgstr ""
 msgid "Output and input"
 msgstr ""
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr ""
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -807,6 +858,7 @@ msgstr ""
 msgid "Sample rate"
 msgstr ""
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr ""
@@ -827,6 +879,7 @@ msgstr ""
 msgid "Touch or pen"
 msgstr ""
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr ""
@@ -971,6 +1024,11 @@ msgstr ""
 msgid "Muted"
 msgstr ""
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr ""
@@ -1038,6 +1096,7 @@ msgstr ""
 msgid "Not responding"
 msgstr ""
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr ""

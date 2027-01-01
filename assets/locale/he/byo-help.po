@@ -14,6 +14,7 @@ msgstr "העתקת העמוד"
 msgid "Search All Topics"
 msgstr "חיפוש בכל הנושאים"
 
+#. Goes to the first page of the help
 #: apps/help/src/draw.rs
 msgid "Welcome"
 msgstr "ברוכים הבאים"
@@ -22,10 +23,7 @@ msgstr "ברוכים הבאים"
 msgid "Topics"
 msgstr "נושאים"
 
-#: apps/help/src/draw.rs
-msgid "Go"
-msgstr "קדימה"
-
+#. The table of contents
 #: apps/help/src/draw.rs
 msgid "Contents"
 msgstr "תוכן העניינים"
@@ -164,6 +162,9 @@ msgstr "העמוד חסר או ריק"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "הפעולה ארכה יותר מדי זמן"
+
+#~ msgid "Go"
+#~ msgstr "קדימה"
 
 #~ msgid "Manual"
 #~ msgstr "ידני"

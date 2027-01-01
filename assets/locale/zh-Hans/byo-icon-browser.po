@@ -30,6 +30,7 @@ msgstr "箭头"
 msgid "Communication"
 msgstr "通信"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "编辑"
@@ -69,6 +70,13 @@ msgstr "联系人"
 msgid "Text"
 msgstr "文本"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "交通"
@@ -93,6 +101,7 @@ msgstr "单色"
 msgid "Interface Elements"
 msgstr "界面元素"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "表情"
@@ -201,7 +210,11 @@ msgstr "未选择图标"
 msgid "Common sizes"
 msgstr "常用大小"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "使用情况"
 
@@ -214,6 +227,9 @@ msgid "Equivalent icons"
 msgstr "等效图标"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "导出"
 
@@ -338,6 +354,12 @@ msgstr "无法创建图像"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "图标服务未提供图像。"
+
+#~ msgid "Usage"
+#~ msgstr "使用情况"
+
+#~ msgid "Export"
+#~ msgstr "导出"
 
 #~ msgid "Health"
 #~ msgstr "健康状况"

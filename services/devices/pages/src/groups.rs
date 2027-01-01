@@ -231,6 +231,7 @@ impl Pages {
                         )
                     }
                 };
+                // Translators: The button to leave a group of people
                 self.ask_first(Question::Leave(id), &title, text, tr!("Leave"));
             }
         }

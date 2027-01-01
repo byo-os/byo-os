@@ -8,7 +8,7 @@ use byo_kit::markdown::{BOLD, CODE, ITALIC, Rich, STRIKE};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use crate::content::{Found, Kind, Piece};
 use crate::manual::PARTS;
@@ -58,6 +58,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("previous", tr_later!("Back"), "Alt+Left"),
             ("next", tr_later!("Forward"), "Alt+Right"),
             ("-", "", ""),
+            // Translators: Goes to the first page of the help
             ("home", tr_later!("Welcome"), "Alt+Home"),
         ],
     ),
@@ -207,7 +208,7 @@ fn bar(app: &App, has_side: bool) -> Vec<Part> {
         }));
     }
     all.push(Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", tr!("Go")), flag("separators")];
+        let props = [val("label", trc!("menu", "Go")), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             let (back, next) = (app.history.can_go(-1), app.history.can_go(1));
             button(
@@ -248,6 +249,7 @@ fn bar(app: &App, has_side: bool) -> Vec<Part> {
         all.push(Part::new("toolbar-item", "contents-item", |id, page| {
             let props = [
                 val("name", "contents"),
+                // Translators: The table of contents
                 val("label", tr!("Contents")),
                 val("priority", "-1"),
             ];
@@ -255,6 +257,7 @@ fn bar(app: &App, has_side: bool) -> Vec<Part> {
                 let props = [
                     val("options", contents),
                     val("value", ""),
+                    // Translators: The table of contents
                     val("placeholder", tr!("Contents")),
                     val("variant", "bubble"),
                     val("class", "w-40"),

@@ -26,6 +26,7 @@ msgstr "Yiyecek ve İçecek"
 msgid "Travel and Places"
 msgstr "Seyahat ve Yerler"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "Etkinlikler"
@@ -38,6 +39,7 @@ msgstr "Nesneler"
 msgid "Symbols and Signs"
 msgstr "Semboller ve İşaretler"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "Bayraklar"
@@ -52,6 +54,9 @@ msgstr "Matematik"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "Para Birimi"
 
@@ -76,6 +81,7 @@ msgstr "Şekiller"
 msgid "Stars and Ornaments"
 msgstr "Yıldızlar ve Süsler"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "Teknik"
@@ -128,6 +134,7 @@ msgstr "Vekil (UTF-16)"
 msgid "Noncharacter"
 msgstr "Karakter olmayan"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "Atanmamış"
@@ -148,6 +155,7 @@ msgstr "Başlık harfi"
 msgid "Modifier letter"
 msgstr "Değiştirici harf"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "Harf"
@@ -180,6 +188,7 @@ msgstr "Diğer sayı"
 msgid "Connector punctuation"
 msgstr "Bağlayıcı noktalama"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "Çizgi"
@@ -212,7 +221,11 @@ msgstr "Değiştirici simge"
 msgid "Symbol"
 msgstr "Simge"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "Boşluk"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "Sarı"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "Orta Açık"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "Orta Koyu"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "Ten Rengi"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "Blokta Göster"
+
+#~ msgid "Currency"
+#~ msgstr "Para Birimi"
+
+#~ msgid "Space"
+#~ msgstr "Boşluk"

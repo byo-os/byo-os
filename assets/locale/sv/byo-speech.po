@@ -30,7 +30,11 @@ msgstr "Ingen ljudutgångsenhet hittades."
 msgid "The audio format {other} isn’t supported."
 msgstr "Ljudformatet {other} stöds inte."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Tal"
 
@@ -42,6 +46,7 @@ msgstr "Det finns ingen röst för {language}."
 msgid "The text can’t be read aloud"
 msgstr "Texten kan inte läsas upp"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Läser upp"
@@ -61,3 +66,6 @@ msgstr "Sluta läsa upp"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Installera röst …"
+
+#~ msgid "Speech"
+#~ msgstr "Tal"

@@ -303,6 +303,7 @@ msgstr ""
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr ""
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr ""
@@ -362,6 +363,14 @@ msgstr ""
 msgid "Unnamed Device"
 msgstr ""
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr ""
@@ -410,7 +419,9 @@ msgstr ""
 msgid "Locked the screen"
 msgstr ""
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+msgctxt "done"
 msgid "Restarted"
 msgstr ""
 
@@ -665,10 +676,12 @@ msgstr ""
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr ""
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr ""
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr ""
@@ -795,6 +808,7 @@ msgstr ""
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr ""
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr ""

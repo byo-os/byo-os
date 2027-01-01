@@ -164,6 +164,7 @@ msgstr "رجوع وتقدم"
 msgid "Remove Bookmark"
 msgstr "إزالة العلامة المرجعية"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "علامة مرجعية"
@@ -192,6 +193,7 @@ msgstr "{number} من {total}"
 msgid "Pages can’t be displayed"
 msgstr "لا يمكن عرض الصفحات"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "خاص"
@@ -347,6 +349,7 @@ msgstr "الصفحة الرئيسية"
 msgid "Match the desktop"
 msgstr "مطابقة سطح المكتب"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "قياسي"
@@ -378,6 +381,12 @@ msgstr "حفظ التنزيلات في"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "مجلد التنزيلات"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

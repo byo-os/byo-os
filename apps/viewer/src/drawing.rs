@@ -176,6 +176,7 @@ pub(super) fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         markup.extend(unless(window.can_mark));
         flag_if(&mut markup, "selected", window.is_marking);
         let icon = "sf:pencil.tip.crop.circle fd:draw-freehand";
+        // Translators: Drawing and writing on a picture or PDF
         button(page, "markup", icon, tr!("Markup"), &markup);
         let mut turn = vec![val("name", "turn")];
         turn.extend(unless(is_known && !window.has_marks()));

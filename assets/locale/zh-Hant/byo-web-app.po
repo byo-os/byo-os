@@ -112,6 +112,7 @@ msgstr "{host} 想要更改此 App 的名稱。"
 msgid "{host} has a new icon for this app."
 msgstr "{host} 有此 App 的新圖示。"
 
+#. The verb, on a button
 #: apps/web-app/src/draw.rs
 msgid "Change"
 msgstr "更改"

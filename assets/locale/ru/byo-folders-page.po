@@ -82,6 +82,7 @@ msgstr[2] "Получено {count} файлов"
 msgid "Copy Link"
 msgstr "Скопировать ссылку"
 
+#. Ends a link that others can use to get or send files
 #: services/folders/page/src/draw.rs
 msgid "Stop…"
 msgstr "Остановить…"
@@ -147,9 +148,15 @@ msgid "Everyone you’re connected with has this folder already."
 msgstr "У всех, с кем вы связаны, уже есть доступ к этой папке."
 
 #: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr ""
+
+#: services/folders/page/src/draw.rs
 msgid "Not shared yet"
 msgstr "Доступ еще не открыт"
 
+#. A label for the people and devices that a folder is shared with
 #: services/folders/page/src/draw.rs
 msgid "With"
 msgstr "Кому"

@@ -58,6 +58,7 @@ msgstr "Jadikan Teks Biasa"
 msgid "Clear Menu"
 msgstr "Bersihkan Menu"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -129,6 +130,12 @@ msgstr "Cocokkan huruf besar/kecil"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "Ganti dengan"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -205,6 +212,7 @@ msgstr "Atur Tautan"
 msgid "Remove Link"
 msgstr "Hapus Tautan"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "Mulai"
@@ -266,10 +274,12 @@ msgstr "Kembalikan “{name}” ke versi yang disimpan?"
 msgid "Changes you made since you last saved will be lost."
 msgstr "Perubahan yang Anda buat sejak terakhir menyimpan akan hilang."
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "Tautan"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "Masukkan alamat web atau email."
@@ -315,6 +325,9 @@ msgid "Go to Line…"
 msgstr "Buka Baris…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Kode"
 
@@ -431,6 +444,7 @@ msgstr "simbol"
 msgid "characters in an old encoding"
 msgstr "karakter dengan pengodean lama"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "warna"
@@ -439,6 +453,7 @@ msgstr "warna"
 msgid "superscript and subscript"
 msgstr "superskrip dan subskrip"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "gambar"
@@ -451,6 +466,7 @@ msgstr "header dan footer"
 msgid "footnotes"
 msgstr "catatan kaki"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "komentar"
@@ -475,10 +491,12 @@ msgstr "semua setelah batas ukuran"
 msgid "list levels"
 msgstr "tingkat daftar"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "perataan"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "indentasi"
@@ -495,6 +513,7 @@ msgstr "Teks biasa"
 msgid "Wrap lines"
 msgstr "Lipat baris"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "Jendela"
@@ -518,3 +537,6 @@ msgstr "akhir baris campuran"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "karakter kontrol"
+
+#~ msgid "Code"
+#~ msgstr "Kode"

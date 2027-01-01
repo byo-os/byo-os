@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "कभी अनुमति न दें"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "इनपुट"
 
@@ -198,7 +201,11 @@ msgstr "एजेंट अपनी अनुरोध सीमा तक प�
 msgid "The agent declined to continue"
 msgstr "एजेंट ने जारी रखने से इनकार किया"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "रोका गया"
 
@@ -277,3 +284,9 @@ msgstr "मोड"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "इमेज"
+
+#~ msgid "Input"
+#~ msgstr "इनपुट"
+
+#~ msgid "Stopped"
+#~ msgstr "रोका गया"

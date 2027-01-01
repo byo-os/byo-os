@@ -81,6 +81,7 @@ msgstr "Todos os itens nesta pasta são novos."
 msgid "Changes since the last commit"
 msgstr "Alterações desde o último commit"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Alterações"
@@ -143,6 +144,7 @@ msgstr "A pasta não existe mais."
 msgid "The file can’t be saved: {error}"
 msgstr "Não é possível salvar o arquivo: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Modificado"
@@ -151,15 +153,22 @@ msgstr "Modificado"
 msgid "Not tracked"
 msgstr "Não rastreado"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Renomeado"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Apagadas"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Adicionado"
 
@@ -211,6 +220,7 @@ msgstr "A versão de {author} de {day} substituirá a atual, cujas alterações 
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "A versão de {author} de {day} substituirá a atual, que permanece no histórico de versões."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Restaurado"
@@ -218,3 +228,9 @@ msgstr "Restaurado"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Salvo como “{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "Apagadas"
+
+#~ msgid "Added"
+#~ msgstr "Adicionado"

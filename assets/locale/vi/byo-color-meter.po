@@ -72,6 +72,7 @@ msgstr "Máy đo màu"
 msgid "Area around the pointer"
 msgstr "Vùng quanh con trỏ"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "Giữ"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} điểm ảnh"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "Vùng lấy mẫu"
 
@@ -113,10 +117,12 @@ msgstr "Sao chép màu"
 msgid "Hold two colors to compare their contrast"
 msgstr "Giữ hai màu để so sánh độ tương phản của chúng"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "Văn bản"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "Nền"
@@ -164,3 +170,6 @@ msgstr "Chỉ cho văn bản lớn"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "Quá thấp cho văn bản"
+
+#~ msgid "Aperture"
+#~ msgstr "Vùng lấy mẫu"

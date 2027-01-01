@@ -48,6 +48,7 @@ msgstr "Historik"
 msgid "Show Files"
 msgstr "Visa filer"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Tidigare"
@@ -131,6 +132,7 @@ msgstr "Se filerna som de var och återställ dem."
 msgid "Earlier versions"
 msgstr "Tidigare versioner"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Inga än"
@@ -259,6 +261,7 @@ msgstr "Skivor"
 msgid "{free} of {total} available"
 msgstr "{free} av {total} tillgängligt"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -467,6 +470,7 @@ msgstr "QR-kod"
 msgid "Backup Key"
 msgstr "Nyckel för säkerhetskopior"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "För"
@@ -483,6 +487,13 @@ msgstr "Den här datorn"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} tillgängligt)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Erbjud"
@@ -676,6 +687,7 @@ msgstr "Ändra storleken för ”{name}”"
 msgid "Size in GB"
 msgstr "Storlek i GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Ändra"
@@ -778,6 +790,7 @@ msgstr "Använd nätverk som kan medföra kostnader"
 msgid "Upload speed"
 msgstr "Hastighet för att skicka upp"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Obegränsad"

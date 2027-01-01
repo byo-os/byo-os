@@ -12,6 +12,7 @@ msgstr ""
 msgid "Search All Topics"
 msgstr ""
 
+#. Goes to the first page of the help
 #: apps/help/src/draw.rs
 msgid "Welcome"
 msgstr ""
@@ -20,10 +21,7 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: apps/help/src/draw.rs
-msgid "Go"
-msgstr ""
-
+#. The table of contents
 #: apps/help/src/draw.rs
 msgid "Contents"
 msgstr ""

@@ -214,7 +214,11 @@ msgstr "ล็อกหน้าจอไม่ได้"
 msgid "Passwords can’t be checked on this computer."
 msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "ล็อก"
 
@@ -240,6 +244,7 @@ msgstr "PIN ไม่ถูกต้อง"
 msgid "Too many attempts. Enter your password."
 msgstr "ลองหลายครั้งเกินไป ป้อนรหัสผ่านของคุณ"
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "ล็อกหน้าจอ"
@@ -292,6 +297,7 @@ msgstr "ลองหลายครั้งเกินไป ลองอี�
 msgid "Authentication failed ({result})"
 msgstr "การตรวจสอบสิทธิ์ล้มเหลว ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "รูปแบบการลาก"
@@ -448,6 +454,7 @@ msgstr "ตอนนี้คุณปลดล็อกหน้าจอด้
 msgid "You can unlock the screen with your face now."
 msgstr "ตอนนี้คุณปลดล็อกหน้าจอด้วยใบหน้าได้แล้ว"
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "กุญแจความปลอดภัย"
@@ -487,3 +494,6 @@ msgstr "ใช้ไม่เกิน 16 หลัก"
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "PIN นี้เดาได้ง่ายเกินไป"
+
+#~ msgid "Lock"
+#~ msgstr "ล็อก"

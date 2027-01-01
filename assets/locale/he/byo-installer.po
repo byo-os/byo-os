@@ -16,6 +16,7 @@ msgstr "דיסק חיצוני"
 msgid "Disk"
 msgstr "דיסק"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "בשימוש"

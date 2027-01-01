@@ -42,10 +42,12 @@ msgstr "Przenieś element tutaj"
 msgid "Icons"
 msgstr "Ikony"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "Drzewo"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "Kolumny"
@@ -58,6 +60,7 @@ msgstr "Zwiększ rozmiar ikon"
 msgid "Decrease Icon Size"
 msgstr "Zmniejsz rozmiar ikon"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "Stosy"
@@ -71,6 +74,7 @@ msgstr "Pokaż ukryte pliki"
 msgid "Up"
 msgstr "W górę"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Folder domowy"
@@ -132,6 +136,7 @@ msgstr "Nie można otworzyć pliku"
 msgid "{path} or {other}"
 msgstr "{path} lub {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "Idź"

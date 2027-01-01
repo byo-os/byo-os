@@ -1,7 +1,7 @@
 //! What a page wants to know from someone. It is shown in front of that page only, so that other tabs still work.
 
-use byo_kit::tr;
 use byo_kit::uri;
+use byo_kit::{tr, trc};
 
 use crate::address;
 use crate::record;
@@ -130,8 +130,9 @@ impl Ask {
         match self {
             Self::Alert(_) | Self::Note(_) => vec![("yes", tr!("OK"), "primary")],
             Self::Leave(_) => vec![
+                // Translators: A button that stays on the page without closing it
                 ("no", tr!("Stay"), "default"),
-                ("yes", tr!("Leave"), "primary"),
+                ("yes", trc!("page", "Leave"), "primary"),
             ],
             Self::Outside { .. } => vec![
                 ("no", tr!("Cancel"), "default"),

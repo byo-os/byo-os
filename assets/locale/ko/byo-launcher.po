@@ -25,11 +25,15 @@ msgstr "모든 앱"
 msgid "Internet"
 msgstr "인터넷"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "사무"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "그래픽"
 
@@ -37,6 +41,7 @@ msgstr "그래픽"
 msgid "Audio and Video"
 msgstr "오디오 및 동영상"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "개발"
@@ -49,15 +54,20 @@ msgstr "게임"
 msgid "Education"
 msgstr "교육"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "유틸리티"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "고정됨"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "홈"
@@ -163,3 +173,9 @@ msgstr "고정된 앱 없음"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "최소화"
+
+#~ msgid "Graphics"
+#~ msgstr "그래픽"
+
+#~ msgid "Pinned"
+#~ msgstr "고정됨"

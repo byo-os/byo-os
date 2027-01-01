@@ -81,6 +81,7 @@ msgid "Navigation"
 msgstr "Navigation"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "Présentation"
 
@@ -116,18 +117,25 @@ msgstr "Lieu"
 msgid "All day"
 msgstr "Jour entier"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "Début"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "Fin"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Récurrence"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "Jusqu’au"
@@ -136,6 +144,7 @@ msgstr "Jusqu’au"
 msgid "Date or “{example}”"
 msgstr "Date ou « {example} »"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "30 minutes avant"
 msgid "1 hour before"
 msgstr "1 heure avant"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "Lien"
@@ -261,6 +271,7 @@ msgstr "Nouveaux événements"
 msgid "Duration"
 msgstr "Durée"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Hors événements d’une journée entière"
@@ -288,6 +299,12 @@ msgstr "Tous les mois"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Tous les ans"
+
+#~ msgid "View"
+#~ msgstr "Présentation"
+
+#~ msgid "Repeat"
+#~ msgstr "Récurrence"
 
 #~ msgid "Only this"
 #~ msgstr "Uniquement celui-ci"

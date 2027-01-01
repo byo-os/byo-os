@@ -6,12 +6,13 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "자유 비율"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "원본"
 
@@ -153,6 +154,7 @@ msgstr "앨범"
 msgid "Video"
 msgstr "동영상"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "가져옴"
@@ -174,9 +176,9 @@ msgid "Lens"
 msgstr "렌즈"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "노출"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -199,6 +201,7 @@ msgstr "위치"
 msgid "Folders"
 msgstr "폴더"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "조절"
@@ -215,6 +218,7 @@ msgstr "자르기"
 msgid "Tools"
 msgstr "도구"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "자동 보정"
@@ -231,6 +235,7 @@ msgstr "수평 맞추기"
 msgid "Aspect ratio"
 msgstr "종횡비"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "뒤집기"
@@ -303,6 +308,11 @@ msgstr "제목 없는 앨범"
 msgid "Untitled Album {n}"
 msgstr "제목 없는 앨범 {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "노출"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "대비"
@@ -311,6 +321,7 @@ msgstr "대비"
 msgid "Highlights"
 msgstr "하이라이트"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "그림자"
@@ -323,26 +334,39 @@ msgstr "채도"
 msgid "Warmth"
 msgstr "따뜻함"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "색조"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "원본"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "선명하게"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "따뜻하게"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "차갑게"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "페이드"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "드라마틱"
@@ -351,6 +375,7 @@ msgstr "드라마틱"
 msgid "Mono"
 msgstr "흑백"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "누아르"
@@ -359,11 +384,15 @@ msgstr "누아르"
 msgid "Sepia"
 msgstr "세피아"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "도서관"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "편집됨"
 
@@ -584,3 +613,9 @@ msgstr "1/{part}초"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds}초"
+
+#~ msgid "Fade"
+#~ msgstr "페이드"
+
+#~ msgid "Edited"
+#~ msgstr "편집됨"

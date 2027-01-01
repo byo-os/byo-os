@@ -18,6 +18,7 @@ msgstr "词典"
 msgid "Voices"
 msgstr "语音"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "模型"
@@ -222,6 +223,7 @@ msgstr "此名称由 Windows 保留"
 msgid "Names can’t contain “/”"
 msgstr "名称不能包含“/”"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "公共"
@@ -318,6 +320,7 @@ msgstr[0] "还剩 {count} 天"
 msgid "Contacts"
 msgstr "联系人"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "日程"
@@ -346,6 +349,7 @@ msgstr "历史记录"
 msgid "Other Devices"
 msgstr "其他设备"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "睡眠中"
@@ -402,6 +406,7 @@ msgstr "选取文件夹"
 msgid "Sidebar"
 msgstr "边栏"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "校对"
@@ -462,7 +467,11 @@ msgstr "总结"
 msgid "Open in Translate"
 msgstr "在“翻译”中打开"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "翻译"
 
@@ -549,6 +558,9 @@ msgstr "中"
 msgctxt "size"
 msgid "Large"
 msgstr "大"
+
+#~ msgid "Translate"
+#~ msgstr "翻译"
 
 #~ msgid "Speech Models"
 #~ msgstr "语音模型"

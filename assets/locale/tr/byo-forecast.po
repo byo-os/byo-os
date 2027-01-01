@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "Kabul ederseniz her yerin tahmini, burada veya menü çubuğunda gösterildiği sürece en fazla yarım saatte bir bu sunucudan istenir. İstekler bu uygulamanın adını içerir. Yerlerinizin adları gönderilmez ve kendi konumunuz aranmaz."
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "Tahmini Al"
 
@@ -133,6 +139,7 @@ msgstr "Yağmur"
 msgid "Humidity"
 msgstr "Nem"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "Basınç"
@@ -221,6 +228,7 @@ msgstr "Santigrat"
 msgid "Fahrenheit"
 msgstr "Fahrenhayt"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "Knot"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "KB"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "Sakin"
 
@@ -398,14 +409,17 @@ msgstr "Gün doğumu"
 msgid "Sunset"
 msgstr "Gün batımı"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "Güneş"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "Tüm gün ufkun üstünde"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "Tüm gün ufkun altında"
@@ -425,3 +439,6 @@ msgstr "Bugün {low} ile {high} arası"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Yarın {low} ile {high} arası, {text}"
+
+#~ msgid "Calm"
+#~ msgstr "Sakin"

@@ -179,13 +179,14 @@ impl Source for Commons {
     fn topics(&self) -> &'static [(&'static str, &'static str)] {
         &[
             (TODAY, tr_later!("Picture of the day")),
+            // Translators: Pictures of nature
             ("landscapes", tr_later!("Landscapes")),
             ("water", tr_later!("Water")),
             ("sky", tr_later!("Sky and space")),
             ("mammals", tr_later!("Mammals")),
             ("birds", tr_later!("Birds")),
             ("cities", tr_later!("Cities")),
-            ("buildings", tr_later!("Architecture")),
+            ("buildings", tr_later!("buildings", "Architecture")),
             ("night", tr_later!("Night")),
         ]
     }

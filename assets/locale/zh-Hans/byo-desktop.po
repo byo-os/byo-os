@@ -38,6 +38,7 @@ msgstr "复制为路径"
 msgid "Move Item Here"
 msgstr "将项目移到此处"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "叠放"
@@ -58,6 +59,7 @@ msgstr "默认图标大小"
 msgid "Show Hidden Files"
 msgstr "显示隐藏文件"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "手动"
@@ -90,6 +92,7 @@ msgstr "应用程序"
 msgid "Change Wallpaper…"
 msgstr "更改壁纸…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "个人文件夹"

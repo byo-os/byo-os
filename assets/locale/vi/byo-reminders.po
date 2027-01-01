@@ -26,13 +26,14 @@ msgid "Reminder"
 msgstr "Lời nhắc"
 
 #: apps/reminders/src/draw.rs
+msgctxt "state"
 msgid "Completed"
-msgstr "Đã hoàn thành"
+msgstr ""
 
 #: apps/reminders/src/draw.rs
-#: apps/reminders/src/settings.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "Đã gắn cờ"
+msgstr ""
 
 #: apps/reminders/src/draw.rs
 msgid "Show Details"
@@ -99,10 +100,20 @@ msgstr "Hiển thị mục đã hoàn thành"
 msgid "Full Screen"
 msgstr "Toàn màn hình"
 
+#. The list of reminders with a date
 #: apps/reminders/src/draw.rs
 #: apps/reminders/src/settings.rs
 msgid "Scheduled"
 msgstr "Đã lên lịch"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Đã gắn cờ"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Đã hoàn thành"
 
 #: apps/reminders/src/draw.rs
 msgid "This Evening"
@@ -203,10 +214,12 @@ msgstr "Thú cưng"
 msgid "Garden"
 msgstr "Vườn"
 
+#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Repairs"
 msgstr "Sửa chữa"
 
+#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Tiền"
@@ -220,9 +233,17 @@ msgstr "Ngôi sao"
 msgid "Reminders"
 msgstr "Lời nhắc"
 
+#. The verb: mark a reminder as completed
+#. The verb: mark a reminder with a flag
 #: apps/reminders/src/draw.rs
 msgid "Flag"
 msgstr "Gắn cờ"
+
+#. The verb: mark a reminder as completed
+#: apps/reminders/src/draw.rs
+msgctxt "complete"
+msgid "Done"
+msgstr ""
 
 #: apps/reminders/src/draw.rs
 msgid "Results"
@@ -284,14 +305,20 @@ msgstr "Lời nhắc"
 msgid "Notes"
 msgstr "Ghi chú"
 
+#. Label: when something has to be done
 #: apps/reminders/src/draw.rs
 msgid "Due"
 msgstr "Đến hạn"
 
+#. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Lặp lại"
 
+#. A label for the date on which a reminder stops repeating
 #: apps/reminders/src/draw.rs
 msgid "Until"
 msgstr "Cho đến"
@@ -300,6 +327,7 @@ msgstr "Cho đến"
 msgid "Date or “{example}”"
 msgstr "Ngày hoặc “{example}”"
 
+#. A label for when to be reminded, such as “5 minutes before”
 #: apps/reminders/src/draw.rs
 msgid "Remind"
 msgstr "Nhắc"
@@ -313,6 +341,7 @@ msgstr "Nhãn"
 msgid "home, garden"
 msgstr "nhà, vườn"
 
+#. A web address. The noun
 #: apps/reminders/src/draw.rs
 msgid "Link"
 msgstr "Liên kết"
@@ -405,6 +434,7 @@ msgstr "Nhắc tôi"
 msgid "For reminders with a date but no time"
 msgstr "Cho lời nhắc có ngày nhưng không có giờ"
 
+#. A heading above reminders that are late
 #: apps/reminders/src/shown.rs
 msgid "Overdue"
 msgstr "Quá hạn"
@@ -481,11 +511,20 @@ msgstr "1 giờ trước"
 msgid "1 day before"
 msgstr "1 ngày trước"
 
+#. The priority of a reminder
 #: apps/reminders/src/words.rs
 msgid "Low"
 msgstr "Thấp"
 
 #: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "Medium"
+msgstr ""
+
+#: apps/reminders/src/words.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "priority"
 msgid "High"
 msgstr "Cao"
 
@@ -494,6 +533,7 @@ msgstr "Cao"
 msgid "{day} at {time}"
 msgstr "{day} lúc {time}"
 
+#. It is repeated in some way that can’t be said in short
 #: apps/reminders/src/words.rs
 msgid "Repeats"
 msgstr "Lặp lại"
@@ -517,6 +557,12 @@ msgstr "{every} vào ngày cuối cùng"
 #: apps/reminders/src/words.rs
 msgid "{every} on day {day}"
 msgstr "{every} vào ngày {day}"
+
+#~ msgid "Repeat"
+#~ msgstr "Lặp lại"
+
+#~ msgid "High"
+#~ msgstr "Cao"
 
 #~ msgid "Home"
 #~ msgstr "Thư mục chính"

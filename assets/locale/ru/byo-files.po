@@ -6,10 +6,12 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "свободно {size}"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "только чтение"
@@ -188,6 +190,7 @@ msgstr "Добавить на боковую панель"
 msgid "Move Item Here"
 msgstr "Переместить объект сюда"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Стопки"
@@ -254,6 +257,7 @@ msgstr[0] "Удалить {count} объект?"
 msgstr[1] "Удалить {count} объекта?"
 msgstr[2] "Удалить {count} объектов?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Вручную"
@@ -363,6 +367,7 @@ msgstr "Сегодня в {time}"
 msgid "Yesterday at {time}"
 msgstr "Вчера в {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -451,6 +456,7 @@ msgstr "Поиск недоступен. Служба поиска не запу
 msgid "Untitled Folder"
 msgstr "Папка без названия"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -645,14 +651,19 @@ msgstr[0] "{count} файл"
 msgstr[1] "{count} файла"
 msgstr[2] "{count} файлов"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Изменен"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
-msgstr "Создан"
+msgstr "Дата создания"
 
 #. the folder that a file is in
 #: services/files/src/panel.rs
@@ -662,6 +673,9 @@ msgstr "Где"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Оригинал"
 
@@ -761,10 +775,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Служба создания архивов не запущена"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Защищен"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Исполняемый"
 
@@ -855,10 +875,12 @@ msgstr "Вид"
 msgid "Icons"
 msgstr "Значки"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Дерево"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Столбцы"
@@ -914,3 +936,18 @@ msgstr "нет файлов"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "Не удалось создать «{name}»: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Изменен"
+
+#~ msgid "Created"
+#~ msgstr "Создан"
+
+#~ msgid "Original"
+#~ msgstr "Оригинал"
+
+#~ msgid "Locked"
+#~ msgstr "Защищен"
+
+#~ msgid "Executable"
+#~ msgstr "Исполняемый"

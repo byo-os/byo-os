@@ -9,7 +9,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 use jiff::tz::TimeZone;
 
 use super::{APP, App, BARS, TYPES};
@@ -51,6 +51,7 @@ pub static MENUS: [(&str, &[Item]); 4] = [
             ("copy", tr_later!("Copy"), "Ctrl+C"),
             LINE,
             ("rename", tr_later!("Rename"), "Ctrl+R"),
+            // Translators: Cuts off the beginning and end of a recording
             ("cut", tr_later!("Trim"), "Ctrl+T"),
         ],
     ),
@@ -223,6 +224,7 @@ fn bar(app: &App) -> Vec<Part> {
 /// Recording, and with what
 fn side(app: &App) -> Vec<Part> {
     let is_live = app.live.is_some();
+    // Translators: A button that starts recording sound
     let label = if is_live { tr!("Stop") } else { tr!("Record") };
     let is_done = app.live.as_ref().is_some_and(|l| l.is_done);
     // On a phone, it is where the thumb is, and looks as it does elsewhere.
@@ -422,7 +424,8 @@ fn live(app: &App) -> Vec<Part> {
     } else if live.is_paused {
         tr!("Paused")
     } else {
-        tr!("Recording")
+        // Translators: A recording is being made
+        trc!("state", "Recording")
     };
     rows.push(text("live-state", state, "text-sm text-fg-muted"));
     // It changes all the time, see `heard`.

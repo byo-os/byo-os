@@ -22,6 +22,7 @@ msgstr "Reloj"
 msgid "The time and the day, which wander around slowly."
 msgstr "La hora y el día, que pasean sin prisa."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "Mensaje"
@@ -42,6 +43,7 @@ msgstr "Directo a la esquina"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Nuestro logo va de borde a borde. ¿Dará en la esquina?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "Aurora"
@@ -58,6 +60,7 @@ msgstr "A la deriva"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "Miles de trazos suaves que giran con un viento que nadie siente."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "Hola"
@@ -90,6 +93,7 @@ msgstr "Noche en la ciudad"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Se encienden y se apagan luces tras las ventanas y, a veces, cae una estrella."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "Pompas de jabón"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "Las pompas flotan delante de tu fondo de pantalla."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "Torbellino"
@@ -171,6 +176,7 @@ msgstr "Lluvia de glifos"
 msgid "Green characters fall. You know the movie."
 msgstr "Caen caracteres verdes. Ya sabes de qué película."
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "Vida"
@@ -195,6 +201,7 @@ msgstr "Fuegos artificiales"
 msgid "Above a lake, without the noise."
 msgstr "Sobre un lago y sin el ruido."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "Has ganado"
@@ -203,6 +210,7 @@ msgstr "Has ganado"
 msgid "The best part of a card game, without having to play it."
 msgstr "La mejor parte de un juego de cartas, sin tener que jugar."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "Fontanería"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "Tu fondo de pantalla pasa demasiado calor."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "Básica"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "Clásicos"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "Tranquilo"
 
@@ -348,6 +363,7 @@ msgstr "Letras de cristal"
 msgid "Terminal Prompt"
 msgstr "Línea de comandos"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "Floración"
@@ -356,6 +372,7 @@ msgstr "Floración"
 msgid "Bloom, Rose"
 msgstr "Floración, rosa"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "Oleaje"
@@ -416,6 +433,7 @@ msgstr "Aqua, grafito"
 msgid "Afterglow"
 msgstr "Arrebol"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "Esmaltado"
@@ -592,6 +610,7 @@ msgstr "Trama clásica"
 msgid "Corduroy"
 msgstr "Pana"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "Punto"
@@ -640,6 +659,7 @@ msgstr "Letras diminutas"
 msgid "Lost Pointers"
 msgstr "Punteros perdidos"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "Abstractos"
@@ -651,3 +671,9 @@ msgstr "Escenas"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "Motivos"
+
+#~ msgid "Basic"
+#~ msgstr "Básica"
+
+#~ msgid "Calm"
+#~ msgstr "Tranquilo"

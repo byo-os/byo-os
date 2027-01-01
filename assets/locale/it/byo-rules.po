@@ -39,10 +39,12 @@ msgstr "Ripristina versione salvata"
 msgid "Not responding"
 msgstr "Non risponde"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Attività"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Prova"
@@ -59,6 +61,7 @@ msgstr "Connessioni delle app"
 msgid "App Rules"
 msgstr "Regole delle app"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "Da system.toml"
 msgid "Profile “{name}”"
 msgstr "Profilo “{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "In esecuzione"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Non in esecuzione"
@@ -236,21 +240,25 @@ msgstr "Solo registrata"
 msgid "Blocked"
 msgstr "Bloccato"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Programma"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Azione"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Risultato"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Mostra quale regola decide su un’azione. Sono incluse le modifiche non
 msgid "Shows which rule decides about an action."
 msgstr "Mostra quale regola decide su un’azione."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Destinatario"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Qualsiasi"
@@ -318,6 +333,12 @@ msgstr "Firewall"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Protocollo del desktop"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Inviare eventi"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Evento"
 
@@ -642,6 +666,7 @@ msgstr "Leggere eventi"
 msgid "Send requests"
 msgstr "Inviare richieste"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "Richiesta"
@@ -662,6 +687,7 @@ msgstr "Chiudere programmi"
 msgid "Set environment variables"
 msgstr "Impostare variabili d’ambiente"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Variabile"
@@ -772,6 +798,9 @@ msgstr "Dipende dalla tua regola “{rule}”."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Nessuna regola riguarda questa azione."
+
+#~ msgid "Event"
+#~ msgstr "Evento"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "la regola per “{app}”"

@@ -29,13 +29,14 @@ use byo_kit::{tr_later, tr_now};
 
 /// Names on the wire, and what they are called
 pub const ACTIONS: [(&str, &str, Action); 8] = [
+    // Translators: The verb: has mistakes in a text corrected
     ("proofread", tr_later!("Proofread"), Proofread),
     ("rewrite", tr_later!("Rewrite"), Rewrite),
     ("shorten", tr_later!("Make Concise"), Shorten),
     ("friendly", tr_later!("Make Friendly"), Friendly),
     ("professional", tr_later!("Make Professional"), Professional),
     ("summarize", tr_later!("Summarize"), Summarize),
-    ("translate", tr_later!("Translate"), Translate),
+    ("translate", tr_later!("button", "Translate"), Translate),
     ("change", tr_later!("Describe Your Change"), Change),
 ];
 

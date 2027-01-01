@@ -31,10 +31,12 @@ msgstr "不明なプログラムに{to}への接続を許可しますか？"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "「{name}」に{to}への接続を許可しますか？"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "今回のみ"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "再起動まで"

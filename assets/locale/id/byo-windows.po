@@ -20,6 +20,7 @@ msgstr "Zoom"
 msgid "Full Screen"
 msgstr "Layar Penuh"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "Dimaksimalkan"
@@ -64,6 +65,7 @@ msgstr "Bar Menu"
 msgid "Edited"
 msgstr "Diedit"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "Jarak jauh"

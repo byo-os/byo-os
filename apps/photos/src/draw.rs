@@ -9,7 +9,7 @@ use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, share, split, titles};
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use crate::library::{Group, LEVELS, Level};
 use crate::scan::{Photo, name_of};
@@ -732,6 +732,7 @@ fn tile(app: &App, photo: &Photo, i: usize, id: String) -> Part {
                 }
                 if app.is_card() && !app.is_new(i) {
                     badge(&format!("{id}-old"), "end-1 top-1", page, |page| {
+                        // Translators: On a photo of a memory card that is in the library already
                         page.text(&format!("{id}-old-text"), tr!("Imported"), ON_BADGE);
                     });
                 }
@@ -860,7 +861,7 @@ fn info(
     camera.extend(
         details
             .exposure
-            .map(|e| (tr!("Exposure"), words::exposure(e))),
+            .map(|e| (trc!("time", "Exposure"), words::exposure(e))),
     );
     camera.extend(
         details

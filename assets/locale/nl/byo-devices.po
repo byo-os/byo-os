@@ -305,6 +305,7 @@ msgstr "Als kind deelnemen aan ‘{group}’?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "Volwassenen daarin bepalen dan met wie je verbinding kunt maken en aan welke groepen je kunt deelnemen of welke je kunt verlaten. Ze kunnen je ook helpen om weer toegang tot je account te krijgen."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "Neem deel"
@@ -364,6 +365,14 @@ msgstr "Leden kunnen de groep niet wijzigen."
 msgid "Unnamed Device"
 msgstr "Naamloos apparaat"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "‘{name}’ kan nu niet helpen"
@@ -412,7 +421,11 @@ msgstr "Heeft ‘{about}’ geïnstalleerd"
 msgid "Locked the screen"
 msgstr "Heeft het scherm vergrendeld"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "Herstart"
 
@@ -667,10 +680,12 @@ msgstr "Beide apparaten moeten hetzelfde getal tonen."
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "Het moet hetzelfde getal tonen. Als je geen apparaat toevoegt, kent iemand anders mogelijk je wachtwoord."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "Getallen komen overeen"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "Getallen komen niet overeen"
@@ -797,6 +812,7 @@ msgstr "‘{device}’ als kwijtgeraakt apparaat vergrendelen?"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "Het wordt vergrendeld zodra het online is, en je andere apparaten geven het niets totdat je aangeeft dat je het hebt gevonden."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "Vergrendel"
@@ -1035,6 +1051,9 @@ msgstr "Het systeem antwoordt niet."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Deze computer kan niet vanaf een ander apparaat worden herstart."
+
+#~ msgid "Restarted"
+#~ msgstr "Herstart"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "wachtwoorden kunnen op deze computer niet worden gecontroleerd"

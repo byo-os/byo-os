@@ -159,10 +159,12 @@ msgstr "پنجره‌های جدید باز شوند در"
 msgid "Home folder"
 msgstr "پوشهٔ خانه"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "پوسته"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "برای زبانه‌های جدید اعمال می‌شود"

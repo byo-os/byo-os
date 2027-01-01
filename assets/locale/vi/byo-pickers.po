@@ -55,14 +55,17 @@ msgstr "Số"
 msgid "Signature"
 msgstr "Chữ ký"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "Làm mờ"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "Làm vỡ hạt"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "Bôi đen"
@@ -106,6 +109,7 @@ msgstr "Hình ảnh động chỉ có thể được lưu thành bản sao"
 msgid "The file can’t be saved: {error}"
 msgstr "Không thể lưu tệp: {error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "Vẽ"
@@ -114,6 +118,7 @@ msgstr "Vẽ"
 msgid "Shapes"
 msgstr "Hình khối"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "Che nội dung"
@@ -142,6 +147,7 @@ msgstr "Không có tệp nào đang mở"
 msgid "The path has to be absolute"
 msgstr "Đường dẫn phải là đường dẫn tuyệt đối"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "Vòng màu"
@@ -274,6 +280,7 @@ msgstr "Hiển thị màu…"
 msgid "Fire engine"
 msgstr "Xe cứu hỏa"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "Ớt bột"
@@ -286,6 +293,7 @@ msgstr "Lửa trại"
 msgid "Apricot jam"
 msgstr "Mứt mơ"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "Cúc vạn thọ"
@@ -314,6 +322,7 @@ msgstr "Sân quần vợt"
 msgid "Rose hip"
 msgstr "Quả tầm xuân"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "Mâm xôi"
@@ -362,6 +371,7 @@ msgstr "Giậu hoa vân anh"
 msgid "Bubble gum"
 msgstr "Kẹo cao su"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "Hoa lan"
@@ -414,6 +424,7 @@ msgstr "Hồ bơi"
 msgid "Clear sky"
 msgstr "Trời quang"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "Sông băng"
@@ -426,6 +437,7 @@ msgstr "Sương mù bến cảng"
 msgid "Lagoon"
 msgstr "Đầm phá"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "Chim công"
@@ -454,6 +466,7 @@ msgstr "Hạt cà phê"
 msgid "Biscuit"
 msgstr "Bánh quy"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "Lâu đài cát"
@@ -494,6 +507,7 @@ msgstr "Mây mưa"
 msgid "Tin can"
 msgstr "Lon thiếc"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "Sỏi"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "Tất cả tệp"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "Cơ bản"
 
@@ -603,6 +620,12 @@ msgstr "Cơ bản"
 msgid "Pastel"
 msgstr "Pastel"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "Đã lưu"
@@ -698,6 +721,7 @@ msgstr "Không tìm thấy máy in nào"
 msgid "Preset"
 msgstr "Thiết lập sẵn"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "Số bản"
@@ -719,6 +743,7 @@ msgstr "Trang {number, number}"
 msgid "Range"
 msgstr "Phạm vi"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "Mặt in"
@@ -743,10 +768,12 @@ msgstr "Giấy"
 msgid "Orientation"
 msgstr "Hướng"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "Dọc"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "Ngang"
@@ -760,6 +787,7 @@ msgid "{count} page"
 msgid_plural "{count} pages"
 msgstr[0] "{count} trang"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "Tỷ lệ"
@@ -840,10 +868,12 @@ msgstr "US Letter"
 msgid "US Legal"
 msgstr "US Legal"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "Tabloid"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "Executive"
@@ -912,6 +942,9 @@ msgstr "Đen"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Độ mờ đục"
+
+#~ msgid "Basic"
+#~ msgstr "Cơ bản"
 
 #~ msgid "Number"
 #~ msgstr "Số"

@@ -214,7 +214,11 @@ msgstr "画面をロックできません"
 msgid "Passwords can’t be checked on this computer."
 msgstr "このコンピューターではパスワードを確認できません。"
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "ロック"
 
@@ -240,6 +244,7 @@ msgstr "PINが正しくありません"
 msgid "Too many attempts. Enter your password."
 msgstr "試行回数が多すぎます。パスワードを入力してください。"
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "画面をロック"
@@ -292,6 +297,7 @@ msgstr "試行回数が多すぎます。時間をおいてもう一度試して
 msgid "Authentication failed ({result})"
 msgstr "認証に失敗しました（{result}）"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "パターン"
@@ -448,6 +454,7 @@ msgstr "セキュリティキーで画面のロックを解除できるように
 msgid "You can unlock the screen with your face now."
 msgstr "顔で画面のロックを解除できるようになりました。"
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "セキュリティキー"
@@ -487,3 +494,6 @@ msgstr "16桁以下にしてください。"
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "このPINは簡単に推測されます。"
+
+#~ msgid "Lock"
+#~ msgstr "ロック"

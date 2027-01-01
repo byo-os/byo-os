@@ -7,6 +7,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::split::{self, Panes, Route};
+use byo_kit::trc;
 use byo_kit::{formats, tr, tr_later, tr_now, trc_later};
 use byo_orchestrator::journal::Entry;
 use byo_orchestrator::people;
@@ -270,7 +271,9 @@ fn side(app: &mut App, page: &mut Page) {
 /// What a place is called
 pub fn title(app: &App, place: &Place) -> String {
     match place {
+        // Translators: What was allowed and blocked recently
         Place::Activity => tr!("Activity").to_owned(),
+        // Translators: The name of a page where one can try out which rule applies
         Place::Test => tr!("Test").to_owned(),
         Place::Incoming => tr!("Incoming Connections").to_owned(),
         Place::Connections => tr!("App Connections").to_owned(),
@@ -331,6 +334,7 @@ fn notice(app: &App) -> Vec<Part> {
             "trouble",
             title,
             text,
+            // Translators: The verb: hide a message
             Some(("dismiss", tr!("Dismiss"))),
         ));
     }
@@ -490,6 +494,7 @@ fn head(app: &App) -> Part {
             if let Some(program) = app.programs.iter().find(|p| p.key == *key) {
                 let runs = &program.runs;
                 let state = if runs.is_running {
+                    // Translators: The state of a program
                     tr!("Running")
                 } else {
                     tr!("Not running")
@@ -743,11 +748,13 @@ pub fn row_height() -> &'static str {
 
 fn activity(app: &mut App, page: &mut Page) {
     let list = app.list_id();
+    // Translators: The title of a column that says whether something was allowed or blocked
     let (program, action, outcome) = (tr!("Program"), tr!("Action"), tr!("Result"));
     let columns = match app.is_narrow() {
         true => format!("program={program} 100\naction={action}\nresult={outcome} 80"),
         false => format!(
             "program={program} 150\naction={action}\nresult={outcome} 90\ncount={} 60 right\ntime={} 80",
+            // Translators: Column: how often something has happened
             tr!("Count"),
             tr!("Time")
         ),
@@ -888,7 +895,10 @@ fn test(app: &App) -> Vec<Part> {
     all.extend(app.trial.fields.draw("try", false, &app.names));
     all.push(Part::new("view", "test-foot", |id, page| {
         page.view(id, "w-full shrink-0 flex-row justify-end", |page| {
-            let mut props = vec![val("label", tr!("Test")), val("variant", "primary")];
+            let mut props = vec![
+                val("label", trc!("button", "Test")),
+                val("variant", "primary"),
+            ];
             flag_if(&mut props, "disabled", !app.can("test"));
             page.put("button", "do-test", &props);
         });

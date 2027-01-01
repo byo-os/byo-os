@@ -6,10 +6,12 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} boş"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "salt okunur"
@@ -184,6 +186,7 @@ msgstr "Kenar Çubuğuna Ekle"
 msgid "Move Item Here"
 msgstr "Ögeyi Buraya Taşı"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Yığınlar"
@@ -249,6 +252,7 @@ msgid_plural "Delete {count} items?"
 msgstr[0] "{count} öge silinsin mi?"
 msgstr[1] "{count} öge silinsin mi?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Elle"
@@ -358,6 +362,7 @@ msgstr "Bugün {time}"
 msgid "Yesterday at {time}"
 msgstr "Dün {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -446,6 +451,7 @@ msgstr "Arama kullanılamıyor. Arama servisi çalışmıyor."
 msgid "Untitled Folder"
 msgstr "Adsız Klasör"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -634,12 +640,17 @@ msgid_plural "{count} files"
 msgstr[0] "{count} dosya"
 msgstr[1] "{count} dosya"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Değiştirilme"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Oluşturulma"
 
@@ -651,6 +662,9 @@ msgstr "Konum"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Özgün Öge"
 
@@ -748,10 +762,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Arşiv oluşturan servis çalışmıyor"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Kilitli"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Çalıştırılabilir"
 
@@ -841,10 +861,12 @@ msgstr "Görünüş"
 msgid "Icons"
 msgstr "Simgeler"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Ağaç"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Sütunlar"
@@ -900,3 +922,18 @@ msgstr "hiç dosya içermiyor"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "“{name}” oluşturulamıyor: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Değiştirilme"
+
+#~ msgid "Created"
+#~ msgstr "Oluşturulma"
+
+#~ msgid "Original"
+#~ msgstr "Özgün Öge"
+
+#~ msgid "Locked"
+#~ msgstr "Kilitli"
+
+#~ msgid "Executable"
+#~ msgstr "Çalıştırılabilir"

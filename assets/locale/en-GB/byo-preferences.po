@@ -112,6 +112,7 @@ msgctxt "search"
 msgid "children child parental controls adults members organizer"
 msgstr "children child parental controls adults members organizer organiser"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -166,6 +167,7 @@ msgstr "buttons of windows side left right close minimize minimise title bar"
 msgid "Auto-capitalization"
 msgstr "Auto-capitalisation"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
@@ -189,6 +191,7 @@ msgstr "hdr brighter than white xdr edr wide gamut colors colours videos"
 msgid "Their size and color can’t be changed"
 msgstr "Their size and colour can’t be changed"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Press the space bar twice to insert a full stop"
@@ -217,6 +220,7 @@ msgstr "Maximise Button"
 msgid "Desktop Color"
 msgstr "Desktop Colour"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "Minimising"

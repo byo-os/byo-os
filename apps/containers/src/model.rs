@@ -193,6 +193,7 @@ impl Container {
     pub fn state_label(&self) -> String {
         let health = |usual: &str| {
             if self.status.contains("(unhealthy)") {
+                // Translators: The container says that it has a problem
                 tr!("Unhealthy").to_owned()
             } else if self.status.contains("(health: starting)") {
                 trc!("state", "Starting").to_owned()
@@ -201,14 +202,17 @@ impl Container {
             }
         };
         match self.state {
+            // Translators: The state of a container
             State::Running => health(tr!("Running")),
             State::Paused => tr!("Paused").to_owned(),
+            // Translators: The state of a container
             State::Restarting => tr!("Restarting").to_owned(),
             State::Created => trc!("state", "Created").to_owned(),
             State::Leaving => tr!("Deleting…").to_owned(),
             State::Dead => tr!("Failed").to_owned(),
             State::Stopped => match self.code() {
                 Some(code) if self.has_failed() => tr!("Exited ({code})", code),
+                // Translators: The state of a container that isn’t running
                 _ => tr!("Stopped").to_owned(),
             },
         }

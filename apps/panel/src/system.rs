@@ -27,11 +27,12 @@ const ITEMS: [(&str, &str, &str); 14] = [
     ("", "", ""),
     ("force", tr_later!("Force Quit…"), "Ctrl+Alt+Escape"),
     ("", "", ""),
+    // Translators: Puts the computer to sleep
     ("sleep", tr_later!("Sleep"), ""),
     ("restart", tr_later!("Restart…"), ""),
     ("off", tr_later!("Shut Down…"), ""),
     ("", "", ""),
-    ("lock", tr_later!("Lock Screen"), ""),
+    ("lock", tr_later!("button", "Lock Screen"), ""),
     ("logout", tr_later!("Log Out…"), ""),
 ];
 

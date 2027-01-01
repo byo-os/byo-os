@@ -11,17 +11,35 @@ msgid "Yellow"
 msgstr "Gelb"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
 msgid "Medium-light"
 msgstr "Mittelhell"
 
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-dark"
 msgstr "Mitteldunkel"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
+
+#: apps/solitaire/src/backs.rs
 msgid "Castle"
 msgstr "Burg oder Schloss"
 
+#. A pattern on the back of playing cards, not the suit
 #: apps/solitaire/src/backs.rs
 msgid "Diamonds"
 msgstr "Rauten"
@@ -51,6 +69,7 @@ msgctxt "menu"
 msgid "Game"
 msgstr "Spiel"
 
+#. The verb: deal the cards for a new game
 #: apps/solitaire/src/draw.rs
 msgid "Deal"
 msgstr "Geben"
@@ -71,6 +90,7 @@ msgstr "Vom Talon ziehen"
 msgid "Move All to Foundations"
 msgstr "Alle auf Zielstapel bewegen"
 
+#. Shows a move that is possible in the game
 #: apps/solitaire/src/draw.rs
 msgid "Hint"
 msgstr "Tipp"
@@ -190,7 +210,11 @@ msgstr "Drei Karten"
 msgid "Scoring"
 msgstr "Wertung"
 
+#. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "scoring"
 msgid "Standard"
 msgstr "Standard"
 
@@ -225,3 +249,6 @@ msgstr "Statusleiste anzeigen"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "Nur Umriss ziehen"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"

@@ -6,16 +6,19 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. The simple mode of the calculator, next to Scientific
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Basic"
 msgstr "Temel"
 
+#. The calculator with functions such as sine and logarithm
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Scientific"
 msgstr "Bilimsel"
 
+#. A mode of the calculator, with binary and hexadecimal numbers
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Programmer"
@@ -33,6 +36,7 @@ msgstr "Sıfıra bölünemez"
 msgid "Not a real number"
 msgstr "Gerçek sayı değil"
 
+#. The result of a calculation such as 0 ÷ 0
 #: apps/calculator/src/decimal.rs
 msgid "Undefined"
 msgstr "Tanımsız"
@@ -70,10 +74,17 @@ msgctxt "menu"
 msgid "Memory"
 msgstr "Bellek"
 
+#. Shows the number in the memory of the calculator
 #: apps/calculator/src/draw.rs
 msgid "Recall"
 msgstr "Geri Çağır"
 
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr ""
+
+#. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs
 msgid "Subtract"
 msgstr "Çıkar"
@@ -111,6 +122,7 @@ msgstr "Sekizlik"
 msgid "Binary"
 msgstr "İkilik"
 
+#. Whole numbers that can be negative; nothing to do with signatures
 #: apps/calculator/src/draw.rs
 msgid "Signed"
 msgstr "İşaretli"
@@ -128,6 +140,7 @@ msgstr "Mod"
 msgid "Can’t paste this here"
 msgstr "Bu, buraya yapıştırılamaz"
 
+#. Puts the old result into the calculation
 #: apps/calculator/src/draw.rs
 #: apps/calculator/src/lib.rs
 msgid "Use"

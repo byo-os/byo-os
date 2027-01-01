@@ -39,6 +39,7 @@ pub const MENUS: [(&str, &[Item]); 2] = [
             LINE,
             ("bullets", tr_later!("Bulleted List"), ""),
             ("numbers", tr_later!("Numbered List"), ""),
+            // Translators: A paragraph style for text that someone else has written
             ("quote", tr_later!("Quote"), ""),
             LINE,
             ("link", tr_later!("Add Link…"), "Ctrl+K"),
@@ -195,6 +196,7 @@ fn toolbar(c: &Composer) -> Vec<Part> {
         all.push(group("letters", tr!("Text Style"), &letters));
         all.push(group("lists", tr!("Lists"), &lists));
     }
+    // Translators: The name of a group of buttons that put something into an email
     all.push(group("insert", tr!("Insert"), &insert));
     all.push(button(
         "rich",
@@ -250,9 +252,11 @@ fn row(id: &str, label: &str, page: &mut Page, inside: impl FnOnce(&mut Page)) {
 
 fn field(c: &Composer, name: &'static str) -> Part {
     let label = match name {
+        // Translators: The people who get an email
         "to" => tr!("To"),
         "cc" => tr!("Cc"),
         "bcc" => tr!("Bcc"),
+        // Translators: The subject line of an email
         _ => tr!("Subject"),
     };
     Part::new("view", c.name(&format!("row-{name}")), |id, page| {
@@ -282,6 +286,7 @@ fn field(c: &Composer, name: &'static str) -> Part {
 
 fn from(c: &Composer, accounts: &[Account]) -> Part {
     Part::new("view", c.name("row-from"), |id, page| {
+        // Translators: Who sends an email, in front of the address
         row(id, tr!("From"), page, |page| {
             let option = |a: &Account| format!("{}={} ({})", a.id, a.address, a.label);
             let options: Vec<_> = accounts.iter().map(option).collect();

@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "Clip"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "Cắt xén"
@@ -89,6 +90,7 @@ msgstr "Phát lại"
 msgid "Play or Pause"
 msgstr "Phát hoặc tạm dừng"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "Tua lại"
@@ -125,13 +127,18 @@ msgstr "Đi tới cuối"
 msgid "Show Details"
 msgstr "Hiển thị chi tiết"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "Trống"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "Bản gốc"
+msgstr "Gốc"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "Chỉ âm thanh"
 msgid "The picture is black here."
 msgstr "Hình ở đây màu đen."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "Định vị…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "Mờ dần"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "Bình thường"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "Định dạng"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "Bản gốc"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Độ phân giải"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "Bản gốc"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "Tốc độ khung hình"
 msgid "Codec"
 msgstr "Codec"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "Mục tiêu"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "Chất lượng"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "Kích cỡ tệp"
@@ -679,6 +707,15 @@ msgstr "ffmpeg đã báo cáo: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg gặp lỗi mà không có thông báo lỗi."
+
+#~ msgid "Free"
+#~ msgstr "Trống"
+
+#~ msgid "Original"
+#~ msgstr "Bản gốc"
+
+#~ msgid "Normal"
+#~ msgstr "Bình thường"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

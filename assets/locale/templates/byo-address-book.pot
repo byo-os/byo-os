@@ -8,6 +8,7 @@ msgstr ""
 msgid "No name"
 msgstr ""
 
+#. The street with the number of the house
 #: apps/contacts/src/card.rs
 msgid "Street"
 msgstr ""
@@ -24,14 +25,31 @@ msgstr ""
 msgid "City"
 msgstr ""
 
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr ""
+
 #: apps/contacts/src/card.rs
 msgid "Country"
+msgstr ""
+
+#: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr ""
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
 msgstr ""
 
 #: apps/contacts/src/card.rs
 msgid "Website"
 msgstr ""
 
+#. What comes before a name, such as “Dr.”
 #: apps/contacts/src/card.rs
 msgid "Prefix"
 msgstr ""
@@ -50,6 +68,7 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
+#. What comes after a name, such as Jr. or PhD
 #: apps/contacts/src/card.rs
 msgid "Suffix"
 msgstr ""
@@ -160,6 +179,7 @@ msgid_plural "{count} cards"
 msgstr[0] ""
 msgstr[1] ""
 
+#. Makes one contact out of several
 #: apps/contacts/src/draw.rs
 msgid "Merge"
 msgstr ""
@@ -183,6 +203,7 @@ msgid_plural "{count} contacts"
 msgstr[0] ""
 msgstr[1] ""
 
+#. The phone number of a mobile phone
 #: apps/contacts/src/draw.rs
 msgid "Mobile"
 msgstr ""
@@ -221,27 +242,35 @@ msgstr ""
 msgid "Work fax"
 msgstr ""
 
+#. A small device for messages, and its number
 #: apps/contacts/src/draw.rs
 msgid "Pager"
 msgstr ""
 
+#. A phone number in a car
 #: apps/contacts/src/draw.rs
 msgid "Car"
 msgstr ""
 
+#. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
 msgid "Call"
 msgstr ""
 
 #: apps/contacts/src/draw.rs
+msgctxt "button"
 msgid "Mail"
 msgstr ""
 
+#. Shows the address on a map
 #: apps/contacts/src/draw.rs
+msgctxt "button"
 msgid "Map"
 msgstr ""
 
+#. Writes a message to this person
 #: apps/contacts/src/draw.rs
+msgctxt "button"
 msgid "Message"
 msgstr ""
 
@@ -257,6 +286,12 @@ msgstr ""
 
 #: apps/contacts/src/draw.rs
 msgid "Notes"
+msgstr ""
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Email"
 msgstr ""
 
 #: apps/contacts/src/draw.rs
@@ -283,6 +318,7 @@ msgstr ""
 msgid "Remove Photo"
 msgstr ""
 
+#. What an address or number of a contact is called, such as “Home” or “Work”
 #: apps/contacts/src/draw.rs
 msgid "Label"
 msgstr ""

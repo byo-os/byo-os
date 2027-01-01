@@ -120,6 +120,7 @@ msgstr "Cập nhật…"
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr "Trình hỗ trợ liệt kê các ứng dụng ở đó và giữ chúng chạy khi mất kết nối."
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr "Trình hỗ trợ"
@@ -234,6 +235,7 @@ msgstr "Chạy lệnh trên “{name}”"
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr "Lệnh phải là một ứng dụng hoạt động với BYO/OS. Ứng dụng thoát khi mất kết nối."
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr "Chạy"

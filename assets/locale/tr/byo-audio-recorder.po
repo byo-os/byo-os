@@ -10,6 +10,7 @@ msgstr ""
 msgid "New Recording"
 msgstr "Yeni Kayıt"
 
+#. Cuts off the beginning and end of a recording
 #: apps/audio-recorder/src/draw.rs
 msgid "Trim"
 msgstr "Kırp"
@@ -44,6 +45,7 @@ msgstr "Ses Kaydedici"
 msgid "Export"
 msgstr "Dışa Aktar"
 
+#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
 msgid "Record"
 msgstr "Ses Kaydet"
@@ -85,7 +87,11 @@ msgstr "Kaydediliyor…"
 msgid "Waiting for the microphone…"
 msgstr "Mikrofon bekleniyor…"
 
+#. A recording is being made
 #: apps/audio-recorder/src/draw.rs
+#, fuzzy
+#| msgid "Recording"
+msgctxt "state"
 msgid "Recording"
 msgstr "Kayıt yapılıyor"
 
@@ -173,6 +179,7 @@ msgstr "Kayıt kırpılamadı: {error}"
 msgid "Exporting “{name}”"
 msgstr "“{name}” dışa aktarılıyor"
 
+#. The quality for recordings of people who talk, next to “Music”
 #: apps/audio-recorder/src/settings.rs
 msgid "Speech"
 msgstr "Konuşma"
@@ -232,3 +239,6 @@ msgstr "bu uygulamayla kaydedilmemiş"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "geriye hiçbir şey kalmazdı"
+
+#~ msgid "Recording"
+#~ msgstr "Kayıt yapılıyor"

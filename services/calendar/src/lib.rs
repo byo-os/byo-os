@@ -841,6 +841,7 @@ impl Calendars {
                     body,
                     "reminder.due",
                     &[
+                        // Translators: The verb, on a button: mark a reminder as completed
                         ("complete", tr!("Complete")),
                         ("later", tr!("Snooze 1 Hour")),
                     ][..],

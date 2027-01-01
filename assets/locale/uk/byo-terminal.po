@@ -160,10 +160,12 @@ msgstr "Нові вікна відкриваються в"
 msgid "Home folder"
 msgstr "Домашня папка"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Оболонка"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "Застосовується до нових вкладок"

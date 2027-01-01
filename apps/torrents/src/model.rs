@@ -258,10 +258,12 @@ pub enum Filter {
 impl Filter {
     pub const ALL: [(Self, &'static str, &'static str); 6] = [
         (Self::All, "all", tr_later!("All")),
-        (Self::Loading, "loading", tr_later!("Downloading")),
+        (Self::Loading, "loading", tr_later!("state", "Downloading")),
+        // Translators: The state of a torrent that is complete and uploaded to others
         (Self::Seeding, "seeding", tr_later!("Seeding")),
         (Self::Paused, "paused", tr_later!("Paused")),
         (Self::Done, "done", tr_later!("Completed")),
+        // Translators: Torrents that have failed
         (Self::Failed, "failed", tr_later!("Errors")),
     ];
 

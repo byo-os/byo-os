@@ -14,6 +14,7 @@ msgstr "不明なデバイス"
 msgid "Make sure that the device shows the code {code}."
 msgstr "デバイスにコード{code}が表示されていることを確認してください。"
 
+#. The verb: connects a Bluetooth device for the first time
 #: services/hardware/src/bluetooth.rs
 msgid "Pair"
 msgstr "ペアリング"

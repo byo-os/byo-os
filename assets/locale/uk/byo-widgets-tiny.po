@@ -53,6 +53,7 @@ msgstr[2] "Повний місяць через {count} днів"
 msgid "No Photos"
 msgstr "Немає фото"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Таймер"

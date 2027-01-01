@@ -25,11 +25,15 @@ msgstr "Все приложения"
 msgid "Internet"
 msgstr "Интернет"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "Офис"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "Графика"
 
@@ -37,6 +41,7 @@ msgstr "Графика"
 msgid "Audio and Video"
 msgstr "Аудио и видео"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "Разработка"
@@ -49,15 +54,20 @@ msgstr "Игры"
 msgid "Education"
 msgstr "Образование"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "Утилиты"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "Закрепленные"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "Домашняя папка"
@@ -163,3 +173,9 @@ msgstr "Нет закрепленных приложений"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "Свернуть"
+
+#~ msgid "Graphics"
+#~ msgstr "Графика"
+
+#~ msgid "Pinned"
+#~ msgstr "Закрепленные"

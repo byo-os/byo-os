@@ -22,6 +22,7 @@ msgstr "公司"
 msgid "Department"
 msgstr "部门"
 
+#. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
 msgstr "职务"

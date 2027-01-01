@@ -316,6 +316,7 @@ impl Sampler {
         let cores = self.system.cpus();
         let speeds = cores.iter().map(|c| c.frequency());
         let mut facts = vec![(tr!("Available").to_owned(), self.system.available_memory())];
+        // Translators: How much memory nothing uses
         facts.push((tr!("Free").to_owned(), self.system.free_memory()));
         let facts = facts.into_iter();
         let facts = facts.map(|(label, size)| (label, describe_size(size as f64)));

@@ -4,6 +4,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. What a loudspeaker plays, as a source of sound to record
 #: apps/mixer/src/board.rs
 msgid "Monitor"
 msgstr ""
@@ -26,6 +27,7 @@ msgstr ""
 msgid "Mixer"
 msgstr ""
 
+#. Where people connect apps and devices with cables, as in an old telephone exchange
 #: apps/mixer/src/draw.rs
 #: apps/mixer/src/main.rs
 msgid "Switchboard"
@@ -72,10 +74,12 @@ msgstr ""
 msgid "Volume"
 msgstr ""
 
+#. For sound, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Output"
 msgstr ""
 
+#. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
 msgstr ""
@@ -114,16 +118,29 @@ msgid_plural "{count} streams"
 msgstr[0] ""
 msgstr[1] ""
 
+#. Where sound comes from: apps and microphones
 #: apps/mixer/src/draw.rs
 msgid "Sources"
 msgstr ""
 
+#. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
 msgstr ""
 
 #: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+msgctxt "sound"
 msgid "Mono"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
 msgstr ""
 
 #: apps/mixer/src/model.rs

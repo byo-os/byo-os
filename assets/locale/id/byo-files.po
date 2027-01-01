@@ -6,10 +6,12 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} kosong"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "hanya baca"
@@ -180,6 +182,7 @@ msgstr "Tambah ke Bar Samping"
 msgid "Move Item Here"
 msgstr "Pindahkan Item ke Sini"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Tumpukan"
@@ -244,6 +247,7 @@ msgid "Delete {count} item?"
 msgid_plural "Delete {count} items?"
 msgstr[0] "Hapus {count} item?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Manual"
@@ -353,6 +357,7 @@ msgstr "Hari ini pukul {time}"
 msgid "Yesterday at {time}"
 msgstr "Kemarin pukul {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -441,6 +446,7 @@ msgstr "Pencarian tidak tersedia. Layanan pencarian tidak berjalan."
 msgid "Untitled Folder"
 msgstr "Folder Tanpa Judul"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -623,12 +629,17 @@ msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} file"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Diubah"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Dibuat"
 
@@ -640,6 +651,9 @@ msgstr "Lokasi"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Asli"
 
@@ -735,10 +749,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Layanan pembuat arsip tidak berjalan"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Terkunci"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Dapat dijalankan"
 
@@ -827,10 +847,12 @@ msgstr "Lihat"
 msgid "Icons"
 msgstr "Ikon"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Pohon"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Kolom"
@@ -886,3 +908,18 @@ msgstr "tidak berisi file"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "Tidak dapat membuat “{name}”: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Diubah"
+
+#~ msgid "Created"
+#~ msgstr "Dibuat"
+
+#~ msgid "Original"
+#~ msgstr "Asli"
+
+#~ msgid "Locked"
+#~ msgstr "Terkunci"
+
+#~ msgid "Executable"
+#~ msgstr "Dapat dijalankan"

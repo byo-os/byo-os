@@ -1133,6 +1133,7 @@ impl App {
             let size = (offer.quota / GB).to_string();
             let alert = alert
                 .field(&size, tr!("Size in GB"))
+                // Translators: The verb, on a button
                 .button("change", tr!("Change"))
                 .cancel();
             self.question(Question::Quota(offer.id.clone()), alert);

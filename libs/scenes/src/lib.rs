@@ -8,6 +8,10 @@ macro_rules! tr_later {
     ($text:literal) => {
         $text
     };
+    // What it is, if the English word alone could be something else, as in `byo-kit`
+    ($context:literal, $text:literal) => {
+        concat!($context, "\u{4}", $text)
+    };
 }
 
 pub mod draw;

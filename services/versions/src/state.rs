@@ -1,6 +1,6 @@
 //! What is different from the last commit, and how that looks for a folder.
 
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
@@ -34,11 +34,13 @@ impl State {
     /// For people
     pub fn label(self) -> &'static str {
         match self {
+            // Translators: The state of a file that differs from the last version
             Self::Changed | Self::Modified => tr!("Modified"),
             Self::Untracked => tr!("Not tracked"),
+            // Translators: The state of a file
             Self::Renamed => tr!("Renamed"),
-            Self::Deleted => tr!("Deleted"),
-            Self::Added => tr!("Added"),
+            Self::Deleted => trc!("file", "Deleted"),
+            Self::Added => trc!("file", "Added"),
             Self::Conflict => tr!("Conflict"),
         }
     }

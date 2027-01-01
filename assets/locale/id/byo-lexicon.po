@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "Tersedia"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "Tidak ada hasil untuk “{text}”"
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "Diinstal"
 
@@ -69,3 +75,9 @@ msgstr "Filenya akan dihapus."
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "Tidak dapat menghapus “{name}”: {error}"
+
+#~ msgid "Available"
+#~ msgstr "Tersedia"
+
+#~ msgid "Installed"
+#~ msgstr "Diinstal"

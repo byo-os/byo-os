@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "磁盘"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "解锁…"
 msgid "Eject"
 msgstr "推出"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "急救"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "分区"
@@ -72,6 +75,7 @@ msgstr "卸载"
 msgid "Erase"
 msgstr "抹掉"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "此磁盘为空或格式未知。如需使用，请抹掉磁盘。"
 msgid "Free space"
 msgstr "可用空间"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "已使用"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "可用"
@@ -142,10 +148,15 @@ msgstr "机械硬盘"
 msgid "Not available"
 msgstr "不可用"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "已验证"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "即将发生故障"
@@ -232,6 +243,14 @@ msgstr "添加分区"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "抹掉“{name}”"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Windows 恢复分区"
 msgid "Boot Loader Partition"
 msgstr "引导加载程序分区"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -631,11 +651,13 @@ msgstr "名称不能以“-”或“%”开头。"
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "“{name}”正在使用中。使用者：{by, select, swap {系统（作为交换空间）} pool {ZFS 池} group {卷组} raid {RAID} btrfs {跨多个磁盘的 Btrfs 文件系统} other {另一台设备}}。"
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "内置"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
 msgstr "外置"
 
@@ -643,6 +665,7 @@ msgstr "外置"
 msgid "Disk Images"
 msgstr "磁盘镜像"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "虚拟"
@@ -964,7 +987,11 @@ msgstr "正在修复文件系统"
 msgid "Erasing"
 msgstr "正在抹掉"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "正在读取"
 
@@ -972,7 +999,11 @@ msgstr "正在读取"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "镜像大小为 {size}，大于“{name}”（{space}）。"
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "正在写入"
 
@@ -985,9 +1016,22 @@ msgid "Only {done} of {count} change was made."
 msgid_plural "Only {done} of {count} changes were made."
 msgstr[0] "仅完成了 {done}/{count} 项更改。"
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "正在打开"
+
+#~ msgid "Verified"
+#~ msgstr "已验证"
+
+#~ msgid "External"
+#~ msgstr "外置"
+
+#~ msgid "Reading"
+#~ msgstr "正在读取"
+
+#~ msgid "Writing"
+#~ msgstr "正在写入"
 
 #~ msgid "Format"
 #~ msgstr "格式"

@@ -39,10 +39,12 @@ msgstr "Повернути збережене"
 msgid "Not responding"
 msgstr "Не відповідає"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Активність"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Перевірити"
@@ -59,6 +61,7 @@ msgstr "З’єднання програм"
 msgid "App Rules"
 msgstr "Правила програм"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "Із system.toml"
 msgid "Profile “{name}”"
 msgstr "Профіль «{name}»"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "Виконується"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Не працює"
@@ -236,21 +240,25 @@ msgstr "Лише записано в журнал"
 msgid "Blocked"
 msgstr "Заблоковано"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Програма"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Дія"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Результат"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Показує, яке правило визначає дію. Неза�
 msgid "Shows which rule decides about an action."
 msgstr "Показує, яке правило визначає дію."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Одержувач"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Будь-який"
@@ -318,6 +333,12 @@ msgstr "Брандмауер"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Протокол робочого стола"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Надсилати події"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Подія"
 
@@ -642,6 +666,7 @@ msgstr "Читати події"
 msgid "Send requests"
 msgstr "Надсилати запити"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "Запит"
@@ -662,6 +687,7 @@ msgstr "Завершувати програми"
 msgid "Set environment variables"
 msgstr "Задавати змінні середовища"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Змінна"
@@ -772,6 +798,9 @@ msgstr "Визначено вашим правилом «{rule}»."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Жодне правило цього не охоплює."
+
+#~ msgid "Event"
+#~ msgstr "Подія"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "правило для «{app}»"

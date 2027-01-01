@@ -40,6 +40,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         trc_later!("menu", "View"),
         &[
             ("mixer", tr_later!("Mixer"), "Ctrl+1"),
+            // Translators: Where people connect apps and devices with cables, as in an old telephone exchange
             ("switchboard", tr_later!("Switchboard"), "Ctrl+2"),
             LINE,
             ("channels", tr_later!("Show Channels"), "Ctrl+Shift+E"),
@@ -296,7 +297,9 @@ fn meter(name: &str, page: &mut Page) {
 
 fn device_card(app: &App, is_output: bool) -> Part {
     let (name, title, sign) = match is_output {
+        // Translators: For sound, such as loudspeakers
         true => ("output", tr!("Output"), OUTPUT),
+        // Translators: For sound, such as a microphone
         false => ("input", tr!("Input"), INPUT),
     };
     let model = &app.model;
@@ -553,7 +556,9 @@ fn cards(app: &App) -> Vec<Part> {
     let board = &app.board;
     let target = app.pull.as_ref().and_then(|p| p.target);
     let titles = [
+        // Translators: Where sound comes from: apps and microphones
         ("left", tr!("Sources"), board::SIDE),
+        // Translators: Where sound goes, such as loudspeakers
         ("right", tr!("Destinations"), 0.0),
     ];
     let titles = titles.map(|(side, title, x)| {

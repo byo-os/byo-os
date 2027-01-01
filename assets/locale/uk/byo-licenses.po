@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: apps/licenses/src/catalog.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Код"
 
@@ -199,6 +202,7 @@ msgstr "Найбільші правовласники"
 msgid "< {percent}"
 msgstr "< {percent}"
 
+#. Title of the window with information about an app
 #: apps/licenses/src/draw.rs
 msgid "About"
 msgstr "Про програму"
@@ -264,6 +268,7 @@ msgstr "Використовується в"
 msgid "Public domain"
 msgstr "Суспільне надбання"
 
+#. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
 msgstr "Дозвільні"
@@ -295,3 +300,6 @@ msgstr "Твори, до яких це входить, мають залишат
 #: apps/licenses/src/spdx.rs
 msgid "Unknown or custom terms"
 msgstr "Невідомі або власні умови"
+
+#~ msgid "Code"
+#~ msgstr "Код"

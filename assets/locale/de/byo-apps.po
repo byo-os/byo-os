@@ -18,14 +18,17 @@ msgstr "Der Dienst „{name}“ läuft nicht mehr."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Ein Teil der Desktop-Umgebung wurde unerwartet beendet"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Melden …"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "„{name}“ wurde unerwartet beendet"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Erneut öffnen"

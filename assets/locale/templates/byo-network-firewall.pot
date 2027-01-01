@@ -29,10 +29,12 @@ msgstr ""
 msgid "Allow “{name}” to connect to {to}?"
 msgstr ""
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr ""
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr ""

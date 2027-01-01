@@ -11,6 +11,7 @@ msgstr ""
 msgid "Beginner"
 msgstr "初級"
 
+#. How difficult a game is, between Beginner and Expert
 #: apps/minefield/src/board.rs
 #: apps/minefield/src/draw.rs
 msgid "Intermediate"
@@ -48,6 +49,9 @@ msgid "Minefield"
 msgstr "踩地雷"
 
 #: apps/minefield/src/draw.rs
+#, fuzzy
+#| msgid "Level"
+msgctxt "game"
 msgid "Level"
 msgstr "電量"
 
@@ -81,6 +85,7 @@ msgstr "高度"
 msgid "Width"
 msgstr "寬度"
 
+#. How many mines there are in the game
 #: apps/minefield/src/draw.rs
 msgid "Mines"
 msgstr "地雷"
@@ -121,3 +126,6 @@ msgstr "問號"
 #: apps/minefield/src/settings.rs
 msgid "For cells you aren’t sure about"
 msgstr "用於你不確定的格子"
+
+#~ msgid "Level"
+#~ msgstr "電量"

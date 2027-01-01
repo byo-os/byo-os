@@ -59,6 +59,7 @@ msgstr "Hata bulunamadı"
 msgid "The answer is empty"
 msgstr "Yanıt boş"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "Yazımı Düzelt"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "Özetle"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Çevir"
 
@@ -203,3 +207,6 @@ msgstr "Metni Gönder"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "{name} Uygulamasını Bu Bilgisayarda Kullan"
+
+#~ msgid "Translate"
+#~ msgstr "Çevir"

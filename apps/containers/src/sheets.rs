@@ -242,6 +242,7 @@ fn pull(problem: &str) -> Alert {
     Alert::new(tr!("Pull an image"))
         .text(problem)
         .field("", "nginx:latest")
+        // Translators: The verb: downloads an image for containers
         .button("yes", tr!("Pull"))
         .cancel()
         .parent("w")
@@ -431,6 +432,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
                 });
             });
             rows::card("run-more", "", page, |page| {
+                // Translators: Network ports
                 rows::row("run-ports", tr!("Ports"), "", page, |page| {
                     one("ports", &form.ports, "8080:80", page);
                 });
@@ -444,6 +446,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
                 });
                 rows::row(
                     "run-volumes",
+                    // Translators: Storage of containers, not loudness
                     tr!("Volumes"),
                     tr!("One per line"),
                     page,
@@ -451,6 +454,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
                         several("volumes", &form.volumes, "data:/data", page);
                     },
                 );
+                // Translators: The environment variables of a container
                 let label = tr!("Environment");
                 rows::row("run-variables", label, tr!("One per line"), page, |page| {
                     several("variables", &form.variables, "NAME=value", page);
@@ -466,6 +470,7 @@ pub fn run(run: &Run, can_restart: bool) -> Vec<Part> {
                     |page| {
                         let options = [
                             ("no", tr!("Never")),
+                            // Translators: When a container starts again
                             ("on-failure", tr!("On failure")),
                             ("unless-stopped", tr!("Unless stopped")),
                             ("always", tr!("Always")),

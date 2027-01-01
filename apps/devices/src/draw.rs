@@ -29,13 +29,16 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         trc_later!("menu", "Device"),
         &[
+            // Translators: The verb: shows the files of another device
             ("files", tr_later!("Open Files"), "Ctrl+Shift+F"),
             ("terminal", tr_later!("Open Terminal"), ""),
+            // Translators: The verb: shows the apps of another device
             ("apps", tr_later!("Open Apps"), ""),
             ("desktop", tr_later!("Show Screen"), ""),
             ("input", tr_later!("Use as Trackpad and Keyboard"), ""),
             ("send", tr_later!("Send…"), "Ctrl+Shift+S"),
             LINE,
+            // Translators: Makes the other device play a sound so that it can be found
             ("ring", tr_later!("Ring"), ""),
             ("lost", tr_later!("Lost Device…"), ""),
             LINE,
@@ -203,8 +206,10 @@ fn rows(pages: &Pages) -> Vec<Row> {
     let own = own.map(|d| {
         let mut row = entry(Place::Device(d.id.clone()), &d.name, words::icon(&d.kind));
         if d.is_unconfirmed {
+            // Translators: The state of a device
             (row.icon, row.detail) = (WARNING, tr!("Not confirmed").to_owned());
         } else if !d.lost.is_empty() {
+            // Translators: The state of a device that its owner can’t find
             row.detail = tr!("Lost").to_owned();
         }
         row

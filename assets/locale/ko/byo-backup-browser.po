@@ -48,6 +48,7 @@ msgstr "기록"
 msgid "Show Files"
 msgstr "파일 보기"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "이전"
@@ -131,6 +132,7 @@ msgstr "이전 상태의 파일을 보고 복원하세요."
 msgid "Earlier versions"
 msgstr "이전 버전"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "아직 없음"
@@ -259,6 +261,7 @@ msgstr "디스크"
 msgid "{free} of {total} available"
 msgstr "{total} 중 {free} 사용 가능"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr "QR 코드"
 msgid "Backup Key"
 msgstr "백업 키"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "대상"
@@ -481,6 +485,13 @@ msgstr "이 컴퓨터"
 msgid "{name} ({size} available)"
 msgstr "{name}({size} 사용 가능)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "제공"
@@ -670,6 +681,7 @@ msgstr "‘{name}’의 크기 변경"
 msgid "Size in GB"
 msgstr "크기(GB)"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "변경"
@@ -771,6 +783,7 @@ msgstr "비용이 발생할 수 있는 네트워크 사용"
 msgid "Upload speed"
 msgstr "업로드 속도"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "무제한"

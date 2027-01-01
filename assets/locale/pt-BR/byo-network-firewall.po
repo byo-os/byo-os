@@ -31,10 +31,12 @@ msgstr "Permitir que um programa desconhecido se conecte a {to}?"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "Permitir que “{name}” se conecte a {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Uma vez"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Até reiniciar"

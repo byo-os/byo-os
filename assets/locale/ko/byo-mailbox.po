@@ -58,6 +58,7 @@ msgstr "보내기 취소"
 msgid "The message couldn’t be sent"
 msgstr "메시지를 보낼 수 없습니다"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "첨부"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "전달"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "읽음"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "깃발 표시됨"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "요약"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "보관"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "정크"
 
@@ -175,6 +180,7 @@ msgstr "전체 화면"
 msgid "Folders"
 msgstr "폴더"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "깃발 표시"
@@ -194,6 +200,10 @@ msgstr "모든 받은 편지함"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "받은 편지함"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "깃발 표시됨"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "안전하지 않음"
 msgid "Review…"
 msgstr "검토…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "잠김"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "잠금 해제"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "받는 사람: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "읽지 않음"
 
@@ -402,6 +422,7 @@ msgstr "글머리 기호 목록"
 msgid "Numbered List"
 msgstr "번호 매기기 목록"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "인용"
@@ -434,10 +455,12 @@ msgstr "텍스트 스타일"
 msgid "Lists"
 msgstr "목록"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "삽입"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "받는 사람"
@@ -450,6 +473,7 @@ msgstr "참조"
 msgid "Bcc"
 msgstr "숨은 참조"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "제목"
@@ -458,6 +482,7 @@ msgstr "제목"
 msgid "Cc, Bcc"
 msgstr "참조, 숨은 참조"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "보낸 사람"
@@ -609,6 +634,7 @@ msgstr "10초"
 msgid "30 seconds"
 msgstr "30초"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "묻기"
@@ -625,6 +651,7 @@ msgstr "새 메일을 알리지 않는 서버용"
 msgid "Notifications for new mail"
 msgstr "새 메일 알림"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "읽는 중"
@@ -641,6 +668,7 @@ msgstr "원격 이미지 로드"
 msgid "Senders can tell when you read their messages"
 msgstr "보낸 사람이 메시지를 읽은 시간을 알 수 있습니다"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "작성"
@@ -657,6 +685,7 @@ msgstr "없음(이 컴퓨터에서만)"
 msgid "Account"
 msgstr "계정"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "변경 안 됨"
@@ -757,7 +786,11 @@ msgstr "이 컴퓨터에서 {server} 서버의 인증서를 신뢰하지 않습�
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "이전에 다른 인증서를 신뢰했습니다. 인증서가 교체되었다는 사실을 알고 있는 경우가 아니면 계속하지 마세요."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "서명"
 
@@ -772,3 +805,12 @@ msgstr "아직 서버에 전송되지 않은 변경 사항을 포함하여 {addr
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "저장된 암호도 삭제"
+
+#~ msgid "Junk"
+#~ msgstr "정크"
+
+#~ msgid "Unread"
+#~ msgstr "읽지 않음"
+
+#~ msgid "Signature"
+#~ msgstr "서명"

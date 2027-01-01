@@ -378,6 +378,7 @@ impl System {
                                         );
                                         page.text(
                                             &format!("disk-{i}-free"),
+                                            // Translators: Free space on a disk, such as “20 GB free”
                                             &tr!("{size} free", size = formats::bytes(free)),
                                             "text-xs text-fg-muted",
                                         );

@@ -76,13 +76,23 @@ msgstr "Retardateur"
 msgid "Camera"
 msgstr "Caméra"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "Flash"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "Retardateur"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "Connectez une caméra pour prendre des photos et des vidéos."
 msgid "No Camera Found"
 msgstr "Aucune caméra trouvée"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "Enregistrer"
@@ -124,6 +135,7 @@ msgstr "Annuler le retardateur"
 msgid "Stop Recording"
 msgstr "Arrêter l’enregistrement"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "Filmer une vidéo"
@@ -212,3 +224,6 @@ msgstr "Le son n’est plus enregistré. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "La vidéo est enregistrée sans son. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Retardateur"

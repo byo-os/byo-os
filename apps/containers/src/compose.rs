@@ -53,6 +53,7 @@ impl Up {
         }
         let file = Path::new(self.files.first().map_or("", String::as_str));
         let folder = file.parent().and_then(Path::file_name);
+        // Translators: Docker Compose, which isn’t translated
         folder.map_or(tr!("Compose").into(), |f| f.to_string_lossy().into_owned())
     }
 

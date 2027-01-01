@@ -31,10 +31,12 @@ msgstr "要允許未知的程式連接 {to} 嗎？"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "要允許「{name}」連接 {to} 嗎？"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "一次"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "直到重新啟動"

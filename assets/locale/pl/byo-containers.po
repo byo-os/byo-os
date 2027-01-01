@@ -43,11 +43,13 @@ msgstr "Silnik nie działa."
 msgid "You don’t have permission to use the engine."
 msgstr "Nie masz uprawnień do używania silnika."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "Zatrzymano"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "Obrazy"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "Dzienniki"
 msgid "Terminal"
 msgstr "Terminal"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "Niedostępny"
 msgid "Not supported"
 msgstr "Nieobsługiwane"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "Silniki"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "Silnik"
 msgid "Run Image"
 msgstr "Uruchom obraz"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "Utworzono"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Używane przez"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "Stan"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "Procesor"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "Sterownik"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Podsieć"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "Obraz"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "Przewiń na dół"
 msgid "The container isn’t running."
 msgstr "Kontener nie działa."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "Chyba że został zatrzymany"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "Folder roboczy"
 msgid "User"
 msgstr "Użytkownik"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "Uruchomiono"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "Zakończono"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "Ponowne uruchomienie"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "Uruchomiono ponownie"
 
@@ -452,6 +475,7 @@ msgstr[0] "{count} procesor"
 msgstr[1] "{count} procesory"
 msgstr[2] "{count} procesorów"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "Uprzywilejowany"
@@ -472,6 +496,7 @@ msgstr "Tylko dla innych kontenerów"
 msgid "Only on this computer"
 msgstr "Tylko na tym komputerze"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "Zamontowane"
@@ -494,9 +519,11 @@ msgid "{source}, read-only"
 msgstr "{source}, tylko do odczytu"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
-msgstr "Puste"
+msgstr "Pusty"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -678,15 +705,18 @@ msgstr "Ten silnik nie otwiera plików Compose."
 msgid "Couldn’t open the browser: {error}"
 msgstr "Nie udało się otworzyć przeglądarki: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "Nieprawidłowy stan"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "Uruchamianie"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "Ponowne uruchamianie"
@@ -806,6 +836,7 @@ msgstr "To nie jest prawidłowa nazwa obrazu."
 msgid "Pull an image"
 msgstr "Pobierz obraz"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "Pobierz"
@@ -896,6 +927,7 @@ msgstr "Z obrazu"
 msgid "Allow connections from other devices"
 msgstr "Pozwalaj na połączenia z innych urządzeń"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "Po jednym w wierszu"
@@ -934,6 +966,15 @@ msgstr "Naciśnij Enter, aby rozpocząć nową sesję."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Nieznany błąd"
+
+#~ msgid "Ended"
+#~ msgstr "Zakończono"
+
+#~ msgid "Restarted"
+#~ msgstr "Uruchomiono ponownie"
+
+#~ msgid "Empty"
+#~ msgstr "Puste"
 
 #~ msgid "Images"
 #~ msgstr "Obrazy"

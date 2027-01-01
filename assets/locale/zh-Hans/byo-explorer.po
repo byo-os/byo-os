@@ -42,10 +42,12 @@ msgstr "将项目移到此处"
 msgid "Icons"
 msgstr "图标"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "树状"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "分栏"
@@ -58,6 +60,7 @@ msgstr "增大图标"
 msgid "Decrease Icon Size"
 msgstr "缩小图标"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "叠放"
@@ -71,6 +74,7 @@ msgstr "显示隐藏文件"
 msgid "Up"
 msgstr "上一级"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "个人文件夹"
@@ -132,6 +136,7 @@ msgstr "无法打开文件"
 msgid "{path} or {other}"
 msgstr "{path} 或 {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "前往"

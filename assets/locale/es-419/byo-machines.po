@@ -251,6 +251,7 @@ msgstr "Iniciar desde la imagen de CD o DVD"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Las instantáneas contienen el disco, pero no lo que está abierto en la memoria."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Instantáneas"
@@ -267,7 +268,11 @@ msgstr "El puerto de esta computadora y después el de la máquina. Solo puede u
 msgid "Forwarded ports"
 msgstr "Puertos redirigidos"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Uso compartido"
 
@@ -564,6 +569,7 @@ msgstr "No se puede abrir"
 msgid "Shutting down…"
 msgstr "Apagando…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "En ejecución"
@@ -622,6 +628,7 @@ msgstr "No se pudo crear la máquina: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” no es una imagen de CD, DVD ni disco."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Instantánea"
@@ -682,6 +689,7 @@ msgstr "Carpeta predeterminada para las máquinas nuevas"
 msgid "Closing the window with running machines"
 msgstr "Al cerrar la ventana con máquinas en ejecución"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Solicitar"
@@ -702,6 +710,7 @@ msgstr "Enviar ⌘ a las máquinas como"
 msgid "Command or Windows key"
 msgstr "Tecla Comando o Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "No tienes permiso para usar KVM. Agrega tu cuenta al grupo “kvm” y v
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM no está disponible. Puede que la virtualización por hardware esté desactivada en la configuración del firmware de esta computadora."
+
+#~ msgid "Sharing"
+#~ msgstr "Uso compartido"
 
 #~ msgid "Image"
 #~ msgstr "Imagen"

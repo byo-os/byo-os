@@ -251,6 +251,7 @@ msgstr "Optik disk kalıbından başlat"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Anlık görüntüler diski içerir, bellekte açık olanları içermez."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Anlık Görüntüler"
@@ -267,7 +268,11 @@ msgstr "Önce bu bilgisayardaki port, sonra makinedeki port. Bunları yalnızca 
 msgid "Forwarded ports"
 msgstr "Yönlendirilen portlar"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Paylaşım"
 
@@ -564,6 +569,7 @@ msgstr "Açılamıyor"
 msgid "Shutting down…"
 msgstr "Kapatılıyor…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Çalışıyor"
@@ -622,6 +628,7 @@ msgstr "Makine oluşturulamadı: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” bir optik disk veya disk kalıbı değil."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Anlık Görüntü"
@@ -682,6 +689,7 @@ msgstr "Yeni makineler için varsayılan klasör"
 msgid "Closing the window with running machines"
 msgstr "Makineler çalışırken pencereyi kapatma"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Sor"
@@ -702,6 +710,7 @@ msgstr "⌘ tuşunun makinelerdeki karşılığı"
 msgid "Command or Windows key"
 msgstr "Command veya Windows tuşu"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "KVM’yi kullanma izniniz yok. Hesabınızı “kvm” grubuna ekleyin, 
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM kullanılamıyor. Donanımsal sanallaştırma bu bilgisayarın ürün yazılımı ayarlarında kapalı olabilir."
+
+#~ msgid "Sharing"
+#~ msgstr "Paylaşım"
 
 #~ msgid "Image"
 #~ msgstr "Görüntü"

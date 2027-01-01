@@ -15,6 +15,7 @@ msgstr "מכחול"
 msgid "Calligraphy Pen"
 msgstr "עט קליגרפיה"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "טוש"
@@ -45,6 +46,7 @@ msgstr "חיתוך לפי הבחירה"
 msgid "Move everything"
 msgstr "הזזת הכול"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "אטום"
@@ -53,6 +55,7 @@ msgstr "אטום"
 msgid "Leave out Color 2"
 msgstr "השמטת צבע 2"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "שקוף"
@@ -141,6 +144,7 @@ msgstr "גודל הקנבס"
 msgid "Resize Image"
 msgstr "שינוי גודל התמונה"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "שינוי"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "לא ניתן היה לפתוח את הקובץ"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "גבוהה"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "מרבית"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "ציור"
@@ -358,6 +372,7 @@ msgstr "הצגת רשת הפיקסלים"
 msgid "At 600% and above"
 msgstr "ב-600% ומעלה"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "שמירה"
@@ -366,6 +381,7 @@ msgstr "שמירה"
 msgid "JPEG quality"
 msgstr "איכות JPEG"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "קו מתאר"
@@ -374,6 +390,7 @@ msgstr "קו מתאר"
 msgid "Filled with Outline"
 msgstr "מלא עם קו מתאר"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "מלא"
@@ -390,6 +407,7 @@ msgstr "בחירה מלבנית"
 msgid "Eraser"
 msgstr "מחק"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "מילוי"
@@ -438,10 +456,20 @@ msgstr "אליפסה"
 msgid "Rounded Rectangle"
 msgstr "מלבן מעוגל"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "מדויק"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "דומים"
+
+#~ msgid "High"
+#~ msgstr "גבוהה"
+
+#~ msgid "Similar"
+#~ msgstr "דומים"

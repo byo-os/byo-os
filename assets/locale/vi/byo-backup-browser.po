@@ -48,6 +48,7 @@ msgstr "Lịch sử"
 msgid "Show Files"
 msgstr "Hiển thị tệp"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Trước đó"
@@ -131,6 +132,7 @@ msgstr "Xem các tệp của bạn như trước đây và khôi phục chúng."
 msgid "Earlier versions"
 msgstr "Các phiên bản trước"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Chưa có"
@@ -259,6 +261,7 @@ msgstr "Đĩa"
 msgid "{free} of {total} available"
 msgstr "Còn trống {free}/{total}"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr "Mã QR"
 msgid "Backup Key"
 msgstr "Khóa sao lưu"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "Cho"
@@ -481,6 +485,13 @@ msgstr "Máy tính này"
 msgid "{name} ({size} available)"
 msgstr "{name} (còn trống {size})"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Cung cấp"
@@ -670,6 +681,7 @@ msgstr "Thay đổi kích cỡ cho “{name}”"
 msgid "Size in GB"
 msgstr "Kích cỡ theo GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Thay đổi"
@@ -771,6 +783,7 @@ msgstr "Dùng mạng có thể tính phí"
 msgid "Upload speed"
 msgstr "Tốc độ tải lên"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Không giới hạn"

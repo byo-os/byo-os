@@ -22,6 +22,7 @@ const DELAYS: Control = Control::Select(&[
 
 const PICTURES: Control = Control::Select(&[
     ("always", tr_later!("Always")),
+    // Translators: An option in the settings: ask each time
     ("ask", tr_later!("Ask")),
     ("never", tr_later!("Never")),
 ]);
@@ -47,6 +48,7 @@ pub static CARDS: [Card; 3] = [
         ],
     },
     Card {
+        // Translators: A heading above settings for reading mail
         title: tr_later!("Reading"),
         settings: &[
             setting(
@@ -66,6 +68,7 @@ pub static CARDS: [Card; 3] = [
         ],
     },
     Card {
+        // Translators: Settings for writing messages
         title: tr_later!("Composing"),
         settings: &[setting(
             "send-delay",

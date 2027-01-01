@@ -25,11 +25,15 @@ msgstr "所有应用"
 msgid "Internet"
 msgstr "互联网"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "办公"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "图形"
 
@@ -37,6 +41,7 @@ msgstr "图形"
 msgid "Audio and Video"
 msgstr "音频与视频"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "开发"
@@ -49,15 +54,20 @@ msgstr "游戏"
 msgid "Education"
 msgstr "教育"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "实用工具"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "已固定"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "个人文件夹"
@@ -163,3 +173,9 @@ msgstr "没有固定的应用"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "最小化"
+
+#~ msgid "Graphics"
+#~ msgstr "图形"
+
+#~ msgid "Pinned"
+#~ msgstr "已固定"

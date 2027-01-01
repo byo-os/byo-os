@@ -28,6 +28,7 @@ msgstr ""
 msgid "Communication"
 msgstr ""
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr ""
@@ -67,6 +68,13 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr ""
@@ -91,6 +99,7 @@ msgstr ""
 msgid "Interface Elements"
 msgstr ""
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr ""
@@ -201,7 +210,9 @@ msgstr ""
 msgid "Common sizes"
 msgstr ""
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+msgctxt "icon"
 msgid "Usage"
 msgstr ""
 
@@ -214,6 +225,7 @@ msgid "Equivalent icons"
 msgstr ""
 
 #: apps/icon-browser/src/draw.rs
+msgctxt "noun"
 msgid "Export"
 msgstr ""
 

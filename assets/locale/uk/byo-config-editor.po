@@ -18,6 +18,7 @@ msgstr "Назви не можуть містити розривів рядка"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "Назви можуть містити лише a–z, 0–9, -, _ і ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "Текст…"
@@ -38,6 +39,7 @@ msgstr "Дата…"
 msgid "List…"
 msgstr "Список…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "Таблиця…"
@@ -95,6 +97,7 @@ msgstr "Приклад: appearance.accent"
 msgid "Undo and Redo"
 msgstr "Відмінити та повторити"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -127,6 +130,7 @@ msgstr "Немає змінених параметрів"
 msgid "No keys"
 msgstr "Немає ключів"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "Дані"
@@ -308,6 +312,7 @@ msgstr "Клавіатурні скорочення"
 msgid "Menu with all apps"
 msgstr "Меню з усіма програмами"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "Замкнений екран"
@@ -360,6 +365,7 @@ msgstr "Фото"
 msgid "Videos and music"
 msgstr "Відео та музика"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "Читання"
@@ -384,6 +390,7 @@ msgstr "Заставка і сон"
 msgid "File search"
 msgstr "Пошук файлів"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "Поширення"
@@ -2284,10 +2291,12 @@ msgstr "Імпорт параметрів"
 msgid "The settings couldn’t be exported"
 msgstr "Не вдалося експортувати параметри"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "Імпортувати"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2417,6 +2426,7 @@ msgstr[2] "{count} доменів"
 msgid "Text"
 msgstr "Текст"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "Число"
@@ -2425,6 +2435,7 @@ msgstr "Число"
 msgid "Boolean"
 msgstr "Логічне значення"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "Таблиця"

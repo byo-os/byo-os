@@ -42,6 +42,7 @@ msgstr "They can change settings, install apps and restart this device, also whe
 msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
 msgstr "Accept only if you know who this is. They can then see when you’re online, write to you and ask to send you files."
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "Organiser"

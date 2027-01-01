@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "Energiebesparing"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Gebalanceerd"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "Prestaties"
 
@@ -121,14 +125,17 @@ msgstr "Menu’s van {app}"
 msgid "Dark Mode"
 msgstr "Donkere modus"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "Stil"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "Roteer"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "Liggend"
@@ -137,10 +144,12 @@ msgstr "Liggend"
 msgid "Screenshot"
 msgstr "Schermafbeelding"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "Neem op"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "Stop geforceerd…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Vergrendel scherm"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app} (reageert niet)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done} van {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} van {total} {unit}"
 msgid "paused"
 msgstr "gepauzeerd"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "wacht"
@@ -255,6 +273,7 @@ msgstr "Open Taakbeheer"
 msgid "Now Playing"
 msgstr "Speelt nu"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "Taken"
@@ -263,6 +282,7 @@ msgstr "Taken"
 msgid "Workspaces"
 msgstr "Werkruimten"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "Vensters"
@@ -319,3 +339,12 @@ msgstr "Nieuwe werkruimte"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Schermvullende weergave"
+
+#~ msgid "Balanced"
+#~ msgstr "Gebalanceerd"
+
+#~ msgid "Performance"
+#~ msgstr "Prestaties"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Vergrendel scherm"

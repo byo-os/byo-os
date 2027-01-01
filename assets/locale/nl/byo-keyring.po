@@ -30,6 +30,7 @@ msgstr "Importeer wachtwoorden…"
 msgid "Change Vault Password…"
 msgstr "Wijzig kluiswachtwoord…"
 
+#. The verb, such as on a button
 #: apps/keyring/src/draw.rs
 msgid "Lock"
 msgstr "Vergrendel"
@@ -130,6 +131,7 @@ msgstr "Je kunt het 30 seconden lang plakken."
 msgid "Changed on {time}"
 msgstr "Gewijzigd op {time}"
 
+#. A one-time code to sign in
 #: apps/keyring/src/draw.rs
 msgid "Code"
 msgstr "Code"
@@ -143,6 +145,7 @@ msgstr "{count} s"
 msgid "Edit Password"
 msgstr "Wijzig wachtwoord"
 
+#. The button that makes a random password
 #: apps/keyring/src/draw.rs
 msgid "Generate"
 msgstr "Genereer"
@@ -175,10 +178,12 @@ msgstr "Wordt met de QR-code door de website getoond"
 msgid "Group"
 msgstr "Groep"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Secret"
 msgstr "Geheim"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Value"
 msgstr "Waarde"

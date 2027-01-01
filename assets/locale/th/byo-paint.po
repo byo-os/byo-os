@@ -15,6 +15,7 @@ msgstr "แปรง"
 msgid "Calligraphy Pen"
 msgstr "ปากกาอักษรวิจิตร"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "มาร์กเกอร์"
@@ -45,6 +46,7 @@ msgstr "ครอบตัดตามส่วนที่เลือก"
 msgid "Move everything"
 msgstr "ย้ายทุกอย่าง"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "ทึบแสง"
@@ -53,6 +55,7 @@ msgstr "ทึบแสง"
 msgid "Leave out Color 2"
 msgstr "ไม่รวมสี 2"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "โปร่งใส"
@@ -141,6 +144,7 @@ msgstr "ขนาดผืนผ้าใบ"
 msgid "Resize Image"
 msgstr "ปรับขนาดรูปภาพ"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "เปลี่ยน"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "เปิดไฟล์ไม่ได้"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "สูง"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "สูงสุด"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "การวาด"
@@ -358,6 +372,7 @@ msgstr "แสดงเส้นตารางพิกเซล"
 msgid "At 600% and above"
 msgstr "ที่ 600% ขึ้นไป"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "การบันทึก"
@@ -366,6 +381,7 @@ msgstr "การบันทึก"
 msgid "JPEG quality"
 msgstr "คุณภาพ JPEG"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "เส้นขอบ"
@@ -374,6 +390,7 @@ msgstr "เส้นขอบ"
 msgid "Filled with Outline"
 msgstr "เติมสีพร้อมเส้นขอบ"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "เติมสี"
@@ -390,6 +407,7 @@ msgstr "เลือกแบบสี่เหลี่ยม"
 msgid "Eraser"
 msgstr "ยางลบ"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "เติมสี"
@@ -438,10 +456,20 @@ msgstr "วงรี"
 msgid "Rounded Rectangle"
 msgstr "สี่เหลี่ยมมุมมน"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "แม่นยำ"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "คล้ายกัน"
+
+#~ msgid "High"
+#~ msgstr "สูง"
+
+#~ msgid "Similar"
+#~ msgstr "คล้ายกัน"

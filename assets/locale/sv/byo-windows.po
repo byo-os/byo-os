@@ -20,6 +20,7 @@ msgstr "Zooma"
 msgid "Full Screen"
 msgstr "Helskärm"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "Maximerat"
@@ -64,6 +65,7 @@ msgstr "Menyrad"
 msgid "Edited"
 msgstr "Redigerat"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "Fjärrskärm"

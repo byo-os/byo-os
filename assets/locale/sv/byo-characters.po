@@ -26,6 +26,7 @@ msgstr "Mat och dryck"
 msgid "Travel and Places"
 msgstr "Resor och platser"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "Aktiviteter"
@@ -38,6 +39,7 @@ msgstr "Föremål"
 msgid "Symbols and Signs"
 msgstr "Symboler och skyltar"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "Flaggor"
@@ -52,6 +54,9 @@ msgstr "Matematik"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "Valuta"
 
@@ -76,6 +81,7 @@ msgstr "Former"
 msgid "Stars and Ornaments"
 msgstr "Stjärnor och ornament"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "Tekniska"
@@ -128,6 +134,7 @@ msgstr "Surrogat (UTF-16)"
 msgid "Noncharacter"
 msgstr "Icke-tecken"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "Ej tilldelat"
@@ -148,6 +155,7 @@ msgstr "Titelversal"
 msgid "Modifier letter"
 msgstr "Modifierande bokstav"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "Bokstav"
@@ -180,6 +188,7 @@ msgstr "Annat tal"
 msgid "Connector punctuation"
 msgstr "Förbindande skiljetecken"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "Streck"
@@ -212,7 +221,11 @@ msgstr "Modifierande symbol"
 msgid "Symbol"
 msgstr "Symbol"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "Mellanslag"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "Gul"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "Mellanljus"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "Mellanmörk"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "Hudton"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "Visa i block"
+
+#~ msgid "Currency"
+#~ msgstr "Valuta"
+
+#~ msgid "Space"
+#~ msgstr "Mellanslag"

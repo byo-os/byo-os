@@ -30,10 +30,12 @@ msgstr "הקלטת האזור הנבחר"
 msgid "Manage Components…"
 msgstr "ניהול הרכיבים…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "הקלטה"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "צילום"
@@ -54,7 +56,11 @@ msgstr "לוח העריכה"
 msgid "Other Folder…"
 msgstr "תיקייה אחרת…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "טיימר"
 
@@ -297,3 +303,6 @@ msgstr "השמע לא זמין כי PipeWire אינו פועל"
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire לא הצליח להתחיל להקליט: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "טיימר"

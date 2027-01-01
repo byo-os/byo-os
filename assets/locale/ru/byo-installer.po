@@ -16,6 +16,7 @@ msgstr "Внешний диск"
 msgid "Disk"
 msgstr "Диск"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "Используется"

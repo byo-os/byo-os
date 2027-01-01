@@ -30,10 +30,12 @@ msgstr "تسجيل الجزء المحدد"
 msgid "Manage Components…"
 msgstr "إدارة المكونات…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "تسجيل"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "التقاط"
@@ -54,7 +56,11 @@ msgstr "الحافظة"
 msgid "Other Folder…"
 msgstr "مجلد آخر…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "المؤقت"
 
@@ -297,3 +303,6 @@ msgstr "الصوت غير متوفر لأن PipeWire لا يعمل"
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "تعذر على PipeWire بدء التسجيل: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "المؤقت"

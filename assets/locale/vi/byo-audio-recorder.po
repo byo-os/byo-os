@@ -10,6 +10,7 @@ msgstr ""
 msgid "New Recording"
 msgstr "Bản ghi mới"
 
+#. Cuts off the beginning and end of a recording
 #: apps/audio-recorder/src/draw.rs
 msgid "Trim"
 msgstr "Cắt ngắn"
@@ -44,6 +45,7 @@ msgstr "Máy ghi âm"
 msgid "Export"
 msgstr "Xuất"
 
+#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
 msgid "Record"
 msgstr "Ghi"
@@ -85,7 +87,11 @@ msgstr "Đang lưu…"
 msgid "Waiting for the microphone…"
 msgstr "Đang chờ micrô…"
 
+#. A recording is being made
 #: apps/audio-recorder/src/draw.rs
+#, fuzzy
+#| msgid "Recording"
+msgctxt "state"
 msgid "Recording"
 msgstr "Đang ghi"
 
@@ -173,6 +179,7 @@ msgstr "Không thể cắt ngắn bản ghi: {error}"
 msgid "Exporting “{name}”"
 msgstr "Đang xuất “{name}”"
 
+#. The quality for recordings of people who talk, next to “Music”
 #: apps/audio-recorder/src/settings.rs
 msgid "Speech"
 msgstr "Giọng nói"
@@ -232,3 +239,6 @@ msgstr "không được ghi bằng ứng dụng này"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "sẽ không còn lại gì"
+
+#~ msgid "Recording"
+#~ msgstr "Đang ghi"

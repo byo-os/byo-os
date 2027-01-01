@@ -22,6 +22,7 @@ msgstr "घड़ी"
 msgid "The time and the day, which wander around slowly."
 msgstr "समय और दिन, जो धीरे-धीरे टहलते रहते हैं।"
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "संदेश"
@@ -42,6 +43,7 @@ msgstr "सीधा कोने में"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "हमारा लोगो एक किनारे से दूसरे किनारे तक जाता है। क्या वह कोने से टकराएगा?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "ध्रुवीय ज्योति"
@@ -58,6 +60,7 @@ msgstr "बहाव"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "हज़ारों मुलायम रेखाएँ, जो ऐसी हवा के साथ मुड़ती हैं जिसे कोई महसूस नहीं करता।"
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "नमस्ते"
@@ -90,6 +93,7 @@ msgstr "शहर की रात"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "खिड़कियों के पीछे बत्तियाँ जलती-बुझती हैं, और कभी-कभी कोई तारा टूटता है।"
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "साबुन के बुलबुले"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "आपके वॉलपेपर के सामने बुलबुले तैरते हैं।"
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "रोशनी का बवंडर"
@@ -171,6 +176,7 @@ msgstr "अक्षरों की बारिश"
 msgid "Green characters fall. You know the movie."
 msgstr "हरे अक्षर गिरते हैं। फ़िल्म तो आप जानते ही हैं।"
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "जीवन"
@@ -195,6 +201,7 @@ msgstr "आतिशबाज़ी"
 msgid "Above a lake, without the noise."
 msgstr "झील के ऊपर, बिना शोर के।"
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "आप जीत गए"
@@ -203,6 +210,7 @@ msgstr "आप जीत गए"
 msgid "The best part of a card game, without having to play it."
 msgstr "ताश के खेल का सबसे अच्छा हिस्सा, बिना खेले ही।"
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "नलसाज़ी"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "आपके वॉलपेपर को कुछ ज़्यादा ही गर्मी लग रही है।"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "साधारण"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "क्लासिक"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "शांत"
 
@@ -348,6 +363,7 @@ msgstr "काँच के अक्षर"
 msgid "Terminal Prompt"
 msgstr "टर्मिनल प्रॉम्प्ट"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "खिलना"
@@ -356,6 +372,7 @@ msgstr "खिलना"
 msgid "Bloom, Rose"
 msgstr "खिलना, गुलाबी"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "लहर"
@@ -416,6 +433,7 @@ msgstr "ऐक्वा, ग्रेफ़ाइट"
 msgid "Afterglow"
 msgstr "साँझ की लाली"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "चमकीली परत"
@@ -592,6 +610,7 @@ msgstr "रूट बुनावट"
 msgid "Corduroy"
 msgstr "कॉरडरॉय"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "बुना हुआ"
@@ -640,6 +659,7 @@ msgstr "नन्हे अक्षर"
 msgid "Lost Pointers"
 msgstr "खोए हुए पॉइंटर"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "ऐब्स्ट्रैक्ट"
@@ -651,3 +671,9 @@ msgstr "दृश्य"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "पैटर्न"
+
+#~ msgid "Basic"
+#~ msgstr "साधारण"
+
+#~ msgid "Calm"
+#~ msgstr "शांत"

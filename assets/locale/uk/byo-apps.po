@@ -18,14 +18,17 @@ msgstr "Служба «{name}» більше не працює."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Частина робочого стола неочікувано завершила роботу"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Повідомити…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "Програма «{name}» неочікувано завершила роботу"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Відкрити знову"

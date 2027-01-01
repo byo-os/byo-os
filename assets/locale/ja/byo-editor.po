@@ -58,6 +58,7 @@ msgstr "標準テキストにする"
 msgid "Clear Menu"
 msgstr "メニューを消去"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -129,6 +130,12 @@ msgstr "大文字/小文字を区別"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "置換後の文字列"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -205,6 +212,7 @@ msgstr "リンクを設定"
 msgid "Remove Link"
 msgstr "リンクを取り除く"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "実行"
@@ -266,10 +274,12 @@ msgstr "「{name}」を保存時の状態に戻しますか？"
 msgid "Changes you made since you last saved will be lost."
 msgstr "最後に保存してから行った変更は失われます。"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "リンク"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "ウェブアドレスまたはメールアドレスを入力してください。"
@@ -315,6 +325,9 @@ msgid "Go to Line…"
 msgstr "指定行へ移動…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "コード"
 
@@ -431,6 +444,7 @@ msgstr "記号"
 msgid "characters in an old encoding"
 msgstr "古いエンコーディングの文字"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "色"
@@ -439,6 +453,7 @@ msgstr "色"
 msgid "superscript and subscript"
 msgstr "上付き文字と下付き文字"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "画像"
@@ -451,6 +466,7 @@ msgstr "ヘッダーとフッター"
 msgid "footnotes"
 msgstr "脚注"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "コメント"
@@ -475,10 +491,12 @@ msgstr "サイズの上限を超えた部分"
 msgid "list levels"
 msgstr "リストのレベル"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "配置"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "インデント"
@@ -495,6 +513,7 @@ msgstr "標準テキスト"
 msgid "Wrap lines"
 msgstr "行を折り返す"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "ウィンドウ"
@@ -518,3 +537,6 @@ msgstr "混在した改行コード"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "制御文字"
+
+#~ msgid "Code"
+#~ msgstr "コード"

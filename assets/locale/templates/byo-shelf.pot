@@ -4,6 +4,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: services/shelf/src/draw.rs
 msgid "Shelf"
 msgstr ""
@@ -36,6 +37,7 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
+#. Something on the shelf, if nobody knows what kind of thing it is
 #: services/shelf/src/shelf.rs
 msgid "Item"
 msgstr ""

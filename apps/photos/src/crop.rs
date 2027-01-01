@@ -11,8 +11,9 @@ const LEAST: f64 = 0.04;
 
 /// Shapes that people can choose: `value=label`, and how wide they are for their height
 pub const SHAPES: [(&str, &str, f64); 7] = [
+    // Translators: A picture can be cut to any shape
     ("free", tr_later!("Freeform"), 0.0),
-    ("original", tr_later!("Original"), 0.0),
+    ("original", tr_later!("shape", "Original"), 0.0),
     ("square", tr_later!("Square"), 1.0),
     ("5:4", "5:4", 1.25),
     ("4:3", "4:3", 4.0 / 3.0),

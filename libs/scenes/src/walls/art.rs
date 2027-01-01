@@ -83,6 +83,7 @@ pub static LOGOS: &[Wall] = &[
 
 pub static ABSTRACT: &[Wall] = &[
     wall(
+        // Translators: The name of an abstract wallpaper
         ("bloom", tr_later!("Bloom")),
         Group::Abstract,
         &["redmond-glass"],
@@ -99,6 +100,7 @@ pub static ABSTRACT: &[Wall] = &[
         bloom,
     ),
     wall(
+        // Translators: A wallpaper with long, smooth waves like those of the sea
         ("swell", tr_later!("Swell")),
         Group::Abstract,
         &[],
@@ -219,6 +221,7 @@ pub static ABSTRACT: &[Wall] = &[
         glow,
     ),
     wall(
+        // Translators: A wallpaper that looks like glazed ceramics
         ("glaze", tr_later!("Glazed")),
         Group::Abstract,
         &["ceramic"],

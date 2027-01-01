@@ -749,7 +749,13 @@ impl Menus {
                 making.item(page, "window-fill", trc!("window", "Fill"), &shortcut, fill);
                 let center = tell("tile to=center");
                 let shortcut = shows("Control+Alt+C");
-                making.item(page, "window-center", tr!("Center"), &shortcut, center);
+                making.item(
+                    page,
+                    "window-center",
+                    trc!("window", "Center"),
+                    &shortcut,
+                    center,
+                );
                 let label = [val("label", tr!("Move & Resize"))];
                 page.put_with("menu-item", "window-tile", &label, |page| {
                     for (i, (to, label, keys)) in TILES.iter().enumerate() {

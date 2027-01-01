@@ -6,6 +6,7 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: services/shelf/src/draw.rs
 msgid "Shelf"
 msgstr "ชั้นพัก"
@@ -38,6 +39,7 @@ msgstr "รายชื่อติดต่อ"
 msgid "Text"
 msgstr "ข้อความ"
 
+#. Something on the shelf, if nobody knows what kind of thing it is
 #: services/shelf/src/shelf.rs
 msgid "Item"
 msgstr "รายการ"

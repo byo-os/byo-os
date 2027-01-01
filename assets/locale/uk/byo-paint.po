@@ -15,6 +15,7 @@ msgstr "Пензель"
 msgid "Calligraphy Pen"
 msgstr "Каліграфічне перо"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "Маркер"
@@ -45,6 +46,7 @@ msgstr "Обрізати до виділення"
 msgid "Move everything"
 msgstr "Перемістити все"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "Непрозорий"
@@ -53,6 +55,7 @@ msgstr "Непрозорий"
 msgid "Leave out Color 2"
 msgstr "Пропускати колір 2"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "Прозорий"
@@ -141,6 +144,7 @@ msgstr "Розмір полотна"
 msgid "Resize Image"
 msgstr "Змінення розміру зображення"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "Змінити"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "Не вдалося відкрити файл"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "Висока"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "Максимальна"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "Малювання"
@@ -358,6 +372,7 @@ msgstr "Показувати піксельну сітку"
 msgid "At 600% and above"
 msgstr "За масштабу від 600 %"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "Збереження"
@@ -366,6 +381,7 @@ msgstr "Збереження"
 msgid "JPEG quality"
 msgstr "Якість JPEG"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "Контур"
@@ -374,6 +390,7 @@ msgstr "Контур"
 msgid "Filled with Outline"
 msgstr "Заливка з контуром"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "Заливка"
@@ -390,6 +407,7 @@ msgstr "Прямокутне виділення"
 msgid "Eraser"
 msgstr "Гумка"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "Заливка"
@@ -438,10 +456,20 @@ msgstr "Еліпс"
 msgid "Rounded Rectangle"
 msgstr "Округлений прямокутник"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "Точно"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "Подібні"
+
+#~ msgid "High"
+#~ msgstr "Висока"
+
+#~ msgid "Similar"
+#~ msgstr "Подібні"

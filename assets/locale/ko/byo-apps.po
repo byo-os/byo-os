@@ -18,14 +18,17 @@ msgstr "‘{name}’ 서비스가 더 이상 실행되고 있지 않습니다."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "데스크톱의 일부가 예기치 않게 종료되었습니다"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "신고…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "‘{name}’ 앱이 예기치 않게 종료되었습니다"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "다시 열기"

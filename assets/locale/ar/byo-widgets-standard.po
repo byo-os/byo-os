@@ -29,6 +29,11 @@ msgid "Failed"
 msgstr "فشل"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "لم يُنسخ أي شيء بعد"
 
@@ -36,18 +41,25 @@ msgstr "لم يُنسخ أي شيء بعد"
 msgid "App {number, number}"
 msgstr "التطبيق {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "الشاشة"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "التحديد"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "نافذة"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "تسجيل"
@@ -100,6 +112,7 @@ msgstr "لا توجد أحداث قادمة"
 msgid "Reminders"
 msgstr "التذكيرات"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "متأخرة"
@@ -452,6 +465,7 @@ msgstr "لم يُعثر على أقراص"
 msgid "free on {name}"
 msgstr "متاحة على {name}"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "{size} متاحة"
@@ -499,3 +513,6 @@ msgstr "كما في شريط القوائم"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "الموقع"
+
+#~ msgid "Selection"
+#~ msgstr "التحديد"

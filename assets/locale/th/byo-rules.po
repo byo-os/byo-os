@@ -39,10 +39,12 @@ msgstr "ย้อนกลับ"
 msgid "Not responding"
 msgstr "ไม่ตอบสนอง"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "กิจกรรม"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "ทดสอบ"
@@ -59,6 +61,7 @@ msgstr "การเชื่อมต่อของแอป"
 msgid "App Rules"
 msgstr "กฎของแอป"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "จาก system.toml"
 msgid "Profile “{name}”"
 msgstr "โปรไฟล์ “{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "กำลังทำงาน"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "ไม่ได้ทำงานอยู่"
@@ -236,21 +240,25 @@ msgstr "บันทึกไว้เท่านั้น"
 msgid "Blocked"
 msgstr "ปิดกั้นไว้"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "โปรแกรม"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "การทำงาน"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "ผลลัพธ์"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "แสดงว่ากฎข้อใดเป็นตัวตัด
 msgid "Shows which rule decides about an action."
 msgstr "แสดงว่ากฎข้อใดเป็นตัวตัดสินการทำงาน"
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "ผู้รับ"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "ใดก็ได้"
@@ -318,6 +333,12 @@ msgstr "ไฟร์วอลล์"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "โปรโตคอลเดสก์ท็อป"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "ส่งเหตุการณ์"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "กิจกรรม"
 
@@ -642,6 +666,7 @@ msgstr "อ่านเหตุการณ์"
 msgid "Send requests"
 msgstr "ส่งคำขอ"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "คำขอ"
@@ -662,6 +687,7 @@ msgstr "ออกจากโปรแกรม"
 msgid "Set environment variables"
 msgstr "ตั้งตัวแปรสภาพแวดล้อม"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "ตัวแปร"
@@ -772,6 +798,9 @@ msgstr "ตัดสินโดยกฎของคุณ “{rule}”"
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "ไม่มีกฎที่ครอบคลุมสิ่งนี้"
+
+#~ msgid "Event"
+#~ msgstr "กิจกรรม"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "กฎสำหรับ “{app}”"

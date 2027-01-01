@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: apps/licenses/src/catalog.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "कोड"
 
@@ -192,6 +195,7 @@ msgstr "मुख्य कॉपीराइट धारक"
 msgid "< {percent}"
 msgstr "< {percent}"
 
+#. Title of the window with information about an app
 #: apps/licenses/src/draw.rs
 msgid "About"
 msgstr "परिचय"
@@ -257,6 +261,7 @@ msgstr "इनमें उपयोग होता है"
 msgid "Public domain"
 msgstr "पब्लिक डोमेन"
 
+#. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
 msgstr "परमिसिव"
@@ -288,3 +293,6 @@ msgstr "जिन रचनाओं में यह शामिल है, �
 #: apps/licenses/src/spdx.rs
 msgid "Unknown or custom terms"
 msgstr "अज्ञात या कस्टम शर्तें"
+
+#~ msgid "Code"
+#~ msgstr "कोड"

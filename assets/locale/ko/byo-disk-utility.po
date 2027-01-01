@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "디스크"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "잠금 해제…"
 msgid "Eject"
 msgstr "추출"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "응급 복구"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "파티션"
@@ -72,6 +75,7 @@ msgstr "마운트 해제"
 msgid "Erase"
 msgstr "지우기"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "이 디스크는 비어 있거나 알 수 없는 포맷입니다. 사용
 msgid "Free space"
 msgstr "여유 공간"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "사용됨"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "사용 가능"
@@ -142,10 +148,15 @@ msgstr "하드 디스크 드라이브"
 msgid "Not available"
 msgstr "사용할 수 없음"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "본인 확인됨"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "오류 발생"
@@ -232,6 +243,14 @@ msgstr "파티션 추가"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "‘{name}’ 지우기"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Windows 복구 파티션"
 msgid "Boot Loader Partition"
 msgstr "부트 로더 파티션"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -631,11 +651,13 @@ msgstr "이름은 ‘-’ 또는 ‘%’로 시작할 수 없습니다."
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "‘{name}’ 파티션을 {by, select, swap {시스템의 스왑 공간으로} pool {ZFS 풀에서} group {볼륨 그룹에서} raid {RAID에서} btrfs {여러 디스크에 걸친 Btrfs 파일 시스템에서} other {다른 기기에서}} 사용 중입니다."
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "내장"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
 msgstr "외장"
 
@@ -643,6 +665,7 @@ msgstr "외장"
 msgid "Disk Images"
 msgstr "디스크 이미지"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "가상"
@@ -964,7 +987,11 @@ msgstr "파일 시스템 복구 중"
 msgid "Erasing"
 msgstr "지우는 중"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "읽는 중"
 
@@ -972,7 +999,11 @@ msgstr "읽는 중"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "이미지가 {size}이므로 ‘{name}’({space})보다 큽니다."
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "쓰는 중"
 
@@ -985,9 +1016,22 @@ msgid "Only {done} of {count} change was made."
 msgid_plural "Only {done} of {count} changes were made."
 msgstr[0] "변경 사항 {count}개 중 {done}개만 적용되었습니다."
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "여는 중"
+
+#~ msgid "Verified"
+#~ msgstr "본인 확인됨"
+
+#~ msgid "External"
+#~ msgstr "외장"
+
+#~ msgid "Reading"
+#~ msgstr "읽는 중"
+
+#~ msgid "Writing"
+#~ msgstr "쓰는 중"
 
 #~ msgid "Format"
 #~ msgstr "형식"

@@ -42,10 +42,12 @@ msgstr "Verplaats onderdeel hierheen"
 msgid "Icons"
 msgstr "Pictogrammen"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "Boomstructuur"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "Kolommen"
@@ -58,6 +60,7 @@ msgstr "Vergroot pictogrammen"
 msgid "Decrease Icon Size"
 msgstr "Verklein pictogrammen"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "Stapels"
@@ -71,6 +74,7 @@ msgstr "Toon verborgen bestanden"
 msgid "Up"
 msgstr "Omhoog"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Thuismap"
@@ -132,6 +136,7 @@ msgstr "Het bestand kan niet worden geopend"
 msgid "{path} or {other}"
 msgstr "{path} of {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "Ga"

@@ -30,6 +30,12 @@ msgstr "Nếu bạn đồng ý, máy chủ này cũng nhận các tìm kiếm sa
 msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
 msgstr "Nếu bạn đồng ý, máy chủ này cũng nhận các tìm kiếm sau này của bạn. Yêu cầu có kèm tên của ứng dụng này. Không có gì được gửi trong khi bạn nhập. Khi bạn tải một cuốn sách về, các tệp đến từ máy chủ của Internet Archive (archive.org), nơi cũng nhận địa chỉ IP của bạn."
 
+#: apps/podcasts/src/consent.rs
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
 #: apps/podcasts/src/downloads.rs
 msgid "The server couldn’t be reached."
 msgstr "Không thể liên lạc với máy chủ."
@@ -65,6 +71,7 @@ msgstr "Kết nối đã bị gián đoạn."
 msgid "Podcasts"
 msgstr "Podcast"
 
+#. The newest episodes
 #: apps/podcasts/src/draw.rs
 #: apps/podcasts/src/menus.rs
 #: apps/podcasts/src/pages.rs
@@ -85,8 +92,8 @@ msgstr "Tiếp theo"
 msgid "Audiobooks"
 msgstr "Sách nói"
 
+#. Heading of the list of podcasts that someone follows
 #: apps/podcasts/src/draw.rs
-#: apps/podcasts/src/pages.rs
 msgid "Following"
 msgstr "Đang theo dõi"
 
@@ -111,7 +118,11 @@ msgstr "Tiến 30 giây"
 msgid "Skip Back 15 Seconds"
 msgstr "Lùi 15 giây"
 
+#. A button for the timer that stops playing after some time
 #: apps/podcasts/src/draw.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "timer"
 msgid "Sleep"
 msgstr "Ngủ"
 
@@ -124,6 +135,9 @@ msgid "Sleep: at End"
 msgstr "Ngủ: khi kết thúc"
 
 #: apps/podcasts/src/draw.rs
+#, fuzzy
+#| msgid "Position"
+msgctxt "time"
 msgid "Position"
 msgstr "Vị trí"
 
@@ -425,6 +439,7 @@ msgstr "Sách nói miễn phí"
 msgid "{duration} left"
 msgstr "còn {duration}"
 
+#. The state of an episode
 #: apps/podcasts/src/pages.rs
 msgid "Played"
 msgstr "Đã phát"
@@ -434,6 +449,7 @@ msgid "{number} of {count} file"
 msgid_plural "{number} of {count} files"
 msgstr[0] "{number}/{count} tệp"
 
+#. The state of a download that hasn’t begun yet
 #: apps/podcasts/src/pages.rs
 msgid "Waiting"
 msgstr "Đang chờ"
@@ -443,10 +459,22 @@ msgid "Paused · {progress}"
 msgstr "Đã tạm dừng · {progress}"
 
 #: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Up Next"
+msgstr ""
+
+#. Marks an episode as played
+#: apps/podcasts/src/pages.rs
+msgctxt "button"
+msgid "Played"
+msgstr ""
+
+#: apps/podcasts/src/pages.rs
 msgid "{count} new"
 msgid_plural "{count} new"
 msgstr[0] "{count} mới"
 
+#. Someone has listened to all of it
 #: apps/podcasts/src/pages.rs
 msgid "Finished"
 msgstr "Đã hoàn tất"
@@ -507,6 +535,12 @@ msgstr "Chương"
 #: apps/podcasts/src/pages.rs
 msgid "Transcript"
 msgstr "Bản chép lời"
+
+#. A label for what is shown about an episode, such as its chapters
+#: apps/podcasts/src/pages.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/podcasts/src/pages.rs
 msgid "No Chapters"
@@ -573,6 +607,12 @@ msgstr "Nhập địa chỉ của podcast hoặc trang web của podcast, hoặc
 msgid "Results"
 msgstr "Kết quả"
 
+#: apps/podcasts/src/pages.rs
+msgctxt "state"
+msgid "Following"
+msgstr ""
+
+#. The verb, on a button: follow a podcast
 #: apps/podcasts/src/pages.rs
 msgid "Follow"
 msgstr "Theo dõi"
@@ -708,3 +748,9 @@ msgstr "{hours} giờ"
 #: apps/podcasts/src/words.rs
 msgid "{hours} hr {minutes} min"
 msgstr "{hours} giờ {minutes} phút"
+
+#~ msgid "Sleep"
+#~ msgstr "Ngủ"
+
+#~ msgid "Position"
+#~ msgstr "Vị trí"

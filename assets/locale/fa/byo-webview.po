@@ -91,11 +91,15 @@ msgstr "صفحه‌های دیگر تحت تأثیر قرار نمی‌گیرن�
 msgid "User name"
 msgstr "نام کاربری"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "ماندن"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "ترک کردن"
 
@@ -186,3 +190,6 @@ msgstr "متنی انتخاب نشده است"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "رونوشت متن جدید"
+
+#~ msgid "Leave"
+#~ msgstr "ترک کردن"

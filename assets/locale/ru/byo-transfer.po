@@ -487,6 +487,7 @@ msgstr "Отправлено с «{device}»."
 msgid "Always accept from {name}"
 msgstr "Всегда принимать от «{name}»"
 
+#. What was sent, on its own in a list, next to “a link” and “files”
 #: services/transfer/src/words.rs
 msgid "text"
 msgstr "текст"

@@ -6,14 +6,15 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "חופשי"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "מקור"
+msgstr "מקורי"
 
 #: apps/photos/src/crop.rs
 msgid "Square"
@@ -155,6 +156,7 @@ msgstr "אלבומים"
 msgid "Video"
 msgstr "וידאו"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "יובאו"
@@ -176,9 +178,9 @@ msgid "Lens"
 msgstr "עדשה"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "חשיפה"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -201,6 +203,7 @@ msgstr "מיקום"
 msgid "Folders"
 msgstr "תיקיות"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "כוונון"
@@ -217,6 +220,7 @@ msgstr "חיתוך"
 msgid "Tools"
 msgstr "כלים"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "שיפור"
@@ -233,6 +237,7 @@ msgstr "יישור"
 msgid "Aspect ratio"
 msgstr "יחס גובה־רוחב"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "היפוך"
@@ -305,6 +310,11 @@ msgstr "אלבום ללא שם"
 msgid "Untitled Album {n}"
 msgstr "אלבום ללא שם {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "חשיפה"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "ניגודיות"
@@ -313,6 +323,7 @@ msgstr "ניגודיות"
 msgid "Highlights"
 msgstr "אזורים בהירים"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "צללים"
@@ -325,26 +336,39 @@ msgstr "רוויה"
 msgid "Warmth"
 msgstr "חמימות"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "גוון"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "מקור"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "עז"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "חם"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "קר"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "דהייה"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "דרמטי"
@@ -353,6 +377,7 @@ msgstr "דרמטי"
 msgid "Mono"
 msgstr "מונוכרום"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "פילם נואר"
@@ -361,11 +386,15 @@ msgstr "פילם נואר"
 msgid "Sepia"
 msgstr "ספיה"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "ספרייה"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "נערכה"
 
@@ -596,3 +625,9 @@ msgstr "1/{part} שנ׳"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} שנ׳"
+
+#~ msgid "Fade"
+#~ msgstr "דהייה"
+
+#~ msgid "Edited"
+#~ msgstr "נערכה"

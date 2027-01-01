@@ -351,7 +351,7 @@ impl Writing {
             Models::There(all) => all,
             _ => &empty,
         };
-        row("writing-model-r", tr!("Model"), note, page, |page| {
+        row("writing-model-r", trc!("AI", "Model"), note, page, |page| {
             if matches!(self.models, Models::NotAllowed) {
                 return button("writing-allow", tr!("Allow…"), "default", page);
             }
@@ -377,6 +377,7 @@ impl Writing {
             return;
         }
         let note = tr!("Higher levels take longer and are rarely better for short texts");
+        // Translators: How long a language model thinks before it answers
         row("writing-effort-r", tr!("Effort"), note, page, |page| {
             let mut options = options(&[(AUTO, tr!("Lowest"))]);
             for effort in efforts {

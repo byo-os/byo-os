@@ -118,6 +118,7 @@ pub static MADE: [Made; 7] = [
         "overscroll",
         tr_later!("Overscroll"),
         &[
+            // Translators: What happens when scrolling past the end
             ("on", tr_later!("Bounce")),
             ("stretch", tr_later!("Stretch")),
             ("glow", tr_later!("Glow")),
@@ -145,6 +146,7 @@ pub static MADE: [Made; 7] = [
         tr_later!("Window animations"),
         &[
             ("zoom", tr_later!("Fade and zoom")),
+            // Translators: An animation: windows fade in and out
             ("fade", tr_later!("Fade")),
             ("glass", tr_later!("Fade and tilt")),
             ("outlines", tr_later!("Outlines")),

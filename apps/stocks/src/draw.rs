@@ -5,7 +5,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{form, split};
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, State, TEXT};
 use crate::item::{Item, Kind, Quote, Range, percent};
@@ -98,6 +98,7 @@ pub struct Drawn {
 
 pub fn window(page: &mut Page) {
     let window = [
+        // Translators: Shares of companies, not goods in a warehouse
         val("title", tr!("Stocks")),
         val("app-id", APP),
         val("width", "940"),
@@ -707,7 +708,7 @@ fn adding(app: &App) -> Vec<Part> {
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("text-field", &format!("find-{}", app.field), &props);
-            button("do-find", tr!("Search"), "", "", page);
+            button("do-find", trc!("button", "Search"), "", "", page);
         });
     }));
     if !app.note.is_empty() {
@@ -729,6 +730,7 @@ fn results(app: &App) -> Part {
                 let name = shorten(&found.item.title(), 60);
                 form::row(&format!("found-{i}"), &name, &detail, page, |page| {
                     let is_there = app.lists.has(&found.item.id());
+                    // Translators: On a button, if the stock is in the list already
                     let label = if is_there { tr!("Added") } else { tr!("Add") };
                     let mut props = vec![
                         val("label", label),

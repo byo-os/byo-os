@@ -6,6 +6,7 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: services/shelf/src/draw.rs
 msgid "Shelf"
 msgstr "Raf"
@@ -38,6 +39,7 @@ msgstr "Kişi"
 msgid "Text"
 msgstr "Metin"
 
+#. Something on the shelf, if nobody knows what kind of thing it is
 #: services/shelf/src/shelf.rs
 msgid "Item"
 msgstr "Öge"

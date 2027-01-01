@@ -251,6 +251,7 @@ msgstr "從光碟映像檔啟動"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "快照包含磁碟，但不包含記憶體中打開的內容。"
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "快照"
@@ -267,7 +268,11 @@ msgstr "先輸入這部電腦的連接埠，再輸入虛擬機器中的連接埠
 msgid "Forwarded ports"
 msgstr "轉送的連接埠"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "分享"
 
@@ -563,6 +568,7 @@ msgstr "無法打開"
 msgid "Shutting down…"
 msgstr "正在關機…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "執行中"
@@ -621,6 +627,7 @@ msgstr "無法建立虛擬機器：{error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "「{name}」不是光碟或磁碟映像檔。"
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "快照"
@@ -681,6 +688,7 @@ msgstr "新虛擬機器的預設資料夾"
 msgid "Closing the window with running machines"
 msgstr "在虛擬機器執行時關閉視窗"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "詢問"
@@ -701,6 +709,7 @@ msgstr "將 ⌘ 傳送到虛擬機器時使用"
 msgid "Command or Windows key"
 msgstr "Command 或 Windows 鍵"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -720,6 +729,9 @@ msgstr "你沒有使用 KVM 的權限。請將你的帳號加入「kvm」群組�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "無法使用 KVM。硬體虛擬化可能已在這部電腦的韌體設定中關閉。"
+
+#~ msgid "Sharing"
+#~ msgstr "分享"
 
 #~ msgid "Image"
 #~ msgstr "影像"

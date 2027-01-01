@@ -8,7 +8,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::fonts::{Details, Family, Style, quoted, script_name, scripts_of};
 use super::texts::{self, Reading, sample};
@@ -56,6 +56,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("list", tr_later!("List"), "Ctrl+1"),
             ("grid", tr_later!("Grid"), "Ctrl+2"),
             LINE,
+            // Translators: A page that shows all letters of a font
             ("specimen", tr_later!("Specimen"), "Ctrl+3"),
             ("pangrams", tr_later!("Pangrams"), "Ctrl+4"),
             ("characters", tr_later!("Characters"), "Ctrl+5"),
@@ -81,7 +82,7 @@ pub const KINDS: [(&str, &str, &str); 9] = [
     ("serif", tr_later!("Serif"), "sf:character.book.closed"),
     ("monospace", tr_later!("Monospaced"), "sf:terminal"),
     ("handwriting", tr_later!("Handwriting"), "sf:signature"),
-    ("display", tr_later!("Display"), "sf:sparkles"),
+    ("display", tr_later!("font", "Display"), "sf:sparkles"),
     ("symbols", tr_later!("Symbols"), "sf:star"),
 ];
 
@@ -341,12 +342,17 @@ fn bar(book: &Book) -> Vec<Part> {
     }
     if !book.is_narrow() {
         all.push(Part::new("button-group", "views", |id, page| {
-            page.put_with("button-group", id, &[val("label", tr!("View"))], |page| {
-                let image = "sf:list.bullet fd:view-list";
-                views(page, "list", image, tr!("List"), !book.is_grid);
-                let image = "sf:square.grid.2x2 fd:view-grid";
-                views(page, "grid", image, tr!("Grid"), book.is_grid);
-            });
+            page.put_with(
+                "button-group",
+                id,
+                &[val("label", trc!("noun", "View"))],
+                |page| {
+                    let image = "sf:list.bullet fd:view-list";
+                    views(page, "list", image, tr!("List"), !book.is_grid);
+                    let image = "sf:square.grid.2x2 fd:view-grid";
+                    views(page, "grid", image, tr!("Grid"), book.is_grid);
+                },
+            );
         }));
     }
     if book.is_beside_grid() {
@@ -471,6 +477,7 @@ fn top(book: &Book) -> Vec<Part> {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
             page.text(
                 "shows-label",
+                // Translators: The text that shows what the fonts look like
                 tr!("Sample"),
                 "shrink-0 text-xs text-fg-muted",
             );
@@ -590,6 +597,7 @@ fn row(book: &Book, i: usize, family: &Family) -> Part {
             name.extend(font.map(|f| val("font-family", f)));
             page.put("text", &format!("{id}-name"), &name);
             let note = match family.is_disabled {
+                // Translators: The state of a font
                 true => tr!("Disabled").to_owned(),
                 false => trn!("{count} style", "{count} styles", family.styles),
             };
@@ -640,6 +648,7 @@ fn card(book: &Book, i: usize, family: &Family, size: u32, height: u32) -> Part 
             let class = "text-xs text-fg truncate max-w-full text-center";
             page.text(&format!("{id}-name"), &family.name, class);
             let note = match family.is_disabled {
+                // Translators: The state of a font
                 true => tr!("Disabled").to_owned(),
                 false => trn!("{count} style", "{count} styles", family.styles),
             };

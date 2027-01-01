@@ -521,6 +521,7 @@ pub fn update(app: &WebApp, wish: &Wish, page: &mut Page) {
     };
     Alert::new(&title)
         .text(&text)
+        // Translators: The verb, on a button
         .button("update", tr!("Change"))
         // Enter shouldn't agree to it by accident.
         .button("keep", tr!("Don’t Change"))

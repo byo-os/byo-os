@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/licenses/src/catalog.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Kode"
 
@@ -185,6 +188,7 @@ msgstr "Pemegang hak cipta teratas"
 msgid "< {percent}"
 msgstr "< {percent}"
 
+#. Title of the window with information about an app
 #: apps/licenses/src/draw.rs
 msgid "About"
 msgstr "Tentang"
@@ -250,6 +254,7 @@ msgstr "Digunakan di"
 msgid "Public domain"
 msgstr "Domain publik"
 
+#. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
 msgstr "Permisif"
@@ -281,3 +286,6 @@ msgstr "Karya yang menyertakannya harus tetap bersumber terbuka"
 #: apps/licenses/src/spdx.rs
 msgid "Unknown or custom terms"
 msgstr "Ketentuan tidak dikenal atau khusus"
+
+#~ msgid "Code"
+#~ msgstr "Kode"

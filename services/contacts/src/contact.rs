@@ -684,6 +684,7 @@ pub fn merge(card: &mut Card, id: &str, other: &Card, other_id: &str) {
             &a.department,
             &b.department,
         ),
+        // Translators: The job title of a person
         ("job", tr!("Job"), &a.job, &b.job),
     ] {
         match own.is_empty() {

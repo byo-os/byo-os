@@ -19,10 +19,12 @@ msgstr "Visa tangentbord"
 msgid "On-Screen Keyboard"
 msgstr "Skärmtangentbord"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Gå"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "Korrekturläs"
@@ -51,6 +53,7 @@ msgstr "Klistermärke"
 msgid "Don’t Suggest Again"
 msgstr "Föreslå inte igen"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "Full bredd"
@@ -63,10 +66,12 @@ msgstr "Vänsterhänt"
 msgid "Right-Handed"
 msgstr "Högerhänt"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "Delat"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Flytande"

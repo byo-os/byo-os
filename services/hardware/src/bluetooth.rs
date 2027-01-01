@@ -285,6 +285,7 @@ impl Agent {
         let name = self.name_of(connection, &device).await;
         let code = format!("{:03} {:03}", passkey / 1000, passkey % 1000);
         let body = tr!("Make sure that the device shows the code {code}.", code);
+        // Translators: The verb: connects a Bluetooth device for the first time
         let answers = [tr!("Pair"), tr!("Cancel")];
         let title = tr!("Pair with “{name}”?", name);
         self.ask(&title, &body, answers).await
@@ -296,6 +297,7 @@ impl Agent {
         device: OwnedObjectPath,
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
+        // Translators: The verb: connects a Bluetooth device for the first time
         let answers = [tr!("Pair"), tr!("Cancel")];
         let title = tr!("Pair with “{name}”?", name);
         self.ask(&title, "", answers).await

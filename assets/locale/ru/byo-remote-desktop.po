@@ -75,6 +75,7 @@ msgstr "Завершить сеанс…"
 msgid "Match Window Size"
 msgstr "Подгонять под размер окна"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Только просмотр"
@@ -289,10 +290,12 @@ msgstr "Когда другой компьютер запрашивает это
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Запросы могут отправлять только люди, которые могут войти на этот компьютер через SSH"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Спрашивать"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Отклонить"

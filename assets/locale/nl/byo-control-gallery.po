@@ -30,14 +30,11 @@ msgstr "Banaan"
 msgid "Cherry"
 msgstr "Kers"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Galerij van regelaars"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Ga"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "Aan of uit"
 msgid "Checkboxes"
 msgstr "Aankruisvakken"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Gemengd"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Uitgeschakeld"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Schakelaar"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Staat aan het begin aan."
@@ -79,6 +80,7 @@ msgstr "Een van meerdere"
 msgid "Pop-up menu"
 msgstr "Pop-upmenu"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Segmenten"
@@ -103,6 +105,7 @@ msgstr "Getallen"
 msgid "Slider"
 msgstr "Schuifknop"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Stepper"
@@ -151,6 +154,7 @@ msgstr "Zo groot als de beschikbare ruimte"
 msgid "Bubble"
 msgstr "Bel"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "Wat tekst"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Leeg"
 
@@ -172,6 +177,7 @@ msgstr "Leeg"
 msgid "Your name"
 msgstr "Je naam"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Niemand kan dit wijzigen"
@@ -220,10 +226,12 @@ msgstr "Een gevaarlijke vraag"
 msgid "Delete and Cancel"
 msgstr "Verwijder en Annuleer"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Bewaren"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Drie knoppen"
@@ -264,6 +272,7 @@ msgstr "Lunch"
 msgid "All day"
 msgstr "Hele dag"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Regelaars"
@@ -323,3 +332,9 @@ msgstr "Bewaar wachtwoord"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Nieuwe activiteit"
+
+#~ msgid "Go"
+#~ msgstr "Ga"
+
+#~ msgid "Empty"
+#~ msgstr "Leeg"

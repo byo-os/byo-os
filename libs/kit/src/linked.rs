@@ -135,6 +135,7 @@ impl Device {
     pub fn away(&self) -> Option<&'static str> {
         match self.state {
             State::Online => None,
+            // Translators: The state of a device
             State::Asleep => Some(tr!("Asleep")),
             State::Offline => Some(tr!("Offline")),
         }

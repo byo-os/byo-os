@@ -24,11 +24,12 @@ msgid "Reminder"
 msgstr ""
 
 #: apps/reminders/src/draw.rs
+msgctxt "state"
 msgid "Completed"
 msgstr ""
 
 #: apps/reminders/src/draw.rs
-#: apps/reminders/src/settings.rs
+msgctxt "state"
 msgid "Flagged"
 msgstr ""
 
@@ -97,9 +98,19 @@ msgstr ""
 msgid "Full Screen"
 msgstr ""
 
+#. The list of reminders with a date
 #: apps/reminders/src/draw.rs
 #: apps/reminders/src/settings.rs
 msgid "Scheduled"
+msgstr ""
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr ""
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
 msgstr ""
 
 #: apps/reminders/src/draw.rs
@@ -201,10 +212,12 @@ msgstr ""
 msgid "Garden"
 msgstr ""
 
+#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Repairs"
 msgstr ""
 
+#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr ""
@@ -218,8 +231,16 @@ msgstr ""
 msgid "Reminders"
 msgstr ""
 
+#. The verb: mark a reminder as completed
+#. The verb: mark a reminder with a flag
 #: apps/reminders/src/draw.rs
 msgid "Flag"
+msgstr ""
+
+#. The verb: mark a reminder as completed
+#: apps/reminders/src/draw.rs
+msgctxt "complete"
+msgid "Done"
 msgstr ""
 
 #: apps/reminders/src/draw.rs
@@ -282,14 +303,18 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
+#. Label: when something has to be done
 #: apps/reminders/src/draw.rs
 msgid "Due"
 msgstr ""
 
+#. A label for how often the reminder repeats
 #: apps/reminders/src/draw.rs
+msgctxt "noun"
 msgid "Repeat"
 msgstr ""
 
+#. A label for the date on which a reminder stops repeating
 #: apps/reminders/src/draw.rs
 msgid "Until"
 msgstr ""
@@ -298,6 +323,7 @@ msgstr ""
 msgid "Date or “{example}”"
 msgstr ""
 
+#. A label for when to be reminded, such as “5 minutes before”
 #: apps/reminders/src/draw.rs
 msgid "Remind"
 msgstr ""
@@ -311,6 +337,7 @@ msgstr ""
 msgid "home, garden"
 msgstr ""
 
+#. A web address. The noun
 #: apps/reminders/src/draw.rs
 msgid "Link"
 msgstr ""
@@ -403,6 +430,7 @@ msgstr ""
 msgid "For reminders with a date but no time"
 msgstr ""
 
+#. A heading above reminders that are late
 #: apps/reminders/src/shown.rs
 msgid "Overdue"
 msgstr ""
@@ -483,11 +511,18 @@ msgstr ""
 msgid "1 day before"
 msgstr ""
 
+#. The priority of a reminder
 #: apps/reminders/src/words.rs
 msgid "Low"
 msgstr ""
 
 #: apps/reminders/src/words.rs
+msgctxt "priority"
+msgid "Medium"
+msgstr ""
+
+#: apps/reminders/src/words.rs
+msgctxt "priority"
 msgid "High"
 msgstr ""
 
@@ -496,6 +531,7 @@ msgstr ""
 msgid "{day} at {time}"
 msgstr ""
 
+#. It is repeated in some way that can’t be said in short
 #: apps/reminders/src/words.rs
 msgid "Repeats"
 msgstr ""

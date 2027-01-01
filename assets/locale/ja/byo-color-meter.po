@@ -72,6 +72,7 @@ msgstr "カラーメーター"
 msgid "Area around the pointer"
 msgstr "ポインタの周囲"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "保持"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side}ピクセル"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "範囲"
 
@@ -113,10 +117,12 @@ msgstr "カラーをコピー"
 msgid "Hold two colors to compare their contrast"
 msgstr "2つのカラーを保持するとコントラストを比較できます"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "テキスト"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "背景"
@@ -164,3 +170,6 @@ msgstr "大きなテキストのみ"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "テキストには低すぎます"
+
+#~ msgid "Aperture"
+#~ msgstr "範囲"

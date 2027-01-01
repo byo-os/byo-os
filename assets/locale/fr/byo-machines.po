@@ -251,6 +251,7 @@ msgstr "Démarrer à partir de l’image ISO"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Les instantanés contiennent le disque, mais pas ce qui est ouvert en mémoire."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Instantanés"
@@ -267,7 +268,11 @@ msgstr "Le port de cet ordinateur, puis celui de la machine. Seul cet ordinateur
 msgid "Forwarded ports"
 msgstr "Ports redirigés"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Partage"
 
@@ -564,6 +569,7 @@ msgstr "Impossible à ouvrir"
 msgid "Shutting down…"
 msgstr "Extinction…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "En cours"
@@ -622,6 +628,7 @@ msgstr "Impossible de créer la machine : {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "« {name} » n’est ni une image ISO ni une image disque."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Instantané"
@@ -682,6 +689,7 @@ msgstr "Dossier par défaut des nouvelles machines"
 msgid "Closing the window with running machines"
 msgstr "Fermer la fenêtre quand des machines sont en cours d’exécution"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Demander"
@@ -702,6 +710,7 @@ msgstr "Envoyer ⌘ aux machines comme"
 msgid "Command or Windows key"
 msgstr "Touche Commande ou Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Contrôle"
@@ -721,6 +730,9 @@ msgstr "Vous n’avez pas l’autorisation d’utiliser KVM. Ajoutez votre compt
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM n’est pas disponible. La virtualisation matérielle est peut-être désactivée dans les réglages du programme interne de cet ordinateur."
+
+#~ msgid "Sharing"
+#~ msgstr "Partage"
 
 #~ msgid "Image"
 #~ msgstr "Image"

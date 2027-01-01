@@ -31,10 +31,12 @@ msgstr "Autoriser un programme inconnu à se connecter à {to} ?"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "Autoriser « {name} » à se connecter à {to} ?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Une fois"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Jusqu’au redémarrage"

@@ -25,11 +25,15 @@ msgstr "Alle Apps"
 msgid "Internet"
 msgstr "Internet"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "Büro"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "Grafik"
 
@@ -37,6 +41,7 @@ msgstr "Grafik"
 msgid "Audio and Video"
 msgstr "Audio und Video"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "Entwicklung"
@@ -49,15 +54,20 @@ msgstr "Spiele"
 msgid "Education"
 msgstr "Bildung"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "Dienstprogramme"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "Angeheftet"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "Benutzerordner"
@@ -163,3 +173,9 @@ msgstr "Keine angehefteten Apps"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "Minimieren"
+
+#~ msgid "Graphics"
+#~ msgstr "Grafik"
+
+#~ msgid "Pinned"
+#~ msgstr "Angeheftet"

@@ -72,6 +72,7 @@ msgstr "مقياس الألوان"
 msgid "Area around the pointer"
 msgstr "المنطقة المحيطة بالمؤشر"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "احتفاظ"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} بكسل"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "منطقة القياس"
 
@@ -113,10 +117,12 @@ msgstr "نسخ اللون"
 msgid "Hold two colors to compare their contrast"
 msgstr "احتفظ بلونين لمقارنة التباين بينهما"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "نص"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "الخلفية"
@@ -164,3 +170,6 @@ msgstr "للنص الكبير فقط"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "منخفض جدًا للنص"
+
+#~ msgid "Aperture"
+#~ msgstr "منطقة القياس"

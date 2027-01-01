@@ -31,9 +31,11 @@ static DESKTOP: [Made; 11] = [
         ICON_SHAPE,
         tr_later!("App icon shape"),
         &[
+            // Translators: App icons keep the shape that they have
             ("none", tr_later!("Original")),
             ("rounded", tr_later!("Rounded")),
             ("squircle", tr_later!("Squircle")),
+            // Translators: The shape of app icons
             ("circle", tr_later!("Circle")),
         ],
     ),
@@ -85,15 +87,18 @@ static DESKTOP: [Made; 11] = [
         tr_later!("App menus"),
         &[
             ("global", tr_later!("Top of screen")),
+            // Translators: Where the menu bar of apps is
             ("window", tr_later!("In windows")),
-            ("vertical", tr_later!("Floating")),
+            ("vertical", tr_later!("menu", "Floating")),
         ],
     ),
     (
         MENU_BAR_STYLE,
         tr_later!("App menu style"),
         &[
+            // Translators: The menus of an app are shown as a row of titles, not as one button
             ("titles", tr_later!("Titles")),
+            // Translators: The menus of an app are behind one button
             ("button", tr_later!("Button")),
             ("auto", tr_later!("Automatic")),
         ],
@@ -124,6 +129,7 @@ static WINDOWS: [Made; 4] = [
         tr_later!("App accent colors"),
         &[
             ("off", tr_later!("Same for all")),
+            // Translators: Each app has another accent color
             ("multicolor", tr_later!("Different")),
         ],
     ),

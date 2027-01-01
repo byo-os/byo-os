@@ -10,6 +10,7 @@ msgstr ""
 msgid "New Recording"
 msgstr "新增錄音"
 
+#. Cuts off the beginning and end of a recording
 #: apps/audio-recorder/src/draw.rs
 msgid "Trim"
 msgstr "修剪"
@@ -44,6 +45,7 @@ msgstr "錄音機"
 msgid "Export"
 msgstr "匯出"
 
+#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
 msgid "Record"
 msgstr "錄製"
@@ -85,7 +87,11 @@ msgstr "正在儲存…"
 msgid "Waiting for the microphone…"
 msgstr "正在等待麥克風…"
 
+#. A recording is being made
 #: apps/audio-recorder/src/draw.rs
+#, fuzzy
+#| msgid "Recording"
+msgctxt "state"
 msgid "Recording"
 msgstr "錄音中"
 
@@ -173,6 +179,7 @@ msgstr "無法修剪錄製項目：{error}"
 msgid "Exporting “{name}”"
 msgstr "正在匯出「{name}」"
 
+#. The quality for recordings of people who talk, next to “Music”
 #: apps/audio-recorder/src/settings.rs
 msgid "Speech"
 msgstr "語音"
@@ -232,3 +239,6 @@ msgstr "不是使用此 App 錄製"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "將沒有任何內容保留"
+
+#~ msgid "Recording"
+#~ msgstr "錄音中"

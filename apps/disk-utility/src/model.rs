@@ -1,6 +1,6 @@
 //! Disks and what is on them, whichever system says so.
 
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 /// Partitions begin and end at multiples of this, as everywhere today.
 pub const MIB: u64 = 1 << 20;
 #[cfg(test)]
@@ -201,7 +201,8 @@ impl Volume {
 
     pub fn title(&self) -> &str {
         match (&*self.name, &*self.kind) {
-            ("", "") => tr!("Untitled"),
+            // Translators: The name of a volume without one
+            ("", "") => trc!("disk", "Untitled"),
             ("", kind) => kind,
             (name, _) => name,
         }
@@ -271,9 +272,11 @@ pub enum Place {
 impl Place {
     pub fn label(self) -> &'static str {
         match self {
+            // Translators: A heading above disks in the computer
             Self::Internal => tr!("Internal"),
-            Self::External => tr!("External"),
+            Self::External => trc!("disk", "External"),
             Self::Image => tr!("Disk Images"),
+            // Translators: A heading above disks that are made of others, such as with RAID
             Self::Virtual => tr!("Virtual"),
         }
     }

@@ -28,6 +28,7 @@ msgstr "Apps"
 msgid "Processes"
 msgstr "Processen"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "Prestaties"
 msgid "Energy"
 msgstr "Energie"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "CPU"
 msgid "User"
 msgstr "Gebruiker"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "Energie"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "Gemiddelde"
@@ -97,6 +101,7 @@ msgid "Pages"
 msgstr "Pagina’s"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "Weergave"
 
@@ -172,6 +177,7 @@ msgstr "Proces-ID"
 msgid "Parent process"
 msgstr "Bovenliggend proces"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "Gestart"
@@ -188,6 +194,7 @@ msgstr "Gelezen van schijf"
 msgid "Written to disk"
 msgstr "Geschreven naar schijf"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "Uitvoerbaar"
@@ -208,6 +215,7 @@ msgstr "{size} KB"
 msgid "{size} MB"
 msgstr "{size} MB"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "Sockets"
@@ -232,6 +240,7 @@ msgstr "Prestatiekernen"
 msgid "Efficiency cores"
 msgstr "Efficiëntiekernen"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "{name}kernen"
@@ -248,10 +257,12 @@ msgstr "L2-cache"
 msgid "L3 cache"
 msgstr "L3-cache"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "In cache"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "Toegezegd"
@@ -306,6 +317,7 @@ msgstr "Belasting"
 msgid "Speed"
 msgstr "Snelheid"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "Threads"
@@ -322,10 +334,15 @@ msgstr "Belasting (%)"
 msgid "Utilization per core (%)"
 msgstr "Belasting per kern (%)"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "In gebruik"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "Swap"
@@ -368,6 +385,7 @@ msgstr "Geschreven sinds opstarten"
 msgid "Received (solid), sent (dashed)"
 msgstr "Ontvangen (doorgetrokken), verzonden (gestreept)"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "Interface"
@@ -402,6 +420,7 @@ msgstr "Verzonden"
 msgid "Charge (%)"
 msgstr "Lading (%)"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "Lading"
@@ -411,9 +430,16 @@ msgid "Charging power"
 msgstr "Laadvermogen"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "Totaal"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "Elke kern"
@@ -467,6 +493,7 @@ msgstr "Het totale vermogen is niet beschikbaar. Alleen beheerders kunnen dit op
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "Het totale vermogen is niet beschikbaar. Deze computer geeft dit momenteel niet door."
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "Model"
@@ -479,6 +506,7 @@ msgstr "Spanning"
 msgid "{number} V"
 msgstr "{number} V"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "Conditie"
@@ -523,6 +551,7 @@ msgstr "{state}, nog {time}"
 msgid "Available"
 msgstr "Beschikbaar"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "Vrij"
@@ -543,7 +572,11 @@ msgstr "Elke 5 seconden"
 msgid "Every 10 seconds"
 msgstr "Elke 10 seconden"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "Open met"
 
@@ -556,6 +589,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "Vraag om bevestiging voordat apps en processen worden gestopt"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "Achtergrond"
 
@@ -567,6 +603,7 @@ msgstr "{number} {unit}/s"
 msgid "{done} of {total}"
 msgstr "{done} van {total}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "Wacht"
@@ -574,6 +611,11 @@ msgstr "Wacht"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "Mislukt"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -590,6 +632,12 @@ msgstr "Geen taken"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "Downloads, kopieeracties en andere lange taken verschijnen hier zolang ze bezig zijn."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -615,6 +663,18 @@ msgstr "{hours} u {minutes} min"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} d {hours} u"
+
+#~ msgid "View"
+#~ msgstr "Weergave"
+
+#~ msgid "In use"
+#~ msgstr "In gebruik"
+
+#~ msgid "Open with"
+#~ msgstr "Open met"
+
+#~ msgid "Background"
+#~ msgstr "Achtergrond"
 
 #~ msgid "Read"
 #~ msgstr "Gelezen"

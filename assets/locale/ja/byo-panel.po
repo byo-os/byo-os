@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "低電力"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "バランス"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "パフォーマンス"
 
@@ -121,14 +125,17 @@ msgstr "{app}のメニュー"
 msgid "Dark Mode"
 msgstr "ダークモード"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "消音"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "回転"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "横向き"
@@ -137,10 +144,12 @@ msgstr "横向き"
 msgid "Screenshot"
 msgstr "スクリーンショット"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "録音"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "強制終了…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "画面をロック"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app}（応答なし）"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done} / {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} / {total} {unit}"
 msgid "paused"
 msgstr "一時停止中"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "待機中"
@@ -255,6 +273,7 @@ msgstr "タスクマネージャーを開く"
 msgid "Now Playing"
 msgstr "再生中"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "タスク"
@@ -263,6 +282,7 @@ msgstr "タスク"
 msgid "Workspaces"
 msgstr "ワークスペース"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "ウィンドウ"
@@ -319,3 +339,12 @@ msgstr "新規ワークスペース"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "フルスクリーン"
+
+#~ msgid "Balanced"
+#~ msgstr "バランス"
+
+#~ msgid "Performance"
+#~ msgstr "パフォーマンス"
+
+#~ msgid "Lock Screen"
+#~ msgstr "画面をロック"

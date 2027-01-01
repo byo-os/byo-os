@@ -30,6 +30,7 @@ msgstr "الأسهم"
 msgid "Communication"
 msgstr "الاتصالات"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "التحرير"
@@ -69,6 +70,13 @@ msgstr "الأشخاص"
 msgid "Text"
 msgstr "نص"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "النقل"
@@ -93,6 +101,7 @@ msgstr "لون واحد"
 msgid "Interface Elements"
 msgstr "عناصر الواجهة"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "الوجوه"
@@ -211,7 +220,11 @@ msgstr "لم تُحدد أي أيقونة"
 msgid "Common sizes"
 msgstr "الأحجام الشائعة"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "الاستخدام"
 
@@ -224,6 +237,9 @@ msgid "Equivalent icons"
 msgstr "أيقونات مكافئة"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "تصدير"
 
@@ -353,6 +369,12 @@ msgstr "تعذر إنشاء الصورة"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "لم توفر خدمة الأيقونات صورة."
+
+#~ msgid "Usage"
+#~ msgstr "الاستخدام"
+
+#~ msgid "Export"
+#~ msgstr "تصدير"
 
 #~ msgid "Health"
 #~ msgstr "الحالة الصحية"

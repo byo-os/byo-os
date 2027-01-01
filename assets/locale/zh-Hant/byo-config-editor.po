@@ -18,6 +18,7 @@ msgstr "名稱不能包含換行"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "名稱只能包含 a–z、0–9、-、_ 和 ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "文字…"
@@ -38,6 +39,7 @@ msgstr "日期…"
 msgid "List…"
 msgstr "列表…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "表格…"
@@ -95,6 +97,7 @@ msgstr "範例：appearance.accent"
 msgid "Undo and Redo"
 msgstr "復原與重做"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "沒有更改過的設定"
 msgid "No keys"
 msgstr "沒有鍵"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "資料"
@@ -300,6 +304,7 @@ msgstr "鍵盤快速鍵"
 msgid "Menu with all apps"
 msgstr "列出所有 App 的選單"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "鎖定螢幕"
@@ -352,6 +357,7 @@ msgstr "照片"
 msgid "Videos and music"
 msgstr "影片和音樂"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "閱讀器"
@@ -376,6 +382,7 @@ msgstr "螢幕保護程式與睡眠"
 msgid "File search"
 msgstr "檔案搜尋"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "分享"
@@ -2276,10 +2283,12 @@ msgstr "匯入設定"
 msgid "The settings couldn’t be exported"
 msgstr "無法匯出設定"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "匯入"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "{count} 個網域"
 msgid "Text"
 msgstr "文字"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "數字"
@@ -2415,6 +2425,7 @@ msgstr "數字"
 msgid "Boolean"
 msgstr "布林值"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "表格"

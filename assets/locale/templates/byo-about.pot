@@ -8,6 +8,7 @@ msgstr ""
 msgid "{size} GB"
 msgstr ""
 
+#. The model of a computer or a part, such as a product name
 #: apps/about/src/lib.rs
 msgid "Model"
 msgstr ""

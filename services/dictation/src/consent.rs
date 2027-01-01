@@ -7,7 +7,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, SHEET, SHEET_TITLE};
 use byo_kit::props::get;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::online::{is_key, is_model};
 
@@ -190,7 +190,7 @@ impl Form {
                 );
                 field(
                     "model",
-                    tr!("Model"),
+                    trc!("AI", "Model"),
                     val("default-value", &*self.start[1]),
                     page,
                 );

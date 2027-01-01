@@ -251,6 +251,7 @@ msgstr "เริ่มจากอิมเมจแผ่นดิสก์"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "สแนปช็อตมีข้อมูลในดิสก์ แต่ไม่มีสิ่งที่เปิดอยู่ในหน่วยความจำ"
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "สแนปช็อต"
@@ -267,7 +268,11 @@ msgstr "พอร์ตบนคอมพิวเตอร์เครื่อ
 msgid "Forwarded ports"
 msgstr "พอร์ตที่ส่งต่อ"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "การแชร์"
 
@@ -563,6 +568,7 @@ msgstr "เปิดไม่ได้"
 msgid "Shutting down…"
 msgstr "กำลังปิดเครื่อง…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "กำลังทำงาน"
@@ -621,6 +627,7 @@ msgstr "สร้างเครื่องไม่ได้: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” ไม่ใช่อิมเมจแผ่นดิสก์หรืออิมเมจดิสก์"
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "สแนปช็อต"
@@ -681,6 +688,7 @@ msgstr "โฟลเดอร์เริ่มต้นสำหรับเค
 msgid "Closing the window with running machines"
 msgstr "เมื่อปิดหน้าต่างขณะมีเครื่องทำงานอยู่"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "ถาม"
@@ -701,6 +709,7 @@ msgstr "ส่ง ⌘ ไปยังเครื่องเสมือนเ�
 msgid "Command or Windows key"
 msgstr "ปุ่ม Command หรือ Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -720,6 +729,9 @@ msgstr "คุณไม่มีสิทธิ์ใช้ KVM เพิ่ม�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM ไม่พร้อมใช้งาน การจำลองเสมือนด้วยฮาร์ดแวร์อาจปิดอยู่ในการตั้งค่าเฟิร์มแวร์ของคอมพิวเตอร์เครื่องนี้"
+
+#~ msgid "Sharing"
+#~ msgstr "การแชร์"
 
 #~ msgid "Image"
 #~ msgstr "รูปภาพ"

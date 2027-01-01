@@ -8,7 +8,7 @@ use byo_kit::lists::{detail, label};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, Sent, Sheet, cut, flag_if};
 use byo_kit::{formats, here, language, ranges, split, titles};
-use byo_kit::{tr, tr_later, trc_later, trn};
+use byo_kit::{tr, tr_later, trc, trc_later, trn};
 use byo_strings::checks::Kind;
 use byo_strings::document::Entry;
 
@@ -63,6 +63,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         trc_later!("menu", "View"),
         &[
             ("show-all", tr_later!("All"), "Ctrl+Alt+1"),
+            // Translators: Shows only texts without a translation
             ("show-untranslated", tr_later!("Untranslated"), "Ctrl+Alt+2"),
             ("show-needs-work", tr_later!("Needs Work"), "Ctrl+Alt+3"),
             ("show-problems", tr_later!("With Problems"), "Ctrl+Alt+4"),
@@ -98,6 +99,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("take-2", tr_later!("Use Third Suggestion"), "Ctrl+3"),
             LINE,
             ("suggest", tr_later!("Suggest Translation"), "Ctrl+T"),
+            // Translators: The verb: has mistakes in a text corrected
             ("proofread", tr_later!("Proofread"), ""),
             (
                 "translate",
@@ -480,7 +482,8 @@ fn above_list(app: &App, doc: &Doc) -> Vec<Part> {
             let filter = [
                 val("options", filters.trim_end()),
                 val("value", filter),
-                val("aria-label", tr!("Show")),
+                // Translators: A label for which texts are shown
+                val("aria-label", trc!("label", "Show")),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("select", "filter", &filter);
@@ -488,11 +491,13 @@ fn above_list(app: &App, doc: &Doc) -> Vec<Part> {
                 "by-file={}\nby-state={}\nby-text={}",
                 tr!("Order in File"),
                 tr!("Untranslated First"),
+                // Translators: How texts are sorted
                 tr!("Alphabetical")
             );
             let sort = [
                 val("options", options),
                 val("value", sort),
+                // Translators: A label for the order of the texts
                 val("aria-label", tr!("Sort")),
                 val("class", "flex-1 min-w-0"),
             ];
@@ -529,6 +534,7 @@ fn sign(doc: &Doc, i: usize, entry: &Entry) -> [&'static str; 3] {
         State::Done => [
             "sf:checkmark.circle.fill fd:emblem-default fd:emblem-ok",
             "text-success",
+            // Translators: The state of a text
             tr!("Translated"),
         ],
     }
@@ -708,7 +714,8 @@ fn source(doc: &Doc, i: usize, entry: &Entry) -> Part {
                 |page| {
                     page.text(
                         "source-title",
-                        tr!("Original"),
+                        // Translators: The text that gets translated. A noun
+                        trc!("text", "Original"),
                         &format!("{HEADING} flex-1"),
                     );
                     if !is_template {

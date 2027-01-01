@@ -79,6 +79,7 @@ msgstr ""
 msgid "Changes since the last commit"
 msgstr ""
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr ""
@@ -141,6 +142,7 @@ msgstr ""
 msgid "The file can’t be saved: {error}"
 msgstr ""
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr ""
@@ -149,15 +151,18 @@ msgstr ""
 msgid "Not tracked"
 msgstr ""
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr ""
 
 #: services/versions/src/state.rs
+msgctxt "file"
 msgid "Deleted"
 msgstr ""
 
 #: services/versions/src/state.rs
+msgctxt "file"
 msgid "Added"
 msgstr ""
 
@@ -209,6 +214,7 @@ msgstr ""
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr ""
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr ""

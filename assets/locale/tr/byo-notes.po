@@ -23,6 +23,13 @@ msgstr "Metin Olarak Dışa Aktar…"
 msgid "Undo Delete"
 msgstr "Silmeyi Geri Al"
 
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr ""
+
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Heading"
@@ -32,6 +39,7 @@ msgstr "Başlık"
 msgid "Subheading"
 msgstr "Alt başlık"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
@@ -70,6 +78,9 @@ msgid "Strikethrough"
 msgstr "Üstü Çizili"
 
 #: apps/notes/src/draw.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Kod"
 
@@ -82,6 +93,7 @@ msgctxt "menu"
 msgid "Note"
 msgstr "Not"
 
+#. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
 msgstr "Sabitlenenler"
@@ -137,6 +149,7 @@ msgstr "Listeler"
 msgid "Add Link"
 msgstr "Bağlantı Ekle"
 
+#. The list of deleted notes
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 msgid "Recently Deleted"
@@ -329,3 +342,6 @@ msgid "{count} note"
 msgid_plural "{count} notes"
 msgstr[0] "{count} not"
 msgstr[1] "{count} not"
+
+#~ msgid "Code"
+#~ msgstr "Kod"

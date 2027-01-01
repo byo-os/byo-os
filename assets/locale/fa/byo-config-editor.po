@@ -18,6 +18,7 @@ msgstr "نام‌ها نمی‌توانند شکست خط داشته باشند"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "نام‌ها فقط می‌توانند a–z، 0–9، -، _ و . داشته باشند"
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "متن…"
@@ -38,6 +39,7 @@ msgstr "تاریخ…"
 msgid "List…"
 msgstr "فهرست…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "جدول…"
@@ -95,6 +97,7 @@ msgstr "مثال: appearance.accent"
 msgid "Undo and Redo"
 msgstr "واگرد و ازنو"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -126,6 +129,7 @@ msgstr "تنظیم تغییرکرده‌ای نیست"
 msgid "No keys"
 msgstr "کلیدی نیست"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "داده"
@@ -304,6 +308,7 @@ msgstr "میان‌برهای صفحه‌کلید"
 msgid "Menu with all apps"
 msgstr "منوی همهٔ برنامه‌ها"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "صفحهٔ قفل"
@@ -356,6 +361,7 @@ msgstr "عکس‌ها"
 msgid "Videos and music"
 msgstr "ویدیو و موسیقی"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "مطالعه"
@@ -380,6 +386,7 @@ msgstr "محافظ صفحه و خواب"
 msgid "File search"
 msgstr "جستجوی پرونده‌ها"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "هم‌رسانی"
@@ -2280,10 +2287,12 @@ msgstr "درون‌برد تنظیمات"
 msgid "The settings couldn’t be exported"
 msgstr "تنظیمات صادر نشد"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "درون‌برد"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2412,6 +2421,7 @@ msgstr[1] "{count} دامنه"
 msgid "Text"
 msgstr "متن"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "عدد"
@@ -2420,6 +2430,7 @@ msgstr "عدد"
 msgid "Boolean"
 msgstr "بولی"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "جدول"

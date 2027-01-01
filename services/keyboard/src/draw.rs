@@ -358,8 +358,10 @@ fn label_of(key: &Key, look: &Look) -> String {
         Act::Return => match look.enter {
             Enter::Return => "↩",
             Enter::Search => tr!("Search"),
+            // Translators: The Enter key of the keyboard on the screen, if it opens an address. It must be short
             Enter::Go => tr!("Go"),
             Enter::Send => tr!("Send"),
+            // Translators: The Enter key of the keyboard on the screen, if it goes to the next field. It must be short
             Enter::Next => tr!("Next"),
             Enter::Done => tr!("Done"),
         },

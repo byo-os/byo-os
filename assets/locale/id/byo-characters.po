@@ -26,6 +26,7 @@ msgstr "Makanan dan Minuman"
 msgid "Travel and Places"
 msgstr "Perjalanan dan Tempat"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "Aktivitas"
@@ -38,6 +39,7 @@ msgstr "Benda"
 msgid "Symbols and Signs"
 msgstr "Simbol dan Tanda"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "Bendera"
@@ -52,6 +54,9 @@ msgstr "Matematika"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "Mata Uang"
 
@@ -76,6 +81,7 @@ msgstr "Bentuk"
 msgid "Stars and Ornaments"
 msgstr "Bintang dan Ornamen"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "Teknis"
@@ -128,6 +134,7 @@ msgstr "Surrogate (UTF-16)"
 msgid "Noncharacter"
 msgstr "Bukan karakter"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "Belum ditetapkan"
@@ -148,6 +155,7 @@ msgstr "Huruf judul"
 msgid "Modifier letter"
 msgstr "Huruf pengubah"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "Huruf"
@@ -180,6 +188,7 @@ msgstr "Angka lainnya"
 msgid "Connector punctuation"
 msgstr "Tanda baca penghubung"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "Tanda pisah"
@@ -212,7 +221,11 @@ msgstr "Simbol pengubah"
 msgid "Symbol"
 msgstr "Simbol"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "Spasi"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "Kuning"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "Agak Terang"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "Agak Gelap"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "Warna Kulit"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "Tampilkan di Blok"
+
+#~ msgid "Currency"
+#~ msgstr "Mata Uang"
+
+#~ msgid "Space"
+#~ msgstr "Spasi"

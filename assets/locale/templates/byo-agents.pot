@@ -122,6 +122,12 @@ msgid "Ended"
 msgstr ""
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr ""
 
@@ -152,7 +158,9 @@ msgstr ""
 msgid "{used} of {total}"
 msgstr ""
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+msgctxt "button"
 msgid "Queue"
 msgstr ""
 
@@ -257,6 +265,7 @@ msgstr ""
 msgid "Downloaded on start"
 msgstr ""
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr ""
@@ -352,6 +361,7 @@ msgid "The terminal output is no longer available"
 msgstr ""
 
 #: apps/agents/src/stage.rs
+msgctxt "process"
 msgid "Finished"
 msgstr ""
 
@@ -363,10 +373,12 @@ msgstr ""
 msgid "Ended by signal {signal}"
 msgstr ""
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr ""
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr ""
@@ -375,7 +387,9 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+msgctxt "canceled"
 msgid "Stopped"
 msgstr ""
 
@@ -387,6 +401,7 @@ msgstr ""
 msgid "With {name}"
 msgstr ""
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr ""
@@ -435,6 +450,7 @@ msgstr ""
 msgid "Restart"
 msgstr ""
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr ""
@@ -519,10 +535,12 @@ msgstr ""
 msgid "{number}, from line {line}"
 msgstr ""
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr ""
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr ""

@@ -251,6 +251,7 @@ msgstr "광학 디스크 이미지에서 시작"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "스냅샷에는 디스크가 포함되지만 메모리에 열려 있는 내용은 포함되지 않습니다."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "스냅샷"
@@ -267,7 +268,11 @@ msgstr "이 컴퓨터의 포트와 가상 머신의 포트 순입니다. 이 컴
 msgid "Forwarded ports"
 msgstr "전달된 포트"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "공유"
 
@@ -563,6 +568,7 @@ msgstr "열 수 없음"
 msgid "Shutting down…"
 msgstr "시스템 종료 중…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "실행 중"
@@ -621,6 +627,7 @@ msgstr "가상 머신을 생성할 수 없습니다: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "‘{name}’ 파일은 광학 디스크 이미지나 디스크 이미지가 아닙니다."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "스냅샷"
@@ -681,6 +688,7 @@ msgstr "새 가상 머신의 기본 폴더"
 msgid "Closing the window with running machines"
 msgstr "가상 머신 실행 중에 창을 닫을 때"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "묻기"
@@ -701,6 +709,7 @@ msgstr "가상 머신에 ⌘ 키를 다음으로 보내기"
 msgid "Command or Windows key"
 msgstr "Command 또는 Windows 키"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -720,6 +729,9 @@ msgstr "KVM을 사용할 권한이 없습니다. 계정을 ‘kvm’ 그룹에 �
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM을 사용할 수 없습니다. 이 컴퓨터의 펌웨어 설정에서 하드웨어 가상화가 꺼져 있을 수 있습니다."
+
+#~ msgid "Sharing"
+#~ msgstr "공유"
 
 #~ msgid "Image"
 #~ msgstr "이미지"

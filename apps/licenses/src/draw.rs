@@ -986,6 +986,7 @@ pub fn popup(app: &App, event: &[Prop], page: &mut Page) {
 
 pub fn about_window(page: &mut Page) {
     let window = [
+        // Translators: Title of the window with information about an app
         val("title", tr!("About")),
         val("app-id", APP),
         val("width", "320"),

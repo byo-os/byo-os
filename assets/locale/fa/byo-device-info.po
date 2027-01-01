@@ -87,9 +87,16 @@ msgid "Server"
 msgstr "سرور"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "تک‌بُرد"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -101,6 +108,7 @@ msgstr "مدل"
 msgid "Processor"
 msgstr "پردازنده"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -136,6 +144,7 @@ msgstr "سیستم‌عامل"
 msgid "Kernel"
 msgstr "هسته"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -168,6 +177,7 @@ msgstr "پردازنده‌ها"
 msgid "Cores"
 msgstr "هسته‌ها"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -181,15 +191,18 @@ msgstr "بیشترین بسامد"
 msgid "Minimum frequency"
 msgstr "کمترین بسامد"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "تنظیم‌گر بسامد"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "قابلیت‌ها"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -216,12 +229,16 @@ msgstr "پرونده‌های موجود در حافظهٔ نهان"
 msgid "Waiting to be written"
 msgstr "در انتظار نوشته شدن"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "مشترک"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "نصب‌شده"
 
@@ -239,6 +256,7 @@ msgstr "سرعت"
 msgid "Part number"
 msgstr "شماره قطعه"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -248,16 +266,18 @@ msgstr "راه‌انداز"
 msgid "Driver version"
 msgstr "نسخهٔ راه‌انداز"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "در حال استفاده"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "حافظهٔ در حال استفاده"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "گذرگاه"
@@ -283,6 +303,8 @@ msgstr "{size} اینچ ({width} × {height} سانتی‌متر)"
 msgid "Native resolution"
 msgstr "وضوح اصلی"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -350,6 +372,7 @@ msgstr "وای‌فای"
 msgid "Ethernet"
 msgstr "اترنت"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "پل"
@@ -377,6 +400,7 @@ msgstr "نشانی‌ها"
 msgid "Router"
 msgstr "مسیریاب"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "سیگنال"
@@ -415,6 +439,7 @@ msgstr "سرورهای DNS"
 msgid "Adapter {name}"
 msgstr "آداپتور {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "رابط"
@@ -428,6 +453,7 @@ msgstr "تراشه‌ها"
 msgid "Unknown device"
 msgstr "دستگاه ناشناخته"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -437,6 +463,7 @@ msgstr "برق"
 msgid "USB version"
 msgstr "نسخهٔ USB"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "درگاه"
@@ -446,6 +473,9 @@ msgid "Card manufacturer"
 msgstr "سازندهٔ کارت"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "پیوند"
 
@@ -466,10 +496,12 @@ msgstr "دستهٔ بازی"
 msgid "Mouse"
 msgstr "موشی"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "دکمه‌ها"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -520,12 +552,14 @@ msgstr "پر"
 msgid "Battery ({name})"
 msgstr "باتری ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "سطح"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -544,6 +578,7 @@ msgstr "تعداد چرخه‌ها"
 msgid "Voltage"
 msgstr "ولتاژ"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "فناوری"
@@ -582,6 +617,7 @@ msgstr "دماها"
 msgid "Kernel build"
 msgstr "ساخت هسته"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "بسته‌ها"
@@ -613,6 +649,7 @@ msgid_plural "{count} bytes"
 msgstr[0] "{count} بایت"
 msgstr[1] "{count} بایت"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "فعالیت"
@@ -633,6 +670,13 @@ msgstr "هستهٔ {number}"
 msgid "Usage"
 msgstr "مصرف"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "موجود"
@@ -645,10 +689,12 @@ msgstr "حافظهٔ مبادله در حال استفاده"
 msgid "Removable, read-only"
 msgstr "جداشدنی، فقط‌خواندنی"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "جداشدنی"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "فقط‌خواندنی"
@@ -690,6 +736,7 @@ msgstr "کم‌مصرف"
 msgid "Level {number}"
 msgstr "سطح {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "بسامد"
@@ -707,10 +754,12 @@ msgstr "دستورالعمل L1"
 msgid "L1 data"
 msgstr "دادهٔ L1"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "ماژول"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -724,6 +773,7 @@ msgstr "روشن، نمایشگر اصلی"
 msgid "Resolution"
 msgstr "وضوح"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -747,6 +797,7 @@ msgstr "خارجی"
 msgid "Location"
 msgstr "مکان"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "کانال"
@@ -759,6 +810,7 @@ msgstr "سیگنال و نویز"
 msgid "Security"
 msgstr "امنیت"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "آداپتور"
@@ -783,11 +835,14 @@ msgstr "جعبه {percent}"
 msgid "Output and input"
 msgstr "خروجی و ورودی"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "خروجی"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -809,6 +864,7 @@ msgstr "کانال‌های ورودی"
 msgid "Sample rate"
 msgstr "نرخ نمونه‌برداری"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "شکاف"
@@ -829,6 +885,7 @@ msgstr "موشی یا صفحهٔ لمسی"
 msgid "Touch or pen"
 msgstr "لمس یا قلم"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "وضعیت سلامت"
@@ -973,6 +1030,11 @@ msgstr "مقیاس"
 msgid "Muted"
 msgstr "بی‌صدا"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "در حال استفاده"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "بلندی صدا"
@@ -1040,9 +1102,16 @@ msgstr "مؤلفه‌های میزکار"
 msgid "Not responding"
 msgstr "پاسخ نمی‌دهد"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "در حال اجرا"
+
+#~ msgid "Installed"
+#~ msgstr "نصب‌شده"
+
+#~ msgid "Link"
+#~ msgstr "پیوند"
 
 #~ msgid "Received"
 #~ msgstr "دریافت‌شده"

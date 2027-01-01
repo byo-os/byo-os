@@ -68,7 +68,7 @@ pub fn phrase(phrase: &'static str) -> (&'static str, &'static str) {
 /// By what they are for. People translate them from their own language into another one.
 pub static PHRASES: [(&str, &[&str]); 6] = [
     (
-        tr_later!("Basics"),
+        tr_later!("phrases", "Basics"),
         &[
             tr_later!("Hello."),
             tr_later!("Goodbye."),

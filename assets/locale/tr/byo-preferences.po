@@ -179,18 +179,23 @@ msgstr "Renk düzeni"
 msgid "Customize…"
 msgstr "Özelleştir…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "Etkin değil"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "Etkin"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "Seçili"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -373,6 +378,7 @@ msgstr "Çok küçük"
 msgid "Extra large"
 msgstr "Çok büyük"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "Çok Büyük"
@@ -448,6 +454,7 @@ msgstr "Gümüş"
 msgid "Teal"
 msgstr "Camgöbeği"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "Lacivert"
@@ -512,6 +519,7 @@ msgstr "Koyu Modda Görüntü"
 msgid "Use Same Image"
 msgstr "Aynı Görüntüyü Kullan"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "Ölçekleme"
@@ -629,10 +637,12 @@ msgstr "Metinler ve denetimler nettir. Yalnızca uygulamaların kendi çizdikler
 msgid "Fractional scaling"
 msgstr "Kesirli ölçekleme"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "Net"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "Eşit"
@@ -657,6 +667,7 @@ msgstr "Yazılım, Birleştirme Olmadan"
 msgid "Software, Simplified"
 msgstr "Yazılım, Basitleştirilmiş"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -679,10 +690,12 @@ msgstr "4 Gri Tonu"
 msgid "Black and White"
 msgstr "Siyah Beyaz"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "Normal"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -782,6 +795,7 @@ msgstr "Uygulama menüleri"
 msgid "Top of screen"
 msgstr "Ekranın üstünde"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -789,9 +803,9 @@ msgstr "Pencerelerde"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "Kayan"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -997,12 +1011,13 @@ msgstr "Ses yüksekliği"
 msgid "Unmute"
 msgstr "Sesi Aç"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "Çıkış"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "Giriş"
 
@@ -1066,7 +1081,7 @@ msgid "Low Power"
 msgstr "Düşük Güç"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Dengeli"
 
@@ -1162,6 +1177,7 @@ msgstr "Tek satırlık alanlar ekleme modunda başlar"
 msgid "Text editing"
 msgstr "Metin düzenleme"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "Standart"
@@ -1189,6 +1205,7 @@ msgstr "Kaydırırken"
 msgid "Overscroll"
 msgstr "Kaydırma sonu etkisi"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "Sekme"
@@ -1232,6 +1249,7 @@ msgstr "Pencere animasyonları"
 msgid "Fade and zoom"
 msgstr "Solma ve büyüme"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "Soluk"
@@ -1403,6 +1421,7 @@ msgstr "byo-settings çalışmadığı için ayarlar kullanılamıyor"
 msgid "Nudge Flat"
 msgstr "Nudge Düz"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "Özgün Öge"
@@ -1415,6 +1434,7 @@ msgstr "Yuvarlatılmış"
 msgid "Squircle"
 msgstr "Süper elips"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "Daire"
@@ -1448,6 +1468,7 @@ msgstr "Dock konumu"
 msgid "App menu style"
 msgstr "Uygulama menüsü stili"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "Başlıklar"
@@ -1484,6 +1505,7 @@ msgstr "Temanın duvar kâğıdı"
 msgid "Same for all"
 msgstr "Tümü için aynı"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "Farklı"
@@ -1547,6 +1569,7 @@ msgstr "Masaüstü ve Dock"
 msgid "Menus"
 msgstr "Menüler"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1608,6 +1631,7 @@ msgstr "Gelen Kutusu"
 msgid "Photos"
 msgstr "Fotoğraflar"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "Ana Klasör"
@@ -1656,6 +1680,7 @@ msgstr "Domates"
 msgid "Not Next to It"
 msgstr "Yanında Değil"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "Üstünde"
@@ -1668,6 +1693,7 @@ msgstr "Altında"
 msgid "Not on the same network"
 msgstr "Aynı ağda değil"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "Kilitli"
@@ -1760,11 +1786,13 @@ msgstr "VPN dosyaları bu bilgisayarda içe aktarılamıyor"
 msgid "Couldn’t import the file"
 msgstr "Dosya içe aktarılamadı"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "Arşivleri açma"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "Arşivi Aç"
@@ -1772,6 +1800,13 @@ msgstr "Arşivi Aç"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "İçindekileri göster"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1796,6 +1831,7 @@ msgstr "Yalnızca çevrimiçi olduklarında"
 msgid "Pause indexing"
 msgstr "Dizin oluşturmayı duraklat"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1839,6 +1875,7 @@ msgstr "Birkaç saniye köşede görünür. Açmak için basın veya bir yere s�
 msgid "Include window shadows"
 msgstr "Pencere gölgelerini dahil et"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "Kayıtlar"
@@ -1896,6 +1933,7 @@ msgid_plural "After {count} minutes"
 msgstr[0] "{count} dakika sonra"
 msgstr[1] "{count} dakika sonra"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "Kilit ekranı"
@@ -1977,6 +2015,7 @@ msgstr "Sabitlenen ögeler sayılmaz"
 msgid "Maximum number"
 msgstr "En fazla sayı"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "Saklama süresi"
@@ -1997,6 +2036,7 @@ msgstr "30 gün"
 msgid "1 year"
 msgstr "1 yıl"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "Süresiz"
@@ -2122,6 +2162,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "panel görev çubuğu"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2168,6 +2209,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "ekran ekranlar monitör monitörler çözünürlük yerleşim"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "Güç"
 
@@ -2239,10 +2283,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "sistem bilgisayar"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "Hakkında"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2359,10 +2405,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "korumalı alan sandbox kısıtla dosyalar ağ erişim uygulamalar"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "Ekranı Kilitle"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2864,16 +2912,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "büyük harfler cümleler ekran klavyesi shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "Nokta kısayolu"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "nokta çift dokunma boşluk iki kez ekran klavyesi"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2932,6 +2983,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "tahmin cümleler sözcükler kelimeler yapay zeka yz ai dil modeli ekran klavyesi"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2961,11 +3013,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command ctrl alt escape tab terminal kod"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "Tuş sesleri"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3541,6 +3595,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "paylaş yazdır diğer aygıtlar"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3561,6 +3616,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "dizin oluşturmayı durdur pil"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3928,6 +3984,7 @@ msgstr "Altta sekmeler"
 msgid "Separate page"
 msgstr "Ayrı sayfa"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3968,10 +4025,15 @@ msgstr "Ekran ve Uyku"
 msgid "Sleep when plugged in"
 msgstr "Prize takılıyken uyut"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "Uyut"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "Rastgele"
@@ -3984,6 +4046,7 @@ msgstr "Her seferinde başka biri."
 msgid "Start Now"
 msgstr "Şimdi Başlat"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "Mesaj"
@@ -3992,7 +4055,11 @@ msgstr "Mesaj"
 msgid "Choose Folder…"
 msgstr "Klasör Seç…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "Başlat"
 
@@ -4037,10 +4104,12 @@ msgstr "Yeni sözcükleri öğren"
 msgid "Words stay on this device"
 msgstr "Sözcükler bu aygıtta kalır"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Nokta eklemek için boşluk tuşuna iki kez basın"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Tipografik tırnak ve tire kullanır"
@@ -4074,9 +4143,15 @@ msgstr "Sol El"
 msgid "Right Hand"
 msgstr "Sağ El"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "Bölünmüş"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Kayan"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4138,6 +4213,7 @@ msgstr "Adresler ve parolalar için her zaman oradadır"
 msgid "Add keyboard"
 msgstr "Klavye ekle"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "Tahminli"
@@ -4165,6 +4241,12 @@ msgstr "Telefonlarda, diğer aygıtlarda ise bir metin alanı seçtiğinizde"
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "Metin girilecek bir yer olmasa da ekranda kalır"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4194,6 +4276,7 @@ msgstr "Yaklaşık 40 dilin en sık kullanılan sözcüklerini indirin"
 msgid "Word lists"
 msgstr "Sözcük listeleri"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "Al…"
@@ -4215,12 +4298,12 @@ msgstr "Öğrenilen sözcükler"
 msgid "Removed suggestions"
 msgstr "Kaldırılan öneriler"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "Geri Yükle"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "Tuşlar"
@@ -4270,6 +4353,7 @@ msgstr "Gezinme Tuşları ve Sayısal Tuş Takımı"
 msgid "Additional keys"
 msgstr "Ek tuşlar"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "Klavye geri bildirimi"
@@ -4277,6 +4361,12 @@ msgstr "Klavye geri bildirimi"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "Fare veya dokunmatik ekran için bir bilgisayar klavyesi"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4324,6 +4414,7 @@ msgstr "Çalışma Alanları"
 msgid "Shared ones switch on all displays at once"
 msgstr "Ortak olanlar tüm ekranlarda aynı anda değişir"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "Ayrı"
@@ -4341,6 +4432,7 @@ msgstr "Her ekranın numarasını ve adını o ekranda gösterir"
 msgid "Display numbers"
 msgstr "Ekran numaraları"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "Tanımla"
@@ -4369,10 +4461,12 @@ msgstr "Kullanım biçimi"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "Telefonlarda ana ekran ve ekranı dolduran uygulamalar bulunur. Diğer ekranlarla birlikte yerleştirilmezler."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "Dikey"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "Yatay"
@@ -4411,10 +4505,18 @@ msgstr[1] "Yeni çözünürlüğü tutmazsanız {count} saniye içinde önceki �
 msgid "Keep This Resolution?"
 msgstr "Bu Çözünürlük Tutulsun mu?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "Tut"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4428,10 +4530,12 @@ msgstr "WEP (güvenli değil)"
 msgid "WPA Enterprise"
 msgstr "WPA Kurumsal"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "Zayıf"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "Orta"
@@ -4440,6 +4544,7 @@ msgstr "Orta"
 msgid "Good"
 msgstr "İyi"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "Mükemmel"
@@ -4504,6 +4609,7 @@ msgstr "Değişiklikler uygulanamadı"
 msgid "Automatic (DHCP)"
 msgstr "Otomatik (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "Elle"
@@ -4616,6 +4722,7 @@ msgstr "Sınırlı ağ"
 msgid "Connection"
 msgstr "Bağlantı"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "Sinyal"
@@ -4625,6 +4732,7 @@ msgstr "Sinyal"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "Kanal"
@@ -4649,6 +4757,7 @@ msgstr "IPv6 adresi"
 msgid "Hardware address"
 msgstr "Donanım adresi"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "Arabirim"
@@ -4666,6 +4775,9 @@ msgid "Unpair…"
 msgstr "Eşlemeyi Kaldır…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "Katıl"
 
@@ -4718,10 +4830,12 @@ msgstr "Yeniden kullanmak için yeniden eşlemeniz gerekir."
 msgid "Its settings will be deleted."
 msgstr "Ayarları silinecek."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "Unut"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Bu ağa yeniden katılmak için parola gerekir."
@@ -4734,6 +4848,7 @@ msgstr "Mikrofonlu kulaklık"
 msgid "Headphones"
 msgstr "Kulaklık"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "Hoparlör"
@@ -4746,7 +4861,11 @@ msgstr "Fare"
 msgid "Game controller"
 msgstr "Oyun kumandası"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "Tablet"
 
@@ -4778,6 +4897,7 @@ msgstr "Control’e İki Kez Bas"
 msgid "Press Alt Twice"
 msgstr "Alt’a İki Kez Bas"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "Canlı"
@@ -4786,10 +4906,17 @@ msgstr "Canlı"
 msgid "Online Service"
 msgstr "Çevrimiçi Hizmet"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "Hızlı"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Dengeli"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "Doğru"
@@ -4806,6 +4933,7 @@ msgstr "Söyledikleriniz bu bilgisayarda metne çevrilir ve hiçbir yere gönder
 msgid "Use the microphone for dictation"
 msgstr "Dikte için mikrofonu kullan"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "Kısayol"
@@ -4833,6 +4961,9 @@ msgstr "Bilgisayarınız yeterince hızlıysa metin siz konuşurken, değilse he
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Model"
 
@@ -4862,7 +4993,11 @@ msgstr "Ses"
 msgid "Not Installed"
 msgstr "Yüklü Değil"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "Örnek"
 
@@ -4894,6 +5029,7 @@ msgstr "Dil ekle"
 msgid "Date and time"
 msgstr "Tarih ve saat"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "Ayarla…"
@@ -4979,6 +5115,7 @@ msgstr "Fahrenhayt"
 msgid "Temperature"
 msgstr "Sıcaklık"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "Metrik"
@@ -5003,6 +5140,7 @@ msgstr "Yazıcı bulunamadı"
 msgid "Printing"
 msgstr "Yazdırılıyor"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "Hazır"
@@ -5051,10 +5189,16 @@ msgstr "Sistem Ayarları’nı Aç"
 msgid "VPN files"
 msgstr "VPN dosyaları"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "Modern"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5067,6 +5211,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "İş istasyonları"
@@ -5088,9 +5233,22 @@ msgstr "Ayarları Temaya Uydur…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "Yeterli alan yoksa önce üstteki simgeler gizlenir"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "Sıra"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5337,6 +5495,7 @@ msgstr "Yüksek Dinamik Aralık"
 msgid "Dock Hiding"
 msgstr "Dock’u Gizleme"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "Küçültme"
@@ -5409,6 +5568,7 @@ msgstr "Ölçü Birimleri"
 msgid "First Day of the Week"
 msgstr "Haftanın İlk Günü"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Sekmeler"
@@ -5537,6 +5697,7 @@ msgstr "Metin Düzenleme"
 msgid "Keyboard Navigation"
 msgstr "Klavyeyle Gezinme"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5678,6 +5839,7 @@ msgstr "Shift ile Geçiş"
 msgid "Chinese Punctuation"
 msgstr "Çince Noktalama"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "Öğrenme"
@@ -5687,6 +5849,7 @@ msgstr "Öğrenme"
 msgid "Provider"
 msgstr "Sağlayıcı"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5700,10 +5863,12 @@ msgstr "PIN"
 msgid "4 to 16 digits"
 msgstr "4 - 16 rakam"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "Desen"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PIN’den daha az güvenli"
@@ -5776,6 +5941,7 @@ msgstr "Çevrimiçi kaynaklar IP adresinizi görebilir"
 msgid "Source"
 msgstr "Kaynak"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "Konu"
@@ -5964,6 +6130,27 @@ msgstr "Metin yalnızca siz bir yazma aracı seçtiğinizde gönderilir"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Metin almasına izin verildi"
+
+#~ msgid "Power"
+#~ msgstr "Güç"
+
+#~ msgid "Sleep"
+#~ msgstr "Uyut"
+
+#~ msgid "Start"
+#~ msgstr "Başlat"
+
+#~ msgid "Join"
+#~ msgstr "Katıl"
+
+#~ msgid "Tablet"
+#~ msgstr "Tablet"
+
+#~ msgid "Model"
+#~ msgstr "Model"
+
+#~ msgid "Sample"
+#~ msgstr "Örnek"
 
 #~ msgid "Image"
 #~ msgstr "Görüntü"

@@ -30,6 +30,7 @@ msgstr "Panah"
 msgid "Communication"
 msgstr "Komunikasi"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "Pengeditan"
@@ -69,6 +70,13 @@ msgstr "Orang"
 msgid "Text"
 msgstr "Teks"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "Transportasi"
@@ -93,6 +101,7 @@ msgstr "Satu Warna"
 msgid "Interface Elements"
 msgstr "Elemen Antarmuka"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "Wajah"
@@ -201,7 +210,11 @@ msgstr "Tidak Ada Ikon yang Dipilih"
 msgid "Common sizes"
 msgstr "Ukuran umum"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "Penggunaan"
 
@@ -214,6 +227,9 @@ msgid "Equivalent icons"
 msgstr "Ikon yang setara"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "Ekspor"
 
@@ -338,6 +354,12 @@ msgstr "Tidak dapat membuat gambar"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Layanan ikon tidak memberikan gambar."
+
+#~ msgid "Usage"
+#~ msgstr "Penggunaan"
+
+#~ msgid "Export"
+#~ msgstr "Ekspor"
 
 #~ msgid "Health"
 #~ msgstr "Kesehatan"

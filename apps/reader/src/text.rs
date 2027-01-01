@@ -358,6 +358,7 @@ impl App {
             let colors = colors.map(|(name, label, _)| {
                 Row::can(&format!("highlight-{name}"), tr_now!(label), has_some)
             });
+            // Translators: Marks the selected text with a color
             rows.push(Row::Menu(tr!("Highlight"), colors.collect()));
             rows.push(Row::can("note", tr!("Add Note…"), has_some));
         }

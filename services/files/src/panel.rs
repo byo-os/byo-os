@@ -11,7 +11,7 @@ use byo_kit::formats;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::get;
-use byo_kit::{tr, tr_later, tr_now, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trn};
 
 use crate::devices::{Devices, device_in};
 use crate::folder::{About, Entry, Folders, Place, describe_kind, describe_time};
@@ -30,6 +30,7 @@ const SPRING: Duration = Duration::from_millis(900);
 pub const SIZES: [(u32, &str); 6] = [
     (32, tr_later!("Extra Small")),
     (48, tr_later!("Small")),
+    // Translators: A size of icons
     (64, tr_later!("Medium")),
     (96, tr_later!("Large")),
     (128, tr_later!("Extra Large")),
@@ -227,14 +228,23 @@ impl View {
             ("size", tr!("Size"), size),
             (
                 "modified",
-                tr!("Modified"),
+                // Translators: When a file was changed last
+                trc!("date", "Modified"),
                 describe_time(entry.modified, &now),
             ),
-            ("created", tr!("Created"), describe_time(created, &now)),
+            (
+                "created",
+                trc!("date", "Created"),
+                describe_time(created, &now),
+            ),
             // Translators: the folder that a file is in
             ("where", tr!("Where"), folder),
             // Translators: the file that an alias leads to
-            ("link", tr!("Original"), leads_to.unwrap_or_default()),
+            (
+                "link",
+                trc!("file", "Original"),
+                leads_to.unwrap_or_default(),
+            ),
         ];
         page.view(&id("facts"), "w-full flex-col gap-1", |page| {
             for (name, label, value) in facts.iter().filter(|(.., v)| !v.is_empty()) {

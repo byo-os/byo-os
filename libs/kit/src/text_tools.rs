@@ -14,13 +14,14 @@ use byo::emitter::Emitter;
 use crate::out::{flag, val};
 use crate::page::{Page, cut};
 use crate::props::{get, has};
-use crate::{tr, tr_later};
+use crate::{tr, tr_later, trc};
 
 /// The objects to observe. Only these services can make them.
 pub const OBSERVED: [&str; 4] = ["writing-tools", "dictionary", "speech", "dictation"];
 
 /// Names and labels of what is only for text that can be changed
 const CHANGES: [(&str, &str); 5] = [
+    // Translators: The verb: has mistakes in a text corrected
     ("proofread", tr_later!("Proofread")),
     ("rewrite", tr_later!("Rewrite")),
     ("shorten", tr_later!("Make Concise")),
@@ -310,7 +311,8 @@ impl TextTools {
         ));
         items.push(Item::Menu {
             name: "languages",
-            label: tr!("Translate"),
+            // Translators: A submenu with languages, which translates the text
+            label: trc!("button", "Translate"),
             items: languages,
         });
         let menu = Item::Menu {

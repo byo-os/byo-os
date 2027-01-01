@@ -453,6 +453,7 @@ impl Print {
                             self.draw_presets(page)
                         });
                         if has_printer {
+                            // Translators: How many copies to print
                             row(page, "copies", tr!("Copies"), &|page| {
                                 let props = [
                                     val("min", "1"),
@@ -487,6 +488,7 @@ impl Print {
                             }
                         });
                         if has_printer && self.abilities.has_sides {
+                            // Translators: Whether to print on one or both sides of the paper
                             row(page, "sides", tr!("Sides"), &|page| {
                                 let options = format!(
                                     "one={}\nlong={}\nshort={}",
@@ -509,7 +511,9 @@ impl Print {
                             let options = format!(
                                 "auto={}\nportrait={}\nlandscape={}",
                                 tr!("Automatic"),
+                                // Translators: The paper is higher than wide
                                 tr!("Portrait"),
+                                // Translators: The paper is wider than high
                                 tr!("Landscape")
                             );
                             select(page, "way", &options, settings.way.name());
@@ -522,6 +526,7 @@ impl Print {
                             select(page, "per-sheet", &options.join("\n"), &value);
                         });
                         if settings.per_sheet == 1 {
+                            // Translators: How large the page is printed, in percent
                             row(page, "scale", tr!("Scale"), &|page| {
                                 let options =
                                     format!("fit={}\nscale={}", tr!("Fit to paper"), tr!("Custom"));

@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "Klip"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "Kırp"
@@ -89,6 +90,7 @@ msgstr "Oynatma"
 msgid "Play or Pause"
 msgstr "Çal veya Duraklat"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "Geri Sar"
@@ -125,13 +127,18 @@ msgstr "Sona Git"
 msgid "Show Details"
 msgstr "Ayrıntıları Göster"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "Boş"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "Özgün Öge"
+msgstr "Özgün"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "Yalnızca ses"
 msgid "The picture is black here."
 msgstr "Resim burada siyah."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "Bul…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "Kararma"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "Normal"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "Biçim"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "Özgün Öge"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Çözünürlük"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "Özgün Öge"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "Kare hızı"
 msgid "Codec"
 msgstr "Codec"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "Hedef"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "Kalite"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "Dosya boyutu"
@@ -681,6 +709,15 @@ msgstr "ffmpeg’in bildirdiği hata: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg, hata iletisi vermeden başarısız oldu."
+
+#~ msgid "Free"
+#~ msgstr "Boş"
+
+#~ msgid "Original"
+#~ msgstr "Özgün Öge"
+
+#~ msgid "Normal"
+#~ msgstr "Normal"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

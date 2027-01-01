@@ -38,6 +38,7 @@ msgstr "Копіювати як шлях"
 msgid "Move Item Here"
 msgstr "Перемістити елемент сюди"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "Стоси"
@@ -58,6 +59,7 @@ msgstr "Типовий розмір іконок"
 msgid "Show Hidden Files"
 msgstr "Показувати приховані файли"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "Вручну"
@@ -90,6 +92,7 @@ msgstr "Програма"
 msgid "Change Wallpaper…"
 msgstr "Змінити шпалери…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "Домашня папка"

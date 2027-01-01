@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: apps/licenses/src/catalog.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "الرمز"
 
@@ -220,6 +223,7 @@ msgstr "أبرز أصحاب حقوق النشر"
 msgid "< {percent}"
 msgstr "< {percent}"
 
+#. Title of the window with information about an app
 #: apps/licenses/src/draw.rs
 msgid "About"
 msgstr "حول"
@@ -285,6 +289,7 @@ msgstr "يُستخدم في"
 msgid "Public domain"
 msgstr "الملكية العامة"
 
+#. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
 msgstr "متساهل"
@@ -316,3 +321,6 @@ msgstr "يجب أن تبقى الأعمال التي تتضمنه مفتوحة �
 #: apps/licenses/src/spdx.rs
 msgid "Unknown or custom terms"
 msgstr "شروط غير معروفة أو مخصصة"
+
+#~ msgid "Code"
+#~ msgstr "الرمز"

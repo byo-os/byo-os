@@ -30,6 +30,7 @@ msgstr "Стрелки"
 msgid "Communication"
 msgstr "Общение"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "Правка"
@@ -69,6 +70,13 @@ msgstr "Люди"
 msgid "Text"
 msgstr "Текст"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "Транспорт"
@@ -93,6 +101,7 @@ msgstr "Одноцветные"
 msgid "Interface Elements"
 msgstr "Элементы интерфейса"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "Лица"
@@ -205,7 +214,11 @@ msgstr "Значок не выбран"
 msgid "Common sizes"
 msgstr "Обычные размеры"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "Использование"
 
@@ -218,6 +231,9 @@ msgid "Equivalent icons"
 msgstr "Равнозначные значки"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "Экспортировать"
 
@@ -344,6 +360,12 @@ msgstr "Не удалось создать изображение"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Служба значков не предоставила изображение."
+
+#~ msgid "Usage"
+#~ msgstr "Использование"
+
+#~ msgid "Export"
+#~ msgstr "Экспортировать"
 
 #~ msgid "Health"
 #~ msgstr "Состояние"

@@ -52,6 +52,7 @@ msgstr[1] "{count} दिन में पूर्णिमा"
 msgid "No Photos"
 msgstr "कोई तस्वीर नहीं"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "टाइमर"

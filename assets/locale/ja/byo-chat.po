@@ -120,6 +120,7 @@ msgstr "削除されたメッセージ"
 msgid "Message not available"
 msgstr "メッセージを利用できません"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "編集済み"
@@ -208,6 +209,9 @@ msgid "Pictures and Files"
 msgstr "画像とファイル"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "まだありません"
 
@@ -328,6 +332,7 @@ msgstr "ほかのデバイスを待っています"
 msgid "Waiting for {people}"
 msgstr "{people}を待っています"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "送信済み"
@@ -342,6 +347,7 @@ msgstr "未配信"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "既読"
 
@@ -349,6 +355,7 @@ msgstr "既読"
 msgid "Read by {people}"
 msgstr "既読：{people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "配信済み"
@@ -380,3 +387,9 @@ msgstr "画像を自動的に保存"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "1枚20 MBまで"
+
+#~ msgid "None yet"
+#~ msgstr "まだありません"
+
+#~ msgid "Read"
+#~ msgstr "既読"

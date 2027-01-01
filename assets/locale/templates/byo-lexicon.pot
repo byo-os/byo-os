@@ -5,6 +5,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: apps/lexicon/src/downloads.rs
+msgctxt "downloads"
 msgid "Available"
 msgstr ""
 
@@ -53,6 +54,7 @@ msgid "No results for “{text}”"
 msgstr ""
 
 #: apps/lexicon/src/draw.rs
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr ""
 

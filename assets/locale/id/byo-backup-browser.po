@@ -48,6 +48,7 @@ msgstr "Riwayat"
 msgid "Show Files"
 msgstr "Tampilkan File"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Lebih Lama"
@@ -131,6 +132,7 @@ msgstr "Lihat file Anda seperti dahulu, dan pulihkan."
 msgid "Earlier versions"
 msgstr "Versi sebelumnya"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Belum ada"
@@ -259,6 +261,7 @@ msgstr "Disk"
 msgid "{free} of {total} available"
 msgstr "{free} dari {total} tersedia"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr "Kode QR"
 msgid "Backup Key"
 msgstr "Kunci Cadangan"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "Untuk"
@@ -481,6 +485,13 @@ msgstr "Komputer ini"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} tersedia)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Tawarkan"
@@ -670,6 +681,7 @@ msgstr "Ubah ukuran untuk “{name}”"
 msgid "Size in GB"
 msgstr "Ukuran dalam GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Ubah"
@@ -771,6 +783,7 @@ msgstr "Gunakan jaringan yang mungkin berbayar"
 msgid "Upload speed"
 msgstr "Kecepatan unggah"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Tidak terbatas"

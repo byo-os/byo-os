@@ -18,6 +18,7 @@ msgstr "Słowniki"
 msgid "Voices"
 msgstr "Głosy"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "Modele"
@@ -224,6 +225,7 @@ msgstr "Ta nazwa jest zarezerwowana przez Windows"
 msgid "Names can’t contain “/”"
 msgstr "Nazwy nie mogą zawierać znaku „/”"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "Publiczny"
@@ -342,6 +344,7 @@ msgstr[2] "pozostało {count} dni"
 msgid "Contacts"
 msgstr "Kontakty"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "Wydarzenia"
@@ -370,6 +373,7 @@ msgstr "Historia"
 msgid "Other Devices"
 msgstr "Inne urządzenia"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "Uśpione"
@@ -426,6 +430,7 @@ msgstr "Wybierz folder"
 msgid "Sidebar"
 msgstr "Pasek boczny"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "Sprawdź tekst"
@@ -486,7 +491,11 @@ msgstr "Streść"
 msgid "Open in Translate"
 msgstr "Otwórz w Tłumaczu"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Tłumacz"
 
@@ -573,6 +582,9 @@ msgstr "Średni"
 msgctxt "size"
 msgid "Large"
 msgstr "Duży"
+
+#~ msgid "Translate"
+#~ msgstr "Tłumacz"
 
 #~ msgid "Speech Models"
 #~ msgstr "Modele mowy"

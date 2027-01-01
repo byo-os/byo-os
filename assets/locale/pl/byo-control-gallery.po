@@ -30,14 +30,11 @@ msgstr "Banan"
 msgid "Cherry"
 msgstr "Wiśnia"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Galeria kontrolek"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Idź"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "Włączone lub wyłączone"
 msgid "Checkboxes"
 msgstr "Pola wyboru"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Częściowo"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Nieaktywne"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Przełącznik"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Na początku jest włączony."
@@ -79,6 +80,7 @@ msgstr "Jedna z kilku"
 msgid "Pop-up menu"
 msgstr "Menu podręczne"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Segmenty"
@@ -103,6 +105,7 @@ msgstr "Liczby"
 msgid "Slider"
 msgstr "Suwak"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Kontrolka krokowa"
@@ -151,6 +154,7 @@ msgstr "Na całą dostępną szerokość"
 msgid "Bubble"
 msgstr "Bąbel"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,13 +169,15 @@ msgid "Some text"
 msgstr "Jakiś tekst"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
-msgstr "Puste"
+msgstr "Pusty"
 
 #: apps/gallery/src/draw.rs
 msgid "Your name"
 msgstr "Twoje imię i nazwisko"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Nie można tego zmienić"
@@ -220,10 +226,12 @@ msgstr "Niebezpieczne pytanie"
 msgid "Delete and Cancel"
 msgstr "„Usuń” i „Anuluj”"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Zachowywanie"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Trzy przyciski"
@@ -264,6 +272,7 @@ msgstr "Obiad"
 msgid "All day"
 msgstr "Cały dzień"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Kontrolki"
@@ -323,3 +332,9 @@ msgstr "Zapamiętaj hasło"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Nowe wydarzenie"
+
+#~ msgid "Go"
+#~ msgstr "Idź"
+
+#~ msgid "Empty"
+#~ msgstr "Puste"

@@ -10,7 +10,7 @@ use byo_kit::floating::{self, Floating};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 use byo_speech::detect;
 use byo_speech::language::{self, main_part};
 use byo_speech::setup::{self, Outcome, Setup};
@@ -248,7 +248,12 @@ impl Service {
     pub fn looked(&mut self, voices: Vec<Voice>) {
         self.voices = Some(voices);
         self.tell();
-        let others = items::write("voice", tr!("Speech"), &self.work.others());
+        // Translators: The name of the service that reads text aloud
+        let others = items::write(
+            "voice",
+            trc!("reading aloud", "Speech"),
+            &self.work.others(),
+        );
         self.out.batch(|em| em.upsert(items::TYPE, ITEMS, &others));
         if self.setup.is_none()
             && let Some(wish) = self.waiting.take()
@@ -352,7 +357,15 @@ impl Service {
         };
         let needed = self.work.needed(language);
         let tell = self.work.tell();
-        self.setup = Setup::open(tr!("Speech"), APP, needed, tell, &wish.seat, &self.out);
+        // Translators: The name of the service that reads text aloud
+        self.setup = Setup::open(
+            trc!("reading aloud", "Speech"),
+            APP,
+            needed,
+            tell,
+            &wish.seat,
+            &self.out,
+        );
         if self.setup.is_some() {
             self.waiting = Some(wish);
         } else {
@@ -689,6 +702,7 @@ impl Service {
                 if !std::mem::replace(&mut self.has_frame, true) {
                     // At the top, as what is dictated is at the bottom
                     let place = Floating {
+                        // Translators: The title of a small panel while text is read aloud
                         title: tr!("Speaking"),
                         width: WIDTH,
                         place: "top",

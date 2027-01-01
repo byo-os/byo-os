@@ -55,14 +55,17 @@ msgstr "編號"
 msgid "Signature"
 msgstr "簽名"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "模糊"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "像素化"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "塗黑"
@@ -106,6 +109,7 @@ msgstr "動態影像只能儲存為副本"
 msgid "The file can’t be saved: {error}"
 msgstr "無法儲存檔案：{error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "繪圖"
@@ -114,6 +118,7 @@ msgstr "繪圖"
 msgid "Shapes"
 msgstr "形狀"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "遮蔽"
@@ -142,6 +147,7 @@ msgstr "沒有打開的檔案"
 msgid "The path has to be absolute"
 msgstr "路徑必須是絕對路徑"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "色輪"
@@ -274,6 +280,7 @@ msgstr "顯示顏色…"
 msgid "Fire engine"
 msgstr "消防車"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "紅椒粉"
@@ -286,6 +293,7 @@ msgstr "營火"
 msgid "Apricot jam"
 msgstr "杏桃果醬"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "萬壽菊"
@@ -314,6 +322,7 @@ msgstr "網球場"
 msgid "Rose hip"
 msgstr "玫瑰果"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "覆盆子"
@@ -362,6 +371,7 @@ msgstr "吊鐘花籬"
 msgid "Bubble gum"
 msgstr "泡泡糖"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "蘭花"
@@ -414,6 +424,7 @@ msgstr "游泳池"
 msgid "Clear sky"
 msgstr "晴空"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "冰川"
@@ -426,6 +437,7 @@ msgstr "港口薄霧"
 msgid "Lagoon"
 msgstr "潟湖"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "孔雀"
@@ -454,6 +466,7 @@ msgstr "咖啡豆"
 msgid "Biscuit"
 msgstr "餅乾"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "沙堡"
@@ -494,6 +507,7 @@ msgstr "雨雲"
 msgid "Tin can"
 msgstr "錫罐"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "鵝卵石"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "所有檔案"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "基本"
 
@@ -603,6 +620,12 @@ msgstr "基本"
 msgid "Pastel"
 msgstr "粉彩"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "已儲存"
@@ -698,6 +721,7 @@ msgstr "找不到印表機"
 msgid "Preset"
 msgstr "預設組合"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "份數"
@@ -719,6 +743,7 @@ msgstr "第 {number, number} 頁"
 msgid "Range"
 msgstr "範圍"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "列印面"
@@ -743,10 +768,12 @@ msgstr "紙張"
 msgid "Orientation"
 msgstr "方向"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "直向"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "橫向"
@@ -760,6 +787,7 @@ msgid "{count} page"
 msgid_plural "{count} pages"
 msgstr[0] "{count} 頁"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "縮放比例"
@@ -840,10 +868,12 @@ msgstr "US Letter"
 msgid "US Legal"
 msgstr "US Legal"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "Tabloid"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "Executive"
@@ -912,6 +942,9 @@ msgstr "黑色"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "不透明度"
+
+#~ msgid "Basic"
+#~ msgstr "基本"
 
 #~ msgid "Number"
 #~ msgstr "數字"

@@ -74,6 +74,7 @@ msgstr "清除译文"
 msgid "Needs Work"
 msgstr "需要完善"
 
+#. Shows only texts without a translation
 #: apps/translations/src/draw.rs
 msgid "Untranslated"
 msgstr "未翻译"
@@ -131,6 +132,7 @@ msgstr "使用第三个建议"
 msgid "Suggest Translation"
 msgstr "建议译文"
 
+#. The verb: has mistakes in a text corrected
 #: apps/translations/src/draw.rs
 msgid "Proofread"
 msgstr "校对"
@@ -176,6 +178,12 @@ msgstr "打开 PO 文件，或从模板开始翻译。"
 msgid "{number} of {count}"
 msgstr "{number}/{count}"
 
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
+
 #: apps/translations/src/draw.rs
 msgid "Order in File"
 msgstr "文件中的顺序"
@@ -184,14 +192,17 @@ msgstr "文件中的顺序"
 msgid "Untranslated First"
 msgstr "未翻译优先"
 
+#. How texts are sorted
 #: apps/translations/src/draw.rs
 msgid "Alphabetical"
 msgstr "字母顺序"
 
+#. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "排序"
 
+#. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
 msgstr "已翻译"
@@ -220,7 +231,11 @@ msgstr "这是模板。从中创建翻译，即可翻译其文本。"
 msgid "New Translation…"
 msgstr "新建翻译…"
 
+#. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "text"
 msgid "Original"
 msgstr "原始"
 
@@ -446,7 +461,11 @@ msgstr "选择语言"
 msgid "The plural forms aren’t valid"
 msgstr "复数形式无效"
 
+#. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
+#, fuzzy
+#| msgid "Translator"
+msgctxt "person"
 msgid "Translator"
 msgstr "翻译工具"
 
@@ -555,6 +574,12 @@ msgstr "行数与原文不一致。"
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "包含不可见字符。"
+
+#~ msgid "Original"
+#~ msgstr "原始"
+
+#~ msgid "Translator"
+#~ msgstr "翻译工具"
 
 #~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
 #~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."

@@ -158,10 +158,12 @@ msgstr "新規ウィンドウで開く場所"
 msgid "Home folder"
 msgstr "ホームフォルダー"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "シェル"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "新規タブに適用されます"

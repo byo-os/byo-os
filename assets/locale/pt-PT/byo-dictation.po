@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "Servidor"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Modelo"
 
@@ -157,6 +160,7 @@ msgstr "O ditado não está disponível"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "O microfone não capta som. Verifique se está ligado e não silenciado."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "A escrever…"
@@ -169,6 +173,7 @@ msgstr "Selecione um campo de texto"
 msgid "Starting…"
 msgstr "A iniciar…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "A ouvir"
@@ -176,3 +181,6 @@ msgstr "A ouvir"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "Não é possível abrir o modelo de fala."
+
+#~ msgid "Model"
+#~ msgstr "Modelo"

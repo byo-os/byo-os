@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "저전력"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "균형"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "성능"
 
@@ -121,14 +125,17 @@ msgstr "{app} 메뉴"
 msgid "Dark Mode"
 msgstr "다크 모드"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "무음"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "회전"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "가로 방향"
@@ -137,10 +144,12 @@ msgstr "가로 방향"
 msgid "Screenshot"
 msgstr "스크린샷"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "녹음"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "강제 종료…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "화면 잠금"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app}(응답 없음)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{total} 중 {done}"
 
@@ -234,6 +251,7 @@ msgstr "{total} {unit} 중 {done}"
 msgid "paused"
 msgstr "일시 정지됨"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "대기 중"
@@ -255,6 +273,7 @@ msgstr "작업 관리자 열기"
 msgid "Now Playing"
 msgstr "지금 재생 중"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "할 일"
@@ -263,6 +282,7 @@ msgstr "할 일"
 msgid "Workspaces"
 msgstr "작업 공간"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "창"
@@ -319,3 +339,12 @@ msgstr "새 작업 공간"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "전체 화면"
+
+#~ msgid "Balanced"
+#~ msgstr "균형"
+
+#~ msgid "Performance"
+#~ msgstr "성능"
+
+#~ msgid "Lock Screen"
+#~ msgstr "화면 잠금"

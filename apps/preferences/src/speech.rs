@@ -5,7 +5,7 @@ use byo_kit::formats;
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::parts::{button, card, later, row, select, switch, with_own};
 use crate::settings::Settings;
@@ -28,18 +28,23 @@ const KEYS: [(&str, &str); 3] = [
 
 const ENGINES: [(&str, &str); 3] = [
     ("whisper", "Whisper"),
+    // Translators: A kind of dictation that writes words while someone speaks
     ("live", tr_later!("Live")),
     ("online", tr_later!("Online Service")),
 ];
 
 const MODELS: [(&str, &str); 3] = [
+    // Translators: A speech model that is fast, but makes more mistakes
     ("fast", tr_later!("Fast")),
+    // Translators: A speech model that is neither the fastest nor the most accurate
     ("balanced", tr_later!("Balanced")),
     ("accurate", tr_later!("Accurate")),
 ];
 
 const LIVE_MODELS: [(&str, &str); 2] = [
+    // Translators: A speech model that is fast, but makes more mistakes
     ("fast", tr_later!("Fast")),
+    // Translators: A speech model that makes few mistakes
     ("accurate", tr_later!("Accurate")),
 ];
 
@@ -172,6 +177,7 @@ fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
             switch("opt-dictation-enabled", is_on, page);
         },
     );
+    // Translators: The keys that start dictation
     row("dictation-shortcut-r", tr!("Shortcut"), "", page, |page| {
         let keys = settings.get("dictation-shortcut");
         let options = with_own(&later(&KEYS), keys, || keys.to_owned());
@@ -208,11 +214,17 @@ fn draw_dictation(languages: &str, settings: &Settings, page: &mut Page) {
         },
     );
     let model = |name: &str, options: &[(&str, &str)], note: &str, page: &mut Page| {
-        row("dictation-model-r", tr!("Model"), note, page, |page| {
-            let model = settings.get(name);
-            let options = with_own(&later(options), model, || model.to_owned());
-            select(&format!("opt-{name}"), &options, model, page);
-        });
+        row(
+            "dictation-model-r",
+            trc!("AI", "Model"),
+            note,
+            page,
+            |page| {
+                let model = settings.get(name);
+                let options = with_own(&later(options), model, || model.to_owned());
+                select(&format!("opt-{name}"), &options, model, page);
+            },
+        );
     };
     match engine {
         "live" => {
@@ -254,7 +266,8 @@ fn draw_spoken(reader: &Reader, settings: &Settings, page: &mut Page) {
     // Whoever changes the rate meanwhile hears that at once.
     row(
         "speech-sample-r",
-        tr!("Sample"),
+        // Translators: A label next to a button that plays how the voice sounds
+        trc!("sound", "Sample"),
         "",
         page,
         |page| match reader.is_speaking {

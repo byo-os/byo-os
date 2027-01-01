@@ -69,6 +69,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "同意すると、今後調べる経路の地点もこのサーバーに送信されます。各リクエストには、移動手段、このアプリの名前、コンピューターのIPアドレスが含まれます。地点の名前は送信されません。"
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "経路を調べる"
@@ -122,6 +127,7 @@ msgstr "ダークな地図"
 msgid "Buildings"
 msgstr "建物"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -152,8 +158,12 @@ msgstr "前のステップ"
 msgid "Current Location"
 msgstr "現在地"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "標準"
 
@@ -163,6 +173,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "シンプル"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -187,10 +198,12 @@ msgstr "地図"
 msgid "Sidebar"
 msgstr "サイドバー"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "お気に入り"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "経路"
@@ -208,11 +221,19 @@ msgid "Places you searched for appear here"
 msgstr "検索した場所がここに表示されます"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "お気に入りから取り除く"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "出発地"
 
@@ -401,7 +422,11 @@ msgstr "マイル"
 msgid "Move the map"
 msgstr "地図を移動"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "拡大/縮小"
 
@@ -481,6 +506,7 @@ msgstr "空港"
 msgid "Airfield"
 msgstr "飛行場"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "駅"
@@ -509,10 +535,12 @@ msgstr "城"
 msgid "Monument"
 msgstr "記念碑"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "観光名所"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "展望スポット"
@@ -538,6 +566,9 @@ msgid "Tram stop"
 msgstr "路面電車の停留所"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "図書館"
 
@@ -589,6 +620,7 @@ msgstr "レストラン"
 msgid "Café"
 msgstr "カフェ"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "バー"
@@ -597,6 +629,7 @@ msgstr "バー"
 msgid "Groceries"
 msgstr "食料品店"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "店舗"
@@ -605,6 +638,7 @@ msgstr "店舗"
 msgid "Post office"
 msgstr "郵便局"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "銀行"
@@ -613,6 +647,7 @@ msgstr "銀行"
 msgid "Gas station"
 msgstr "ガソリンスタンド"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "駐車場"
@@ -621,18 +656,22 @@ msgstr "駐車場"
 msgid "Sports"
 msgstr "スポーツ施設"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "プール"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "遊び場"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "車"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "自転車"
@@ -923,6 +962,18 @@ msgstr "サーバーが混み合っています。後でもう一度試してく
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "サーバーがエラーを報告しました（{status}）"
+
+#~ msgid "Standard"
+#~ msgstr "標準"
+
+#~ msgid "From"
+#~ msgstr "出発地"
+
+#~ msgid "Zoom"
+#~ msgstr "拡大/縮小"
+
+#~ msgid "Library"
+#~ msgstr "図書館"
 
 #~ msgid "Quiet"
 #~ msgstr "シンプル"

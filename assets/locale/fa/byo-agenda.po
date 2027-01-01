@@ -81,6 +81,7 @@ msgid "Navigation"
 msgstr "پیمایش"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "نما"
 
@@ -116,18 +117,25 @@ msgstr "مکان"
 msgid "All day"
 msgstr "تمام روز"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "آغاز"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "پایان"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "تکرار"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "تا"
@@ -136,6 +144,7 @@ msgstr "تا"
 msgid "Date or “{example}”"
 msgstr "تاریخ یا «{example}»"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "۳۰ دقیقه پیش از آن"
 msgid "1 hour before"
 msgstr "۱ ساعت پیش از آن"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "پیوند"
@@ -261,6 +271,7 @@ msgstr "رویدادهای جدید"
 msgid "Duration"
 msgstr "مدت"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "نه برای رویدادهای تمام‌روز"
@@ -288,6 +299,12 @@ msgstr "هر ماه"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "هر سال"
+
+#~ msgid "View"
+#~ msgstr "نما"
+
+#~ msgid "Repeat"
+#~ msgstr "تکرار"
 
 #~ msgid "Only this"
 #~ msgstr "فقط همین"

@@ -214,7 +214,11 @@ msgstr "Det går inte att låsa skärmen"
 msgid "Passwords can’t be checked on this computer."
 msgstr "Lösenord kan inte kontrolleras på den här datorn."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "Lås"
 
@@ -240,6 +244,7 @@ msgstr "Fel PIN-kod"
 msgid "Too many attempts. Enter your password."
 msgstr "För många försök. Ange lösenordet."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "Lås skärmen"
@@ -292,6 +297,7 @@ msgstr "För många försök. Försök igen senare."
 msgid "Authentication failed ({result})"
 msgstr "Autentiseringen misslyckades ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "Mönster"
@@ -448,6 +454,7 @@ msgstr "Du kan nu låsa upp skärmen med säkerhetsnyckeln."
 msgid "You can unlock the screen with your face now."
 msgstr "Du kan nu låsa upp skärmen med ditt ansikte."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "Säkerhetsnyckel"
@@ -487,3 +494,6 @@ msgstr "Använd högst 16 siffror."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "PIN-koden är för lätt att gissa."
+
+#~ msgid "Lock"
+#~ msgstr "Lås"

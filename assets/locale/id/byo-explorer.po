@@ -42,10 +42,12 @@ msgstr "Pindahkan Item ke Sini"
 msgid "Icons"
 msgstr "Ikon"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "Pohon"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "Kolom"
@@ -58,6 +60,7 @@ msgstr "Perbesar Ukuran Ikon"
 msgid "Decrease Icon Size"
 msgstr "Perkecil Ukuran Ikon"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "Tumpukan"
@@ -71,6 +74,7 @@ msgstr "Tampilkan File Tersembunyi"
 msgid "Up"
 msgstr "Naik"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "Rumah"
@@ -132,6 +136,7 @@ msgstr "File tidak dapat dibuka"
 msgid "{path} or {other}"
 msgstr "{path} atau {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "Mulai"

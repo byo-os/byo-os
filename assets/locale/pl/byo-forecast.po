@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "Jeśli się zgodzisz, prognozy będą pobierane z tego serwera dla każdego miejsca, gdy jest ono widoczne tutaj lub na pasku menu, najwyżej co pół godziny. Żądania zawierają nazwę tej aplikacji. Nazwy miejsc nie są wysyłane, a Twoje położenie nie jest sprawdzane."
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "Pobierz prognozę"
 
@@ -133,6 +139,7 @@ msgstr "Opady"
 msgid "Humidity"
 msgstr "Wilgotność"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "Ciśnienie"
@@ -221,6 +228,7 @@ msgstr "Celsjusz"
 msgid "Fahrenheit"
 msgstr "Fahrenheit"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "Węzły"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "NW"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "Bezwietrznie"
 
@@ -398,14 +409,17 @@ msgstr "Wschód słońca"
 msgid "Sunset"
 msgstr "Zachód słońca"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "Słońce"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "Nad horyzontem cały dzień"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "Pod horyzontem cały dzień"
@@ -425,3 +439,6 @@ msgstr "Dzisiaj od {low} do {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Jutro od {low} do {high}, {text}"
+
+#~ msgid "Calm"
+#~ msgstr "Bezwietrznie"

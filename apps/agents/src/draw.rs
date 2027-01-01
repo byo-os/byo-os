@@ -10,7 +10,7 @@ use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::number;
 use byo_kit::split::{self, Panes, Route};
 use byo_kit::titles;
-use byo_kit::{tr, tr_later, trc_later, trn};
+use byo_kit::{tr, tr_later, trc, trc_later, trn};
 
 use crate::agents::{Agent, Entry};
 use crate::asks;
@@ -454,9 +454,10 @@ fn session_row(id: &str, key: u64, chat: &Chat, app: &App, page: &mut Page) {
             "sf:exclamationmark.triangle fd:dialog-warning",
             tr!("Ended"),
         ),
-        (State::Ready, _) if chat.is_unread => {
-            ("sf:checkmark.circle fd:emblem-default", tr!("Done"))
-        }
+        (State::Ready, _) if chat.is_unread => (
+            "sf:checkmark.circle fd:emblem-default",
+            trc!("state", "Done"),
+        ),
         (State::Ready | State::Asleep, _) => ("", ""),
     };
     let time = describe_time(chat.time);
@@ -685,7 +686,8 @@ fn composer(app: &App) -> Vec<Part> {
                 val(
                     "label",
                     if chat.state == State::Working {
-                        tr!("Queue")
+                        // Translators: Sends the message as soon as the agent has finished what it is doing
+                        trc!("button", "Queue")
                     } else {
                         tr!("Send")
                     },
@@ -1178,6 +1180,7 @@ fn agent_row(id: &str, i: usize, agent: &Agent, page: &mut Page) {
         Some((_, way)) if way[0] == "npx" || way[0] == "uvx" => {
             (Agent::command(way), tr!("Downloaded on start"))
         }
+        // Translators: The state of an agent, which is a program
         Some((_, way)) => (Agent::command(way), tr!("Installed")),
         None => (Agent::command(&agent.ways[0]), tr!("Not installed")),
     };

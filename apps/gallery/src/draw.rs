@@ -4,7 +4,7 @@ use byo_kit::menus::{self, Items};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{self, Page, Part, below_toolbar};
 use byo_kit::{device, lists, split};
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use crate::{APP, App, Place, Values};
 
@@ -38,6 +38,7 @@ fn fruits() -> String {
 
 pub fn window(page: &mut Page, place: Place) {
     let window = [
+        // Translators: An app that shows buttons, switches, sliders and so on
         val("title", tr!("Control Gallery")),
         val("app-id", APP),
         val("width", "900"),
@@ -56,6 +57,7 @@ pub fn window(page: &mut Page, place: Place) {
             page.put_with("view", "rest", &below_toolbar(), |page| {
                 let nav = [
                     val("toolbar", "bar-top"),
+                    // Translators: An app that shows buttons, switches, sliders and so on
                     val("sidebar-title", tr!("Control Gallery")),
                     val("class", "w-full h-full"),
                     val("name", APP),
@@ -139,7 +141,7 @@ fn toolbar(values: &Values) -> Vec<Part> {
         })
     };
     let steps = Part::new("button-group", "steps", |id, page| {
-        let group = [val("label", tr!("Go")), val("name", "steps")];
+        let group = [val("label", trc!("menu", "Go")), val("name", "steps")];
         page.put_with("button-group", id, &group, |page| {
             for (name, label, icon) in [
                 ("back", tr!("Back"), "sf:chevron.left fd:go-previous"),
@@ -251,13 +253,16 @@ fn controls(values: &Values, page: &mut Page) {
                     true => Vec::new(),
                 };
                 let is_third = is_on(values, "check-3", false);
+                // Translators: A checkbox that is neither on nor off
                 toggle("checkbox", "check-3", tr!("Mixed"), is_third, &mixed, page);
                 let off = [flag("disabled")];
+                // Translators: An example of a button or checkbox that can’t be used
                 toggle("checkbox", "check-4", tr!("Disabled"), true, &off, page);
             });
         });
         form::row(
             "switch",
+            // Translators: A control that is on or off
             tr!("Switch"),
             tr!("It is on at the start."),
             page,
@@ -272,6 +277,7 @@ fn controls(values: &Values, page: &mut Page) {
     form::card("choices", tr!("One of several"), page, |page| {
         for (kind, label) in [
             ("select", tr!("Pop-up menu")),
+            // Translators: A control with a few choices next to each other
             ("segmented", tr!("Segments")),
             ("radio-group", tr!("Radio buttons")),
         ] {
@@ -299,6 +305,7 @@ fn controls(values: &Values, page: &mut Page) {
             let value = value(values, "volume", "40");
             page.put("slider", "volume", &[val("min", "0"), most, value, class]);
         });
+        // Translators: A control with a plus and a minus to change a number
         form::row("about-stepper", tr!("Stepper"), "", page, |page| {
             let value = value(values, "copies", "2");
             page.put(
@@ -333,6 +340,7 @@ fn buttons(page: &mut Page) {
         ),
         ("danger", tr!("Delete"), &[val("variant", "danger")]),
         ("ghost", tr!("Without a Border"), &[val("variant", "ghost")]),
+        // Translators: An example of a button or checkbox that can’t be used
         ("off", tr!("Disabled"), &[flag("disabled")]),
         (
             "icon",
@@ -399,12 +407,13 @@ fn buttons(page: &mut Page) {
 }
 
 fn fields(values: &Values, page: &mut Page) {
+    // Translators: Where one enters text
     form::card("fields", tr!("Fields"), page, |page| {
         for (name, label, more) in [
             ("plain", tr!("Text"), vec![val("value", tr!("Some text"))]),
             (
                 "empty",
-                tr!("Empty"),
+                trc!("state", "Empty"),
                 vec![val("placeholder", tr!("Your name"))],
             ),
             (
@@ -415,6 +424,7 @@ fn fields(values: &Values, page: &mut Page) {
             ("search", tr!("Search"), vec![val("purpose", "search")]),
             (
                 "off",
+                // Translators: An example of a button or checkbox that can’t be used
                 tr!("Disabled"),
                 vec![val("value", tr!("Nobody can change it")), flag("disabled")],
             ),
@@ -508,6 +518,7 @@ fn dialogs(page: &mut Page) {
                 tr!("A dangerous question"),
                 tr!("Delete and Cancel"),
             ),
+            // Translators: An example of an alert that asks whether to save
             ("save", tr!("Saving"), tr!("Three buttons")),
             ("name", tr!("A question for a name"), tr!("With a field")),
             (

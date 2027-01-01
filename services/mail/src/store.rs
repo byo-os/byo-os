@@ -134,6 +134,7 @@ impl Role {
             Self::Drafts => tr_later!("Drafts"),
             Self::Sent => trc_later!("folder", "Sent"),
             Self::Archive => trc_later!("folder", "Archive"),
+            // Translators: The folder for unwanted messages
             Self::Junk => tr_later!("Junk"),
             Self::Trash => tr_later!("Trash"),
             Self::All => tr_later!("All Mail"),

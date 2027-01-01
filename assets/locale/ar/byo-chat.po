@@ -125,6 +125,7 @@ msgstr "حُذفت الرسالة"
 msgid "Message not available"
 msgstr "الرسالة غير متوفرة"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "حُررت"
@@ -218,6 +219,9 @@ msgid "Pictures and Files"
 msgstr "الصور والملفات"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "لا يوجد بعد"
 
@@ -343,6 +347,7 @@ msgstr "في انتظار الأجهزة الأخرى"
 msgid "Waiting for {people}"
 msgstr "في انتظار {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "أُرسلت"
@@ -357,13 +362,15 @@ msgstr "لم تُسلَّم"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
-msgstr "قُرئت"
+msgstr "مقروءة"
 
 #: apps/chat/src/model.rs
 msgid "Read by {people}"
 msgstr "قرأها {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "سُلِّمت"
@@ -395,3 +402,9 @@ msgstr "حفظ الصور تلقائيًا"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "حتى 20 MB لكل منها"
+
+#~ msgid "None yet"
+#~ msgstr "لا يوجد بعد"
+
+#~ msgid "Read"
+#~ msgstr "قُرئت"

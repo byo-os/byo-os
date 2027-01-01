@@ -172,6 +172,7 @@ msgstr "{why} มี Rust ติดตั้งอยู่บน “{name}” �
 msgid "Build the helper on “{name}”?"
 msgstr "สร้างตัวช่วยบน “{name}” หรือไม่"
 
+#. The verb, on a button: build a program from its source code
 #: services/remote/src/service.rs
 msgid "Build"
 msgstr "สร้าง"
@@ -230,6 +231,7 @@ msgstr ""
 msgid "Trust “{name}”?"
 msgstr "เชื่อถือ “{name}” หรือไม่"
 
+#. A button that says that the other computer is the right one
 #: services/remote/src/service.rs
 msgid "Trust"
 msgstr "เชื่อถือ"

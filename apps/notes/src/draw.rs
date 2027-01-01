@@ -54,9 +54,11 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         trc_later!("menu", "Format"),
         &[
-            ("title", tr_later!("Title"), "Ctrl+Alt+1"),
+            // Translators: A paragraph style for the largest heading
+            ("title", tr_later!("heading", "Title"), "Ctrl+Alt+1"),
             ("heading", tr_later!("Heading"), "Ctrl+Alt+2"),
             ("subheading", tr_later!("Subheading"), "Ctrl+Alt+3"),
+            // Translators: The style of ordinary text, as opposed to headings
             ("body", tr_later!("Body"), "Ctrl+Alt+0"),
             ("quote", tr_later!("Quote"), "Ctrl+Shift+9"),
             ("block", tr_later!("Code Block"), ""),
@@ -68,7 +70,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("italic", tr_later!("Italic"), "Ctrl+I"),
             ("underline", tr_later!("Underline"), "Ctrl+U"),
             ("strike", tr_later!("Strikethrough"), "Ctrl+Shift+X"),
-            ("code", tr_later!("Code"), "Ctrl+E"),
+            ("code", tr_later!("programming", "Code"), "Ctrl+E"),
             LINE,
             ("link", tr_later!("Add Link…"), "Ctrl+K"),
         ],
@@ -76,6 +78,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         trc_later!("menu", "Note"),
         &[
+            // Translators: A menu item with a check mark: whether the note stays at the top
             ("pin", tr_later!("Pinned"), "Ctrl+Alt+P"),
             ("duplicate", tr_later!("Duplicate"), "Ctrl+D"),
             ("move", tr_later!("Move To"), ""),
@@ -98,6 +101,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
 
 /// What the right button shows for a note
 const FOR_NOTE: [Item; 8] = [
+    // Translators: A menu item with a check mark: whether the note stays at the top
     ("pin", tr_later!("Pinned"), ""),
     ("duplicate", tr_later!("Duplicate"), ""),
     ("move", tr_later!("Move To"), ""),
@@ -553,6 +557,7 @@ fn folder(notes: &Notes, i: usize, row: &Row) -> Part {
 /// What the list of notes is called
 fn title_of_place(notes: &Notes) -> &str {
     match &notes.place {
+        // Translators: The list of deleted notes
         Place::Deleted => tr!("Recently Deleted"),
         _ if !notes.query.is_empty() => tr!("Results"),
         Place::All => tr!("All Notes"),

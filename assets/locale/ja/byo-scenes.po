@@ -22,6 +22,7 @@ msgstr "時計"
 msgid "The time and the day, which wander around slowly."
 msgstr "時刻と日付が、ゆっくりと散歩します。"
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "メッセージ"
@@ -42,6 +43,7 @@ msgstr "角までとどけ"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "ロゴが端から端へ。今度こそ角に当たるか？"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "オーロラ"
@@ -58,6 +60,7 @@ msgstr "風まかせ"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "誰も感じない風に向きを変える、何千ものやわらかな線。"
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "こんにちは"
@@ -90,6 +93,7 @@ msgstr "街の夜"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "窓の明かりがついたり消えたり。ときどき星も流れます。"
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "シャボン玉"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "壁紙の前を、シャボン玉がふわふわ漂います。"
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "光の乱舞"
@@ -171,6 +176,7 @@ msgstr "文字の雨"
 msgid "Green characters fall. You know the movie."
 msgstr "緑の文字が降ってきます。あの映画でおなじみの。"
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "ライフ"
@@ -195,6 +201,7 @@ msgstr "花火"
 msgid "Above a lake, without the noise."
 msgstr "湖の上で、音もなく。"
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "クリアしました"
@@ -203,6 +210,7 @@ msgstr "クリアしました"
 msgid "The best part of a card game, without having to play it."
 msgstr "カードゲームのいちばんいいところだけ。遊ばなくても楽しめます。"
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "配管工事"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "壁紙が暑さに耐えられなくなりました。"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "基本"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "クラシック"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "穏やか"
 
@@ -348,6 +363,7 @@ msgstr "ガラスの文字"
 msgid "Terminal Prompt"
 msgstr "ターミナルのプロンプト"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "ブルーム"
@@ -356,6 +372,7 @@ msgstr "ブルーム"
 msgid "Bloom, Rose"
 msgstr "ブルーム（ローズ）"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "うねり"
@@ -416,6 +433,7 @@ msgstr "アクア（グラファイト）"
 msgid "Afterglow"
 msgstr "残照"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "つやがけ"
@@ -592,6 +610,7 @@ msgstr "ルートの織り目"
 msgid "Corduroy"
 msgstr "コーデュロイ"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "ニット"
@@ -640,6 +659,7 @@ msgstr "小さな文字"
 msgid "Lost Pointers"
 msgstr "迷子のポインタ"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "抽象"
@@ -651,3 +671,9 @@ msgstr "風景"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "パターン"
+
+#~ msgid "Basic"
+#~ msgstr "基本"
+
+#~ msgid "Calm"
+#~ msgstr "穏やか"

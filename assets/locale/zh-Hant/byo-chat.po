@@ -120,6 +120,7 @@ msgstr "訊息已刪除"
 msgid "Message not available"
 msgstr "無法取得訊息"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "已編輯"
@@ -208,6 +209,9 @@ msgid "Pictures and Files"
 msgstr "圖片與檔案"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "尚無"
 
@@ -328,6 +332,7 @@ msgstr "正在等待其他裝置"
 msgid "Waiting for {people}"
 msgstr "正在等待 {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "已傳送"
@@ -342,6 +347,7 @@ msgstr "未送達"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "已讀"
 
@@ -349,6 +355,7 @@ msgstr "已讀"
 msgid "Read by {people}"
 msgstr "{people} 已讀"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "已送達"
@@ -380,3 +387,9 @@ msgstr "自動儲存圖片"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "每張最大 20 MB"
+
+#~ msgid "None yet"
+#~ msgstr "尚無"
+
+#~ msgid "Read"
+#~ msgstr "已讀"

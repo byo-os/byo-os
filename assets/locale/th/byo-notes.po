@@ -23,6 +23,13 @@ msgstr "ส่งออกเป็นข้อความ…"
 msgid "Undo Delete"
 msgstr "เลิกทำการลบ"
 
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr ""
+
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Heading"
@@ -32,6 +39,7 @@ msgstr "หัวเรื่อง"
 msgid "Subheading"
 msgstr "หัวเรื่องย่อย"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
@@ -70,6 +78,9 @@ msgid "Strikethrough"
 msgstr "ขีดทับ"
 
 #: apps/notes/src/draw.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "รหัส"
 
@@ -82,6 +93,7 @@ msgctxt "menu"
 msgid "Note"
 msgstr "โน้ต"
 
+#. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
 msgstr "ปักหมุดไว้"
@@ -137,6 +149,7 @@ msgstr "รายการ"
 msgid "Add Link"
 msgstr "เพิ่มลิงก์"
 
+#. The list of deleted notes
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 msgid "Recently Deleted"
@@ -328,3 +341,6 @@ msgstr "ไม่มีโน้ต"
 msgid "{count} note"
 msgid_plural "{count} notes"
 msgstr[0] "{count} โน้ต"
+
+#~ msgid "Code"
+#~ msgstr "รหัส"

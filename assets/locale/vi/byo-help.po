@@ -14,6 +14,7 @@ msgstr "Sao chép trang"
 msgid "Search All Topics"
 msgstr "Tìm kiếm trong mọi chủ đề"
 
+#. Goes to the first page of the help
 #: apps/help/src/draw.rs
 msgid "Welcome"
 msgstr "Chào mừng"
@@ -22,10 +23,7 @@ msgstr "Chào mừng"
 msgid "Topics"
 msgstr "Chủ đề"
 
-#: apps/help/src/draw.rs
-msgid "Go"
-msgstr "Đi"
-
+#. The table of contents
 #: apps/help/src/draw.rs
 msgid "Contents"
 msgstr "Mục lục"
@@ -158,6 +156,9 @@ msgstr "Trang bị thiếu hoặc trống"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Việc này mất quá nhiều thời gian"
+
+#~ msgid "Go"
+#~ msgstr "Đi"
 
 #~ msgid "Manual"
 #~ msgstr "Thủ công"

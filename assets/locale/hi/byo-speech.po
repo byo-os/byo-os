@@ -30,7 +30,11 @@ msgstr "ध्वनि का कोई आउटपुट डिवाइस �
 msgid "The audio format {other} isn’t supported."
 msgstr "ऑडियो फ़ॉर्मैट {other} सपोर्ट नहीं किया जाता।"
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "बोली"
 
@@ -42,6 +46,7 @@ msgstr "{language} के लिए कोई आवाज़ नहीं ह�
 msgid "The text can’t be read aloud"
 msgstr "टेक्स्ट पढ़कर नहीं सुनाया जा सकता"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "बोला जा रहा है"
@@ -61,3 +66,6 @@ msgstr "बोलना रोकें"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "आवाज़ इंस्टॉल करें…"
+
+#~ msgid "Speech"
+#~ msgstr "बोली"

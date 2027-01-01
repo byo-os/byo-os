@@ -16,6 +16,7 @@ msgstr "Externe schijf"
 msgid "Disk"
 msgstr "Schijf"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "In gebruik"

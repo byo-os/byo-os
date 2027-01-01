@@ -302,6 +302,7 @@ msgstr "「{group}」に子どもとして参加しますか？"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "参加すると、接続できる相手や、参加または退出できるグループを、そのグループの大人が決めるようになります。アカウントへの復帰も手伝ってもらえます。"
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "参加"
@@ -361,6 +362,14 @@ msgstr "グループを変更することはできません。"
 msgid "Unnamed Device"
 msgstr "名称未設定のデバイス"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "「{name}」は今は手助けできません"
@@ -409,7 +418,11 @@ msgstr "「{about}」をインストール"
 msgid "Locked the screen"
 msgstr "画面をロック"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "再起動回数"
 
@@ -663,10 +676,12 @@ msgstr "両方のデバイスに同じ数字が表示されている必要があ
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "同じ数字が表示されている必要があります。デバイスを追加していない場合は、ほかの人にパスワードを知られている可能性があります。"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "数字が一致している"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "数字が一致しない"
@@ -792,6 +807,7 @@ msgstr "「{device}」を紛失したデバイスとしてロックしますか�
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "オンラインになるとすぐにロックされます。見つかったと報告するまで、ほかのデバイスからは何も渡されません。"
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "ロック"
@@ -1026,6 +1042,9 @@ msgstr "システムが応答しません。"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "このコンピューターはほかの場所から再起動できません。"
+
+#~ msgid "Restarted"
+#~ msgstr "再起動回数"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "このコンピューターではパスワードを確認できません"

@@ -756,6 +756,7 @@ fn default_places() -> [Vec<Place>; 2] {
         let name = path.file_name().unwrap_or_default();
         name.to_string_lossy().into_owned()
     };
+    // Translators: The folder with all files of a person
     let mut folders = vec![place(tr!("Home"), home(), "home")];
     let special = special_folders().into_iter().filter(|(p, _)| p.is_dir());
     folders.extend(special.map(|(path, role)| place(&name(&path), path, role)));

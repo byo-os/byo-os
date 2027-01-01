@@ -52,6 +52,7 @@ msgstr[1] "Lua cheia em {count} dias"
 msgid "No Photos"
 msgstr "Nenhuma Foto"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Temporizador"

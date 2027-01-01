@@ -160,10 +160,12 @@ msgstr "Nowe okna otwierają"
 msgid "Home folder"
 msgstr "Folder domowy"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Powłoka"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "Dotyczy nowych kart"

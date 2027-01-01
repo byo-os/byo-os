@@ -695,6 +695,7 @@ impl Mail {
                 let dialog = [
                     val("mode", "open"),
                     val("parent", composer.name("")),
+                    // Translators: The verb, on a button: attach files to a message
                     val("accept", tr!("Attach")),
                     flag("multiple"),
                 ];

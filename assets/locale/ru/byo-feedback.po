@@ -89,6 +89,7 @@ msgstr[2] "Этот отчет слишком длинный для GitHub. Со
 msgid "Nothing is sent until you confirm."
 msgstr "Без вашего подтверждения ничего не отправляется."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Открыть снова"

@@ -179,18 +179,23 @@ msgstr "配色"
 msgid "Customize…"
 msgstr "自訂…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "非使用中"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "使用中"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "已選取"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -371,6 +376,7 @@ msgstr "特小"
 msgid "Extra large"
 msgstr "特大"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "特大"
@@ -446,6 +452,7 @@ msgstr "銀色"
 msgid "Teal"
 msgstr "藍綠色"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "海軍藍"
@@ -510,6 +517,7 @@ msgstr "深色模式中的影像"
 msgid "Use Same Image"
 msgstr "使用相同影像"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "縮放"
@@ -627,10 +635,12 @@ msgstr "文字和控制項很清晰。只有 App 自行繪製的內容會縮小�
 msgid "Fractional scaling"
 msgstr "非整數縮放"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "清晰"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "一致"
@@ -655,6 +665,7 @@ msgstr "軟體，無合成"
 msgid "Software, Simplified"
 msgstr "軟體，簡化"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -677,10 +688,12 @@ msgstr "4 階灰色"
 msgid "Black and White"
 msgstr "黑白"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "一般"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -780,6 +793,7 @@ msgstr "App 選單"
 msgid "Top of screen"
 msgstr "螢幕頂端"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -787,9 +801,9 @@ msgstr "在視窗中"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "浮動"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -993,12 +1007,13 @@ msgstr "音量"
 msgid "Unmute"
 msgstr "取消靜音"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "輸出"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "輸入"
 
@@ -1062,7 +1077,7 @@ msgid "Low Power"
 msgstr "低耗電"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "平衡"
 
@@ -1158,6 +1173,7 @@ msgstr "單行欄位一開始為插入模式"
 msgid "Text editing"
 msgstr "文字編輯"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "標準"
@@ -1185,6 +1201,7 @@ msgstr "捲動時"
 msgid "Overscroll"
 msgstr "捲動到底時"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "回彈"
@@ -1228,6 +1245,7 @@ msgstr "視窗動畫"
 msgid "Fade and zoom"
 msgstr "淡化和縮放"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "褪色"
@@ -1399,6 +1417,7 @@ msgstr "無法使用設定，因為 byo-settings 未執行"
 msgid "Nudge Flat"
 msgstr "Nudge Flat"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "原始檔案"
@@ -1411,6 +1430,7 @@ msgstr "圓角"
 msgid "Squircle"
 msgstr "方圓形"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "圓形"
@@ -1444,6 +1464,7 @@ msgstr "Dock 位置"
 msgid "App menu style"
 msgstr "App 選單樣式"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "標題"
@@ -1480,6 +1501,7 @@ msgstr "佈景主題的背景圖片"
 msgid "Same for all"
 msgstr "全部相同"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "各自不同"
@@ -1543,6 +1565,7 @@ msgstr "桌面與 Dock"
 msgid "Menus"
 msgstr "選單"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1603,6 +1626,7 @@ msgstr "收件匣"
 msgid "Photos"
 msgstr "照片"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "個人資料夾"
@@ -1651,6 +1675,7 @@ msgstr "番茄"
 msgid "Not Next to It"
 msgstr "不在旁邊"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "上方"
@@ -1663,6 +1688,7 @@ msgstr "下方"
 msgid "Not on the same network"
 msgstr "不在相同的網路上"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "已鎖定"
@@ -1755,11 +1781,13 @@ msgstr "無法在這部電腦上匯入 VPN 檔案"
 msgid "Couldn’t import the file"
 msgstr "無法匯入檔案"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "打開壓縮檔"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "解壓縮"
@@ -1767,6 +1795,13 @@ msgstr "解壓縮"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "顯示內容"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1791,6 +1826,7 @@ msgstr "僅在裝置上線時"
 msgid "Pause indexing"
 msgstr "暫停建立索引"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1834,6 +1870,7 @@ msgstr "在角落顯示幾秒。按下即可打開，也可以拖曳到其他位
 msgid "Include window shadows"
 msgstr "包含視窗陰影"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "錄製項目"
@@ -1890,6 +1927,7 @@ msgid "After {count} minute"
 msgid_plural "After {count} minutes"
 msgstr[0] "{count} 分鐘後"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "鎖定螢幕"
@@ -1971,6 +2009,7 @@ msgstr "不計入已釘選的項目"
 msgid "Maximum number"
 msgstr "數量上限"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "保留時間"
@@ -1991,6 +2030,7 @@ msgstr "30 天"
 msgid "1 year"
 msgstr "1 年"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "永久"
@@ -2115,6 +2155,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "面板 工作列"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2161,6 +2202,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "螢幕 顯示器 監視器 解析度 排列"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "電源"
 
@@ -2232,10 +2276,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "系統 電腦"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "關於"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2352,10 +2398,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "沙箱 沙盒 限制 檔案 網路 取用 App 應用程式"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "鎖定螢幕"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2857,16 +2905,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "大寫字母 句子 螢幕鍵盤 shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "句點快速鍵"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "句點 句號 點兩下 空白鍵 螢幕鍵盤"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2925,6 +2976,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "預測 句子 字詞 人工智慧 ai 語言模型 螢幕鍵盤"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2954,11 +3006,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command esc tab 終端機 程式碼 變更鍵 輔助按鍵"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "按鍵聲"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3534,6 +3588,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "分享 共用 列印 其他裝置"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3554,6 +3609,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "停止 索引 電池"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3917,6 +3973,7 @@ msgstr "底部的分頁"
 msgid "Separate page"
 msgstr "個別頁面"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3956,10 +4013,15 @@ msgstr "顯示器與睡眠"
 msgid "Sleep when plugged in"
 msgstr "接上電源時睡眠"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "睡眠"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "隨機"
@@ -3972,6 +4034,7 @@ msgstr "每次都不同。"
 msgid "Start Now"
 msgstr "立即開始"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "訊息"
@@ -3980,7 +4043,11 @@ msgstr "訊息"
 msgid "Choose Folder…"
 msgstr "選擇資料夾…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "開始"
 
@@ -4025,10 +4092,12 @@ msgstr "學習新字詞"
 msgid "Words stay on this device"
 msgstr "字詞會保留在此裝置上"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "按兩下空白鍵來插入句點"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "使用印刷體引號和破折號"
@@ -4062,9 +4131,15 @@ msgstr "左手"
 msgid "Right Hand"
 msgstr "右手"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "分離"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "浮動"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4126,6 +4201,7 @@ msgstr "一律可用於輸入地址和密碼"
 msgid "Add keyboard"
 msgstr "加入鍵盤"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "預測輸入"
@@ -4153,6 +4229,12 @@ msgstr "在手機上，以及在其他裝置上選取文字欄位時"
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "保持顯示在螢幕上，即使沒有可輸入文字的地方"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4182,6 +4264,7 @@ msgstr "下載約 40 種語言最常用的字詞"
 msgid "Word lists"
 msgstr "字詞列表"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "取得…"
@@ -4203,12 +4286,12 @@ msgstr "已學習的字詞"
 msgid "Removed suggestions"
 msgstr "已移除的建議"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "還原"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "按鍵"
@@ -4258,6 +4341,7 @@ msgstr "導覽鍵和數字鍵台"
 msgid "Additional keys"
 msgstr "額外按鍵"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "回饋"
@@ -4265,6 +4349,12 @@ msgstr "回饋"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "供滑鼠或觸控螢幕使用的電腦鍵盤"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4312,6 +4402,7 @@ msgstr "工作區"
 msgid "Shared ones switch on all displays at once"
 msgstr "共用的工作區會在所有顯示器上同時切換"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "個別"
@@ -4329,6 +4420,7 @@ msgstr "在每部顯示器上顯示其編號和名稱"
 msgid "Display numbers"
 msgstr "顯示器編號"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "識別"
@@ -4357,10 +4449,12 @@ msgstr "用作"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "手機有主畫面，且 App 會填滿螢幕。它們不會與其他顯示器一起排列。"
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "直向"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "橫向"
@@ -4398,10 +4492,18 @@ msgstr[0] "除非保留新的解析度，否則會在 {count} 秒後還原先前
 msgid "Keep This Resolution?"
 msgstr "要保留此解析度嗎？"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "保留"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4415,10 +4517,12 @@ msgstr "WEP（不安全）"
 msgid "WPA Enterprise"
 msgstr "WPA 企業級"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "弱"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "普通"
@@ -4427,6 +4531,7 @@ msgstr "普通"
 msgid "Good"
 msgstr "良好"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "極佳"
@@ -4491,6 +4596,7 @@ msgstr "無法套用更動"
 msgid "Automatic (DHCP)"
 msgstr "自動（DHCP）"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "手動"
@@ -4603,6 +4709,7 @@ msgstr "計量付費網路"
 msgid "Connection"
 msgstr "連線"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "訊號"
@@ -4612,6 +4719,7 @@ msgstr "訊號"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel}（{band} GHz）"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "頻道"
@@ -4636,6 +4744,7 @@ msgstr "IPv6 位址"
 msgid "Hardware address"
 msgstr "硬體位址"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "介面"
@@ -4653,6 +4762,9 @@ msgid "Unpair…"
 msgstr "取消配對…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "加入"
 
@@ -4705,10 +4817,12 @@ msgstr "若要再次使用，你需要重新配對。"
 msgid "Its settings will be deleted."
 msgstr "其設定將會刪除。"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "忘記"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "你需要密碼才能再次加入此網路。"
@@ -4721,6 +4835,7 @@ msgstr "耳機麥克風"
 msgid "Headphones"
 msgstr "耳機"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "揚聲器"
@@ -4733,7 +4848,11 @@ msgstr "滑鼠"
 msgid "Game controller"
 msgstr "遊戲控制器"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "平板電腦"
 
@@ -4765,6 +4884,7 @@ msgstr "按兩下 Control 鍵"
 msgid "Press Alt Twice"
 msgstr "按兩下 Alt 鍵"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "即時"
@@ -4773,10 +4893,17 @@ msgstr "即時"
 msgid "Online Service"
 msgstr "線上服務"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "快速"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "平衡"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "準確"
@@ -4793,6 +4920,7 @@ msgstr "你說的內容會在這部電腦上轉為文字，不會傳送到任何
 msgid "Use the microphone for dictation"
 msgstr "使用麥克風聽寫"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "快速鍵"
@@ -4820,6 +4948,9 @@ msgstr "如果電腦夠快，文字會在你說話時出現，否則會在每句
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "機型"
 
@@ -4849,7 +4980,11 @@ msgstr "語音"
 msgid "Not Installed"
 msgstr "未安裝"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "範例"
 
@@ -4881,6 +5016,7 @@ msgstr "加入語言"
 msgid "Date and time"
 msgstr "日期和時間"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "設定…"
@@ -4966,6 +5102,7 @@ msgstr "華氏"
 msgid "Temperature"
 msgstr "溫度"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "公制"
@@ -4990,6 +5127,7 @@ msgstr "找不到印表機"
 msgid "Printing"
 msgstr "列印中"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "已就緒"
@@ -5038,10 +5176,16 @@ msgstr "打開「系統設定」"
 msgid "VPN files"
 msgstr "VPN 檔案"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "現代"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5054,6 +5198,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "工作站"
@@ -5075,9 +5220,22 @@ msgstr "讓設定配合佈景主題…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "如果空間不足，會先隱藏頂端的圖示"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "順序"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5324,6 +5482,7 @@ msgstr "高動態範圍"
 msgid "Dock Hiding"
 msgstr "隱藏 Dock"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "最小化"
@@ -5396,6 +5555,7 @@ msgstr "度量單位"
 msgid "First Day of the Week"
 msgstr "每週的第一天"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "分頁"
@@ -5524,6 +5684,7 @@ msgstr "文字編輯"
 msgid "Keyboard Navigation"
 msgstr "鍵盤導覽"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5665,6 +5826,7 @@ msgstr "使用 Shift 切換"
 msgid "Chinese Punctuation"
 msgstr "中文標點符號"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "學習"
@@ -5674,6 +5836,7 @@ msgstr "學習"
 msgid "Provider"
 msgstr "供應商"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5687,10 +5850,12 @@ msgstr "PIN 碼"
 msgid "4 to 16 digits"
 msgstr "4 到 16 位數字"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "圖形"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "不如 PIN 碼安全"
@@ -5763,6 +5928,7 @@ msgstr "線上來源可以看到你的 IP 位址"
 msgid "Source"
 msgstr "來源"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "主題"
@@ -5951,6 +6117,27 @@ msgstr "只有在你選擇書寫工具時才會傳送文字"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "已允許接收文字"
+
+#~ msgid "Power"
+#~ msgstr "電源"
+
+#~ msgid "Sleep"
+#~ msgstr "睡眠"
+
+#~ msgid "Start"
+#~ msgstr "開始"
+
+#~ msgid "Join"
+#~ msgstr "加入"
+
+#~ msgid "Tablet"
+#~ msgstr "平板電腦"
+
+#~ msgid "Model"
+#~ msgstr "機型"
+
+#~ msgid "Sample"
+#~ msgstr "範例"
 
 #~ msgid "Image"
 #~ msgstr "影像"

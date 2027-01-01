@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "Terminée"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "Afficher les messages précédents"
 
@@ -154,7 +160,11 @@ msgstr "Joindre des fichiers"
 msgid "{used} of {total}"
 msgstr "{used} sur {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "Mettre en attente"
 
@@ -259,6 +269,7 @@ msgstr "Impossible de charger la liste : {error}"
 msgid "Downloaded on start"
 msgstr "Téléchargé au démarrage"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "Installé"
@@ -354,6 +365,9 @@ msgid "The terminal output is no longer available"
 msgstr "La sortie du terminal n’est plus disponible"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "Terminé"
 
@@ -365,10 +379,12 @@ msgstr "Terminé avec le code {code}"
 msgid "Ended by signal {signal}"
 msgstr "Terminé par le signal {signal}"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "En attente"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "En cours"
@@ -377,7 +393,11 @@ msgstr "En cours"
 msgid "Failed"
 msgstr "Échec"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Arrêté"
 
@@ -389,6 +409,7 @@ msgstr "Quelque chose"
 msgid "With {name}"
 msgstr "Avec {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "Réflexions"
@@ -437,6 +458,7 @@ msgstr "Connectez-vous à {name} pour continuer"
 msgid "Restart"
 msgstr "Redémarrer"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "Plan"
@@ -521,10 +543,12 @@ msgstr "Lien"
 msgid "{number}, from line {line}"
 msgstr "{number}, à partir de la ligne {line}"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "Lignes"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Variable"
@@ -562,3 +586,12 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} autre"
 msgstr[1] "{count} autres"
+
+#~ msgid "Queue"
+#~ msgstr "Mettre en attente"
+
+#~ msgid "Finished"
+#~ msgstr "Terminé"
+
+#~ msgid "Stopped"
+#~ msgstr "Arrêté"

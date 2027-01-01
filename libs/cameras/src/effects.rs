@@ -17,8 +17,11 @@ pub enum Effect {
 /// All of them, with what they are called
 pub const ALL: [(Effect, &str, &str); 6] = [
     (Effect::None, "none", tr_later!("None")),
+    // Translators: An effect that makes the colors stronger
     (Effect::Vivid, "vivid", tr_later!("Vivid")),
+    // Translators: An effect that makes the picture more yellow
     (Effect::Warm, "warm", tr_later!("Warm")),
+    // Translators: A filter that makes colors more blue, the opposite of Warm
     (Effect::Cool, "cool", tr_later!("Cool")),
     (Effect::Mono, "mono", tr_later!("Mono")),
     (Effect::Sepia, "sepia", tr_later!("Sepia")),

@@ -308,6 +308,7 @@ msgstr "להצטרף אל ״{group}״ בתפקיד ילד?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "המבוגרים בה יחליטו אז עם מי תוכלו להתחבר, ולאילו קבוצות תוכלו להצטרף או אילו תוכלו לעזוב. הם גם יוכלו לעזור לכם לחזור לחשבון שלכם."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "הצטרפות"
@@ -367,6 +368,14 @@ msgstr "חברים לא יכולים לשנות את הקבוצה."
 msgid "Unnamed Device"
 msgstr "מכשיר ללא שם"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "״{name}״ לא יכול לעזור עכשיו"
@@ -415,7 +424,11 @@ msgstr "התקין את ״{about}״"
 msgid "Locked the screen"
 msgstr "נעל את המסך"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "הפעלות מחדש"
 
@@ -671,10 +684,12 @@ msgstr "שני המכשירים צריכים להציג את אותו המספר
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "הוא צריך להציג את אותו המספר. אם אינכם מוסיפים מכשיר, ייתכן שמישהו אחר יודע את הסיסמה שלכם."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "המספרים תואמים"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "המספרים לא תואמים"
@@ -802,6 +817,7 @@ msgstr "לנעול את ״{device}״ כמכשיר שאבד?"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "הוא יינעל ברגע שיהיה מחובר, והמכשירים האחרים שלכם לא ייתנו לו דבר עד שתציינו שמצאתם אותו."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "נעילה"
@@ -1044,6 +1060,9 @@ msgstr "המערכת לא מגיבה."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "לא ניתן להפעיל מחדש את המחשב הזה ממקום אחר."
+
+#~ msgid "Restarted"
+#~ msgstr "הפעלות מחדש"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "לא ניתן לבדוק סיסמאות במחשב הזה"

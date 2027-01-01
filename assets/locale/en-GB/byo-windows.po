@@ -11,6 +11,7 @@ msgstr ""
 msgid "Minimize"
 msgstr "Minimise"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "Maximised"

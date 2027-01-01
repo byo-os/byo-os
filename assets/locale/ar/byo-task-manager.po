@@ -28,6 +28,7 @@ msgstr "التطبيقات"
 msgid "Processes"
 msgstr "العمليات"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "الأداء"
 msgid "Energy"
 msgstr "الطاقة"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "المعالج"
 msgid "User"
 msgstr "المستخدم"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "الطاقة"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "المتوسط"
@@ -97,6 +101,7 @@ msgid "Pages"
 msgstr "الصفحات"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "العرض"
 
@@ -188,6 +193,7 @@ msgstr "معرّف العملية"
 msgid "Parent process"
 msgstr "العملية الأصل"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "وقت البدء"
@@ -204,6 +210,7 @@ msgstr "المقروء من القرص"
 msgid "Written to disk"
 msgstr "المكتوب على القرص"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "قابل للتنفيذ"
@@ -224,6 +231,7 @@ msgstr "{size} KB"
 msgid "{size} MB"
 msgstr "{size} MB"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "المقابس"
@@ -248,6 +256,7 @@ msgstr "أنوية الأداء"
 msgid "Efficiency cores"
 msgstr "أنوية الكفاءة"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "أنوية {name}"
@@ -264,10 +273,12 @@ msgstr "ذاكرة التخزين المؤقت L2"
 msgid "L3 cache"
 msgstr "ذاكرة التخزين المؤقت L3"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "المخزنة مؤقتًا"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "المخصصة"
@@ -322,6 +333,7 @@ msgstr "الاستخدام"
 msgid "Speed"
 msgstr "السرعة"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "مسارات التنفيذ"
@@ -338,10 +350,15 @@ msgstr "الاستخدام (%)"
 msgid "Utilization per core (%)"
 msgstr "الاستخدام لكل نواة (%)"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "قيد الاستخدام"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "مساحة تبديل"
@@ -384,6 +401,7 @@ msgstr "المكتوب منذ بدء التشغيل"
 msgid "Received (solid), sent (dashed)"
 msgstr "المستلم (خط متصل)، المرسل (خط متقطع)"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "الواجهة"
@@ -418,6 +436,7 @@ msgstr "المرسل"
 msgid "Charge (%)"
 msgstr "الشحنة (%)"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "الشحنة"
@@ -427,9 +446,16 @@ msgid "Charging power"
 msgstr "طاقة الشحن"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "الإجمالي"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "كل نواة"
@@ -483,6 +509,7 @@ msgstr "إجمالي الطاقة غير متوفر. لا يمكن لغير ال
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "إجمالي الطاقة غير متوفر. لا يبلغ عنه هذا الكمبيوتر حاليًا."
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "الطراز"
@@ -495,6 +522,7 @@ msgstr "الجهد الكهربائي"
 msgid "{number} V"
 msgstr "{number} V"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "الحالة الصحية"
@@ -539,6 +567,7 @@ msgstr "{state}، الوقت المتبقي {time}"
 msgid "Available"
 msgstr "متاح"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "متاحة"
@@ -559,7 +588,11 @@ msgstr "كل 5 ثوانٍ"
 msgid "Every 10 seconds"
 msgstr "كل 10 ثوانٍ"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "فتح باستخدام"
 
@@ -572,6 +605,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "السؤال قبل إنهاء التطبيقات والعمليات"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "الخلفية"
 
@@ -583,6 +619,7 @@ msgstr "{number} {unit}/ث"
 msgid "{done} of {total}"
 msgstr "{done} من {total}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "قيد الانتظار"
@@ -590,6 +627,11 @@ msgstr "قيد الانتظار"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "فشل"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -606,6 +648,12 @@ msgstr "لا توجد مهام"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "تظهر هنا التنزيلات وعمليات النسخ والمهام الطويلة الأخرى أثناء تنفيذها."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -631,6 +679,18 @@ msgstr "{hours} س {minutes} د"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} ي {hours} س"
+
+#~ msgid "View"
+#~ msgstr "العرض"
+
+#~ msgid "In use"
+#~ msgstr "قيد الاستخدام"
+
+#~ msgid "Open with"
+#~ msgstr "فتح باستخدام"
+
+#~ msgid "Background"
+#~ msgstr "الخلفية"
 
 #~ msgid "Read"
 #~ msgstr "قُرئت"

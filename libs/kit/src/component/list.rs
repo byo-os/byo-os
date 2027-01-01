@@ -106,6 +106,7 @@ pub const KINDS: [(&str, &str); 5] = [
     ("program", tr_later!("Programs")),
     ("dictionary", tr_later!("Dictionaries")),
     ("voice", tr_later!("Voices")),
+    // Translators: Language and speech models
     ("model", tr_later!("Models")),
     ("font", tr_later!("Fonts")),
 ];

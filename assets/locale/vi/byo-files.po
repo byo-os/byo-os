@@ -6,10 +6,12 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "Còn trống {size}"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "chỉ đọc"
@@ -180,6 +182,7 @@ msgstr "Thêm vào thanh bên"
 msgid "Move Item Here"
 msgstr "Di chuyển mục vào đây"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Xếp chồng"
@@ -244,6 +247,7 @@ msgid "Delete {count} item?"
 msgid_plural "Delete {count} items?"
 msgstr[0] "Xóa {count} mục?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Thủ công"
@@ -353,6 +357,7 @@ msgstr "Hôm nay lúc {time}"
 msgid "Yesterday at {time}"
 msgstr "Hôm qua lúc {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -441,6 +446,7 @@ msgstr "Tìm kiếm không khả dụng. Dịch vụ tìm kiếm không chạy."
 msgid "Untitled Folder"
 msgstr "Thư mục chưa đặt tên"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -623,12 +629,17 @@ msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} tệp"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Ngày sửa đổi"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Ngày tạo"
 
@@ -640,6 +651,9 @@ msgstr "Nơi chứa"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Bản gốc"
 
@@ -735,10 +749,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Dịch vụ tạo tệp nén không chạy"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Đã khóa"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Thực thi được"
 
@@ -827,10 +847,12 @@ msgstr "Chế độ xem"
 msgid "Icons"
 msgstr "Biểu tượng"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Cây"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Cột"
@@ -886,3 +908,18 @@ msgstr "không chứa tệp nào"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "Không thể tạo “{name}”: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Ngày sửa đổi"
+
+#~ msgid "Created"
+#~ msgstr "Ngày tạo"
+
+#~ msgid "Original"
+#~ msgstr "Bản gốc"
+
+#~ msgid "Locked"
+#~ msgstr "Đã khóa"
+
+#~ msgid "Executable"
+#~ msgstr "Thực thi được"

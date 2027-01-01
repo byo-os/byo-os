@@ -28,6 +28,7 @@ msgstr "แอป"
 msgid "Processes"
 msgstr "กระบวนการ"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "ประสิทธิภาพ"
 msgid "Energy"
 msgstr "พลังงาน"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "CPU"
 msgid "User"
 msgstr "ผู้ใช้"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "พลังงาน"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "ค่าเฉลี่ย"
@@ -97,6 +101,7 @@ msgid "Pages"
 msgstr "หน้า"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "มุมมอง"
 
@@ -168,6 +173,7 @@ msgstr "หมายเลขกระบวนการ"
 msgid "Parent process"
 msgstr "กระบวนการแม่"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "เริ่มเมื่อ"
@@ -184,6 +190,7 @@ msgstr "อ่านจากดิสก์"
 msgid "Written to disk"
 msgstr "เขียนลงดิสก์"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "เรียกใช้ได้"
@@ -204,6 +211,7 @@ msgstr "{size} KB"
 msgid "{size} MB"
 msgstr "{size} MB"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "ซ็อกเก็ต"
@@ -228,6 +236,7 @@ msgstr "คอร์ประสิทธิภาพสูง"
 msgid "Efficiency cores"
 msgstr "คอร์ประหยัดพลังงาน"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "คอร์{name}"
@@ -244,10 +253,12 @@ msgstr "แคช L2"
 msgid "L3 cache"
 msgstr "แคช L3"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "แคชไว้"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "จองไว้"
@@ -302,6 +313,7 @@ msgstr "การใช้งาน"
 msgid "Speed"
 msgstr "ความเร็ว"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "เธรด"
@@ -318,10 +330,15 @@ msgstr "การใช้งาน (%)"
 msgid "Utilization per core (%)"
 msgstr "การใช้งานต่อคอร์ (%)"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "ใช้อยู่"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "สวอป"
@@ -364,6 +381,7 @@ msgstr "เขียนตั้งแต่เริ่มระบบ"
 msgid "Received (solid), sent (dashed)"
 msgstr "รับ (เส้นทึบ) ส่ง (เส้นประ)"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "อินเทอร์เฟซ"
@@ -398,6 +416,7 @@ msgstr "ส่ง"
 msgid "Charge (%)"
 msgstr "ระดับแบตเตอรี่ (%)"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "ระดับแบตเตอรี่"
@@ -407,9 +426,16 @@ msgid "Charging power"
 msgstr "กำลังไฟในการชาร์จ"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "โดยรวม"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "แต่ละคอร์"
@@ -463,6 +489,7 @@ msgstr "พลังงานรวมไม่พร้อมใช้งาน
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "พลังงานรวมไม่พร้อมใช้งาน ขณะนี้คอมพิวเตอร์เครื่องนี้ไม่ได้รายงานค่านี้"
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "รุ่น"
@@ -475,6 +502,7 @@ msgstr "แรงดันไฟฟ้า"
 msgid "{number} V"
 msgstr "{number} V"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "สุขภาพ"
@@ -519,6 +547,7 @@ msgstr "{state} เหลืออีก {time}"
 msgid "Available"
 msgstr "พร้อมใช้งาน"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "ว่าง"
@@ -539,7 +568,11 @@ msgstr "ทุก 5 วินาที"
 msgid "Every 10 seconds"
 msgstr "ทุก 10 วินาที"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "เปิดด้วย"
 
@@ -552,6 +585,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "ถามก่อนออกจากแอปและกระบวนการ"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "พื้นหลัง"
 
@@ -563,6 +599,7 @@ msgstr "{number} {unit}/วินาที"
 msgid "{done} of {total}"
 msgstr "{done} จาก {total}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "กำลังรอ"
@@ -570,6 +607,11 @@ msgstr "กำลังรอ"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "ล้มเหลว"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -586,6 +628,12 @@ msgstr "ไม่มีงาน"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "การดาวน์โหลด การคัดลอก และงานอื่นๆ ที่ใช้เวลานานจะปรากฏที่นี่ขณะทำงานอยู่"
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -611,6 +659,18 @@ msgstr "{hours} ชม. {minutes} นาที"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days} วัน {hours} ชม."
+
+#~ msgid "View"
+#~ msgstr "มุมมอง"
+
+#~ msgid "In use"
+#~ msgstr "ใช้อยู่"
+
+#~ msgid "Open with"
+#~ msgstr "เปิดด้วย"
+
+#~ msgid "Background"
+#~ msgstr "พื้นหลัง"
 
 #~ msgid "Read"
 #~ msgstr "อ่านแล้ว"

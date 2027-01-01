@@ -81,8 +81,9 @@ msgid "Navigation"
 msgstr "Navigasi"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
-msgstr "Tampilan"
+msgstr "Lihat"
 
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/lib.rs
@@ -116,18 +117,25 @@ msgstr "Lokasi"
 msgid "All day"
 msgstr "Sepanjang hari"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "Mulai"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "Berakhir"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Ulangi"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "Hingga"
@@ -136,6 +144,7 @@ msgstr "Hingga"
 msgid "Date or “{example}”"
 msgstr "Tanggal atau “{example}”"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "30 menit sebelumnya"
 msgid "1 hour before"
 msgstr "1 jam sebelumnya"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "Tautan"
@@ -260,6 +270,7 @@ msgstr "Acara baru"
 msgid "Duration"
 msgstr "Durasi"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Tidak untuk acara sepanjang hari"
@@ -287,6 +298,12 @@ msgstr "Setiap bulan"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Setiap tahun"
+
+#~ msgid "View"
+#~ msgstr "Tampilan"
+
+#~ msgid "Repeat"
+#~ msgstr "Ulangi"
 
 #~ msgid "Only this"
 #~ msgstr "Hanya ini"

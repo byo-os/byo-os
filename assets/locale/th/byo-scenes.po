@@ -22,6 +22,7 @@ msgstr "นาฬิกา"
 msgid "The time and the day, which wander around slowly."
 msgstr "เวลาและวันที่ที่ค่อยๆ เดินเล่นไปรอบจอ"
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "ข้อความ"
@@ -42,6 +43,7 @@ msgstr "ลุ้นเข้ามุม"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "โลโก้ของเราวิ่งจากขอบหนึ่งไปอีกขอบ จะเข้ามุมพอดีไหมนะ"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "ออโรรา"
@@ -58,6 +60,7 @@ msgstr "ล่องลอย"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "เส้นนุ่มๆ นับพันที่หันตามลมซึ่งไม่มีใครรู้สึก"
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "สวัสดี"
@@ -90,6 +93,7 @@ msgstr "เมืองยามค่ำคืน"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "แสงไฟหลังหน้าต่างติดๆ ดับๆ และบางครั้งก็มีดาวตก"
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "ฟองสบู่"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "ฟองสบู่ลอยอยู่หน้าภาพพื้นหลังของคุณ"
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "สายแสงเริงระบำ"
@@ -171,6 +176,7 @@ msgstr "ฝนตัวอักษร"
 msgid "Green characters fall. You know the movie."
 msgstr "ตัวอักษรสีเขียวร่วงหล่น คุณรู้ว่าหนังเรื่องไหน"
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "ชีวิต"
@@ -195,6 +201,7 @@ msgstr "ดอกไม้ไฟ"
 msgid "Above a lake, without the noise."
 msgstr "เหนือทะเลสาบ โดยไม่มีเสียงดัง"
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "คุณชนะ"
@@ -203,6 +210,7 @@ msgstr "คุณชนะ"
 msgid "The best part of a card game, without having to play it."
 msgstr "ช่วงที่ดีที่สุดของเกมไพ่ โดยไม่ต้องเล่นเอง"
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "งานประปา"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "ภาพพื้นหลังของคุณร้อนเกินไปแล้ว"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "พื้นฐาน"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "คลาสสิก"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "สงบ"
 
@@ -348,6 +363,7 @@ msgstr "ตัวอักษรแก้ว"
 msgid "Terminal Prompt"
 msgstr "พรอมต์เทอร์มินัล"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "ผลิบาน"
@@ -356,6 +372,7 @@ msgstr "ผลิบาน"
 msgid "Bloom, Rose"
 msgstr "ผลิบาน สีกุหลาบ"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "คลื่นลูกใหญ่"
@@ -416,6 +433,7 @@ msgstr "อควา กราไฟต์"
 msgid "Afterglow"
 msgstr "แสงสุดท้าย"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "เคลือบเงา"
@@ -592,6 +610,7 @@ msgstr "ลายสานหน้าต่างราก"
 msgid "Corduroy"
 msgstr "ผ้าลูกฟูก"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "ผ้าถัก"
@@ -640,6 +659,7 @@ msgstr "ตัวอักษรจิ๋ว"
 msgid "Lost Pointers"
 msgstr "ตัวชี้หลงทาง"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "นามธรรม"
@@ -651,3 +671,9 @@ msgstr "ทิวทัศน์"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "ลวดลาย"
+
+#~ msgid "Basic"
+#~ msgstr "พื้นฐาน"
+
+#~ msgid "Calm"
+#~ msgstr "สงบ"

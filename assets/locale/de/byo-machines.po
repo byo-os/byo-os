@@ -251,6 +251,7 @@ msgstr "Vom CD/DVD-Image starten"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Snapshots enthalten die Festplatte, aber nicht, was im Arbeitsspeicher geöffnet ist."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Snapshots"
@@ -267,7 +268,11 @@ msgstr "Der Port auf diesem Computer, dann der in der Maschine. Nur dieser Compu
 msgid "Forwarded ports"
 msgstr "Weitergeleitete Ports"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Teilen"
 
@@ -564,6 +569,7 @@ msgstr "Kann nicht geöffnet werden"
 msgid "Shutting down…"
 msgstr "Wird heruntergefahren …"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Läuft"
@@ -622,6 +628,7 @@ msgstr "Die Maschine konnte nicht erstellt werden: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "„{name}“ ist kein CD/DVD- oder Festplatten-Image."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Snapshot"
@@ -682,6 +689,7 @@ msgstr "Standardordner für neue Maschinen"
 msgid "Closing the window with running machines"
 msgstr "Fenster bei laufenden Maschinen schließen"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Anfragen"
@@ -702,6 +710,7 @@ msgstr "⌘ an Maschinen senden als"
 msgid "Command or Windows key"
 msgstr "Befehls- oder Windows-Taste"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Strg"
@@ -721,6 +730,9 @@ msgstr "Du darfst KVM nicht verwenden. Füge dein Konto zur Gruppe „kvm“ hin
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM ist nicht verfügbar. Möglicherweise ist die Hardwarevirtualisierung in den Firmware-Einstellungen dieses Computers deaktiviert."
+
+#~ msgid "Sharing"
+#~ msgstr "Teilen"
 
 #~ msgid "Image"
 #~ msgstr "Bild"

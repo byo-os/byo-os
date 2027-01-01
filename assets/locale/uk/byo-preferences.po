@@ -179,18 +179,23 @@ msgstr "Колірна схема"
 msgid "Customize…"
 msgstr "Налаштувати…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "Неактивне"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "Активне"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "Вибрано"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -375,6 +380,7 @@ msgstr "Дуже малий"
 msgid "Extra large"
 msgstr "Дуже великий"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "Величезний"
@@ -450,6 +456,7 @@ msgstr "Сріблястий"
 msgid "Teal"
 msgstr "Бірюзовий"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "Темно-синій"
@@ -514,6 +521,7 @@ msgstr "Зображення в темному режимі"
 msgid "Use Same Image"
 msgstr "Використати те саме зображення"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "Масштабування"
@@ -631,10 +639,12 @@ msgstr "Текст і елементи керування чіткі. Зменш
 msgid "Fractional scaling"
 msgstr "Дробове масштабування"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "Чітко"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "Рівномірно"
@@ -659,6 +669,7 @@ msgstr "Програмно, без композитингу"
 msgid "Software, Simplified"
 msgstr "Програмно, спрощено"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -681,10 +692,12 @@ msgstr "4 відтінки сірого"
 msgid "Black and White"
 msgstr "Чорно-білий"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "Звичайний"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -784,6 +797,7 @@ msgstr "Меню програм"
 msgid "Top of screen"
 msgstr "Угорі екрана"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -791,9 +805,9 @@ msgstr "У вікнах"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "На рухомій панелі"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -1001,12 +1015,13 @@ msgstr "Гучність"
 msgid "Unmute"
 msgstr "Увімкнути звук"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "Вихід"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "Введення"
 
@@ -1070,7 +1085,7 @@ msgid "Low Power"
 msgstr "Енергоощадний"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Збалансований"
 
@@ -1166,6 +1181,7 @@ msgstr "Однорядкові поля починають у режимі вс�
 msgid "Text editing"
 msgstr "Редагування тексту"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "Стандартно"
@@ -1193,6 +1209,7 @@ msgstr "Під час прокручування"
 msgid "Overscroll"
 msgstr "Прокручування за край"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "Пружинення"
@@ -1236,6 +1253,7 @@ msgstr "Анімація вікон"
 msgid "Fade and zoom"
 msgstr "Згасання й масштабування"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "Вицвітання"
@@ -1407,6 +1425,7 @@ msgstr "Параметри недоступні, бо byo-settings не прац
 msgid "Nudge Flat"
 msgstr "Nudge Flat"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "Оригінал"
@@ -1419,6 +1438,7 @@ msgstr "Заокруглена"
 msgid "Squircle"
 msgstr "Сквіркл"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "Коло"
@@ -1452,6 +1472,7 @@ msgstr "Розташування Dock"
 msgid "App menu style"
 msgstr "Стиль меню програм"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "Заголовки"
@@ -1488,6 +1509,7 @@ msgstr "Шпалери теми"
 msgid "Same for all"
 msgstr "Однакові для всіх"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "Різні"
@@ -1551,6 +1573,7 @@ msgstr "Робочий стіл і Dock"
 msgid "Menus"
 msgstr "Меню"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1613,6 +1636,7 @@ msgstr "Вхідні"
 msgid "Photos"
 msgstr "Фото"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "Домашня папка"
@@ -1661,6 +1685,7 @@ msgstr "Помідори"
 msgid "Not Next to It"
 msgstr "Не поруч"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "Зверху"
@@ -1673,6 +1698,7 @@ msgstr "Знизу"
 msgid "Not on the same network"
 msgstr "Не в тій самій мережі"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "Замкнено"
@@ -1765,11 +1791,13 @@ msgstr "На цьому комп’ютері файли VPN не можна і�
 msgid "Couldn’t import the file"
 msgstr "Не вдалося імпортувати файл"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "Відкриття архівів"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "Видобути"
@@ -1777,6 +1805,13 @@ msgstr "Видобути"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "Показувати вміст"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1801,6 +1836,7 @@ msgstr "Лише поки вони онлайн"
 msgid "Pause indexing"
 msgstr "Призупинити індексування"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1844,6 +1880,7 @@ msgstr "На кілька секунд з’являється в кутку. Н
 msgid "Include window shadows"
 msgstr "Додавати тіні вікон"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "Записи"
@@ -1902,6 +1939,7 @@ msgstr[0] "Через {count} хвилину"
 msgstr[1] "Через {count} хвилини"
 msgstr[2] "Через {count} хвилин"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "Замкнений екран"
@@ -1983,6 +2021,7 @@ msgstr "Пришпилені елементи не враховуються"
 msgid "Maximum number"
 msgstr "Максимальна кількість"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "Зберігати"
@@ -2003,6 +2042,7 @@ msgstr "30 днів"
 msgid "1 year"
 msgstr "1 рік"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "Безстроково"
@@ -2129,6 +2169,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "панель завдань"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2175,6 +2216,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "екран екрани монітор монітори роздільність упорядкування"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "Живлення"
 
@@ -2246,10 +2290,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "система комп’ютер"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "Про програму"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2366,10 +2412,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "пісочниця обмежити файли мережа доступ програми"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "Замкнути екран"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2871,16 +2919,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "великі літери речення екранна клавіатура shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "Швидка крапка"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "крапка подвійне натискання пробіл двічі екранна клавіатура"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2939,6 +2990,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "підказки речення слова ші нейромережа мовна модель екранна клавіатура ai"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2968,11 +3020,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab ctrl alt esc термінал код"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "Клацання клавіш"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3548,6 +3602,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "спільні друк інші пристрої"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3568,6 +3623,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "зупинити індекс акумулятор"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3939,6 +3995,7 @@ msgstr "Вкладки внизу"
 msgid "Separate page"
 msgstr "Окрема сторінка"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3980,10 +4037,15 @@ msgstr "Дисплей і сон"
 msgid "Sleep when plugged in"
 msgstr "Сон під час живлення від мережі"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "Сон"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "Випадкова"
@@ -3996,6 +4058,7 @@ msgstr "Щоразу інша."
 msgid "Start Now"
 msgstr "Почати зараз"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "Повідомлення"
@@ -4004,7 +4067,11 @@ msgstr "Повідомлення"
 msgid "Choose Folder…"
 msgstr "Вибрати папку…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "Почати"
 
@@ -4049,10 +4116,12 @@ msgstr "Запам’ятовувати нові слова"
 msgid "Words stay on this device"
 msgstr "Слова залишаються на цьому пристрої"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Двічі натисніть пробіл, щоб вставити крапку"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Використовує типографські лапки й тире"
@@ -4086,9 +4155,15 @@ msgstr "Ліва рука"
 msgid "Right Hand"
 msgstr "Права рука"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "Розділена"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "На рухомій панелі"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4150,6 +4225,7 @@ msgstr "Завжди доступна для адрес і паролів"
 msgid "Add keyboard"
 msgstr "Додати клавіатуру"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "Передбачення слів"
@@ -4177,6 +4253,12 @@ msgstr "На телефонах, а на інших пристроях — ко�
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "Залишається на екрані, навіть якщо вводити текст нікуди"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4206,6 +4288,7 @@ msgstr "Завантажити найпоширеніші слова прибл�
 msgid "Word lists"
 msgstr "Списки слів"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "Завантажити…"
@@ -4227,12 +4310,12 @@ msgstr "Вивчені слова"
 msgid "Removed suggestions"
 msgstr "Прибрані пропозиції"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "Відновити"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "Клавіші"
@@ -4282,6 +4365,7 @@ msgstr "Клавіші навігації та цифровий блок"
 msgid "Additional keys"
 msgstr "Додаткові клавіші"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "Відгук"
@@ -4289,6 +4373,12 @@ msgstr "Відгук"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "Комп’ютерна клавіатура для миші або сенсорного екрана"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4336,6 +4426,7 @@ msgstr "Робочі простори"
 msgid "Shared ones switch on all displays at once"
 msgstr "Спільні простори перемикаються на всіх дисплеях одночасно"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "Окремі"
@@ -4353,6 +4444,7 @@ msgstr "Показує на кожному дисплеї його номер і
 msgid "Display numbers"
 msgstr "Номери дисплеїв"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "Визначити"
@@ -4381,10 +4473,12 @@ msgstr "Використовувати як"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "Телефони мають початковий екран і програми на весь екран. Їх не впорядковують разом з іншими дисплеями."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "Книжкова"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "Альбомна"
@@ -4424,10 +4518,18 @@ msgstr[2] "Через {count} секунд повернеться поперед
 msgid "Keep This Resolution?"
 msgstr "Залишити цю роздільність?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "Залишити"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4441,10 +4543,12 @@ msgstr "WEP (незахищено)"
 msgid "WPA Enterprise"
 msgstr "WPA Enterprise"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "Слабкий"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "Задовільний"
@@ -4453,6 +4557,7 @@ msgstr "Задовільний"
 msgid "Good"
 msgstr "Добрий"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "Відмінний"
@@ -4517,6 +4622,7 @@ msgstr "Не вдалося застосувати зміни"
 msgid "Automatic (DHCP)"
 msgstr "Автоматично (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "Вручну"
@@ -4629,6 +4735,7 @@ msgstr "Лімітна мережа"
 msgid "Connection"
 msgstr "З’єднання"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "Сигнал"
@@ -4638,6 +4745,7 @@ msgstr "Сигнал"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} ГГц)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "Канал"
@@ -4662,6 +4770,7 @@ msgstr "IPv6-адреса"
 msgid "Hardware address"
 msgstr "Апаратна адреса"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "Інтерфейс"
@@ -4679,6 +4788,9 @@ msgid "Unpair…"
 msgstr "Розірвати пару…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "Приєднатися"
 
@@ -4731,10 +4843,12 @@ msgstr "Щоб знову користуватися пристроєм, пот�
 msgid "Its settings will be deleted."
 msgstr "Параметри буде видалено."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "Забути"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Щоб знову під’єднатися до цієї мережі, знадобиться пароль."
@@ -4747,6 +4861,7 @@ msgstr "Гарнітура"
 msgid "Headphones"
 msgstr "Навушники"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "Динамік"
@@ -4759,7 +4874,11 @@ msgstr "Миша"
 msgid "Game controller"
 msgstr "Ігровий контролер"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "Планшет"
 
@@ -4791,6 +4910,7 @@ msgstr "Натиснути Control двічі"
 msgid "Press Alt Twice"
 msgstr "Натиснути Alt двічі"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "Наживо"
@@ -4799,10 +4919,17 @@ msgstr "Наживо"
 msgid "Online Service"
 msgstr "Онлайн-служба"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "Швидко"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Збалансований"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "Точно"
@@ -4819,6 +4946,7 @@ msgstr "Сказане вами перетворюється на текст н�
 msgid "Use the microphone for dictation"
 msgstr "Використовувати мікрофон для диктування"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "Клавіатурне скорочення"
@@ -4846,6 +4974,9 @@ msgstr "Якщо комп’ютер достатньо швидкий, текс
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Модель"
 
@@ -4875,7 +5006,11 @@ msgstr "Голос"
 msgid "Not Installed"
 msgstr "Не встановлено"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "Зразок"
 
@@ -4907,6 +5042,7 @@ msgstr "Додати мову"
 msgid "Date and time"
 msgstr "Дата й час"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "Задати…"
@@ -4992,6 +5128,7 @@ msgstr "Фаренгейт"
 msgid "Temperature"
 msgstr "Температура"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "Метрична"
@@ -5016,6 +5153,7 @@ msgstr "Принтерів не знайдено"
 msgid "Printing"
 msgstr "Друкується"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "Готово"
@@ -5064,10 +5202,16 @@ msgstr "Відкрити «Системні параметри»"
 msgid "VPN files"
 msgstr "Файли VPN"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "Сучасні"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5080,6 +5224,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Робочі станції"
@@ -5101,9 +5246,22 @@ msgstr "Узгодити параметри з темою…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "Якщо місця не вистачає, спершу ховаються іконки вгорі"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "Порядок"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5350,6 +5508,7 @@ msgstr "Високий динамічний діапазон"
 msgid "Dock Hiding"
 msgstr "Приховування Dock"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "Згортання"
@@ -5422,6 +5581,7 @@ msgstr "Одиниці вимірювання"
 msgid "First Day of the Week"
 msgstr "Перший день тижня"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Вкладки"
@@ -5550,6 +5710,7 @@ msgstr "Редагування тексту"
 msgid "Keyboard Navigation"
 msgstr "Навігація з клавіатури"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5691,6 +5852,7 @@ msgstr "Перемикання клавішею Shift"
 msgid "Chinese Punctuation"
 msgstr "Китайська пунктуація"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "Навчання"
@@ -5700,6 +5862,7 @@ msgstr "Навчання"
 msgid "Provider"
 msgstr "Постачальник"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5713,10 +5876,12 @@ msgstr "PIN-код"
 msgid "4 to 16 digits"
 msgstr "Від 4 до 16 цифр"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "Графічний ключ"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Менш безпечно, ніж PIN-код"
@@ -5789,6 +5954,7 @@ msgstr "Онлайн-джерела бачать вашу IP-адресу"
 msgid "Source"
 msgstr "Джерело"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "Тема"
@@ -5977,6 +6143,27 @@ msgstr "Текст надсилається лише тоді, коли ви в�
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Дозволено отримувати текст"
+
+#~ msgid "Power"
+#~ msgstr "Живлення"
+
+#~ msgid "Sleep"
+#~ msgstr "Сон"
+
+#~ msgid "Start"
+#~ msgstr "Почати"
+
+#~ msgid "Join"
+#~ msgstr "Приєднатися"
+
+#~ msgid "Tablet"
+#~ msgstr "Планшет"
+
+#~ msgid "Model"
+#~ msgstr "Модель"
+
+#~ msgid "Sample"
+#~ msgstr "Зразок"
 
 #~ msgid "Image"
 #~ msgstr "Зображення"

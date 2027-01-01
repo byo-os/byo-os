@@ -23,6 +23,13 @@ msgstr "Ekspor sebagai Teks…"
 msgid "Undo Delete"
 msgstr "Urungkan Hapus"
 
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr ""
+
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Heading"
@@ -32,6 +39,7 @@ msgstr "Judul"
 msgid "Subheading"
 msgstr "Subjudul"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
@@ -70,6 +78,9 @@ msgid "Strikethrough"
 msgstr "Coret"
 
 #: apps/notes/src/draw.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Kode"
 
@@ -82,6 +93,7 @@ msgctxt "menu"
 msgid "Note"
 msgstr "Catatan"
 
+#. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
 msgstr "Disematkan"
@@ -137,6 +149,7 @@ msgstr "Daftar"
 msgid "Add Link"
 msgstr "Tambah Tautan"
 
+#. The list of deleted notes
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 msgid "Recently Deleted"
@@ -328,3 +341,6 @@ msgstr "Tidak ada catatan"
 msgid "{count} note"
 msgid_plural "{count} notes"
 msgstr[0] "{count} catatan"
+
+#~ msgid "Code"
+#~ msgstr "Kode"

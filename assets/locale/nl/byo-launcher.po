@@ -25,11 +25,15 @@ msgstr "Alle apps"
 msgid "Internet"
 msgstr "Internet"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "Kantoor"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "Grafische kaart"
 
@@ -37,6 +41,7 @@ msgstr "Grafische kaart"
 msgid "Audio and Video"
 msgstr "Audio en video"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "Ontwikkeling"
@@ -49,15 +54,20 @@ msgstr "Spellen"
 msgid "Education"
 msgstr "Onderwijs"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "Hulpprogramma’s"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "Vastgezet"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "Thuismap"
@@ -163,3 +173,9 @@ msgstr "Geen vastgezette apps"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "Minimaliseer"
+
+#~ msgid "Graphics"
+#~ msgstr "Grafische kaart"
+
+#~ msgid "Pinned"
+#~ msgstr "Vastgezet"

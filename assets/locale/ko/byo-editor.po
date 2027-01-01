@@ -58,6 +58,7 @@ msgstr "일반 텍스트로 만들기"
 msgid "Clear Menu"
 msgstr "메뉴 지우기"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -129,6 +130,12 @@ msgstr "대소문자 구분"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "바꿀 내용"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -205,6 +212,7 @@ msgstr "링크 설정"
 msgid "Remove Link"
 msgstr "링크 제거"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "이동"
@@ -266,10 +274,12 @@ msgstr "‘{name}’ 문서를 저장된 버전으로 되돌리겠습니까?"
 msgid "Changes you made since you last saved will be lost."
 msgstr "마지막으로 저장한 이후의 변경 사항이 손실됩니다."
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "링크"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "웹 주소나 이메일 주소를 입력하세요."
@@ -315,6 +325,9 @@ msgid "Go to Line…"
 msgstr "행으로 이동…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "코드"
 
@@ -431,6 +444,7 @@ msgstr "기호"
 msgid "characters in an old encoding"
 msgstr "이전 인코딩의 문자"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "색상"
@@ -439,6 +453,7 @@ msgstr "색상"
 msgid "superscript and subscript"
 msgstr "위 첨자 및 아래 첨자"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "그림"
@@ -451,6 +466,7 @@ msgstr "머리글 및 바닥글"
 msgid "footnotes"
 msgstr "각주"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "주석"
@@ -475,10 +491,12 @@ msgstr "크기 제한을 초과한 모든 내용"
 msgid "list levels"
 msgstr "목록 수준"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "정렬"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "들여쓰기"
@@ -495,6 +513,7 @@ msgstr "일반 텍스트"
 msgid "Wrap lines"
 msgstr "줄 바꿈"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "창"
@@ -518,3 +537,6 @@ msgstr "혼합된 줄 끝 문자"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "제어 문자"
+
+#~ msgid "Code"
+#~ msgstr "코드"

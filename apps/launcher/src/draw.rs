@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::lists;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::place::{Cover, Side, Slot, Tiles};
 use crate::reorder::Thing;
@@ -479,13 +479,19 @@ fn emerging(side: Side, space: f64, at: f64, middle: f64, far: f64) -> [Prop; 3]
 pub const KINDS: [(&str, &str, &[&str]); 9] = [
     (tr_later!("All Apps"), "sf:square.grid.2x2.fill", &[]),
     (tr_later!("Internet"), "sf:globe", &["Network"]),
+    // Translators: A category of apps, such as for documents and spreadsheets
     (tr_later!("Office"), "sf:doc.text.fill", &["Office"]),
-    (tr_later!("Graphics"), "sf:paintbrush.fill", &["Graphics"]),
+    (
+        tr_later!("apps", "Graphics"),
+        "sf:paintbrush.fill",
+        &["Graphics"],
+    ),
     (
         tr_later!("Audio and Video"),
         "sf:music.note",
         &["AudioVideo", "Audio", "Video"],
     ),
+    // Translators: Apps for software development
     (tr_later!("Development"), "sf:hammer.fill", &["Development"]),
     (tr_later!("Games"), "sf:gamecontroller.fill", &["Game"]),
     (
@@ -494,6 +500,7 @@ pub const KINDS: [(&str, &str, &[&str]); 9] = [
         &["Education", "Science"],
     ),
     (
+        // Translators: A group of apps, such as a calculator and a terminal
         tr_later!("Utilities"),
         "sf:gearshape.fill",
         &["Utility", "System", "Settings"],
@@ -587,7 +594,7 @@ pub fn side(launcher: &Launcher, chosen: Option<&str>) -> Vec<Part> {
         let look = look("kind-pinned", !launcher.start.is_all);
         parts.push(named(
             "kind-pinned".into(),
-            tr!("Pinned"),
+            trc!("apps", "Pinned"),
             "sf:pin.fill fd:view-pin",
             look,
         ));
@@ -632,6 +639,7 @@ fn side_line() -> Part {
 
 pub fn file_name(path: &std::path::Path) -> String {
     if path == byo_kit::folders::home() {
+        // Translators: The folder with all files of a person
         return tr!("Home").into();
     }
     let name = path.file_name().unwrap_or(path.as_os_str());
@@ -1004,6 +1012,7 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
 /// Where something is, as people say it
 fn place(folder: &std::path::Path) -> String {
     match folder.strip_prefix(byo_kit::folders::home()) {
+        // Translators: The folder with all files of a person
         Ok(inside) if inside.as_os_str().is_empty() => tr!("Home").into(),
         Ok(inside) => inside.to_string_lossy().into_owned(),
         Err(_) => folder.to_string_lossy().into_owned(),

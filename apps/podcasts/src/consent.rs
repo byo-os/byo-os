@@ -4,7 +4,7 @@
 
 use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::APP;
 use crate::online::{DIRECTORY, LIBRIVOX};
@@ -84,7 +84,7 @@ impl Consent {
     }
 
     fn yes(&self) -> &'static str {
-        tr!("Search")
+        trc!("button", "Search")
     }
 
     /// Show it, or show it again.

@@ -70,9 +70,11 @@ msgid "Map of files"
 msgstr "文件图"
 
 #: apps/disk-usage/src/draw.rs
+msgctxt "noun"
 msgid "View"
-msgstr "显示"
+msgstr "显示方式"
 
+#. Disks and their partitions, not loudness
 #: apps/disk-usage/src/draw.rs
 msgid "Volumes"
 msgstr "卷"
@@ -85,10 +87,12 @@ msgstr "未找到卷"
 msgid "Folders"
 msgstr "文件夹"
 
+#. The folder with all files of a person
 #: apps/disk-usage/src/draw.rs
 msgid "Home"
 msgstr "个人文件夹"
 
+#. A button that finds out what takes space in a folder or on a disk
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scan"
@@ -140,6 +144,9 @@ msgid "Not scanned"
 msgstr "未扫描"
 
 #: apps/disk-usage/src/draw.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "file"
 msgid "Link"
 msgstr "链接"
 
@@ -247,3 +254,9 @@ msgstr "<{number}%"
 #: apps/disk-usage/src/words.rs
 msgid "{number}%"
 msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "显示"
+
+#~ msgid "Link"
+#~ msgstr "链接"

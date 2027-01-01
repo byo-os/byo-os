@@ -615,6 +615,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         false => alone(
             "mark",
             "sf:bookmark fd:non-starred",
+            // Translators: The verb, on a button: bookmark this page
             tr!("Bookmark"),
             tab.is_ours() || address::is_blank(&tab.url),
         ),
@@ -837,6 +838,7 @@ fn start(browser: &Browser, n: u64, window: &Window) -> Vec<Part> {
                     );
                     page.text(
                         &format!("mask-title-{n}"),
+                        // Translators: The title of an empty tab in a private window
                         tr!("Private"),
                         "text-lg font-semibold text-fg",
                     );

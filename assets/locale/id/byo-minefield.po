@@ -11,6 +11,7 @@ msgstr ""
 msgid "Beginner"
 msgstr "Pemula"
 
+#. How difficult a game is, between Beginner and Expert
 #: apps/minefield/src/board.rs
 #: apps/minefield/src/draw.rs
 msgid "Intermediate"
@@ -48,6 +49,9 @@ msgid "Minefield"
 msgstr "Ladang Ranjau"
 
 #: apps/minefield/src/draw.rs
+#, fuzzy
+#| msgid "Level"
+msgctxt "game"
 msgid "Level"
 msgstr "Level"
 
@@ -81,6 +85,7 @@ msgstr "Tinggi"
 msgid "Width"
 msgstr "Lebar"
 
+#. How many mines there are in the game
 #: apps/minefield/src/draw.rs
 msgid "Mines"
 msgstr "Ranjau"
@@ -121,3 +126,6 @@ msgstr "Tanda tanya"
 #: apps/minefield/src/settings.rs
 msgid "For cells you aren’t sure about"
 msgstr "Untuk kotak yang Anda ragukan"
+
+#~ msgid "Level"
+#~ msgstr "Level"

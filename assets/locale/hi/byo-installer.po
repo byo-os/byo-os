@@ -16,6 +16,7 @@ msgstr "एक्सटर्नल डिस्क"
 msgid "Disk"
 msgstr "डिस्क"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "उपयोग में"

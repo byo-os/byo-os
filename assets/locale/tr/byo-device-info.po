@@ -87,9 +87,16 @@ msgid "Server"
 msgstr "Sunucu"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "Tek kartlı"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -101,6 +108,7 @@ msgstr "Model"
 msgid "Processor"
 msgstr "İşlemci"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -136,6 +144,7 @@ msgstr "İşletim sistemi"
 msgid "Kernel"
 msgstr "Çekirdek"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -168,6 +177,7 @@ msgstr "İşlemciler"
 msgid "Cores"
 msgstr "Çekirdekler"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -181,15 +191,18 @@ msgstr "En yüksek frekans"
 msgid "Minimum frequency"
 msgstr "En düşük frekans"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "Frekans yöneticisi"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "Özellikler"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -216,12 +229,16 @@ msgstr "Önbelleğe alınan dosyalar"
 msgid "Waiting to be written"
 msgstr "Yazılmayı bekleyen"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "Paylaşılan"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "Yüklü"
 
@@ -239,6 +256,7 @@ msgstr "Hız"
 msgid "Part number"
 msgstr "Parça numarası"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -248,16 +266,18 @@ msgstr "Sürücü"
 msgid "Driver version"
 msgstr "Sürücü sürümü"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "Kullanılan"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "Kullanılan bellek"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "Veri yolu"
@@ -283,6 +303,8 @@ msgstr "{size} inç ({width} × {height} cm)"
 msgid "Native resolution"
 msgstr "Doğal çözünürlük"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -350,6 +372,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "Köprü"
@@ -377,6 +400,7 @@ msgstr "Adresler"
 msgid "Router"
 msgstr "Yönlendirici"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "Sinyal"
@@ -415,6 +439,7 @@ msgstr "DNS sunucuları"
 msgid "Adapter {name}"
 msgstr "Bağdaştırıcı {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "Arabirim"
@@ -428,6 +453,7 @@ msgstr "Yongalar"
 msgid "Unknown device"
 msgstr "Bilinmeyen aygıt"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -437,6 +463,7 @@ msgstr "Güç"
 msgid "USB version"
 msgstr "USB sürümü"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "Port"
@@ -446,6 +473,9 @@ msgid "Card manufacturer"
 msgstr "Kart üreticisi"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "Bağlantı"
 
@@ -466,10 +496,12 @@ msgstr "Oyun kumandası"
 msgid "Mouse"
 msgstr "Fare"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "Düğmeler"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -520,12 +552,14 @@ msgstr "Dolu"
 msgid "Battery ({name})"
 msgstr "Pil ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "Düzey"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -544,6 +578,7 @@ msgstr "Döngü sayısı"
 msgid "Voltage"
 msgstr "Gerilim"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "Teknoloji"
@@ -582,6 +617,7 @@ msgstr "Sıcaklıklar"
 msgid "Kernel build"
 msgstr "Çekirdek derlemesi"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "Paketler"
@@ -613,6 +649,7 @@ msgid_plural "{count} bytes"
 msgstr[0] "{count} bayt"
 msgstr[1] "{count} bayt"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "Etkinlik"
@@ -633,6 +670,13 @@ msgstr "Çekirdek {number}"
 msgid "Usage"
 msgstr "Kullanım"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "Kullanılabilir"
@@ -645,10 +689,12 @@ msgstr "Kullanılan takas alanı"
 msgid "Removable, read-only"
 msgstr "Çıkarılabilir, salt okunur"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "Çıkarılabilir"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "Salt okunur"
@@ -690,6 +736,7 @@ msgstr "Verimlilik"
 msgid "Level {number}"
 msgstr "Düzey {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "Frekans"
@@ -707,10 +754,12 @@ msgstr "L1 komut"
 msgid "L1 data"
 msgstr "L1 veri"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "Modül"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -724,6 +773,7 @@ msgstr "Açık, ana ekran"
 msgid "Resolution"
 msgstr "Çözünürlük"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -747,6 +797,7 @@ msgstr "Harici"
 msgid "Location"
 msgstr "Konum"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "Kanal"
@@ -759,6 +810,7 @@ msgstr "Sinyal ve gürültü"
 msgid "Security"
 msgstr "Güvenlik"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "Bağdaştırıcı"
@@ -783,11 +835,14 @@ msgstr "kutu {percent}"
 msgid "Output and input"
 msgstr "Çıkış ve giriş"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "Çıkış"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -809,6 +864,7 @@ msgstr "Giriş kanalları"
 msgid "Sample rate"
 msgstr "Örnekleme hızı"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "Yuva"
@@ -829,6 +885,7 @@ msgstr "Fare veya izleme dörtgeni"
 msgid "Touch or pen"
 msgstr "Dokunma veya kalem"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "Durum"
@@ -973,6 +1030,11 @@ msgstr "Ölçek"
 msgid "Muted"
 msgstr "Sesi kapalı"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Kullanılan"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "Ses yüksekliği"
@@ -1040,9 +1102,16 @@ msgstr "Masaüstü bileşenleri"
 msgid "Not responding"
 msgstr "Yanıt vermiyor"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Çalışıyor"
+
+#~ msgid "Installed"
+#~ msgstr "Yüklü"
+
+#~ msgid "Link"
+#~ msgstr "Bağlantı"
 
 #~ msgid "Received"
 #~ msgstr "Alınan"

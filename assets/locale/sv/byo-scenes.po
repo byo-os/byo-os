@@ -22,6 +22,7 @@ msgstr "Klocka"
 msgid "The time and the day, which wander around slowly."
 msgstr "Tiden och dagen, som sakta vandrar omkring."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "Meddelande"
@@ -42,6 +43,7 @@ msgstr "In i hörnet"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Vår logotyp går från kant till kant. Kommer den att träffa hörnet?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "Aurora"
@@ -58,6 +60,7 @@ msgstr "Strömning"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "Tusentals mjuka streck som vrider sig i en vind som ingen känner."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "Hej"
@@ -90,6 +93,7 @@ msgstr "Natt i staden"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Ljus tänds och släcks bakom fönstren, och ibland faller en stjärna."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "Såpbubblor"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "Bubblor svävar framför bakgrundsbilden."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "Ljusvirvel"
@@ -171,6 +176,7 @@ msgstr "Teckenregn"
 msgid "Green characters fall. You know the movie."
 msgstr "Gröna tecken faller. Du har sett filmen."
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "Liv"
@@ -195,6 +201,7 @@ msgstr "Fyrverkeri"
 msgid "Above a lake, without the noise."
 msgstr "Över en sjö, utan oväsendet."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "Du vann"
@@ -203,6 +210,7 @@ msgstr "Du vann"
 msgid "The best part of a card game, without having to play it."
 msgstr "Det bästa med ett kortspel, utan att behöva spela det."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "Rörmokeri"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "Bakgrundsbilden får det för varmt."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "Enkel"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "Klassiker"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "Lugnt"
 
@@ -348,6 +363,7 @@ msgstr "Glasbokstäver"
 msgid "Terminal Prompt"
 msgstr "Terminalprompt"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "Blomning"
@@ -356,6 +372,7 @@ msgstr "Blomning"
 msgid "Bloom, Rose"
 msgstr "Blomning, rosa"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "Dyning"
@@ -416,6 +433,7 @@ msgstr "Aqua, grafit"
 msgid "Afterglow"
 msgstr "Aftonglöd"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "Glaserat"
@@ -592,6 +610,7 @@ msgstr "Rotväv"
 msgid "Corduroy"
 msgstr "Manchester"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "Stickat"
@@ -640,6 +659,7 @@ msgstr "Pyttesmå bokstäver"
 msgid "Lost Pointers"
 msgstr "Vilsna pekare"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "Abstrakt"
@@ -651,3 +671,9 @@ msgstr "Scener"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "Mönster"
+
+#~ msgid "Basic"
+#~ msgstr "Enkel"
+
+#~ msgid "Calm"
+#~ msgstr "Lugnt"

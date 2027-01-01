@@ -10,6 +10,7 @@ msgstr ""
 msgid "No name"
 msgstr "沒有名稱"
 
+#. The street with the number of the house
 #: apps/contacts/src/card.rs
 msgid "Street"
 msgstr "街道"
@@ -26,14 +27,31 @@ msgstr "郵遞區號"
 msgid "City"
 msgstr "城市"
 
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr ""
+
 #: apps/contacts/src/card.rs
 msgid "Country"
 msgstr "國家或地區"
 
 #: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr ""
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
+msgstr ""
+
+#: apps/contacts/src/card.rs
 msgid "Website"
 msgstr "網站"
 
+#. What comes before a name, such as “Dr.”
 #: apps/contacts/src/card.rs
 msgid "Prefix"
 msgstr "稱謂"
@@ -52,6 +70,7 @@ msgstr "中間名"
 msgid "Last name"
 msgstr "姓氏"
 
+#. What comes after a name, such as Jr. or PhD
 #: apps/contacts/src/card.rs
 msgid "Suffix"
 msgstr "後綴"
@@ -161,6 +180,7 @@ msgid "{count} card"
 msgid_plural "{count} cards"
 msgstr[0] "{count} 張名片"
 
+#. Makes one contact out of several
 #: apps/contacts/src/draw.rs
 msgid "Merge"
 msgstr "合併"
@@ -183,6 +203,7 @@ msgid "{count} contact"
 msgid_plural "{count} contacts"
 msgstr[0] "{count} 位聯絡人"
 
+#. The phone number of a mobile phone
 #: apps/contacts/src/draw.rs
 msgid "Mobile"
 msgstr "手機"
@@ -221,27 +242,41 @@ msgstr "住家傳真"
 msgid "Work fax"
 msgstr "公司傳真"
 
+#. A small device for messages, and its number
 #: apps/contacts/src/draw.rs
 msgid "Pager"
 msgstr "呼叫器"
 
+#. A phone number in a car
 #: apps/contacts/src/draw.rs
 msgid "Car"
 msgstr "車用"
 
+#. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
 msgid "Call"
 msgstr "撥打電話"
 
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Mail"
+msgctxt "button"
 msgid "Mail"
 msgstr "郵件"
 
+#. Shows the address on a map
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Map"
+msgctxt "button"
 msgid "Map"
 msgstr "地圖"
 
+#. Writes a message to this person
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Message"
+msgctxt "button"
 msgid "Message"
 msgstr "傳訊息"
 
@@ -257,6 +292,14 @@ msgstr "生日"
 #: apps/contacts/src/draw.rs
 msgid "Notes"
 msgstr "備忘錄"
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Mail"
+msgctxt "button"
+msgid "Email"
+msgstr "郵件"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -282,6 +325,7 @@ msgstr "選擇照片…"
 msgid "Remove Photo"
 msgstr "移除照片"
 
+#. What an address or number of a contact is called, such as “Home” or “Work”
 #: apps/contacts/src/draw.rs
 msgid "Label"
 msgstr "標籤"
@@ -349,3 +393,12 @@ msgstr "預設通訊錄"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "適用於新聯絡人，當未選取通訊錄時"
+
+#~ msgid "Mail"
+#~ msgstr "郵件"
+
+#~ msgid "Map"
+#~ msgstr "地圖"
+
+#~ msgid "Message"
+#~ msgstr "傳訊息"

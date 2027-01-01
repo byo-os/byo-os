@@ -5,7 +5,7 @@ use byo_kit::empty::Empty;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::{share, split};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, Details, List, Over, Place, Reminders, Row, Side, TEXT, Todo};
 use crate::shown::Sort;
@@ -51,8 +51,8 @@ pub const MENUS: [(&str, &[Item]); 6] = [
     (
         trc_later!("menu", "Reminder"),
         &[
-            ("done", tr_later!("Completed"), "Ctrl+D"),
-            ("flag", tr_later!("Flagged"), "Ctrl+Shift+F"),
+            ("done", tr_later!("state", "Completed"), "Ctrl+D"),
+            ("flag", tr_later!("state", "Flagged"), "Ctrl+Shift+F"),
             ("info", tr_later!("Show Details"), "Ctrl+I"),
             LINE,
             ("due", tr_later!("Due Date"), ""),
@@ -96,6 +96,7 @@ pub const MENUS: [(&str, &[Item]); 6] = [
         trc_later!("menu", "Go"),
         &[
             ("go-1", tr_later!("Today"), "Ctrl+1"),
+            // Translators: The list of reminders with a date
             ("go-2", tr_later!("Scheduled"), "Ctrl+2"),
             ("go-3", tr_later!("All"), "Ctrl+3"),
             ("go-4", tr_later!("Flagged"), "Ctrl+4"),
@@ -106,8 +107,8 @@ pub const MENUS: [(&str, &[Item]); 6] = [
 
 /// What the right button shows for a reminder
 const FOR_TODO: [Item; 13] = [
-    ("done", tr_later!("Completed"), ""),
-    ("flag", tr_later!("Flagged"), ""),
+    ("done", tr_later!("state", "Completed"), ""),
+    ("flag", tr_later!("state", "Flagged"), ""),
     LINE,
     ("due", tr_later!("Due Date"), ""),
     ("priority", tr_later!("Priority"), ""),
@@ -164,6 +165,7 @@ pub const ICONS: [(&str, &str); 18] = [
     ("sf:leaf", tr_later!("Garden")),
     (
         "sf:wrench.and.screwdriver fd:applications-utilities",
+        // Translators: An icon for a list of reminders
         tr_later!("Repairs"),
     ),
     ("sf:creditcard", tr_later!("Money")),
@@ -253,7 +255,8 @@ fn sidebar(page: &mut Page) {
 }
 
 fn swipes() -> [Prop; 2] {
-    let (delete, flag, done) = (tr!("Delete"), tr!("Flag"), tr!("Done"));
+    // Translators: The verb: mark a reminder as completed
+    let (delete, flag, done) = (tr!("Delete"), tr!("Flag"), trc!("complete", "Done"));
     let end = format!("delete={delete},sf:trash fd:user-trash,danger\nflag={flag},sf:flag");
     let start = format!("done={done},sf:checkmark fd:emblem-default");
     [val("swipe", end), val("swipe-start", start)]
@@ -448,6 +451,7 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
     let new = button("new", "sf:plus fd:list-add", tr!("New Reminder"), false);
+    // Translators: The verb: mark a reminder with a flag
     let flag_it = button("flag", "sf:flag", tr!("Flag"), is_flagged);
     let delete = button("delete", "sf:trash fd:edit-delete", tr!("Delete"), false);
     let share = share::button("do-share", can(reminders, "share"));
@@ -924,6 +928,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                 tr!("Notes"),
                 &notes,
             );
+            // Translators: Label: when something has to be done
             row(page, "due", tr!("Due"), &|page| {
                 let day = todo.due.map(|(due, _)| words::long_day(due.date()));
                 field(page, "day", &day.unwrap_or_default(), tr!("Date"), &short);
@@ -944,7 +949,8 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
             });
             if let Some((_, is_all_day)) = todo.due {
                 let (every, end) = words::split_rule(&todo.repeat);
-                row(page, "repeat", tr!("Repeat"), &|page| {
+                // Translators: A label for how often the reminder repeats
+                row(page, "repeat", trc!("noun", "Repeat"), &|page| {
                     let rules = words::RULES.iter();
                     let at = rules.clone().position(|(rule, _)| *rule == every);
                     let names = rules.enumerate();
@@ -958,6 +964,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                     choice(page, "select", "repeat", &options, &at);
                 });
                 if !every.is_empty() {
+                    // Translators: A label for the date on which a reminder stops repeating
                     row(page, "until", tr!("Until"), &|page| {
                         field(
                             page,
@@ -969,6 +976,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                     });
                 }
                 if !is_waiting {
+                    // Translators: A label for when to be reminded, such as “5 minutes before”
                     row(page, "remind", tr!("Remind"), &|page| {
                         let now = match &*details.remind {
                             "" => "none",
@@ -998,6 +1006,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                 };
                 choice(page, "segmented", "priority", &all.collect::<Vec<_>>(), now);
             });
+            // Translators: The verb: mark a reminder with a flag
             row(page, "flag", tr!("Flag"), &|page| {
                 let mut props = vec![
                     val("checked", todo.is_flagged.to_string()),
@@ -1022,6 +1031,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                 choice(page, "select", "list", &own, &todo.list);
             });
             let link = [&wide[..], &[val("spelling", "off")]].concat();
+            // Translators: A web address. The noun
             field(page, "url", text("url", &details.url), tr!("Link"), &link);
             if is_locked {
                 return;

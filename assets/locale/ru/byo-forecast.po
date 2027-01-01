@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "Если вы согласитесь, прогнозы для каждого места будут запрашиваться с этого сервера, пока оно показано здесь или в строке меню, не чаще раза в полчаса. Запросы содержат название этого приложения. Названия мест не отправляются, а ваша собственная геопозиция не определяется."
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "Получить прогноз"
 
@@ -133,6 +139,7 @@ msgstr "Дождь"
 msgid "Humidity"
 msgstr "Влажность"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "Давление"
@@ -221,6 +228,7 @@ msgstr "Цельсий"
 msgid "Fahrenheit"
 msgstr "Фаренгейт"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "Узлы"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "СЗ"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "Штиль"
 
@@ -398,14 +409,17 @@ msgstr "Восход"
 msgid "Sunset"
 msgstr "Закат"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "Солнце"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "Не заходит весь день"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "Не восходит весь день"
@@ -425,3 +439,6 @@ msgstr "Сегодня от {low} до {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "Завтра от {low} до {high}, {text}"
+
+#~ msgid "Calm"
+#~ msgstr "Штиль"

@@ -59,6 +59,11 @@ msgid "Weather data from MET Norway"
 msgstr "天气数据来自挪威气象研究所 (MET Norway)"
 
 #: services/weather/src/symbols.rs
+msgctxt "sky"
+msgid "Clear"
+msgstr ""
+
+#: services/weather/src/symbols.rs
 msgid "Mostly clear"
 msgstr "大部晴朗"
 

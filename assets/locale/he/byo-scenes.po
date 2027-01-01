@@ -22,6 +22,7 @@ msgstr "שעון"
 msgid "The time and the day, which wander around slowly."
 msgstr "השעה והיום, משוטטים להם לאט."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "הודעה"
@@ -42,6 +43,7 @@ msgstr "היישר לפינה"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "הלוגו שלנו נע מקצה לקצה. האם הוא יפגע בפינה?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "זוהר קוטב"
@@ -58,6 +60,7 @@ msgstr "סחף"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "אלפי משיכות מכחול רכות שמסתובבות ברוח שאף אחד לא מרגיש."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "שלום"
@@ -90,6 +93,7 @@ msgstr "לילה בעיר"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "אורות נדלקים ונכבים מאחורי חלונות, ולפעמים נופל כוכב."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "בועות סבון"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "בועות מרחפות מול תמונת הרקע שלכם."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "מערבולת"
@@ -171,6 +176,7 @@ msgstr "גשם של תווים"
 msgid "Green characters fall. You know the movie."
 msgstr "תווים ירוקים נופלים. אתם מכירים את הסרט."
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "החיים"
@@ -195,6 +201,7 @@ msgstr "זיקוקים"
 msgid "Above a lake, without the noise."
 msgstr "מעל אגם, בלי הרעש."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "ניצחתם"
@@ -203,6 +210,7 @@ msgstr "ניצחתם"
 msgid "The best part of a card game, without having to play it."
 msgstr "החלק הכי טוב במשחק קלפים, בלי שצריך לשחק."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "אינסטלציה"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "לתמונת הרקע שלכם נעשה חם מדי."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "בסיסי"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "קלאסיקות"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "רגוע"
 
@@ -348,6 +363,7 @@ msgstr "אותיות זכוכית"
 msgid "Terminal Prompt"
 msgstr "שורת פקודה"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "פריחה"
@@ -356,6 +372,7 @@ msgstr "פריחה"
 msgid "Bloom, Rose"
 msgstr "פריחה, ורוד"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "אדוות"
@@ -416,6 +433,7 @@ msgstr "אקווה, גרפיט"
 msgid "Afterglow"
 msgstr "דמדומים"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "זיגוג"
@@ -592,6 +610,7 @@ msgstr "אריגת שורש"
 msgid "Corduroy"
 msgstr "קורדרוי"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "סריגה"
@@ -640,6 +659,7 @@ msgstr "אותיות זעירות"
 msgid "Lost Pointers"
 msgstr "מצביעים אבודים"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "מופשט"
@@ -651,3 +671,9 @@ msgstr "סצנות"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "דוגמאות"
+
+#~ msgid "Basic"
+#~ msgstr "בסיסי"
+
+#~ msgid "Calm"
+#~ msgstr "רגוע"

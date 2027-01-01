@@ -46,13 +46,16 @@ pub static MENUS: [(&str, &[Item]); 3] = [
     (
         trc_later!("menu", "Disk"),
         &[
+            // Translators: The verb: makes what is on a disk available
             ("mount", tr_later!("Mount"), "Ctrl+M"),
             ("unlock", tr_later!("Unlock…"), ""),
             ("eject", tr_later!("Eject"), "Ctrl+E"),
             LINE,
+            // Translators: Checks and repairs a disk, as in Disk Utility of macOS
             ("check", tr_later!("First Aid"), ""),
             ("rename", tr_later!("Rename…"), ""),
             LINE,
+            // Translators: The verb: divides a disk into partitions
             ("partition", tr_later!("Partition"), ""),
             ("erase", tr_later!("Erase…"), "Ctrl+Shift+E"),
             ("restore", tr_later!("Restore From Image…"), ""),
@@ -240,23 +243,27 @@ fn bar(app: &App) -> Vec<Part> {
         _ => button(
             "mount",
             "sf:arrow.down.to.line fd:media-mount",
+            // Translators: The verb: makes what is on a disk available
             tr!("Mount"),
         ),
     });
     all.push(button(
         "check",
         "sf:stethoscope fd:tools-check-spelling",
+        // Translators: Checks and repairs a disk, as in Disk Utility of macOS
         tr!("First Aid"),
     ));
     all.push(button(
         "partition",
         "sf:chart.pie fd:gparted",
+        // Translators: The verb: divides a disk into partitions
         tr!("Partition"),
     ));
     all.push(button("erase", "sf:eraser fd:edit-clear-all", tr!("Erase")));
     all.push(button(
         "restore",
         "sf:arrow.counterclockwise fd:document-revert",
+        // Translators: Writes a disk image to a disk, which replaces everything on it
         tr!("Restore"),
     ));
     all
@@ -491,6 +498,7 @@ fn fullness(volume: &Volume) -> Option<Part> {
     let free = volume.size.saturating_sub(used);
     let options = format!(
         "used={used} blue {}, {}\nfree={free} gray {}, {}",
+        // Translators: Space on a disk that isn’t free
         tr!("Used"),
         formats::bytes(used),
         tr!("Available"),
@@ -531,7 +539,9 @@ fn about_disk(disk: &Disk) -> Vec<Fact<'_>> {
     };
     let health = match disk.health {
         Health::Unknown => tr!("Not available"),
-        Health::Good => tr!("Verified"),
+        // Translators: The disk says that it is in good health
+        Health::Good => trc!("disk", "Verified"),
+        // Translators: The state of a disk that will soon stop working
         Health::Failing => tr!("Failing"),
     };
     let count = disk.partitions().len();
@@ -539,6 +549,7 @@ fn about_disk(disk: &Disk) -> Vec<Fact<'_>> {
         (tr!("Capacity"), formats::bytes(disk.size)),
         (tr!("Partition map"), words::scheme(disk).to_owned()),
         (tr!("Partitions"), count.to_string()),
+        // Translators: The kind of disk; not the verb
         (tr!("Type"), kind.to_owned()),
         (tr!("Connection"), disk.bus.clone()),
     ];
@@ -730,7 +741,13 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
     all.push(Part::new("form-group", "sheet-form", |id, page| {
         form::card(id, "", page, |page| {
             form::row("sheet-name", tr!("Name"), "", page, |page| {
-                field("sheet-name", &sheet.drawn_name, tr!("Untitled"), page);
+                // Translators: The name of a volume without one
+                field(
+                    "sheet-name",
+                    &sheet.drawn_name,
+                    trc!("disk", "Untitled"),
+                    page,
+                );
             });
             form::row(
                 "sheet-format",

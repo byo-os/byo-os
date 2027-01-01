@@ -418,6 +418,7 @@ impl Components {
             }
             if item.state == "old" && item.way == "install" {
                 let id = format!("component-install-{id}");
+                // Translators: A button that installs a newer version
                 button(&id, tr!("Update"), "default", page);
             }
             if item.is_removable {

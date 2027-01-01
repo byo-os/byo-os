@@ -6,14 +6,17 @@ msgstr ""
 "Language: pt_PT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. An effect that makes the colors stronger
 #: libs/cameras/src/effects.rs
 msgid "Vivid"
 msgstr "Vívido"
 
+#. An effect that makes the picture more yellow
 #: libs/cameras/src/effects.rs
 msgid "Warm"
 msgstr "Quente"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: libs/cameras/src/effects.rs
 msgid "Cool"
 msgstr "Frio"

@@ -15,7 +15,7 @@ use crate::model::{
 };
 use crate::plist::Plist;
 use crate::work::{Secret, Sink, System, Trouble};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 const DISKUTIL: &str = "/usr/sbin/diskutil";
 const HDIUTIL: &str = "/usr/bin/hdiutil";
@@ -383,7 +383,8 @@ fn format_name(format: &Format) -> &'static str {
 fn volume_name(name: &str, format: &Format) -> String {
     match (name, format.name) {
         ("", "vfat") => "UNTITLED".to_owned(),
-        ("", _) => tr!("Untitled").to_owned(),
+        // Translators: The name of a volume without one
+        ("", _) => trc!("disk", "Untitled").to_owned(),
         (name, _) => name.to_owned(),
     }
 }

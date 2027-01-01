@@ -22,11 +22,11 @@ const FIRST: usize = 120;
 /// The colors of skin, as they are in menus
 const TONES: [&str; 6] = [
     tr_later!("Yellow"),
-    tr_later!("Light"),
+    tr_later!("skin tone", "Light"),
     tr_later!("Medium Light"),
-    tr_later!("Medium"),
+    tr_later!("skin tone", "Medium"),
     tr_later!("Medium Dark"),
-    tr_later!("Dark"),
+    tr_later!("skin tone", "Dark"),
 ];
 
 /// What an app says

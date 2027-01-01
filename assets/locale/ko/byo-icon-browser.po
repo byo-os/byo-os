@@ -30,6 +30,7 @@ msgstr "화살표"
 msgid "Communication"
 msgstr "통신"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "편집"
@@ -69,6 +70,13 @@ msgstr "사람"
 msgid "Text"
 msgstr "텍스트"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "교통"
@@ -93,6 +101,7 @@ msgstr "단색"
 msgid "Interface Elements"
 msgstr "인터페이스 요소"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "얼굴"
@@ -201,7 +210,11 @@ msgstr "선택한 아이콘 없음"
 msgid "Common sizes"
 msgstr "일반적인 크기"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "사용량"
 
@@ -214,6 +227,9 @@ msgid "Equivalent icons"
 msgstr "해당하는 아이콘"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "내보내기"
 
@@ -338,6 +354,12 @@ msgstr "이미지를 생성할 수 없습니다"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "아이콘 서비스에서 이미지를 제공하지 않았습니다."
+
+#~ msgid "Usage"
+#~ msgstr "사용량"
+
+#~ msgid "Export"
+#~ msgstr "내보내기"
 
 #~ msgid "Health"
 #~ msgstr "성능 상태"

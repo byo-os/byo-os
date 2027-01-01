@@ -10,6 +10,7 @@ msgstr ""
 msgid "New Recording"
 msgstr "새로운 녹음"
 
+#. Cuts off the beginning and end of a recording
 #: apps/audio-recorder/src/draw.rs
 msgid "Trim"
 msgstr "다듬기"
@@ -44,6 +45,7 @@ msgstr "오디오 녹음기"
 msgid "Export"
 msgstr "내보내기"
 
+#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
 msgid "Record"
 msgstr "녹음"
@@ -85,7 +87,11 @@ msgstr "저장 중…"
 msgid "Waiting for the microphone…"
 msgstr "마이크 대기 중…"
 
+#. A recording is being made
 #: apps/audio-recorder/src/draw.rs
+#, fuzzy
+#| msgid "Recording"
+msgctxt "state"
 msgid "Recording"
 msgstr "녹음 중"
 
@@ -173,6 +179,7 @@ msgstr "녹음을 다듬을 수 없습니다: {error}"
 msgid "Exporting “{name}”"
 msgstr "‘{name}’ 내보내는 중"
 
+#. The quality for recordings of people who talk, next to “Music”
 #: apps/audio-recorder/src/settings.rs
 msgid "Speech"
 msgstr "음성"
@@ -232,3 +239,6 @@ msgstr "이 앱으로 녹음한 파일이 아닙니다"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "남는 부분이 없습니다"
+
+#~ msgid "Recording"
+#~ msgstr "녹음 중"

@@ -59,6 +59,7 @@ msgstr "कोई ग़लती नहीं मिली"
 msgid "The answer is empty"
 msgstr "जवाब ख़ाली है"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "प्रूफ़रीड करें"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "सारांश बनाएँ"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "अनुवादक"
 
@@ -203,3 +207,6 @@ msgstr "टेक्स्ट भेजें"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "इस कंप्यूटर पर {name} का उपयोग करें"
+
+#~ msgid "Translate"
+#~ msgstr "अनुवादक"

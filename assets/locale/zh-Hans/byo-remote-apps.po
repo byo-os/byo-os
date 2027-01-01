@@ -120,6 +120,7 @@ msgstr "更新…"
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr "它会列出该电脑上的应用，并在连接断开时使其继续运行。"
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr "辅助程序"
@@ -234,6 +235,7 @@ msgstr "在“{name}”上运行命令"
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr "该命令必须是可与 BYO/OS 配合使用的应用。连接断开时它会退出。"
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr "运行"

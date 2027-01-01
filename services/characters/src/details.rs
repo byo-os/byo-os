@@ -2,7 +2,7 @@
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::categories;
 use crate::data::{DATA, Item, LAST, codes};
@@ -115,6 +115,7 @@ pub fn title(item: Item) -> String {
         "Co" => tr!("Private use"),
         "Cs" => tr!("Surrogate (UTF-16)"),
         _ if code & 0xfffe == 0xfffe || (0xfdd0..=0xfdef).contains(&code) => tr!("Noncharacter"),
+        // Translators: There is no character with this number in Unicode
         _ => tr!("Unassigned"),
     }
     .to_owned()
@@ -126,6 +127,7 @@ fn kind(category: &str) -> &'static str {
         "Ll" => tr!("Lowercase letter"),
         "Lt" => tr!("Titlecase letter"),
         "Lm" => tr!("Modifier letter"),
+        // Translators: A kind of character, such as in an alphabet
         "Lo" => tr!("Letter"),
         "Mn" => tr!("Nonspacing mark"),
         "Mc" => tr!("Spacing mark"),
@@ -134,6 +136,7 @@ fn kind(category: &str) -> &'static str {
         "Nl" => tr!("Letter number"),
         "No" => tr!("Other number"),
         "Pc" => tr!("Connector punctuation"),
+        // Translators: A kind of character, such as –
         "Pd" => tr!("Dash"),
         "Ps" => tr!("Opening bracket"),
         "Pe" => tr!("Closing bracket"),
@@ -141,10 +144,11 @@ fn kind(category: &str) -> &'static str {
         "Pf" => tr!("Closing quote"),
         "Po" => tr!("Punctuation"),
         "Sm" => tr!("Math symbol"),
-        "Sc" => tr!("Currency"),
+        "Sc" => trc!("characters", "Currency"),
         "Sk" => tr!("Modifier symbol"),
         "So" => tr!("Symbol"),
-        "Zs" => tr!("Space"),
+        // Translators: The category of characters such as the space between words
+        "Zs" => trc!("characters", "Space"),
         "Zl" => tr!("Line separator"),
         "Zp" => tr!("Paragraph separator"),
         "Cc" => tr!("Control character"),

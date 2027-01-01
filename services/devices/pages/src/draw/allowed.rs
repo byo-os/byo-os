@@ -135,8 +135,10 @@ fn section(
                 End::Day(day) => {
                     let day = day.to_zoned(TimeZone::UTC).ok();
                     let day = day.map(|d| formats::time(&d, "%-d %B %Y"));
+                    // Translators: {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
                     tr!("Until {time}", time = day.unwrap_or_default())
                 }
+                // Translators: {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
                 End::At(time) => tr!("Until {time}", time = words::at(time)),
             });
             let note = until.unwrap_or_else(|| tr_now!(feature.note).to_owned());

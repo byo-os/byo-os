@@ -5,7 +5,7 @@ use byo_capture::program;
 use byo_capture::sound::Input;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::encoder;
 use crate::eyedropper::SIDE;
@@ -260,7 +260,9 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
                 page.put("button", "do-options", &options);
                 let mut props = vec![val("variant", "primary")];
                 let name = match (tool.mode.records(), settings.timer) {
+                    // Translators: A button that starts recording a video of the screen
                     (true, _) => tr!("Record").to_owned(),
+                    // Translators: The verb, on a button: take a picture of the screen
                     (false, 0) => tr!("Capture").to_owned(),
                     (false, seconds) => tr!("Capture in {seconds} s", seconds),
                 };
@@ -335,7 +337,8 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
             &[val("label", tr!("Other Folder…"))],
         );
         items.line("line-timer");
-        items.title("title-timer", tr!("Timer"));
+        // Translators: Waits some seconds before the picture is taken
+        items.title("title-timer", trc!("camera", "Timer"));
         for (seconds, label) in [
             (0, tr!("None")),
             (5, tr!("5 Seconds")),

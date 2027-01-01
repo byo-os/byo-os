@@ -143,6 +143,7 @@ fn kind_of(types: &[String]) -> &'static str {
     } else if has(TEXT) || has("text/*") {
         tr!("Text")
     } else {
+        // Translators: Something on the shelf, if nobody knows what kind of thing it is
         tr!("Item")
     }
 }

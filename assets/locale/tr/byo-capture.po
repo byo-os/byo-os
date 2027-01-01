@@ -30,10 +30,12 @@ msgstr "Seçilen Kısmı Kaydet"
 msgid "Manage Components…"
 msgstr "Bileşenleri Yönet…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "Ses Kaydet"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "Çek"
@@ -54,7 +56,11 @@ msgstr "Pano"
 msgid "Other Folder…"
 msgstr "Başka Bir Klasör…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "Zamanlayıcı"
 
@@ -297,3 +303,6 @@ msgstr "PipeWire çalışmadığı için ses kullanılamıyor"
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire kaydı başlatamadı: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Zamanlayıcı"

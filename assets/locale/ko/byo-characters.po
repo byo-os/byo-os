@@ -26,6 +26,7 @@ msgstr "음식 및 음료"
 msgid "Travel and Places"
 msgstr "여행 및 장소"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "활동"
@@ -38,6 +39,7 @@ msgstr "사물"
 msgid "Symbols and Signs"
 msgstr "기호 및 표지"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "깃발"
@@ -52,6 +54,9 @@ msgstr "수학"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "통화"
 
@@ -76,6 +81,7 @@ msgstr "도형"
 msgid "Stars and Ornaments"
 msgstr "별 및 장식"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "기술"
@@ -128,6 +134,7 @@ msgstr "서로게이트(UTF-16)"
 msgid "Noncharacter"
 msgstr "비문자"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "할당되지 않음"
@@ -148,6 +155,7 @@ msgstr "타이틀 케이스 문자"
 msgid "Modifier letter"
 msgstr "수정 문자"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "문자"
@@ -180,6 +188,7 @@ msgstr "기타 숫자"
 msgid "Connector punctuation"
 msgstr "연결 문장 부호"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "대시"
@@ -212,7 +221,11 @@ msgstr "수정 기호"
 msgid "Symbol"
 msgstr "기호"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "공백"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "노란색"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "약간 밝은색"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "약간 어두운색"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "피부색"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "블록에서 보기"
+
+#~ msgid "Currency"
+#~ msgstr "통화"
+
+#~ msgid "Space"
+#~ msgstr "공백"

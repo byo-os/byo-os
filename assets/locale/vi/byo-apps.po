@@ -18,14 +18,17 @@ msgstr "Dịch vụ “{name}” không còn chạy."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Một phần của môi trường làm việc đã thoát đột ngột"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Báo cáo…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "“{name}” đã thoát đột ngột"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Mở lại"

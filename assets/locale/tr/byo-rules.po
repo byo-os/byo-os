@@ -39,10 +39,12 @@ msgstr "Eski Hâline Döndür"
 msgid "Not responding"
 msgstr "Yanıt vermiyor"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Etkinlik"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Dene"
@@ -59,6 +61,7 @@ msgstr "Uygulama Bağlantıları"
 msgid "App Rules"
 msgstr "Uygulama Kuralları"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "system.toml dosyasından"
 msgid "Profile “{name}”"
 msgstr "“{name}” profili"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "Çalışıyor"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Çalışmıyor"
@@ -236,21 +240,25 @@ msgstr "Yalnızca günlüğe kaydedildi"
 msgid "Blocked"
 msgstr "Engellendi"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Program"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Eylem"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Sonuç"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Bir eyleme hangi kuralın karar verdiğini gösterir. Uygulanmamış de�
 msgid "Shows which rule decides about an action."
 msgstr "Bir eyleme hangi kuralın karar verdiğini gösterir."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Alıcı"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Herhangi biri"
@@ -318,6 +333,12 @@ msgstr "Güvenlik Duvarı"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Masaüstü Protokolü"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Olay gönder"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Etkinlik"
 
@@ -642,6 +666,7 @@ msgstr "Olayları oku"
 msgid "Send requests"
 msgstr "İstek gönder"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "İstek"
@@ -662,6 +687,7 @@ msgstr "Programlardan çık"
 msgid "Set environment variables"
 msgstr "Ortam değişkenlerini ayarla"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Değişken"
@@ -772,6 +798,9 @@ msgstr "Karar veren: “{rule}” kuralınız."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Bunu kapsayan kural yok."
+
+#~ msgid "Event"
+#~ msgstr "Etkinlik"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "“{app}” kuralı"

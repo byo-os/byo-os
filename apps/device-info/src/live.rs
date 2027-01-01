@@ -53,8 +53,10 @@ impl Live {
         let all = (count > 0).then(|| self.cores.iter().sum::<f64>() / count as f64);
         let load = self.load.map(|l| formats::fixed(l, 2));
         let has_load = self.load.iter().any(|l| *l > 0.0);
+        // Translators: How busy the processor is
         Group::new(tr_later!("Activity"))
-            .bar(tr_later!("In use"), all.map(percent), all)
+            // Translators: The share that is used, in percent
+            .bar(tr_later!("usage", "In use"), all.map(percent), all)
             .row(
                 tr_later!("Load average (1, 5, 15 min)"),
                 has_load.then(|| load.join(", ")),
@@ -83,7 +85,8 @@ impl Live {
         let has_swap = self.swap > 0;
         Group::new(tr_later!("Usage"))
             .bar(
-                tr_later!("In use"),
+                // Translators: How much memory is used
+                tr_later!("memory", "In use"),
                 (self.memory > 0).then(|| of(self.used, self.memory)),
                 share(self.used, self.memory),
             )
@@ -118,7 +121,9 @@ impl Live {
             let used = disk.total.saturating_sub(disk.available);
             let kind = match (disk.is_removable, disk.is_read_only) {
                 (true, true) => tr!("Removable, read-only"),
+                // Translators: About a disk, such as a USB stick
                 (true, false) => tr!("Removable"),
+                // Translators: About a disk
                 (false, true) => tr!("Read-only"),
                 (false, false) => "",
             };
@@ -127,7 +132,8 @@ impl Live {
             let device = Some(disk.name.clone()).filter(|d| *d != title);
             Group::new(title)
                 .bar(
-                    tr_later!("In use"),
+                    // Translators: How much space on a disk is used
+                    tr_later!("memory", "In use"),
                     formats::part(used, disk.total),
                     Some(used as f64 / disk.total as f64),
                 )

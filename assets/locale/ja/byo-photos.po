@@ -6,12 +6,13 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "自由形式"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "オリジナル"
 
@@ -153,6 +154,7 @@ msgstr "アルバム"
 msgid "Video"
 msgstr "ビデオ"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "読み込み済み"
@@ -174,9 +176,9 @@ msgid "Lens"
 msgstr "レンズ"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "露出"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -199,6 +201,7 @@ msgstr "場所"
 msgid "Folders"
 msgstr "フォルダー"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "調整"
@@ -215,6 +218,7 @@ msgstr "トリミング"
 msgid "Tools"
 msgstr "ツール"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "自動補正"
@@ -231,6 +235,7 @@ msgstr "傾きを補正"
 msgid "Aspect ratio"
 msgstr "アスペクト比"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "反転"
@@ -303,6 +308,11 @@ msgstr "名称未設定アルバム"
 msgid "Untitled Album {n}"
 msgstr "名称未設定アルバム{n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "露出"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "コントラスト"
@@ -311,6 +321,7 @@ msgstr "コントラスト"
 msgid "Highlights"
 msgstr "ハイライト"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "シャドウ"
@@ -323,26 +334,39 @@ msgstr "彩度"
 msgid "Warmth"
 msgstr "暖かみ"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "色合い"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "オリジナル"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "鮮やか"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "暖色"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "寒色"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "フェード"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "ドラマチック"
@@ -351,6 +375,7 @@ msgstr "ドラマチック"
 msgid "Mono"
 msgstr "モノクロ"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "ノアール"
@@ -359,11 +384,15 @@ msgstr "ノアール"
 msgid "Sepia"
 msgstr "セピア"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "図書館"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "編集済み"
 
@@ -584,3 +613,9 @@ msgstr "1/{part}秒"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds}秒"
+
+#~ msgid "Fade"
+#~ msgstr "フェード"
+
+#~ msgid "Edited"
+#~ msgstr "編集済み"

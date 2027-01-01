@@ -72,6 +72,7 @@ msgstr "رنگ‌سنج"
 msgid "Area around the pointer"
 msgstr "ناحیهٔ پیرامون اشاره‌گر"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "نگه داشتن"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} پیکسل"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "ناحیهٔ نمونه‌برداری"
 
@@ -113,10 +117,12 @@ msgstr "رونوشت رنگ"
 msgid "Hold two colors to compare their contrast"
 msgstr "برای مقایسهٔ کنتراست، دو رنگ را نگه دارید"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "متن"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "پس‌زمینه"
@@ -164,3 +170,6 @@ msgstr "فقط متن بزرگ"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "بیش از حد کم برای متن"
+
+#~ msgid "Aperture"
+#~ msgstr "ناحیهٔ نمونه‌برداری"

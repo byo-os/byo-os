@@ -24,6 +24,7 @@ pub static CARDS: [Card; 1] = [Card {
             tr_later!("Closing the window with running machines"),
             "",
             Control::Select(&[
+                // Translators: An option in the settings: ask each time
                 ("ask", tr_later!("Ask")),
                 ("keep", tr_later!("Keeps them running")),
                 ("shut-down", tr_later!("Shuts them down")),
@@ -36,6 +37,7 @@ pub static CARDS: [Card; 1] = [Card {
             "",
             Control::Select(&[
                 ("command", tr_later!("Command or Windows key")),
+                // Translators: The key Ctrl on a keyboard
                 ("control", tr_later!("Control")),
             ]),
         ),

@@ -19,10 +19,12 @@ msgstr "Klavyeyi Göster"
 msgid "On-Screen Keyboard"
 msgstr "Ekran Klavyesi"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Git"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "Yazımı Düzelt"
@@ -51,6 +53,7 @@ msgstr "Çıkartma"
 msgid "Don’t Suggest Again"
 msgstr "Bir Daha Önerme"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "Tam Genişlik"
@@ -63,10 +66,12 @@ msgstr "Sol El İçin"
 msgid "Right-Handed"
 msgstr "Sağ El İçin"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "Bölünmüş"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Kayan"

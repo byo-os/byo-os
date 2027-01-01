@@ -56,6 +56,7 @@ msgstr "ย้ายไปบนสุด"
 msgid "Move to Bottom"
 msgstr "ย้ายไปล่างสุด"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "เพียร์"
@@ -115,14 +116,16 @@ msgid_plural "{number} of {count} files, {size}"
 msgstr[0] "{number} จาก {count} ไฟล์, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "ดาวน์โหลดแล้ว"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "อัปโหลดแล้ว"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, อัตราส่วน {ratio}"
@@ -135,6 +138,7 @@ msgstr "ความเร็ว"
 msgid "Down {down}, up {up}"
 msgstr "ดาวน์โหลด {down}, อัปโหลด {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "เชื่อมต่อ {connected}, ส่ง {sending}, รับ {receiving}"
@@ -147,6 +151,7 @@ msgstr "{size} จาก {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "ใช่ จะค้นหาเพียร์ผ่านแทร็กเกอร์ของทอร์เรนต์นี้เท่านั้น"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "ส่วนตัว"
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr "ข้อผิดพลาดของทอร์เรนต์"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "ดาวน์โหลดแล้ว"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "จาก {count} เพียร์"
@@ -347,9 +356,13 @@ msgid "No peers available"
 msgstr "ไม่มีเพียร์ที่พร้อมใช้งาน"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "กำลังดาวน์โหลด"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "กำลังปล่อยไฟล์ต่อ"
@@ -358,6 +371,7 @@ msgstr "กำลังปล่อยไฟล์ต่อ"
 msgid "Completed"
 msgstr "เสร็จแล้ว"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "ข้อผิดพลาด"
@@ -501,3 +515,6 @@ msgstr "“{name}” ใช้เฉพาะ BitTorrent v2 ซึ่ง Transmi
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "ทอร์เรนต์ {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "กำลังดาวน์โหลด"

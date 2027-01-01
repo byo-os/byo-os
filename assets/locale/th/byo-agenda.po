@@ -81,6 +81,7 @@ msgid "Navigation"
 msgstr "การนำทาง"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "มุมมอง"
 
@@ -116,18 +117,25 @@ msgstr "สถานที่"
 msgid "All day"
 msgstr "ทั้งวัน"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "เริ่ม"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "สิ้นสุด"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "ทำซ้ำ"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "จนถึง"
@@ -136,6 +144,7 @@ msgstr "จนถึง"
 msgid "Date or “{example}”"
 msgstr "วันที่ หรือ “{example}”"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "30 นาทีก่อน"
 msgid "1 hour before"
 msgstr "1 ชั่วโมงก่อน"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "ลิงก์"
@@ -260,6 +270,7 @@ msgstr "กิจกรรมใหม่"
 msgid "Duration"
 msgstr "ระยะเวลา"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "ไม่รวมกิจกรรมทั้งวัน"
@@ -287,6 +298,12 @@ msgstr "ทุกเดือน"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "ทุกปี"
+
+#~ msgid "View"
+#~ msgstr "มุมมอง"
+
+#~ msgid "Repeat"
+#~ msgstr "ทำซ้ำ"
 
 #~ msgid "Only this"
 #~ msgstr "เฉพาะครั้งนี้"

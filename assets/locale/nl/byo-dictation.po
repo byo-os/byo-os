@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "Server"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Model"
 
@@ -157,6 +160,7 @@ msgstr "Dictee is niet beschikbaar"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "Er komt geen geluid uit de microfoon. Controleer of die is aangesloten en het geluid ervan aan staat."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "Schrijven…"
@@ -169,6 +173,7 @@ msgstr "Selecteer een tekstveld"
 msgid "Starting…"
 msgstr "Starten…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "Luisteren"
@@ -176,3 +181,6 @@ msgstr "Luisteren"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "Het spraakmodel kan niet worden geopend."
+
+#~ msgid "Model"
+#~ msgstr "Model"

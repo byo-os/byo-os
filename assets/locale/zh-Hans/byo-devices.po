@@ -302,6 +302,7 @@ msgstr "作为儿童加入“{group}”？"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "之后，其中的成人会决定你可以与谁连接，以及可以加入或离开哪些群组。他们还可以帮助你重新进入账户。"
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "加入"
@@ -361,6 +362,14 @@ msgstr "对方无法更改群组。"
 msgid "Unnamed Device"
 msgstr "未命名设备"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "“{name}”现在无法提供帮助"
@@ -409,7 +418,11 @@ msgstr "安装了“{about}”"
 msgid "Locked the screen"
 msgstr "锁定了屏幕"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "已重新启动"
 
@@ -663,10 +676,12 @@ msgstr "两台设备必须显示相同的数字。"
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "它必须显示相同的数字。如果你没有在添加设备，则可能有其他人知道你的密码。"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "数字一致"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "数字不一致"
@@ -792,6 +807,7 @@ msgstr "将“{device}”作为丢失的设备锁定？"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "它会在联网后立即锁定。在你表示已找到它之前，你的其他设备不会向它提供任何内容。"
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "锁定"
@@ -1026,6 +1042,9 @@ msgstr "系统无响应。"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "无法从其他位置重新启动这台电脑。"
+
+#~ msgid "Restarted"
+#~ msgstr "已重新启动"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "这台电脑无法验证密码"

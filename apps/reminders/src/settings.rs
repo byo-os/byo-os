@@ -8,6 +8,7 @@ pub const DOMAIN: &str = "reminders";
 /// What is there besides lists
 const PLACES: Control = Control::Select(&[
     ("today", tr_later!("Today")),
+    // Translators: The list of reminders with a date
     ("scheduled", tr_later!("Scheduled")),
     ("all", tr_later!("All")),
     ("flagged", tr_later!("Flagged")),

@@ -55,14 +55,17 @@ msgstr "番号"
 msgid "Signature"
 msgstr "署名"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "ぼかし"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "モザイク"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "黒塗り"
@@ -106,6 +109,7 @@ msgstr "アニメーション画像はコピーとしてのみ保存できます
 msgid "The file can’t be saved: {error}"
 msgstr "ファイルを保存できません：{error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "描画"
@@ -114,6 +118,7 @@ msgstr "描画"
 msgid "Shapes"
 msgstr "図形"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "墨消し"
@@ -142,6 +147,7 @@ msgstr "開いているファイルはありません"
 msgid "The path has to be absolute"
 msgstr "絶対パスを指定する必要があります"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "ホイール"
@@ -274,6 +280,7 @@ msgstr "カラーを表示…"
 msgid "Fire engine"
 msgstr "消防車"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "パプリカ"
@@ -286,6 +293,7 @@ msgstr "焚き火"
 msgid "Apricot jam"
 msgstr "アプリコットジャム"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "マリーゴールド"
@@ -314,6 +322,7 @@ msgstr "テニスコート"
 msgid "Rose hip"
 msgstr "ローズヒップ"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "ラズベリー"
@@ -362,6 +371,7 @@ msgstr "フクシアの生け垣"
 msgid "Bubble gum"
 msgstr "風船ガム"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "蘭"
@@ -414,6 +424,7 @@ msgstr "プール"
 msgid "Clear sky"
 msgstr "晴れた空"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "氷河"
@@ -426,6 +437,7 @@ msgstr "港の霧"
 msgid "Lagoon"
 msgstr "ラグーン"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "孔雀"
@@ -454,6 +466,7 @@ msgstr "コーヒー豆"
 msgid "Biscuit"
 msgstr "ビスケット"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "砂の城"
@@ -494,6 +507,7 @@ msgstr "雨雲"
 msgid "Tin can"
 msgstr "ブリキ缶"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "小石"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "すべてのファイル"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "基本"
 
@@ -603,6 +620,12 @@ msgstr "基本"
 msgid "Pastel"
 msgstr "パステル"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "保存済み"
@@ -698,6 +721,7 @@ msgstr "プリンターが見つかりません"
 msgid "Preset"
 msgstr "プリセット"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "部数"
@@ -719,6 +743,7 @@ msgstr "ページ{number, number}"
 msgid "Range"
 msgstr "範囲"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "印刷面"
@@ -743,10 +768,12 @@ msgstr "用紙"
 msgid "Orientation"
 msgstr "方向"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "縦"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "横向き"
@@ -760,6 +787,7 @@ msgid "{count} page"
 msgid_plural "{count} pages"
 msgstr[0] "{count}ページ"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "拡大率"
@@ -840,10 +868,12 @@ msgstr "USレター"
 msgid "US Legal"
 msgstr "USリーガル"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "タブロイド"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "エグゼクティブ"
@@ -912,6 +942,9 @@ msgstr "ブラック"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "不透明度"
+
+#~ msgid "Basic"
+#~ msgstr "基本"
 
 #~ msgid "Number"
 #~ msgstr "数値"

@@ -58,6 +58,7 @@ msgstr "تبدیل به متن ساده"
 msgid "Clear Menu"
 msgstr "پاک کردن منو"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -130,6 +131,12 @@ msgstr "تطبیق کوچکی و بزرگی حروف"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "جایگزینی با"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -209,6 +216,7 @@ msgstr "تنظیم پیوند"
 msgid "Remove Link"
 msgstr "برداشتن پیوند"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "برو"
@@ -270,10 +278,12 @@ msgstr "«{name}» به نسخهٔ ذخیره‌شده برگردد؟"
 msgid "Changes you made since you last saved will be lost."
 msgstr "تغییراتی که پس از آخرین ذخیره داده‌اید از دست می‌روند."
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "پیوند"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "یک نشانی وب یا ایمیل وارد کنید."
@@ -319,6 +329,9 @@ msgid "Go to Line…"
 msgstr "رفتن به خط…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "کد"
 
@@ -435,6 +448,7 @@ msgstr "نمادها"
 msgid "characters in an old encoding"
 msgstr "نویسه‌هایی با کدگذاری قدیمی"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "رنگ‌ها"
@@ -443,6 +457,7 @@ msgstr "رنگ‌ها"
 msgid "superscript and subscript"
 msgstr "بالانویس و زیرنویس"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "تصویرها"
@@ -455,6 +470,7 @@ msgstr "سرصفحه‌ها و پاصفحه‌ها"
 msgid "footnotes"
 msgstr "پانویس‌ها"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "نظرها"
@@ -479,10 +495,12 @@ msgstr "همهٔ محتوای پس از حد مجاز اندازه"
 msgid "list levels"
 msgstr "سطح‌های فهرست"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "ترازبندی"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "تورفتگی‌ها"
@@ -499,6 +517,7 @@ msgstr "متن ساده"
 msgid "Wrap lines"
 msgstr "شکستن خطوط"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "پنجره‌ها"
@@ -522,3 +541,6 @@ msgstr "پایان‌خط‌های ناهمگون"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "نویسه‌های کنترلی"
+
+#~ msgid "Code"
+#~ msgstr "کد"

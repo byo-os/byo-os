@@ -6,10 +6,12 @@ msgstr ""
 "Language: fa\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} آزاد"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "فقط‌خواندنی"
@@ -184,6 +186,7 @@ msgstr "افزودن به نوار کناری"
 msgid "Move Item Here"
 msgstr "انتقال مورد به اینجا"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "دسته‌ها"
@@ -249,6 +252,7 @@ msgid_plural "Delete {count} items?"
 msgstr[0] "{count} مورد حذف شود؟"
 msgstr[1] "{count} مورد حذف شود؟"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "دستی"
@@ -358,6 +362,7 @@ msgstr "امروز ساعت {time}"
 msgid "Yesterday at {time}"
 msgstr "دیروز ساعت {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -446,6 +451,7 @@ msgstr "جستجو در دسترس نیست. خدمت جستجو در حال ا�
 msgid "Untitled Folder"
 msgstr "پوشهٔ بدون عنوان"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -634,14 +640,19 @@ msgid_plural "{count} files"
 msgstr[0] "{count} پرونده"
 msgstr[1] "{count} پرونده"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "تاریخ تغییر"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
-msgstr "تاریخ ایجاد"
+msgstr "ایجاد"
 
 #. the folder that a file is in
 #: services/files/src/panel.rs
@@ -651,6 +662,9 @@ msgstr "محل"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "پروندهٔ اصلی"
 
@@ -748,10 +762,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "خدمت ایجاد بایگانی در حال اجرا نیست"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "قفل‌شده"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "اجرایی"
 
@@ -841,10 +861,12 @@ msgstr "نما"
 msgid "Icons"
 msgstr "نمادها"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "درختی"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "ستون‌ها"
@@ -900,3 +922,18 @@ msgstr "پرونده‌ای ندارد"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "نمی‌توان «{name}» را ایجاد کرد: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "تاریخ تغییر"
+
+#~ msgid "Created"
+#~ msgstr "تاریخ ایجاد"
+
+#~ msgid "Original"
+#~ msgstr "پروندهٔ اصلی"
+
+#~ msgid "Locked"
+#~ msgstr "قفل‌شده"
+
+#~ msgid "Executable"
+#~ msgstr "اجرایی"

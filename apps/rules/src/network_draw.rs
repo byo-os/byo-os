@@ -14,6 +14,7 @@ use crate::network::Add;
 
 pub fn notice(app: &App) -> Vec<Part> {
     let mut all = Vec::new();
+    // Translators: The verb: hide a message
     let button = Some(("dismiss", tr!("Dismiss")));
     if let Some(why) = &app.network.trouble {
         all.push(note(
@@ -319,6 +320,7 @@ fn instead_of_apps(app: &App) -> Option<Part> {
 /// What a program is called in a list
 fn program(path: &str) -> &str {
     match file_name(path) {
+        // Translators: Stands in for the name of a program
         "" => tr!("Unknown"),
         name => name,
     }
@@ -339,6 +341,7 @@ fn connections(app: &mut App, page: &mut Page) {
         true => format!("program={program} 100\nto={server}\nresult={result} 80"),
         false => format!(
             "program={program} 150\nto={server}\nresult={result} 90\ncount={} 60 right\ntime={} 80",
+            // Translators: Column: how often something has happened
             tr!("Count"),
             tr!("Time")
         ),

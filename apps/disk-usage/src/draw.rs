@@ -276,7 +276,7 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
         return vec![title, button("folder", FOLDER, &[])];
     };
     let views = Part::new("button-group", "views", |id, page| {
-        let props = [val("name", "views"), val("label", tr!("View"))];
+        let props = [val("name", "views"), val("label", trc!("noun", "View"))];
         page.put_with("button-group", id, &props, |page| {
             let icons = [
                 "sf:rectangle.split.2x1 fd:view-split-left-right",
@@ -312,6 +312,7 @@ pub fn bar(app: &App, state: Option<&State>) -> Vec<Part> {
 pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
     let home = byo_kit::folders::home();
     let volumes = Part::new("form-group", "volumes", |id, page| {
+        // Translators: Disks and their partitions, not loudness
         form::card(id, tr!("Volumes"), page, |page| match volumes {
             None => form::row("no-volumes", tr!("Loading…"), "", page, |_| ()),
             Some([]) => form::row("no-volumes", tr!("No volumes found"), "", page, |_| ()),
@@ -327,7 +328,9 @@ pub fn start(volumes: Option<&[Volume]>) -> Vec<Part> {
             let most = if device::is_phone("w") { 26 } else { 60 };
             let note = shorten(&plain(&home.to_string_lossy()), most);
             let icon = "sf:house fd:user-home";
+            // Translators: The folder with all files of a person
             form::row_with_icon("home", icon, tr!("Home"), &note, page, |page| {
+                // Translators: A button that finds out what takes space in a folder or on a disk
                 page.put("button", "do-home", &[val("label", tr!("Scan"))]);
             });
             form::row_with_icon("other", FOLDER, tr!("Other folder"), "", page, |page| {
@@ -439,7 +442,7 @@ fn note(tree: &Tree, id: Id) -> &'static str {
         (TWICE, tr!("Counted elsewhere")),
         (CLOUD, tr!("In the cloud")),
         (WAITING, tr!("Not scanned")),
-        (SYMLINK, tr!("Link")),
+        (SYMLINK, trc!("file", "Link")),
     ];
     let found = notes.iter().find(|(flag, _)| tree.is(id, *flag));
     match found {

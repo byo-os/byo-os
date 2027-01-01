@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use crate::rpc::Launch;
 use crate::session::{Piece, Tool};
 use crate::words;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 /// What a `PermissionOption` does
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -221,7 +221,7 @@ pub fn input_of(tool: &Tool) -> Vec<(String, String)> {
             rest.map(|(name, value)| (words::reveal(name), show(value)))
                 .collect()
         }
-        other => vec![(tr!("Input").to_owned(), show(other))],
+        other => vec![(trc!("data", "Input").to_owned(), show(other))],
     }
 }
 

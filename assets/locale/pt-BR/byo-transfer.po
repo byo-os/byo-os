@@ -482,6 +482,7 @@ msgstr "Enviado de “{device}”."
 msgid "Always accept from {name}"
 msgstr "Sempre aceitar de {name}"
 
+#. What was sent, on its own in a list, next to “a link” and “files”
 #: services/transfer/src/words.rs
 msgid "text"
 msgstr "texto"

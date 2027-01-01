@@ -46,6 +46,7 @@ msgstr "Показать библиотеку"
 msgid "Export Highlights…"
 msgstr "Экспортировать выделения…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "Страницы"
 msgid "Continuous Scroll"
 msgstr "Непрерывная прокрутка"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "Содержание"
@@ -125,6 +127,11 @@ msgstr "Закладки"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "Выделения"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "Следующий раздел"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "Убрать закладку"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "Скопировать ссылку"
 msgid "Show Only Unread"
 msgstr "Показывать только непрочитанные"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "Читалка"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Непрочитанные"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "Прочитано"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "Сохраненные"
@@ -378,6 +394,7 @@ msgstr "Изображения с других серверов не загру�
 msgid "Load Images"
 msgstr "Загрузить изображения"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "Защищена"
@@ -386,6 +403,7 @@ msgstr "Защищена"
 msgid "Can’t Be Read"
 msgstr "Не удалось прочитать"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "Завершено"
@@ -480,6 +498,7 @@ msgstr[2] "Импортировать {count} лент?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "У их серверов будут регулярно запрашиваться новые статьи, и они будут видеть ваш IP-адрес."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "Импортировать"
@@ -568,6 +587,7 @@ msgstr "Каждый день"
 msgid "Manually"
 msgstr "Вручную"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "Чтение"
@@ -576,14 +596,19 @@ msgstr "Чтение"
 msgid "Line spacing"
 msgstr "Межстрочный интервал"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "Узкий"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "Обычный"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "Широкий"
@@ -647,6 +672,9 @@ msgstr "Вид текста"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Откройте книгу в приложении «Читалка»"
+
+#~ msgid "Normal"
+#~ msgstr "Обычный"
 
 #~ msgid "Highlights"
 #~ msgstr "Светлые участки"

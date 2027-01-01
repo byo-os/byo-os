@@ -149,6 +149,7 @@ impl Entry {
             (Some(run), _) if run.ending.is_some() || run.forced.is_some() => tr!("Shutting down…"),
             (Some(run), _) => match run.phase {
                 Phase::Starting => tr!("Starting…"),
+                // Translators: The state of a virtual machine
                 Phase::Running => tr!("Running"),
                 Phase::Paused => tr!("Paused"),
             },
@@ -1282,6 +1283,7 @@ impl App {
     /// What a new snapshot is called, which none of the others is
     fn snapshot_name(&self, text: &str) -> String {
         let name = match text {
+            // Translators: The name of a saved state of a virtual machine; not a photo
             "" => tr!("Snapshot").to_owned(),
             text => cut(text, 60),
         };

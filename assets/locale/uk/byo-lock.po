@@ -214,7 +214,11 @@ msgstr "Не вдалося замкнути екран"
 msgid "Passwords can’t be checked on this computer."
 msgstr "Паролі на цьому комп’ютері неможливо перевірити."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "Замкнути"
 
@@ -240,6 +244,7 @@ msgstr "Неправильний PIN-код"
 msgid "Too many attempts. Enter your password."
 msgstr "Забагато спроб. Введіть пароль."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "Замкнути екран"
@@ -292,6 +297,7 @@ msgstr "Забагато спроб. Спробуйте пізніше."
 msgid "Authentication failed ({result})"
 msgstr "Помилка автентифікації ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "Графічний ключ"
@@ -448,6 +454,7 @@ msgstr "Тепер екран можна розблокувати ключем �
 msgid "You can unlock the screen with your face now."
 msgstr "Тепер екран можна розблокувати обличчям."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "Ключ безпеки"
@@ -487,3 +494,6 @@ msgstr "Використовуйте щонайбільше 16 цифр."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Цей PIN-код надто легко вгадати."
+
+#~ msgid "Lock"
+#~ msgstr "Замкнути"

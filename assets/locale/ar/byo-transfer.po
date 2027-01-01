@@ -502,6 +502,7 @@ msgstr "أُرسل من \"{device}\"."
 msgid "Always accept from {name}"
 msgstr "القبول دائمًا من {name}"
 
+#. What was sent, on its own in a list, next to “a link” and “files”
 #: services/transfer/src/words.rs
 msgid "text"
 msgstr "نص"

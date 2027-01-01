@@ -56,6 +56,7 @@ msgstr[5] "البدر خلال {count} يوم"
 msgid "No Photos"
 msgstr "لا توجد صور"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "المؤقت"

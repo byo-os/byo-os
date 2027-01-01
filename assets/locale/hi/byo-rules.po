@@ -39,10 +39,12 @@ msgstr "मूल रूप में लौटाएँ"
 msgid "Not responding"
 msgstr "जवाब नहीं दे रहा"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "गतिविधि"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "आज़माएँ"
@@ -59,6 +61,7 @@ msgstr "ऐप कनेक्शन"
 msgid "App Rules"
 msgstr "ऐप नियम"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "system.toml से"
 msgid "Profile “{name}”"
 msgstr "प्रोफ़ाइल “{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "चल रहा है"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "नहीं चल रहा"
@@ -236,21 +240,25 @@ msgstr "सिर्फ़ लॉग किया गया"
 msgid "Blocked"
 msgstr "ब्लॉक किया गया"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "प्रोग्राम"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "कार्रवाई"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "नतीजा"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "दिखाता है कि किसी कार्रवाई �
 msgid "Shows which rule decides about an action."
 msgstr "दिखाता है कि किसी कार्रवाई के बारे में कौन-सा नियम तय करता है।"
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "प्राप्तकर्ता"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "कोई भी"
@@ -318,6 +333,12 @@ msgstr "फ़ायरवॉल"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "डेस्कटॉप प्रोटोकॉल"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "इवेंट भेजना"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "इवेंट"
 
@@ -642,6 +666,7 @@ msgstr "इवेंट पढ़ना"
 msgid "Send requests"
 msgstr "अनुरोध भेजना"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "अनुरोध"
@@ -662,6 +687,7 @@ msgstr "प्रोग्राम बंद करना"
 msgid "Set environment variables"
 msgstr "एनवायरनमेंट वेरिएबल सेट करना"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "वेरिएबल"
@@ -772,6 +798,9 @@ msgstr "आपके नियम “{rule}” से तय होता है
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "इसके लिए कोई नियम नहीं है।"
+
+#~ msgid "Event"
+#~ msgstr "इवेंट"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "“{app}” का नियम"

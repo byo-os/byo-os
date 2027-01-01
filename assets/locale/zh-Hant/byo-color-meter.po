@@ -72,6 +72,7 @@ msgstr "測色計"
 msgid "Area around the pointer"
 msgstr "指標周圍的區域"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "保留"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} 像素"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "取樣範圍"
 
@@ -113,10 +117,12 @@ msgstr "複製顏色"
 msgid "Hold two colors to compare their contrast"
 msgstr "保留兩個顏色即可比較其對比度"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "文字"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "背景"
@@ -164,3 +170,6 @@ msgstr "僅適合大型文字"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "對文字而言過低"
+
+#~ msgid "Aperture"
+#~ msgstr "取樣範圍"

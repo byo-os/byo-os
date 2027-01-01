@@ -18,6 +18,7 @@ msgstr "辞書"
 msgid "Voices"
 msgstr "声"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "モデル"
@@ -222,6 +223,7 @@ msgstr "この名前はWindowsで予約されています"
 msgid "Names can’t contain “/”"
 msgstr "名前に「/」は使えません"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "公開"
@@ -318,6 +320,7 @@ msgstr[0] "残り{count}日"
 msgid "Contacts"
 msgstr "連絡先"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "イベント"
@@ -346,6 +349,7 @@ msgstr "履歴"
 msgid "Other Devices"
 msgstr "ほかのデバイス"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "スリープ中"
@@ -402,6 +406,7 @@ msgstr "フォルダーを選択"
 msgid "Sidebar"
 msgstr "サイドバー"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "校正"
@@ -462,7 +467,11 @@ msgstr "要約"
 msgid "Open in Translate"
 msgstr "「翻訳」で開く"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "翻訳"
 
@@ -549,6 +558,9 @@ msgstr "中"
 msgctxt "size"
 msgid "Large"
 msgstr "大"
+
+#~ msgid "Translate"
+#~ msgstr "翻訳"
 
 #~ msgid "Speech Models"
 #~ msgstr "音声認識モデル"

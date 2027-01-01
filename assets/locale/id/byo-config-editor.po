@@ -18,6 +18,7 @@ msgstr "Nama tidak boleh berisi pemisah baris"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "Nama hanya boleh berisi a–z, 0–9, -, _ dan ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "Teks…"
@@ -38,6 +39,7 @@ msgstr "Tanggal…"
 msgid "List…"
 msgstr "Daftar…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "Tabel…"
@@ -95,6 +97,7 @@ msgstr "Contoh: appearance.accent"
 msgid "Undo and Redo"
 msgstr "Urungkan dan Ulangi"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "Tidak ada pengaturan yang diubah"
 msgid "No keys"
 msgstr "Tidak ada kunci"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "Data"
@@ -300,6 +304,7 @@ msgstr "Pintasan papan ketik"
 msgid "Menu with all apps"
 msgstr "Menu berisi semua aplikasi"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "Layar kunci"
@@ -352,6 +357,7 @@ msgstr "Foto"
 msgid "Videos and music"
 msgstr "Video dan musik"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "Pembaca"
@@ -376,6 +382,7 @@ msgstr "Screen saver dan tidur"
 msgid "File search"
 msgstr "Pencarian file"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "Berbagi"
@@ -2276,10 +2283,12 @@ msgstr "Impor Pengaturan"
 msgid "The settings couldn’t be exported"
 msgstr "Pengaturan tidak dapat diekspor"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "Impor"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "{count} domain"
 msgid "Text"
 msgstr "Teks"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "Angka"
@@ -2415,6 +2425,7 @@ msgstr "Angka"
 msgid "Boolean"
 msgstr "Boolean"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "Tabel"

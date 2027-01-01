@@ -12,6 +12,7 @@ use crate::solid::{Mesh, Place, V3, View, along, dot, less, unit};
 pub const ALL: &[About] = &[
     About {
         id: "pipes",
+        // Translators: The name of a screen saver with pipes
         label: tr_later!("Plumbing"),
         group: Group::Classic,
         note: tr_later!("Pipes that grow until there is no space left."),

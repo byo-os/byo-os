@@ -8,7 +8,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::catalog::{Icon, Set};
 use super::{APP, About, App, NAME, Place, SIZES};
@@ -460,7 +460,8 @@ fn details(app: &App) -> Vec<Part> {
             all.push(samples(i, icon, on_accent, has_accent));
         }
     }
-    all.push(heading("names", tr!("Usage")));
+    // Translators: A heading above the names with which programs use this icon
+    all.push(heading("names", trc!("icon", "Usage")));
     all.push(names(app, icon));
     all.push(heading("from", tr!("Source")));
     all.push(from(app, icon));
@@ -470,7 +471,7 @@ fn details(app: &App) -> Vec<Part> {
         all.push(equivalents(&others));
     }
     if app.can("save") {
-        all.push(heading("picture", tr!("Export")));
+        all.push(heading("picture", trc!("noun", "Export")));
         all.push(export(app));
     }
     all

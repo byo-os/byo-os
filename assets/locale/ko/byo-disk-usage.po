@@ -70,9 +70,11 @@ msgid "Map of files"
 msgstr "파일 지도"
 
 #: apps/disk-usage/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "보기"
 
+#. Disks and their partitions, not loudness
 #: apps/disk-usage/src/draw.rs
 msgid "Volumes"
 msgstr "볼륨"
@@ -85,10 +87,12 @@ msgstr "볼륨을 찾을 수 없음"
 msgid "Folders"
 msgstr "폴더"
 
+#. The folder with all files of a person
 #: apps/disk-usage/src/draw.rs
 msgid "Home"
 msgstr "홈"
 
+#. A button that finds out what takes space in a folder or on a disk
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scan"
@@ -140,6 +144,9 @@ msgid "Not scanned"
 msgstr "스캔되지 않음"
 
 #: apps/disk-usage/src/draw.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "file"
 msgid "Link"
 msgstr "링크"
 
@@ -247,3 +254,9 @@ msgstr "<{number}%"
 #: apps/disk-usage/src/words.rs
 msgid "{number}%"
 msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "보기"
+
+#~ msgid "Link"
+#~ msgstr "링크"

@@ -36,6 +36,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("share", SHARE, ""),
             LINE,
             ("password", tr_later!("Change Vault Password…"), ""),
+            // Translators: The verb, such as on a button
             ("lock", tr_later!("Lock"), "Ctrl+L"),
             LINE,
             ("settings", tr_later!("Settings…"), "Ctrl+,"),
@@ -211,6 +212,7 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
     all.push(icon(
         "lock",
         "sf:lock fd:system-lock-screen",
+        // Translators: The verb, such as on a button
         tr!("Lock"),
         is_locked,
     ));
@@ -507,6 +509,7 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
         let seen = keyring.seen.get(field);
         let look = seen.map_or(String::new(), |s| spans(s));
         let show = if seen.is_some() {
+            // Translators: The button that hides a password that is shown
             tr!("Hide")
         } else {
             tr!("Show")
@@ -614,6 +617,7 @@ fn code_row(keyring: &Keyring, copy: (String, &str)) -> Part {
     Part::new("view", "row-code", |id, page| {
         page.view(id, ROW, |page| {
             page.view("code-box", "flex-1 min-w-0 flex-col gap-0.5", |page| {
+                // Translators: A one-time code to sign in
                 page.text("code-label", tr!("Code"), LABEL);
                 page.text("code-value", &text, "text-xl font-medium text-fg");
             });
@@ -676,6 +680,7 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
                 );
                 page.put("text-field", &format!("in-{name}"), &props);
                 if name == "password" {
+                    // Translators: The button that makes a random password
                     let props = [val("label", tr!("Generate")), val("variant", "default")];
                     page.put("button", "do-generate", &props);
                 }
@@ -715,6 +720,7 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
             val(
                 "placeholder",
                 if extra.is_secret {
+                    // Translators: A placeholder in a field for a value that is hidden, such as a PIN
                     tr!("Secret")
                 } else {
                     tr!("Value")

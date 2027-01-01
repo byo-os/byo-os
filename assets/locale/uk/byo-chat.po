@@ -122,6 +122,7 @@ msgstr "Повідомлення видалено"
 msgid "Message not available"
 msgstr "Повідомлення недоступне"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Змінено"
@@ -212,6 +213,9 @@ msgid "Pictures and Files"
 msgstr "Зображення та файли"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Ще немає"
 
@@ -334,6 +338,7 @@ msgstr "Очікування інших пристроїв"
 msgid "Waiting for {people}"
 msgstr "Очікування: {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Надіслано"
@@ -348,6 +353,7 @@ msgstr "Не доставлено"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Прочитано"
 
@@ -355,6 +361,7 @@ msgstr "Прочитано"
 msgid "Read by {people}"
 msgstr "Прочитано: {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Доставлено"
@@ -386,3 +393,9 @@ msgstr "Автоматично зберігати зображення"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "До 20 МБ кожне"
+
+#~ msgid "None yet"
+#~ msgstr "Ще немає"
+
+#~ msgid "Read"
+#~ msgstr "Прочитано"

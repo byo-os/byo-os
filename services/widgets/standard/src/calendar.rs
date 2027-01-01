@@ -366,6 +366,7 @@ impl Calendar {
                         );
                         let is_late = !due.is_empty() && due[..10.min(due.len())] < *today;
                         let words = match due.split_once('T') {
+                            // Translators: The state of one reminder
                             _ if is_late => tr!("Overdue").to_owned(),
                             Some((day, time)) if *day == today => time.to_owned(),
                             _ if *due == today => tr!("Today").to_owned(),

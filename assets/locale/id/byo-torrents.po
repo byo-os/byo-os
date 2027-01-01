@@ -56,6 +56,7 @@ msgstr "Pindahkan ke Paling Atas"
 msgid "Move to Bottom"
 msgstr "Pindahkan ke Paling Bawah"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Peer"
@@ -115,14 +116,16 @@ msgid_plural "{number} of {count} files, {size}"
 msgstr[0] "{number} dari {count} file, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "Diunduh"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Diunggah"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, rasio {ratio}"
@@ -135,6 +138,7 @@ msgstr "Kecepatan"
 msgid "Down {down}, up {up}"
 msgstr "Unduh {down}, unggah {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} tersambung, {sending} mengirim, {receiving} menerima"
@@ -147,6 +151,7 @@ msgstr "{size} dari {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Ya, peer hanya ditemukan melalui trackernya"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Pribadi"
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr "Kesalahan torrent"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Diunduh"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "Dari {count} peer"
@@ -347,9 +356,13 @@ msgid "No peers available"
 msgstr "Tidak ada peer yang tersedia"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "Mengunduh"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "Seeding"
@@ -358,6 +371,7 @@ msgstr "Seeding"
 msgid "Completed"
 msgstr "Selesai"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Kesalahan"
@@ -501,3 +515,6 @@ msgstr "“{name}” hanya menggunakan BitTorrent v2, yang tidak didukung Transm
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "Mengunduh"

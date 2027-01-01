@@ -482,6 +482,7 @@ msgstr "فرستاده‌شده از «{device}»."
 msgid "Always accept from {name}"
 msgstr "پذیرش همیشگی از {name}"
 
+#. What was sent, on its own in a list, next to “a link” and “files”
 #: services/transfer/src/words.rs
 msgid "text"
 msgstr "متن"

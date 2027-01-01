@@ -37,6 +37,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr ""
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr ""
 
@@ -131,6 +137,7 @@ msgstr ""
 msgid "Humidity"
 msgstr ""
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr ""
@@ -219,6 +226,7 @@ msgstr ""
 msgid "Fahrenheit"
 msgstr ""
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr ""
@@ -359,6 +367,7 @@ msgid "NW"
 msgstr ""
 
 #: apps/forecast/src/words.rs
+msgctxt "wind"
 msgid "Calm"
 msgstr ""
 
@@ -396,14 +405,17 @@ msgstr ""
 msgid "Sunset"
 msgstr ""
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr ""
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr ""
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr ""

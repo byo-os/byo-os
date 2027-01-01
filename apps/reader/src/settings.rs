@@ -28,6 +28,7 @@ const REFRESH: Control = Control::Select(&[
 
 pub static CARDS: [Card; 3] = [
     Card {
+        // Translators: A heading above settings for reading articles and books
         title: tr_later!("Reading"),
         settings: &[
             setting(
@@ -47,8 +48,10 @@ pub static CARDS: [Card; 3] = [
                 tr_later!("Line spacing"),
                 "",
                 Control::Select(&[
+                    // Translators: Little space between lines of text
                     ("tight", tr_later!("Tight")),
-                    ("normal", tr_later!("Normal")),
+                    ("normal", tr_later!("spacing", "Normal")),
+                    // Translators: Much space between lines of text
                     ("wide", tr_later!("Wide")),
                 ]),
             ),

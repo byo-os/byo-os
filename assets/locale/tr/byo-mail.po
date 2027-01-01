@@ -50,6 +50,7 @@ msgstr "Hesabın bazı verileri silinemedi: {error}"
 msgid "Forwarded message"
 msgstr "İletilen mesaj"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "Kimden"
@@ -58,6 +59,7 @@ msgstr "Kimden"
 msgid "Subject"
 msgstr "Konu"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Kime"
@@ -196,6 +198,7 @@ msgstr "Okundu Olarak İşaretle"
 msgid "Mark as Unread"
 msgstr "Okunmadı Olarak İşaretle"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Bayrak Ekle"
@@ -208,6 +211,7 @@ msgstr "Bayrağı Kaldır"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Bayrak “seen” veya “flagged” olmalıdır."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Arşivle"
 msgid "Move to Junk"
 msgstr "İstenmeyenlere Taşı"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Taşı"
@@ -412,6 +417,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Arşiv"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "İstenmeyen"

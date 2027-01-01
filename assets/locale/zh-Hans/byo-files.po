@@ -6,10 +6,12 @@ msgstr ""
 "Language: zh_Hans\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} 可用"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "只读"
@@ -180,6 +182,7 @@ msgstr "添加到边栏"
 msgid "Move Item Here"
 msgstr "将项目移到此处"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "叠放"
@@ -244,6 +247,7 @@ msgid "Delete {count} item?"
 msgid_plural "Delete {count} items?"
 msgstr[0] "删除 {count} 个项目？"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "手动"
@@ -353,6 +357,7 @@ msgstr "今天 {time}"
 msgid "Yesterday at {time}"
 msgstr "昨天 {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -441,6 +446,7 @@ msgstr "搜索不可用。搜索服务未运行。"
 msgid "Untitled Folder"
 msgstr "未命名文件夹"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -623,12 +629,17 @@ msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "修改时间"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "创建时间"
 
@@ -640,6 +651,9 @@ msgstr "位置"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "原始"
 
@@ -735,10 +749,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "创建压缩文件的服务未运行"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "已锁定"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "可执行"
 
@@ -827,10 +847,12 @@ msgstr "显示方式"
 msgid "Icons"
 msgstr "图标"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "树状"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "分栏"
@@ -886,3 +908,18 @@ msgstr "不包含任何文件"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "无法创建“{name}”：{error}"
+
+#~ msgid "Modified"
+#~ msgstr "修改时间"
+
+#~ msgid "Created"
+#~ msgstr "创建时间"
+
+#~ msgid "Original"
+#~ msgstr "原始"
+
+#~ msgid "Locked"
+#~ msgstr "已锁定"
+
+#~ msgid "Executable"
+#~ msgstr "可执行"

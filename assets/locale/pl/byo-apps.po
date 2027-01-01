@@ -18,14 +18,17 @@ msgstr "Usługa „{name}” już nie działa."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Część środowiska nieoczekiwanie zakończyła działanie"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Zgłoś…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "„{name}”: aplikacja nieoczekiwanie zakończyła działanie"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Otwórz ponownie"

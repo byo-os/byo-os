@@ -18,6 +18,7 @@ msgstr "名前に改行は使えません"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "名前に使えるのは、a〜z、0〜9、-、_、.だけです"
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "テキスト…"
@@ -38,6 +39,7 @@ msgstr "日付…"
 msgid "List…"
 msgstr "リスト…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "テーブル…"
@@ -95,6 +97,7 @@ msgstr "例：appearance.accent"
 msgid "Undo and Redo"
 msgstr "取り消す/やり直す"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "変更された設定なし"
 msgid "No keys"
 msgstr "キーなし"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "データ"
@@ -300,6 +304,7 @@ msgstr "キーボードショートカット"
 msgid "Menu with all apps"
 msgstr "すべてのアプリのメニュー"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "ロック画面"
@@ -352,6 +357,7 @@ msgstr "写真"
 msgid "Videos and music"
 msgstr "ビデオと音楽"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "リーダー"
@@ -376,6 +382,7 @@ msgstr "スクリーンセーバーとスリープ"
 msgid "File search"
 msgstr "ファイル検索"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "共有"
@@ -2276,10 +2283,12 @@ msgstr "設定を読み込む"
 msgid "The settings couldn’t be exported"
 msgstr "設定を書き出せませんでした"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "読み込む"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "{count}個のドメイン"
 msgid "Text"
 msgstr "テキスト"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "数値"
@@ -2415,6 +2425,7 @@ msgstr "数値"
 msgid "Boolean"
 msgstr "ブール値"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "テーブル"

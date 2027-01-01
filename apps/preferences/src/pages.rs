@@ -114,6 +114,7 @@ pub static PAGES: [Info; 47] = [
     inside(WORKSPACE, saver::NAME, tr_later!("Screen Saver"), "sf:sparkles.tv fd:preferences-desktop-screensaver",
         trc_later!("search", "screensaver idle animation pipes flying")),
     inside(WORKSPACE, "dock", tr_later!("Dock and Menu Bar"), "sf:menubar.dock.rectangle fd:user-desktop", trc_later!("search", "panel taskbar")),
+    // Translators: Windows on the screen, not the system of Microsoft
     inside(WORKSPACE, "windows", tr_later!("Windows"), "sf:rectangle.on.rectangle fd:preferences-system-windows", trc_later!("search", "hot corners")),
     page("", home::NAME, tr_later!("Home Screen"), "sf:square.grid.3x3.fill fd:view-app-grid", trc_later!("search", "apps folders dock reset")),
     page("", "notifications", tr_later!("Notifications"), "sf:bell.badge.fill fd:preferences-system-notifications",
@@ -124,7 +125,7 @@ pub static PAGES: [Info; 47] = [
     page(HARDWARE, "bluetooth", tr_later!("Bluetooth"), "sf:wave.3.right fd:bluetooth", trc_later!("search", "devices headphones")),
     page(HARDWARE, "sound", tr_later!("Sound"), "sf:speaker.wave.2.fill fd:audio-volume-high", trc_later!("search", "audio")),
     page(HARDWARE, "display", tr_later!("Display"), "sf:display fd:video-display", trc_later!("search", "screen screens monitor monitors resolution arrangement")),
-    page(HARDWARE, "power", tr_later!("Power"), "sf:battery.100 fd:battery", trc_later!("search", "energy")),
+    page(HARDWARE, "power", tr_later!("battery", "Power"), "sf:battery.100 fd:battery", trc_later!("search", "energy")),
     page(HARDWARE, KEYBOARD, tr_later!("Keyboard"), "sf:keyboard.fill fd:input-keyboard", trc_later!("search", "typing languages shortcuts")),
     inside(KEYBOARD, SCREEN_KEYS, tr_later!("On-Screen Keyboard"), "sf:keyboard fd:input-keyboard-virtual", trc_later!("search", "touch virtual phone tablet")),
     inside(KEYBOARD, INPUT, tr_later!("Input Sources"), "sf:globe fd:preferences-desktop-locale",
@@ -136,6 +137,7 @@ pub static PAGES: [Info; 47] = [
     page(HARDWARE, "pointer", tr_later!("Mouse Pointer"), "sf:cursorarrow fd:input-mouse", trc_later!("search", "cursor cursors")),
     page(HARDWARE, "printers", tr_later!("Printers"), "sf:printer.fill fd:printer", trc_later!("search", "print printing queue jobs scanner")),
     page(SYSTEM, GENERAL, tr_later!("General"), "sf:gearshape fd:preferences-system", trc_later!("search", "system computer")),
+    // Translators: A page with information about this computer
     inside(GENERAL, "about", tr_later!("About"), "sf:info.circle fd:help-about", trc_later!("search", "version computer processor memory licenses")),
     inside(GENERAL, "region", tr_later!("Language and Region"), "sf:globe fd:preferences-desktop-locale",
         trc_later!("search", "country formats units celsius fahrenheit metric locale")),
@@ -161,6 +163,7 @@ pub static PAGES: [Info; 47] = [
         trc_later!("search", "permissions apps sandbox contacts calendars notifications recording")),
     inside(privacy::NAME, privacy::SANDBOXES, tr_later!("Sandboxes"), "sf:shippingbox.fill fd:security-high",
         trc_later!("search", "sandbox restrict files network access apps")),
+    // Translators: What is shown while the screen is locked. A noun
     inside(privacy::NAME, "lock", tr_later!("Lock Screen"), "sf:lock.fill fd:system-lock-screen", trc_later!("search", "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy")),
     page(SYSTEM, ACCESSIBILITY, tr_later!("Accessibility"), "sf:accessibility fd:preferences-desktop-accessibility",
         trc_later!("search", "text size contrast motion zoom pointer larger keyboard dictation")),
@@ -378,6 +381,7 @@ pub static SETTINGS: [Setting; 182] = [
     (SCREEN_KEYS, "screen-keys-layout-r", tr_later!("Add on-screen keyboard"), trc_later!("search", "layout language qwerty azerty qwertz dvorak japanese chinese korean")),
     (SCREEN_KEYS, "screen-keys-size-r", tr_later!("On-screen key size"), trc_later!("search", "keyboard larger smaller")),
     (SCREEN_KEYS, "screen-capitals-r", tr_later!("Auto-capitalization"), trc_later!("search", "capital letters sentences on-screen keyboard shift")),
+    // Translators: Pressing the space bar twice writes a period (.)
     (SCREEN_KEYS, "screen-full-stops-r", tr_later!("Period shortcut"), trc_later!("search", "full stop double tap space twice on-screen keyboard")),
     (SCREEN_KEYS, "screen-previews-r", tr_later!("Character previews"), trc_later!("search", "pop up letters keys on-screen keyboard")),
     (SCREEN_KEYS, "screen-place-r", tr_later!("On-screen keyboard position"), trc_later!("search", "one hand left right split floating landscape")),
@@ -388,6 +392,7 @@ pub static SETTINGS: [Setting; 182] = [
     (SCREEN_KEYS, "screen-smart-punctuation-r", tr_later!("Smart punctuation"), trc_later!("search", "quotes dashes on-screen keyboard")),
     (SCREEN_KEYS, "screen-number-row-r", tr_later!("Number row"), trc_later!("search", "digits on-screen keyboard")),
     (SCREEN_KEYS, "screen-modifiers-r", tr_later!("On-screen modifier keys"), trc_later!("search", "control option command escape tab terminal code")),
+    // Translators: Sounds of the keyboard on the screen
     (SCREEN_KEYS, "screen-sounds-r", tr_later!("Key clicks"), trc_later!("search", "sound of the on-screen keyboard")),
     (SCREEN_KEYS, "screen-haptics-r", tr_later!("Vibration of the on-screen keyboard"), trc_later!("search", "haptics haptic feedback touch")),
     (SCREEN_KEYS, "screen-stickers-r", tr_later!("Stickers"), trc_later!("search", "on-screen keyboard pictures")),
@@ -460,10 +465,12 @@ pub static SETTINGS: [Setting; 182] = [
     ("together", "together-continue-r", tr_later!("Continue on Other Devices"), trc_later!("search", "go on dock apps windows")),
     ("together", "together-settings-r", tr_later!("Settings and themes"), trc_later!("search", "sync same wallpaper look other devices")),
     ("together", "together-printers-r", tr_later!("Printers"), trc_later!("search", "share print other devices")),
+    // Translators: What happens when someone opens an archive
     ("files", "archives-r", tr_later!("Opening archives"), trc_later!("search", "an archive zip extract")),
     ("files", "content-r", tr_later!("Search file contents"), trc_later!("search", "look into files content index")),
     ("files", "search-devices-r", tr_later!("Search your other devices"), trc_later!("search", "files on laptop phone")),
     ("files", "search-pause-r", tr_later!("Pause indexing"), trc_later!("search", "stop index battery")),
+    // Translators: What makes finding files fast. The noun
     ("files", "search-index-r", tr_later!("Index"), trc_later!("search", "rebuild search missing results")),
     ("capture", "capture-save-r", tr_later!("Save screenshots to"), trc_later!("search", "where screenshots go folder clipboard")),
     ("capture", "capture-pointer-r", tr_later!("Show pointer in screenshots"), trc_later!("search", "on mouse cursor")),

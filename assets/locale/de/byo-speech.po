@@ -30,7 +30,11 @@ msgstr "Kein Tonausgabegerät gefunden."
 msgid "The audio format {other} isn’t supported."
 msgstr "Das Audioformat {other} wird nicht unterstützt."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Sprache"
 
@@ -42,6 +46,7 @@ msgstr "Es gibt keine Stimme für {language}."
 msgid "The text can’t be read aloud"
 msgstr "Der Text kann nicht vorgelesen werden"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Wird vorgelesen"
@@ -61,3 +66,6 @@ msgstr "Vorlesen stoppen"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Stimme installieren …"
+
+#~ msgid "Speech"
+#~ msgstr "Sprache"

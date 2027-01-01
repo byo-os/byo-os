@@ -39,10 +39,12 @@ msgstr "Hoàn nguyên"
 msgid "Not responding"
 msgstr "Không phản hồi"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Hoạt động"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Kiểm tra"
@@ -59,6 +61,7 @@ msgstr "Kết nối của ứng dụng"
 msgid "App Rules"
 msgstr "Quy tắc ứng dụng"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "Từ system.toml"
 msgid "Profile “{name}”"
 msgstr "Hồ sơ “{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "Đang chạy"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Không chạy"
@@ -236,21 +240,25 @@ msgstr "Chỉ ghi nhật ký"
 msgid "Blocked"
 msgstr "Đã chặn"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Chương trình"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Tác vụ"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Kết quả"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Cho biết quy tắc nào quyết định một tác vụ. Bao gồm c�
 msgid "Shows which rule decides about an action."
 msgstr "Cho biết quy tắc nào quyết định một tác vụ."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Bên nhận"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Bất kỳ"
@@ -318,6 +333,12 @@ msgstr "Tường lửa"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Giao thức của môi trường làm việc"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Gửi sự kiện"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Sự kiện"
 
@@ -642,6 +666,7 @@ msgstr "Đọc sự kiện"
 msgid "Send requests"
 msgstr "Gửi yêu cầu"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "Yêu cầu"
@@ -662,6 +687,7 @@ msgstr "Thoát chương trình"
 msgid "Set environment variables"
 msgstr "Đặt biến môi trường"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Biến"
@@ -772,6 +798,9 @@ msgstr "Được quyết định bởi quy tắc “{rule}” của bạn."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Không có quy tắc nào áp dụng cho việc này."
+
+#~ msgid "Event"
+#~ msgstr "Sự kiện"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "quy tắc cho “{app}”"

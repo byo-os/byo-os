@@ -11,7 +11,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::flag_if;
 use byo_kit::props::{get, has};
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 use byo_link::channel::Peer;
 use byo_link::elevation::{Did, Elevations, Ended, For, Journal, Session, Why, may_manage};
 use byo_link::frame::{Header, PAIR};
@@ -164,7 +164,8 @@ fn told(did: &Did) -> Option<String> {
             "updates" => tr!("Installed updates").into(),
             "install" => tr!("Installed “{about}”", about),
             "lock" => tr!("Locked the screen").into(),
-            "restart" => tr!("Restarted").into(),
+            // Translators: What a person has done: restarted the device
+            "restart" => trc!("done", "Restarted").into(),
             other => other.to_owned(),
         },
         Did::Command { text } => tr!("Ran “{text}”", text),
@@ -304,7 +305,8 @@ impl Service {
             }),
         };
         name.filter(|n| !n.is_empty())
-            .unwrap_or_else(|| tr!("Unknown").into())
+            // Translators: Stands in for the name of a person or device
+            .unwrap_or_else(|| trc!("person", "Unknown").into())
     }
 
     fn name_of_team(&self, id: &str) -> Option<String> {

@@ -6,6 +6,7 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "ファイルを開く"
@@ -26,6 +27,7 @@ msgstr "ターミナル"
 msgid "Can’t open the terminal"
 msgstr "ターミナルを開けません"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "アプリを開く"
@@ -66,6 +68,7 @@ msgstr "トラックパッド"
 msgid "Can’t control this device"
 msgstr "このデバイスを操作できません"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "この人はデバイスに接続したり、オンライン状態を確
 msgid "Block “{title}”?"
 msgstr "「{title}」をブロックしますか？"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "ブロック"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "すべてのデバイスを紛失した場合に、アカウントに戻る方法を選択してください。"
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "メールでもコードが届きます。"
 
@@ -383,6 +393,7 @@ msgstr "誰かが本人であることを確認します"
 msgid "Trusted person"
 msgstr "信頼できる人"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "復旧"
@@ -563,6 +574,7 @@ msgstr "サーバーがないと利用できません"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "すべてのデバイスを紛失すると、アカウントを復旧できません。"
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "設定…"
@@ -636,10 +648,15 @@ msgstr "アカウントにデバイスを追加した人でも、パスフレー
 msgid "Remote access"
 msgstr "リモートアクセス"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "設定済み"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "未設定"
@@ -716,6 +733,7 @@ msgstr "子ども"
 msgid "For All My Devices"
 msgstr "自分のすべてのデバイス"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -795,6 +813,7 @@ msgstr "同じネットワーク内のみ、サーバー不要"
 msgid "Set Up for a Child…"
 msgstr "子ども用に設定…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "紛失"
@@ -928,6 +947,7 @@ msgstr "フォルダーやカレンダーを共有し、子どもの制限を設
 msgid "Add Member…"
 msgstr "メンバーを追加…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -983,6 +1003,7 @@ msgstr "誰か"
 msgid "Decline"
 msgstr "回答しない"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1013,6 +1034,8 @@ msgstr "グループから離れる…"
 msgid "To leave, make someone else an organizer first."
 msgstr "離れるには、先にほかの人をオーガナイザーにしてください。"
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1026,6 +1049,7 @@ msgstr "決めた内容は子どもにも表示されます。"
 msgid "Update BYO/OS to allow this."
 msgstr "これを許可するには、BYO/OSをアップデートしてください。"
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "決定済み"
@@ -1211,6 +1235,7 @@ msgstr "接続を希望"
 msgid "Needs help"
 msgstr "手伝いが必要"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "復旧済み"
@@ -1219,6 +1244,7 @@ msgstr "復旧済み"
 msgid "New role"
 msgstr "新しい役割"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "確認中"
@@ -1233,8 +1259,9 @@ msgid "Groups"
 msgstr "グループ"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "ブロック中"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1253,6 +1280,7 @@ msgstr "新規グループ…"
 msgid "Add Person…"
 msgstr "人を追加…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "終了"
@@ -1302,6 +1330,7 @@ msgstr "本人であることを確認しました。本人のほかのデバイ
 msgid "They have chosen you to confirm that it’s them."
 msgstr "本人確認をする人として選ばれています。"
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "手伝う…"
@@ -1323,6 +1352,10 @@ msgid "Unblock"
 msgstr "ブロックを解除"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "ブロック中"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "カスタム権限"
 
@@ -1338,6 +1371,7 @@ msgstr "共有フォルダーとプリンターも"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "本当に相手のデバイスかどうかを確認します。2人がその場にいるか、通話中である必要があります。"
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1379,6 +1413,7 @@ msgstr "パスフレーズの入力を求めるタイミングを変更できま
 msgid "Can’t stop the session"
 msgstr "セッションを停止できません"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "オーガナイザー"
@@ -1531,10 +1566,12 @@ msgstr "このバージョンでは不明な操作"
 msgid "Ask the first time"
 msgstr "初回に確認"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "確認"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "日常"
@@ -1631,6 +1668,7 @@ msgstr "共有フォルダーのコピーをアップデートしました"
 msgid "Use my printers"
 msgstr "自分のプリンターを使用"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "印刷しました"
@@ -1826,6 +1864,7 @@ msgstr "先に大人の許可が必要です。"
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "共有項目を開けなくなります。ほかのメンバーは連絡先に残ります。戻るには、招待してもらう必要があります。"
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "離れる"
@@ -2148,6 +2187,7 @@ msgstr "両方に同じ番号が表示されている場合だけ確認してく
 msgid "Confirm on the other device."
 msgstr "もう一方のデバイスで確認してください。"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "数字が一致している"
@@ -2164,6 +2204,7 @@ msgstr "デバイスを紛失しました…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "メールアドレスに送信されたコードを入力してください。ほかのデバイスがまだある場合は、それぞれのデバイスでこのデバイスを確認する必要があります。"
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "コード"
@@ -2478,6 +2519,7 @@ msgstr "デバイスはオンラインではありません。オンラインに
 msgid "Remove from Account…"
 msgstr "アカウントから取り除く…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "ロック"
@@ -2726,6 +2768,7 @@ msgstr "ここにある人、グループ、共有フォルダーも移動しま
 msgid "Don’t Move"
 msgstr "移動しない"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "移動"
@@ -2851,6 +2894,9 @@ msgid "Install App"
 msgstr "アプリをインストール"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "画面をロック"
 
@@ -2895,6 +2941,7 @@ msgstr "ゲストとして"
 msgid "Online"
 msgstr "オンライン"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "スリープ中"
@@ -3119,6 +3166,12 @@ msgstr "もう一方のデバイスが応答していません。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "もう一方のデバイスはBYO/OSのバージョンが異なります。両方をアップデートしてからもう一度試してください。"
+
+#~ msgid "Set"
+#~ msgstr "設定済み"
+
+#~ msgid "Lock Screen"
+#~ msgstr "画面をロック"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "新しいデバイスで「設定」を開き、「アカウントを設定」、「サインイン…」の順に選択してください。"

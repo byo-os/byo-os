@@ -46,6 +46,7 @@ msgstr "הצגת הספרייה"
 msgid "Export Highlights…"
 msgstr "ייצוא ההדגשות…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "עמודים"
 msgid "Continuous Scroll"
 msgstr "גלילה רציפה"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "תוכן העניינים"
@@ -125,6 +127,11 @@ msgstr "סימניות"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "הדגשות"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "החלק הבא"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "הסרת הסימנייה"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "העתקת הקישור"
 msgid "Show Only Unread"
 msgstr "הצגת כתבות שלא נקראו בלבד"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "קורא"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "לא נקרא"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "נקרא"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "שמורים"
@@ -378,6 +394,7 @@ msgstr "תמונות משרתים אחרים לא נטענו."
 msgid "Load Images"
 msgstr "טעינת התמונות"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "מוגן"
@@ -386,6 +403,7 @@ msgstr "מוגן"
 msgid "Can’t Be Read"
 msgstr "לא ניתן לקריאה"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "הסתיים"
@@ -480,6 +498,7 @@ msgstr[2] "לייבא {count} הזנות?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "השרתים שלהן יתבקשו באופן קבוע לשלוח כתבות חדשות, ויראו את כתובת ה-IP שלכם."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "ייבוא"
@@ -568,6 +587,7 @@ msgstr "כל יום"
 msgid "Manually"
 msgstr "באופן ידני"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "קריאה"
@@ -576,14 +596,19 @@ msgstr "קריאה"
 msgid "Line spacing"
 msgstr "מרווח בין שורות"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "צפוף"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "רגיל"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "רחב"
@@ -647,6 +672,9 @@ msgstr "מראה הטקסט"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "פתחו ספר ביישום ״קורא״"
+
+#~ msgid "Normal"
+#~ msgstr "רגיל"
 
 #~ msgid "Highlights"
 #~ msgstr "אזורים בהירים"

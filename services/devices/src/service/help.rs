@@ -8,7 +8,7 @@ use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::flag_if;
 use byo_kit::props::get;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 use byo_link::elevation::{By, Did, For, LONGEST, PATIENCE, Session};
 use byo_link::grants::{Answer, Feature, Who};
 use byo_link::people::PersonState;
@@ -222,7 +222,8 @@ impl Service {
 
     fn nobody_helps(&mut self, person: &AccountId) {
         let name = self.name_of_person(person);
-        let name = name.unwrap_or_else(|| tr!("Unknown").into());
+        // Translators: Stands in for the name of a person
+        let name = name.unwrap_or_else(|| trc!("person", "Unknown").into());
         let title = tr!("“{name}” can’t help now", name);
         self.notify_about(
             &settings("people"),

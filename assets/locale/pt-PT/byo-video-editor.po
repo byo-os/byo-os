@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "Clip"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "Recortar"
@@ -89,6 +90,7 @@ msgstr "Reprodução"
 msgid "Play or Pause"
 msgstr "Reproduzir ou pausar"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "Retroceder"
@@ -125,11 +127,16 @@ msgstr "Ir para o fim"
 msgid "Show Details"
 msgstr "Mostrar detalhes"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "Livre"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "Original"
 
@@ -185,6 +192,7 @@ msgstr "Apenas áudio"
 msgid "The picture is black here."
 msgstr "A imagem é preta aqui."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "Localizar…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "Diminuição gradual"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "Normal"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "Formato"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "Original"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Resolução"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "Original"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "Taxa de fotogramas"
 msgid "Codec"
 msgstr "Codec"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "Objetivo"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "Qualidade"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "Tamanho do ficheiro"
@@ -681,6 +709,15 @@ msgstr "O ffmpeg comunicou: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "O ffmpeg falhou sem uma mensagem de erro."
+
+#~ msgid "Free"
+#~ msgstr "Livre"
+
+#~ msgid "Original"
+#~ msgstr "Original"
+
+#~ msgid "Normal"
+#~ msgstr "Normal"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

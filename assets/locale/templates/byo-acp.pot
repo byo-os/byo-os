@@ -65,6 +65,7 @@ msgid "Never Allow"
 msgstr ""
 
 #: libs/acp/src/asks.rs
+msgctxt "data"
 msgid "Input"
 msgstr ""
 
@@ -196,7 +197,9 @@ msgstr ""
 msgid "The agent declined to continue"
 msgstr ""
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+msgctxt "canceled"
 msgid "Stopped"
 msgstr ""
 

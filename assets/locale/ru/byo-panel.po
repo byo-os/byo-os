@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "Энергосбережение"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Сбалансированный"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "Производительность"
 
@@ -121,14 +125,17 @@ msgstr "Меню приложения «{app}»"
 msgid "Dark Mode"
 msgstr "Темный режим"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "Без звука"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "Повернуть"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "Альбомная ориентация"
@@ -137,10 +144,12 @@ msgstr "Альбомная ориентация"
 msgid "Screenshot"
 msgstr "Снимок экрана"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "Записать"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "Принудительно завершить…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Заблокировать экран"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app} (не отвечает)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done} из {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} из {total} {unit}"
 msgid "paused"
 msgstr "приостановлено"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "ожидание"
@@ -255,6 +273,7 @@ msgstr "Открыть диспетчер задач"
 msgid "Now Playing"
 msgstr "Сейчас воспроизводится"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "Задачи"
@@ -263,6 +282,7 @@ msgstr "Задачи"
 msgid "Workspaces"
 msgstr "Рабочие пространства"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "Окна"
@@ -319,3 +339,12 @@ msgstr "Новое пространство"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Во весь экран"
+
+#~ msgid "Balanced"
+#~ msgstr "Сбалансированный"
+
+#~ msgid "Performance"
+#~ msgstr "Производительность"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Заблокировать экран"

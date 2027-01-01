@@ -120,6 +120,7 @@ msgstr "업데이트…"
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr "해당 컴퓨터의 앱을 나열하고 연결이 끊어진 동안에도 앱을 계속 실행합니다."
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr "도우미"
@@ -234,6 +235,7 @@ msgstr "‘{name}’에서 명령 실행"
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr "명령은 BYO/OS와 호환되는 앱이어야 합니다. 연결이 끊어지면 종료됩니다."
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr "실행"

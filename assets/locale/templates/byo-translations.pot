@@ -72,6 +72,7 @@ msgstr ""
 msgid "Needs Work"
 msgstr ""
 
+#. Shows only texts without a translation
 #: apps/translations/src/draw.rs
 msgid "Untranslated"
 msgstr ""
@@ -129,6 +130,7 @@ msgstr ""
 msgid "Suggest Translation"
 msgstr ""
 
+#. The verb: has mistakes in a text corrected
 #: apps/translations/src/draw.rs
 msgid "Proofread"
 msgstr ""
@@ -174,6 +176,12 @@ msgstr ""
 msgid "{number} of {count}"
 msgstr ""
 
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
+
 #: apps/translations/src/draw.rs
 msgid "Order in File"
 msgstr ""
@@ -182,14 +190,17 @@ msgstr ""
 msgid "Untranslated First"
 msgstr ""
 
+#. How texts are sorted
 #: apps/translations/src/draw.rs
 msgid "Alphabetical"
 msgstr ""
 
+#. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr ""
 
+#. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
 msgstr ""
@@ -218,7 +229,9 @@ msgstr ""
 msgid "New Translation…"
 msgstr ""
 
+#. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
+msgctxt "text"
 msgid "Original"
 msgstr ""
 
@@ -449,7 +462,9 @@ msgstr ""
 msgid "The plural forms aren’t valid"
 msgstr ""
 
+#. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
+msgctxt "person"
 msgid "Translator"
 msgstr ""
 

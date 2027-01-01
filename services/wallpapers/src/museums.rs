@@ -57,6 +57,7 @@ fn read_work(work: &Value, pictures: &str) -> Option<Picture> {
     let height = height.saturating_mul(u64::from(WIDEST)) / width;
     Some(Picture {
         id: format!("artic-{id}"),
+        // Translators: A work of art without a title
         title: or(words(&work["title"], 120), tr_later!("Untitled")),
         by: or(
             words(&work["artist_title"], 160),
@@ -92,6 +93,7 @@ impl Source for Chicago {
 
     fn topics(&self) -> &'static [(&'static str, &'static str)] {
         &[
+            // Translators: Paintings of nature
             ("landscape", tr_later!("Landscapes")),
             ("water", tr_later!("Water")),
             ("flowers", tr_later!("Flowers")),
@@ -198,6 +200,7 @@ impl Source for Met {
 
     fn topics(&self) -> &'static [(&'static str, &'static str)] {
         &[
+            // Translators: Paintings of nature
             ("landscapes", tr_later!("Landscapes")),
             ("cities", tr_later!("Cities")),
             ("flowers", tr_later!("Flowers")),

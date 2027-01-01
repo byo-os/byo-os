@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "डिस्क"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "अनलॉक करें…"
 msgid "Eject"
 msgstr "इजेक्ट करें"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "फ़र्स्ट एड"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "पार्टीशन"
@@ -72,6 +75,7 @@ msgstr "अनमाउंट करें"
 msgid "Erase"
 msgstr "मिटाएँ"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "यह डिस्क ख़ाली है या इसका फ़
 msgid "Free space"
 msgstr "ख़ाली जगह"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "उपयोग में"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "उपलब्ध"
@@ -142,10 +148,15 @@ msgstr "हार्ड डिस्क ड्राइव"
 msgid "Not available"
 msgstr "उपलब्ध नहीं"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "सत्यापित"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "ख़राब हो रही है"
@@ -232,6 +243,14 @@ msgstr "पार्टीशन जोड़ें"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "“{name}” को मिटाएँ"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Windows रिकवरी पार्टीशन"
 msgid "Boot Loader Partition"
 msgstr "बूट लोडर पार्टीशन"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -633,11 +653,13 @@ msgstr "नाम “-” या “%” से शुरू नहीं हो
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "“{name}” {by, select, swap {सिस्टम के स्वैप स्पेस} pool {ZFS पूल} group {वॉल्यूम समूह} raid {RAID} btrfs {कई डिस्क पर फैले Btrfs फ़ाइल सिस्टम} other {दूसरे डिवाइस}} के उपयोग में है।"
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "आंतरिक"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
 msgstr "बाहरी"
 
@@ -645,6 +667,7 @@ msgstr "बाहरी"
 msgid "Disk Images"
 msgstr "डिस्क इमेज"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "वर्चुअल"
@@ -967,7 +990,11 @@ msgstr "फ़ाइल सिस्टम रिपेयर किया ज�
 msgid "Erasing"
 msgstr "मिटाया जा रहा है"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "पढ़ा जा रहा है"
 
@@ -975,7 +1002,11 @@ msgstr "पढ़ा जा रहा है"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "इमेज {size} की है, जो “{name}” ({space}) से बड़ी है।"
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "लिखा जा रहा है"
 
@@ -989,9 +1020,22 @@ msgid_plural "Only {done} of {count} changes were made."
 msgstr[0] "{count} में से सिर्फ़ {done} बदलाव किया गया।"
 msgstr[1] "{count} में से सिर्फ़ {done} बदलाव किए गए।"
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "खुल रहा है"
+
+#~ msgid "Verified"
+#~ msgstr "सत्यापित"
+
+#~ msgid "External"
+#~ msgstr "बाहरी"
+
+#~ msgid "Reading"
+#~ msgstr "पढ़ा जा रहा है"
+
+#~ msgid "Writing"
+#~ msgstr "लिखा जा रहा है"
 
 #~ msgid "Format"
 #~ msgstr "फ़ॉर्मैट"

@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "طاقة منخفضة"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "متوازن"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "الأداء"
 
@@ -121,14 +125,17 @@ msgstr "قوائم {app}"
 msgid "Dark Mode"
 msgstr "النمط الداكن"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "صامت"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "تدوير"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "أفقي"
@@ -137,10 +144,12 @@ msgstr "أفقي"
 msgid "Screenshot"
 msgstr "لقطة الشاشة"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "تسجيل"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "فرض الإنهاء…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "قفل الشاشة"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app} (لا يستجيب)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done} من {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} من {total} {unit}"
 msgid "paused"
 msgstr "متوقفة مؤقتًا"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "قيد الانتظار"
@@ -255,6 +273,7 @@ msgstr "فتح إدارة المهام"
 msgid "Now Playing"
 msgstr "قيد التشغيل الآن"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "المهام"
@@ -263,6 +282,7 @@ msgstr "المهام"
 msgid "Workspaces"
 msgstr "مساحات العمل"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "النوافذ"
@@ -319,3 +339,12 @@ msgstr "مساحة عمل جديدة"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "ملء الشاشة"
+
+#~ msgid "Balanced"
+#~ msgstr "متوازن"
+
+#~ msgid "Performance"
+#~ msgstr "الأداء"
+
+#~ msgid "Lock Screen"
+#~ msgstr "قفل الشاشة"

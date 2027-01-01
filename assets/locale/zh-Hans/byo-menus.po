@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "填充"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "移动与调整大小"
 
@@ -165,6 +170,7 @@ msgstr "移到 {screen}"
 msgid "Bring All to Front"
 msgstr "全部移到最前面"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "窗口"

@@ -31,10 +31,12 @@ msgstr "Cho phép một chương trình không xác định kết nối với {t
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "Cho phép “{name}” kết nối với {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Một lần"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Cho đến khi khởi động lại"

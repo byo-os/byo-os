@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "सर्वर"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "मॉडल"
 
@@ -157,6 +160,7 @@ msgstr "डिक्टेशन उपलब्ध नहीं है"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "माइक्रोफ़ोन से कोई आवाज़ नहीं आ रही। जाँचें कि वह कनेक्टेड है और म्यूट नहीं है।"
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "लिखा जा रहा है…"
@@ -169,6 +173,7 @@ msgstr "कोई टेक्स्ट फ़ील्ड चुनें"
 msgid "Starting…"
 msgstr "शुरू हो रहा है…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "सुन रहा है"
@@ -176,3 +181,6 @@ msgstr "सुन रहा है"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "स्पीच मॉडल नहीं खोला जा सकता।"
+
+#~ msgid "Model"
+#~ msgstr "मॉडल"

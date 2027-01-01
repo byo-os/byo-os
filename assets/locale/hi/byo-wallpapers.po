@@ -27,6 +27,9 @@ msgid "Deserts"
 msgstr "रेगिस्तान"
 
 #: services/wallpapers/src/collection.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "sky"
 msgid "Space"
 msgstr "अंतरिक्ष"
 
@@ -51,6 +54,8 @@ msgstr "अज्ञात लेखक"
 msgid "Picture of the day"
 msgstr "आज की तस्वीर"
 
+#. Pictures of nature
+#. Paintings of nature
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/museums.rs
 msgid "Landscapes"
@@ -79,6 +84,9 @@ msgid "Cities"
 msgstr "शहर"
 
 #: services/wallpapers/src/commons.rs
+#, fuzzy
+#| msgid "Architecture"
+msgctxt "buildings"
 msgid "Architecture"
 msgstr "आर्किटेक्चर"
 
@@ -159,3 +167,9 @@ msgstr "जानवर"
 #: services/wallpapers/src/museums.rs
 msgid "Impressionism"
 msgstr "प्रभाववाद"
+
+#~ msgid "Space"
+#~ msgstr "अंतरिक्ष"
+
+#~ msgid "Architecture"
+#~ msgstr "आर्किटेक्चर"

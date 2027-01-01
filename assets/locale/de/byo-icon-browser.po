@@ -30,6 +30,7 @@ msgstr "Pfeile"
 msgid "Communication"
 msgstr "Kommunikation"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "Bearbeiten"
@@ -69,6 +70,13 @@ msgstr "Personen"
 msgid "Text"
 msgstr "Text"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "Verkehr"
@@ -93,6 +101,7 @@ msgstr "Einfarbig"
 msgid "Interface Elements"
 msgstr "Oberflächenelemente"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "Gesichter"
@@ -203,7 +212,11 @@ msgstr "Kein Symbol ausgewählt"
 msgid "Common sizes"
 msgstr "Übliche Größen"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "Auslastung"
 
@@ -216,6 +229,9 @@ msgid "Equivalent icons"
 msgstr "Gleichbedeutende Symbole"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "Exportieren"
 
@@ -341,6 +357,12 @@ msgstr "Das Bild konnte nicht erstellt werden"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "Der Symboldienst hat kein Bild geliefert."
+
+#~ msgid "Usage"
+#~ msgstr "Auslastung"
+
+#~ msgid "Export"
+#~ msgstr "Exportieren"
 
 #~ msgid "Health"
 #~ msgstr "Zustand"

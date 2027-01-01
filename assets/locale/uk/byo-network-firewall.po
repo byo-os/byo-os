@@ -31,10 +31,12 @@ msgstr "Дозволити невідомій програмі з’єднати
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "Дозволити «{name}» з’єднатися з {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Один раз"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "До перезапуску"

@@ -302,6 +302,7 @@ msgstr "Tham gia “{group}” với vai trò trẻ em?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "Khi đó, người lớn trong nhóm quyết định bạn có thể kết nối với ai và có thể tham gia hoặc rời khỏi nhóm nào. Họ cũng có thể giúp bạn lấy lại quyền truy cập tài khoản."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "Tham gia"
@@ -361,6 +362,14 @@ msgstr "Họ không thể thay đổi nhóm."
 msgid "Unnamed Device"
 msgstr "Thiết bị chưa đặt tên"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "“{name}” hiện không thể trợ giúp"
@@ -409,7 +418,11 @@ msgstr "Đã cài đặt “{about}”"
 msgid "Locked the screen"
 msgstr "Đã khóa màn hình"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "Đã khởi động lại"
 
@@ -663,10 +676,12 @@ msgstr "Cả hai thiết bị phải hiển thị cùng một số."
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "Thiết bị đó phải hiển thị cùng một số. Nếu bạn không thêm thiết bị nào, có thể người khác đã biết mật khẩu của bạn."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "Số khớp"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "Số không khớp"
@@ -792,6 +807,7 @@ msgstr "Khóa “{device}” vì bị thất lạc?"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "Thiết bị sẽ bị khóa ngay khi trực tuyến và các thiết bị khác của bạn không cung cấp gì cho thiết bị đó cho đến khi bạn báo đã tìm thấy."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "Khóa"
@@ -1026,6 +1042,9 @@ msgstr "Hệ thống không phản hồi."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Không thể khởi động lại máy tính này từ nơi khác."
+
+#~ msgid "Restarted"
+#~ msgstr "Đã khởi động lại"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "không thể kiểm tra mật khẩu trên máy tính này"

@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "הסתיימה"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "הצגת קודמות"
 
@@ -155,7 +161,11 @@ msgstr "צירוף קבצים"
 msgid "{used} of {total}"
 msgstr "{used} מתוך {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "הוספה לתור"
 
@@ -260,6 +270,7 @@ msgstr "לא ניתן לטעון את הרשימה: {error}"
 msgid "Downloaded on start"
 msgstr "יורד בהתחלה"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "מותקן"
@@ -358,6 +369,9 @@ msgid "The terminal output is no longer available"
 msgstr "הפלט של המסוף כבר לא זמין"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "הסתיים"
 
@@ -369,10 +383,12 @@ msgstr "הסתיים עם הקוד {code}"
 msgid "Ended by signal {signal}"
 msgstr "הסתיים עם האות {signal}"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "ממתין"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "פועל"
@@ -381,7 +397,11 @@ msgstr "פועל"
 msgid "Failed"
 msgstr "נכשל"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "נעצר"
 
@@ -393,6 +413,7 @@ msgstr "משהו"
 msgid "With {name}"
 msgstr "עם {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "מחשבות"
@@ -441,6 +462,7 @@ msgstr "התחברו אל {name} כדי להמשיך"
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "תוכנית"
@@ -525,10 +547,12 @@ msgstr "קישור"
 msgid "{number}, from line {line}"
 msgstr "{number}, משורה {line}"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "שורות"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "משתנה"
@@ -567,3 +591,12 @@ msgid_plural "{count} more"
 msgstr[0] "עוד אחד"
 msgstr[1] "עוד שניים"
 msgstr[2] "עוד {count}"
+
+#~ msgid "Queue"
+#~ msgstr "הוספה לתור"
+
+#~ msgid "Finished"
+#~ msgstr "הסתיים"
+
+#~ msgid "Stopped"
+#~ msgstr "נעצר"

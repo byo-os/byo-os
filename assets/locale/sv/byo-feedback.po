@@ -88,6 +88,7 @@ msgstr[1] "Rapporten är för lång för GitHub. Korta den med ungefär {count} 
 msgid "Nothing is sent until you confirm."
 msgstr "Inget skickas förrän du bekräftar."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Öppna igen"

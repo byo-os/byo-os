@@ -30,10 +30,12 @@ msgstr "ضبط بخش انتخاب‌شده"
 msgid "Manage Components…"
 msgstr "مدیریت مؤلفه‌ها…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "ضبط"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "گرفتن"
@@ -54,7 +56,11 @@ msgstr "بریده‌دان"
 msgid "Other Folder…"
 msgstr "پوشهٔ دیگر…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "زمان‌سنج"
 
@@ -297,3 +303,6 @@ msgstr "صدا در دسترس نیست، چون PipeWire در حال اجرا �
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire نتوانست ضبط را شروع کند: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "زمان‌سنج"

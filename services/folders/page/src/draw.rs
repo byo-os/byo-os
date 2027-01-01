@@ -5,6 +5,7 @@ use byo_kit::form;
 use byo_kit::formats;
 use byo_kit::out::{options_later, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::trc;
 use byo_kit::{here, tr, tr_later, trn};
 
 use crate::model::{Folder, Kind, Link};
@@ -170,6 +171,7 @@ fn link(link: &Link, page: &mut Page) {
                 small(&format!("fp-copy-{id}"), tr!("Copy Link"), page);
                 small(&format!("fp-look-{id}"), tr!("Show"), page);
             }
+            // Translators: Ends a link that others can use to get or send files
             small(&format!("fp-stop-{id}"), tr!("Stop…"), page);
         },
     );
@@ -277,7 +279,7 @@ fn add(page: &SharedFolders, label: &str, to: &mut Page) {
                 "w-32",
                 to,
             );
-            button("fp-add", tr!("Share"), "primary", true, true, to);
+            button("fp-add", trc!("button", "Share"), "primary", true, true, to);
         }
     });
 }
@@ -293,6 +295,7 @@ fn new(page: &SharedFolders, path: &str) -> Vec<Part> {
             |_| (),
         );
     });
+    // Translators: A label for the people and devices that a folder is shared with
     let with = card("fp-with", tr!("Share"), |to| add(page, tr!("With"), to));
     vec![
         head,

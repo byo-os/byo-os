@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "Tillgängligt"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "Inga resultat för ”{text}”"
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "Installerad"
 
@@ -69,3 +75,9 @@ msgstr "Filerna raderas."
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "Det gick inte att ta bort ”{name}”: {error}"
+
+#~ msgid "Available"
+#~ msgstr "Tillgängligt"
+
+#~ msgid "Installed"
+#~ msgstr "Installerad"

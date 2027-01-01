@@ -43,11 +43,13 @@ msgstr "Движок не запущен."
 msgid "You don’t have permission to use the engine."
 msgstr "У вас нет разрешения использовать этот движок."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "Остановлено"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "Образы"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "Журналы"
 msgid "Terminal"
 msgstr "Терминал"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "Недоступно"
 msgid "Not supported"
 msgstr "Не поддерживается"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "Движки"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "Движок"
 msgid "Run Image"
 msgstr "Запуск образа"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "Дата создания"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Используется в"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "Состояние"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "ЦП"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "Драйвер"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Подсеть"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "Образ"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "Прокрутить в конец"
 msgid "The container isn’t running."
 msgstr "Контейнер не запущен."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "Если не остановлен вручную"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "Рабочая папка"
 msgid "User"
 msgstr "Пользователь"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "Запущен"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "Завершено"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "Перезапуск"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "Перезапусков"
 
@@ -452,6 +475,7 @@ msgstr[0] "{count} ЦП"
 msgstr[1] "{count} ЦП"
 msgstr[2] "{count} ЦП"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "Привилегированный"
@@ -472,6 +496,7 @@ msgstr "Только для других контейнеров"
 msgid "Only on this computer"
 msgstr "Только на этом компьютере"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "Подключенные тома и папки"
@@ -494,9 +519,11 @@ msgid "{source}, read-only"
 msgstr "{source}, только чтение"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Пусто"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -678,15 +705,18 @@ msgstr "Этот движок не может открывать файлы Comp
 msgid "Couldn’t open the browser: {error}"
 msgstr "Не удалось открыть браузер: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "Неисправен"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "Запускается"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "Перезапускается"
@@ -806,6 +836,7 @@ msgstr "Недопустимое имя образа."
 msgid "Pull an image"
 msgstr "Загрузка образа"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "Загрузить"
@@ -896,6 +927,7 @@ msgstr "Как в образе"
 msgid "Allow connections from other devices"
 msgstr "Разрешать подключения с других устройств"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "По одному в строке"
@@ -934,6 +966,15 @@ msgstr "Чтобы начать новый сеанс, нажмите Enter."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Неизвестная ошибка"
+
+#~ msgid "Ended"
+#~ msgstr "Завершено"
+
+#~ msgid "Restarted"
+#~ msgstr "Перезапусков"
+
+#~ msgid "Empty"
+#~ msgstr "Пусто"
 
 #~ msgid "Images"
 #~ msgstr "Изображения"

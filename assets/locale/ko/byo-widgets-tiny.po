@@ -51,6 +51,7 @@ msgstr[0] "보름달까지 {count}일"
 msgid "No Photos"
 msgstr "사진 없음"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "타이머"

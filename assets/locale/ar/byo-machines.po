@@ -251,6 +251,7 @@ msgstr "البدء من صورة القرص الضوئي"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "تحتوي اللقطات على القرص، لا على ما هو مفتوح في الذاكرة."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "اللقطات"
@@ -267,7 +268,11 @@ msgstr "المنفذ على هذا الكمبيوتر، ثم المنفذ في �
 msgid "Forwarded ports"
 msgstr "المنافذ المعاد توجيهها"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "المشاركة"
 
@@ -568,6 +573,7 @@ msgstr "لا يمكن فتحه"
 msgid "Shutting down…"
 msgstr "جارٍ إيقاف التشغيل…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "قيد التشغيل"
@@ -626,6 +632,7 @@ msgstr "تعذر إنشاء الجهاز: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "\"{name}\" ليس صورة قرص."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "لقطة"
@@ -686,6 +693,7 @@ msgstr "المجلد الافتراضي للأجهزة الجديدة"
 msgid "Closing the window with running machines"
 msgstr "إغلاق النافذة مع وجود أجهزة قيد التشغيل"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "السؤال"
@@ -706,6 +714,7 @@ msgstr "إرسال ⌘ إلى الأجهزة باعتباره"
 msgid "Command or Windows key"
 msgstr "مفتاح Command أو Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -725,6 +734,9 @@ msgstr "ليس لديك إذن باستخدام KVM. أضف حسابك إلى ا
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM غير متوفر. قد تكون المحاكاة الافتراضية بالعتاد متوقفة في إعدادات البرنامج الثابت لهذا الكمبيوتر."
+
+#~ msgid "Sharing"
+#~ msgstr "المشاركة"
 
 #~ msgid "Image"
 #~ msgstr "صورة"

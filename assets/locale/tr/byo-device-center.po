@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Device"
 msgstr "Aygıt"
 
+#. The verb: shows the files of another device
 #: apps/devices/src/draw.rs
 msgid "Open Files"
 msgstr "Dosyaları Aç"
@@ -27,6 +28,7 @@ msgstr "Dosyaları Aç"
 msgid "Open Terminal"
 msgstr "Terminal Aç"
 
+#. The verb: shows the apps of another device
 #: apps/devices/src/draw.rs
 msgid "Open Apps"
 msgstr "Uygulamaları Aç"
@@ -39,6 +41,7 @@ msgstr "Ekranı Göster"
 msgid "Use as Trackpad and Keyboard"
 msgstr "İzleme Dörtgeni ve Klavye Olarak Kullan"
 
+#. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
 msgstr "Çaldır"
@@ -55,10 +58,12 @@ msgstr "Tam Ekran"
 msgid "This Device"
 msgstr "Bu Aygıt"
 
+#. The state of a device
 #: apps/devices/src/draw.rs
 msgid "Not confirmed"
 msgstr "Onaylanmadı"
 
+#. The state of a device that its owner can’t find
 #: apps/devices/src/draw.rs
 msgid "Lost"
 msgstr "Kayıp"

@@ -157,7 +157,13 @@ impl Image {
 }
 
 pub fn val(key: &str, value: impl Into<String>) -> Prop {
-    Prop::val(key.to_owned(), value.into())
+    let value = value.into();
+    // It is in constants with a context, which have to go through `tr_now!`.
+    debug_assert!(
+        !value.contains('\u{4}'),
+        "{key} isn't translated: {value:?}"
+    );
+    Prop::val(key.to_owned(), value)
 }
 
 pub fn flag(key: &str) -> Prop {

@@ -46,6 +46,7 @@ pub static ALL: &[Wall] = &[
         sky_whale,
     ),
     fun(
+        // Translators: Driving a car into the sunset
         ("sunset-drive", tr_later!("Sunset Drive")),
         &[],
         &[0x1a0b3b, 0xff3d8b, 0xffd23f, 0x35e0ff],

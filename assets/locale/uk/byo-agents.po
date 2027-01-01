@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "Завершено"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "Показати раніші"
 
@@ -155,7 +161,11 @@ msgstr "Вкласти файли"
 msgid "{used} of {total}"
 msgstr "{used} із {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "Поставити в чергу"
 
@@ -260,6 +270,7 @@ msgstr "Не вдалося завантажити список: {error}"
 msgid "Downloaded on start"
 msgstr "Завантажується під час запуску"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "Установлено"
@@ -358,6 +369,9 @@ msgid "The terminal output is no longer available"
 msgstr "Виведення термінала більше недоступне"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "Завершено"
 
@@ -369,10 +383,12 @@ msgstr "Завершено зі станом {code}"
 msgid "Ended by signal {signal}"
 msgstr "Завершено сигналом {signal}"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "Очікує"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "Виконується"
@@ -381,7 +397,11 @@ msgstr "Виконується"
 msgid "Failed"
 msgstr "Помилка"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Зупинено"
 
@@ -393,6 +413,7 @@ msgstr "Щось"
 msgid "With {name}"
 msgstr "З {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "Роздуми"
@@ -441,6 +462,7 @@ msgstr "Увійдіть у {name}, щоб продовжити"
 msgid "Restart"
 msgstr "Перезапустити"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "План"
@@ -525,10 +547,12 @@ msgstr "Посилання"
 msgid "{number}, from line {line}"
 msgstr "{number}, з рядка {line}"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "Рядки"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Змінна"
@@ -567,3 +591,12 @@ msgid_plural "{count} more"
 msgstr[0] "Ще {count}"
 msgstr[1] "Ще {count}"
 msgstr[2] "Ще {count}"
+
+#~ msgid "Queue"
+#~ msgstr "Поставити в чергу"
+
+#~ msgid "Finished"
+#~ msgstr "Завершено"
+
+#~ msgid "Stopped"
+#~ msgstr "Зупинено"

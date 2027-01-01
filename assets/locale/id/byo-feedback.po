@@ -87,6 +87,7 @@ msgstr[0] "Laporan ini terlalu panjang untuk GitHub. Persingkat sekitar {count} 
 msgid "Nothing is sent until you confirm."
 msgstr "Tidak ada yang dikirim sebelum Anda mengonfirmasi."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Buka Lagi"

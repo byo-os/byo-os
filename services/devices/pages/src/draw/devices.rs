@@ -116,6 +116,7 @@ pub(super) fn others(app: &Pages) -> Vec<&Device> {
 /// How a device is, in a word or two
 pub(super) fn state(device: &Device, now: i64) -> String {
     match () {
+        // Translators: The state of a device that its owner can’t find
         () if !device.lost.is_empty() => tr!("Lost").to_owned(),
         () if device.is_unconfirmed => tr!("Not confirmed").to_owned(),
         () if device.has_not_rejoined => tr!("Not rejoined").to_owned(),
@@ -286,6 +287,7 @@ fn used(app: &Pages, device: &Device) -> Vec<Part> {
     all.extend(buttons(
         app,
         "dp-below",
+        // Translators: Makes the other device play a sound so that it can be found
         &[("ring", tr!("Ring")), settings()],
     ));
     all

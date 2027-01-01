@@ -18,6 +18,7 @@ msgstr "ชื่อต้องไม่มีการขึ้นบรรท
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "ชื่อใช้ได้เฉพาะ a–z, 0–9, -, _ และ ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "ข้อความ…"
@@ -38,6 +39,7 @@ msgstr "วันที่…"
 msgid "List…"
 msgstr "รายการ…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "ตาราง…"
@@ -95,6 +97,7 @@ msgstr "เช่น appearance.accent"
 msgid "Undo and Redo"
 msgstr "เลิกทำและทำกลับมาใหม่"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "ไม่มีการตั้งค่าที่เปลี่ย
 msgid "No keys"
 msgstr "ไม่มีคีย์"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "ข้อมูล"
@@ -300,6 +304,7 @@ msgstr "ปุ่มลัด"
 msgid "Menu with all apps"
 msgstr "เมนูที่มีแอปทั้งหมด"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "หน้าจอล็อก"
@@ -352,6 +357,7 @@ msgstr "รูปภาพ"
 msgid "Videos and music"
 msgstr "วิดีโอและเพลง"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "ตัวอ่าน"
@@ -376,6 +382,7 @@ msgstr "ภาพพักหน้าจอและการพักเคร
 msgid "File search"
 msgstr "การค้นหาไฟล์"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "การแชร์"
@@ -2276,10 +2283,12 @@ msgstr "นำเข้าการตั้งค่า"
 msgid "The settings couldn’t be exported"
 msgstr "ส่งออกการตั้งค่าไม่ได้"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "นำเข้า"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "{count} โดเมน"
 msgid "Text"
 msgstr "ข้อความ"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "ตัวเลข"
@@ -2415,6 +2425,7 @@ msgstr "ตัวเลข"
 msgid "Boolean"
 msgstr "บูลีน"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "ตาราง"

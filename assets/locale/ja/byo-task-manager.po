@@ -28,6 +28,7 @@ msgstr "アプリ"
 msgid "Processes"
 msgstr "プロセス"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "パフォーマンス"
 msgid "Energy"
 msgstr "エネルギー"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "CPU"
 msgid "User"
 msgstr "ユーザー"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "電源"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "平均"
@@ -97,6 +101,7 @@ msgid "Pages"
 msgstr "ページ"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "表示"
 
@@ -168,6 +173,7 @@ msgstr "プロセスID"
 msgid "Parent process"
 msgstr "親プロセス"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "開始日時"
@@ -184,6 +190,7 @@ msgstr "ディスクからの読み込み"
 msgid "Written to disk"
 msgstr "ディスクへの書き込み"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "実行可能"
@@ -204,6 +211,7 @@ msgstr "{size} KB"
 msgid "{size} MB"
 msgstr "{size} MB"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "ソケット"
@@ -228,6 +236,7 @@ msgstr "高性能コア"
 msgid "Efficiency cores"
 msgstr "高効率コア"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "{name}コア"
@@ -244,10 +253,12 @@ msgstr "L2キャッシュ"
 msgid "L3 cache"
 msgstr "L3キャッシュ"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "キャッシュ済み"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "コミット済み"
@@ -302,6 +313,7 @@ msgstr "使用率"
 msgid "Speed"
 msgstr "速度"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "スレッド"
@@ -318,10 +330,15 @@ msgstr "使用率（%）"
 msgid "Utilization per core (%)"
 msgstr "コアごとの使用率（%）"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "使用中"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "スワップ"
@@ -364,6 +381,7 @@ msgstr "起動後の書き込み"
 msgid "Received (solid), sent (dashed)"
 msgstr "受信（実線）、送信（破線）"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "インターフェイス"
@@ -398,6 +416,7 @@ msgstr "送信"
 msgid "Charge (%)"
 msgstr "充電残量（%）"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "充電残量"
@@ -407,9 +426,16 @@ msgid "Charging power"
 msgstr "充電電力"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "全体"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "各コア"
@@ -463,6 +489,7 @@ msgstr "合計電力を利用できません。このコンピューターでは
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "合計電力を利用できません。このコンピューターは現在この値を報告していません。"
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "モデル"
@@ -475,6 +502,7 @@ msgstr "電圧"
 msgid "{number} V"
 msgstr "{number} V"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "健全性"
@@ -519,6 +547,7 @@ msgstr "{state}、残り{time}"
 msgid "Available"
 msgstr "空き"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "空き"
@@ -539,7 +568,11 @@ msgstr "5秒ごと"
 msgid "Every 10 seconds"
 msgstr "10秒ごと"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "このアプリケーションで開く"
 
@@ -552,6 +585,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "アプリとプロセスを終了する前に確認"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "背景"
 
@@ -563,6 +599,7 @@ msgstr "{number} {unit}/秒"
 msgid "{done} of {total}"
 msgstr "{done} / {total}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "待機中"
@@ -570,6 +607,11 @@ msgstr "待機中"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "失敗"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -586,6 +628,12 @@ msgstr "タスクなし"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "ダウンロードやコピーなど、時間のかかるタスクが実行中にここに表示されます。"
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -611,6 +659,18 @@ msgstr "{hours}時間{minutes}分"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days}日{hours}時間"
+
+#~ msgid "View"
+#~ msgstr "表示"
+
+#~ msgid "In use"
+#~ msgstr "使用中"
+
+#~ msgid "Open with"
+#~ msgstr "このアプリケーションで開く"
+
+#~ msgid "Background"
+#~ msgstr "背景"
 
 #~ msgid "Read"
 #~ msgstr "既読"

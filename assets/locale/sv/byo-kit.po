@@ -18,6 +18,7 @@ msgstr "Ordböcker"
 msgid "Voices"
 msgstr "Röster"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "Modeller"
@@ -223,6 +224,7 @@ msgstr "Namnet är reserverat av Windows"
 msgid "Names can’t contain “/”"
 msgstr "Namn får inte innehålla ”/”"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "Publikt"
@@ -330,6 +332,7 @@ msgstr[1] "{count} dagar återstår"
 msgid "Contacts"
 msgstr "Kontakter"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "Händelser"
@@ -358,6 +361,7 @@ msgstr "Historik"
 msgid "Other Devices"
 msgstr "Andra enheter"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "I vila"
@@ -414,6 +418,7 @@ msgstr "Välj en mapp"
 msgid "Sidebar"
 msgstr "Sidofält"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "Korrekturläs"
@@ -474,7 +479,11 @@ msgstr "Sammanfatta"
 msgid "Open in Translate"
 msgstr "Öppna i Översätt"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Översätt"
 
@@ -561,6 +570,9 @@ msgstr "Medel"
 msgctxt "size"
 msgid "Large"
 msgstr "Stor"
+
+#~ msgid "Translate"
+#~ msgstr "Översätt"
 
 #~ msgid "Speech Models"
 #~ msgstr "Talmodeller"

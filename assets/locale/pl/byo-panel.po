@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "Oszczędzanie energii"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Zrównoważony"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "Wydajność"
 
@@ -121,14 +125,17 @@ msgstr "Menu aplikacji {app}"
 msgid "Dark Mode"
 msgstr "Tryb ciemny"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "Cisza"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "Obróć"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "Poziomo"
@@ -137,10 +144,12 @@ msgstr "Poziomo"
 msgid "Screenshot"
 msgstr "Zrzut ekranu"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "Nagraj"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "Wymuś koniec…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Zablokuj ekran"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app} (nie odpowiada)"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done} z {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} z {total} {unit}"
 msgid "paused"
 msgstr "wstrzymano"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "oczekiwanie"
@@ -255,6 +273,7 @@ msgstr "Otwórz Menedżer zadań"
 msgid "Now Playing"
 msgstr "Teraz odtwarzane"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "Zadania"
@@ -263,6 +282,7 @@ msgstr "Zadania"
 msgid "Workspaces"
 msgstr "Przestrzenie"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "Okna"
@@ -319,3 +339,12 @@ msgstr "Nowa przestrzeń"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "Pełny ekran"
+
+#~ msgid "Balanced"
+#~ msgstr "Zrównoważony"
+
+#~ msgid "Performance"
+#~ msgstr "Wydajność"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Zablokuj ekran"

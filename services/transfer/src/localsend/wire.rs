@@ -64,6 +64,7 @@ impl About {
         let name = line(&self.alias, 60).trim().to_owned();
         Some(Self {
             alias: if name.is_empty() {
+                // Translators: Stands in for the name of a device
                 tr!("Unknown").into()
             } else {
                 name

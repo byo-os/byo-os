@@ -4,7 +4,7 @@ use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 
 use byo_kit::find;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::groups::{Group, Kind, local};
 use crate::sampler::Process;
@@ -32,7 +32,7 @@ impl Section {
     fn name(self) -> &'static str {
         match self {
             Self::Apps => tr!("Apps"),
-            Self::Background => tr!("Background"),
+            Self::Background => trc!("processes", "Background"),
             Self::System => "BYO/OS",
         }
     }

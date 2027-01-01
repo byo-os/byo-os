@@ -74,6 +74,7 @@ msgstr "번역 지우기"
 msgid "Needs Work"
 msgstr "검토 필요"
 
+#. Shows only texts without a translation
 #: apps/translations/src/draw.rs
 msgid "Untranslated"
 msgstr "번역되지 않음"
@@ -131,6 +132,7 @@ msgstr "세 번째 제안 사용"
 msgid "Suggest Translation"
 msgstr "번역 제안"
 
+#. The verb: has mistakes in a text corrected
 #: apps/translations/src/draw.rs
 msgid "Proofread"
 msgstr "교정"
@@ -176,6 +178,12 @@ msgstr "PO 파일을 열거나 템플릿으로 번역을 시작하세요."
 msgid "{number} of {count}"
 msgstr "{count}개 중 {number}번째"
 
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
+
 #: apps/translations/src/draw.rs
 msgid "Order in File"
 msgstr "파일 내 순서"
@@ -184,14 +192,17 @@ msgstr "파일 내 순서"
 msgid "Untranslated First"
 msgstr "번역되지 않은 항목 먼저"
 
+#. How texts are sorted
 #: apps/translations/src/draw.rs
 msgid "Alphabetical"
 msgstr "가나다순"
 
+#. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "정렬"
 
+#. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
 msgstr "번역됨"
@@ -220,7 +231,11 @@ msgstr "템플릿입니다. 텍스트를 번역하려면 이 템플릿으로 번
 msgid "New Translation…"
 msgstr "새 번역…"
 
+#. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "text"
 msgid "Original"
 msgstr "원본"
 
@@ -446,7 +461,11 @@ msgstr "언어를 선택하세요"
 msgid "The plural forms aren’t valid"
 msgstr "복수형이 유효하지 않습니다"
 
+#. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
+#, fuzzy
+#| msgid "Translator"
+msgctxt "person"
 msgid "Translator"
 msgstr "번역기"
 
@@ -555,6 +574,12 @@ msgstr "줄 수가 원문과 일치하지 않습니다."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "보이지 않는 문자가 있습니다."
+
+#~ msgid "Original"
+#~ msgstr "원본"
+
+#~ msgid "Translator"
+#~ msgstr "번역기"
 
 #~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
 #~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."

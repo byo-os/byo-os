@@ -22,6 +22,7 @@ msgstr "Công ty"
 msgid "Department"
 msgstr "Phòng ban"
 
+#. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
 msgstr "Công việc"

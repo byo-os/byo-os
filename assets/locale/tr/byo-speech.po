@@ -30,7 +30,11 @@ msgstr "Ses çıkış aygıtı bulunamadı."
 msgid "The audio format {other} isn’t supported."
 msgstr "{other} ses biçimi desteklenmiyor."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Konuşma"
 
@@ -42,6 +46,7 @@ msgstr "Şu dil için ses yok: {language}."
 msgid "The text can’t be read aloud"
 msgstr "Metin seslendirilemiyor"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Seslendiriliyor"
@@ -61,3 +66,6 @@ msgstr "Seslendirmeyi Durdur"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Ses Yükle…"
+
+#~ msgid "Speech"
+#~ msgstr "Konuşma"

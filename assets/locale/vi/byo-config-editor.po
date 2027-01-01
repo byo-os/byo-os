@@ -18,6 +18,7 @@ msgstr "Tên không được chứa dấu ngắt dòng"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "Tên chỉ được chứa a–z, 0–9, -, _ và ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "Văn bản…"
@@ -38,6 +39,7 @@ msgstr "Ngày…"
 msgid "List…"
 msgstr "Danh sách…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "Bảng…"
@@ -95,6 +97,7 @@ msgstr "Ví dụ: appearance.accent"
 msgid "Undo and Redo"
 msgstr "Hoàn tác và làm lại"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "Không có cài đặt nào đã thay đổi"
 msgid "No keys"
 msgstr "Không có khóa"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "Dữ liệu"
@@ -300,6 +304,7 @@ msgstr "Phím tắt"
 msgid "Menu with all apps"
 msgstr "Menu chứa mọi ứng dụng"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "Màn hình khóa"
@@ -352,6 +357,7 @@ msgstr "Ảnh"
 msgid "Videos and music"
 msgstr "Video và nhạc"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "Trình đọc"
@@ -376,6 +382,7 @@ msgstr "Trình bảo vệ màn hình và chế độ ngủ"
 msgid "File search"
 msgstr "Tìm kiếm tệp"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "Chia sẻ"
@@ -2276,10 +2283,12 @@ msgstr "Nhập cài đặt"
 msgid "The settings couldn’t be exported"
 msgstr "Không thể xuất cài đặt"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "Nhập"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "{count} miền"
 msgid "Text"
 msgstr "Văn bản"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "Số"
@@ -2415,6 +2425,7 @@ msgstr "Số"
 msgid "Boolean"
 msgstr "Giá trị logic"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "Bảng"

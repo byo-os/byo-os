@@ -81,6 +81,7 @@ msgstr "Alla objekt i mappen är nya."
 msgid "Changes since the last commit"
 msgstr "Ändringar sedan senaste incheckningen"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Ändringar"
@@ -143,6 +144,7 @@ msgstr "Mappen finns inte längre."
 msgid "The file can’t be saved: {error}"
 msgstr "Filen kan inte sparas: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Ändrad"
@@ -151,15 +153,22 @@ msgstr "Ändrad"
 msgid "Not tracked"
 msgstr "Spåras inte"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Nytt namn"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Raderade"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Tillagd"
 
@@ -211,6 +220,7 @@ msgstr "Versionen av {author} från {day} ersätter den nuvarande, och ändringa
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "Versionen av {author} från {day} ersätter den nuvarande, som finns kvar i versionshistoriken."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Återställd"
@@ -218,3 +228,9 @@ msgstr "Återställd"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Sparades som ”{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "Raderade"
+
+#~ msgid "Added"
+#~ msgstr "Tillagd"

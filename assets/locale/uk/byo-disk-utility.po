@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "Диск"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "Розблокувати…"
 msgid "Eject"
 msgstr "Вийняти"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "Перша допомога"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "Розділ"
@@ -72,6 +75,7 @@ msgstr "Демонтувати"
 msgid "Erase"
 msgstr "Стерти"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "Цей диск порожній або має невідомий фор
 msgid "Free space"
 msgstr "Вільне місце"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "Використано"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "Доступно"
@@ -142,10 +148,15 @@ msgstr "Жорсткий диск"
 msgid "Not available"
 msgstr "Недоступно"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "Перевірено"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "Виходить із ладу"
@@ -232,6 +243,14 @@ msgstr "Додавання розділу"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "Стирання «{name}»"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Розділ відновлення Windows"
 msgid "Boot Loader Partition"
 msgstr "Розділ завантажувача"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -635,18 +655,21 @@ msgstr "Назви не можуть починатися з «-» або «%».
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "«{name}» використовується: {by, select, swap {система, для підкачки} pool {пул ZFS} group {група томів} raid {RAID} btrfs {файлова система Btrfs на кількох дисках} other {інший пристрій}}."
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "Внутрішні"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
-msgstr "Зовнішні"
+msgstr "Зовнішній"
 
 #: apps/disk-utility/src/model.rs
 msgid "Disk Images"
 msgstr "Образи дисків"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "Віртуальні"
@@ -970,7 +993,11 @@ msgstr "Виправлення файлової системи"
 msgid "Erasing"
 msgstr "Стирання"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "Читання"
 
@@ -978,7 +1005,11 @@ msgstr "Читання"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "Розмір образу — {size}, що більше за «{name}» ({space})."
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "Запис"
 
@@ -993,9 +1024,22 @@ msgstr[0] "Внесено лише {done} із {count} зміни."
 msgstr[1] "Внесено лише {done} із {count} змін."
 msgstr[2] "Внесено лише {done} із {count} змін."
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Відкриття"
+
+#~ msgid "Verified"
+#~ msgstr "Перевірено"
+
+#~ msgid "External"
+#~ msgstr "Зовнішні"
+
+#~ msgid "Reading"
+#~ msgstr "Читання"
+
+#~ msgid "Writing"
+#~ msgstr "Запис"
 
 #~ msgid "Format"
 #~ msgstr "Формат"

@@ -30,10 +30,12 @@ msgstr "Spela in markerad del"
 msgid "Manage Components…"
 msgstr "Hantera komponenter …"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "Spela in"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "Avbilda"
@@ -54,7 +56,11 @@ msgstr "Urklipp"
 msgid "Other Folder…"
 msgstr "Annan mapp …"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "Timer"
 
@@ -297,3 +303,6 @@ msgstr "Ljud är inte tillgängligt eftersom PipeWire inte körs"
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire kunde inte starta inspelningen: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Timer"

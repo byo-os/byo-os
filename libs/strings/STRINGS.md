@@ -19,6 +19,7 @@ use byo_kit::{tr, trc, trn};
 tr!("Delete “{name}”?", name)                       // a String. Or name = file.name()
 trn!("{count} note in {folder}", "{count} notes in {folder}", notes.len(), folder)
 trc!("state", "Open")                               // if the same English word means something else elsewhere
+tr_later!("noun", "Archive")                        // the same in a constant
 // Translators: {app} is the name of an app
 tr!("Quit {app}", app)
 ```
@@ -28,6 +29,10 @@ tr!("Quit {app}", app)
 - **What people or other programs have written is an argument**, never a part of the text. It gets what it needs for text in the other direction.
 - **`trn!` for whatever has a number with it**, never `if n == 1`. Its number is `{count}`, and it has the separators of the language. Others need `{size, number}`.
 - **A constant** can't be translated when the program is built: put `tr_later!("…")` there, and `tr_now!(label)` or `here!().of(label)` where it is shown.
+- **A short text needs a context if it could be something else**, as the same text of all programs is translated only once. Most of all, English nouns, verbs and states look the same: a
+  button “Archive” does something, and a folder “Archive” is something, so that is `trc!("noun", "Archive")`. The same goes for “Volume” (sound, or shares that were traded) and “Calm” (wind, or a
+  mood). What something does is without a context, and what is less common has one. Use those that there are (`git grep 'trc!("'`), such as `noun`, `state`, `size` and `menu`.
+- **If a word is only hard to guess**, such as “Ring” for having a device make a sound, a comment `// Translators:` says what it does.
 - **Don't compare with a translation**, and make no IDs of it. Keep names for the program in English and lowercase, apart from what is shown.
 - **Dates, sizes and numbers** are written by `byo_kit::formats`: `time(&t, "%-d %B %Y at %H:%M")`, `short_date`, `bytes`, `number`, `percent`, `money`. Lists are `formats::list`, and never
   `join(", ")`.

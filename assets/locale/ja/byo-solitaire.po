@@ -11,17 +11,35 @@ msgid "Yellow"
 msgstr "イエロー"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
 msgid "Medium-light"
 msgstr "やや明るい"
 
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-dark"
 msgstr "やや暗い"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
+
+#: apps/solitaire/src/backs.rs
 msgid "Castle"
 msgstr "城"
 
+#. A pattern on the back of playing cards, not the suit
 #: apps/solitaire/src/backs.rs
 msgid "Diamonds"
 msgstr "ダイヤ"
@@ -51,6 +69,7 @@ msgctxt "menu"
 msgid "Game"
 msgstr "ゲーム"
 
+#. The verb: deal the cards for a new game
 #: apps/solitaire/src/draw.rs
 msgid "Deal"
 msgstr "配る"
@@ -71,6 +90,7 @@ msgstr "山札からめくる"
 msgid "Move All to Foundations"
 msgstr "すべてを組札へ移動"
 
+#. Shows a move that is possible in the game
 #: apps/solitaire/src/draw.rs
 msgid "Hint"
 msgstr "ヒント"
@@ -189,7 +209,11 @@ msgstr "3枚"
 msgid "Scoring"
 msgstr "得点方式"
 
+#. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "scoring"
 msgid "Standard"
 msgstr "標準"
 
@@ -224,3 +248,6 @@ msgstr "ステータスバーを表示"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "輪郭でドラッグ"
+
+#~ msgid "Standard"
+#~ msgstr "標準"

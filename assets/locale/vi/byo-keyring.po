@@ -30,6 +30,7 @@ msgstr "Nhập mật khẩu…"
 msgid "Change Vault Password…"
 msgstr "Thay đổi mật khẩu kho…"
 
+#. The verb, such as on a button
 #: apps/keyring/src/draw.rs
 msgid "Lock"
 msgstr "Khóa"
@@ -130,6 +131,7 @@ msgstr "Bạn có thể dán mật khẩu trong 30 giây."
 msgid "Changed on {time}"
 msgstr "Đã thay đổi {time}"
 
+#. A one-time code to sign in
 #: apps/keyring/src/draw.rs
 msgid "Code"
 msgstr "Mã"
@@ -143,6 +145,7 @@ msgstr "{count} giây"
 msgid "Edit Password"
 msgstr "Sửa mật khẩu"
 
+#. The button that makes a random password
 #: apps/keyring/src/draw.rs
 msgid "Generate"
 msgstr "Tạo"
@@ -175,10 +178,12 @@ msgstr "Được trang web hiển thị cùng với mã QR"
 msgid "Group"
 msgstr "Nhóm"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Secret"
 msgstr "Bí mật"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Value"
 msgstr "Giá trị"

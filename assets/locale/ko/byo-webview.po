@@ -91,11 +91,15 @@ msgstr "다른 페이지에는 영향을 주지 않습니다."
 msgid "User name"
 msgstr "사용자 이름"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "머무르기"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "나가기"
 
@@ -186,3 +190,6 @@ msgstr "선택한 텍스트가 없습니다"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "새 텍스트 복사"
+
+#~ msgid "Leave"
+#~ msgstr "나가기"

@@ -172,6 +172,7 @@ pub const FOR_GUESTS: [(&str, &str, &str); 3] = [
     (
         "play",
         tr_later!("Play videos and music here"),
+        // Translators: What a guest may do: play videos and music here
         tr_later!("Play"),
     ),
     ("print", tr_later!("Print"), tr_later!("Print")),
@@ -798,6 +799,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             parts.extend(problem(error));
             let mut right = vec![cancel()];
             if has_digits && invite.is_some() {
+                // Translators: A sentence on a button: both devices show the same numbers
                 right.push(("yes", tr!("Numbers Match"), "primary", !is_confirmed));
             }
             Look {
@@ -817,6 +819,7 @@ fn look(app: &Pages, sheet: &Sheet) -> Look {
             );
             let mut parts = vec![
                 text("dp-sheet-note", note, TEXT),
+                // Translators: A code that one enters to sign in or connect
                 field("mail-code", tr!("Code"), "482 915", false),
             ];
             parts.extend(problem(error));
@@ -1401,6 +1404,7 @@ fn look_of_code(
 ) -> Look {
     let mut parts = vec![
         text("dp-sheet-note", note, TEXT),
+        // Translators: A code that one enters to sign in or connect
         field(name, tr!("Code"), "742163-guitar-orbit", false),
     ];
     parts.extend(problem(error));
@@ -1465,6 +1469,7 @@ pub fn managers(app: &Pages) -> Vec<(String, String, &'static str)> {
             if p.is_verified {
                 tr!("Verified")
             } else {
+                // Translators: The keys of a person haven’t been compared yet
                 tr!("Not verified")
             },
         )
@@ -1578,6 +1583,7 @@ fn look_of_lost(app: &Pages, lost: &Lost) -> Look {
             "ghost",
             !lost.is_busy,
         )),
+        // Translators: The verb, such as on a button
         right: vec![cancel(), ("next", tr!("Lock"), "primary", !lost.is_busy)],
     }
 }
@@ -1673,7 +1679,7 @@ fn look_of_outcomes(task: &Task, all: &[Outcome]) -> Look {
                     ),
                     Some(Err(why)) => (&**why, "text-sm text-danger w-full"),
                     Some(Ok(said)) if said.is_empty() => {
-                        (tr!("Done"), "text-sm text-fg-muted w-full")
+                        (trc!("state", "Done"), "text-sm text-fg-muted w-full")
                     }
                     Some(Ok(said)) => (&**said, "text-xs font-mono text-fg w-full"),
                 };
@@ -2060,6 +2066,7 @@ fn joining(invite: &Invite, pair: &Pair) -> Agreement {
                 .to_owned(),
         ],
         no: tr!("Cancel"),
+        // Translators: The button to become a member of a group
         yes: tr!("Join"),
     }
 }
@@ -2142,6 +2149,7 @@ fn moving(invite: &Invite) -> Agreement {
         question,
         notes: notes.map(str::to_owned).to_vec(),
         no: tr!("Don’t Move"),
+        // Translators: The verb, such as on a button
         yes: tr!("Move"),
     }
 }
@@ -2188,6 +2196,7 @@ fn asks(title: &str, invite: &Invite, pair: &Pair) -> Look {
         };
         parts.extend([text("dp-pair-same", &same, TEXT), large()]);
         agreement.no = tr!("Numbers Don’t Match");
+        // Translators: A sentence on a button: both devices show the same numbers
         agreement.yes = tr!("Numbers Match");
     }
     let notes = agreement.notes.iter().enumerate();

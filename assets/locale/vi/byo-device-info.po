@@ -86,9 +86,16 @@ msgid "Server"
 msgstr "Máy chủ"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "Máy tính bo mạch đơn"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -100,6 +107,7 @@ msgstr "Kiểu máy"
 msgid "Processor"
 msgstr "Bộ xử lý"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -135,6 +143,7 @@ msgstr "Hệ điều hành"
 msgid "Kernel"
 msgstr "Nhân"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -167,6 +176,7 @@ msgstr "Bộ xử lý"
 msgid "Cores"
 msgstr "Nhân"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -180,15 +190,18 @@ msgstr "Tần số tối đa"
 msgid "Minimum frequency"
 msgstr "Tần số tối thiểu"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "Trình điều tiết"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "Tính năng"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -215,12 +228,16 @@ msgstr "Tệp trong bộ nhớ đệm"
 msgid "Waiting to be written"
 msgstr "Đang chờ ghi"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "Dùng chung"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "Đã cài đặt"
 
@@ -238,6 +255,7 @@ msgstr "Tốc độ"
 msgid "Part number"
 msgstr "Mã linh kiện"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -247,16 +265,18 @@ msgstr "Trình điều khiển"
 msgid "Driver version"
 msgstr "Phiên bản trình điều khiển"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "Đang dùng"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "Bộ nhớ đang dùng"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "Bus"
@@ -282,6 +302,8 @@ msgstr "{size} inch ({width} × {height} cm)"
 msgid "Native resolution"
 msgstr "Độ phân giải gốc"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -349,6 +371,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "Cầu nối"
@@ -376,6 +399,7 @@ msgstr "Địa chỉ"
 msgid "Router"
 msgstr "Bộ định tuyến"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "Tín hiệu"
@@ -414,6 +438,7 @@ msgstr "Máy chủ DNS"
 msgid "Adapter {name}"
 msgstr "Bộ điều hợp {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "Giao diện"
@@ -427,6 +452,7 @@ msgstr "Chip"
 msgid "Unknown device"
 msgstr "Thiết bị không xác định"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -436,6 +462,7 @@ msgstr "Nguồn điện"
 msgid "USB version"
 msgstr "Phiên bản USB"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "Cổng"
@@ -445,6 +472,9 @@ msgid "Card manufacturer"
 msgstr "Nhà sản xuất card"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "Liên kết"
 
@@ -465,10 +495,12 @@ msgstr "Tay cầm chơi game"
 msgid "Mouse"
 msgstr "Chuột"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "Nút"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -519,12 +551,14 @@ msgstr "Đầy"
 msgid "Battery ({name})"
 msgstr "Pin ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "Mức pin"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -543,6 +577,7 @@ msgstr "Số chu kỳ sạc"
 msgid "Voltage"
 msgstr "Điện áp"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "Công nghệ"
@@ -581,6 +616,7 @@ msgstr "Nhiệt độ"
 msgid "Kernel build"
 msgstr "Bản dựng kernel"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "Gói"
@@ -611,6 +647,7 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} byte"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "Hoạt động"
@@ -631,6 +668,13 @@ msgstr "Nhân {number}"
 msgid "Usage"
 msgstr "Mức sử dụng"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "Còn trống"
@@ -643,10 +687,12 @@ msgstr "Swap đang dùng"
 msgid "Removable, read-only"
 msgstr "Tháo lắp được, chỉ đọc"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "Tháo lắp được"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "Chỉ đọc"
@@ -688,6 +734,7 @@ msgstr "Tiết kiệm điện"
 msgid "Level {number}"
 msgstr "Cấp {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "Tần số"
@@ -705,10 +752,12 @@ msgstr "Lệnh L1"
 msgid "L1 data"
 msgstr "Dữ liệu L1"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "Mô-đun"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -722,6 +771,7 @@ msgstr "Bật, màn hình chính"
 msgid "Resolution"
 msgstr "Độ phân giải"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -745,6 +795,7 @@ msgstr "Ngoài"
 msgid "Location"
 msgstr "Vị trí"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "Kênh"
@@ -757,6 +808,7 @@ msgstr "Tín hiệu và nhiễu"
 msgid "Security"
 msgstr "Bảo mật"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "Bộ điều hợp"
@@ -781,11 +833,14 @@ msgstr "hộp {percent}"
 msgid "Output and input"
 msgstr "Đầu ra và đầu vào"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "Đầu ra"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -807,6 +862,7 @@ msgstr "Kênh đầu vào"
 msgid "Sample rate"
 msgstr "Tần số lấy mẫu"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "Khe cắm"
@@ -827,6 +883,7 @@ msgstr "Chuột hoặc bàn di chuột"
 msgid "Touch or pen"
 msgstr "Cảm ứng hoặc bút"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "Tình trạng"
@@ -968,6 +1025,11 @@ msgstr "Tỷ lệ"
 msgid "Muted"
 msgstr "Đã tắt tiếng"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Đang dùng"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "Âm lượng"
@@ -1035,9 +1097,16 @@ msgstr "Thành phần của môi trường làm việc"
 msgid "Not responding"
 msgstr "Không phản hồi"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Đang chạy"
+
+#~ msgid "Installed"
+#~ msgstr "Đã cài đặt"
+
+#~ msgid "Link"
+#~ msgstr "Liên kết"
 
 #~ msgid "Received"
 #~ msgstr "Đã nhận"

@@ -9,7 +9,7 @@ use byo_kit::order;
 use byo_kit::out::SharedOut;
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::parts::{button, row, select};
 use crate::settings::Settings;
@@ -93,6 +93,7 @@ impl Lists {
         let order = self.ids("tray", &all);
         card_in_order("tray-icons", tr!("Menu bar icons"), &order, page, |page| {
             let note = tr!("If there isn’t enough space, icons at the top are hidden first");
+            // Translators: Which icon comes after which
             row("tray-r", tr!("Order"), note, page, |page| {
                 button("tray-usual", tr!("Restore Defaults"), "default", page);
             });
@@ -106,9 +107,11 @@ impl Lists {
                 self.entry("tray", entry, of.copied(), icon, page, |id, page| {
                     let modes = text(entry, "modes").split(' ').filter_map(|mode| {
                         let label = match mode {
-                            "show" => tr!("Show"),
+                            // Translators: A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+                            "show" => trc!("state", "Show"),
                             "needed" => tr!("Only when needed"),
-                            "hide" => tr!("Hide"),
+                            // Translators: A choice for an icon in the menu bar: it is never shown
+                            "hide" => trc!("state", "Hide"),
                             _ => return None,
                         };
                         Some(format!("{mode}={label}"))

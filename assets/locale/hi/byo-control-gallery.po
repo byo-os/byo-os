@@ -30,14 +30,11 @@ msgstr "केला"
 msgid "Cherry"
 msgstr "चेरी"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "कंट्रोल गैलरी"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "जाएँ"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "चालू या बंद"
 msgid "Checkboxes"
 msgstr "चेकबॉक्स"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "मिश्रित"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "अक्षम"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "स्विच"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "यह शुरुआत में चालू होता है।"
@@ -79,6 +80,7 @@ msgstr "कई में से एक"
 msgid "Pop-up menu"
 msgstr "पॉप-अप मेन्यू"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "सेगमेंट"
@@ -103,6 +105,7 @@ msgstr "संख्याएँ"
 msgid "Slider"
 msgstr "स्लाइडर"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "स्टेपर"
@@ -151,6 +154,7 @@ msgstr "अपनी जगह जितना बड़ा"
 msgid "Bubble"
 msgstr "बबल"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "कुछ टेक्स्ट"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "ख़ाली"
 
@@ -172,6 +177,7 @@ msgstr "ख़ाली"
 msgid "Your name"
 msgstr "आपका नाम"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "इसे कोई नहीं बदल सकता"
@@ -220,10 +226,12 @@ msgstr "एक ख़तरनाक सवाल"
 msgid "Delete and Cancel"
 msgstr "डिलीट करें और रद्द करें"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "सेव करना"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "तीन बटन"
@@ -264,6 +272,7 @@ msgstr "दोपहर का खाना"
 msgid "All day"
 msgstr "पूरा दिन"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "कंट्रोल"
@@ -323,3 +332,9 @@ msgstr "पासवर्ड याद रखें"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "नया इवेंट"
+
+#~ msgid "Go"
+#~ msgstr "जाएँ"
+
+#~ msgid "Empty"
+#~ msgstr "ख़ाली"

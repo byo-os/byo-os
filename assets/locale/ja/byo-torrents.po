@@ -56,6 +56,7 @@ msgstr "一番上へ移動"
 msgid "Move to Bottom"
 msgstr "一番下へ移動"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "ピア"
@@ -115,14 +116,16 @@ msgid_plural "{number} of {count} files, {size}"
 msgstr[0] "{number} / {count}ファイル、{size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "ダウンロード済み"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "アップロード済み"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}、共有比{ratio}"
@@ -135,6 +138,7 @@ msgstr "速度"
 msgid "Down {down}, up {up}"
 msgstr "下り{down}、上り{up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "接続済み{connected}、送信中{sending}、受信中{receiving}"
@@ -147,6 +151,7 @@ msgstr "{size} / {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "はい、ピアはトラッカー経由でのみ検索されます"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "プライベート"
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr "トレントのエラー"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "ダウンロード済み"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "{count}個のピアから"
@@ -347,9 +356,13 @@ msgid "No peers available"
 msgstr "利用できるピアがありません"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "ダウンロード中"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "シード中"
@@ -358,6 +371,7 @@ msgstr "シード中"
 msgid "Completed"
 msgstr "完了済み"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "エラー"
@@ -501,3 +515,6 @@ msgstr "「{name}」はBitTorrent v2のみを使用していますが、Transmis
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "トレント{number}"
+
+#~ msgid "Downloading"
+#~ msgstr "ダウンロード中"

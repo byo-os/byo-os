@@ -72,6 +72,7 @@ msgstr "Pengukur Warna"
 msgid "Area around the pointer"
 msgstr "Area di sekitar penunjuk"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "Tahan"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} piksel"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "Apertur"
 
@@ -113,10 +117,12 @@ msgstr "Salin Warna"
 msgid "Hold two colors to compare their contrast"
 msgstr "Tahan dua warna untuk membandingkan kontrasnya"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "Teks"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "Latar Belakang"
@@ -164,3 +170,6 @@ msgstr "Hanya teks besar"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "Terlalu rendah untuk teks"
+
+#~ msgid "Aperture"
+#~ msgstr "Apertur"

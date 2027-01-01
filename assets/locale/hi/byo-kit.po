@@ -18,6 +18,7 @@ msgstr "शब्दकोश"
 msgid "Voices"
 msgstr "आवाज़ें"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "मॉडल"
@@ -223,6 +224,7 @@ msgstr "यह नाम Windows के लिए आरक्षित है"
 msgid "Names can’t contain “/”"
 msgstr "नाम में “/” नहीं हो सकता"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "सार्वजनिक"
@@ -330,6 +332,7 @@ msgstr[1] "{count} दिन बाक़ी"
 msgid "Contacts"
 msgstr "संपर्क"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "इवेंट"
@@ -358,6 +361,7 @@ msgstr "इतिहास"
 msgid "Other Devices"
 msgstr "अन्य डिवाइस"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "स्लीप में"
@@ -414,6 +418,7 @@ msgstr "फ़ोल्डर चुनें"
 msgid "Sidebar"
 msgstr "साइडबार"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "प्रूफ़रीड करें"
@@ -474,7 +479,11 @@ msgstr "सारांश बनाएँ"
 msgid "Open in Translate"
 msgstr "“अनुवादक” में खोलें"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "अनुवादक"
 
@@ -561,6 +570,9 @@ msgstr "मध्यम"
 msgctxt "size"
 msgid "Large"
 msgstr "बड़ा"
+
+#~ msgid "Translate"
+#~ msgstr "अनुवादक"
 
 #~ msgid "Speech Models"
 #~ msgstr "बोली पहचानने के मॉडल"

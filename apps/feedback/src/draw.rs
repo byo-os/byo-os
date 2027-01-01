@@ -277,6 +277,7 @@ fn foot(n: u32, form: &Form) -> Vec<Part> {
                 if form.can_reopen() {
                     let mut props = Vec::new();
                     flag_if(&mut props, "disabled", form.is_reopened);
+                    // Translators: A button that opens the app again that has crashed
                     button("reopen", tr!("Reopen"), props, page);
                 }
                 page.view(&format!("between-{n}"), "flex-1", |_| ());

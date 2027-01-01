@@ -214,7 +214,11 @@ msgstr "Het scherm kan niet worden vergrendeld"
 msgid "Passwords can’t be checked on this computer."
 msgstr "Wachtwoorden kunnen op deze computer niet worden gecontroleerd."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "Vergrendel"
 
@@ -240,6 +244,7 @@ msgstr "Onjuiste pincode"
 msgid "Too many attempts. Enter your password."
 msgstr "Te veel pogingen. Voer je wachtwoord in."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "Vergrendel scherm"
@@ -292,6 +297,7 @@ msgstr "Te veel pogingen. Probeer het later opnieuw."
 msgid "Authentication failed ({result})"
 msgstr "Authenticatie mislukt ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "Patroon"
@@ -448,6 +454,7 @@ msgstr "Je kunt het scherm nu met je beveiligingssleutel ontgrendelen."
 msgid "You can unlock the screen with your face now."
 msgstr "Je kunt het scherm nu met je gezicht ontgrendelen."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "Beveiligingssleutel"
@@ -487,3 +494,6 @@ msgstr "Gebruik maximaal 16 cijfers."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Deze pincode is te makkelijk te raden."
+
+#~ msgid "Lock"
+#~ msgstr "Vergrendel"

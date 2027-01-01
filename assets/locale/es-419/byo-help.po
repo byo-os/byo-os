@@ -14,6 +14,7 @@ msgstr "Copiar página"
 msgid "Search All Topics"
 msgstr "Buscar en todos los temas"
 
+#. Goes to the first page of the help
 #: apps/help/src/draw.rs
 msgid "Welcome"
 msgstr "Te damos la bienvenida"
@@ -22,10 +23,7 @@ msgstr "Te damos la bienvenida"
 msgid "Topics"
 msgstr "Temas"
 
-#: apps/help/src/draw.rs
-msgid "Go"
-msgstr "Ir"
-
+#. The table of contents
 #: apps/help/src/draw.rs
 msgid "Contents"
 msgstr "Contenido"
@@ -161,6 +159,9 @@ msgstr "La página no existe o está vacía"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Tardó demasiado"
+
+#~ msgid "Go"
+#~ msgstr "Ir"
 
 #~ msgid "Manual"
 #~ msgstr "Manual"

@@ -251,6 +251,7 @@ msgstr "Запускати з образу оптичного диска"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Знімки стану містять диск, але не те, що відкрито в пам’яті."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Знімки стану"
@@ -267,7 +268,11 @@ msgstr "Порт на цьому комп’ютері, потім порт у �
 msgid "Forwarded ports"
 msgstr "Переспрямовані порти"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Поширення"
 
@@ -565,6 +570,7 @@ msgstr "Неможливо відкрити"
 msgid "Shutting down…"
 msgstr "Вимкнення…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Виконується"
@@ -623,6 +629,7 @@ msgstr "Не вдалося створити машину: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "«{name}» не є образом диска."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Знімок стану"
@@ -683,6 +690,7 @@ msgstr "Типова папка для нових машин"
 msgid "Closing the window with running machines"
 msgstr "Закриття вікна із запущеними машинами"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Запитувати"
@@ -703,6 +711,7 @@ msgstr "Надсилати ⌘ машинам як"
 msgid "Command or Windows key"
 msgstr "Клавіша Command або Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -722,6 +731,9 @@ msgstr "У вас немає дозволу користуватися KVM. До
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM недоступна. Можливо, апаратну віртуалізацію вимкнено в параметрах мікропрограми цього комп’ютера."
+
+#~ msgid "Sharing"
+#~ msgstr "Поширення"
 
 #~ msgid "Image"
 #~ msgstr "Зображення"

@@ -41,11 +41,13 @@ msgstr ""
 msgid "You don’t have permission to use the engine."
 msgstr ""
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr ""
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr ""
@@ -155,6 +157,7 @@ msgctxt "container"
 msgid "Images"
 msgstr ""
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -181,6 +184,7 @@ msgstr ""
 msgid "Terminal"
 msgstr ""
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -198,10 +202,12 @@ msgstr ""
 msgid "Not supported"
 msgstr ""
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr ""
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -212,6 +218,7 @@ msgstr ""
 msgid "Run Image"
 msgstr ""
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -279,22 +286,27 @@ msgctxt "date"
 msgid "Created"
 msgstr ""
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr ""
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr ""
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr ""
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr ""
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr ""
@@ -305,6 +317,7 @@ msgctxt "container"
 msgid "Image"
 msgstr ""
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -379,11 +392,13 @@ msgstr ""
 msgid "The container isn’t running."
 msgstr ""
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr ""
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -411,11 +426,13 @@ msgstr ""
 msgid "User"
 msgstr ""
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr ""
 
 #: apps/containers/src/draw.rs
+msgctxt "date"
 msgid "Ended"
 msgstr ""
 
@@ -424,7 +441,9 @@ msgctxt "noun"
 msgid "Restart"
 msgstr ""
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+msgctxt "count"
 msgid "Restarted"
 msgstr ""
 
@@ -448,6 +467,7 @@ msgid_plural "{count} CPUs"
 msgstr[0] ""
 msgstr[1] ""
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr ""
@@ -468,6 +488,7 @@ msgstr ""
 msgid "Only on this computer"
 msgstr ""
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr ""
@@ -490,9 +511,11 @@ msgid "{source}, read-only"
 msgstr ""
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr ""
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -674,15 +697,18 @@ msgstr ""
 msgid "Couldn’t open the browser: {error}"
 msgstr ""
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr ""
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr ""
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr ""
@@ -797,6 +823,7 @@ msgstr ""
 msgid "Pull an image"
 msgstr ""
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr ""
@@ -884,6 +911,7 @@ msgstr ""
 msgid "Allow connections from other devices"
 msgstr ""
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr ""

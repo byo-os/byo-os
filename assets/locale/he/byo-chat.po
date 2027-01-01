@@ -122,6 +122,7 @@ msgstr "ההודעה נמחקה"
 msgid "Message not available"
 msgstr "ההודעה לא זמינה"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "נערכה"
@@ -212,6 +213,9 @@ msgid "Pictures and Files"
 msgstr "תמונות וקבצים"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "עדיין אין"
 
@@ -334,6 +338,7 @@ msgstr "בהמתנה למכשירים האחרים"
 msgid "Waiting for {people}"
 msgstr "בהמתנה אל {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "נשלחה"
@@ -348,6 +353,7 @@ msgstr "לא נמסרה"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "נקרא"
 
@@ -355,6 +361,7 @@ msgstr "נקרא"
 msgid "Read by {people}"
 msgstr "נקראה על ידי {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "נמסרה"
@@ -386,3 +393,9 @@ msgstr "שמירה אוטומטית של תמונות"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "עד 20 MB כל אחת"
+
+#~ msgid "None yet"
+#~ msgstr "עדיין אין"
+
+#~ msgid "Read"
+#~ msgstr "נקרא"

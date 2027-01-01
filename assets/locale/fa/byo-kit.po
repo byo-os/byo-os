@@ -18,6 +18,7 @@ msgstr "واژه‌نامه‌ها"
 msgid "Voices"
 msgstr "صداها"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "مدل‌ها"
@@ -223,6 +224,7 @@ msgstr "این نام برای Windows رزرو شده است"
 msgid "Names can’t contain “/”"
 msgstr "نام‌ها نمی‌توانند «/» داشته باشند"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "عمومی"
@@ -330,6 +332,7 @@ msgstr[1] "{count} روز باقی مانده"
 msgid "Contacts"
 msgstr "مخاطبان"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "رویدادها"
@@ -358,6 +361,7 @@ msgstr "تاریخچه"
 msgid "Other Devices"
 msgstr "دستگاه‌های دیگر"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "در خواب"
@@ -414,6 +418,7 @@ msgstr "انتخاب پوشه"
 msgid "Sidebar"
 msgstr "نوار کناری"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "ویراستاری"
@@ -474,7 +479,11 @@ msgstr "خلاصه کردن"
 msgid "Open in Translate"
 msgstr "باز کردن در ترجمه"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "ترجمه"
 
@@ -561,6 +570,9 @@ msgstr "متوسط"
 msgctxt "size"
 msgid "Large"
 msgstr "بزرگ"
+
+#~ msgid "Translate"
+#~ msgstr "ترجمه"
 
 #~ msgid "Speech Models"
 #~ msgstr "مدل‌های گفتار"

@@ -91,6 +91,7 @@ static PANGRAMS: [(&str, &str, &str); 33] = [
         "Kæmi ný öxi hér, ykist þjófum nú bæði víl og ádrepa",
     ),
     (
+        // Translators: The language of Poland
         tr_later!("Polish"),
         "Latn",
         "Pchnąć w tę łódź jeża lub ośm skrzyń fig",

@@ -38,6 +38,7 @@ msgstr "Sao chép dưới dạng đường dẫn"
 msgid "Move Item Here"
 msgstr "Di chuyển mục vào đây"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "Xếp chồng"
@@ -58,6 +59,7 @@ msgstr "Kích cỡ biểu tượng mặc định"
 msgid "Show Hidden Files"
 msgstr "Hiển thị tệp ẩn"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "Thủ công"
@@ -90,6 +92,7 @@ msgstr "Ứng dụng"
 msgid "Change Wallpaper…"
 msgstr "Thay đổi hình nền…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "Thư mục chính"

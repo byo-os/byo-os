@@ -51,6 +51,7 @@ msgstr[0] "Bulan purnama dalam {count} hari"
 msgid "No Photos"
 msgstr "Tidak Ada Foto"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Timer"

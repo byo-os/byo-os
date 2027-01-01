@@ -53,6 +53,7 @@ pub const TOOLS: [About; 16] = [
         Tool::Bucket,
         "fill",
         "sf:drop.fill fd:fill-color fd:color-fill",
+        // Translators: The verb: a tool that fills an area with a color
         tr_later!("Fill"),
     ),
     (
@@ -173,7 +174,11 @@ impl Tool {
 }
 
 /// How different colors can be that are filled as one
-pub const TOLERANCES: [(u8, &str); 2] = [(0, tr_later!("Exact")), (40, tr_later!("Similar"))];
+// Translators: Only areas of exactly the same color are filled
+pub const TOLERANCES: [(u8, &str); 2] = [
+    (0, tr_later!("Exact")),
+    (40, tr_later!("colors", "Similar")),
+];
 
 /// 28 colors as they are on the oldest color screens, dark ones above their light ones
 pub const PALETTE: [Color; 28] = [

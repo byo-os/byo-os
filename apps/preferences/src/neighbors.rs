@@ -18,6 +18,7 @@ const SIDES: [(&str, &str); 5] = [
     ("none", tr_later!("Not Next to It")),
     ("left", tr_later!("Left")),
     ("right", tr_later!("Right")),
+    // Translators: The other device is above this display
     ("top", tr_later!("Above")),
     ("bottom", tr_later!("Below")),
 ];
@@ -34,6 +35,7 @@ fn why(state: &str) -> &'static str {
     match state {
         "offline" => tr!("Not connected"),
         "far" => tr!("Not on the same network"),
+        // Translators: The state of another device, whose screen is locked
         "locked" => tr!("Locked"),
         "denied" => tr!("Doesn’t allow control"),
         "connecting" => tr!("Connecting…"),

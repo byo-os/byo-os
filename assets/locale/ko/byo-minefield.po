@@ -11,6 +11,7 @@ msgstr ""
 msgid "Beginner"
 msgstr "초급"
 
+#. How difficult a game is, between Beginner and Expert
 #: apps/minefield/src/board.rs
 #: apps/minefield/src/draw.rs
 msgid "Intermediate"
@@ -48,6 +49,9 @@ msgid "Minefield"
 msgstr "지뢰밭"
 
 #: apps/minefield/src/draw.rs
+#, fuzzy
+#| msgid "Level"
+msgctxt "game"
 msgid "Level"
 msgstr "잔량"
 
@@ -81,6 +85,7 @@ msgstr "높이"
 msgid "Width"
 msgstr "너비"
 
+#. How many mines there are in the game
 #: apps/minefield/src/draw.rs
 msgid "Mines"
 msgstr "지뢰"
@@ -121,3 +126,6 @@ msgstr "물음표"
 #: apps/minefield/src/settings.rs
 msgid "For cells you aren’t sure about"
 msgstr "확실하지 않은 칸에 사용합니다"
+
+#~ msgid "Level"
+#~ msgstr "잔량"

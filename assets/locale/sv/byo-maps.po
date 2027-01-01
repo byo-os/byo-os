@@ -70,6 +70,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "Om du godkänner det skickas även platserna för senare vägbeskrivningar till servern. Varje förfrågan innehåller hur du reser, appens namn och datorns IP-adress. Platsernas namn skickas inte."
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "Hämta vägbeskrivning"
@@ -123,6 +128,7 @@ msgstr "Mörk karta"
 msgid "Buildings"
 msgstr "Byggnader"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -153,8 +159,12 @@ msgstr "Föregående steg"
 msgid "Current Location"
 msgstr "Nuvarande plats"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "Standard"
 
@@ -164,6 +174,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "Dämpad"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -188,10 +199,12 @@ msgstr "Kartor"
 msgid "Sidebar"
 msgstr "Sidofält"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "Favorit"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "Vägbeskrivning"
@@ -209,11 +222,19 @@ msgid "Places you searched for appear here"
 msgstr "Platser som du har sökt efter visas här"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "Ta bort från favoriter"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "Från"
 
@@ -402,7 +423,11 @@ msgstr "Engelska mil"
 msgid "Move the map"
 msgstr "Flytta kartan"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "Zooma"
 
@@ -482,6 +507,7 @@ msgstr "Flygplats"
 msgid "Airfield"
 msgstr "Flygfält"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "Station"
@@ -510,10 +536,12 @@ msgstr "Slott"
 msgid "Monument"
 msgstr "Monument"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "Sevärdhet"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "Utsiktsplats"
@@ -539,6 +567,9 @@ msgid "Tram stop"
 msgstr "Spårvagnshållplats"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "Bibliotek"
 
@@ -590,6 +621,7 @@ msgstr "Restaurang"
 msgid "Café"
 msgstr "Kafé"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "Bar"
@@ -598,6 +630,7 @@ msgstr "Bar"
 msgid "Groceries"
 msgstr "Mataffär"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "Butik"
@@ -606,6 +639,7 @@ msgstr "Butik"
 msgid "Post office"
 msgstr "Postkontor"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "Bank"
@@ -614,6 +648,7 @@ msgstr "Bank"
 msgid "Gas station"
 msgstr "Bensinstation"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "Parkering"
@@ -622,18 +657,22 @@ msgstr "Parkering"
 msgid "Sports"
 msgstr "Sport"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "Bad"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "Lekplats"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "Kör"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "Cykla"
@@ -924,6 +963,18 @@ msgstr "Servern är upptagen. Försök igen senare."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Servern rapporterade ett fel ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"
+
+#~ msgid "From"
+#~ msgstr "Från"
+
+#~ msgid "Zoom"
+#~ msgstr "Zooma"
+
+#~ msgid "Library"
+#~ msgstr "Bibliotek"
 
 #~ msgid "Quiet"
 #~ msgstr "Lugn"

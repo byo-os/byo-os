@@ -43,6 +43,7 @@ msgstr "ย้ายสัญลักษณ์ขึ้น"
 msgid "Move Symbol Down"
 msgstr "ย้ายสัญลักษณ์ลง"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "ชื่อหรือสัญลักษณ์"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "ผลลัพธ์"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "เพิ่มแล้ว"
@@ -198,6 +205,7 @@ msgstr "1 ปี"
 msgid "5Y"
 msgstr "5 ปี"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "รายการที่ติดตาม"
@@ -428,6 +436,7 @@ msgstr "รับราคาคริปโตออนไลน์หรือ
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "หากคุณยินยอม ระบบจะขอราคาจากเซิร์ฟเวอร์นี้เมื่อคุณเปิดหรือใช้แอปหุ้น อย่างมากทุกสองสามนาที คำขอแต่ละครั้งมีชื่อของแอปนี้และสกุลเงินที่คุณเลือก"
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "คีย์"
@@ -472,9 +481,13 @@ msgid "Previous close"
 msgstr "ราคาปิดก่อนหน้า"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "ปริมาณซื้อขาย"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -655,6 +668,9 @@ msgstr "{label} ไม่มีราคาของสัญลักษณ์�
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} ส่งคำตอบที่อ่านไม่ได้"
+
+#~ msgid "Volume"
+#~ msgstr "ปริมาณซื้อขาย"
 
 #~ msgid "High"
 #~ msgstr "สูง"

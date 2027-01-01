@@ -88,6 +88,7 @@ msgstr[1] "Ce rapport est trop long pour GitHub. Raccourcissez-le d’environ {c
 msgid "Nothing is sent until you confirm."
 msgstr "Rien n’est envoyé avant votre confirmation."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Rouvrir"

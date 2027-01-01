@@ -212,7 +212,9 @@ msgstr ""
 msgid "Passwords can’t be checked on this computer."
 msgstr ""
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+msgctxt "noun"
 msgid "Lock"
 msgstr ""
 
@@ -238,6 +240,7 @@ msgstr ""
 msgid "Too many attempts. Enter your password."
 msgstr ""
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr ""
@@ -290,6 +293,7 @@ msgstr ""
 msgid "Authentication failed ({result})"
 msgstr ""
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr ""
@@ -446,6 +450,7 @@ msgstr ""
 msgid "You can unlock the screen with your face now."
 msgstr ""
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr ""

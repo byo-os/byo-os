@@ -50,6 +50,7 @@ msgstr "Sommige gegevens van het account konden niet worden verwijderd: {error}"
 msgid "Forwarded message"
 msgstr "Doorgestuurd bericht"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "Van"
@@ -58,6 +59,7 @@ msgstr "Van"
 msgid "Subject"
 msgstr "Onderwerp"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Aan"
@@ -196,6 +198,7 @@ msgstr "Markeer als gelezen"
 msgid "Mark as Unread"
 msgstr "Markeer als ongelezen"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Voeg vlag toe"
@@ -208,6 +211,7 @@ msgstr "Verwijder vlag"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "De vlag moet ‘seen’ of ‘flagged’ zijn."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Archiveer"
 msgid "Move to Junk"
 msgstr "Verplaats naar Spam"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Verplaats"
@@ -412,6 +417,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Archief"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "Spam"

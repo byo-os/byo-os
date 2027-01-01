@@ -164,6 +164,7 @@ msgstr "Wstecz i dalej"
 msgid "Remove Bookmark"
 msgstr "Usuń zakładkę"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "Zakładka"
@@ -192,6 +193,7 @@ msgstr "{number} z {total}"
 msgid "Pages can’t be displayed"
 msgstr "Nie można wyświetlać stron"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "Prywatne"
@@ -344,6 +346,7 @@ msgstr "Strona startowa"
 msgid "Match the desktop"
 msgstr "Dopasowane do systemu"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "Standardowe"
@@ -375,6 +378,12 @@ msgstr "Zachowuj pobrane pliki w"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "Folder pobranych rzeczy"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

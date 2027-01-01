@@ -6,6 +6,7 @@ msgstr ""
 "Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. Stands in for the name of a screen that is shown on another computer
 #: services/remote-host/src/agent.rs
 msgid "Remote"
 msgstr "À distance"
@@ -31,6 +32,7 @@ msgstr "Tout ce qui s’affiche sur cet écran sera visible sur l’autre ordina
 msgid "Allow “{name}” to control this screen?"
 msgstr "Autoriser « {name} » à contrôler cet écran ?"
 
+#. A button that lets someone see the screen, but not control it
 #: services/remote-host/src/agent.rs
 msgid "View Only"
 msgstr "Affichage seul"

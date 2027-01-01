@@ -70,9 +70,11 @@ msgid "Map of files"
 msgstr "خريطة الملفات"
 
 #: apps/disk-usage/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "العرض"
 
+#. Disks and their partitions, not loudness
 #: apps/disk-usage/src/draw.rs
 msgid "Volumes"
 msgstr "وحدات التخزين"
@@ -85,10 +87,12 @@ msgstr "لم يُعثر على وحدات تخزين"
 msgid "Folders"
 msgstr "المجلدات"
 
+#. The folder with all files of a person
 #: apps/disk-usage/src/draw.rs
 msgid "Home"
 msgstr "المجلد الرئيسي"
 
+#. A button that finds out what takes space in a folder or on a disk
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scan"
@@ -140,6 +144,9 @@ msgid "Not scanned"
 msgstr "لم يُمسح"
 
 #: apps/disk-usage/src/draw.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "file"
 msgid "Link"
 msgstr "الرابط"
 
@@ -252,3 +259,9 @@ msgstr "<{number}%"
 #: apps/disk-usage/src/words.rs
 msgid "{number}%"
 msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "العرض"
+
+#~ msgid "Link"
+#~ msgstr "الرابط"

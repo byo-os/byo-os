@@ -80,6 +80,7 @@ msgstr "このフォルダー内のすべての項目は新しいものです。
 msgid "Changes since the last commit"
 msgstr "前回のコミット以降の変更"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "変更"
@@ -141,6 +142,7 @@ msgstr "フォルダーはもうありません。"
 msgid "The file can’t be saved: {error}"
 msgstr "ファイルを保存できません：{error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "変更日"
@@ -149,15 +151,22 @@ msgstr "変更日"
 msgid "Not tracked"
 msgstr "未追跡"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "名称変更済み"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "削除済み"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "追加済み"
 
@@ -209,6 +218,7 @@ msgstr "{author}による{day}のバージョンが現在のバージョンと�
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "{author}による{day}のバージョンが現在のバージョンと置き換わります。現在のバージョンはバージョン履歴に残ります。"
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "復元しました"
@@ -216,3 +226,9 @@ msgstr "復元しました"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "「{name}」として保存しました"
+
+#~ msgid "Deleted"
+#~ msgstr "削除済み"
+
+#~ msgid "Added"
+#~ msgstr "追加済み"

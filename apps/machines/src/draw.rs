@@ -669,6 +669,7 @@ fn snapshots(app: &App, entry: &Entry, page: &mut Page) {
     let info = entry.disk.as_ref().and_then(|d| d.as_ref().ok());
     let info = info.unwrap_or(&none);
     let note = tr!("Snapshots contain the disk, but not what is open in memory.");
+    // Translators: Saved states of a virtual machine; not photos
     form::card_with_note("snapshots", tr!("Snapshots"), note, page, |page| {
         for (i, Snapshot { name, time, .. }) in info.snapshots.iter().enumerate() {
             let name = clean(name, 60);
@@ -718,7 +719,8 @@ fn network(machine: &Machine, page: &mut Page) {
 }
 
 fn sharing(app: &App, machine: &Machine, page: &mut Page) {
-    form::card("sharing", tr!("Sharing"), page, |page| {
+    // Translators: What a virtual machine shares with this computer: the clipboard and a folder
+    form::card("sharing", trc!("machine", "Sharing"), page, |page| {
         let has_agent = app.program(machine.arch).is_none_or(|p| p.has_agent);
         let note = match has_agent {
             true => tr!("Requires “spice-vdagent” in the machine"),

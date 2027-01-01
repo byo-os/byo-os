@@ -158,10 +158,12 @@ msgstr "新窗口打开于"
 msgid "Home folder"
 msgstr "个人文件夹"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Shell"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "适用于新标签页"

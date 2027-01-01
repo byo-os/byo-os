@@ -28,10 +28,12 @@ msgstr ""
 msgid "Manage Components…"
 msgstr ""
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr ""
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr ""
@@ -52,7 +54,9 @@ msgstr ""
 msgid "Other Folder…"
 msgstr ""
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+msgctxt "camera"
 msgid "Timer"
 msgstr ""
 

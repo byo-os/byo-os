@@ -75,6 +75,7 @@ msgstr "Terminar sessão…"
 msgid "Match Window Size"
 msgstr "Adaptar ao tamanho da janela"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Apenas ver"
@@ -289,10 +290,12 @@ msgstr "Quando outro computador pede este ecrã"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Só as pessoas que podem iniciar sessão neste computador através de SSH podem enviar pedidos"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Pedir"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Recusar"

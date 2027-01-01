@@ -58,6 +58,7 @@ msgstr "Posticipa di 5 minuti"
 msgid "Reminder"
 msgstr "Promemoria"
 
+#. The verb, on a button: mark a reminder as completed
 #: services/calendar/src/lib.rs
 msgid "Complete"
 msgstr "Completa"

@@ -30,7 +30,11 @@ msgstr "ไม่พบอุปกรณ์เอาต์พุตเสีย
 msgid "The audio format {other} isn’t supported."
 msgstr "ไม่รองรับรูปแบบเสียง {other}"
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "เสียงพูด"
 
@@ -42,6 +46,7 @@ msgstr "ไม่มีเสียงพูดสำหรับ{language}"
 msgid "The text can’t be read aloud"
 msgstr "อ่านข้อความออกเสียงไม่ได้"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "กำลังอ่านออกเสียง"
@@ -61,3 +66,6 @@ msgstr "หยุดอ่านออกเสียง"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "ติดตั้งเสียงพูด…"
+
+#~ msgid "Speech"
+#~ msgstr "เสียงพูด"

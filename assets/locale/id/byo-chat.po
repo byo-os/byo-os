@@ -120,6 +120,7 @@ msgstr "Pesan dihapus"
 msgid "Message not available"
 msgstr "Pesan tidak tersedia"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Diedit"
@@ -208,6 +209,9 @@ msgid "Pictures and Files"
 msgstr "Gambar dan File"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Belum ada"
 
@@ -328,6 +332,7 @@ msgstr "Menunggu perangkat lain"
 msgid "Waiting for {people}"
 msgstr "Menunggu {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Terkirim"
@@ -342,6 +347,7 @@ msgstr "Tidak tersampaikan"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Dibaca"
 
@@ -349,6 +355,7 @@ msgstr "Dibaca"
 msgid "Read by {people}"
 msgstr "Dibaca oleh {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Tersampaikan"
@@ -380,3 +387,9 @@ msgstr "Simpan gambar secara otomatis"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Masing-masing hingga 20 MB"
+
+#~ msgid "None yet"
+#~ msgstr "Belum ada"
+
+#~ msgid "Read"
+#~ msgstr "Dibaca"

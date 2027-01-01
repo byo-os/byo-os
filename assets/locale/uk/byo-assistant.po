@@ -59,6 +59,7 @@ msgstr "Помилок не знайдено"
 msgid "The answer is empty"
 msgstr "Відповідь порожня"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "Вичитати"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "Стисло переказати"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Перекладач"
 
@@ -203,3 +207,6 @@ msgstr "Надсилати текст"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "Використовувати {name} на цьому комп’ютері"
+
+#~ msgid "Translate"
+#~ msgstr "Перекладач"

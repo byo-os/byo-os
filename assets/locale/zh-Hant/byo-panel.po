@@ -80,10 +80,14 @@ msgid "Low Power"
 msgstr "低耗電"
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "平衡"
 
 #: apps/panel/src/controls.rs
+#, fuzzy
+#| msgid "Performance"
+msgctxt "power"
 msgid "Performance"
 msgstr "效能"
 
@@ -121,14 +125,17 @@ msgstr "「{app}」的選單"
 msgid "Dark Mode"
 msgstr "深色模式"
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr "靜音"
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr "旋轉"
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr "橫向"
@@ -137,10 +144,12 @@ msgstr "橫向"
 msgid "Screenshot"
 msgstr "截圖"
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr "錄製"
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -170,6 +179,9 @@ msgid "Force Quit…"
 msgstr "強制結束…"
 
 #: apps/panel/src/system.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "鎖定螢幕"
 
@@ -222,6 +234,11 @@ msgid "{app} (not responding)"
 msgstr "{app}（沒有回應）"
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr "{done}，共 {total}"
 
@@ -234,6 +251,7 @@ msgstr "{done} / {total} {unit}"
 msgid "paused"
 msgstr "已暫停"
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr "等待中"
@@ -255,6 +273,7 @@ msgstr "打開「工作管理員」"
 msgid "Now Playing"
 msgstr "播放中"
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr "工作"
@@ -263,6 +282,7 @@ msgstr "工作"
 msgid "Workspaces"
 msgstr "工作區"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr "視窗"
@@ -319,3 +339,12 @@ msgstr "新增工作區"
 #: apps/panel/src/windows.rs
 msgid "Full Screen"
 msgstr "全螢幕"
+
+#~ msgid "Balanced"
+#~ msgstr "平衡"
+
+#~ msgid "Performance"
+#~ msgstr "效能"
+
+#~ msgid "Lock Screen"
+#~ msgstr "鎖定螢幕"

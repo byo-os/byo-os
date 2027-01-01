@@ -27,6 +27,7 @@ msgstr "半角片假名"
 msgid "Full-Width Latin"
 msgstr "全角拉丁字母"
 
+#. The mode of an input method that types Latin letters
 #: services/input/src/japanese.rs
 msgid "Latin"
 msgstr "拉丁文"

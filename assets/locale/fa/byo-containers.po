@@ -43,11 +43,13 @@ msgstr "موتور در حال اجرا نیست."
 msgid "You don’t have permission to use the engine."
 msgstr "اجازهٔ استفاده از موتور را ندارید."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "متوقف شد"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "ایمیج‌ها"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "گزارش رویدادها"
 msgid "Terminal"
 msgstr "پایانه"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "در دسترس نیست"
 msgid "Not supported"
 msgstr "پشتیبانی نمی‌شود"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "موتورها"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "موتور"
 msgid "Run Image"
 msgstr "اجرای ایمیج"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "ایجاد"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "استفاده‌شده توسط"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "وضعیت"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "پردازنده"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "راه‌انداز"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "زیرشبکه"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "ایمیج"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "پیمایش به پایین"
 msgid "The container isn’t running."
 msgstr "دربردار در حال اجرا نیست."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "مگر اینکه متوقف شده باشد"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "پوشهٔ کاری"
 msgid "User"
 msgstr "کاربر"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "شروع"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "پایان‌یافته"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "راه‌اندازی دوباره"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "دفعات راه‌اندازی دوباره"
 
@@ -450,6 +473,7 @@ msgid_plural "{count} CPUs"
 msgstr[0] "{count} پردازنده"
 msgstr[1] "{count} پردازنده"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "ممتاز"
@@ -470,6 +494,7 @@ msgstr "فقط برای دربردارهای دیگر"
 msgid "Only on this computer"
 msgstr "فقط روی این رایانه"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "نقاط سوار شدن"
@@ -492,9 +517,11 @@ msgid "{source}, read-only"
 msgstr "{source}، فقط‌خواندنی"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "خالی"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -676,15 +703,18 @@ msgstr "این موتور نمی‌تواند پرونده‌های Compose را
 msgid "Couldn’t open the browser: {error}"
 msgstr "مرورگر باز نشد: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "ناسالم"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "در حال شروع"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "در حال راه‌اندازی دوباره"
@@ -799,6 +829,7 @@ msgstr "این نام معتبری برای ایمیج نیست."
 msgid "Pull an image"
 msgstr "دریافت ایمیج"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "دریافت"
@@ -886,6 +917,7 @@ msgstr "فرمان ایمیج"
 msgid "Allow connections from other devices"
 msgstr "اجازهٔ اتصال از دستگاه‌های دیگر"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "هر کدام در یک خط"
@@ -923,6 +955,15 @@ msgstr "برای شروع نشست جدید، Enter را بزنید."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "خطای ناشناخته"
+
+#~ msgid "Ended"
+#~ msgstr "پایان‌یافته"
+
+#~ msgid "Restarted"
+#~ msgstr "دفعات راه‌اندازی دوباره"
+
+#~ msgid "Empty"
+#~ msgstr "خالی"
 
 #~ msgid "Images"
 #~ msgstr "تصویرها"

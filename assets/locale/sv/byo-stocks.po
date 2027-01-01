@@ -43,6 +43,7 @@ msgstr "Flytta symbol uppåt"
 msgid "Move Symbol Down"
 msgstr "Flytta symbol nedåt"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "Namn eller symbol"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "Resultat"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "Tillagd"
@@ -198,6 +205,7 @@ msgstr "1Å"
 msgid "5Y"
 msgstr "5Å"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "Bevakningslista"
@@ -429,6 +437,7 @@ msgstr "Vill du hämta kryptokurser online?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "Om du godkänner det hämtas kurser från den här servern när du öppnar eller använder Aktier, som oftast med några minuters mellanrum. Förfrågningar innehåller appens namn och valutan som du har valt."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "Nyckel"
@@ -473,9 +482,13 @@ msgid "Previous close"
 msgstr "Föregående stängning"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "Volym"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -656,6 +669,9 @@ msgstr "{label} har inga kurser för den här symbolen."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} skickade ett svar som inte kan läsas."
+
+#~ msgid "Volume"
+#~ msgstr "Volym"
 
 #~ msgid "High"
 #~ msgstr "Hög"

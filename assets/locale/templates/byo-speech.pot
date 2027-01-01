@@ -28,7 +28,9 @@ msgstr ""
 msgid "The audio format {other} isn’t supported."
 msgstr ""
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr ""
 
@@ -40,6 +42,7 @@ msgstr ""
 msgid "The text can’t be read aloud"
 msgstr ""
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr ""

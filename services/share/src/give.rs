@@ -11,7 +11,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::types::TEXT;
 use byo_kit::uri;
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 use crate::choices::Person;
 use crate::content::{self, Content, Given, LINK};
@@ -247,7 +247,8 @@ impl Share {
         tracing::warn!("{summary}: {error}");
         self.next += 1;
         let mut props = vec![
-            val("app", tr!("Share")),
+            // Translators: The name of the service, above a message that something couldn’t be shared
+            val("app", trc!("noun", "Share")),
             val("icon", "sf:square.and.arrow.up fd:document-send"),
             val("summary", summary),
         ];

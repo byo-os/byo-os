@@ -605,6 +605,7 @@ impl Scene<'_> {
 
     fn files(&self, page: &mut Page) {
         let rows = [
+            // Translators: The folder with all files of a person
             ("sf:house fd:user-home", tr!("Home")),
             ("sf:doc fd:folder-documents", tr!("Documents")),
             ("sf:arrow.down.circle fd:folder-download", tr!("Downloads")),

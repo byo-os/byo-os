@@ -47,6 +47,7 @@ msgstr "Niveau de zoom"
 msgid "Zoom"
 msgstr "Zoomer"
 
+#. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Markup"
@@ -93,6 +94,7 @@ msgstr "Formes remplies"
 msgid "New Signature…"
 msgstr "Nouvelle signature…"
 
+#. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
 msgstr "Première page"
@@ -101,6 +103,7 @@ msgstr "Première page"
 msgid "Last"
 msgstr "Dernière page"
 
+#. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
 msgid "Viewer"
 msgstr "Visionneuse"
@@ -113,6 +116,7 @@ msgstr "Ouvrez des images ou des documents pour les afficher"
 msgid "Save a Copy"
 msgstr "Enregistrer une copie"
 
+#. The name of a copy of a file
 #: apps/viewer/src/main.rs
 msgid "{name} copy"
 msgstr "{name} copie"
@@ -210,14 +214,17 @@ msgstr "Numéro"
 msgid "Signature"
 msgstr "Signature"
 
+#. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
 msgstr "Flouter"
 
+#. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
 msgid "Pixelate"
 msgstr "Pixelliser"
 
+#. The verb: a tool that covers a part of a page with black
 #: apps/viewer/src/tools.rs
 msgid "Black Out"
 msgstr "Noircir"
@@ -244,6 +251,7 @@ msgstr "Épais"
 msgid "Very thick"
 msgstr "Très épais"
 
+#. The activity, not a picture: a group of tools
 #: apps/viewer/src/tools.rs
 msgid "Drawing"
 msgstr "Dessin"
@@ -252,6 +260,7 @@ msgstr "Dessin"
 msgid "Shapes"
 msgstr "Formes"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: apps/viewer/src/tools.rs
 msgid "Redaction"
 msgstr "Caviardage"

@@ -74,12 +74,20 @@ msgstr ""
 msgid "Camera"
 msgstr ""
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr ""
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+msgctxt "camera"
 msgid "Timer"
+msgstr ""
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
 msgstr ""
 
 #: apps/camera/src/draw.rs
@@ -110,6 +118,7 @@ msgstr ""
 msgid "No Camera Found"
 msgstr ""
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr ""
@@ -122,6 +131,7 @@ msgstr ""
 msgid "Stop Recording"
 msgstr ""
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr ""

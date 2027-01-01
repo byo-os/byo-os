@@ -27,6 +27,9 @@ msgid "Deserts"
 msgstr "Desertos"
 
 #: services/wallpapers/src/collection.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "sky"
 msgid "Space"
 msgstr "Espaço"
 
@@ -51,6 +54,8 @@ msgstr "Autor desconhecido"
 msgid "Picture of the day"
 msgstr "Imagem do dia"
 
+#. Pictures of nature
+#. Paintings of nature
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/museums.rs
 msgid "Landscapes"
@@ -79,6 +84,9 @@ msgid "Cities"
 msgstr "Cidades"
 
 #: services/wallpapers/src/commons.rs
+#, fuzzy
+#| msgid "Architecture"
+msgctxt "buildings"
 msgid "Architecture"
 msgstr "Arquitetura"
 
@@ -159,3 +167,9 @@ msgstr "Animais"
 #: services/wallpapers/src/museums.rs
 msgid "Impressionism"
 msgstr "Impressionismo"
+
+#~ msgid "Space"
+#~ msgstr "Espaço"
+
+#~ msgid "Architecture"
+#~ msgstr "Arquitetura"

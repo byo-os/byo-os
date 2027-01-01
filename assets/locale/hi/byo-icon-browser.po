@@ -30,6 +30,7 @@ msgstr "तीर"
 msgid "Communication"
 msgstr "संचार"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "संपादन"
@@ -69,6 +70,13 @@ msgstr "लोग"
 msgid "Text"
 msgstr "टेक्स्ट"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "यातायात"
@@ -93,6 +101,7 @@ msgstr "एक रंग वाले"
 msgid "Interface Elements"
 msgstr "इंटरफ़ेस के तत्व"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "चेहरे"
@@ -203,7 +212,11 @@ msgstr "कोई आइकन नहीं चुना गया"
 msgid "Common sizes"
 msgstr "आम आकार"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "उपयोग"
 
@@ -216,6 +229,9 @@ msgid "Equivalent icons"
 msgstr "समान आइकन"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "एक्सपोर्ट करें"
 
@@ -341,6 +357,12 @@ msgstr "इमेज नहीं बनाई जा सकी"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "आइकन सेवा ने इमेज नहीं दी।"
+
+#~ msgid "Usage"
+#~ msgstr "उपयोग"
+
+#~ msgid "Export"
+#~ msgstr "एक्सपोर्ट करें"
 
 #~ msgid "Health"
 #~ msgstr "हालत"

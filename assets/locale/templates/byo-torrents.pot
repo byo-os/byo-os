@@ -54,6 +54,7 @@ msgstr ""
 msgid "Move to Bottom"
 msgstr ""
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr ""
@@ -114,14 +115,16 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
 msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr ""
@@ -134,6 +137,7 @@ msgstr ""
 msgid "Down {down}, up {up}"
 msgstr ""
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr ""
@@ -146,6 +150,7 @@ msgstr ""
 msgid "Yes, peers are only found through its trackers"
 msgstr ""
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr ""
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr ""
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr ""
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] ""
@@ -350,9 +359,11 @@ msgid "No peers available"
 msgstr ""
 
 #: apps/torrents/src/model.rs
+msgctxt "state"
 msgid "Downloading"
 msgstr ""
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr ""
@@ -361,6 +372,7 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr ""

@@ -10,6 +10,7 @@ msgstr ""
 msgid "No name"
 msgstr "Без имени"
 
+#. The street with the number of the house
 #: apps/contacts/src/card.rs
 msgid "Street"
 msgstr "Улица"
@@ -26,14 +27,31 @@ msgstr "Индекс"
 msgid "City"
 msgstr "Город"
 
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr ""
+
 #: apps/contacts/src/card.rs
 msgid "Country"
 msgstr "Страна"
 
 #: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr ""
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
+msgstr ""
+
+#: apps/contacts/src/card.rs
 msgid "Website"
 msgstr "Сайт"
 
+#. What comes before a name, such as “Dr.”
 #: apps/contacts/src/card.rs
 msgid "Prefix"
 msgstr "Обращение"
@@ -52,6 +70,7 @@ msgstr "Отчество или второе имя"
 msgid "Last name"
 msgstr "Фамилия"
 
+#. What comes after a name, such as Jr. or PhD
 #: apps/contacts/src/card.rs
 msgid "Suffix"
 msgstr "Суффикс"
@@ -163,6 +182,7 @@ msgstr[0] "{count} карточка"
 msgstr[1] "{count} карточки"
 msgstr[2] "{count} карточек"
 
+#. Makes one contact out of several
 #: apps/contacts/src/draw.rs
 msgid "Merge"
 msgstr "Объединить"
@@ -187,6 +207,7 @@ msgstr[0] "{count} контакт"
 msgstr[1] "{count} контакта"
 msgstr[2] "{count} контактов"
 
+#. The phone number of a mobile phone
 #: apps/contacts/src/draw.rs
 msgid "Mobile"
 msgstr "Мобильный"
@@ -225,27 +246,41 @@ msgstr "Домашний факс"
 msgid "Work fax"
 msgstr "Рабочий факс"
 
+#. A small device for messages, and its number
 #: apps/contacts/src/draw.rs
 msgid "Pager"
 msgstr "Пейджер"
 
+#. A phone number in a car
 #: apps/contacts/src/draw.rs
 msgid "Car"
 msgstr "Автомобильный"
 
+#. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
 msgid "Call"
 msgstr "Позвонить"
 
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Mail"
+msgctxt "button"
 msgid "Mail"
 msgstr "Почта"
 
+#. Shows the address on a map
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Map"
+msgctxt "button"
 msgid "Map"
 msgstr "Карта"
 
+#. Writes a message to this person
 #: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Message"
+msgctxt "button"
 msgid "Message"
 msgstr "Сообщение"
 
@@ -263,6 +298,14 @@ msgstr "День рождения"
 #: apps/contacts/src/draw.rs
 msgid "Notes"
 msgstr "Заметки"
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+#, fuzzy
+#| msgid "Mail"
+msgctxt "button"
+msgid "Email"
+msgstr "Почта"
 
 #: apps/contacts/src/draw.rs
 msgid "New contact"
@@ -288,6 +331,7 @@ msgstr "Выбрать фото…"
 msgid "Remove Photo"
 msgstr "Убрать фото"
 
+#. What an address or number of a contact is called, such as “Home” or “Work”
 #: apps/contacts/src/draw.rs
 msgid "Label"
 msgstr "Метка"
@@ -355,3 +399,12 @@ msgstr "Адресная книга по умолчанию"
 #: apps/contacts/src/settings.rs
 msgid "For new contacts, if no address book is selected"
 msgstr "Для новых контактов, если адресная книга не выбрана"
+
+#~ msgid "Mail"
+#~ msgstr "Почта"
+
+#~ msgid "Map"
+#~ msgstr "Карта"
+
+#~ msgid "Message"
+#~ msgstr "Сообщение"

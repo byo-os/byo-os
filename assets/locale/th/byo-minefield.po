@@ -11,6 +11,7 @@ msgstr ""
 msgid "Beginner"
 msgstr "มือใหม่"
 
+#. How difficult a game is, between Beginner and Expert
 #: apps/minefield/src/board.rs
 #: apps/minefield/src/draw.rs
 msgid "Intermediate"
@@ -48,6 +49,9 @@ msgid "Minefield"
 msgstr "ทุ่งระเบิด"
 
 #: apps/minefield/src/draw.rs
+#, fuzzy
+#| msgid "Level"
+msgctxt "game"
 msgid "Level"
 msgstr "ระดับ"
 
@@ -81,6 +85,7 @@ msgstr "ความสูง"
 msgid "Width"
 msgstr "ความกว้าง"
 
+#. How many mines there are in the game
 #: apps/minefield/src/draw.rs
 msgid "Mines"
 msgstr "ทุ่นระเบิด"
@@ -121,3 +126,6 @@ msgstr "เครื่องหมายคำถาม"
 #: apps/minefield/src/settings.rs
 msgid "For cells you aren’t sure about"
 msgstr "สำหรับช่องที่คุณไม่แน่ใจ"
+
+#~ msgid "Level"
+#~ msgstr "ระดับ"

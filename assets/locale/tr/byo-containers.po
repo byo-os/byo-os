@@ -43,11 +43,13 @@ msgstr "Motor çalışmıyor."
 msgid "You don’t have permission to use the engine."
 msgstr "Motoru kullanma izniniz yok."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "Durduruldu"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "İmajlar"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "Günlükler"
 msgid "Terminal"
 msgstr "Terminal"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "Kullanılamıyor"
 msgid "Not supported"
 msgstr "Desteklenmiyor"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "Motorlar"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "Motor"
 msgid "Run Image"
 msgstr "İmajı Çalıştır"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "Oluşturulma"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Kullananlar"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "Durum"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "CPU"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "Sürücü"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Alt ağ"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "İmaj"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "En Alta Kaydır"
 msgid "The container isn’t running."
 msgstr "Konteyner çalışmıyor."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "Durdurulmadıysa"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "Çalışma klasörü"
 msgid "User"
 msgstr "Kullanıcı"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "Başlatılma"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "Sona erdi"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "Yeniden başlatma"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "Yeniden başlatılma"
 
@@ -450,6 +473,7 @@ msgid_plural "{count} CPUs"
 msgstr[0] "{count} CPU"
 msgstr[1] "{count} CPU"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "Ayrıcalıklı"
@@ -470,6 +494,7 @@ msgstr "Yalnızca diğer konteynerler için"
 msgid "Only on this computer"
 msgstr "Yalnızca bu bilgisayarda"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "Bağlama noktaları"
@@ -492,9 +517,11 @@ msgid "{source}, read-only"
 msgstr "{source}, salt okunur"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Boş"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -676,15 +703,18 @@ msgstr "Bu motor Compose dosyalarını açamaz."
 msgid "Couldn’t open the browser: {error}"
 msgstr "Tarayıcı açılamadı: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "Sağlıksız"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "Başlatılıyor"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "Yeniden başlatılıyor"
@@ -799,6 +829,7 @@ msgstr "Bu geçerli bir imaj adı değil."
 msgid "Pull an image"
 msgstr "İmaj çekin"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "Çek"
@@ -886,6 +917,7 @@ msgstr "İmajınki"
 msgid "Allow connections from other devices"
 msgstr "Diğer aygıtlardan bağlantılara izin ver"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "Her satıra bir tane"
@@ -923,6 +955,15 @@ msgstr "Yeni bir oturum başlatmak için Enter’a basın."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Bilinmeyen hata"
+
+#~ msgid "Ended"
+#~ msgstr "Sona erdi"
+
+#~ msgid "Restarted"
+#~ msgstr "Yeniden başlatılma"
+
+#~ msgid "Empty"
+#~ msgstr "Boş"
 
 #~ msgid "Images"
 #~ msgstr "Görüntüler"

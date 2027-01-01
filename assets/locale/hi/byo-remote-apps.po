@@ -120,6 +120,7 @@ msgstr "अपडेट करें…"
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr "यह वहाँ के ऐप की सूची देता है, और कनेक्शन टूटने पर उन्हें चलता रखता है।"
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr "सहायक प्रोग्राम"
@@ -235,6 +236,7 @@ msgstr "“{name}” पर कमांड चलाएँ"
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr "कमांड ऐसे ऐप का होना चाहिए जो BYO/OS के साथ काम करता है। कनेक्शन टूटने पर वह बंद हो जाता है।"
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr "चलाएँ"

@@ -46,6 +46,7 @@ msgstr "Pokaż bibliotekę"
 msgid "Export Highlights…"
 msgstr "Eksportuj wyróżnienia…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "Strony"
 msgid "Continuous Scroll"
 msgstr "Ciągłe przewijanie"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "Spis treści"
@@ -125,6 +127,11 @@ msgstr "Zakładki"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "Wyróżnienia"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "Następna sekcja"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "Usuń zakładkę"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "Kopiuj łącze"
 msgid "Show Only Unread"
 msgstr "Pokaż tylko nieprzeczytane"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "Czytnik"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Nieprzeczytane"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "Przeczytane"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "Zachowane"
@@ -378,6 +394,7 @@ msgstr "Nie wczytano obrazów z innych serwerów."
 msgid "Load Images"
 msgstr "Wczytaj obrazy"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "Zabezpieczona"
@@ -386,6 +403,7 @@ msgstr "Zabezpieczona"
 msgid "Can’t Be Read"
 msgstr "Nie można odczytać"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "Zakończono"
@@ -480,6 +498,7 @@ msgstr[2] "Zaimportować {count} kanałów?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "Ich serwery będą regularnie pytane o nowe artykuły i widzą Twój adres IP."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "Importuj"
@@ -568,6 +587,7 @@ msgstr "Codziennie"
 msgid "Manually"
 msgstr "Ręcznie"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "Odczytywanie"
@@ -576,14 +596,19 @@ msgstr "Odczytywanie"
 msgid "Line spacing"
 msgstr "Odstęp między wierszami"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "Ciasny"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "Normalny"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "Szeroki"
@@ -647,6 +672,9 @@ msgstr "Wygląd tekstu"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Otwórz książkę w Czytniku"
+
+#~ msgid "Normal"
+#~ msgstr "Normalny"
 
 #~ msgid "Highlights"
 #~ msgstr "Wyróżnienia"

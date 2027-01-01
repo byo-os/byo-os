@@ -38,8 +38,10 @@ pub enum Fill {
 
 impl Fill {
     pub const ALL: [(Self, &'static str, &'static str); 3] = [
+        // Translators: Only the edge of a shape is drawn. A noun
         (Self::Outline, "outline", tr_later!("Outline")),
         (Self::Both, "both", tr_later!("Filled with Outline")),
+        // Translators: Shapes are filled and have no outline
         (Self::Inside, "inside", tr_later!("Filled")),
     ];
 }

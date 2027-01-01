@@ -72,6 +72,7 @@ msgstr "Renk Ölçer"
 msgid "Area around the pointer"
 msgstr "İmlecin çevresindeki alan"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "Tut"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} piksel"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "Örnekleme Alanı"
 
@@ -113,10 +117,12 @@ msgstr "Rengi Kopyala"
 msgid "Hold two colors to compare their contrast"
 msgstr "Kontrastlarını karşılaştırmak için iki renk tutun"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "Metin"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "Arka plan"
@@ -164,3 +170,6 @@ msgstr "Yalnızca büyük metin"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "Metin için çok düşük"
+
+#~ msgid "Aperture"
+#~ msgstr "Örnekleme Alanı"

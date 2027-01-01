@@ -47,6 +47,7 @@ msgstr "拡大/縮小率"
 msgid "Zoom"
 msgstr "拡大/縮小"
 
+#. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Markup"
@@ -93,6 +94,7 @@ msgstr "塗りつぶした図形"
 msgid "New Signature…"
 msgstr "新規署名…"
 
+#. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
 msgstr "最初"
@@ -101,6 +103,7 @@ msgstr "最初"
 msgid "Last"
 msgstr "最後"
 
+#. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
 msgid "Viewer"
 msgstr "ビューア"
@@ -113,6 +116,7 @@ msgstr "画像やドキュメントを開くとここに表示されます"
 msgid "Save a Copy"
 msgstr "コピーを保存"
 
+#. The name of a copy of a file
 #: apps/viewer/src/main.rs
 msgid "{name} copy"
 msgstr "{name}のコピー"
@@ -210,14 +214,17 @@ msgstr "番号"
 msgid "Signature"
 msgstr "署名"
 
+#. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
 msgstr "ぼかし"
 
+#. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
 msgid "Pixelate"
 msgstr "モザイク"
 
+#. The verb: a tool that covers a part of a page with black
 #: apps/viewer/src/tools.rs
 msgid "Black Out"
 msgstr "黒塗り"
@@ -244,6 +251,7 @@ msgstr "太い"
 msgid "Very thick"
 msgstr "極太"
 
+#. The activity, not a picture: a group of tools
 #: apps/viewer/src/tools.rs
 msgid "Drawing"
 msgstr "描画"
@@ -252,6 +260,7 @@ msgstr "描画"
 msgid "Shapes"
 msgstr "図形"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: apps/viewer/src/tools.rs
 msgid "Redaction"
 msgstr "墨消し"

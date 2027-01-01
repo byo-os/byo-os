@@ -81,6 +81,7 @@ msgstr "Tous les éléments de ce dossier sont nouveaux."
 msgid "Changes since the last commit"
 msgstr "Modifications depuis le dernier commit"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Modifications"
@@ -143,6 +144,7 @@ msgstr "Le dossier n’existe plus."
 msgid "The file can’t be saved: {error}"
 msgstr "Impossible d’enregistrer le fichier : {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Modifié"
@@ -151,15 +153,22 @@ msgstr "Modifié"
 msgid "Not tracked"
 msgstr "Non suivi"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Renommé"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Supprimés"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Ajouté"
 
@@ -211,6 +220,7 @@ msgstr "La version de {author} ({day}) remplacera la version actuelle, dont les 
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "La version de {author} ({day}) remplacera la version actuelle, qui reste dans l’historique des versions."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Restauré"
@@ -218,3 +228,9 @@ msgstr "Restauré"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Enregistré sous « {name} »"
+
+#~ msgid "Deleted"
+#~ msgstr "Supprimés"
+
+#~ msgid "Added"
+#~ msgstr "Ajouté"

@@ -811,10 +811,13 @@ impl Service {
 
 fn name_of(spot: Spot) -> &'static str {
     match spot {
+        // Translators: The keyboard on the screen is as wide as the screen
         Spot::Full => tr!("Full Width"),
         Spot::Left => tr!("Left-Handed"),
         Spot::Right => tr!("Right-Handed"),
+        // Translators: The on-screen keyboard in two halves, one for each hand
         Spot::Split => tr!("Split"),
+        // Translators: The on-screen keyboard floats above everything else
         Spot::Floating => tr!("Floating"),
     }
 }

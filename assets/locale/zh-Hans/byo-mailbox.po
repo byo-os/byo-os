@@ -58,6 +58,7 @@ msgstr "撤销发送"
 msgid "The message couldn’t be sent"
 msgstr "无法发送此消息"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "添加附件"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "转发"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "已读"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "已加旗标"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "总结"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "归档"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "垃圾邮件"
 
@@ -175,6 +180,7 @@ msgstr "全屏"
 msgid "Folders"
 msgstr "文件夹"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "加旗标"
@@ -194,6 +200,10 @@ msgstr "所有收件箱"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "收件箱"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "已加旗标"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "不安全"
 msgid "Review…"
 msgstr "检查…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "已锁定"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "解锁"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "收件人：{people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "未读"
 
@@ -402,6 +422,7 @@ msgstr "项目符号列表"
 msgid "Numbered List"
 msgstr "编号列表"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "引用"
@@ -434,10 +455,12 @@ msgstr "文本样式"
 msgid "Lists"
 msgstr "列表"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "插入"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "收件人"
@@ -450,6 +473,7 @@ msgstr "抄送"
 msgid "Bcc"
 msgstr "密送"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "主题"
@@ -458,6 +482,7 @@ msgstr "主题"
 msgid "Cc, Bcc"
 msgstr "抄送、密送"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "发件人"
@@ -609,6 +634,7 @@ msgstr "10 秒"
 msgid "30 seconds"
 msgstr "30 秒"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "询问"
@@ -625,6 +651,7 @@ msgstr "适用于不主动通知新邮件的服务器"
 msgid "Notifications for new mail"
 msgstr "新邮件通知"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "正在读取"
@@ -641,6 +668,7 @@ msgstr "载入远程图像"
 msgid "Senders can tell when you read their messages"
 msgstr "发件人可以知道你何时阅读其邮件"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "撰写"
@@ -657,6 +685,7 @@ msgstr "无（仅限这台电脑）"
 msgid "Account"
 msgstr "账户"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "未更改"
@@ -757,7 +786,11 @@ msgstr "这台电脑不信任 {server} 的证书。可能有人正在截取连�
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "你之前信任的是另一份证书。除非你知道证书已更换，否则请勿继续。"
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "签名"
 
@@ -772,3 +805,12 @@ msgstr "{address} 的邮件将从这台电脑上删除，包括尚未到达服�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "同时删除已保存的密码"
+
+#~ msgid "Junk"
+#~ msgstr "垃圾邮件"
+
+#~ msgid "Unread"
+#~ msgstr "未读"
+
+#~ msgid "Signature"
+#~ msgstr "签名"

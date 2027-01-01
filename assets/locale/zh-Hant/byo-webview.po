@@ -91,11 +91,15 @@ msgstr "其他頁面不受影響。"
 msgid "User name"
 msgstr "使用者名稱"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "留下"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "離開"
 
@@ -186,3 +190,6 @@ msgstr "未選取文字"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "複製新文字"
+
+#~ msgid "Leave"
+#~ msgstr "離開"

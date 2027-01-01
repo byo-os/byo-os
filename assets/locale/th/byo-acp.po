@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "ไม่อนุญาตเลย"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "อินพุต"
 
@@ -198,7 +201,11 @@ msgstr "เอเจนต์ถึงขีดจำกัดคำขอแล
 msgid "The agent declined to continue"
 msgstr "เอเจนต์ปฏิเสธที่จะทำต่อ"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "หยุดแล้ว"
 
@@ -277,3 +284,9 @@ msgstr "โหมด"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "รูปภาพ"
+
+#~ msgid "Input"
+#~ msgstr "อินพุต"
+
+#~ msgid "Stopped"
+#~ msgstr "หยุดแล้ว"

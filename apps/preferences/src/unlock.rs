@@ -18,6 +18,7 @@ const WAYS: [(&str, &str, &str); 5] = [
     ("pin", tr_later!("PIN"), tr_later!("4 to 16 digits")),
     (
         "pattern",
+        // Translators: What someone draws with a finger to unlock the screen
         tr_later!("Pattern"),
         tr_later!("Less safe than a PIN"),
     ),

@@ -202,7 +202,9 @@ const LABELS: [(&str, &str); 202] = [
     ("appearance-app-icon-background", tr_later!("App Icon Background")),
     ("appearance-app-icon-shading", tr_later!("App Icon Shading")),
     ("widgets-live-icons", tr_later!("Live App Icons")),
+    // Translators: The small numbers at the icons of apps
     ("apps-badges", tr_later!("Badges")),
+    // Translators: The small numbers at the icons of apps
     ("apps-without-badge", tr_later!("Badges")),
     ("background-enabled", tr_later!("Background Refresh")),
     ("background-without", tr_later!("Background Refresh")),
@@ -256,6 +258,7 @@ const LABELS: [(&str, &str); 202] = [
     ("display-screens", tr_later!("Displays")),
     ("dock-position", tr_later!("Dock Position")),
     ("dock-autohide", tr_later!("Dock Hiding")),
+    // Translators: In “Undo Change of Minimizing”: where minimized windows go
     ("dock-minimize-into-app", tr_later!("Minimizing")),
     ("dock-background", tr_later!("Dock Background")),
     ("dock-style", tr_later!("Dock Style")),
@@ -285,6 +288,7 @@ const LABELS: [(&str, &str); 202] = [
     ("region-temperature", tr_later!("Temperature Unit")),
     ("region-units", tr_later!("Measurement Units")),
     ("calendar-week-starts-on", tr_later!("First Day of the Week")),
+    // Translators: Whether apps on a phone have a row of tabs at the bottom
     ("sidebars-navigation-tabs", tr_later!("Tabs")),
     ("home-pages", tr_later!("Home Screen")),
     ("home-dock-size", tr_later!("Apps in Dock")),
@@ -347,7 +351,7 @@ const LABELS: [(&str, &str); 202] = [
     ("speech-rate", tr_later!("Speaking Rate")),
     ("speech-controls", tr_later!("Speech Controls")),
     ("files-open-archives", tr_later!("Opening Archives")),
-    ("search-content", tr_later!("Search")),
+    ("search-content", tr_later!("noun", "Search")),
     ("search-devices", tr_later!("Search Your Other Devices")),
     ("search-pause", tr_later!("Pause Indexing")),
     ("screensaver-saver", tr_later!("Screen Saver")),
@@ -386,9 +390,11 @@ const LABELS: [(&str, &str); 202] = [
     ("input-shift-switches", tr_later!("Switching with Shift")),
     ("input-wide-punctuation", tr_later!("Chinese Punctuation")),
     ("input-similar-sounds", tr_later!("Fuzzy Pinyin")),
+    // Translators: In “Undo Change of Learning”: whether input methods learn from what someone chooses
     ("input-learn", tr_later!("Learning")),
     ("write-provider", tr_later!("Provider")),
-    ("write-model", tr_later!("Model")),
+    ("write-model", tr_later!("AI", "Model")),
+    // Translators: How long a language model thinks before it answers
     ("write-effort", tr_later!("Effort")),
     ("write-address", tr_later!("Address")),
     ("write-languages", tr_later!("Languages")),

@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::Object;
 use crate::draw::{Look, Part, quote};
@@ -485,8 +485,8 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         let options = text(profile, "all").split_whitespace().map(|p| {
             let label = match p {
                 "power-saver" => tr!("Low Power"),
-                "balanced" => tr!("Balanced"),
-                "performance" => tr!("Performance"),
+                "balanced" => trc!("power", "Balanced"),
+                "performance" => trc!("power", "Performance"),
                 other => other,
             };
             format!("{p}={label}")

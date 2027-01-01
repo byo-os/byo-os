@@ -58,6 +58,7 @@ msgstr "ביטול השליחה"
 msgid "The message couldn’t be sent"
 msgstr "לא ניתן היה לשלוח את ההודעה"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "צירוף"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "העברה"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "נקרא"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "מסומן בדגל"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "סיכום"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "העברה לארכיון"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "דואר זבל"
 
@@ -175,6 +180,7 @@ msgstr "מסך מלא"
 msgid "Folders"
 msgstr "תיקיות"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "סימון בדגל"
@@ -194,6 +200,10 @@ msgstr "כל תיבות הדואר הנכנס"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "דואר נכנס"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "מסומן בדגל"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "לא מאובטח"
 msgid "Review…"
 msgstr "בדיקה…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "נעול"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "ביטול הנעילה"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "אל: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "לא נקרא"
 
@@ -406,6 +426,7 @@ msgstr "רשימת תבליטים"
 msgid "Numbered List"
 msgstr "רשימה ממוספרת"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "ציטוט"
@@ -438,10 +459,12 @@ msgstr "סגנון טקסט"
 msgid "Lists"
 msgstr "רשימות"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "הוספה"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "אל"
@@ -454,6 +477,7 @@ msgstr "עותק"
 msgid "Bcc"
 msgstr "עותק מוסתר"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "נושא"
@@ -462,6 +486,7 @@ msgstr "נושא"
 msgid "Cc, Bcc"
 msgstr "עותק, עותק מוסתר"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "מאת"
@@ -627,6 +652,7 @@ msgstr "10 שניות"
 msgid "30 seconds"
 msgstr "30 שניות"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "לשאול"
@@ -643,6 +669,7 @@ msgstr "לשרתים שלא מודיעים על דואר חדש"
 msgid "Notifications for new mail"
 msgstr "עדכונים על דואר חדש"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "קריאה"
@@ -659,6 +686,7 @@ msgstr "טעינת תמונות מרוחקות"
 msgid "Senders can tell when you read their messages"
 msgstr "שולחים יכולים לדעת מתי אתם קוראים את ההודעות שלהם"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "כתיבה"
@@ -675,6 +703,7 @@ msgstr "ללא (רק במחשב הזה)"
 msgid "Account"
 msgstr "חשבון"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "ללא שינוי"
@@ -775,7 +804,11 @@ msgstr "המחשב הזה לא נותן אמון באישור של {server}. י�
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "בעבר נתתם אמון באישור אחר. אל תמשיכו, אלא אם ידוע לכם שהוא הוחלף."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "חתימה"
 
@@ -790,3 +823,12 @@ msgstr "הדואר של {address} יימחק מהמחשב הזה, כולל שי�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "מחיקה גם של הסיסמה השמורה"
+
+#~ msgid "Junk"
+#~ msgstr "דואר זבל"
+
+#~ msgid "Unread"
+#~ msgstr "לא נקרא"
+
+#~ msgid "Signature"
+#~ msgstr "חתימה"

@@ -38,6 +38,7 @@ msgstr "העתקה כנתיב"
 msgid "Move Item Here"
 msgstr "העברת הפריט לכאן"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "ערימות"
@@ -58,6 +59,7 @@ msgstr "גודל צלמיות רגיל"
 msgid "Show Hidden Files"
 msgstr "הצגת קבצים מוסתרים"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "ידני"
@@ -90,6 +92,7 @@ msgstr "יישום"
 msgid "Change Wallpaper…"
 msgstr "שינוי תמונת הרקע…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "תיקיית הבית"

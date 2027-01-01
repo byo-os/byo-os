@@ -87,6 +87,7 @@ msgstr[0] "Báo cáo này quá dài đối với GitHub. Hãy rút ngắn khoả
 msgid "Nothing is sent until you confirm."
 msgstr "Không có gì được gửi cho đến khi bạn xác nhận."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "Mở lại"

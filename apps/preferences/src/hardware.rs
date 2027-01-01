@@ -9,7 +9,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::parts::{button, card, row, row_with_icon, select, switch};
 use crate::sheet::{Ask, Sheet};
@@ -349,6 +349,7 @@ impl Hardware {
 
     fn draw_sound(&self, page: &mut Page) {
         let devices = self.all("audio-device");
+        // Translators: For sound, such as a microphone
         for (direction, title) in [("output", tr!("Output")), ("input", tr!("Input"))] {
             let Some(chosen) = self.chosen(direction) else {
                 continue;
@@ -433,7 +434,7 @@ impl Hardware {
                     row("profile-r", tr!("Power mode"), note, page, |page| {
                         let all = text(profile, "all").split_whitespace().map(|p| match p {
                             "power-saver" => (p, tr!("Low Power")),
-                            "balanced" => (p, tr!("Balanced")),
+                            "balanced" => (p, trc!("power", "Balanced")),
                             "performance" => (p, tr!("High Performance")),
                             other => (other, other),
                         });

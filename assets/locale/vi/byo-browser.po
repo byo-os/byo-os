@@ -164,6 +164,7 @@ msgstr "Quay lại và tiến"
 msgid "Remove Bookmark"
 msgstr "Gỡ bỏ dấu trang"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "Dấu trang"
@@ -192,6 +193,7 @@ msgstr "{number}/{total}"
 msgid "Pages can’t be displayed"
 msgstr "Không thể hiển thị trang"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "Riêng tư"
@@ -342,6 +344,7 @@ msgstr "Trang chủ"
 msgid "Match the desktop"
 msgstr "Theo màn hình nền"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "Tiêu chuẩn"
@@ -373,6 +376,12 @@ msgstr "Lưu tệp tải về vào"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "Thư mục Tải về"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

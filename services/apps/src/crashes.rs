@@ -170,6 +170,7 @@ impl Apps {
                 if !can_report {
                     return Ok(());
                 }
+                // Translators: A button that opens a window to report the crash
                 let report = [val("label", tr!("Report…"))];
                 em.upsert("action", &format!("{id}-report"), &report)
             })
@@ -181,6 +182,7 @@ impl Apps {
         let shown = &self.shown[app];
         let name = &shown.app.name;
         let (summary, again) = match has_shown {
+            // Translators: A button that opens the app again
             true => (tr!("“{name}” quit unexpectedly", name), tr!("Reopen")),
             false => (tr!("“{name}” couldn’t be opened", name), tr!("Try Again")),
         };

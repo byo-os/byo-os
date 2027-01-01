@@ -48,6 +48,7 @@ msgstr "ประวัติ"
 msgid "Show Files"
 msgstr "แสดงไฟล์"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "ก่อนหน้า"
@@ -131,6 +132,7 @@ msgstr "ดูไฟล์ของคุณในสภาพเดิม แ�
 msgid "Earlier versions"
 msgstr "เวอร์ชันก่อนหน้า"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "ยังไม่มี"
@@ -259,6 +261,7 @@ msgstr "ดิสก์"
 msgid "{free} of {total} available"
 msgstr "ว่าง {free} จาก {total}"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr "คิวอาร์โค้ด"
 msgid "Backup Key"
 msgstr "กุญแจข้อมูลสำรอง"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "สำหรับ"
@@ -481,6 +485,13 @@ msgstr "คอมพิวเตอร์เครื่องนี้"
 msgid "{name} ({size} available)"
 msgstr "{name} (ว่าง {size})"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "ให้พื้นที่"
@@ -670,6 +681,7 @@ msgstr "เปลี่ยนขนาดสำหรับ “{name}”"
 msgid "Size in GB"
 msgstr "ขนาดเป็น GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "เปลี่ยน"
@@ -771,6 +783,7 @@ msgstr "ใช้เครือข่ายที่อาจมีค่าใ
 msgid "Upload speed"
 msgstr "ความเร็วอัปโหลด"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "ไม่จำกัด"

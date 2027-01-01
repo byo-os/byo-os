@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "Översättning"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "Översätt"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "Byt plats på språken"
 msgid "Copy Translation"
 msgstr "Kopiera översättning"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "Favorit"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "Inställningar för skrivverktyg …"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Översätt"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "Översättningar"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "Översättning"
 msgid "Stop Speaking"
 msgstr "Sluta läsa upp"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "Läs upp"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "Alla filer"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "Grunder"
 
@@ -317,3 +333,6 @@ msgstr "Min väska har blivit stulen."
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "Ring polisen, tack."
+
+#~ msgid "Basics"
+#~ msgstr "Grunder"

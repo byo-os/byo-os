@@ -103,6 +103,7 @@ msgstr "Số lượng tối đa"
 msgid "Pinned items aren’t counted"
 msgstr "Các mục đã ghim không được tính"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/clipboard-history/src/preferences.rs
 msgid "Keep for"
 msgstr "Giữ trong"
@@ -123,6 +124,7 @@ msgstr "30 ngày"
 msgid "1 year"
 msgstr "1 năm"
 
+#. How long what was copied is kept
 #: apps/clipboard-history/src/preferences.rs
 msgid "Forever"
 msgstr "Mãi mãi"

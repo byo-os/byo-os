@@ -6,6 +6,7 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. What a loudspeaker plays, as a source of sound to record
 #: apps/mixer/src/board.rs
 msgid "Monitor"
 msgstr "Âm thanh đầu ra"
@@ -28,6 +29,7 @@ msgstr "Giảm âm lượng"
 msgid "Mixer"
 msgstr "Bộ trộn"
 
+#. Where people connect apps and devices with cables, as in an old telephone exchange
 #: apps/mixer/src/draw.rs
 #: apps/mixer/src/main.rs
 msgid "Switchboard"
@@ -74,10 +76,12 @@ msgstr "Bật tiếng"
 msgid "Volume"
 msgstr "Âm lượng"
 
+#. For sound, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Output"
 msgstr "Đầu ra"
 
+#. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
 msgstr "Nội dung nhập"
@@ -115,17 +119,32 @@ msgid "{count} stream"
 msgid_plural "{count} streams"
 msgstr[0] "{count} luồng"
 
+#. Where sound comes from: apps and microphones
 #: apps/mixer/src/draw.rs
 msgid "Sources"
 msgstr "Nguồn"
 
+#. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
 msgstr "Đích"
 
 #: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+#, fuzzy
+#| msgid "Mono"
+msgctxt "sound"
 msgid "Mono"
 msgstr "Đơn sắc"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr ""
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"
@@ -162,3 +181,6 @@ msgstr "Hiển thị mức đầu vào"
 #: apps/mixer/src/settings.rs
 msgid "Turns on the microphone while Audio Mixer is open"
 msgstr "Bật micrô trong khi Bộ trộn âm thanh đang mở"
+
+#~ msgid "Mono"
+#~ msgstr "Đơn sắc"

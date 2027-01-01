@@ -31,10 +31,12 @@ msgstr "Een onbekend programma toestaan om verbinding te maken met {to}?"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "‘{name}’ toestaan om verbinding te maken met {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Eén keer"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Tot herstarten"

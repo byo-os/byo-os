@@ -80,6 +80,7 @@ msgstr "รายการทั้งหมดในโฟลเดอร์น
 msgid "Changes since the last commit"
 msgstr "การเปลี่ยนแปลงตั้งแต่คอมมิตล่าสุด"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "การเปลี่ยนแปลง"
@@ -141,6 +142,7 @@ msgstr "ไม่มีโฟลเดอร์นี้แล้ว"
 msgid "The file can’t be saved: {error}"
 msgstr "บันทึกไฟล์ไม่ได้: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "แก้ไขเมื่อ"
@@ -149,15 +151,22 @@ msgstr "แก้ไขเมื่อ"
 msgid "Not tracked"
 msgstr "ไม่ได้ติดตาม"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "เปลี่ยนชื่อ"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "ลบแล้ว"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "เพิ่มแล้ว"
 
@@ -209,6 +218,7 @@ msgstr "เวอร์ชันของ {author} จาก {day} จะแท�
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "เวอร์ชันของ {author} จาก {day} จะแทนที่เวอร์ชันปัจจุบัน ซึ่งจะยังอยู่ในประวัติเวอร์ชัน"
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "กู้คืนแล้ว"
@@ -216,3 +226,9 @@ msgstr "กู้คืนแล้ว"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "บันทึกเป็น “{name}” แล้ว"
+
+#~ msgid "Deleted"
+#~ msgstr "ลบแล้ว"
+
+#~ msgid "Added"
+#~ msgstr "เพิ่มแล้ว"

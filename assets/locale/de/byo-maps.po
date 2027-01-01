@@ -70,6 +70,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "Wenn du zustimmst, werden auch die Orte späterer Wegbeschreibungen an diesen Server gesendet. Jede Anfrage enthält, wie du unterwegs bist, den Namen dieser App und die IP-Adresse deines Computers. Die Namen der Orte werden nicht gesendet."
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "Wegbeschreibung abrufen"
@@ -123,6 +128,7 @@ msgstr "Dunkle Karte"
 msgid "Buildings"
 msgstr "Gebäude"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -153,8 +159,12 @@ msgstr "Vorheriger Schritt"
 msgid "Current Location"
 msgstr "Aktueller Standort"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "Standard"
 
@@ -164,6 +174,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "Dezent"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -188,10 +199,12 @@ msgstr "Karten"
 msgid "Sidebar"
 msgstr "Seitenleiste"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "Favorit"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "Wegbeschreibung"
@@ -209,11 +222,19 @@ msgid "Places you searched for appear here"
 msgstr "Hier erscheinen Orte, nach denen du gesucht hast"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "Aus Favoriten entfernen"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "Von"
 
@@ -402,7 +423,11 @@ msgstr "Meilen"
 msgid "Move the map"
 msgstr "Karte bewegen"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "Zoomen"
 
@@ -482,6 +507,7 @@ msgstr "Flughafen"
 msgid "Airfield"
 msgstr "Flugplatz"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "Bahnhof"
@@ -510,10 +536,12 @@ msgstr "Burg oder Schloss"
 msgid "Monument"
 msgstr "Denkmal"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "Sehenswürdigkeit"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "Aussichtspunkt"
@@ -539,6 +567,9 @@ msgid "Tram stop"
 msgstr "Straßenbahnhaltestelle"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "Bibliothek"
 
@@ -590,6 +621,7 @@ msgstr "Restaurant"
 msgid "Café"
 msgstr "Café"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "Bar"
@@ -598,6 +630,7 @@ msgstr "Bar"
 msgid "Groceries"
 msgstr "Lebensmittel"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "Geschäft"
@@ -606,6 +639,7 @@ msgstr "Geschäft"
 msgid "Post office"
 msgstr "Post"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "Bank"
@@ -614,6 +648,7 @@ msgstr "Bank"
 msgid "Gas station"
 msgstr "Tankstelle"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "Parkplatz"
@@ -622,18 +657,22 @@ msgstr "Parkplatz"
 msgid "Sports"
 msgstr "Sport"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "Schwimmen"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "Spielplatz"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "Auto"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "Fahrrad"
@@ -924,6 +963,18 @@ msgstr "Der Server ist ausgelastet. Versuche es später erneut."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Der Server hat einen Fehler gemeldet ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Standard"
+
+#~ msgid "From"
+#~ msgstr "Von"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoomen"
+
+#~ msgid "Library"
+#~ msgstr "Bibliothek"
 
 #~ msgid "Quiet"
 #~ msgstr "Dezent"

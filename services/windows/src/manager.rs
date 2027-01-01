@@ -396,6 +396,7 @@ impl Daemon {
         let mut all = vec![("fullscreen", tr!("Full Screen"), is(Mode::Fullscreen))];
         if window.resizable {
             if !at_button || window.size_button() != Zoom::Fill {
+                // Translators: The state of a window, with a check mark
                 all.push(("maximize", tr!("Maximized"), is(Mode::Maximized)));
             }
             all.push(line);

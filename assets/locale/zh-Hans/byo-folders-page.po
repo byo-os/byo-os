@@ -78,6 +78,7 @@ msgstr[0] "已接收 {count} 个文件"
 msgid "Copy Link"
 msgstr "复制链接"
 
+#. Ends a link that others can use to get or send files
 #: services/folders/page/src/draw.rs
 msgid "Stop…"
 msgstr "停止…"
@@ -143,9 +144,15 @@ msgid "Everyone you’re connected with has this folder already."
 msgstr "与你连接的所有人都已拥有此文件夹。"
 
 #: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr ""
+
+#: services/folders/page/src/draw.rs
 msgid "Not shared yet"
 msgstr "尚未共享"
 
+#. A label for the people and devices that a folder is shared with
 #: services/folders/page/src/draw.rs
 msgid "With"
 msgstr "共享对象"

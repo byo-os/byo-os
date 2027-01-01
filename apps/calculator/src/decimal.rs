@@ -37,6 +37,7 @@ impl Error {
             Self::Unreadable => tr!("Invalid expression"),
             Self::DivisionByZero => tr!("Can’t divide by zero"),
             Self::NotReal => tr!("Not a real number"),
+            // Translators: The result of a calculation such as 0 ÷ 0
             Self::Undefined => tr!("Undefined"),
             Self::Overflow => tr!("Too large"),
             Self::NotWhole => tr!("Whole numbers from 0 only"),

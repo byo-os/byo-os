@@ -10,6 +10,7 @@ msgstr ""
 msgid "Add to Favorites"
 msgstr "Add to Favourites"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "Favourite"
@@ -38,6 +39,7 @@ msgstr "Cinema"
 msgid "Gas station"
 msgstr "Petrol station"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "Car park"

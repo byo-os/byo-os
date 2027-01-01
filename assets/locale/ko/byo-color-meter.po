@@ -72,6 +72,7 @@ msgstr "색상 측정기"
 msgid "Area around the pointer"
 msgstr "포인터 주변 영역"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "고정"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side}픽셀"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "측정 영역"
 
@@ -113,10 +117,12 @@ msgstr "색상 복사"
 msgid "Hold two colors to compare their contrast"
 msgstr "대비를 비교하려면 색상 두 개를 고정하세요"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "텍스트"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "배경"
@@ -164,3 +170,6 @@ msgstr "큰 텍스트에만 적합"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "텍스트에 대비가 너무 낮음"
+
+#~ msgid "Aperture"
+#~ msgstr "측정 영역"

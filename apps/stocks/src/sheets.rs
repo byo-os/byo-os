@@ -121,6 +121,7 @@ fn draw_key(page: &mut Page, has_one: bool, note: &str) {
     let content = |page: &mut Page| {
         page.text("ask-text", tr_now!(KEY_TEXT), "text-sm text-fg w-full");
         let field = [
+            // Translators: Something like a password for a server
             val("placeholder", tr!("Key")),
             val("aria-label", tr!("Alpha Vantage key")),
             val("purpose", "password"),

@@ -87,6 +87,7 @@ msgstr[0] "このレポートはGitHubには長すぎます。{count}文字ほ�
 msgid "Nothing is sent until you confirm."
 msgstr "確認するまで何も送信されません。"
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "もう一度開く"

@@ -327,6 +327,7 @@ impl<'a> Tree<'a> {
                     let number = self.domains.get(domain).map_or(0, |d| d.entries.len());
                     let about = known::about(domain).map(str::to_owned);
                     let text = about.unwrap_or_else(|| keys(number));
+                    // Translators: All settings of one app, not an internet domain
                     (tr!("Domain"), text, has_own(domain))
                 }
             };

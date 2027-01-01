@@ -58,6 +58,7 @@ msgstr "Adiar 5 minutos"
 msgid "Reminder"
 msgstr "Lembrete"
 
+#. The verb, on a button: mark a reminder as completed
 #: services/calendar/src/lib.rs
 msgid "Complete"
 msgstr "Concluir"

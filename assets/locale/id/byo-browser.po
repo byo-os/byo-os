@@ -164,6 +164,7 @@ msgstr "Mundur dan Maju"
 msgid "Remove Bookmark"
 msgstr "Hapus Markah"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "Markah"
@@ -192,6 +193,7 @@ msgstr "{number} dari {total}"
 msgid "Pages can’t be displayed"
 msgstr "Halaman tidak dapat ditampilkan"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "Pribadi"
@@ -342,6 +344,7 @@ msgstr "Halaman utama"
 msgid "Match the desktop"
 msgstr "Cocokkan dengan desktop"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "Standar"
@@ -373,6 +376,12 @@ msgstr "Simpan unduhan ke"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "Folder Unduhan"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

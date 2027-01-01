@@ -48,6 +48,7 @@ msgstr "Verlauf"
 msgid "Show Files"
 msgstr "Dateien anzeigen"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Früher"
@@ -131,6 +132,7 @@ msgstr "Sieh deine Dateien, wie sie waren, und stelle sie wieder her."
 msgid "Earlier versions"
 msgstr "Frühere Versionen"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Noch keins"
@@ -259,6 +261,7 @@ msgstr "Festplatten"
 msgid "{free} of {total} available"
 msgstr "{free} von {total} verfügbar"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -467,6 +470,7 @@ msgstr "QR-Code"
 msgid "Backup Key"
 msgstr "Backup-Schlüssel"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "Für"
@@ -483,6 +487,13 @@ msgstr "Dieser Computer"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} verfügbar)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Anbieten"
@@ -676,6 +687,7 @@ msgstr "Größe für „{name}“ ändern"
 msgid "Size in GB"
 msgstr "Größe in GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Ändern"
@@ -778,6 +790,7 @@ msgstr "Netzwerke verwenden, die etwas kosten können"
 msgid "Upload speed"
 msgstr "Geschwindigkeit beim Hochladen"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Unbegrenzt"

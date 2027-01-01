@@ -18,6 +18,7 @@ msgstr "Kamus"
 msgid "Voices"
 msgstr "Suara"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "Model"
@@ -222,6 +223,7 @@ msgstr "Nama ini dicadangkan oleh Windows"
 msgid "Names can’t contain “/”"
 msgstr "Nama tidak boleh berisi “/”"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "Publik"
@@ -318,6 +320,7 @@ msgstr[0] "{count} hari lagi"
 msgid "Contacts"
 msgstr "Kontak"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "Acara"
@@ -346,6 +349,7 @@ msgstr "Riwayat"
 msgid "Other Devices"
 msgstr "Perangkat Lain"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "Tidur"
@@ -402,6 +406,7 @@ msgstr "Pilih Folder"
 msgid "Sidebar"
 msgstr "Bar Samping"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "Periksa Tulisan"
@@ -462,7 +467,11 @@ msgstr "Ringkas"
 msgid "Open in Translate"
 msgstr "Buka di Terjemahkan"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Terjemahkan"
 
@@ -549,6 +558,9 @@ msgstr "Sedang"
 msgctxt "size"
 msgid "Large"
 msgstr "Besar"
+
+#~ msgid "Translate"
+#~ msgstr "Terjemahkan"
 
 #~ msgid "Speech Models"
 #~ msgstr "Model Ucapan"

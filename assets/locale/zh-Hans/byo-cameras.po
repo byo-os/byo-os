@@ -6,14 +6,17 @@ msgstr ""
 "Language: zh_Hans\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. An effect that makes the colors stronger
 #: libs/cameras/src/effects.rs
 msgid "Vivid"
 msgstr "鲜艳"
 
+#. An effect that makes the picture more yellow
 #: libs/cameras/src/effects.rs
 msgid "Warm"
 msgstr "暖色"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: libs/cameras/src/effects.rs
 msgid "Cool"
 msgstr "冷色"

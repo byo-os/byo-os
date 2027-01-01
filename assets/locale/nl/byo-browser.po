@@ -164,6 +164,7 @@ msgstr "Terug en vooruit"
 msgid "Remove Bookmark"
 msgstr "Verwijder bladwijzer"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "Bladwijzer"
@@ -192,6 +193,7 @@ msgstr "{number} van {total}"
 msgid "Pages can’t be displayed"
 msgstr "Pagina’s kunnen niet worden weergegeven"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "Privé"
@@ -343,6 +345,7 @@ msgstr "Startpagina"
 msgid "Match the desktop"
 msgstr "Zoals het bureaublad"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "Standaard"
@@ -374,6 +377,12 @@ msgstr "Bewaar downloads in"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "Map Downloads"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

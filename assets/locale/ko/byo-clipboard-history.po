@@ -103,6 +103,7 @@ msgstr "최대 개수"
 msgid "Pinned items aren’t counted"
 msgstr "고정된 항목은 개수에 포함되지 않습니다"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/clipboard-history/src/preferences.rs
 msgid "Keep for"
 msgstr "보관 기간"
@@ -123,6 +124,7 @@ msgstr "30일"
 msgid "1 year"
 msgstr "1년"
 
+#. How long what was copied is kept
 #: apps/clipboard-history/src/preferences.rs
 msgid "Forever"
 msgstr "영구히"

@@ -28,6 +28,7 @@ msgstr "앱"
 msgid "Processes"
 msgstr "프로세스"
 
+#. A page with charts of how busy the computer is
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -40,6 +41,7 @@ msgstr "성능"
 msgid "Energy"
 msgstr "에너지"
 
+#. What takes the computer a while, such as copying files
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/main.rs
 #: apps/task-manager/src/settings.rs
@@ -70,11 +72,13 @@ msgstr "CPU"
 msgid "User"
 msgstr "사용자"
 
+#. Electrical power, such as in watts
 #: apps/task-manager/src/draw.rs
 #: apps/task-manager/src/perf.rs
 msgid "Power"
 msgstr "전원"
 
+#. Column with the average energy use of a program
 #: apps/task-manager/src/draw.rs
 msgid "Average"
 msgstr "평균"
@@ -97,6 +101,7 @@ msgid "Pages"
 msgstr "페이지"
 
 #: apps/task-manager/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "보기"
 
@@ -168,6 +173,7 @@ msgstr "프로세스 ID"
 msgid "Parent process"
 msgstr "상위 프로세스"
 
+#. A label for when the process was started
 #: apps/task-manager/src/draw.rs
 msgid "Started"
 msgstr "시작됨"
@@ -184,6 +190,7 @@ msgstr "디스크에서 읽음"
 msgid "Written to disk"
 msgstr "디스크에 씀"
 
+#. A noun: the file of the program
 #: apps/task-manager/src/draw.rs
 msgid "Executable"
 msgstr "실행 가능"
@@ -204,6 +211,7 @@ msgstr "{size} KB"
 msgid "{size} MB"
 msgstr "{size} MB"
 
+#. Places for processors on the board of the computer, not network connections
 #: apps/task-manager/src/machine.rs
 msgid "Sockets"
 msgstr "소켓"
@@ -228,6 +236,7 @@ msgstr "성능 코어"
 msgid "Efficiency cores"
 msgstr "효율 코어"
 
+#. {name} is a kind of core of the processor, such as Performance or Efficiency
 #: apps/task-manager/src/machine.rs
 msgid "{name} cores"
 msgstr "{name} 코어"
@@ -244,10 +253,12 @@ msgstr "L2 캐시"
 msgid "L3 cache"
 msgstr "L3 캐시"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Cached"
 msgstr "캐시됨"
 
+#. An amount of memory
 #: apps/task-manager/src/machine.rs
 msgid "Committed"
 msgstr "커밋됨"
@@ -302,6 +313,7 @@ msgstr "사용률"
 msgid "Speed"
 msgstr "속도"
 
+#. Parts of processes that run at the same time
 #: apps/task-manager/src/perf.rs
 msgid "Threads"
 msgstr "스레드"
@@ -318,10 +330,15 @@ msgstr "사용률(%)"
 msgid "Utilization per core (%)"
 msgstr "코어별 사용률(%)"
 
+#. How much memory is used
 #: apps/task-manager/src/perf.rs
+#, fuzzy
+#| msgid "In use"
+msgctxt "memory"
 msgid "In use"
 msgstr "사용 중"
 
+#. Space on a disk that is used when memory is full
 #: apps/task-manager/src/perf.rs
 msgid "Swap"
 msgstr "스왑"
@@ -364,6 +381,7 @@ msgstr "시동 후 쓴 양"
 msgid "Received (solid), sent (dashed)"
 msgstr "수신(실선), 송신(점선)"
 
+#. A network interface, such as eth0
 #: apps/task-manager/src/perf.rs
 msgid "Interface"
 msgstr "인터페이스"
@@ -398,6 +416,7 @@ msgstr "송신"
 msgid "Charge (%)"
 msgstr "충전량(%)"
 
+#. A noun: how full the battery is
 #: apps/task-manager/src/perf.rs
 msgid "Charge"
 msgstr "충전량"
@@ -407,9 +426,16 @@ msgid "Charging power"
 msgstr "충전 전력"
 
 #: apps/task-manager/src/perf.rs
+msgctxt "battery"
+msgid "Power"
+msgstr ""
+
+#. One chart for all cores of the processor together
+#: apps/task-manager/src/perf.rs
 msgid "Overall"
 msgstr "전체"
 
+#. One chart for all cores of the processor together
 #: apps/task-manager/src/perf.rs
 msgid "Each core"
 msgstr "각 코어"
@@ -463,6 +489,7 @@ msgstr "전체 전력을 확인할 수 없습니다. 이 컴퓨터에서는 관�
 msgid "Total power isn’t available. This computer doesn’t report it right now."
 msgstr "전체 전력을 확인할 수 없습니다. 현재 이 컴퓨터에서 보고하지 않습니다."
 
+#. The model of a computer or a part, such as a product name
 #: apps/task-manager/src/power.rs
 msgid "Model"
 msgstr "모델"
@@ -475,6 +502,7 @@ msgstr "전압"
 msgid "{number} V"
 msgstr "{number} V"
 
+#. How worn a battery is
 #: apps/task-manager/src/power.rs
 msgid "Health"
 msgstr "성능 상태"
@@ -519,6 +547,7 @@ msgstr "{state}, {time} 남음"
 msgid "Available"
 msgstr "사용 가능"
 
+#. How much memory nothing uses
 #: apps/task-manager/src/sampler.rs
 msgid "Free"
 msgstr "여유"
@@ -539,7 +568,11 @@ msgstr "5초마다"
 msgid "Every 10 seconds"
 msgstr "10초마다"
 
+#. Which page is shown when the app starts
 #: apps/task-manager/src/settings.rs
+#, fuzzy
+#| msgid "Open with"
+msgctxt "page"
 msgid "Open with"
 msgstr "다음으로 열기"
 
@@ -552,6 +585,9 @@ msgid "Ask before quitting apps and processes"
 msgstr "앱과 프로세스를 종료하기 전에 묻기"
 
 #: apps/task-manager/src/table.rs
+#, fuzzy
+#| msgid "Background"
+msgctxt "processes"
 msgid "Background"
 msgstr "배경"
 
@@ -563,6 +599,7 @@ msgstr "{number} {unit}/초"
 msgid "{done} of {total}"
 msgstr "{total} 중 {done}"
 
+#. The state of a task
 #: apps/task-manager/src/tasks.rs
 msgid "Waiting"
 msgstr "대기 중"
@@ -570,6 +607,11 @@ msgstr "대기 중"
 #: apps/task-manager/src/tasks.rs
 msgid "Failed"
 msgstr "실패"
+
+#: apps/task-manager/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
 
 #: apps/task-manager/src/tasks.rs
 msgid "Cancelled"
@@ -586,6 +628,12 @@ msgstr "작업 없음"
 #: apps/task-manager/src/tasks.rs
 msgid "Downloads, copies and other long tasks appear here while they’re running."
 msgstr "다운로드, 복사 및 기타 오래 걸리는 작업이 실행되는 동안 여기에 표시됩니다."
+
+#. A heading above tasks that have ended lately
+#: apps/task-manager/src/tasks.rs
+msgctxt "tasks"
+msgid "Recent"
+msgstr ""
 
 #. {state} is such as “Done” or “Failed”
 #: apps/task-manager/src/tasks.rs
@@ -611,6 +659,18 @@ msgstr "{hours}시간 {minutes}분"
 #: apps/task-manager/src/words.rs
 msgid "{days} d {hours} h"
 msgstr "{days}일 {hours}시간"
+
+#~ msgid "View"
+#~ msgstr "보기"
+
+#~ msgid "In use"
+#~ msgstr "사용 중"
+
+#~ msgid "Open with"
+#~ msgstr "다음으로 열기"
+
+#~ msgid "Background"
+#~ msgstr "배경"
 
 #~ msgid "Read"
 #~ msgstr "읽음"

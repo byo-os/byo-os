@@ -18,6 +18,7 @@ msgstr "Adlarda satır sonu bulunamaz"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "Adlar yalnızca a–z, 0–9, -, _ ve . içerebilir"
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "Metin…"
@@ -38,6 +39,7 @@ msgstr "Tarih…"
 msgid "List…"
 msgstr "Liste…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "Tablo…"
@@ -95,6 +97,7 @@ msgstr "Örnek: appearance.accent"
 msgid "Undo and Redo"
 msgstr "Geri Al ve Yinele"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -126,6 +129,7 @@ msgstr "Değiştirilen ayar yok"
 msgid "No keys"
 msgstr "Anahtar yok"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "Veriler"
@@ -304,6 +308,7 @@ msgstr "Klavye kısayolları"
 msgid "Menu with all apps"
 msgstr "Tüm uygulamaların bulunduğu menü"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "Kilit ekranı"
@@ -356,6 +361,7 @@ msgstr "Fotoğraflar"
 msgid "Videos and music"
 msgstr "Videolar ve müzik"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "Okuyucu"
@@ -380,6 +386,7 @@ msgstr "Ekran koruyucu ve uyku"
 msgid "File search"
 msgstr "Dosya arama"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "Paylaşım"
@@ -2280,10 +2287,12 @@ msgstr "Ayarları İçe Aktar"
 msgid "The settings couldn’t be exported"
 msgstr "Ayarlar dışa aktarılamadı"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "İçe Aktar"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2412,6 +2421,7 @@ msgstr[1] "{count} etki alanı"
 msgid "Text"
 msgstr "Metin"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "Sayı"
@@ -2420,6 +2430,7 @@ msgstr "Sayı"
 msgid "Boolean"
 msgstr "Mantıksal Değer"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "Tablo"

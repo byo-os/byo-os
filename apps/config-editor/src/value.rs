@@ -16,10 +16,12 @@ pub enum Kind {
 /// Their names in the interface
 pub static KINDS: [(Kind, &str, &str); 6] = [
     (Kind::Text, "text", tr_later!("Text")),
+    // Translators: A kind of value
     (Kind::Number, "number", tr_later!("Number")),
     (Kind::Switch, "switch", tr_later!("Boolean")),
     (Kind::Date, "date", tr_later!("Date")),
     (Kind::List, "list", tr_later!("List")),
+    // Translators: A kind of value in a file: names with values
     (Kind::Table, "table", tr_later!("Table")),
 ];
 

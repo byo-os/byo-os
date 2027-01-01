@@ -230,6 +230,7 @@ fn called(maker: &str, product: &str) -> String {
     let product = product.split(" OTP").next().unwrap_or(product);
     let product = product.split(" FIDO+").next().unwrap_or(product).trim();
     let name = match (maker, product) {
+        // Translators: A small device to log in with, such as a YubiKey
         ("", "") => tr!("Security key").to_owned(),
         ("", name) | (name, "") => name.to_owned(),
         (maker, product) => {

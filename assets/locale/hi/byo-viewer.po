@@ -47,6 +47,7 @@ msgstr "ज़ूम का स्तर"
 msgid "Zoom"
 msgstr "ज़ूम करें"
 
+#. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Markup"
@@ -93,6 +94,7 @@ msgstr "भरी हुई आकृतियाँ"
 msgid "New Signature…"
 msgstr "नया हस्ताक्षर…"
 
+#. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
 msgstr "पहला"
@@ -101,6 +103,7 @@ msgstr "पहला"
 msgid "Last"
 msgstr "आख़िरी"
 
+#. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
 msgid "Viewer"
 msgstr "व्यूअर"
@@ -113,6 +116,7 @@ msgstr "तस्वीरें या दस्तावेज़ देखन
 msgid "Save a Copy"
 msgstr "कॉपी सेव करें"
 
+#. The name of a copy of a file
 #: apps/viewer/src/main.rs
 msgid "{name} copy"
 msgstr "{name} की कॉपी"
@@ -210,14 +214,17 @@ msgstr "नंबर"
 msgid "Signature"
 msgstr "हस्ताक्षर"
 
+#. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
 msgstr "धुँधला करें"
 
+#. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
 msgid "Pixelate"
 msgstr "पिक्सलेट करें"
 
+#. The verb: a tool that covers a part of a page with black
 #: apps/viewer/src/tools.rs
 msgid "Black Out"
 msgstr "काला करें"
@@ -244,6 +251,7 @@ msgstr "मोटी"
 msgid "Very thick"
 msgstr "बहुत मोटी"
 
+#. The activity, not a picture: a group of tools
 #: apps/viewer/src/tools.rs
 msgid "Drawing"
 msgstr "ड्रॉइंग"
@@ -252,6 +260,7 @@ msgstr "ड्रॉइंग"
 msgid "Shapes"
 msgstr "आकृतियाँ"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: apps/viewer/src/tools.rs
 msgid "Redaction"
 msgstr "जानकारी छिपाना"

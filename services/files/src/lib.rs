@@ -803,6 +803,7 @@ impl Files {
         }
         if let Some((text, _)) = view.search() {
             name = match text.trim() {
+                // Translators: {name} is the folder in which one searches
                 "" => tr!("Search “{name}”", name),
                 // Translators: what was searched for, and the name of the folder
                 text => tr!("“{text}” in {name}", text = shorten(text, 40), name),

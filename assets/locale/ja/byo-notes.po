@@ -23,6 +23,13 @@ msgstr "テキストとして書き出す…"
 msgid "Undo Delete"
 msgstr "削除を取り消す"
 
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr ""
+
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Heading"
@@ -32,6 +39,7 @@ msgstr "見出し"
 msgid "Subheading"
 msgstr "小見出し"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
@@ -70,6 +78,9 @@ msgid "Strikethrough"
 msgstr "取り消し線"
 
 #: apps/notes/src/draw.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "コード"
 
@@ -82,6 +93,7 @@ msgctxt "menu"
 msgid "Note"
 msgstr "メモ"
 
+#. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
 msgstr "固定済み"
@@ -137,6 +149,7 @@ msgstr "リスト"
 msgid "Add Link"
 msgstr "リンクを追加"
 
+#. The list of deleted notes
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 msgid "Recently Deleted"
@@ -328,3 +341,6 @@ msgstr "メモなし"
 msgid "{count} note"
 msgid_plural "{count} notes"
 msgstr[0] "{count}件のメモ"
+
+#~ msgid "Code"
+#~ msgstr "コード"

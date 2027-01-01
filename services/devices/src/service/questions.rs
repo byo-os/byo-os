@@ -507,6 +507,7 @@ impl Service {
                 // With numbers, the yes is about them.
                 let (yes, no) = match digits.is_empty() {
                     true => (button, tr!("Don’t Allow")),
+                    // Translators: A sentence on a button: both devices show the same numbers
                     false => (tr!("Numbers Match"), tr!("Numbers Don’t Match")),
                 };
                 Alert::new(&title)
@@ -533,6 +534,7 @@ impl Service {
                 );
                 Alert::new(&tr!("Help “{name}”?", name))
                     .text(&note(text))
+                    // Translators: The verb: the button that helps a person by seeing their screen
                     .button("yes", tr!("Help"))
                     .button("cancel", tr!("Not Now"))
             }
@@ -682,6 +684,7 @@ impl Service {
                 tr!(
                     "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
                 ),
+                // Translators: The verb, such as on a button
                 tr!("Lock"),
             ),
             "lost" if get(props, "do") == Some("found") => (

@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/licenses/src/catalog.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Código"
 
@@ -192,6 +195,7 @@ msgstr "Titulares de derechos con más paquetes"
 msgid "< {percent}"
 msgstr "< {percent}"
 
+#. Title of the window with information about an app
 #: apps/licenses/src/draw.rs
 msgid "About"
 msgstr "Acerca de"
@@ -257,6 +261,7 @@ msgstr "Se usa en"
 msgid "Public domain"
 msgstr "Dominio público"
 
+#. A kind of software licenses that allow almost everything
 #: apps/licenses/src/spdx.rs
 msgid "Permissive"
 msgstr "Permisiva"
@@ -288,3 +293,6 @@ msgstr "Las obras que la incluyan deben seguir siendo de código abierto"
 #: apps/licenses/src/spdx.rs
 msgid "Unknown or custom terms"
 msgstr "Condiciones desconocidas o propias"
+
+#~ msgid "Code"
+#~ msgstr "Código"

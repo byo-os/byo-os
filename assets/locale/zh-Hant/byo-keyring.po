@@ -30,6 +30,7 @@ msgstr "匯入密碼…"
 msgid "Change Vault Password…"
 msgstr "更改密碼庫的密碼…"
 
+#. The verb, such as on a button
 #: apps/keyring/src/draw.rs
 msgid "Lock"
 msgstr "鎖定"
@@ -130,6 +131,7 @@ msgstr "你可以在 30 秒內貼上。"
 msgid "Changed on {time}"
 msgstr "更改於 {time}"
 
+#. A one-time code to sign in
 #: apps/keyring/src/draw.rs
 msgid "Code"
 msgstr "代碼"
@@ -143,6 +145,7 @@ msgstr "{count} 秒"
 msgid "Edit Password"
 msgstr "編輯密碼"
 
+#. The button that makes a random password
 #: apps/keyring/src/draw.rs
 msgid "Generate"
 msgstr "產生"
@@ -175,10 +178,12 @@ msgstr "由網站與 QR 碼一起顯示"
 msgid "Group"
 msgstr "群組"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Secret"
 msgstr "機密"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Value"
 msgstr "值"

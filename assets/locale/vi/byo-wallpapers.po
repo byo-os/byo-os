@@ -27,6 +27,9 @@ msgid "Deserts"
 msgstr "Sa mạc"
 
 #: services/wallpapers/src/collection.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "sky"
 msgid "Space"
 msgstr "Vũ trụ"
 
@@ -51,6 +54,8 @@ msgstr "Tác giả không xác định"
 msgid "Picture of the day"
 msgstr "Hình trong ngày"
 
+#. Pictures of nature
+#. Paintings of nature
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/museums.rs
 msgid "Landscapes"
@@ -79,6 +84,9 @@ msgid "Cities"
 msgstr "Thành phố"
 
 #: services/wallpapers/src/commons.rs
+#, fuzzy
+#| msgid "Architecture"
+msgctxt "buildings"
 msgid "Architecture"
 msgstr "Kiến trúc"
 
@@ -159,3 +167,9 @@ msgstr "Động vật"
 #: services/wallpapers/src/museums.rs
 msgid "Impressionism"
 msgstr "Trường phái ấn tượng"
+
+#~ msgid "Space"
+#~ msgstr "Vũ trụ"
+
+#~ msgid "Architecture"
+#~ msgstr "Kiến trúc"

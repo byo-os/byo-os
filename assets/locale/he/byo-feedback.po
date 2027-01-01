@@ -89,6 +89,7 @@ msgstr[2] "הדוח הזה ארוך מדי עבור GitHub. קצרו אותו ב
 msgid "Nothing is sent until you confirm."
 msgstr "דבר לא יישלח עד שתאשרו."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "פתיחה מחדש"

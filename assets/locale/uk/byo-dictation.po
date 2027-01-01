@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "Сервер"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Модель"
 
@@ -157,6 +160,7 @@ msgstr "Диктування недоступне"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "Мікрофон мовчить. Перевірте, чи його під’єднано та чи не вимкнено на ньому звук."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "Записування…"
@@ -169,6 +173,7 @@ msgstr "Виберіть текстове поле"
 msgid "Starting…"
 msgstr "Запуск…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "Слухання"
@@ -176,3 +181,6 @@ msgstr "Слухання"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "Не вдалося відкрити модель мовлення."
+
+#~ msgid "Model"
+#~ msgstr "Модель"

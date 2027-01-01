@@ -249,6 +249,7 @@ msgstr ""
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr ""
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr ""
@@ -265,7 +266,9 @@ msgstr ""
 msgid "Forwarded ports"
 msgstr ""
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+msgctxt "machine"
 msgid "Sharing"
 msgstr ""
 
@@ -562,6 +565,7 @@ msgstr ""
 msgid "Shutting down…"
 msgstr ""
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr ""
@@ -620,6 +624,7 @@ msgstr ""
 msgid "“{name}” isn’t a disc or disk image."
 msgstr ""
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr ""
@@ -680,6 +685,7 @@ msgstr ""
 msgid "Closing the window with running machines"
 msgstr ""
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr ""
@@ -700,6 +706,7 @@ msgstr ""
 msgid "Command or Windows key"
 msgstr ""
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr ""

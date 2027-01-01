@@ -44,6 +44,7 @@ msgstr ""
 msgid "Export Highlights…"
 msgstr ""
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -111,6 +112,7 @@ msgstr ""
 msgid "Continuous Scroll"
 msgstr ""
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr ""
@@ -122,6 +124,11 @@ msgstr ""
 #: apps/reader/src/book.rs
 msgctxt "marked text"
 msgid "Highlights"
+msgstr ""
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
 msgstr ""
 
 #: apps/reader/src/book.rs
@@ -167,6 +174,12 @@ msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
+msgstr ""
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
 msgstr ""
 
 #: apps/reader/src/book.rs
@@ -250,11 +263,13 @@ msgstr ""
 msgid "Show Only Unread"
 msgstr ""
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr ""
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr ""
@@ -264,6 +279,7 @@ msgctxt "state"
 msgid "Read"
 msgstr ""
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr ""
@@ -376,6 +392,7 @@ msgstr ""
 msgid "Load Images"
 msgstr ""
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr ""
@@ -384,6 +401,7 @@ msgstr ""
 msgid "Can’t Be Read"
 msgstr ""
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr ""
@@ -476,6 +494,7 @@ msgstr[1] ""
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr ""
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr ""
@@ -564,6 +583,7 @@ msgstr ""
 msgid "Manually"
 msgstr ""
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr ""
@@ -572,14 +592,17 @@ msgstr ""
 msgid "Line spacing"
 msgstr ""
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr ""
 
 #: apps/reader/src/settings.rs
+msgctxt "spacing"
 msgid "Normal"
 msgstr ""
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr ""

@@ -46,6 +46,7 @@ msgstr "نمایش کتابخانه"
 msgid "Export Highlights…"
 msgstr "صدور هایلایت‌ها…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "صفحه‌ها"
 msgid "Continuous Scroll"
 msgstr "پیمایش پیوسته"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "فهرست مطالب"
@@ -125,6 +127,11 @@ msgstr "نشانک‌ها"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "هایلایت‌ها"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "بخش بعدی"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "برداشتن نشانک"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "رونوشت پیوند"
 msgid "Show Only Unread"
 msgstr "نمایش فقط خوانده‌نشده‌ها"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "مطالعه"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "خوانده‌نشده"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "خوانده‌شده"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "ذخیره‌شده"
@@ -378,6 +394,7 @@ msgstr "تصویرهای سرورهای دیگر بارگذاری نشدند."
 msgid "Load Images"
 msgstr "بارگذاری تصویرها"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "محافظت‌شده"
@@ -386,6 +403,7 @@ msgstr "محافظت‌شده"
 msgid "Can’t Be Read"
 msgstr "قابل خواندن نیست"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "تمام شد"
@@ -478,6 +496,7 @@ msgstr[1] "{count} خوراک درون‌برد شوند؟"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "مقاله‌های جدید به طور منظم از سرورهای آن‌ها درخواست می‌شوند و این سرورها نشانی IP شما را می‌بینند."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "درون‌برد"
@@ -566,6 +585,7 @@ msgstr "هر روز"
 msgid "Manually"
 msgstr "دستی"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "در حال خواندن"
@@ -574,14 +594,19 @@ msgstr "در حال خواندن"
 msgid "Line spacing"
 msgstr "فاصلهٔ خط‌ها"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "کم"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "معمولی"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "زیاد"
@@ -645,6 +670,9 @@ msgstr "ظاهر متن"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "کتابی را در مطالعه باز کنید"
+
+#~ msgid "Normal"
+#~ msgstr "معمولی"
 
 #~ msgid "Highlights"
 #~ msgstr "بخش‌های روشن"

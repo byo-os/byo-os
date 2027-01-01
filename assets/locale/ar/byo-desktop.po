@@ -38,6 +38,7 @@ msgstr "نسخ كمسار"
 msgid "Move Item Here"
 msgstr "نقل العنصر إلى هنا"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "المجموعات"
@@ -58,6 +59,7 @@ msgstr "حجم الأيقونات الافتراضي"
 msgid "Show Hidden Files"
 msgstr "إظهار الملفات المخفية"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "يدوي"
@@ -90,6 +92,7 @@ msgstr "التطبيق"
 msgid "Change Wallpaper…"
 msgstr "تغيير خلفية الشاشة…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "المجلد الرئيسي"

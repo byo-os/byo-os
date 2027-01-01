@@ -121,6 +121,7 @@ msgstr "Message supprimé"
 msgid "Message not available"
 msgstr "Message non disponible"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Modifié"
@@ -210,6 +211,9 @@ msgid "Pictures and Files"
 msgstr "Images et fichiers"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Aucune pour l’instant"
 
@@ -331,6 +335,7 @@ msgstr "En attente des autres appareils"
 msgid "Waiting for {people}"
 msgstr "En attente de {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Envoyé"
@@ -345,6 +350,7 @@ msgstr "Non distribué"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Lu"
 
@@ -352,6 +358,7 @@ msgstr "Lu"
 msgid "Read by {people}"
 msgstr "Lu par {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Distribué"
@@ -383,3 +390,9 @@ msgstr "Enregistrer les images automatiquement"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Jusqu’à 20 Mo par image"
+
+#~ msgid "None yet"
+#~ msgstr "Aucune pour l’instant"
+
+#~ msgid "Read"
+#~ msgstr "Lu"

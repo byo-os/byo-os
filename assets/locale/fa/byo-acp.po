@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "هرگز اجازه ندادن"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "ورودی"
 
@@ -198,7 +201,11 @@ msgstr "عامل به حد مجاز درخواست‌های خود رسید"
 msgid "The agent declined to continue"
 msgstr "عامل از ادامه دادن خودداری کرد"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "متوقف شد"
 
@@ -277,3 +284,9 @@ msgstr "حالت"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "تصویر"
+
+#~ msgid "Input"
+#~ msgstr "ورودی"
+
+#~ msgid "Stopped"
+#~ msgstr "متوقف شد"

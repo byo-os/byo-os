@@ -214,7 +214,11 @@ msgstr "無法鎖定螢幕"
 msgid "Passwords can’t be checked on this computer."
 msgstr "無法在這部電腦上檢查密碼。"
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "鎖定"
 
@@ -240,6 +244,7 @@ msgstr "PIN 碼不正確"
 msgid "Too many attempts. Enter your password."
 msgstr "嘗試次數過多。請輸入密碼。"
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "鎖定螢幕"
@@ -292,6 +297,7 @@ msgstr "嘗試次數過多。請稍後再試。"
 msgid "Authentication failed ({result})"
 msgstr "認證失敗（{result}）"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "圖形"
@@ -448,6 +454,7 @@ msgstr "現在可以使用安全性金鑰解鎖螢幕了。"
 msgid "You can unlock the screen with your face now."
 msgstr "現在可以使用臉孔解鎖螢幕了。"
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "安全性金鑰"
@@ -487,3 +494,6 @@ msgstr "最多使用 16 位數字。"
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "此 PIN 碼太容易猜到。"
+
+#~ msgid "Lock"
+#~ msgstr "鎖定"

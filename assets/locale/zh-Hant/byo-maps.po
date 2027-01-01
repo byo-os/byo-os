@@ -69,6 +69,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "如果你同意，之後路線中的地點也會傳送到此伺服器。每個要求都包含你的交通方式、此 App 的名稱和你電腦的 IP 位址。不會傳送地點的名稱。"
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "取得路線"
@@ -122,6 +127,7 @@ msgstr "深色地圖"
 msgid "Buildings"
 msgstr "建築物"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -152,8 +158,12 @@ msgstr "上一個步驟"
 msgid "Current Location"
 msgstr "目前位置"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "標準"
 
@@ -163,6 +173,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "簡約"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -187,10 +198,12 @@ msgstr "地圖"
 msgid "Sidebar"
 msgstr "側邊欄"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "喜好項目"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "路線"
@@ -208,11 +221,19 @@ msgid "Places you searched for appear here"
 msgstr "你搜尋過的地點會顯示在這裡"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "從喜好項目移除"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "起點"
 
@@ -401,7 +422,11 @@ msgstr "英里"
 msgid "Move the map"
 msgstr "移動地圖"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "縮放"
 
@@ -481,6 +506,7 @@ msgstr "機場"
 msgid "Airfield"
 msgstr "小型機場"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "車站"
@@ -509,10 +535,12 @@ msgstr "城堡"
 msgid "Monument"
 msgstr "紀念碑"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "觀光景點"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "觀景點"
@@ -538,6 +566,9 @@ msgid "Tram stop"
 msgstr "路面電車站"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "圖書館"
 
@@ -589,6 +620,7 @@ msgstr "餐廳"
 msgid "Café"
 msgstr "咖啡廳"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "酒吧"
@@ -597,6 +629,7 @@ msgstr "酒吧"
 msgid "Groceries"
 msgstr "超市"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "商店"
@@ -605,6 +638,7 @@ msgstr "商店"
 msgid "Post office"
 msgstr "郵局"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "銀行"
@@ -613,6 +647,7 @@ msgstr "銀行"
 msgid "Gas station"
 msgstr "加油站"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "停車場"
@@ -621,18 +656,22 @@ msgstr "停車場"
 msgid "Sports"
 msgstr "運動"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "游泳"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "遊樂場"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "開車"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "單車"
@@ -923,6 +962,18 @@ msgstr "伺服器忙碌中。請稍後再試一次。"
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "伺服器回報錯誤（{status}）"
+
+#~ msgid "Standard"
+#~ msgstr "標準"
+
+#~ msgid "From"
+#~ msgstr "起點"
+
+#~ msgid "Zoom"
+#~ msgstr "縮放"
+
+#~ msgid "Library"
+#~ msgstr "圖書館"
 
 #~ msgid "Quiet"
 #~ msgstr "簡約"

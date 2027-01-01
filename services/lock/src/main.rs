@@ -38,8 +38,8 @@ use byo_kit::motion::FIRM;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
-use byo_kit::tr;
 use byo_kit::wallpaper::{self, Fit};
+use byo_kit::{tr, trc};
 
 use bus::{Event, Tell};
 use pattern::{Drawn, Pattern};
@@ -503,7 +503,8 @@ impl Screen {
             let note = [
                 val("title", tr!("The screen can’t be locked")),
                 val("body", tr!("Passwords can’t be checked on this computer.")),
-                val("app-name", tr!("Lock")),
+                // Translators: The name of the program that locks the screen
+                val("app-name", trc!("noun", "Lock")),
             ];
             self.page(|page| page.put("notification", "broken", &note));
             return false;
@@ -977,6 +978,7 @@ impl Screen {
 
     /// Everyone can see that it is on, as long as it is.
     fn camera_is_on(&self, name: &str) {
+        // Translators: What is shown while the screen is locked. A noun
         let props = [val("camera", name), val("app-name", tr!("Lock Screen"))];
         self.page(|page| page.put("camera-use", "camera", &props));
     }

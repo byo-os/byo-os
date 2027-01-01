@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "Bản dịch"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "Dịch"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "Hoán đổi ngôn ngữ"
 msgid "Copy Translation"
 msgstr "Sao chép bản dịch"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "Ưa thích"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "Cài đặt Công cụ viết…"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Dịch"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "Bản dịch"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "Bản dịch"
 msgid "Stop Speaking"
 msgstr "Dừng đọc"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "Đọc"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "Tất cả tệp"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "Cơ bản"
 
@@ -317,3 +333,6 @@ msgstr "Túi của tôi bị trộm mất rồi."
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "Làm ơn gọi cảnh sát."
+
+#~ msgid "Basics"
+#~ msgstr "Cơ bản"

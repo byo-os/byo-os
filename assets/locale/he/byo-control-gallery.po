@@ -30,14 +30,11 @@ msgstr "בננה"
 msgid "Cherry"
 msgstr "דובדבן"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "גלריית הפקדים"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "קדימה"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "פעיל או כבוי"
 msgid "Checkboxes"
 msgstr "תיבות סימון"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "מעורב"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "מושבת"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "מתג"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "הוא פעיל בהתחלה."
@@ -79,6 +80,7 @@ msgstr "אחת מתוך כמה"
 msgid "Pop-up menu"
 msgstr "תפריט קופץ"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "מקטעים"
@@ -103,6 +105,7 @@ msgstr "מספרים"
 msgid "Slider"
 msgstr "מחוון"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "שינוי ערך בצעדים"
@@ -151,6 +154,7 @@ msgstr "בגודל המקום שלהם"
 msgid "Bubble"
 msgstr "בועה"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "קצת טקסט"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "ריק"
 
@@ -172,6 +177,7 @@ msgstr "ריק"
 msgid "Your name"
 msgstr "השם שלכם"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "אף אחד לא יכול לשנות זאת"
@@ -220,10 +226,12 @@ msgstr "שאלה מסוכנת"
 msgid "Delete and Cancel"
 msgstr "מחיקה וביטול"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "שמירה"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "שלושה כפתורים"
@@ -264,6 +272,7 @@ msgstr "ארוחת צהריים"
 msgid "All day"
 msgstr "כל היום"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "פקדים"
@@ -323,3 +332,9 @@ msgstr "זכירת הסיסמה"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "אירוע חדש"
+
+#~ msgid "Go"
+#~ msgstr "קדימה"
+
+#~ msgid "Empty"
+#~ msgstr "ריק"

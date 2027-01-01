@@ -59,6 +59,7 @@ msgstr "誤りは見つかりませんでした"
 msgid "The answer is empty"
 msgstr "回答が空です"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "校正"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "要約"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "翻訳"
 
@@ -203,3 +207,6 @@ msgstr "テキストを送信"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "このコンピューターの{name}を使用"
+
+#~ msgid "Translate"
+#~ msgstr "翻訳"

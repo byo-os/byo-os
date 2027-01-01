@@ -7,7 +7,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if, shorten};
 use byo_kit::weather::{Day, Hour, Now, Weather, degrees};
 use byo_kit::{form, share, split};
-use byo_kit::{tr, tr_later, trc_later};
+use byo_kit::{tr, tr_later, trc, trc_later};
 
 use super::{APP, App, Spot, TEXT};
 use crate::words;
@@ -558,6 +558,7 @@ fn details(weather: &Weather, now: &Now) -> Part {
             with(&now.humidity, words::percent),
         ),
         (
+            // Translators: The pressure of the air
             tr!("Pressure"),
             "sf:barometer fd:utilities-system-monitor",
             with(&now.pressure, |p| words::amount(p, "hPa")),
@@ -635,7 +636,7 @@ fn adding(app: &App) -> Vec<Part> {
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("text-field", &format!("find-{}", app.field), &props);
-            button("do-find", tr!("Search"), "", "", page);
+            button("do-find", trc!("button", "Search"), "", "", page);
         });
     }));
     if !app.note.is_empty() {

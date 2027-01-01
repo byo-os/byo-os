@@ -30,14 +30,11 @@ msgstr "Banan"
 msgid "Cherry"
 msgstr "Körsbär"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Kontrollgalleri"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Gå"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "På eller av"
 msgid "Checkboxes"
 msgstr "Kryssrutor"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Blandat"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Inaktiverad"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Omkopplare"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Är på från början."
@@ -79,6 +80,7 @@ msgstr "En av flera"
 msgid "Pop-up menu"
 msgstr "Popupmeny"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Segment"
@@ -103,6 +105,7 @@ msgstr "Siffror"
 msgid "Slider"
 msgstr "Reglage"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Stegknappar"
@@ -151,6 +154,7 @@ msgstr "Så stor som platsen tillåter"
 msgid "Bubble"
 msgstr "Bubbla"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "Lite text"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Tom"
 
@@ -172,6 +177,7 @@ msgstr "Tom"
 msgid "Your name"
 msgstr "Ditt namn"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Ingen kan ändra det"
@@ -220,10 +226,12 @@ msgstr "En fråga om något riskabelt"
 msgid "Delete and Cancel"
 msgstr "Radera och Avbryt"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Spara"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Tre knappar"
@@ -264,6 +272,7 @@ msgstr "Lunch"
 msgid "All day"
 msgstr "Hela dagen"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Kontroller"
@@ -323,3 +332,9 @@ msgstr "Kom ihåg lösenord"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Ny händelse"
+
+#~ msgid "Go"
+#~ msgstr "Gå"
+
+#~ msgid "Empty"
+#~ msgstr "Tom"

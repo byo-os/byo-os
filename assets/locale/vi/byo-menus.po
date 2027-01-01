@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "Lấp đầy"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "Di chuyển và đổi kích cỡ"
 
@@ -165,6 +170,7 @@ msgstr "Di chuyển đến {screen}"
 msgid "Bring All to Front"
 msgstr "Đưa tất cả lên trước"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "Cửa sổ"

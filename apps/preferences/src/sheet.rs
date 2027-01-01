@@ -98,9 +98,12 @@ fn describe_signal(network: &Object) -> String {
         return String::new();
     };
     let word = match percent {
+        // Translators: The Wi-Fi signal
         ..35.0 => tr!("Weak"),
+        // Translators: How strong a Wi-Fi signal is
         ..65.0 => tr!("Fair"),
         ..85.0 => tr!("Good"),
+        // Translators: How strong a Wi-Fi signal is
         _ => tr!("Excellent"),
     };
     format!("{word} ({})", formats::percent(percent / 100.0))
@@ -176,6 +179,7 @@ impl Sheet {
         card("sheet-ip", "TCP/IP", page, |page| {
             let ways = &options(&[
                 ("auto", tr!("Automatic (DHCP)")),
+                // Translators: Network addresses are entered by hand, instead of Automatic (DHCP)
                 ("manual", tr!("Manual")),
                 ("off", tr!("Off")),
             ]);
@@ -317,6 +321,7 @@ impl Hardware {
                     };
                     fact(
                         "type",
+                        // Translators: The kind of device; not the verb
                         tr!("Type"),
                         kind_of_device(text(device, "looks")),
                         page,
@@ -380,6 +385,7 @@ impl Hardware {
             };
             fact("state", tr!("Status"), state, page);
             if is_wifi {
+                // Translators: How strong the Wi-Fi signal is
                 fact("signal", tr!("Signal"), &describe_signal(network), page);
                 fact(
                     "security",
@@ -393,6 +399,7 @@ impl Hardware {
                 // Translators: The channel of a wireless network, and its frequency
                 (channel, band) => tr!("{channel} ({band} GHz)", channel, band),
             };
+            // Translators: The channel of a Wi-Fi network
             fact("channel", tr!("Channel"), &channel, page);
             let speed = match of("speed").parse::<f64>() {
                 Ok(speed) if speed >= 1000.0 => {
@@ -413,6 +420,7 @@ impl Hardware {
                 of("hardware-address"),
                 page,
             );
+            // Translators: A network interface, such as eth0
             fact("interface", tr!("Interface"), of("interface"), page);
         });
         self.sheet.draw_settings(page);
@@ -436,7 +444,7 @@ impl Hardware {
             all.danger("sheet-forget", forget).variant("default")
         });
         let apply = match sheet.about {
-            Some(About::Join(_)) => tr!("Join"),
+            Some(About::Join(_)) => trc!("network", "Join"),
             Some(About::Device(_)) => tr!("Save"),
             Some(About::Time) => trc!("button", "Set"),
             Some(About::Network(_)) if sheet.old.is_some() => tr!("Apply"),
@@ -621,8 +629,9 @@ impl Hardware {
                     );
                     Alert::new(tr!("Keep New Network Settings?"))
                         .text(&text)
+                        // Translators: The button that keeps the new settings, instead of restoring the old ones
                         .button("keep", tr!("Keep"))
-                        .button("cancel", tr!("Restore"))
+                        .button("cancel", trc!("settings", "Restore"))
                         .parent("settings")
                         .put(&format!("trial-{name}"), &mut page);
                     let delay = [val("delay", (seconds * 1000).to_string())];
@@ -725,8 +734,10 @@ impl Hardware {
                 tr!("Remove"),
             ),
             _ => (
+                // Translators: Removes a saved Wi-Fi network
                 tr!("Forget"),
                 tr!("You’ll need the password to join this network again."),
+                // Translators: Removes a saved Wi-Fi network
                 tr!("Forget"),
             ),
         };
@@ -830,11 +841,13 @@ fn kind_of_device(looks: &str) -> &'static str {
     match looks {
         l if l.contains("headset") => tr!("Headset"),
         l if l.contains("headphone") => tr!("Headphones"),
+        // Translators: A loudspeaker, not a person
         "audio-card" | "audio-speakers" => tr!("Speaker"),
         "input-mouse" => tr!("Mouse"),
         "input-keyboard" => tr!("Keyboard"),
         "input-gaming" => tr!("Game controller"),
-        "input-tablet" => tr!("Tablet"),
+        // Translators: A graphics tablet with a pen, not a computer
+        "input-tablet" => trc!("drawing", "Tablet"),
         "phone" => tr!("Phone"),
         "computer" => tr!("Computer"),
         "printer" => tr!("Printer"),

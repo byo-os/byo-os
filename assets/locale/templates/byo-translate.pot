@@ -18,6 +18,7 @@ msgid "Translation"
 msgstr ""
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
 msgstr ""
 
@@ -29,6 +30,7 @@ msgstr ""
 msgid "Copy Translation"
 msgstr ""
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr ""
@@ -46,7 +48,17 @@ msgid "Writing Tools Settings…"
 msgstr ""
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr ""
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
+msgstr ""
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
 msgstr ""
 
 #: apps/translate/src/draw.rs
@@ -82,6 +94,7 @@ msgstr ""
 msgid "Stop Speaking"
 msgstr ""
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr ""
@@ -151,6 +164,7 @@ msgid "All files"
 msgstr ""
 
 #: apps/translate/src/words.rs
+msgctxt "phrases"
 msgid "Basics"
 msgstr ""
 

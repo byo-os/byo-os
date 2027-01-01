@@ -6,6 +6,7 @@ msgstr ""
 "Language: he\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
 
+#. Stands in for the name of a screen that is shown on another computer
 #: services/remote-host/src/agent.rs
 msgid "Remote"
 msgstr "מרוחק"
@@ -31,6 +32,7 @@ msgstr "כל מה שמופיע במסך הזה יהיה גלוי למחשב הא
 msgid "Allow “{name}” to control this screen?"
 msgstr "לאפשר ל-״{name}״ לשלוט במסך הזה?"
 
+#. A button that lets someone see the screen, but not control it
 #: services/remote-host/src/agent.rs
 msgid "View Only"
 msgstr "צפייה בלבד"

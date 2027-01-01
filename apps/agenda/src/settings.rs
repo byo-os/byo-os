@@ -58,6 +58,7 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "remind",
                 "10",
+                // Translators: When to be reminded of an event
                 tr_later!("Alert"),
                 tr_later!("Not for all-day events"),
                 TIMES,

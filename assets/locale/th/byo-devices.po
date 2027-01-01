@@ -302,6 +302,7 @@ msgstr "เข้าร่วม “{group}” ในฐานะเด็กห
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "จากนั้นผู้ใหญ่ในกลุ่มจะเป็นผู้ตัดสินใจว่าคุณเชื่อมต่อกับใคร และเข้าร่วมหรือออกจากกลุ่มใดได้บ้าง ผู้ใหญ่ยังช่วยให้คุณกลับเข้าบัญชีได้ด้วย"
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "เข้าร่วม"
@@ -361,6 +362,14 @@ msgstr "บุคคลนี้จะเปลี่ยนแปลงกลุ
 msgid "Unnamed Device"
 msgstr "อุปกรณ์ไม่มีชื่อ"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "“{name}” ช่วยตอนนี้ไม่ได้"
@@ -409,7 +418,11 @@ msgstr "ติดตั้ง “{about}”"
 msgid "Locked the screen"
 msgstr "ล็อกหน้าจอ"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "เริ่มใหม่แล้ว"
 
@@ -663,10 +676,12 @@ msgstr "อุปกรณ์ทั้งสองเครื่องต้อ
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "อุปกรณ์ต้องแสดงตัวเลขเดียวกัน หากคุณไม่ได้กำลังเพิ่มอุปกรณ์ อาจมีคนอื่นรู้รหัสผ่านของคุณ"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "ตัวเลขตรงกัน"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "ตัวเลขไม่ตรงกัน"
@@ -792,6 +807,7 @@ msgstr "ล็อก “{device}” เป็นอุปกรณ์ที่�
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "อุปกรณ์จะถูกล็อกทันทีที่ออนไลน์ และอุปกรณ์เครื่องอื่นของคุณจะไม่ให้สิ่งใดกับเครื่องนี้จนกว่าคุณจะแจ้งว่าพบแล้ว"
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "ล็อก"
@@ -1026,6 +1042,9 @@ msgstr "ระบบไม่ตอบ"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "เริ่มระบบของคอมพิวเตอร์เครื่องนี้ใหม่จากที่อื่นไม่ได้"
+
+#~ msgid "Restarted"
+#~ msgstr "เริ่มใหม่แล้ว"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"

@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use byo_kit::formats;
-use byo_kit::{tr, tr_now, trn};
+use byo_kit::{tr, tr_now, trc, trn};
 
 use crate::guard::{self, CHANGED, What};
 use crate::image;
@@ -453,7 +453,8 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
             let (disk, volume, mounted) = take(system, op, &disk, all, tell)?;
             let size = volume.as_ref().map_or(disk.size, |v| v.size);
             let result = system.read(&disk, volume.as_ref()).and_then(|mut from| {
-                tell.step(tr!("Reading"));
+                // Translators: What is being done: the disk is being read
+                tell.step(trc!("state", "Reading"));
                 image::save(&mut *from, path, size, tell)
             });
             mount_again(system, &disk, Some(&mounted));
@@ -472,7 +473,8 @@ pub fn perform(system: &dyn System, op: &Op, tell: &Tell) -> Answer {
                 ));
             }
             let (disk, volume, _) = take(system, op, &disk, all, tell)?;
-            tell.step(tr!("Writing"));
+            // Translators: What is being done: the disk is being written
+            tell.step(trc!("state", "Writing"));
             let mut to = system.write(&disk, volume.as_ref())?;
             if !image::copy(&mut file, &mut *to, size, tell)? {
                 return Ok(Outcome::Stopped);
@@ -583,6 +585,7 @@ fn step(
 
 /// Make a disk of an image, and mount what is in it.
 fn attach(system: &dyn System, path: &Path, tell: &Tell) -> Answer {
+    // Translators: A step that is being done: a disk image is opened
     tell.step(tr!("Opening"));
     let device = system.attach(path)?;
     // The system may need a moment to find out what is in it.

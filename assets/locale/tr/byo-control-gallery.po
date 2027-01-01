@@ -30,14 +30,11 @@ msgstr "Muz"
 msgid "Cherry"
 msgstr "Kiraz"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Denetim Galerisi"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Git"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "Açık veya kapalı"
 msgid "Checkboxes"
 msgstr "Onay kutuları"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Karışık"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Etkin değil"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Anahtar"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Başlangıçta açıktır."
@@ -79,6 +80,7 @@ msgstr "Birkaçından biri"
 msgid "Pop-up menu"
 msgstr "Açılır menü"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Bölümler"
@@ -103,6 +105,7 @@ msgstr "Sayılar"
 msgid "Slider"
 msgstr "Sürgü"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Artırma ve azaltma düğmeleri"
@@ -151,6 +154,7 @@ msgstr "Bulunduğu yer kadar büyük"
 msgid "Bubble"
 msgstr "Kabarcık"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "Bir metin"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Boş"
 
@@ -172,6 +177,7 @@ msgstr "Boş"
 msgid "Your name"
 msgstr "Adınız"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Bunu kimse değiştiremez"
@@ -220,10 +226,12 @@ msgstr "Tehlikeli bir soru"
 msgid "Delete and Cancel"
 msgstr "Sil ve Vazgeç"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Kaydetme"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Üç düğme"
@@ -264,6 +272,7 @@ msgstr "Öğle yemeği"
 msgid "All day"
 msgstr "Tüm gün"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Denetimler"
@@ -323,3 +332,9 @@ msgstr "Parolayı anımsa"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Yeni Etkinlik"
+
+#~ msgid "Go"
+#~ msgstr "Git"
+
+#~ msgid "Empty"
+#~ msgstr "Boş"

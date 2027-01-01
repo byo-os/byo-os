@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::plain;
 use byo_kit::widgets::{Answers, Ask, Draw, Press, Provider, Question, Size, Timeline};
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 use crate::look::{self, rows};
 
@@ -181,7 +181,7 @@ impl Provider for Tasks {
                                 );
                                 let state = match text(task, "state") {
                                     "failed" => tr!("Failed").to_owned(),
-                                    "done" => tr!("Done").to_owned(),
+                                    "done" => trc!("state", "Done").to_owned(),
                                     "paused" => tr!("Paused").to_owned(),
                                     _ => share
                                         .map(|s| format!("{:.0}%", s * 100.0))
@@ -383,24 +383,28 @@ impl Provider for Capture {
         let all = [
             (
                 "screen",
+                // Translators: Takes a picture of the whole screen
                 tr!("Screen"),
                 "sf:macwindow fd:view-fullscreen",
                 "from-[#6aa9ff] to-[#2e6bea]",
             ),
             (
                 "area",
-                tr!("Selection"),
+                // Translators: Takes a picture of a selected part of the screen
+                trc!("area", "Selection"),
                 "sf:rectangle.dashed fd:select-rectangular",
                 "from-[#74d680] to-[#219a52]",
             ),
             (
                 "window",
+                // Translators: Takes a picture of one window
                 tr!("Window"),
                 "sf:macwindow.on.rectangle fd:window-new",
                 "from-[#b59bff] to-[#6b47dd]",
             ),
             (
                 "record-screen",
+                // Translators: A button that starts recording a video of the screen
                 tr!("Record"),
                 "sf:record.circle fd:media-record",
                 "from-[#ff8a80] to-[#dd3a35]",

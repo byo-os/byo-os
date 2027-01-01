@@ -6,6 +6,7 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. What a loudspeaker plays, as a source of sound to record
 #: apps/mixer/src/board.rs
 msgid "Monitor"
 msgstr "모니터"
@@ -28,6 +29,7 @@ msgstr "음량 낮추기"
 msgid "Mixer"
 msgstr "믹서"
 
+#. Where people connect apps and devices with cables, as in an old telephone exchange
 #: apps/mixer/src/draw.rs
 #: apps/mixer/src/main.rs
 msgid "Switchboard"
@@ -74,10 +76,12 @@ msgstr "음소거 해제"
 msgid "Volume"
 msgstr "음량"
 
+#. For sound, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Output"
 msgstr "출력"
 
+#. For sound, such as a microphone
 #: apps/mixer/src/draw.rs
 msgid "Input"
 msgstr "입력"
@@ -115,17 +119,32 @@ msgid "{count} stream"
 msgid_plural "{count} streams"
 msgstr[0] "스트림 {count}개"
 
+#. Where sound comes from: apps and microphones
 #: apps/mixer/src/draw.rs
 msgid "Sources"
 msgstr "소스"
 
+#. Where sound goes, such as loudspeakers
 #: apps/mixer/src/draw.rs
 msgid "Destinations"
 msgstr "대상"
 
 #: apps/mixer/src/model.rs
+msgctxt "sound"
+msgid "Left"
+msgstr ""
+
+#: apps/mixer/src/model.rs
+#, fuzzy
+#| msgid "Mono"
+msgctxt "sound"
 msgid "Mono"
 msgstr "흑백"
+
+#: apps/mixer/src/model.rs
+msgctxt "loudspeaker"
+msgid "Center"
+msgstr ""
 
 #: apps/mixer/src/model.rs
 msgid "Subwoofer"
@@ -162,3 +181,6 @@ msgstr "입력 레벨 표시"
 #: apps/mixer/src/settings.rs
 msgid "Turns on the microphone while Audio Mixer is open"
 msgstr "오디오 믹서가 열려 있는 동안 마이크를 켭니다"
+
+#~ msgid "Mono"
+#~ msgstr "흑백"

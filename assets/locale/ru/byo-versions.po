@@ -82,6 +82,7 @@ msgstr "Все объекты в этой папке новые."
 msgid "Changes since the last commit"
 msgstr "Изменения с последнего коммита"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Изменения"
@@ -145,6 +146,7 @@ msgstr "Папка больше не существует."
 msgid "The file can’t be saved: {error}"
 msgstr "Не удалось сохранить файл: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Изменен"
@@ -153,15 +155,22 @@ msgstr "Изменен"
 msgid "Not tracked"
 msgstr "Не отслеживается"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Переименовано"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Удаленные"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Добавлено"
 
@@ -213,6 +222,7 @@ msgstr "Текущая версия будет заменена другой (а
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "Текущая версия будет заменена другой (автор: {author}, дата: {day}), но останется в истории версий."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Восстановлено"
@@ -220,3 +230,9 @@ msgstr "Восстановлено"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Сохранено как «{name}»"
+
+#~ msgid "Deleted"
+#~ msgstr "Удаленные"
+
+#~ msgid "Added"
+#~ msgstr "Добавлено"

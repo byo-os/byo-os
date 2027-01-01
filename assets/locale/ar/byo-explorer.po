@@ -42,10 +42,12 @@ msgstr "نقل العنصر إلى هنا"
 msgid "Icons"
 msgstr "أيقونات"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "شجرة"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "أعمدة"
@@ -58,6 +60,7 @@ msgstr "زيادة حجم الأيقونات"
 msgid "Decrease Icon Size"
 msgstr "تقليل حجم الأيقونات"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "المجموعات"
@@ -71,6 +74,7 @@ msgstr "إظهار الملفات المخفية"
 msgid "Up"
 msgstr "لأعلى"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "المجلد الرئيسي"
@@ -132,6 +136,7 @@ msgstr "لا يمكن فتح الملف"
 msgid "{path} or {other}"
 msgstr "{path} أو {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "انتقال"

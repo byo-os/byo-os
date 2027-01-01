@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "समाप्त"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "पुराने दिखाएँ"
 
@@ -154,7 +160,11 @@ msgstr "फ़ाइलें अटैच करें"
 msgid "{used} of {total}"
 msgstr "{total} में से {used}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "कतार में डालें"
 
@@ -259,6 +269,7 @@ msgstr "सूची लोड नहीं की जा सकती: {error}"
 msgid "Downloaded on start"
 msgstr "शुरू करने पर डाउनलोड होता है"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "इंस्टॉल है"
@@ -354,6 +365,9 @@ msgid "The terminal output is no longer available"
 msgstr "टर्मिनल का आउटपुट अब उपलब्ध नहीं है"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "पूरा हुआ"
 
@@ -365,10 +379,12 @@ msgstr "स्थिति {code} के साथ समाप्त हुआ"
 msgid "Ended by signal {signal}"
 msgstr "सिग्नल {signal} से समाप्त हुआ"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "प्रतीक्षा में"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "चल रहा है"
@@ -377,7 +393,11 @@ msgstr "चल रहा है"
 msgid "Failed"
 msgstr "विफल"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "रोका गया"
 
@@ -389,6 +409,7 @@ msgstr "कुछ"
 msgid "With {name}"
 msgstr "{name} के साथ"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "विचार"
@@ -437,6 +458,7 @@ msgstr "जारी रखने के लिए {name} में साइन
 msgid "Restart"
 msgstr "रीस्टार्ट करें"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "योजना"
@@ -521,10 +543,12 @@ msgstr "लिंक"
 msgid "{number}, from line {line}"
 msgstr "{number}, पंक्ति {line} से"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "पंक्तियाँ"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "वेरिएबल"
@@ -562,3 +586,12 @@ msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} और"
 msgstr[1] "{count} और"
+
+#~ msgid "Queue"
+#~ msgstr "कतार में डालें"
+
+#~ msgid "Finished"
+#~ msgstr "पूरा हुआ"
+
+#~ msgid "Stopped"
+#~ msgstr "रोका गया"

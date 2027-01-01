@@ -23,6 +23,13 @@ msgstr "텍스트로 내보내기…"
 msgid "Undo Delete"
 msgstr "삭제 실행 취소"
 
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr ""
+
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Heading"
@@ -32,6 +39,7 @@ msgstr "머리말"
 msgid "Subheading"
 msgstr "부머리말"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
@@ -70,6 +78,9 @@ msgid "Strikethrough"
 msgstr "취소선"
 
 #: apps/notes/src/draw.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "코드"
 
@@ -82,6 +93,7 @@ msgctxt "menu"
 msgid "Note"
 msgstr "메모"
 
+#. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
 msgstr "고정됨"
@@ -137,6 +149,7 @@ msgstr "목록"
 msgid "Add Link"
 msgstr "링크 추가"
 
+#. The list of deleted notes
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 msgid "Recently Deleted"
@@ -328,3 +341,6 @@ msgstr "메모 없음"
 msgid "{count} note"
 msgid_plural "{count} notes"
 msgstr[0] "메모 {count}개"
+
+#~ msgid "Code"
+#~ msgstr "코드"

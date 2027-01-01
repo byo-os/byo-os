@@ -55,14 +55,17 @@ msgstr "شماره"
 msgid "Signature"
 msgstr "امضا"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "محو کردن"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "شطرنجی کردن"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "سیاه کردن"
@@ -106,6 +109,7 @@ msgstr "تصویرهای متحرک را فقط به صورت رونوشت می�
 msgid "The file can’t be saved: {error}"
 msgstr "نمی‌توان پرونده را ذخیره کرد: {error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "ترسیم"
@@ -114,6 +118,7 @@ msgstr "ترسیم"
 msgid "Shapes"
 msgstr "شکل‌ها"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "پوشاندن اطلاعات"
@@ -142,6 +147,7 @@ msgstr "پرونده‌ای باز نیست"
 msgid "The path has to be absolute"
 msgstr "مسیر باید مطلق باشد"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "چرخ رنگ"
@@ -274,6 +280,7 @@ msgstr "نمایش رنگ‌ها…"
 msgid "Fire engine"
 msgstr "ماشین آتش‌نشانی"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "پاپریکا"
@@ -286,6 +293,7 @@ msgstr "آتش اردو"
 msgid "Apricot jam"
 msgstr "مربای زردآلو"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "گل همیشه‌بهار"
@@ -314,6 +322,7 @@ msgstr "زمین تنیس"
 msgid "Rose hip"
 msgstr "نسترن"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "تمشک"
@@ -362,6 +371,7 @@ msgstr "پرچین گل آویز"
 msgid "Bubble gum"
 msgstr "آدامس بادکنکی"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "ارکیده"
@@ -414,6 +424,7 @@ msgstr "استخر شنا"
 msgid "Clear sky"
 msgstr "آسمان صاف"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "یخچال طبیعی"
@@ -426,6 +437,7 @@ msgstr "مه بندر"
 msgid "Lagoon"
 msgstr "تالاب"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "طاووس"
@@ -454,6 +466,7 @@ msgstr "دانهٔ قهوه"
 msgid "Biscuit"
 msgstr "بیسکویت"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "قلعهٔ شنی"
@@ -494,6 +507,7 @@ msgstr "ابر بارانی"
 msgid "Tin can"
 msgstr "قوطی حلبی"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "سنگ‌ریزه"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "همهٔ پرونده‌ها"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "پایه"
 
@@ -603,6 +620,12 @@ msgstr "پایه"
 msgid "Pastel"
 msgstr "پاستلی"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "ذخیره‌شده"
@@ -698,6 +721,7 @@ msgstr "چاپگری یافت نشد"
 msgid "Preset"
 msgstr "پیش‌تنظیم"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "تعداد نسخه"
@@ -719,6 +743,7 @@ msgstr "صفحهٔ {number, number}"
 msgid "Range"
 msgstr "بازه"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "طرف‌ها"
@@ -743,10 +768,12 @@ msgstr "کاغذ"
 msgid "Orientation"
 msgstr "جهت"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "عمودی"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "افقی"
@@ -761,6 +788,7 @@ msgid_plural "{count} pages"
 msgstr[0] "{count} صفحه"
 msgstr[1] "{count} صفحه"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "مقیاس"
@@ -841,10 +869,12 @@ msgstr "US Letter"
 msgid "US Legal"
 msgstr "US Legal"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "Tabloid"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "Executive"
@@ -914,6 +944,9 @@ msgstr "سیاه"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "ماتی"
+
+#~ msgid "Basic"
+#~ msgstr "پایه"
 
 #~ msgid "Number"
 #~ msgstr "عدد"

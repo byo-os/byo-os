@@ -101,28 +101,32 @@ pub struct Entry {
 
 /// The parts of an address, in the order of the fields, and their places in the value
 pub const PARTS: [(&str, usize); 6] = [
+    // Translators: The street with the number of the house
     (tr_later!("Street"), 2),
     (tr_later!("Address line 2"), 1),
     (tr_later!("Postal code"), 5),
     (tr_later!("City"), 3),
-    (tr_later!("Region"), 4),
+    // Translators: The state or province in an address
+    (tr_later!("address", "Region"), 4),
     (tr_later!("Country"), 6),
 ];
 
 /// Kinds of entries, and what they are called
 pub const KINDS: [(&str, &str); 4] = [
-    ("phones", tr_later!("Phone")),
+    ("phones", tr_later!("contact", "Phone")),
     ("emails", tr_later!("Email")),
-    ("addresses", tr_later!("Address")),
+    ("addresses", tr_later!("street", "Address")),
     ("urls", tr_later!("Website")),
 ];
 
 /// Names that are in every form, and those that are only there for who has them, or wants them
 pub const NAMES: [(&str, &str, bool); 9] = [
+    // Translators: What comes before a name, such as “Dr.”
     ("prefix", tr_later!("Prefix"), false),
     ("given", tr_later!("First name"), true),
     ("middle", tr_later!("Middle name"), false),
     ("family", tr_later!("Last name"), true),
+    // Translators: What comes after a name, such as Jr. or PhD
     ("suffix", tr_later!("Suffix"), false),
     ("nickname", tr_later!("Nickname"), false),
     ("company", tr_later!("Company"), true),

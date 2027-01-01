@@ -171,6 +171,7 @@ pub(super) fn family_page(app: &Pages) -> Vec<Part> {
 fn state_of(app: &Pages, member: &Member) -> String {
     let role = family::label_of(&member.role);
     match &*member.state {
+        // Translators: The state of a person who hasn’t joined a group yet
         "invited" => tr!("Invited").to_owned(),
         _ if app
             .model
@@ -297,6 +298,7 @@ fn invitation(app: &Pages, group: &Group) -> Vec<Part> {
     let title = family::invites(by, group);
     let answers = [
         ("decline-group", tr!("Decline")),
+        // Translators: The button to become a member of a group
         ("join-group", tr!("Join")),
     ];
     let mut all = asked(app, group, &title, &group.role, answers);
@@ -358,6 +360,7 @@ fn requests(app: &Pages, group: &Group) -> Option<Part> {
     if questions.is_empty() {
         return None;
     }
+    // Translators: A heading above changes to a group that have to be confirmed
     Some(card("dp-requests", tr!("Requests"), |page| {
         for (i, question) in questions {
             let id = format!("dp-asks-{i}");
@@ -412,6 +415,7 @@ fn decisions(app: &Pages, child: &str) -> Option<Part> {
     if all.is_empty() {
         return None;
     }
+    // Translators: Heading of a list of requests of a child that were answered
     Some(card("dp-decisions", tr!("Decided"), |page| {
         for (i, decision) in all.iter().enumerate() {
             let what = family::label(&decision.what);

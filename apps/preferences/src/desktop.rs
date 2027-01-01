@@ -22,6 +22,7 @@ const PICTURES: &str = "*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
 const FITS: [(&str, &str); 4] = [
     ("cover", tr_later!("Fill screen")),
     ("contain", tr_later!("Fit to screen")),
+    // Translators: How a wallpaper is placed: in the center, in its own size
     ("center", tr_later!("Center")),
     ("tile", tr_later!("Tile")),
 ];
@@ -35,6 +36,7 @@ const SIZES: [(&str, &str); 8] = [
     ("64", tr_later!("Medium")),
     ("96", tr_later!("Large")),
     ("128", tr_later!("Extra large")),
+    // Translators: A size of icons
     ("192", tr_later!("Huge")),
 ];
 
@@ -90,6 +92,7 @@ const PLAIN: [(&str, &str); 14] = [
     ("#d8d8dc", tr_later!("Silver")),
     ("#008080", tr_later!("Teal")),
     ("#3a6ea5", tr_later!("Blue")),
+    // Translators: The color navy blue
     ("#1b2a5c", tr_later!("Navy")),
     ("#5b3a8c", tr_later!("Purple")),
     ("#9c3f6e", tr_later!("Plum")),
@@ -297,6 +300,7 @@ fn draw_now(
         return;
     }
     let fit = settings.get("desktop-fit");
+    // Translators: How the wallpaper fits the screen
     row("fit", tr!("Scaling"), "", page, |page| {
         select("opt-desktop-fit", &later(&FITS), fit, page);
     });

@@ -172,6 +172,7 @@ msgstr "{why} Rust מותקן ב-״{name}״, ולכן ניתן לבנות אות
 msgid "Build the helper on “{name}”?"
 msgstr "לבנות את תוכנית העזר ב-״{name}״?"
 
+#. The verb, on a button: build a program from its source code
 #: services/remote/src/service.rs
 msgid "Build"
 msgstr "בנייה"
@@ -230,6 +231,7 @@ msgstr ""
 msgid "Trust “{name}”?"
 msgstr "לתת אמון ב-״{name}״?"
 
+#. A button that says that the other computer is the right one
 #: services/remote/src/service.rs
 msgid "Trust"
 msgstr "מתן אמון"

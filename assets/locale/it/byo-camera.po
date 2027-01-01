@@ -76,13 +76,23 @@ msgstr "Timer"
 msgid "Camera"
 msgstr "Fotocamera"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "Flash"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "Collega una fotocamera per scattare foto e registrare video."
 msgid "No Camera Found"
 msgstr "Nessuna fotocamera trovata"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "Registra"
@@ -124,6 +135,7 @@ msgstr "Annulla timer"
 msgid "Stop Recording"
 msgstr "Interrompi registrazione"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "Registra video"
@@ -212,3 +224,6 @@ msgstr "L’audio non viene più registrato. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "Il video viene registrato senza audio. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Timer"

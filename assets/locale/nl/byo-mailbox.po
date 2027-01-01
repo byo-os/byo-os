@@ -58,6 +58,7 @@ msgstr "Maak versturen ongedaan"
 msgid "The message couldn’t be sent"
 msgstr "Het bericht kon niet worden verstuurd"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "Voeg bijlage toe"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "Stuur door"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "Gelezen"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "Met vlag"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "Vat samen"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "Archiveer"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "Spam"
 
@@ -175,6 +180,7 @@ msgstr "Schermvullende weergave"
 msgid "Folders"
 msgstr "Mappen"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "Voeg vlag toe"
@@ -194,6 +200,10 @@ msgstr "Alle inkomend"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "Inkomend"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Met vlag"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "niet beveiligd"
 msgid "Review…"
 msgstr "Bekijk…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "vergrendeld"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "Ontgrendel"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "Aan: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "Ongelezen"
 
@@ -404,6 +424,7 @@ msgstr "Lijst met opsommingstekens"
 msgid "Numbered List"
 msgstr "Genummerde lijst"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "Citaat"
@@ -436,10 +457,12 @@ msgstr "Tekststijl"
 msgid "Lists"
 msgstr "Lijsten"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "Voeg in"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "Aan"
@@ -452,6 +475,7 @@ msgstr "Cc"
 msgid "Bcc"
 msgstr "Bcc"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "Onderwerp"
@@ -460,6 +484,7 @@ msgstr "Onderwerp"
 msgid "Cc, Bcc"
 msgstr "Cc, bcc"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "Van"
@@ -618,6 +643,7 @@ msgstr "10 seconden"
 msgid "30 seconds"
 msgstr "30 seconden"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "Vraag"
@@ -634,6 +660,7 @@ msgstr "Voor servers die nieuwe mail niet zelf melden"
 msgid "Notifications for new mail"
 msgstr "Meldingen voor nieuwe mail"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "Lezen"
@@ -650,6 +677,7 @@ msgstr "Laad externe afbeeldingen"
 msgid "Senders can tell when you read their messages"
 msgstr "Afzenders kunnen zien wanneer je hun berichten leest"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "Opstellen"
@@ -666,6 +694,7 @@ msgstr "Geen (alleen op deze computer)"
 msgid "Account"
 msgstr "Account"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "Ongewijzigd"
@@ -766,7 +795,11 @@ msgstr "Het certificaat van {server} wordt door deze computer niet vertrouwd. Mo
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "Je hebt eerder een ander certificaat vertrouwd. Ga niet door, tenzij je weet dat het is vervangen."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "Handtekening"
 
@@ -781,3 +814,12 @@ msgstr "Mail van {address} wordt van deze computer verwijderd, ook wijzigingen d
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Verwijder ook het bewaarde wachtwoord"
+
+#~ msgid "Junk"
+#~ msgstr "Spam"
+
+#~ msgid "Unread"
+#~ msgstr "Ongelezen"
+
+#~ msgid "Signature"
+#~ msgstr "Handtekening"

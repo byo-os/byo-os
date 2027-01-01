@@ -6,16 +6,19 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The simple mode of the calculator, next to Scientific
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Basic"
 msgstr "기본"
 
+#. The calculator with functions such as sine and logarithm
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Scientific"
 msgstr "공학용"
 
+#. A mode of the calculator, with binary and hexadecimal numbers
 #: apps/calculator/src/calculator.rs
 #: apps/calculator/src/draw.rs
 msgid "Programmer"
@@ -33,6 +36,7 @@ msgstr "0으로 나눌 수 없음"
 msgid "Not a real number"
 msgstr "실수가 아님"
 
+#. The result of a calculation such as 0 ÷ 0
 #: apps/calculator/src/decimal.rs
 msgid "Undefined"
 msgstr "정의되지 않음"
@@ -70,10 +74,17 @@ msgctxt "menu"
 msgid "Memory"
 msgstr "메모리"
 
+#. Shows the number in the memory of the calculator
 #: apps/calculator/src/draw.rs
 msgid "Recall"
 msgstr "불러오기"
 
+#: apps/calculator/src/draw.rs
+msgctxt "math"
+msgid "Add"
+msgstr ""
+
+#. Subtracts what is shown from the number in the memory
 #: apps/calculator/src/draw.rs
 msgid "Subtract"
 msgstr "빼기"
@@ -111,6 +122,7 @@ msgstr "8진수"
 msgid "Binary"
 msgstr "2진수"
 
+#. Whole numbers that can be negative; nothing to do with signatures
 #: apps/calculator/src/draw.rs
 msgid "Signed"
 msgstr "부호 있음"
@@ -128,6 +140,7 @@ msgstr "모드"
 msgid "Can’t paste this here"
 msgstr "여기에 붙여넣을 수 없습니다"
 
+#. Puts the old result into the calculation
 #: apps/calculator/src/draw.rs
 #: apps/calculator/src/lib.rs
 msgid "Use"

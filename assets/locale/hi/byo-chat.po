@@ -121,6 +121,7 @@ msgstr "संदेश डिलीट किया गया"
 msgid "Message not available"
 msgstr "संदेश उपलब्ध नहीं"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "संपादित"
@@ -210,6 +211,9 @@ msgid "Pictures and Files"
 msgstr "तस्वीरें और फ़ाइलें"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "अभी कोई नहीं"
 
@@ -331,6 +335,7 @@ msgstr "दूसरे डिवाइस की प्रतीक्षा �
 msgid "Waiting for {people}"
 msgstr "{people} की प्रतीक्षा हो रही है"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "भेजा गया"
@@ -345,13 +350,15 @@ msgstr "नहीं पहुँचा"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
-msgstr "पढ़ लिया गया"
+msgstr "पढ़ा हुआ"
 
 #: apps/chat/src/model.rs
 msgid "Read by {people}"
 msgstr "{people} ने पढ़ लिया"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "पहुँच गया"
@@ -383,3 +390,9 @@ msgstr "तस्वीरें अपने-आप सेव करें"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "हर एक 20 MB तक"
+
+#~ msgid "None yet"
+#~ msgstr "अभी कोई नहीं"
+
+#~ msgid "Read"
+#~ msgstr "पढ़ लिया गया"

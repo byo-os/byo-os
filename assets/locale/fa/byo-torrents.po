@@ -56,6 +56,7 @@ msgstr "انتقال به ابتدا"
 msgid "Move to Bottom"
 msgstr "انتقال به انتها"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "همتاها"
@@ -116,14 +117,16 @@ msgstr[0] "{number} از {count} پرونده، {size}"
 msgstr[1] "{number} از {count} پرونده، {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "بارگیری‌شده"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "بارگذاری‌شده"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}، نسبت {ratio}"
@@ -136,6 +139,7 @@ msgstr "سرعت"
 msgid "Down {down}, up {up}"
 msgstr "بارگیری {down}، بارگذاری {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} متصل، {sending} در حال فرستادن، {receiving} در حال دریافت"
@@ -148,6 +152,7 @@ msgstr "{size} از {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "بله، همتاها فقط از طریق ردیاب‌های آن یافت می‌شوند"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "خصوصی"
@@ -281,6 +286,10 @@ msgid "Torrent error"
 msgstr "خطای تورنت"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "بارگیری‌شده"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "از {count} همتا"
@@ -352,9 +361,13 @@ msgid "No peers available"
 msgstr "همتایی در دسترس نیست"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "در حال بارگیری"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "در حال بذرپاشی"
@@ -363,6 +376,7 @@ msgstr "در حال بذرپاشی"
 msgid "Completed"
 msgstr "انجام‌شده"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "خطاها"
@@ -506,3 +520,6 @@ msgstr "«{name}» فقط از BitTorrent v2 استفاده می‌کند که T
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "تورنت {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "در حال بارگیری"

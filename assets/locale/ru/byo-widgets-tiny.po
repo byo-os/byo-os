@@ -53,6 +53,7 @@ msgstr[2] "Полнолуние через {count} дней"
 msgid "No Photos"
 msgstr "Нет фото"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Таймер"

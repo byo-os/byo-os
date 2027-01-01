@@ -39,10 +39,12 @@ msgstr "Herstel"
 msgid "Not responding"
 msgstr "Reageert niet"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Activiteit"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Test"
@@ -59,6 +61,7 @@ msgstr "Appverbindingen"
 msgid "App Rules"
 msgstr "Appregels"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "Uit system.toml"
 msgid "Profile “{name}”"
 msgstr "Profiel ‘{name}’"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "Actief"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Niet actief"
@@ -236,21 +240,25 @@ msgstr "Alleen vastgelegd"
 msgid "Blocked"
 msgstr "Geblokkeerd"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Programma"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Actie"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Resultaat"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Toont welke regel over een actie beslist. Je niet-toegepaste wijzigingen
 msgid "Shows which rule decides about an action."
 msgstr "Toont welke regel over een actie beslist."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Ontvanger"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Elke"
@@ -318,6 +333,12 @@ msgstr "Firewall"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Bureaubladprotocol"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Gebeurtenissen sturen"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Activiteit"
 
@@ -642,6 +666,7 @@ msgstr "Gebeurtenissen lezen"
 msgid "Send requests"
 msgstr "Verzoeken sturen"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "Verzoek"
@@ -662,6 +687,7 @@ msgstr "Programma’s stoppen"
 msgid "Set environment variables"
 msgstr "Omgevingsvariabelen instellen"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Variabele"
@@ -772,6 +798,9 @@ msgstr "Bepaald door jouw regel ‘{rule}’."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Geen enkele regel is hierop van toepassing."
+
+#~ msgid "Event"
+#~ msgstr "Activiteit"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "de regel voor ‘{app}’"

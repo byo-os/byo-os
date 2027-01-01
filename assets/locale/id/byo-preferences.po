@@ -179,18 +179,23 @@ msgstr "Skema warna"
 msgid "Customize…"
 msgstr "Sesuaikan…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "Tidak aktif"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "Aktif"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "Dipilih"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -371,6 +376,7 @@ msgstr "Ekstra kecil"
 msgid "Extra large"
 msgstr "Ekstra besar"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "Sangat Besar"
@@ -446,6 +452,7 @@ msgstr "Perak"
 msgid "Teal"
 msgstr "Hijau Kebiruan"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "Biru Tua"
@@ -510,6 +517,7 @@ msgstr "Gambar dalam Mode Gelap"
 msgid "Use Same Image"
 msgstr "Gunakan Gambar yang Sama"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "Penskalaan"
@@ -627,10 +635,12 @@ msgstr "Teks dan kontrol tajam. Hanya yang digambar sendiri oleh aplikasi yang d
 msgid "Fractional scaling"
 msgstr "Penskalaan pecahan"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "Tajam"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "Seragam"
@@ -655,6 +665,7 @@ msgstr "Perangkat Lunak, Tanpa Pengomposisian"
 msgid "Software, Simplified"
 msgstr "Perangkat Lunak, Disederhanakan"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -677,10 +688,12 @@ msgstr "4 Abu-abu"
 msgid "Black and White"
 msgstr "Hitam Putih"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "Normal"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -780,6 +793,7 @@ msgstr "Menu aplikasi"
 msgid "Top of screen"
 msgstr "Atas layar"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -787,9 +801,9 @@ msgstr "Di jendela"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "Mengambang"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -993,12 +1007,13 @@ msgstr "Volume"
 msgid "Unmute"
 msgstr "Bunyikan"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "Output"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "Input"
 
@@ -1062,7 +1077,7 @@ msgid "Low Power"
 msgstr "Daya Rendah"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "Seimbang"
 
@@ -1158,6 +1173,7 @@ msgstr "Bidang satu baris dimulai dalam mode sisip"
 msgid "Text editing"
 msgstr "Pengeditan teks"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "Standar"
@@ -1185,6 +1201,7 @@ msgstr "Saat menggulir"
 msgid "Overscroll"
 msgstr "Gulir melewati batas"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "Memantul"
@@ -1228,6 +1245,7 @@ msgstr "Animasi jendela"
 msgid "Fade and zoom"
 msgstr "Memudar dan zoom"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "Pudar"
@@ -1399,6 +1417,7 @@ msgstr "Pengaturan tidak tersedia karena byo-settings tidak berjalan"
 msgid "Nudge Flat"
 msgstr "Nudge Flat"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "Asli"
@@ -1411,6 +1430,7 @@ msgstr "Membulat"
 msgid "Squircle"
 msgstr "Squircle"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "Lingkaran"
@@ -1444,6 +1464,7 @@ msgstr "Posisi dock"
 msgid "App menu style"
 msgstr "Gaya menu aplikasi"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "Judul"
@@ -1480,6 +1501,7 @@ msgstr "Gambar desktop dari tema"
 msgid "Same for all"
 msgstr "Sama untuk semua"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "Berbeda"
@@ -1543,6 +1565,7 @@ msgstr "Desktop dan Dock"
 msgid "Menus"
 msgstr "Menu"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1603,6 +1626,7 @@ msgstr "Kotak Masuk"
 msgid "Photos"
 msgstr "Foto"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "Rumah"
@@ -1651,6 +1675,7 @@ msgstr "Tomat"
 msgid "Not Next to It"
 msgstr "Tidak di Sebelahnya"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "Di Atas"
@@ -1663,6 +1688,7 @@ msgstr "Di Bawah"
 msgid "Not on the same network"
 msgstr "Tidak berada di jaringan yang sama"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "Terkunci"
@@ -1755,11 +1781,13 @@ msgstr "File VPN tidak dapat diimpor di komputer ini"
 msgid "Couldn’t import the file"
 msgstr "Tidak dapat mengimpor file"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "Membuka arsip"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "Ekstrak"
@@ -1767,6 +1795,13 @@ msgstr "Ekstrak"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "Tampilkan isinya"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1791,6 +1826,7 @@ msgstr "Hanya saat perangkat tersebut daring"
 msgid "Pause indexing"
 msgstr "Jeda pengindeksan"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1834,6 +1870,7 @@ msgstr "Muncul di sudut selama beberapa detik. Tekan untuk membukanya, atau sere
 msgid "Include window shadows"
 msgstr "Sertakan bayangan jendela"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "Rekaman"
@@ -1890,6 +1927,7 @@ msgid "After {count} minute"
 msgid_plural "After {count} minutes"
 msgstr[0] "Setelah {count} menit"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "Layar kunci"
@@ -1971,6 +2009,7 @@ msgstr "Item yang disematkan tidak dihitung"
 msgid "Maximum number"
 msgstr "Jumlah maksimum"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "Simpan selama"
@@ -1991,6 +2030,7 @@ msgstr "30 hari"
 msgid "1 year"
 msgstr "1 tahun"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "Selamanya"
@@ -2115,6 +2155,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "panel bilah tugas taskbar"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2161,6 +2202,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "layar monitor display resolusi susunan"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "Daya"
 
@@ -2232,10 +2276,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "sistem komputer"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "Tentang"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2352,10 +2398,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "sandbox batasi file jaringan akses aplikasi"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "Kunci Layar"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2857,16 +2905,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "huruf besar kapital kalimat papan ketik di layar shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "Pintasan titik"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "titik dua kali ketuk spasi papan ketik di layar"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2925,6 +2976,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "prediksi kalimat kata ai model bahasa papan ketik di layar keyboard"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2954,11 +3006,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab terminal kode"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "Bunyi klik tombol"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3534,6 +3588,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "bagikan cetak perangkat lain"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3554,6 +3609,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "hentikan indeks baterai"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3917,6 +3973,7 @@ msgstr "Tab di bawah"
 msgid "Separate page"
 msgstr "Halaman terpisah"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3956,10 +4013,15 @@ msgstr "Layar dan Tidur"
 msgid "Sleep when plugged in"
 msgstr "Tidur saat tersambung ke listrik"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "Tidur"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "Acak"
@@ -3972,6 +4034,7 @@ msgstr "Selalu berbeda setiap kali."
 msgid "Start Now"
 msgstr "Mulai Sekarang"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "Pesan"
@@ -3980,7 +4043,11 @@ msgstr "Pesan"
 msgid "Choose Folder…"
 msgstr "Pilih Folder…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "Mulai"
 
@@ -4025,10 +4092,12 @@ msgstr "Pelajari kata baru"
 msgid "Words stay on this device"
 msgstr "Kata-kata tetap ada di perangkat ini"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Tekan bar spasi dua kali untuk menyisipkan titik"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Menggunakan tanda kutip dan tanda pisah tipografis"
@@ -4062,9 +4131,15 @@ msgstr "Tangan Kiri"
 msgid "Right Hand"
 msgstr "Tangan Kanan"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "Terpisah"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "Mengambang"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4126,6 +4201,7 @@ msgstr "Selalu ada untuk alamat dan kata sandi"
 msgid "Add keyboard"
 msgstr "Tambah papan ketik"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "Prediktif"
@@ -4153,6 +4229,12 @@ msgstr "Di telepon, dan di perangkat lain saat Anda memilih bidang teks"
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "Tetap di layar, meskipun tidak ada yang menerima teks"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4182,6 +4264,7 @@ msgstr "Unduh kata paling umum dari sekitar 40 bahasa"
 msgid "Word lists"
 msgstr "Daftar kata"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "Dapatkan…"
@@ -4203,12 +4286,12 @@ msgstr "Kata yang dipelajari"
 msgid "Removed suggestions"
 msgstr "Saran yang dibuang"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "Pulihkan"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "Tombol"
@@ -4258,6 +4341,7 @@ msgstr "Tombol Navigasi dan Papan Angka"
 msgid "Additional keys"
 msgstr "Tombol tambahan"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "Umpan Balik"
@@ -4265,6 +4349,12 @@ msgstr "Umpan Balik"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "Papan ketik komputer untuk mouse atau layar sentuh"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4312,6 +4402,7 @@ msgstr "Ruang Kerja"
 msgid "Shared ones switch on all displays at once"
 msgstr "Jika bersama, ruang kerja berganti di semua layar sekaligus"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "Terpisah"
@@ -4329,6 +4420,7 @@ msgstr "Menampilkan nomor dan nama setiap layar di layar tersebut"
 msgid "Display numbers"
 msgstr "Nomor layar"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "Identifikasi"
@@ -4357,10 +4449,12 @@ msgstr "Gunakan sebagai"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "Telepon memiliki layar utama, dan aplikasi yang memenuhi layar. Telepon tidak disusun bersama layar lain."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "Potret"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "Lanskap"
@@ -4398,10 +4492,18 @@ msgstr[0] "Resolusi sebelumnya akan dipulihkan dalam {count} detik kecuali Anda 
 msgid "Keep This Resolution?"
 msgstr "Pertahankan Resolusi Ini?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "Pertahankan"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4415,10 +4517,12 @@ msgstr "WEP (tidak aman)"
 msgid "WPA Enterprise"
 msgstr "WPA Enterprise"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "Lemah"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "Cukup"
@@ -4427,6 +4531,7 @@ msgstr "Cukup"
 msgid "Good"
 msgstr "Baik"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "Sangat Baik"
@@ -4491,6 +4596,7 @@ msgstr "Tidak dapat menerapkan perubahan"
 msgid "Automatic (DHCP)"
 msgstr "Otomatis (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "Manual"
@@ -4603,6 +4709,7 @@ msgstr "Jaringan berkuota"
 msgid "Connection"
 msgstr "Sambungan"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "Sinyal"
@@ -4612,6 +4719,7 @@ msgstr "Sinyal"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "Saluran"
@@ -4636,6 +4744,7 @@ msgstr "Alamat IPv6"
 msgid "Hardware address"
 msgstr "Alamat perangkat keras"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "Antarmuka"
@@ -4653,6 +4762,9 @@ msgid "Unpair…"
 msgstr "Batalkan Pemasangan…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "Bergabung"
 
@@ -4705,10 +4817,12 @@ msgstr "Untuk menggunakannya lagi, Anda harus memasangkannya kembali."
 msgid "Its settings will be deleted."
 msgstr "Pengaturannya akan dihapus."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "Lupakan"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Anda akan memerlukan kata sandi untuk bergabung ke jaringan ini lagi."
@@ -4721,6 +4835,7 @@ msgstr "Headset"
 msgid "Headphones"
 msgstr "Headphone"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "Pengeras Suara"
@@ -4733,7 +4848,11 @@ msgstr "Mouse"
 msgid "Game controller"
 msgstr "Pengontrol game"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "Tablet"
 
@@ -4765,6 +4884,7 @@ msgstr "Tekan Control Dua Kali"
 msgid "Press Alt Twice"
 msgstr "Tekan Alt Dua Kali"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "Langsung"
@@ -4773,10 +4893,17 @@ msgstr "Langsung"
 msgid "Online Service"
 msgstr "Layanan Daring"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "Cepat"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "Seimbang"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "Akurat"
@@ -4793,6 +4920,7 @@ msgstr "Ucapan Anda diubah menjadi teks di komputer ini dan tidak dikirim ke man
 msgid "Use the microphone for dictation"
 msgstr "Gunakan mikrofon untuk dikte"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "Pintasan"
@@ -4820,6 +4948,9 @@ msgstr "Teks muncul saat Anda berbicara jika komputer Anda cukup cepat; jika tid
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Model"
 
@@ -4849,7 +4980,11 @@ msgstr "Suara"
 msgid "Not Installed"
 msgstr "Belum Diinstal"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "Contoh"
 
@@ -4881,6 +5016,7 @@ msgstr "Tambah bahasa"
 msgid "Date and time"
 msgstr "Tanggal dan waktu"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "Atur…"
@@ -4966,6 +5102,7 @@ msgstr "Fahrenheit"
 msgid "Temperature"
 msgstr "Suhu"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "Metrik"
@@ -4990,6 +5127,7 @@ msgstr "Printer tidak ditemukan"
 msgid "Printing"
 msgstr "Mencetak"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "Siap"
@@ -5038,10 +5176,16 @@ msgstr "Buka Pengaturan Sistem"
 msgid "VPN files"
 msgstr "File VPN"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "Modern"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5054,6 +5198,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "Workstation"
@@ -5075,9 +5220,22 @@ msgstr "Cocokkan Pengaturan dengan Tema…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "Jika ruang tidak cukup, ikon teratas disembunyikan lebih dahulu"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "Urutan"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5324,6 +5482,7 @@ msgstr "Rentang Dinamis Tinggi"
 msgid "Dock Hiding"
 msgstr "Penyembunyian Dock"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "Peminimalan"
@@ -5396,6 +5555,7 @@ msgstr "Satuan Ukuran"
 msgid "First Day of the Week"
 msgstr "Hari Pertama dalam Seminggu"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "Tab"
@@ -5524,6 +5684,7 @@ msgstr "Pengeditan Teks"
 msgid "Keyboard Navigation"
 msgstr "Navigasi Papan Ketik"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5665,6 +5826,7 @@ msgstr "Beralih dengan Shift"
 msgid "Chinese Punctuation"
 msgstr "Tanda Baca Tionghoa"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "Pembelajaran"
@@ -5674,6 +5836,7 @@ msgstr "Pembelajaran"
 msgid "Provider"
 msgstr "Penyedia"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5687,10 +5850,12 @@ msgstr "PIN"
 msgid "4 to 16 digits"
 msgstr "4 hingga 16 angka"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "Pola"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Kurang aman dibandingkan PIN"
@@ -5763,6 +5928,7 @@ msgstr "Sumber daring dapat melihat alamat IP Anda"
 msgid "Source"
 msgstr "Sumber"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "Topik"
@@ -5951,6 +6117,27 @@ msgstr "Teks hanya dikirim saat Anda memilih alat penulisan"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "Diizinkan menerima teks"
+
+#~ msgid "Power"
+#~ msgstr "Daya"
+
+#~ msgid "Sleep"
+#~ msgstr "Tidur"
+
+#~ msgid "Start"
+#~ msgstr "Mulai"
+
+#~ msgid "Join"
+#~ msgstr "Bergabung"
+
+#~ msgid "Tablet"
+#~ msgstr "Tablet"
+
+#~ msgid "Model"
+#~ msgstr "Model"
+
+#~ msgid "Sample"
+#~ msgstr "Contoh"
 
 #~ msgid "Image"
 #~ msgstr "Gambar"

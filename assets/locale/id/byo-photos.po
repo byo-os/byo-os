@@ -6,12 +6,13 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "Bebas"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
 msgstr "Asli"
 
@@ -153,6 +154,7 @@ msgstr "Album"
 msgid "Video"
 msgstr "Video"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "Diimpor"
@@ -174,9 +176,9 @@ msgid "Lens"
 msgstr "Lensa"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "Eksposur"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -199,6 +201,7 @@ msgstr "Lokasi"
 msgid "Folders"
 msgstr "Folder"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "Sesuaikan"
@@ -215,6 +218,7 @@ msgstr "Pangkas"
 msgid "Tools"
 msgstr "Alat"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "Sempurnakan"
@@ -231,6 +235,7 @@ msgstr "Luruskan"
 msgid "Aspect ratio"
 msgstr "Rasio aspek"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "Balik"
@@ -303,6 +308,11 @@ msgstr "Album Tanpa Judul"
 msgid "Untitled Album {n}"
 msgstr "Album Tanpa Judul {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Eksposur"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "Kontras"
@@ -311,6 +321,7 @@ msgstr "Kontras"
 msgid "Highlights"
 msgstr "Sorotan"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "Bayangan"
@@ -323,26 +334,39 @@ msgstr "Saturasi"
 msgid "Warmth"
 msgstr "Kehangatan"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "Rona"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Asli"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "Cerah"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "Hangat"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "Sejuk"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "Pudar"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "Dramatis"
@@ -351,6 +375,7 @@ msgstr "Dramatis"
 msgid "Mono"
 msgstr "Mono"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "Noir"
@@ -359,11 +384,15 @@ msgstr "Noir"
 msgid "Sepia"
 msgstr "Sepia"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "Perpustakaan"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "Diedit"
 
@@ -584,3 +613,9 @@ msgstr "1/{part} dtk"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} dtk"
+
+#~ msgid "Fade"
+#~ msgstr "Pudar"
+
+#~ msgid "Edited"
+#~ msgstr "Diedit"

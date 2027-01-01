@@ -38,6 +38,7 @@ msgstr "Copier comme chemin"
 msgid "Move Item Here"
 msgstr "Déplacer l’élément ici"
 
+#. Shows files of the same kind as one pile
 #: apps/desktop/src/main.rs
 msgid "Stacks"
 msgstr "Piles"
@@ -58,6 +59,7 @@ msgstr "Taille des icônes par défaut"
 msgid "Show Hidden Files"
 msgstr "Afficher les fichiers masqués"
 
+#. Files are sorted by hand
 #: apps/desktop/src/main.rs
 msgid "Manual"
 msgstr "Manuel"
@@ -90,6 +92,7 @@ msgstr "Application"
 msgid "Change Wallpaper…"
 msgstr "Changer de fond d’écran…"
 
+#. The folder with all files of a person
 #: apps/desktop/src/main.rs
 msgid "Home"
 msgstr "Dossier personnel"

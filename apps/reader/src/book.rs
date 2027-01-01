@@ -10,7 +10,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::{files, split};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, App, Win, index_of};
 use crate::content::{self, Block, Kind};
@@ -44,6 +44,7 @@ const MENUS: [(&str, &[Entry]); 4] = [
             LINE,
             ("find", tr_later!("Find…"), "Ctrl+F"),
             LINE,
+            // Translators: Marks the selected text with a color
             ("highlight-yellow", tr_later!("Highlight"), "Ctrl+Shift+H"),
             ("note", tr_later!("Add Note…"), "Ctrl+Shift+N"),
         ],
@@ -106,6 +107,7 @@ enum Side {
 
 impl Side {
     const ALL: [(Self, &str, &str); 4] = [
+        // Translators: The table of contents of a book
         (Self::Contents, "contents", tr_later!("Contents")),
         (Self::Bookmarks, "bookmarks", tr_later!("Bookmarks")),
         (
@@ -113,7 +115,7 @@ impl Side {
             "highlights",
             trc_later!("marked text", "Highlights"),
         ),
-        (Self::Search, "search", tr_later!("Search")),
+        (Self::Search, "search", tr_later!("noun", "Search")),
     ];
 }
 
@@ -1190,6 +1192,7 @@ fn navigation(book: &BookWindow) -> Vec<Prop> {
     vec![
         val("toolbar", book.id("bar-top")),
         val("title", &*book.title),
+        // Translators: The table of contents of a book
         val("sidebar-title", tr!("Contents")),
         val("class", "w-full h-full"),
         val(
@@ -1353,6 +1356,7 @@ fn toolbar(book: &BookWindow) -> Vec<Part> {
         true if book.shows_side => None,
         true => Some(button(
             "contents",
+            // Translators: The table of contents of a book
             tr!("Contents"),
             "sf:list.bullet fd:view-list",
             false,
@@ -1360,6 +1364,7 @@ fn toolbar(book: &BookWindow) -> Vec<Part> {
         false => {
             let props = [
                 val("name", "sidebar"),
+                // Translators: The table of contents of a book
                 val("label", tr!("Contents")),
                 val("icon", "sf:sidebar.left fd:sidebar-show"),
                 val("toggles", book.id("nav")),
@@ -1452,7 +1457,8 @@ fn top(book: &BookWindow) -> Vec<Part> {
                 let props = [
                     val("options", options.join("\n")),
                     val("value", now),
-                    val("aria-label", tr!("Show")),
+                    // Translators: A label for what the sidebar shows, such as the contents
+                    val("aria-label", trc!("label", "Show")),
                     val("events", "change"),
                     val("class", "w-full"),
                 ];

@@ -19,10 +19,12 @@ msgstr "Hiển thị bàn phím"
 msgid "On-Screen Keyboard"
 msgstr "Bàn phím trên màn hình"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Đi"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "Sửa lỗi"
@@ -51,6 +53,7 @@ msgstr "Nhãn dán"
 msgid "Don’t Suggest Again"
 msgstr "Không gợi ý lại"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "Toàn chiều rộng"
@@ -63,10 +66,12 @@ msgstr "Tay trái"
 msgid "Right-Handed"
 msgstr "Tay phải"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "Tách đôi"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Nổi"

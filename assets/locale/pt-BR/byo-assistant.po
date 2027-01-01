@@ -59,6 +59,7 @@ msgstr "Nenhum erro encontrado"
 msgid "The answer is empty"
 msgstr "A resposta está vazia"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "Revisar"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "Resumir"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Traduzir"
 
@@ -203,3 +207,6 @@ msgstr "Enviar Texto"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "Usar {name} neste Computador"
+
+#~ msgid "Translate"
+#~ msgstr "Traduzir"

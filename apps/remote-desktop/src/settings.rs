@@ -35,6 +35,7 @@ pub static CARDS: [Card; 2] = [
             "ask",
             tr_later!("When another computer requests this screen"),
             tr_later!("Only people who can log in to this computer over SSH can send requests"),
+            // Translators: An option in the settings: ask each time
             Control::Select(&[("ask", tr_later!("Ask")), ("never", tr_later!("Decline"))]),
         )],
     },

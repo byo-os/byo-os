@@ -164,6 +164,7 @@ msgstr "חזרה וקדימה"
 msgid "Remove Bookmark"
 msgstr "הסרת הסימנייה"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "סימנייה"
@@ -192,6 +193,7 @@ msgstr "{number} מתוך {total}"
 msgid "Pages can’t be displayed"
 msgstr "לא ניתן להציג דפים"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "פרטי"
@@ -344,6 +346,7 @@ msgstr "דף הבית"
 msgid "Match the desktop"
 msgstr "התאמה לשולחן העבודה"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "רגיל"
@@ -375,6 +378,12 @@ msgstr "מיקום לשמירת הורדות"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "תיקיית ההורדות"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

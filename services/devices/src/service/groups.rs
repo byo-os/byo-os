@@ -1287,6 +1287,7 @@ impl Service {
                 tr!(
                     "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
                 ),
+                // Translators: The button to become a member of a group
                 tr!("Join"),
             ));
         }

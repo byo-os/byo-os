@@ -700,6 +700,7 @@ pub static NAMES: &[Name] = &[
         "poi",
         &["station", "halt", "subway"],
         "sf:tram.fill",
+        // Translators: A railway or bus station on the map
         tr_later!("Station"),
         13,
     ),
@@ -743,6 +744,7 @@ pub static NAMES: &[Name] = &[
         "poi",
         &["attraction", "theme_park", "zoo", "aquarium"],
         "sf:camera.fill",
+        // Translators: A sight for tourists, on a map
         tr_later!("Attraction"),
         14,
     ),
@@ -750,6 +752,7 @@ pub static NAMES: &[Name] = &[
         "poi",
         &["viewpoint"],
         "sf:binoculars.fill",
+        // Translators: A place on the map with a nice view
         tr_later!("Viewpoint"),
         15,
     ),
@@ -831,7 +834,11 @@ pub static NAMES: &[Name] = &[
     .along(),
     other(&["bus_stop"], "sf:bus.fill", tr_later!("Bus stop")),
     other(&["tram_stop"], "sf:tram.fill", tr_later!("Tram stop")),
-    other(&["library"], "sf:books.vertical.fill", tr_later!("Library")),
+    other(
+        &["library"],
+        "sf:books.vertical.fill",
+        tr_later!("map", "Library"),
+    ),
     other(
         &["town_hall", "courthouse"],
         "sf:building.columns.fill",
@@ -872,11 +879,13 @@ pub static NAMES: &[Name] = &[
         tr_later!("Restaurant"),
     ),
     other(&["cafe"], "sf:cup.and.saucer.fill", tr_later!("Café")),
+    // Translators: A place where people drink, on a map
     other(&["bar", "beer"], "sf:wineglass.fill", tr_later!("Bar")),
     other(&["grocery"], "sf:cart.fill", tr_later!("Groceries")),
     other(
         &["shop", "clothing_store", "bakery", "alcohol_shop"],
         "sf:bag.fill",
+        // Translators: A kind of place on the map
         tr_later!("Shop"),
     ),
     other(
@@ -884,13 +893,16 @@ pub static NAMES: &[Name] = &[
         "sf:envelope.fill",
         tr_later!("Post office"),
     ),
+    // Translators: A bank for money, on a map
     other(&["bank"], "sf:banknote.fill", tr_later!("Bank")),
     other(&["fuel"], "sf:fuelpump.fill", tr_later!("Gas station")),
+    // Translators: A kind of place on the map: where cars can park
     other(&["parking"], "sf:parkingsign", tr_later!("Parking")),
     other(&["sports_centre"], "sf:dumbbell.fill", tr_later!("Sports")),
     other(
         &["swimming_pool", "swimming_area"],
         "sf:figure.pool.swim",
+        // Translators: A swimming pool on the map
         tr_later!("Swimming"),
     ),
     other(&["playground"], "sf:figure.play", tr_later!("Playground")),

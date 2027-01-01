@@ -680,6 +680,7 @@ impl Sheet {
         let (actions, openers) = rest.split_at(self.offer.actions.len().min(rest.len()));
         self.list("actions", actions, page, |_, _, _| ());
         if !openers.is_empty() {
+            // Translators: A heading above apps that can open the file
             self.label("openers", tr!("Open with"), page);
             self.list("openers", openers, page, |_, _, _| ());
         }

@@ -120,6 +120,7 @@ msgstr "Tin nhắn đã bị xóa"
 msgid "Message not available"
 msgstr "Tin nhắn không khả dụng"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Đã sửa"
@@ -208,6 +209,9 @@ msgid "Pictures and Files"
 msgstr "Hình và tệp"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Chưa có"
 
@@ -328,6 +332,7 @@ msgstr "Đang chờ các thiết bị khác"
 msgid "Waiting for {people}"
 msgstr "Đang chờ {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Đã gửi"
@@ -342,6 +347,7 @@ msgstr "Không gửi được"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Đã đọc"
 
@@ -349,6 +355,7 @@ msgstr "Đã đọc"
 msgid "Read by {people}"
 msgstr "{people} đã đọc"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Đã nhận"
@@ -380,3 +387,9 @@ msgstr "Tự động lưu hình"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Tối đa 20 MB mỗi hình"
+
+#~ msgid "None yet"
+#~ msgstr "Chưa có"
+
+#~ msgid "Read"
+#~ msgstr "Đã đọc"

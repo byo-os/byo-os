@@ -39,10 +39,12 @@ msgstr "Kembalikan"
 msgid "Not responding"
 msgstr "Tidak merespons"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Aktivitas"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Uji"
@@ -59,6 +61,7 @@ msgstr "Sambungan Aplikasi"
 msgid "App Rules"
 msgstr "Aturan Aplikasi"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "Dari system.toml"
 msgid "Profile “{name}”"
 msgstr "Profil “{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "Berjalan"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Tidak berjalan"
@@ -236,21 +240,25 @@ msgstr "Hanya dicatat"
 msgid "Blocked"
 msgstr "Diblokir"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Program"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Tindakan"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Hasil"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Menampilkan aturan yang menentukan suatu tindakan. Perubahan Anda yang b
 msgid "Shows which rule decides about an action."
 msgstr "Menampilkan aturan yang menentukan suatu tindakan."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Penerima"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Apa pun"
@@ -318,6 +333,12 @@ msgstr "Firewall"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Protokol Desktop"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Mengirim peristiwa"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Acara"
 
@@ -642,6 +666,7 @@ msgstr "Membaca peristiwa"
 msgid "Send requests"
 msgstr "Mengirim permintaan"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "Permintaan"
@@ -662,6 +687,7 @@ msgstr "Menghentikan program"
 msgid "Set environment variables"
 msgstr "Mengatur variabel lingkungan"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Variabel"
@@ -772,6 +798,9 @@ msgstr "Ditentukan oleh aturan Anda “{rule}”."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Tidak ada aturan yang mencakup ini."
+
+#~ msgid "Event"
+#~ msgstr "Acara"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "aturan untuk “{app}”"

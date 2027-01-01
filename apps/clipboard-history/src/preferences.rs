@@ -44,6 +44,7 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "days",
                 "7",
+                // Translators: For how long copied things are kept. A time follows, such as “7 days”
                 tr_later!("Keep for"),
                 "",
                 Control::Select(&[
@@ -51,6 +52,7 @@ pub static CARDS: [Card; 3] = [
                     ("7", tr_later!("7 days")),
                     ("30", tr_later!("30 days")),
                     ("365", tr_later!("1 year")),
+                    // Translators: How long what was copied is kept
                     ("0", tr_later!("Forever")),
                 ]),
             ),

@@ -159,10 +159,12 @@ msgstr "Ouvrir les nouvelles fenêtres dans"
 msgid "Home folder"
 msgstr "Dossier personnel"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Shell"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "S’applique aux nouveaux onglets"

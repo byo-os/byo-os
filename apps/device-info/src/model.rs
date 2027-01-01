@@ -26,6 +26,7 @@ pub const SECTIONS: [(&str, &str, &str); 15] = [
     ),
     (
         "graphics",
+        // Translators: The graphics card of the computer
         tr_later!("Graphics"),
         "sf:cube.transparent fd:video-display",
     ),

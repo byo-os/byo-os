@@ -30,10 +30,12 @@ msgstr "선택 부분 기록"
 msgid "Manage Components…"
 msgstr "구성요소 관리…"
 
+#. A button that starts recording a video of the screen
 #: services/capture/src/draw.rs
 msgid "Record"
 msgstr "녹음"
 
+#. The verb, on a button: take a picture of the screen
 #: services/capture/src/draw.rs
 msgid "Capture"
 msgstr "캡처"
@@ -54,7 +56,11 @@ msgstr "클립보드"
 msgid "Other Folder…"
 msgstr "다른 폴더…"
 
+#. Waits some seconds before the picture is taken
 #: services/capture/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "타이머"
 
@@ -297,3 +303,6 @@ msgstr "PipeWire가 실행 중이 아니어서 사운드를 사용할 수 없습
 #: services/capture/src/sound.rs
 msgid "PipeWire couldn’t start recording: {error}"
 msgstr "PipeWire에서 녹음을 시작할 수 없습니다: {error}"
+
+#~ msgid "Timer"
+#~ msgstr "타이머"

@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Device"
 msgstr "Perangkat"
 
+#. The verb: shows the files of another device
 #: apps/devices/src/draw.rs
 msgid "Open Files"
 msgstr "Buka File"
@@ -27,6 +28,7 @@ msgstr "Buka File"
 msgid "Open Terminal"
 msgstr "Buka Terminal"
 
+#. The verb: shows the apps of another device
 #: apps/devices/src/draw.rs
 msgid "Open Apps"
 msgstr "Buka Aplikasi"
@@ -39,6 +41,7 @@ msgstr "Tampilkan Layar"
 msgid "Use as Trackpad and Keyboard"
 msgstr "Gunakan sebagai Trackpad dan Papan Ketik"
 
+#. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
 msgstr "Bunyikan"
@@ -55,10 +58,12 @@ msgstr "Layar Penuh"
 msgid "This Device"
 msgstr "Perangkat Ini"
 
+#. The state of a device
 #: apps/devices/src/draw.rs
 msgid "Not confirmed"
 msgstr "Belum dikonfirmasi"
 
+#. The state of a device that its owner can’t find
 #: apps/devices/src/draw.rs
 msgid "Lost"
 msgstr "Hilang"

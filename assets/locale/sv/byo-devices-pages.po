@@ -6,6 +6,7 @@ msgstr ""
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "Öppna filer"
@@ -26,6 +27,7 @@ msgstr "Terminal"
 msgid "Can’t open the terminal"
 msgstr "Det går inte att öppna terminalen"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "Öppna appar"
@@ -66,6 +68,7 @@ msgstr "Styrplatta"
 msgid "Can’t control this device"
 msgstr "Det går inte att styra enheten"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "Personen kan inte ansluta till dina enheter eller se när du är online 
 msgid "Block “{title}”?"
 msgstr "Vill du blockera ”{title}”?"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "Blockera"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "Välj hur du kommer in igen om du förlorar alla dina enheter."
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "Du får också en kod via mejl."
 
@@ -383,6 +393,7 @@ msgstr "Någon bekräftar att det är du"
 msgid "Trusted person"
 msgstr "Betrodd person"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "Återställning"
@@ -563,6 +574,7 @@ msgstr "Inte tillgängligt utan en server"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "Om du förlorar alla dina enheter kan du inte återställa kontot."
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "Ange …"
@@ -638,10 +650,15 @@ msgstr "Inte ens någon som får in en enhet på ditt konto kan styra de andra u
 msgid "Remote access"
 msgstr "Fjärråtkomst"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "Angiven"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "Inte angiven"
@@ -718,6 +735,7 @@ msgstr "Barn"
 msgid "For All My Devices"
 msgstr "För alla mina enheter"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -797,6 +815,7 @@ msgstr "Bara på samma nätverk, utan server"
 msgid "Set Up for a Child…"
 msgstr "Ställ in för ett barn …"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "Förlorad"
@@ -930,6 +949,7 @@ msgstr "Dela mappar och kalendrar och ange gränser för barn."
 msgid "Add Member…"
 msgstr "Lägg till medlem …"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -985,6 +1005,7 @@ msgstr "Någon"
 msgid "Decline"
 msgstr "Avböj"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1015,6 +1036,8 @@ msgstr "Lämna gruppen …"
 msgid "To leave, make someone else an organizer first."
 msgstr "Gör någon annan till organisatör först om du vill lämna."
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1028,6 +1051,7 @@ msgstr "Barnet ser vad du bestämmer."
 msgid "Update BYO/OS to allow this."
 msgstr "Uppdatera BYO/OS för att tillåta detta."
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "Avgjorda"
@@ -1213,6 +1237,7 @@ msgstr "Vill ansluta"
 msgid "Needs help"
 msgstr "Behöver hjälp"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "Återställt"
@@ -1221,6 +1246,7 @@ msgstr "Återställt"
 msgid "New role"
 msgstr "Ny roll"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "Frågade"
@@ -1235,8 +1261,9 @@ msgid "Groups"
 msgstr "Grupper"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "Blockerad"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1255,6 +1282,7 @@ msgstr "Ny grupp …"
 msgid "Add Person…"
 msgstr "Lägg till person …"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "Avsluta"
@@ -1304,6 +1332,7 @@ msgstr "Du har bekräftat att det är rätt person. Personens andra enheter kan 
 msgid "They have chosen you to confirm that it’s them."
 msgstr "Personen har valt dig för att bekräfta sin identitet."
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "Hjälp …"
@@ -1325,6 +1354,10 @@ msgid "Unblock"
 msgstr "Avblockera"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Blockerad"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "Anpassade behörigheter"
 
@@ -1340,6 +1373,7 @@ msgstr "Även delade mappar och skrivare"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "Kontrollera att det verkligen är personens enheter. Båda måste vara på plats eller i ett samtal."
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1381,6 +1415,7 @@ msgstr "Det går inte att ändra när lösenfrasen efterfrågas"
 msgid "Can’t stop the session"
 msgstr "Det går inte att stoppa sessionen"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "Organisatör"
@@ -1533,10 +1568,12 @@ msgstr "Något som den här versionen inte känner till"
 msgid "Ask the first time"
 msgstr "Fråga första gången"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "Fråga"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "Vardagligt"
@@ -1633,6 +1670,7 @@ msgstr "Uppdaterade en kopia av en delad mapp"
 msgid "Use my printers"
 msgstr "Använda mina skrivare"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "Skrev ut"
@@ -1828,6 +1866,7 @@ msgstr "En vuxen måste tillåta detta först."
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "Du kan inte längre öppna det som delas där. De andra finns kvar bland dina kontakter. Någon måste bjuda in dig om du vill komma tillbaka."
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "Lämna"
@@ -2153,6 +2192,7 @@ msgstr "Bekräfta bara om båda visar samma nummer:"
 msgid "Confirm on the other device."
 msgstr "Bekräfta på den andra enheten."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "Numren stämmer"
@@ -2169,6 +2209,7 @@ msgstr "Jag har förlorat dem …"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "Ange koden som skickades till din mejladress. Om du fortfarande har andra enheter måste du bekräfta den här på var och en av dem."
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "Kod"
@@ -2483,6 +2524,7 @@ msgstr "Den är inte online och låses så snart den är det."
 msgid "Remove from Account…"
 msgstr "Ta bort från kontot …"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "Lås"
@@ -2731,6 +2773,7 @@ msgstr "Personerna, grupperna och de delade mapparna som du har här följer med
 msgid "Don’t Move"
 msgstr "Flytta inte"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "Flytta"
@@ -2856,6 +2899,9 @@ msgid "Install App"
 msgstr "Installera app"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Lås skärmen"
 
@@ -2900,6 +2946,7 @@ msgstr "Som gäst"
 msgid "Online"
 msgstr "Online"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "I vila"
@@ -3124,6 +3171,12 @@ msgstr "Den andra enheten svarar inte."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Den andra enheten har en annan version av BYO/OS. Uppdatera båda och försök igen."
+
+#~ msgid "Set"
+#~ msgstr "Angiven"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Lås skärmen"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "Öppna Inställningar på en ny enhet och välj ”Ställ in konto” och ”Logga in …”."

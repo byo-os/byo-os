@@ -477,6 +477,7 @@ msgstr "「{device}」から送信されました。"
 msgid "Always accept from {name}"
 msgstr "{name}からは常に受け入れる"
 
+#. What was sent, on its own in a list, next to “a link” and “files”
 #: services/transfer/src/words.rs
 msgid "text"
 msgstr "テキスト"

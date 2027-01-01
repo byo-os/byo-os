@@ -38,6 +38,14 @@ msgstr "ऐसा करने वाला कोई ऐप इंस्टॉ�
 msgid "The app couldn’t be opened: {error}"
 msgstr "ऐप नहीं खोला जा सका: {error}"
 
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+#, fuzzy
+#| msgid "Shared"
+msgctxt "noun"
+msgid "Share"
+msgstr "साझा"
+
 #: services/share/src/give.rs
 msgid "Save {count} File"
 msgid_plural "Save {count} Files"
@@ -113,6 +121,7 @@ msgstr "संपर्क…"
 msgid "All Apps…"
 msgstr "सभी ऐप…"
 
+#. A heading above apps that can open the file
 #: services/share/src/sheet.rs
 msgid "Open with"
 msgstr "इससे खोलें"

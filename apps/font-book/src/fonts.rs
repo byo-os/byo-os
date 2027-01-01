@@ -253,45 +253,51 @@ impl Glyph {
 pub const SCRIPTS: [(&str, &str, &str); 32] = [
     (
         "Latn",
+        // Translators: A writing system (script), not the language
         tr_later!("Latin"),
         "The quick brown fox jumps over the lazy dog", // Not translated
     ),
     (
         "Grek",
-        tr_later!("Greek"),
+        tr_later!("script", "Greek"),
         "Ξεσκεπάζω την ψυχοφθόρα βδελυγμία",
     ),
     (
         "Cyrl",
+        // Translators: The script, not the language
         tr_later!("Cyrillic"),
         "Съешь ещё этих мягких французских булок",
     ),
+    // Translators: The script, not the language
     ("Armn", tr_later!("Armenian"), "Բոլոր մարդիկ ծնվում են ազատ"),
     (
         "Hebr",
-        tr_later!("Hebrew"),
+        tr_later!("script", "Hebrew"),
         "דג סקרן שט בים מאוכזב ולפתע מצא חברה",
     ),
     (
         "Arab",
-        tr_later!("Arabic"),
+        tr_later!("script", "Arabic"),
         "نص حكيم له سر قاطع وذو شأن عظيم",
     ),
     ("Syrc", tr_later!("Syriac"), "ܟܠ ܒܪܢܫܐ ܒܪܝܠܗ ܚܐܪܐ"),
     ("Thaa", tr_later!("Thaana"), "ހުރިހާ އިންސާނުން"),
     (
         "Deva",
+        // Translators: The script, not the language
         tr_later!("Devanagari"),
         "सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात स्वतन्त्रता है",
     ),
     (
         "Beng",
+        // Translators: The script, not the language
         tr_later!("Bengali"),
         "সমস্ত মানুষ স্বাধীনভাবে জন্মগ্রহণ করে",
     ),
     ("Guru", tr_later!("Gurmukhi"), "ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਜ਼ਾਦ ਹੈ"),
     (
         "Gujr",
+        // Translators: A writing system (script), not the language
         tr_later!("Gujarati"),
         "પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો સમાન છે",
     ),
@@ -304,36 +310,43 @@ pub const SCRIPTS: [(&str, &str, &str); 32] = [
     ("Telu", tr_later!("Telugu"), "మానవులందరూ స్వతంత్రులుగా జన్మించారు"),
     (
         "Knda",
+        // Translators: A writing system (script), not the language
         tr_later!("Kannada"),
         "ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿ ಹುಟ್ಟಿದ್ದಾರೆ",
     ),
     (
         "Mlym",
+        // Translators: A writing system (script), not the language
         tr_later!("Malayalam"),
         "മനുഷ്യരെല്ലാവരും സ്വതന്ത്രരായി ജനിച്ചിട്ടുള്ളവരാണ്",
     ),
     ("Sinh", tr_later!("Sinhala"), "සියලු මනුෂ්‍යයෝ නිදහස්ව උපත ලබා ඇත"),
     ("Thai", tr_later!("Thai"), "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า"),
+    // Translators: A writing system (script), not the language
     ("Laoo", tr_later!("Lao"), "ມະນຸດທຸກຄົນເກີດມາມີກຽດສັກສີ"),
     ("Tibt", tr_later!("Tibetan"), "འགྲོ་བ་མིའི་རིགས་རྒྱུད་ཡོངས་ལ"),
+    // Translators: The script, not the language
     ("Mymr", tr_later!("Burmese"), "လူတိုင်းသည် တူညီ လွတ်လပ်သော"),
     (
         "Geor",
         tr_later!("Georgian"),
         "ყველა ადამიანი იბადება თავისუფალი",
     ),
+    // Translators: The script, not the language
     ("Ethi", tr_later!("Ethiopic"), "የሰው ልጅ ሁሉ ሲወለድ ነጻ"),
+    // Translators: The script, not the language
     ("Cher", tr_later!("Cherokee"), "ᏂᎦᏓ ᎠᏂᏴᏫ ᏂᎨᎫᏓᎸᎾ"),
     ("Khmr", tr_later!("Khmer"), "មនុស្សទាំងអស់កើតមកមានសេរីភាព"),
+    // Translators: A writing system (script), not the language
     ("Mong", tr_later!("Mongolian"), "ᠬᠦᠮᠦᠨ ᠪᠦᠷ ᠲᠥᠷᠥᠵᠦ"),
     (
         "Jpan",
-        tr_later!("Japanese"),
+        tr_later!("script", "Japanese"),
         "いろはにほへと ちりぬるを 永遠の東京",
     ),
     (
         "Kore",
-        tr_later!("Korean"),
+        tr_later!("script", "Korean"),
         "모든 인간은 태어날 때부터 자유로우며",
     ),
     (

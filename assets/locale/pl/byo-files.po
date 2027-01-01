@@ -6,10 +6,12 @@ msgstr ""
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "wolne: {size}"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "tylko do odczytu"
@@ -188,6 +190,7 @@ msgstr "Dodaj do paska bocznego"
 msgid "Move Item Here"
 msgstr "Przenieś element tutaj"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Stosy"
@@ -254,6 +257,7 @@ msgstr[0] "Usunąć {count} element?"
 msgstr[1] "Usunąć {count} elementy?"
 msgstr[2] "Usunąć {count} elementów?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Ręcznie"
@@ -363,6 +367,7 @@ msgstr "Dzisiaj o {time}"
 msgid "Yesterday at {time}"
 msgstr "Wczoraj o {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -451,6 +456,7 @@ msgstr "Wyszukiwanie jest niedostępne. Usługa wyszukiwania nie jest uruchomion
 msgid "Untitled Folder"
 msgstr "Folder bez tytułu"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -645,12 +651,17 @@ msgstr[0] "{count} plik"
 msgstr[1] "{count} pliki"
 msgstr[2] "{count} plików"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Zmodyfikowano"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Utworzono"
 
@@ -662,6 +673,9 @@ msgstr "Gdzie"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Oryginał"
 
@@ -761,10 +775,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Usługa tworząca archiwa nie jest uruchomiona"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Zablokowany"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Wykonywalny"
 
@@ -855,10 +875,12 @@ msgstr "Widok"
 msgid "Icons"
 msgstr "Ikony"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Drzewo"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Kolumny"
@@ -914,3 +936,18 @@ msgstr "nie zawiera żadnych plików"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "Nie można utworzyć „{name}”: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Zmodyfikowano"
+
+#~ msgid "Created"
+#~ msgstr "Utworzono"
+
+#~ msgid "Original"
+#~ msgstr "Oryginał"
+
+#~ msgid "Locked"
+#~ msgstr "Zablokowany"
+
+#~ msgid "Executable"
+#~ msgstr "Wykonywalny"

@@ -55,14 +55,17 @@ msgstr "หมายเลข"
 msgid "Signature"
 msgstr "ลายเซ็น"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "เบลอ"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "ทำเป็นพิกเซล"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "ปิดทับด้วยสีดำ"
@@ -106,6 +109,7 @@ msgstr "บันทึกภาพเคลื่อนไหวได้เฉ
 msgid "The file can’t be saved: {error}"
 msgstr "บันทึกไฟล์ไม่ได้: {error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "การวาด"
@@ -114,6 +118,7 @@ msgstr "การวาด"
 msgid "Shapes"
 msgstr "รูปทรง"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "การปิดทับข้อมูล"
@@ -142,6 +147,7 @@ msgstr "ไม่มีไฟล์ที่เปิดอยู่"
 msgid "The path has to be absolute"
 msgstr "เส้นทางต้องเป็นแบบสัมบูรณ์"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "วงล้อ"
@@ -274,6 +280,7 @@ msgstr "แสดงสี…"
 msgid "Fire engine"
 msgstr "รถดับเพลิง"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "ปาปริก้า"
@@ -286,6 +293,7 @@ msgstr "กองไฟ"
 msgid "Apricot jam"
 msgstr "แยมแอปริคอต"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "ดาวเรือง"
@@ -314,6 +322,7 @@ msgstr "สนามเทนนิส"
 msgid "Rose hip"
 msgstr "โรสฮิป"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "ราสป์เบอร์รี"
@@ -362,6 +371,7 @@ msgstr "พุ่มฟูเชีย"
 msgid "Bubble gum"
 msgstr "หมากฝรั่ง"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "กล้วยไม้"
@@ -414,6 +424,7 @@ msgstr "สระว่ายน้ำ"
 msgid "Clear sky"
 msgstr "ท้องฟ้าสดใส"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "ธารน้ำแข็ง"
@@ -426,6 +437,7 @@ msgstr "หมอกที่ท่าเรือ"
 msgid "Lagoon"
 msgstr "ลากูน"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "นกยูง"
@@ -454,6 +466,7 @@ msgstr "เมล็ดกาแฟ"
 msgid "Biscuit"
 msgstr "บิสกิต"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "ปราสาททราย"
@@ -494,6 +507,7 @@ msgstr "เมฆฝน"
 msgid "Tin can"
 msgstr "กระป๋องดีบุก"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "ก้อนกรวด"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "ไฟล์ทั้งหมด"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "พื้นฐาน"
 
@@ -603,6 +620,12 @@ msgstr "พื้นฐาน"
 msgid "Pastel"
 msgstr "พาสเทล"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "บันทึกไว้"
@@ -698,6 +721,7 @@ msgstr "ไม่พบเครื่องพิมพ์"
 msgid "Preset"
 msgstr "ค่าที่ตั้งไว้ล่วงหน้า"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "สำเนา"
@@ -719,6 +743,7 @@ msgstr "หน้า {number, number}"
 msgid "Range"
 msgstr "ช่วงหน้า"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "ด้านที่พิมพ์"
@@ -743,10 +768,12 @@ msgstr "กระดาษ"
 msgid "Orientation"
 msgstr "แนวกระดาษ"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "แนวตั้ง"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "แนวนอน"
@@ -760,6 +787,7 @@ msgid "{count} page"
 msgid_plural "{count} pages"
 msgstr[0] "{count} หน้า"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "อัตราส่วน"
@@ -840,10 +868,12 @@ msgstr "US Letter"
 msgid "US Legal"
 msgstr "US Legal"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "Tabloid"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "Executive"
@@ -912,6 +942,9 @@ msgstr "สีดำ"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "ความทึบแสง"
+
+#~ msgid "Basic"
+#~ msgstr "พื้นฐาน"
 
 #~ msgid "Number"
 #~ msgstr "ตัวเลข"

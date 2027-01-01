@@ -22,6 +22,7 @@ msgstr "वर्ण कॉपी करें"
 msgid "Disable or Enable"
 msgstr "अक्षम या सक्षम करें"
 
+#. A page that shows all letters of a font
 #: apps/font-book/src/draw.rs
 msgid "Specimen"
 msgstr "नमूना"
@@ -71,6 +72,11 @@ msgid "Handwriting"
 msgstr "हस्तलेखन"
 
 #: apps/font-book/src/draw.rs
+msgctxt "font"
+msgid "Display"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
 msgid "Symbols"
 msgstr "चिह्न"
 
@@ -116,6 +122,7 @@ msgid "All of its styles will be moved to the Trash, and apps can’t use this f
 msgstr "इसकी सभी शैलियाँ रद्दी में डाल दी जाएँगी, और ऐप अब इस फ़ॉन्ट का उपयोग नहीं कर सकेंगे।"
 
 #: apps/font-book/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "दृश्य"
 
@@ -139,6 +146,7 @@ msgstr "अक्षम करें"
 msgid "Languages"
 msgstr "भाषाएँ"
 
+#. The text that shows what the fonts look like
 #: apps/font-book/src/draw.rs
 msgid "Sample"
 msgstr "नमूना"
@@ -147,6 +155,7 @@ msgstr "नमूना"
 msgid "Enter sample text"
 msgstr "नमूना टेक्स्ट डालें"
 
+#. The state of a font
 #: apps/font-book/src/draw.rs
 msgid "Disabled"
 msgstr "अक्षम"
@@ -274,32 +283,35 @@ msgstr "लाइसेंस"
 msgid "License website"
 msgstr "लाइसेंस की वेबसाइट"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Latin"
 msgstr "लैटिन"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Greek"
-msgstr "ग्रीक"
+msgstr ""
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Cyrillic"
 msgstr "सिरिलिक"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Armenian"
 msgstr "आर्मेनियाई"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Hebrew"
-msgstr "हिब्रू"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Arabic"
-msgstr "अरबी"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -309,10 +321,12 @@ msgstr "सिरिएक"
 msgid "Thaana"
 msgstr "थाना"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Devanagari"
 msgstr "देवनागरी"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Bengali"
 msgstr "बांग्ला"
@@ -321,6 +335,7 @@ msgstr "बांग्ला"
 msgid "Gurmukhi"
 msgstr "गुरुमुखी"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Gujarati"
 msgstr "गुजराती"
@@ -337,10 +352,12 @@ msgstr "तमिल"
 msgid "Telugu"
 msgstr "तेलुगु"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Kannada"
 msgstr "कन्नड़"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Malayalam"
 msgstr "मलयालम"
@@ -354,6 +371,7 @@ msgstr "सिंहली"
 msgid "Thai"
 msgstr "थाई"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Lao"
 msgstr "लाओ"
@@ -362,6 +380,7 @@ msgstr "लाओ"
 msgid "Tibetan"
 msgstr "तिब्बती"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Burmese"
 msgstr "बर्मी"
@@ -370,10 +389,12 @@ msgstr "बर्मी"
 msgid "Georgian"
 msgstr "जॉर्जियाई"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Ethiopic"
 msgstr "इथियोपिक"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Cherokee"
 msgstr "चेरोकी"
@@ -382,19 +403,20 @@ msgstr "चेरोकी"
 msgid "Khmer"
 msgstr "खमेर"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Mongolian"
 msgstr "मंगोलियाई"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Japanese"
-msgstr "जापानी"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Korean"
-msgstr "कोरियाई"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -470,6 +492,7 @@ msgstr "फ़िनिश"
 msgid "Icelandic"
 msgstr "आइसलैंडिक"
 
+#. The language of Poland
 #: apps/font-book/src/texts.rs
 msgid "Polish"
 msgstr "पोलिश"
@@ -515,5 +538,28 @@ msgid "Bulgarian"
 msgstr "बल्गेरियाई"
 
 #: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr "ग्रीक"
+
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr "हिब्रू"
+
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr "अरबी"
+
+#: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "हिन्दी"
+
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr "जापानी"
+
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr "कोरियाई"
+
+#~ msgid "View"
+#~ msgstr "दृश्य"

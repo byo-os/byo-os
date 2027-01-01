@@ -50,6 +50,7 @@ msgstr "Не удалось удалить часть данных учетно�
 msgid "Forwarded message"
 msgstr "Пересланное сообщение"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "От кого"
@@ -58,6 +59,7 @@ msgstr "От кого"
 msgid "Subject"
 msgstr "Тема"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "Кому"
@@ -196,6 +198,7 @@ msgstr "Отметить как прочитанное"
 msgid "Mark as Unread"
 msgstr "Отметить как непрочитанное"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Отметить флажком"
@@ -208,6 +211,7 @@ msgstr "Убрать флажок"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Флажок должен иметь значение «seen» или «flagged»."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Архивировать"
 msgid "Move to Junk"
 msgstr "Переместить в «Спам»"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Перенести"
@@ -413,6 +418,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Архив"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "Спам"

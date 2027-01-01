@@ -18,6 +18,7 @@ pub struct List {
 }
 
 /// The name of the list that is there from the start, which is translated where it is shown
+// Translators: Shares and funds that someone follows
 const FIRST: &str = tr_later!("Watchlist");
 
 impl List {

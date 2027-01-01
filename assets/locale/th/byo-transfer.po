@@ -477,6 +477,7 @@ msgstr "ส่งจาก “{device}”"
 msgid "Always accept from {name}"
 msgstr "ยอมรับจาก {name} เสมอ"
 
+#. What was sent, on its own in a list, next to “a link” and “files”
 #: services/transfer/src/words.rs
 msgid "text"
 msgstr "ข้อความ"

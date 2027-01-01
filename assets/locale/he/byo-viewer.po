@@ -47,6 +47,7 @@ msgstr "רמת הגדלה"
 msgid "Zoom"
 msgstr "הגדלה והקטנה"
 
+#. Drawing and writing on a picture or PDF
 #: apps/viewer/src/drawing.rs
 #: apps/viewer/src/main.rs
 msgid "Markup"
@@ -93,6 +94,7 @@ msgstr "צורות מלאות"
 msgid "New Signature…"
 msgstr "חתימה חדשה…"
 
+#. Goes to the first page
 #: apps/viewer/src/main.rs
 msgid "First"
 msgstr "הראשון"
@@ -101,6 +103,7 @@ msgstr "הראשון"
 msgid "Last"
 msgstr "האחרון"
 
+#. The name of the app for pictures and PDFs, not a person
 #: apps/viewer/src/main.rs
 msgid "Viewer"
 msgstr "מציג"
@@ -113,6 +116,7 @@ msgstr "פתחו תמונות או מסמכים כדי לצפות בהם"
 msgid "Save a Copy"
 msgstr "שמירת עותק"
 
+#. The name of a copy of a file
 #: apps/viewer/src/main.rs
 msgid "{name} copy"
 msgstr "עותק של {name}"
@@ -210,14 +214,17 @@ msgstr "מספר"
 msgid "Signature"
 msgstr "חתימה"
 
+#. A tool that makes a part of a page unreadable
 #: apps/viewer/src/tools.rs
 msgid "Blur"
 msgstr "טשטוש"
 
+#. A tool that hides a part of a picture under large squares
 #: apps/viewer/src/tools.rs
 msgid "Pixelate"
 msgstr "פיקסול"
 
+#. The verb: a tool that covers a part of a page with black
 #: apps/viewer/src/tools.rs
 msgid "Black Out"
 msgstr "השחרה"
@@ -244,6 +251,7 @@ msgstr "עבה"
 msgid "Very thick"
 msgstr "עבה מאוד"
 
+#. The activity, not a picture: a group of tools
 #: apps/viewer/src/tools.rs
 msgid "Drawing"
 msgstr "ציור"
@@ -252,6 +260,7 @@ msgstr "ציור"
 msgid "Shapes"
 msgstr "צורות"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: apps/viewer/src/tools.rs
 msgid "Redaction"
 msgstr "הסתרת מידע"

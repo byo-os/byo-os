@@ -305,6 +305,7 @@ msgstr "“{group}” में बच्चे के रूप में श�
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "इसके बाद उसमें मौजूद वयस्क तय करते हैं कि आप किससे कनेक्ट हो सकते हैं और किन समूहों में शामिल हो सकते हैं या उन्हें छोड़ सकते हैं। वे आपके खाते में वापस आने में भी आपकी मदद कर सकते हैं।"
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "शामिल हों"
@@ -364,6 +365,14 @@ msgstr "वे समूह को नहीं बदल सकते।"
 msgid "Unnamed Device"
 msgstr "बिना नाम का डिवाइस"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "“{name}” अभी मदद नहीं कर सकते"
@@ -412,7 +421,11 @@ msgstr "“{about}” को इंस्टॉल किया"
 msgid "Locked the screen"
 msgstr "स्क्रीन लॉक की"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "रीस्टार्ट हुआ"
 
@@ -667,10 +680,12 @@ msgstr "दोनों डिवाइस पर एक ही संख्य�
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "इस पर वही संख्या दिखनी चाहिए। अगर आप कोई डिवाइस नहीं जोड़ रहे हैं, तो हो सकता है कि किसी और को आपका पासवर्ड पता हो।"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "संख्याएँ एक जैसी हैं"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "संख्याएँ अलग हैं"
@@ -797,6 +812,7 @@ msgstr "“{device}” को खोए हुए डिवाइस के र�
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "ऑनलाइन होते ही वह लॉक हो जाता है, और आपके दूसरे डिवाइस उसे तब तक कुछ नहीं देते जब तक आप न बताएँ कि वह मिल गया है।"
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "लॉक करें"
@@ -1035,6 +1051,9 @@ msgstr "सिस्टम जवाब नहीं दे रहा है।"
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "यह कंप्यूटर कहीं और से रीस्टार्ट नहीं किया जा सकता।"
+
+#~ msgid "Restarted"
+#~ msgstr "रीस्टार्ट हुआ"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "इस कंप्यूटर पर पासवर्ड नहीं जाँचे जा सकते"

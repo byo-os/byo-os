@@ -19,10 +19,12 @@ msgstr "キーボードを表示"
 msgid "On-Screen Keyboard"
 msgstr "画面キーボード"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "実行"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "校正"
@@ -51,6 +53,7 @@ msgstr "ステッカー"
 msgid "Don’t Suggest Again"
 msgstr "今後は候補に表示しない"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "全幅"
@@ -63,10 +66,12 @@ msgstr "左手用"
 msgid "Right-Handed"
 msgstr "右手用"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "分割"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "フローティング"

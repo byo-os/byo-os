@@ -30,7 +30,11 @@ msgstr "未找到声音输出设备。"
 msgid "The audio format {other} isn’t supported."
 msgstr "不支持音频格式 {other}。"
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "语音"
 
@@ -42,6 +46,7 @@ msgstr "没有适用于{language}的语音。"
 msgid "The text can’t be read aloud"
 msgstr "无法朗读文本"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "正在朗读"
@@ -61,3 +66,6 @@ msgstr "停止朗读"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "安装语音…"
+
+#~ msgid "Speech"
+#~ msgstr "语音"

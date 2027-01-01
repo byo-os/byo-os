@@ -22,6 +22,7 @@ msgstr "Đồng hồ"
 msgid "The time and the day, which wander around slowly."
 msgstr "Giờ và ngày, thong thả dạo quanh màn hình."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "Lời nhắn"
@@ -42,6 +43,7 @@ msgstr "Trúng góc"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "Logo của chúng tôi bật từ cạnh này sang cạnh kia. Liệu có trúng góc không?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "Cực quang"
@@ -58,6 +60,7 @@ msgstr "Trôi"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "Hàng nghìn nét vẽ mềm mại xoay theo một làn gió chẳng ai cảm thấy."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "Xin chào"
@@ -90,6 +93,7 @@ msgstr "Thành phố về đêm"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "Đèn sau những ô cửa bật rồi tắt, và đôi khi có một ngôi sao rơi."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "Bong bóng xà phòng"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "Bong bóng lơ lửng trước hình nền của bạn."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "Dải sáng"
@@ -171,6 +176,7 @@ msgstr "Mưa ký tự"
 msgid "Green characters fall. You know the movie."
 msgstr "Ký tự màu xanh rơi xuống. Bạn biết bộ phim đó mà."
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "Sự sống"
@@ -195,6 +201,7 @@ msgstr "Pháo hoa"
 msgid "Above a lake, without the noise."
 msgstr "Trên mặt hồ, và không hề ồn ào."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "Bạn đã thắng"
@@ -203,6 +210,7 @@ msgstr "Bạn đã thắng"
 msgid "The best part of a card game, without having to play it."
 msgstr "Phần hay nhất của trò chơi bài, mà không cần phải chơi."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "Hệ thống ống nước"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "Hình nền của bạn nóng quá rồi."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "Cơ bản"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "Cổ điển"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "Êm dịu"
 
@@ -348,6 +363,7 @@ msgstr "Chữ thủy tinh"
 msgid "Terminal Prompt"
 msgstr "Dấu nhắc terminal"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "Nở rộ"
@@ -356,6 +372,7 @@ msgstr "Nở rộ"
 msgid "Bloom, Rose"
 msgstr "Nở rộ, hồng"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "Sóng lừng"
@@ -416,6 +433,7 @@ msgstr "Làn nước, than chì"
 msgid "Afterglow"
 msgstr "Ráng chiều"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "Men gốm"
@@ -592,6 +610,7 @@ msgstr "Nền dệt"
 msgid "Corduroy"
 msgstr "Vải nhung tăm"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "Đan len"
@@ -640,6 +659,7 @@ msgstr "Chữ tí hon"
 msgid "Lost Pointers"
 msgstr "Con trỏ đi lạc"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "Trừu tượng"
@@ -651,3 +671,9 @@ msgstr "Khung cảnh"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "Họa tiết"
+
+#~ msgid "Basic"
+#~ msgstr "Cơ bản"
+
+#~ msgid "Calm"
+#~ msgstr "Êm dịu"

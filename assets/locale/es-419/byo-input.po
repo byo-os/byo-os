@@ -27,6 +27,7 @@ msgstr "Katakana de ancho medio"
 msgid "Full-Width Latin"
 msgstr "Latino de ancho completo"
 
+#. The mode of an input method that types Latin letters
 #: services/input/src/japanese.rs
 msgid "Latin"
 msgstr "Latino"

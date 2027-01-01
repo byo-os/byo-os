@@ -45,8 +45,8 @@ pub static TASKS: [Task; 6] = [
     },
     Task {
         name: "lock",
-        label: tr_later!("Lock Screen"),
-        title: tr_later!("Lock Screen"),
+        label: tr_later!("button", "Lock Screen"),
+        title: tr_later!("button", "Lock Screen"),
         warning: None,
     },
     Task {

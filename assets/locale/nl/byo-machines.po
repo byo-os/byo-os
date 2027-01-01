@@ -251,6 +251,7 @@ msgstr "Start vanaf de schijfkopie"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Momentopnamen bevatten de schijf, maar niet wat in het geheugen open is."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Momentopnamen"
@@ -267,7 +268,11 @@ msgstr "De poort op deze computer, daarna die in de machine. Alleen deze compute
 msgid "Forwarded ports"
 msgstr "Doorgestuurde poorten"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Delen"
 
@@ -564,6 +569,7 @@ msgstr "Kan niet worden geopend"
 msgid "Shutting down…"
 msgstr "Uitzetten…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Actief"
@@ -622,6 +628,7 @@ msgstr "Kan de machine niet aanmaken: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "‘{name}’ is geen schijf of schijfkopie."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Momentopname"
@@ -682,6 +689,7 @@ msgstr "Standaardmap voor nieuwe machines"
 msgid "Closing the window with running machines"
 msgstr "Venster sluiten met actieve machines"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Vraag"
@@ -702,6 +710,7 @@ msgstr "Stuur ⌘ naar machines als"
 msgid "Command or Windows key"
 msgstr "Command- of Windows-toets"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -721,6 +730,9 @@ msgstr "Je hebt geen toestemming om KVM te gebruiken. Voeg je account toe aan de
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM is niet beschikbaar. Mogelijk staat hardwarevirtualisatie uit in de firmware-instellingen van deze computer."
+
+#~ msgid "Sharing"
+#~ msgstr "Delen"
 
 #~ msgid "Image"
 #~ msgstr "Schijfkopie"

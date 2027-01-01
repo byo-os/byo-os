@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "終了済み"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "以前の内容を表示"
 
@@ -153,7 +159,11 @@ msgstr "ファイルを添付"
 msgid "{used} of {total}"
 msgstr "{used} / {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "キューに追加"
 
@@ -258,6 +268,7 @@ msgstr "リストを読み込めません：{error}"
 msgid "Downloaded on start"
 msgstr "起動時にダウンロード"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "インストール済み"
@@ -350,6 +361,9 @@ msgid "The terminal output is no longer available"
 msgstr "ターミナルの出力はもう利用できません"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "完了"
 
@@ -361,10 +375,12 @@ msgstr "状態{code}で終了"
 msgid "Ended by signal {signal}"
 msgstr "シグナル{signal}で終了"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "待機中"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "実行中"
@@ -373,7 +389,11 @@ msgstr "実行中"
 msgid "Failed"
 msgstr "失敗"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "停止しました"
 
@@ -385,6 +405,7 @@ msgstr "何らかの操作"
 msgid "With {name}"
 msgstr "{name}を使用"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "思考"
@@ -433,6 +454,7 @@ msgstr "続けるには{name}にサインインしてください"
 msgid "Restart"
 msgstr "再起動"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "計画"
@@ -517,10 +539,12 @@ msgstr "リンク"
 msgid "{number}, from line {line}"
 msgstr "{number}、{line}行目から"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "行"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "変数"
@@ -557,3 +581,12 @@ msgstr "開かない"
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "ほか{count}件"
+
+#~ msgid "Queue"
+#~ msgstr "キューに追加"
+
+#~ msgid "Finished"
+#~ msgstr "完了"
+
+#~ msgid "Stopped"
+#~ msgstr "停止しました"

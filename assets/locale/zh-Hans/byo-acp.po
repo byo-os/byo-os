@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "永不允许"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "输入"
 
@@ -198,7 +201,11 @@ msgstr "智能体已达到请求上限"
 msgid "The agent declined to continue"
 msgstr "智能体拒绝继续"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "已停止"
 
@@ -277,3 +284,9 @@ msgstr "模式"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "图像"
+
+#~ msgid "Input"
+#~ msgstr "输入"
+
+#~ msgid "Stopped"
+#~ msgstr "已停止"

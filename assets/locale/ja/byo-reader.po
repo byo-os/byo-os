@@ -46,6 +46,7 @@ msgstr "ライブラリを表示"
 msgid "Export Highlights…"
 msgstr "ハイライトを書き出す…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "ページ"
 msgid "Continuous Scroll"
 msgstr "連続スクロール"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "目次"
@@ -125,6 +127,11 @@ msgstr "ブックマーク"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "ハイライト"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "次のセクション"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "ブックマークを取り除く"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "リンクをコピー"
 msgid "Show Only Unread"
 msgstr "未読のみを表示"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "リーダー"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "未読"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "既読"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "保存済み"
@@ -378,6 +394,7 @@ msgstr "ほかのサーバーの画像は読み込まれませんでした。"
 msgid "Load Images"
 msgstr "画像を読み込む"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "保護されています"
@@ -386,6 +403,7 @@ msgstr "保護されています"
 msgid "Can’t Be Read"
 msgstr "読めません"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "完了"
@@ -476,6 +494,7 @@ msgstr[0] "{count}件のフィードを読み込みますか？"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "新しい記事があるかどうかを各サーバーに定期的に問い合わせます。サーバーにはIPアドレスがわかります。"
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "読み込む"
@@ -564,6 +583,7 @@ msgstr "毎日"
 msgid "Manually"
 msgstr "手動"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "読み取り中"
@@ -572,14 +592,19 @@ msgstr "読み取り中"
 msgid "Line spacing"
 msgstr "行間"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "狭い"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "標準"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "広い"
@@ -643,6 +668,9 @@ msgstr "テキストの外観"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "リーダーで本を開いてください"
+
+#~ msgid "Normal"
+#~ msgstr "標準"
 
 #~ msgid "Highlights"
 #~ msgstr "ハイライト"

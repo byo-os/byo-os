@@ -6,6 +6,7 @@ msgstr ""
 "Language: id\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "Buka File"
@@ -26,6 +27,7 @@ msgstr "Terminal"
 msgid "Can’t open the terminal"
 msgstr "Tidak dapat membuka terminal"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "Buka Aplikasi"
@@ -66,6 +68,7 @@ msgstr "Trackpad"
 msgid "Can’t control this device"
 msgstr "Tidak dapat mengendalikan perangkat ini"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "Orang ini tidak dapat menyambung ke perangkat Anda atau melihat saat And
 msgid "Block “{title}”?"
 msgstr "Blokir “{title}”?"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "Blokir"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "Pilih cara untuk masuk kembali jika Anda kehilangan semua perangkat."
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "Anda juga mendapatkan kode melalui email."
 
@@ -383,6 +393,7 @@ msgstr "Seseorang mengonfirmasi bahwa itu memang Anda"
 msgid "Trusted person"
 msgstr "Orang tepercaya"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "Pemulihan"
@@ -563,6 +574,7 @@ msgstr "Tidak tersedia tanpa server"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "Jika kehilangan semua perangkat, Anda tidak dapat memulihkan akun."
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "Atur…"
@@ -636,10 +648,15 @@ msgstr "Bahkan orang yang berhasil memasukkan perangkat ke akun Anda tidak dapat
 msgid "Remote access"
 msgstr "Akses jarak jauh"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "Diatur"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "Belum diatur"
@@ -716,6 +733,7 @@ msgstr "Anak"
 msgid "For All My Devices"
 msgstr "Untuk Semua Perangkat Saya"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -795,6 +813,7 @@ msgstr "Hanya di jaringan yang sama, tanpa server"
 msgid "Set Up for a Child…"
 msgstr "Siapkan untuk Anak…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "Hilang"
@@ -928,6 +947,7 @@ msgstr "Berbagi folder dan kalender, serta atur batasan untuk anak."
 msgid "Add Member…"
 msgstr "Tambah Anggota…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -983,6 +1003,7 @@ msgstr "Seseorang"
 msgid "Decline"
 msgstr "Tolak"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1013,6 +1034,8 @@ msgstr "Keluar dari Grup…"
 msgid "To leave, make someone else an organizer first."
 msgstr "Untuk keluar, jadikan orang lain penyelenggara terlebih dahulu."
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1026,6 +1049,7 @@ msgstr "Anak melihat keputusan Anda."
 msgid "Update BYO/OS to allow this."
 msgstr "Perbarui BYO/OS untuk mengizinkan ini."
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "Sudah diputuskan"
@@ -1211,6 +1235,7 @@ msgstr "Ingin menyambung"
 msgid "Needs help"
 msgstr "Memerlukan bantuan"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "Dipulihkan"
@@ -1219,6 +1244,7 @@ msgstr "Dipulihkan"
 msgid "New role"
 msgstr "Peran baru"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "Diminta"
@@ -1233,8 +1259,9 @@ msgid "Groups"
 msgstr "Grup"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "Diblokir"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1253,6 +1280,7 @@ msgstr "Grup Baru…"
 msgid "Add Person…"
 msgstr "Tambah Orang…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "Akhiri"
@@ -1302,6 +1330,7 @@ msgstr "Anda telah mengonfirmasi bahwa itu memang dia. Perangkatnya yang lain ma
 msgid "They have chosen you to confirm that it’s them."
 msgstr "Dia telah memilih Anda untuk mengonfirmasi bahwa itu memang dia."
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "Bantu…"
@@ -1323,6 +1352,10 @@ msgid "Unblock"
 msgstr "Buka Blokir"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Diblokir"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "Izin Khusus"
 
@@ -1338,6 +1371,7 @@ msgstr "Juga folder bersama dan printer"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "Pastikan bahwa ini memang perangkatnya. Anda berdua harus berada di sana, atau berbicara lewat telepon."
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1379,6 +1413,7 @@ msgstr "Tidak dapat mengubah kapan frasa sandi diminta"
 msgid "Can’t stop the session"
 msgstr "Tidak dapat menghentikan sesi"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "Penyelenggara"
@@ -1531,10 +1566,12 @@ msgstr "Sesuatu yang tidak dikenal versi ini"
 msgid "Ask the first time"
 msgstr "Tanya saat pertama kali"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "Tanyakan"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "Sehari-hari"
@@ -1631,6 +1668,7 @@ msgstr "Memperbarui salinan folder bersama"
 msgid "Use my printers"
 msgstr "Menggunakan printer saya"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "Mencetak"
@@ -1826,6 +1864,7 @@ msgstr "Orang dewasa harus mengizinkan ini terlebih dahulu."
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "Anda tidak dapat lagi membuka apa yang dibagikan di sana. Yang lain tetap menjadi kontak Anda. Untuk kembali, seseorang harus mengundang Anda."
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "Keluar"
@@ -2148,6 +2187,7 @@ msgstr "Konfirmasi hanya jika keduanya menampilkan angka yang sama:"
 msgid "Confirm on the other device."
 msgstr "Konfirmasi di perangkat lain."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "Nomor Cocok"
@@ -2164,6 +2204,7 @@ msgstr "Saya Kehilangan Semuanya…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "Masukkan kode yang dikirim ke alamat email Anda. Jika masih memiliki perangkat lain, Anda harus mengonfirmasi perangkat ini di masing-masing perangkat tersebut."
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "Kode"
@@ -2478,6 +2519,7 @@ msgstr "Perangkat ini sedang luring, dan akan dikunci begitu daring."
 msgid "Remove from Account…"
 msgstr "Hapus dari Akun…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "Kunci"
@@ -2726,6 +2768,7 @@ msgstr "Orang, grup, dan folder bersama yang Anda miliki di sini ikut dipindahka
 msgid "Don’t Move"
 msgstr "Jangan Pindahkan"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "Pindahkan"
@@ -2851,6 +2894,9 @@ msgid "Install App"
 msgstr "Instal Aplikasi"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Kunci Layar"
 
@@ -2895,6 +2941,7 @@ msgstr "Sebagai tamu"
 msgid "Online"
 msgstr "Daring"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "Tidur"
@@ -3119,6 +3166,12 @@ msgstr "Perangkat lain tidak merespons."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Perangkat lain memiliki versi BYO/OS yang berbeda. Perbarui keduanya, lalu coba lagi."
+
+#~ msgid "Set"
+#~ msgstr "Diatur"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Kunci Layar"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "Di perangkat baru, buka Pengaturan, lalu pilih \"Siapkan Akun\" dan \"Masuk…\"."

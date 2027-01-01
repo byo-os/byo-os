@@ -88,9 +88,16 @@ msgid "Server"
 msgstr "שרת"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "מחשב לוח יחיד"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -102,6 +109,7 @@ msgstr "דגם"
 msgid "Processor"
 msgstr "מעבד"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -137,6 +145,7 @@ msgstr "מערכת הפעלה"
 msgid "Kernel"
 msgstr "ליבה"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -169,6 +178,7 @@ msgstr "מעבדים"
 msgid "Cores"
 msgstr "ליבות"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -182,15 +192,18 @@ msgstr "תדר מרבי"
 msgid "Minimum frequency"
 msgstr "תדר מזערי"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "מדיניות תדר"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "תכונות"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -217,12 +230,16 @@ msgstr "קבצים במטמון"
 msgid "Waiting to be written"
 msgstr "בהמתנה לכתיבה"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "משותף"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "מותקן"
 
@@ -240,6 +257,7 @@ msgstr "מהירות"
 msgid "Part number"
 msgstr "מק״ט"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -249,16 +267,18 @@ msgstr "מנהל התקן"
 msgid "Driver version"
 msgstr "גרסת מנהל ההתקן"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "בשימוש"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "זיכרון בשימוש"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "אפיק"
@@ -284,6 +304,8 @@ msgstr "{size} אינץ׳ ({width} × {height} ס״מ)"
 msgid "Native resolution"
 msgstr "רזולוציה טבעית"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -351,6 +373,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "גשר"
@@ -378,6 +401,7 @@ msgstr "כתובות"
 msgid "Router"
 msgstr "נתב"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "אות"
@@ -416,6 +440,7 @@ msgstr "שרתי DNS"
 msgid "Adapter {name}"
 msgstr "מתאם {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "ממשק"
@@ -429,6 +454,7 @@ msgstr "שבבים"
 msgid "Unknown device"
 msgstr "מכשיר לא ידוע"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -438,6 +464,7 @@ msgstr "חשמל"
 msgid "USB version"
 msgstr "גרסת USB"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "פתחה"
@@ -447,6 +474,9 @@ msgid "Card manufacturer"
 msgstr "יצרן הכרטיס"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "קישור"
 
@@ -467,10 +497,12 @@ msgstr "בקר משחק"
 msgid "Mouse"
 msgstr "עכבר"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "כפתורים"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -521,12 +553,14 @@ msgstr "מלאה"
 msgid "Battery ({name})"
 msgstr "סוללה ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "רמה"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -545,6 +579,7 @@ msgstr "מספר מחזורים"
 msgid "Voltage"
 msgstr "מתח"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "טכנולוגיה"
@@ -583,6 +618,7 @@ msgstr "טמפרטורות"
 msgid "Kernel build"
 msgstr "גרסת הליבה"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "חבילות"
@@ -615,6 +651,7 @@ msgstr[0] "בייט אחד"
 msgstr[1] "שני בייטים"
 msgstr[2] "{count} בייטים"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "פעילות"
@@ -635,6 +672,13 @@ msgstr "ליבה {number}"
 msgid "Usage"
 msgstr "שימוש"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "זמין"
@@ -647,10 +691,12 @@ msgstr "זיכרון החלפה בשימוש"
 msgid "Removable, read-only"
 msgstr "נשלף, לקריאה בלבד"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "נשלף"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "לקריאה בלבד"
@@ -692,6 +738,7 @@ msgstr "חיסכון"
 msgid "Level {number}"
 msgstr "רמה {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "תדר"
@@ -709,10 +756,12 @@ msgstr "L1 הוראות"
 msgid "L1 data"
 msgstr "L1 נתונים"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "מודול"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -726,6 +775,7 @@ msgstr "פעיל, צג ראשי"
 msgid "Resolution"
 msgstr "רזולוציה"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -749,6 +799,7 @@ msgstr "חיצוני"
 msgid "Location"
 msgstr "מיקום"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "ערוץ"
@@ -761,6 +812,7 @@ msgstr "אות ורעש"
 msgid "Security"
 msgstr "אבטחה"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "מתאם"
@@ -785,11 +837,14 @@ msgstr "נרתיק {percent}"
 msgid "Output and input"
 msgstr "פלט וקלט"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "פלט"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -811,6 +866,7 @@ msgstr "ערוצי קלט"
 msgid "Sample rate"
 msgstr "קצב דגימה"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "חריץ"
@@ -831,6 +887,7 @@ msgstr "עכבר או משטח מגע"
 msgid "Touch or pen"
 msgstr "מגע או עט"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "מצב"
@@ -978,6 +1035,11 @@ msgstr "קנה מידה"
 msgid "Muted"
 msgstr "מושתק"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "בשימוש"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "עוצמת השמע"
@@ -1045,9 +1107,16 @@ msgstr "רכיבי שולחן העבודה"
 msgid "Not responding"
 msgstr "לא מגיב"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "פועל"
+
+#~ msgid "Installed"
+#~ msgstr "מותקן"
+
+#~ msgid "Link"
+#~ msgstr "קישור"
 
 #~ msgid "Received"
 #~ msgstr "התקבלו"

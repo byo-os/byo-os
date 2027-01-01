@@ -18,6 +18,7 @@ msgstr "नाम में पंक्ति विराम नहीं ह�
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "नाम में सिर्फ़ a–z, 0–9, -, _ और . हो सकते हैं"
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "टेक्स्ट…"
@@ -38,6 +39,7 @@ msgstr "तारीख़…"
 msgid "List…"
 msgstr "सूची…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "तालिका…"
@@ -95,6 +97,7 @@ msgstr "उदाहरण: appearance.accent"
 msgid "Undo and Redo"
 msgstr "पूर्ववत और फिर से करें"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -126,6 +129,7 @@ msgstr "कोई बदली गई सेटिंग नहीं"
 msgid "No keys"
 msgstr "कोई कुंजी नहीं"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "डेटा"
@@ -304,6 +308,7 @@ msgstr "कीबोर्ड शॉर्टकट"
 msgid "Menu with all apps"
 msgstr "सभी ऐप वाला मेन्यू"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "लॉक स्क्रीन"
@@ -356,6 +361,7 @@ msgstr "तस्वीरें"
 msgid "Videos and music"
 msgstr "वीडियो और संगीत"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "रीडर"
@@ -380,6 +386,7 @@ msgstr "स्क्रीन सेवर और स्लीप"
 msgid "File search"
 msgstr "फ़ाइल खोज"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "शेयरिंग"
@@ -2280,10 +2287,12 @@ msgstr "सेटिंग्ज़ इंपोर्ट करें"
 msgid "The settings couldn’t be exported"
 msgstr "सेटिंग्ज़ एक्सपोर्ट नहीं की जा सकीं"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "इंपोर्ट करें"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2412,6 +2421,7 @@ msgstr[1] "{count} डोमेन"
 msgid "Text"
 msgstr "टेक्स्ट"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "संख्या"
@@ -2420,6 +2430,7 @@ msgstr "संख्या"
 msgid "Boolean"
 msgstr "बूलियन"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "तालिका"

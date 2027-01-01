@@ -70,9 +70,11 @@ msgid "Map of files"
 msgstr "फ़ाइलों का मानचित्र"
 
 #: apps/disk-usage/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "दृश्य"
 
+#. Disks and their partitions, not loudness
 #: apps/disk-usage/src/draw.rs
 msgid "Volumes"
 msgstr "वॉल्यूम"
@@ -85,10 +87,12 @@ msgstr "कोई वॉल्यूम नहीं मिला"
 msgid "Folders"
 msgstr "फ़ोल्डर"
 
+#. The folder with all files of a person
 #: apps/disk-usage/src/draw.rs
 msgid "Home"
 msgstr "होम"
 
+#. A button that finds out what takes space in a folder or on a disk
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scan"
@@ -140,6 +144,9 @@ msgid "Not scanned"
 msgstr "स्कैन नहीं किया गया"
 
 #: apps/disk-usage/src/draw.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "file"
 msgid "Link"
 msgstr "लिंक"
 
@@ -248,3 +255,9 @@ msgstr "<{number}%"
 #: apps/disk-usage/src/words.rs
 msgid "{number}%"
 msgstr "{number}%"
+
+#~ msgid "View"
+#~ msgstr "दृश्य"
+
+#~ msgid "Link"
+#~ msgstr "लिंक"

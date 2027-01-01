@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "Hiçbir Zaman İzin Verme"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "Giriş"
 
@@ -198,7 +201,11 @@ msgstr "Aracı istek sınırına ulaştı"
 msgid "The agent declined to continue"
 msgstr "Aracı devam etmeyi reddetti"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Durduruldu"
 
@@ -277,3 +284,9 @@ msgstr "Mod"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Görüntü"
+
+#~ msgid "Input"
+#~ msgstr "Giriş"
+
+#~ msgid "Stopped"
+#~ msgstr "Durduruldu"

@@ -68,9 +68,11 @@ msgid "Map of files"
 msgstr ""
 
 #: apps/disk-usage/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr ""
 
+#. Disks and their partitions, not loudness
 #: apps/disk-usage/src/draw.rs
 msgid "Volumes"
 msgstr ""
@@ -83,10 +85,12 @@ msgstr ""
 msgid "Folders"
 msgstr ""
 
+#. The folder with all files of a person
 #: apps/disk-usage/src/draw.rs
 msgid "Home"
 msgstr ""
 
+#. A button that finds out what takes space in a folder or on a disk
 #: apps/disk-usage/src/draw.rs
 #: apps/disk-usage/src/main.rs
 msgid "Scan"
@@ -138,6 +142,7 @@ msgid "Not scanned"
 msgstr ""
 
 #: apps/disk-usage/src/draw.rs
+msgctxt "file"
 msgid "Link"
 msgstr ""
 

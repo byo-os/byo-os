@@ -6,14 +6,15 @@ msgstr ""
 "Language: fa\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "آزاد"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "اصلی"
 
 #: apps/photos/src/crop.rs
 msgid "Square"
@@ -154,6 +155,7 @@ msgstr "آلبوم‌ها"
 msgid "Video"
 msgstr "ویدیو"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "درون‌بردشده"
@@ -175,9 +177,9 @@ msgid "Lens"
 msgstr "لنز"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "نوردهی"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -200,6 +202,7 @@ msgstr "مکان"
 msgid "Folders"
 msgstr "پوشه‌ها"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "تنظیم"
@@ -216,6 +219,7 @@ msgstr "برش تصویر"
 msgid "Tools"
 msgstr "ابزارها"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "بهبود"
@@ -232,6 +236,7 @@ msgstr "صاف کردن"
 msgid "Aspect ratio"
 msgstr "نسبت ابعاد"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "قرینه کردن"
@@ -304,6 +309,11 @@ msgstr "آلبوم بدون عنوان"
 msgid "Untitled Album {n}"
 msgstr "آلبوم بدون عنوان {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "نوردهی"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "کنتراست"
@@ -312,6 +322,7 @@ msgstr "کنتراست"
 msgid "Highlights"
 msgstr "بخش‌های روشن"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "سایه‌ها"
@@ -324,26 +335,39 @@ msgstr "اشباع رنگ"
 msgid "Warmth"
 msgstr "گرمی"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "ته‌رنگ"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "پروندهٔ اصلی"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "پررنگ و زنده"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "گرم"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "سرد"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "رنگ‌پریده"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "پرشور"
@@ -352,6 +376,7 @@ msgstr "پرشور"
 msgid "Mono"
 msgstr "تک‌رنگ"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "نوآر"
@@ -360,11 +385,15 @@ msgstr "نوآر"
 msgid "Sepia"
 msgstr "قهوه‌ای"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "کتابخانه"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "ویرایش‌شده"
 
@@ -590,3 +619,9 @@ msgstr "1/{part} s"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} s"
+
+#~ msgid "Fade"
+#~ msgstr "رنگ‌پریده"
+
+#~ msgid "Edited"
+#~ msgstr "ویرایش‌شده"

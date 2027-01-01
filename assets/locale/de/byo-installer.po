@@ -16,6 +16,7 @@ msgstr "Externe Festplatte"
 msgid "Disk"
 msgstr "Festplatte"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "Belegt"

@@ -48,6 +48,7 @@ msgstr "履歴"
 msgid "Show Files"
 msgstr "ファイルを表示"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "前へ"
@@ -131,6 +132,7 @@ msgstr "以前の状態のファイルを表示し、復元できます。"
 msgid "Earlier versions"
 msgstr "以前のバージョン"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "まだありません"
@@ -259,6 +261,7 @@ msgstr "ディスク"
 msgid "{free} of {total} available"
 msgstr "空き{free} / {total}"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr "QRコード"
 msgid "Backup Key"
 msgstr "バックアップキー"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "相手"
@@ -481,6 +485,13 @@ msgstr "このコンピューター"
 msgid "{name} ({size} available)"
 msgstr "{name}（空き{size}）"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "提供"
@@ -670,6 +681,7 @@ msgstr "「{name}」用のサイズを変更"
 msgid "Size in GB"
 msgstr "サイズ（GB）"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "変更"
@@ -771,6 +783,7 @@ msgstr "料金がかかる可能性のあるネットワークを使用"
 msgid "Upload speed"
 msgstr "アップロード速度"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "無制限"

@@ -36,8 +36,10 @@ impl Mode {
 
     pub fn label(self) -> &'static str {
         match self {
+            // Translators: The simple mode of the calculator, next to Scientific
             Self::Regular => tr!("Basic"),
             Self::Scientific => tr!("Scientific"),
+            // Translators: A mode of the calculator, with binary and hexadecimal numbers
             Self::Programmer => tr!("Programmer"),
         }
     }

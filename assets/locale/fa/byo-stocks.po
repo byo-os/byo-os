@@ -43,6 +43,7 @@ msgstr "انتقال نماد به بالا"
 msgid "Move Symbol Down"
 msgstr "انتقال نماد به پایین"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "نام یا نماد"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "نتایج"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "اضافه‌شده"
@@ -198,6 +205,7 @@ msgstr "۱ سال"
 msgid "5Y"
 msgstr "۵ سال"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "دیده‌بان"
@@ -429,6 +437,7 @@ msgstr "قیمت رمزارز به صورت آنلاین دریافت شود؟"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "اگر موافقت کنید، هنگام باز کردن یا استفاده از برنامهٔ بورس، قیمت‌ها حداکثر هر چند دقیقه یک بار از این سرور درخواست می‌شوند. درخواست‌ها نام این برنامه و واحد پول انتخابی شما را در بر دارند."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "کلید"
@@ -473,9 +482,13 @@ msgid "Previous close"
 msgstr "قیمت پایانی قبلی"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "حجم معاملات"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -656,6 +669,9 @@ msgstr "{label} قیمتی برای این نماد ندارد."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} پاسخی فرستاد که خوانده نمی‌شود."
+
+#~ msgid "Volume"
+#~ msgstr "حجم معاملات"
 
 #~ msgid "High"
 #~ msgstr "بالا"

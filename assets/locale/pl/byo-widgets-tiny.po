@@ -53,6 +53,7 @@ msgstr[2] "Pełnia za {count} dni"
 msgid "No Photos"
 msgstr "Brak zdjęć"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Minutnik"

@@ -50,6 +50,7 @@ msgstr "계정의 일부 데이터를 삭제할 수 없습니다: {error}"
 msgid "Forwarded message"
 msgstr "전달된 메시지"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "보낸 사람"
@@ -58,6 +59,7 @@ msgstr "보낸 사람"
 msgid "Subject"
 msgstr "제목"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "받는 사람"
@@ -196,6 +198,7 @@ msgstr "읽음으로 표시"
 msgid "Mark as Unread"
 msgstr "읽지 않음으로 표시"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "깃발 표시"
@@ -208,6 +211,7 @@ msgstr "깃발 제거"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "표시는 ‘seen’ 또는 ‘flagged’여야 합니다."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "보관"
 msgid "Move to Junk"
 msgstr "정크로 이동"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "이동"
@@ -411,6 +416,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "보관함"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "정크"

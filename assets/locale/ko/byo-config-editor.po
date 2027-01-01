@@ -18,6 +18,7 @@ msgstr "이름에는 줄 바꿈을 사용할 수 없습니다"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "이름에는 a~z, 0~9, -, _ 및 .만 사용할 수 있습니다"
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "텍스트…"
@@ -38,6 +39,7 @@ msgstr "날짜…"
 msgid "List…"
 msgstr "목록…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "표…"
@@ -95,6 +97,7 @@ msgstr "예: appearance.accent"
 msgid "Undo and Redo"
 msgstr "실행 취소 및 다시 실행"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "변경된 설정 없음"
 msgid "No keys"
 msgstr "키 없음"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "데이터"
@@ -300,6 +304,7 @@ msgstr "키보드 단축키"
 msgid "Menu with all apps"
 msgstr "모든 앱이 있는 메뉴"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "잠금 화면"
@@ -352,6 +357,7 @@ msgstr "사진"
 msgid "Videos and music"
 msgstr "동영상 및 음악"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "리더"
@@ -376,6 +382,7 @@ msgstr "화면 보호기 및 잠자기"
 msgid "File search"
 msgstr "파일 검색"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "공유"
@@ -2276,10 +2283,12 @@ msgstr "설정 가져오기"
 msgid "The settings couldn’t be exported"
 msgstr "설정을 내보낼 수 없습니다"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "가져오기"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "도메인 {count}개"
 msgid "Text"
 msgstr "텍스트"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "숫자"
@@ -2415,6 +2425,7 @@ msgstr "숫자"
 msgid "Boolean"
 msgstr "불리언"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "표"

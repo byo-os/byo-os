@@ -18,6 +18,7 @@ msgstr "พจนานุกรม"
 msgid "Voices"
 msgstr "เสียงพูด"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "โมเดล"
@@ -222,6 +223,7 @@ msgstr "ชื่อนี้สงวนไว้สำหรับ Windows"
 msgid "Names can’t contain “/”"
 msgstr "ชื่อต้องไม่มี “/”"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "สาธารณะ"
@@ -318,6 +320,7 @@ msgstr[0] "เหลืออีก {count} วัน"
 msgid "Contacts"
 msgstr "รายชื่อติดต่อ"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "กิจกรรม"
@@ -346,6 +349,7 @@ msgstr "ประวัติ"
 msgid "Other Devices"
 msgstr "อุปกรณ์อื่นๆ"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "พักเครื่องอยู่"
@@ -402,6 +406,7 @@ msgstr "เลือกโฟลเดอร์"
 msgid "Sidebar"
 msgstr "แถบด้านข้าง"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "พิสูจน์อักษร"
@@ -462,7 +467,11 @@ msgstr "สรุป"
 msgid "Open in Translate"
 msgstr "เปิดในแปลภาษา"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "แปลภาษา"
 
@@ -549,6 +558,9 @@ msgstr "กลาง"
 msgctxt "size"
 msgid "Large"
 msgstr "ใหญ่"
+
+#~ msgid "Translate"
+#~ msgstr "แปลภาษา"
 
 #~ msgid "Speech Models"
 #~ msgstr "โมเดลเสียงพูด"

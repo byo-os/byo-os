@@ -44,6 +44,7 @@ const PAGES: [(&str, &str, &str); 5] = [
     (
         "wheel",
         "sf:paintpalette fd:color-select",
+        // Translators: A circle with all colors to choose from
         tr_later!("Wheel"),
     ),
     (

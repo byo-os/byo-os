@@ -52,6 +52,7 @@ msgstr[1] "Pleine lune dans {count} jours"
 msgid "No Photos"
 msgstr "Aucune photo"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Minuteur"

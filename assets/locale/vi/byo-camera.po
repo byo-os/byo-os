@@ -76,13 +76,23 @@ msgstr "Hẹn giờ"
 msgid "Camera"
 msgstr "Camera"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "Đèn flash"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "Hẹn giờ"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "Kết nối camera để chụp ảnh và quay video."
 msgid "No Camera Found"
 msgstr "Không tìm thấy camera"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "Ghi"
@@ -124,6 +135,7 @@ msgstr "Hủy hẹn giờ"
 msgid "Stop Recording"
 msgstr "Dừng ghi"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "Quay video"
@@ -212,3 +224,6 @@ msgstr "Âm thanh không còn được ghi. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "Video đang được ghi không có âm thanh. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Hẹn giờ"

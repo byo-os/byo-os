@@ -87,6 +87,7 @@ msgstr[0] "보고서가 GitHub에서 허용되는 길이를 초과합니다. 약
 msgid "Nothing is sent until you confirm."
 msgstr "확인할 때까지 아무것도 전송되지 않습니다."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "다시 열기"

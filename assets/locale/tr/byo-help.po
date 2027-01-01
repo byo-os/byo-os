@@ -14,6 +14,7 @@ msgstr "Sayfayı Kopyala"
 msgid "Search All Topics"
 msgstr "Tüm Konularda Ara"
 
+#. Goes to the first page of the help
 #: apps/help/src/draw.rs
 msgid "Welcome"
 msgstr "Hoş Geldiniz"
@@ -22,10 +23,7 @@ msgstr "Hoş Geldiniz"
 msgid "Topics"
 msgstr "Konular"
 
-#: apps/help/src/draw.rs
-msgid "Go"
-msgstr "Git"
-
+#. The table of contents
 #: apps/help/src/draw.rs
 msgid "Contents"
 msgstr "İçindekiler"
@@ -161,6 +159,9 @@ msgstr "Sayfa eksik veya boş"
 #: apps/help/src/manual.rs
 msgid "It took too long"
 msgstr "Çok uzun sürdü"
+
+#~ msgid "Go"
+#~ msgstr "Git"
 
 #~ msgid "Manual"
 #~ msgstr "Elle"

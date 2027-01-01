@@ -81,6 +81,7 @@ msgid "Navigation"
 msgstr "Навігація"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "Вигляд"
 
@@ -116,18 +117,25 @@ msgstr "Місце"
 msgid "All day"
 msgstr "Увесь день"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "Початок"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "Кінець"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Повторення"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "До"
@@ -136,6 +144,7 @@ msgstr "До"
 msgid "Date or “{example}”"
 msgstr "Дата або «{example}»"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "За 30 хвилин"
 msgid "1 hour before"
 msgstr "За 1 годину"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "Посилання"
@@ -262,6 +272,7 @@ msgstr "Нові події"
 msgid "Duration"
 msgstr "Тривалість"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Не для подій на весь день"
@@ -289,6 +300,12 @@ msgstr "Щомісяця"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Щороку"
+
+#~ msgid "View"
+#~ msgstr "Вигляд"
+
+#~ msgid "Repeat"
+#~ msgstr "Повторення"
 
 #~ msgid "Only this"
 #~ msgstr "Лише цю"

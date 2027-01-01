@@ -59,6 +59,7 @@ msgstr "Không tìm thấy lỗi nào"
 msgid "The answer is empty"
 msgstr "Câu trả lời trống"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "Sửa lỗi"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "Tóm tắt"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Dịch"
 
@@ -203,3 +207,6 @@ msgstr "Gửi văn bản"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "Dùng {name} trên máy tính này"
+
+#~ msgid "Translate"
+#~ msgstr "Dịch"

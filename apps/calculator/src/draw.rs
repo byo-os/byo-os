@@ -44,8 +44,10 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         trc_later!("menu", "Memory"),
         &[
+            // Translators: Shows the number in the memory of the calculator
             ("memory-recall", tr_later!("Recall"), "Ctrl+R"),
-            ("memory-add", tr_later!("Add"), "Ctrl+P"),
+            ("memory-add", tr_later!("math", "Add"), "Ctrl+P"),
+            // Translators: Subtracts what is shown from the number in the memory
             ("memory-subtract", tr_later!("Subtract"), "Ctrl+Shift+P"),
             ("memory-clear", tr_later!("Clear"), "Ctrl+L"),
         ],
@@ -54,7 +56,9 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         trc_later!("menu", "View"),
         &[
             ("regular", tr_later!("Basic"), "Ctrl+1"),
+            // Translators: The calculator with functions such as sine and logarithm
             ("scientific", tr_later!("Scientific"), "Ctrl+2"),
+            // Translators: A mode of the calculator, with binary and hexadecimal numbers
             ("programmer", tr_later!("Programmer"), "Ctrl+3"),
             LINE,
             ("tape", tr_later!("History"), "Ctrl+B"),
@@ -72,6 +76,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("oct", tr_later!("Octal"), "Ctrl+Shift+O"),
             ("bin", tr_later!("Binary"), "Ctrl+Shift+B"),
             LINE,
+            // Translators: Whole numbers that can be negative; nothing to do with signatures
             ("signed", tr_later!("Signed"), "Ctrl+Shift+S"),
         ],
     ),
@@ -621,6 +626,7 @@ fn tape(app: &mut App, page: &mut Page) {
         page.view(id, "flex-1", |_| ())
     });
     let buttons = vec![
+        // Translators: Puts the old result into the calculation
         button("use-result", tr!("Use"), at.is_some()),
         button("copy-result", tr!("Copy"), at.is_some()),
         space,

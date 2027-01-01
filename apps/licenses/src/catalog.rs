@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 
 use byo_kit::find::{compare_names, simplify};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::data::{Group, Shipped};
 use crate::spdx::{self, Kind};
@@ -37,7 +37,7 @@ impl Source {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Code => tr!("Code"),
+            Self::Code => trc!("programming", "Code"),
             Self::Art => tr!("Fonts and Images"),
             Self::Data => tr!("Data"),
             Self::Extra => tr!("Optional Software"),

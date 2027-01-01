@@ -305,6 +305,7 @@ msgstr "Vill du gå med i ”{group}” som barn?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "Vuxna i den bestämmer sedan vilka du får ansluta till och vilka grupper du får gå med i eller lämna. De kan också hjälpa dig att komma in på ditt konto igen."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "Gå med"
@@ -364,6 +365,14 @@ msgstr "Personen kan inte ändra gruppen."
 msgid "Unnamed Device"
 msgstr "Namnlös enhet"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "”{name}” kan inte hjälpa till nu"
@@ -412,7 +421,11 @@ msgstr "Installerade ”{about}”"
 msgid "Locked the screen"
 msgstr "Låste skärmen"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "Omstartad"
 
@@ -667,10 +680,12 @@ msgstr "Båda enheterna måste visa samma nummer."
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "Den måste visa samma nummer. Om du inte håller på att lägga till en enhet kan någon annan känna till ditt lösenord."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "Numren stämmer"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "Numren stämmer inte"
@@ -797,6 +812,7 @@ msgstr "Vill du låsa ”{device}” som förlorad enhet?"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "Den låses så snart den är online, och dina andra enheter ger den inget förrän du uppger att du har hittat den."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "Lås"
@@ -1035,6 +1051,9 @@ msgstr "Systemet svarar inte."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Den här datorn kan inte startas om från en annan plats."
+
+#~ msgid "Restarted"
+#~ msgstr "Omstartad"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "lösenord kan inte kontrolleras på den här datorn"

@@ -251,6 +251,7 @@ msgstr "הפעלה מהאימג׳ של הדיסק האופטי"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "תמונות מצב מכילות את הדיסק, אבל לא את מה שפתוח בזיכרון."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "תמונות מצב"
@@ -267,7 +268,11 @@ msgstr "הפתחה במחשב הזה, ולאחריה הפתחה במכונה. ר
 msgid "Forwarded ports"
 msgstr "פתחות מועברות"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "שיתוף"
 
@@ -565,6 +570,7 @@ msgstr "לא ניתן לפתיחה"
 msgid "Shutting down…"
 msgstr "בכיבוי…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "פועל"
@@ -623,6 +629,7 @@ msgstr "לא ניתן היה ליצור את המכונה: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "״{name}״ אינו אימג׳ של דיסק או של דיסק אופטי."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "תמונת מצב"
@@ -683,6 +690,7 @@ msgstr "תיקיית ברירת המחדל למכונות חדשות"
 msgid "Closing the window with running machines"
 msgstr "סגירת החלון כשמכונות פועלות"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "לשאול"
@@ -703,6 +711,7 @@ msgstr "שליחת ⌘ למכונות בתור"
 msgid "Command or Windows key"
 msgstr "מקש Command או Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -722,6 +731,9 @@ msgstr "אין לכם הרשאה להשתמש ב-KVM. הוסיפו את החשב
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM לא זמין. ייתכן שהווירטואליזציה בחומרה כבויה בהגדרות הקושחה של המחשב הזה."
+
+#~ msgid "Sharing"
+#~ msgstr "שיתוף"
 
 #~ msgid "Image"
 #~ msgstr "תמונה"

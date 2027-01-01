@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "已結束"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "顯示較早的內容"
 
@@ -153,7 +159,11 @@ msgstr "附加檔案"
 msgid "{used} of {total}"
 msgstr "{used}，共 {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "加入佇列"
 
@@ -258,6 +268,7 @@ msgstr "無法載入列表：{error}"
 msgid "Downloaded on start"
 msgstr "啟動時下載"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "已安裝"
@@ -350,6 +361,9 @@ msgid "The terminal output is no longer available"
 msgstr "終端機輸出已無法使用"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "已完成"
 
@@ -361,10 +375,12 @@ msgstr "已結束，狀態為 {code}"
 msgid "Ended by signal {signal}"
 msgstr "因訊號 {signal} 而結束"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "等待中"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "執行中"
@@ -373,7 +389,11 @@ msgstr "執行中"
 msgid "Failed"
 msgstr "失敗"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "已停止"
 
@@ -385,6 +405,7 @@ msgstr "某項操作"
 msgid "With {name}"
 msgstr "使用 {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "思考過程"
@@ -433,6 +454,7 @@ msgstr "登入 {name} 以繼續"
 msgid "Restart"
 msgstr "重新啟動"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "計畫"
@@ -517,10 +539,12 @@ msgstr "連結"
 msgid "{number}, from line {line}"
 msgstr "{number}，從第 {line} 行開始"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "行"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "變數"
@@ -557,3 +581,12 @@ msgstr "不打開"
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "還有 {count} 個"
+
+#~ msgid "Queue"
+#~ msgstr "加入佇列"
+
+#~ msgid "Finished"
+#~ msgstr "已完成"
+
+#~ msgid "Stopped"
+#~ msgstr "已停止"

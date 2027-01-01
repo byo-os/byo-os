@@ -172,6 +172,7 @@ msgstr "{why} ‘{name}’ 컴퓨터에 Rust가 설치되어 있으므로 그곳
 msgid "Build the helper on “{name}”?"
 msgstr "‘{name}’ 컴퓨터에서 도우미를 빌드하겠습니까?"
 
+#. The verb, on a button: build a program from its source code
 #: services/remote/src/service.rs
 msgid "Build"
 msgstr "빌드"
@@ -230,6 +231,7 @@ msgstr ""
 msgid "Trust “{name}”?"
 msgstr "‘{name}’ 컴퓨터를 신뢰하겠습니까?"
 
+#. A button that says that the other computer is the right one
 #: services/remote/src/service.rs
 msgid "Trust"
 msgstr "신뢰"

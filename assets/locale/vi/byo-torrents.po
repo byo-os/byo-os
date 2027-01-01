@@ -56,6 +56,7 @@ msgstr "Di chuyển lên đầu"
 msgid "Move to Bottom"
 msgstr "Di chuyển xuống cuối"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Máy ngang hàng"
@@ -115,14 +116,16 @@ msgid_plural "{number} of {count} files, {size}"
 msgstr[0] "{number}/{count} tệp, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "Đã tải về"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Đã tải lên"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, tỷ lệ {ratio}"
@@ -135,6 +138,7 @@ msgstr "Tốc độ"
 msgid "Down {down}, up {up}"
 msgstr "Xuống {down}, lên {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} đã kết nối, {sending} đang gửi, {receiving} đang nhận"
@@ -147,6 +151,7 @@ msgstr "{size}/{total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Có, máy ngang hàng chỉ được tìm qua tracker của torrent"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Riêng tư"
@@ -279,6 +284,10 @@ msgid "Torrent error"
 msgstr "Lỗi torrent"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Đã tải về"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "Từ {count} máy ngang hàng"
@@ -347,9 +356,13 @@ msgid "No peers available"
 msgstr "Không có máy ngang hàng nào"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "Đang tải về"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "Đang seed"
@@ -358,6 +371,7 @@ msgstr "Đang seed"
 msgid "Completed"
 msgstr "Đã hoàn thành"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Lỗi"
@@ -501,3 +515,6 @@ msgstr "“{name}” chỉ dùng BitTorrent v2, Transmission không hỗ trợ p
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "Đang tải về"

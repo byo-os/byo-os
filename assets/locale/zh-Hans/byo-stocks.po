@@ -43,6 +43,7 @@ msgstr "上移代码"
 msgid "Move Symbol Down"
 msgstr "下移代码"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "名称或代码"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "结果"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "已添加"
@@ -198,6 +205,7 @@ msgstr "1年"
 msgid "5Y"
 msgstr "5年"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "自选"
@@ -428,6 +436,7 @@ msgstr "在线获取加密货币价格？"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "如果你同意，则会在你打开或使用“股票”时向此服务器请求价格，最多每几分钟一次。请求包含此应用的名称和你选择的货币。"
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "密钥"
@@ -472,9 +481,13 @@ msgid "Previous close"
 msgstr "昨收"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "成交量"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -655,6 +668,9 @@ msgstr "{label} 没有此代码的价格。"
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} 发送了无法读取的响应。"
+
+#~ msgid "Volume"
+#~ msgstr "成交量"
 
 #~ msgid "High"
 #~ msgstr "高"

@@ -3,7 +3,7 @@
 use byo_kit::device;
 use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, flag_if};
-use byo_kit::{tr, tr_later, tr_now, trc_later};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later};
 
 use super::{APP, Meter};
 use crate::notation::{self, Color, contrast, readable};
@@ -163,6 +163,7 @@ fn now(app: &Meter, magnified: Option<&Image>) -> Part {
                     } else {
                         tr!("Copy")
                     };
+                    // Translators: The button that keeps the color that is shown, while the pointer moves on
                     for (name, label) in [("copy", label), ("hold", tr!("Hold"))] {
                         let mut props = vec![val("label", label), val("class", "flex-1")];
                         flag_if(&mut props, "disabled", app.color.is_none());
@@ -186,7 +187,7 @@ fn controls(app: &Meter) -> Part {
             let props = [
                 val("options", options.concat()),
                 val("value", app.aperture.to_string()),
-                val("label", tr!("Aperture")),
+                val("label", trc!("size", "Aperture")),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("select", "aperture", &props);
@@ -267,6 +268,7 @@ fn contrasts(app: &Meter) -> Part {
                 format!("{all}{}={}\n", held.number, app.write(held.color))
             });
             page.view("pair", "w-full flex-row items-center gap-2", |page| {
+                // Translators: The color behind a text
                 for (name, label, held) in [("text", tr!("Text"), text), ("below", tr!("Background"), below)] {
                     let props = [
                         val("options", &*options),

@@ -6,6 +6,7 @@ msgstr ""
 "Language: tr\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "Dosyaları Aç"
@@ -26,6 +27,7 @@ msgstr "Terminal"
 msgid "Can’t open the terminal"
 msgstr "Terminal açılamıyor"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "Uygulamaları Aç"
@@ -66,6 +68,7 @@ msgstr "İzleme Dörtgeni"
 msgid "Can’t control this device"
 msgstr "Bu aygıt denetlenemiyor"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "Bu kişi aygıtlarınıza bağlanamaz, çevrimiçi olduğunuzu göremez 
 msgid "Block “{title}”?"
 msgstr "“{title}” engellensin mi?"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "Engelle"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "Tüm aygıtlarınızı kaybederseniz hesabınıza nasıl döneceğinizi seçin."
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "E-postayla bir kod da alırsınız."
 
@@ -383,6 +393,7 @@ msgstr "Birisi, bunun siz olduğunuzu onaylar"
 msgid "Trusted person"
 msgstr "Güvenilen kişi"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "Kurtarma"
@@ -563,6 +574,7 @@ msgstr "Sunucu olmadan kullanılamaz"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "Tüm aygıtlarınızı kaybederseniz hesabınızı kurtaramazsınız."
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "Ayarla…"
@@ -638,10 +650,15 @@ msgstr "Hesabınıza bir aygıt sokmayı başaran biri bile bu olmadan diğer ay
 msgid "Remote access"
 msgstr "Uzaktan erişim"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "Ayarlandı"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "Ayarlanmadı"
@@ -718,6 +735,7 @@ msgstr "Çocuklar"
 msgid "For All My Devices"
 msgstr "Tüm Aygıtlarım için"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -797,6 +815,7 @@ msgstr "Yalnızca aynı ağda, sunucu olmadan"
 msgid "Set Up for a Child…"
 msgstr "Çocuk için Ayarla…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "Kayıp"
@@ -930,6 +949,7 @@ msgstr "Klasör ve takvim paylaşın, çocuklar için sınırlar belirleyin."
 msgid "Add Member…"
 msgstr "Üye Ekle…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -985,6 +1005,7 @@ msgstr "Birisi"
 msgid "Decline"
 msgstr "Reddet"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1015,6 +1036,8 @@ msgstr "Gruptan Ayrıl…"
 msgid "To leave, make someone else an organizer first."
 msgstr "Ayrılmak için önce başka birini düzenleyen yapın."
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1028,6 +1051,7 @@ msgstr "Çocuk, kararınızı görür."
 msgid "Update BYO/OS to allow this."
 msgstr "Buna izin vermek için BYO/OS’yi güncelleyin."
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "Karar verilenler"
@@ -1213,6 +1237,7 @@ msgstr "Bağlanmak istiyor"
 msgid "Needs help"
 msgstr "Yardım istiyor"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "Kurtarıldı"
@@ -1221,6 +1246,7 @@ msgstr "Kurtarıldı"
 msgid "New role"
 msgstr "Yeni rol"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "Soruldu"
@@ -1235,8 +1261,9 @@ msgid "Groups"
 msgstr "Gruplar"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "Engellendi"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1255,6 +1282,7 @@ msgstr "Yeni Grup…"
 msgid "Add Person…"
 msgstr "Kişi Ekle…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "Sonlandır"
@@ -1304,6 +1332,7 @@ msgstr "Bu kişinin gerçekten o olduğunu onayladınız. Diğer aygıtları bun
 msgid "They have chosen you to confirm that it’s them."
 msgstr "Kimliğini onaylamak için sizi seçti."
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "Yardım Et…"
@@ -1325,6 +1354,10 @@ msgid "Unblock"
 msgstr "Engeli Kaldır"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Engellendi"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "Özel İzinler"
 
@@ -1340,6 +1373,7 @@ msgstr "Paylaşılan klasörler ve yazıcılar da"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "Bunların gerçekten bu kişinin aygıtları olduğundan emin olun. İkinizin de orada veya telefonda olması gerekir."
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1381,6 +1415,7 @@ msgstr "Parola öbeğinin ne zaman sorulacağı değiştirilemiyor"
 msgid "Can’t stop the session"
 msgstr "Oturum durdurulamıyor"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "Düzenleyen"
@@ -1533,10 +1568,12 @@ msgstr "Bu sürümün bilmediği bir şey"
 msgid "Ask the first time"
 msgstr "İlk seferinde sor"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "Sor"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "Gündelik"
@@ -1633,6 +1670,7 @@ msgstr "Paylaşılan bir klasörün kopyasını güncelledi"
 msgid "Use my printers"
 msgstr "Yazıcılarımı kullanma"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "Yazdırdı"
@@ -1828,6 +1866,7 @@ msgstr "Önce bir yetişkinin buna izin vermesi gerekir."
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "Artık burada paylaşılanları açamazsınız. Diğerleri kişileriniz olarak kalır. Geri dönmek için birinin sizi davet etmesi gerekir."
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "Ayrıl"
@@ -2153,6 +2192,7 @@ msgstr "Yalnızca ikisinde de aynı numaralar görünüyorsa onaylayın:"
 msgid "Confirm on the other device."
 msgstr "Diğer aygıtta onaylayın."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "Numaralar Aynı"
@@ -2169,6 +2209,7 @@ msgstr "Onları Kaybettim…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "E-posta adresinize gönderilen kodu girin. Hâlâ başka aygıtlarınız varsa bu aygıtı her birinde onaylamanız gerekir."
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "Kod"
@@ -2483,6 +2524,7 @@ msgstr "Çevrimiçi değil, çevrimiçi olduğu anda kilitlenir."
 msgid "Remove from Account…"
 msgstr "Hesaptan Kaldır…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "Kilitle"
@@ -2731,6 +2773,7 @@ msgstr "Buradaki kişileriniz, gruplarınız ve paylaşılan klasörleriniz de t
 msgid "Don’t Move"
 msgstr "Taşıma"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "Taşı"
@@ -2856,6 +2899,9 @@ msgid "Install App"
 msgstr "Uygulama Yükle"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "Ekranı Kilitle"
 
@@ -2900,6 +2946,7 @@ msgstr "Konuk olarak"
 msgid "Online"
 msgstr "Çevrimiçi"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "Uykuda"
@@ -3124,6 +3171,12 @@ msgstr "Diğer aygıt yanıt vermiyor."
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "Diğer aygıtta BYO/OS’nin farklı bir sürümü var. İkisini de güncelleyip yeniden deneyin."
+
+#~ msgid "Set"
+#~ msgstr "Ayarlandı"
+
+#~ msgid "Lock Screen"
+#~ msgstr "Ekranı Kilitle"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "Yeni bir aygıtta Ayarlar’ı açın, “Hesap Ayarla” ve “Giriş Yap…” komutlarını seçin."

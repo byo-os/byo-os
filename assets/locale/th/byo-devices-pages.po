@@ -6,6 +6,7 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "เปิดไฟล์"
@@ -26,6 +27,7 @@ msgstr "เทอร์มินัล"
 msgid "Can’t open the terminal"
 msgstr "เปิดเทอร์มินัลไม่ได้"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "เปิดแอป"
@@ -66,6 +68,7 @@ msgstr "แทร็คแพด"
 msgid "Can’t control this device"
 msgstr "ควบคุมอุปกรณ์นี้ไม่ได้"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "บุคคลนี้จะเชื่อมต่อกับอุ
 msgid "Block “{title}”?"
 msgstr "ปิดกั้น “{title}” หรือไม่"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "ปิดกั้น"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "เลือกวิธีกลับเข้าใช้งานหากคุณทำอุปกรณ์หายทั้งหมด"
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "คุณจะได้รับรหัสทางอีเมลด้วย"
 
@@ -383,6 +393,7 @@ msgstr "มีคนยืนยันว่าเป็นคุณ"
 msgid "Trusted person"
 msgstr "บุคคลที่เชื่อถือได้"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "การกู้คืน"
@@ -563,6 +574,7 @@ msgstr "ใช้ไม่ได้หากไม่มีเซิร์ฟเ
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "หากทำอุปกรณ์หายทั้งหมด คุณจะกู้คืนบัญชีไม่ได้"
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "ตั้งค่า…"
@@ -636,10 +648,15 @@ msgstr "แม้มีคนนำอุปกรณ์เข้ามาใน
 msgid "Remote access"
 msgstr "การเข้าถึงระยะไกล"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "ตั้งไว้แล้ว"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "ไม่ได้ตั้งไว้"
@@ -716,6 +733,7 @@ msgstr "เด็ก"
 msgid "For All My Devices"
 msgstr "สำหรับอุปกรณ์ทั้งหมดของฉัน"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -795,6 +813,7 @@ msgstr "ใช้ได้ในเครือข่ายเดียวกั
 msgid "Set Up for a Child…"
 msgstr "ตั้งค่าสำหรับเด็ก…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "สูญหาย"
@@ -928,6 +947,7 @@ msgstr "แชร์โฟลเดอร์และปฏิทิน แล�
 msgid "Add Member…"
 msgstr "เพิ่มสมาชิก…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -983,6 +1003,7 @@ msgstr "มีคน"
 msgid "Decline"
 msgstr "ปฏิเสธ"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1013,6 +1034,8 @@ msgstr "ออกจากกลุ่ม…"
 msgid "To leave, make someone else an organizer first."
 msgstr "หากต้องการออก ให้ตั้งคนอื่นเป็นผู้จัดการก่อน"
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1026,6 +1049,7 @@ msgstr "เด็กจะเห็นสิ่งที่คุณตัดส
 msgid "Update BYO/OS to allow this."
 msgstr "อัปเดต BYO/OS เพื่ออนุญาตสิ่งนี้"
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "ตัดสินใจแล้ว"
@@ -1211,6 +1235,7 @@ msgstr "ต้องการเชื่อมต่อ"
 msgid "Needs help"
 msgstr "ต้องการความช่วยเหลือ"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "กู้คืนแล้ว"
@@ -1219,6 +1244,7 @@ msgstr "กู้คืนแล้ว"
 msgid "New role"
 msgstr "บทบาทใหม่"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "ถามแล้ว"
@@ -1233,8 +1259,9 @@ msgid "Groups"
 msgstr "กลุ่ม"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "ปิดกั้นไว้"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1253,6 +1280,7 @@ msgstr "กลุ่มใหม่…"
 msgid "Add Person…"
 msgstr "เพิ่มบุคคล…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "สิ้นสุด"
@@ -1302,6 +1330,7 @@ msgstr "คุณยืนยันตัวตนให้แล้ว แต�
 msgid "They have chosen you to confirm that it’s them."
 msgstr "บุคคลนี้เลือกให้คุณเป็นผู้ยืนยันตัวตน"
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "ช่วยเหลือ…"
@@ -1323,6 +1352,10 @@ msgid "Unblock"
 msgstr "เลิกปิดกั้น"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "ปิดกั้นไว้"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "สิทธิ์แบบกำหนดเอง"
 
@@ -1338,6 +1371,7 @@ msgstr "รวมโฟลเดอร์ที่แชร์และเคร
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "ตรวจสอบให้แน่ใจว่าเป็นอุปกรณ์ของบุคคลนี้จริงๆ ทั้งสองฝ่ายต้องอยู่ด้วยกันหรืออยู่ในสายสนทนา"
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1379,6 +1413,7 @@ msgstr "เปลี่ยนเวลาที่จะถามวลีรห
 msgid "Can’t stop the session"
 msgstr "หยุดเซสชันไม่ได้"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "ผู้จัดการ"
@@ -1531,10 +1566,12 @@ msgstr "สิ่งที่เวอร์ชันนี้ไม่รู้
 msgid "Ask the first time"
 msgstr "ถามครั้งแรก"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "ถาม"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "ทั่วไป"
@@ -1631,6 +1668,7 @@ msgstr "อัปเดตสำเนาของโฟลเดอร์ที
 msgid "Use my printers"
 msgstr "ใช้เครื่องพิมพ์ของฉัน"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "พิมพ์แล้ว"
@@ -1826,6 +1864,7 @@ msgstr "ผู้ใหญ่ต้องอนุญาตสิ่งนี้
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "คุณจะเปิดสิ่งที่กลุ่มแชร์ไม่ได้อีก คนอื่นจะยังอยู่ในรายชื่อติดต่อของคุณ หากต้องการกลับมา ต้องมีคนเชิญคุณ"
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "ออก"
@@ -2148,6 +2187,7 @@ msgstr "ยืนยันเฉพาะเมื่อทั้งสองเ
 msgid "Confirm on the other device."
 msgstr "ยืนยันบนอุปกรณ์อีกเครื่อง"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "ตัวเลขตรงกัน"
@@ -2164,6 +2204,7 @@ msgstr "ฉันทำอุปกรณ์หาย…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "ป้อนรหัสที่ส่งไปยังที่อยู่อีเมลของคุณ หากคุณยังมีอุปกรณ์เครื่องอื่น คุณต้องยืนยันเครื่องนี้บนทุกเครื่อง"
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "รหัส"
@@ -2478,6 +2519,7 @@ msgstr "อุปกรณ์ไม่ได้ออนไลน์ และ�
 msgid "Remove from Account…"
 msgstr "เอาออกจากบัญชี…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "ล็อก"
@@ -2726,6 +2768,7 @@ msgstr "คน กลุ่ม และโฟลเดอร์ที่แช�
 msgid "Don’t Move"
 msgstr "ไม่ย้าย"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "ย้าย"
@@ -2851,6 +2894,9 @@ msgid "Install App"
 msgstr "ติดตั้งแอป"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "ล็อกหน้าจอ"
 
@@ -2895,6 +2941,7 @@ msgstr "ในฐานะผู้ใช้รับเชิญ"
 msgid "Online"
 msgstr "ออนไลน์"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "พักเครื่องอยู่"
@@ -3119,6 +3166,12 @@ msgstr "อุปกรณ์อีกเครื่องไม่ตอบส
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "อุปกรณ์อีกเครื่องมี BYO/OS คนละเวอร์ชัน อัปเดตทั้งสองเครื่องแล้วลองอีกครั้ง"
+
+#~ msgid "Set"
+#~ msgstr "ตั้งไว้แล้ว"
+
+#~ msgid "Lock Screen"
+#~ msgstr "ล็อกหน้าจอ"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "บนอุปกรณ์ใหม่ ให้เปิดการตั้งค่า แล้วเลือก “ตั้งค่าบัญชี” และ “ลงชื่อเข้า…”"

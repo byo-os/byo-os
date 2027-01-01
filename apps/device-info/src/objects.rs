@@ -116,6 +116,7 @@ fn screens(tree: &ObjectTree) -> Vec<Group> {
         Group::new(name)
             .row(tr_later!("Resolution"), pixels)
             .row(
+                // Translators: A label before the size that everything looks like, such as 1440 × 900
                 tr_later!("Scaled to"),
                 looks.map(|(width, height)| size(width, height)),
             )
@@ -145,6 +146,7 @@ fn sound(device: &Object) -> Group {
         .row(
             tr_later!("Kind"),
             if is_input {
+                // Translators: For sound, such as a microphone
                 tr!("Input")
             } else {
                 tr!("Output")
@@ -152,6 +154,7 @@ fn sound(device: &Object) -> Group {
             .to_owned(),
         )
         .row(
+            // Translators: Whether this device plays or records the sound: “In use: Yes”
             tr_later!("In use"),
             is(device, "chosen").then(|| tr!("Yes").to_owned()),
         )
@@ -207,6 +210,7 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
                 other => other,
             };
             group = group
+                // Translators: How full a battery is
                 .bar(tr_later!("Level"), level.map(percent), level)
                 .row(tr_later!("Status"), state.to_owned());
         }
@@ -241,6 +245,7 @@ fn programs(tree: &ObjectTree) -> Group {
             let name = local(&program.id);
             let state = match is(program, "not-responding") {
                 true => tr!("Not responding"),
+                // Translators: The state of a program
                 false => tr!("Running"),
             };
             group.row(name.to_owned(), state.to_owned())

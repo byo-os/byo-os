@@ -67,6 +67,7 @@ pub const ALL: &[About] = &[
     },
     About {
         id: "flurry",
+        // Translators: The name of a screen saver
         label: tr_later!("Flurry"),
         group: Group::Classic,
         note: tr_later!("Streams of light that turn around each other."),
@@ -85,6 +86,7 @@ pub const ALL: &[About] = &[
     },
     About {
         id: "life",
+        // Translators: The name of a screen saver: Conway’s Game of Life
         label: tr_later!("Life"),
         group: Group::Classic,
         note: tr_later!("Cells that are born and die, after three simple rules."),
@@ -112,6 +114,7 @@ pub const ALL: &[About] = &[
     },
     About {
         id: "card-cascade",
+        // Translators: A screen saver with jumping cards, as at the end of a card game
         label: tr_later!("You Won"),
         group: Group::Classic,
         note: tr_later!("The best part of a card game, without having to play it."),

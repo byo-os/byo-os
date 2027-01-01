@@ -46,6 +46,7 @@ msgstr "लाइब्रेरी दिखाएँ"
 msgid "Export Highlights…"
 msgstr "हाइलाइट एक्सपोर्ट करें…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "पेज"
 msgid "Continuous Scroll"
 msgstr "लगातार स्क्रोल"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "विषय-सूची"
@@ -125,6 +127,11 @@ msgstr "बुकमार्क"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "हाइलाइट"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "अगला सेक्शन"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "बुकमार्क हटाएँ"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "लिंक कॉपी करें"
 msgid "Show Only Unread"
 msgstr "सिर्फ़ न पढ़े हुए दिखाएँ"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "रीडर"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "बिना पढ़ा"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "पढ़ा हुआ"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "सेव किए गए"
@@ -378,6 +394,7 @@ msgstr "दूसरे सर्वर की इमेज लोड नही�
 msgid "Load Images"
 msgstr "इमेज लोड करें"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "सुरक्षित"
@@ -386,6 +403,7 @@ msgstr "सुरक्षित"
 msgid "Can’t Be Read"
 msgstr "पढ़ी नहीं जा सकती"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "पूरा हुआ"
@@ -478,6 +496,7 @@ msgstr[1] "{count} फ़ीड इंपोर्ट करें?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "उनके सर्वर से नए लेख नियमित रूप से माँगे जाएँगे, और वे आपका IP पता देख सकते हैं।"
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "इंपोर्ट करें"
@@ -566,6 +585,7 @@ msgstr "हर दिन"
 msgid "Manually"
 msgstr "मैनुअल रूप से"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "पढ़ा जा रहा है"
@@ -574,14 +594,19 @@ msgstr "पढ़ा जा रहा है"
 msgid "Line spacing"
 msgstr "पंक्तियों के बीच की जगह"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "कम"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "सामान्य"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "ज़्यादा"
@@ -645,6 +670,9 @@ msgstr "टेक्स्ट का रूप"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "रीडर में कोई किताब खोलें"
+
+#~ msgid "Normal"
+#~ msgstr "सामान्य"
 
 #~ msgid "Highlights"
 #~ msgstr "हाइलाइट"

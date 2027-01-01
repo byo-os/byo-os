@@ -25,11 +25,15 @@ msgstr "แอปทั้งหมด"
 msgid "Internet"
 msgstr "อินเทอร์เน็ต"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "สำนักงาน"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "กราฟิก"
 
@@ -37,6 +41,7 @@ msgstr "กราฟิก"
 msgid "Audio and Video"
 msgstr "เสียงและวิดีโอ"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "การพัฒนา"
@@ -49,15 +54,20 @@ msgstr "เกม"
 msgid "Education"
 msgstr "การศึกษา"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "ยูทิลิตี้"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "ปักหมุดไว้"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "บ้าน"
@@ -163,3 +173,9 @@ msgstr "ไม่มีแอปที่ปักหมุด"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "ย่อหน้าต่าง"
+
+#~ msgid "Graphics"
+#~ msgstr "กราฟิก"
+
+#~ msgid "Pinned"
+#~ msgstr "ปักหมุดไว้"

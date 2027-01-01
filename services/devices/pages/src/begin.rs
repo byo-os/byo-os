@@ -4,7 +4,7 @@
 use byo_kit::form;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::sheets::{
     self, Look, NOTE, Sheet, TEXT, cancel, choices, field, own_name, problem, text,
@@ -577,7 +577,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
             let has = |way: &str| account.is_some_and(|a| a.recovery.iter().any(|w| w == way));
             parts.push(choices("dp-begin-ways", "", flag("only-people"), |page| {
                 let (state, label) = match has("password") {
-                    true => (tr!("Done"), tr!("Change…")),
+                    true => (trc!("state", "Done"), tr!("Change…")),
                     false => (tr!("You also get a code by email."), tr!("Set Up…")),
                 };
                 let can = app.can("password");
@@ -589,7 +589,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                     page,
                 );
                 let state = match has("kit") {
-                    true => tr!("Done"),
+                    true => trc!("state", "Done"),
                     false => tr!("A page or file for a safe place"),
                 };
                 let can = app.can("save-kit");
@@ -616,6 +616,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
                 }
             }));
             right = vec![on(has("password") || has("kit") || has("people"))];
+            // Translators: How to get back into an account if all devices are lost
             tr!("Recovery")
         }
         Step::Devices => {
@@ -653,6 +654,7 @@ pub(crate) fn look(app: &Pages, begin: &Begin) -> Look {
             parts.push(text("dp-sheet-note", note, TEXT));
             if app.asks_about_family() {
                 right = vec![
+                    // Translators: A button that goes on without doing this step
                     ("begin-skip", tr!("Skip"), "", true),
                     (
                         "next",

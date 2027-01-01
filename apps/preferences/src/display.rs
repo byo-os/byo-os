@@ -177,6 +177,7 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
             about,
             page,
             |page| {
+                // Translators: How text is drawn at scales such as 125 %: as sharp as possible
                 let options = &options(&[("mixed", tr!("Sharp")), ("composited", tr!("Uniform"))]);
                 select("opt-display-rendering", options, chosen, page);
             },
@@ -197,6 +198,7 @@ const RENDERERS: [(&str, &str); 5] = [
 ];
 const COLORS: [(&str, &str); 9] = [
     ("auto", tr_later!("Automatic")),
+    // Translators: How many colors there are
     ("all", tr_later!("Millions")),
     ("565", tr_later!("Thousands")),
     ("256", "256"),
@@ -208,6 +210,7 @@ const COLORS: [(&str, &str); 9] = [
 ];
 
 const SIZES_OF_PIXELS: [(&str, &str); 4] = [
+    // Translators: The size of pixels
     ("1", tr_later!("Normal")),
     ("2", "2 × 2"),
     ("3", "3 × 3"),
@@ -239,6 +242,7 @@ fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
         known.unwrap_or(&all[0]).0.to_owned()
     };
     let now = chosen("display-renderer", &all);
+    // Translators: What draws the screen: the graphics processor or software
     row("display-renderer-r", tr!("Rendering"), "", page, |page| {
         select("opt-display-renderer", &list(&all), &now, page);
     });

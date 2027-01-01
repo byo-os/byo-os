@@ -19,10 +19,12 @@ msgstr "कीबोर्ड दिखाएँ"
 msgid "On-Screen Keyboard"
 msgstr "ऑन-स्क्रीन कीबोर्ड"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "जाएँ"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "प्रूफ़रीड करें"
@@ -51,6 +53,7 @@ msgstr "स्टिकर"
 msgid "Don’t Suggest Again"
 msgstr "फिर न सुझाएँ"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "पूरी चौड़ाई"
@@ -63,10 +66,12 @@ msgstr "बाएँ हाथ के लिए"
 msgid "Right-Handed"
 msgstr "दाएँ हाथ के लिए"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "बँटा हुआ"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "फ़्लोटिंग"

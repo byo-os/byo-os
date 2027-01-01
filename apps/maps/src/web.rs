@@ -78,7 +78,9 @@ impl Spot {
 
 impl Mode {
     pub const ALL: [(Self, &str, &str); 3] = [
+        // Translators: The verb: go by car
         (Self::Car, "car", tr_later!("Drive")),
+        // Translators: The verb: go by bicycle
         (Self::Bike, "bike", tr_later!("Cycle")),
         (Self::Foot, "foot", tr_later!("Walk")),
     ];

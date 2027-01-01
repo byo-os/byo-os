@@ -81,6 +81,7 @@ msgid "Navigation"
 msgstr "Gezinme"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
 msgstr "Görünüş"
 
@@ -116,18 +117,25 @@ msgstr "Konum"
 msgid "All day"
 msgstr "Tüm gün"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "Başlangıç"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "Bitiş"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Yineleme"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "Son tekrar"
@@ -136,6 +144,7 @@ msgstr "Son tekrar"
 msgid "Date or “{example}”"
 msgstr "Tarih veya “{example}”"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "30 dakika önce"
 msgid "1 hour before"
 msgstr "1 saat önce"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "Bağlantı"
@@ -261,6 +271,7 @@ msgstr "Yeni etkinlikler"
 msgid "Duration"
 msgstr "Süre"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Tüm gün süren etkinlikler için değil"
@@ -288,6 +299,12 @@ msgstr "Her ay"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Her yıl"
+
+#~ msgid "View"
+#~ msgstr "Görünüş"
+
+#~ msgid "Repeat"
+#~ msgstr "Yineleme"
 
 #~ msgid "Only this"
 #~ msgstr "Yalnızca bu"

@@ -80,6 +80,7 @@ msgstr[1] "{count} dosya alındı"
 msgid "Copy Link"
 msgstr "Bağlantıyı Kopyala"
 
+#. Ends a link that others can use to get or send files
 #: services/folders/page/src/draw.rs
 msgid "Stop…"
 msgstr "Durdur…"
@@ -145,9 +146,15 @@ msgid "Everyone you’re connected with has this folder already."
 msgstr "Bağlantınız olan herkeste bu klasör zaten var."
 
 #: services/folders/page/src/draw.rs
+msgctxt "button"
+msgid "Share"
+msgstr ""
+
+#: services/folders/page/src/draw.rs
 msgid "Not shared yet"
 msgstr "Henüz paylaşılmadı"
 
+#. A label for the people and devices that a folder is shared with
 #: services/folders/page/src/draw.rs
 msgid "With"
 msgstr "Kiminle"

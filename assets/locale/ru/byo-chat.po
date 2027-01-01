@@ -122,6 +122,7 @@ msgstr "Сообщение удалено"
 msgid "Message not available"
 msgstr "Сообщение недоступно"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Изменено"
@@ -212,6 +213,9 @@ msgid "Pictures and Files"
 msgstr "Изображения и файлы"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Пока нет"
 
@@ -334,6 +338,7 @@ msgstr "Ожидание других устройств"
 msgid "Waiting for {people}"
 msgstr "Ожидание: {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Отправлено"
@@ -348,6 +353,7 @@ msgstr "Не доставлено"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Прочитано"
 
@@ -355,6 +361,7 @@ msgstr "Прочитано"
 msgid "Read by {people}"
 msgstr "Прочитано: {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Доставлено"
@@ -386,3 +393,9 @@ msgstr "Автоматически сохранять изображения"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "До 20 МБ каждое"
+
+#~ msgid "None yet"
+#~ msgstr "Пока нет"
+
+#~ msgid "Read"
+#~ msgstr "Прочитано"

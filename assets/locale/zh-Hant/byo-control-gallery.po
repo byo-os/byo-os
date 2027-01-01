@@ -30,14 +30,11 @@ msgstr "香蕉"
 msgid "Cherry"
 msgstr "櫻桃"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "控制項圖庫"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "前往"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "開啟或關閉"
 msgid "Checkboxes"
 msgstr "核取方塊"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "混合"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "已停用"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "開關"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "一開始為開啟狀態。"
@@ -79,6 +80,7 @@ msgstr "多選一"
 msgid "Pop-up menu"
 msgstr "彈出式選單"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "分段控制項"
@@ -103,6 +105,7 @@ msgstr "數字"
 msgid "Slider"
 msgstr "滑桿"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "步進器"
@@ -151,6 +154,7 @@ msgstr "與所在空間同大"
 msgid "Bubble"
 msgstr "氣泡"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "一些文字"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "空白"
 
@@ -172,6 +177,7 @@ msgstr "空白"
 msgid "Your name"
 msgstr "你的名稱"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "無法更改"
@@ -220,10 +226,12 @@ msgstr "危險操作的問題"
 msgid "Delete and Cancel"
 msgstr "刪除和取消"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "正在儲存"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "三個按鈕"
@@ -264,6 +272,7 @@ msgstr "午餐"
 msgid "All day"
 msgstr "整日"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "控制項"
@@ -323,3 +332,9 @@ msgstr "記住密碼"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "新增行程"
+
+#~ msgid "Go"
+#~ msgstr "前往"
+
+#~ msgid "Empty"
+#~ msgstr "空白"

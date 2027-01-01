@@ -11,6 +11,7 @@ msgstr ""
 msgid "Beginner"
 msgstr "مبتدئ"
 
+#. How difficult a game is, between Beginner and Expert
 #: apps/minefield/src/board.rs
 #: apps/minefield/src/draw.rs
 msgid "Intermediate"
@@ -48,6 +49,9 @@ msgid "Minefield"
 msgstr "حقل الألغام"
 
 #: apps/minefield/src/draw.rs
+#, fuzzy
+#| msgid "Level"
+msgctxt "game"
 msgid "Level"
 msgstr "المستوى"
 
@@ -86,6 +90,7 @@ msgstr "الارتفاع"
 msgid "Width"
 msgstr "العرض"
 
+#. How many mines there are in the game
 #: apps/minefield/src/draw.rs
 msgid "Mines"
 msgstr "الألغام"
@@ -131,3 +136,6 @@ msgstr "علامات الاستفهام"
 #: apps/minefield/src/settings.rs
 msgid "For cells you aren’t sure about"
 msgstr "للخلايا التي لست متأكدًا منها"
+
+#~ msgid "Level"
+#~ msgstr "المستوى"

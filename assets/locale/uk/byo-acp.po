@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "Ніколи не дозволяти"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "Введення"
 
@@ -198,7 +201,11 @@ msgstr "Агент досяг ліміту запитів"
 msgid "The agent declined to continue"
 msgstr "Агент відмовився продовжувати"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Зупинено"
 
@@ -277,3 +284,9 @@ msgstr "Режим"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Зображення"
+
+#~ msgid "Input"
+#~ msgstr "Введення"
+
+#~ msgid "Stopped"
+#~ msgstr "Зупинено"

@@ -50,6 +50,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr ""
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr ""
@@ -87,6 +88,7 @@ msgstr ""
 msgid "Play or Pause"
 msgstr ""
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr ""
@@ -123,11 +125,14 @@ msgstr ""
 msgid "Show Details"
 msgstr ""
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+msgctxt "crop"
 msgid "Free"
 msgstr ""
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
 msgstr ""
 
@@ -183,6 +188,7 @@ msgstr ""
 msgid "The picture is black here."
 msgstr ""
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr ""
@@ -256,6 +262,7 @@ msgid "Fade out"
 msgstr ""
 
 #: apps/video-editor/src/draw.rs
+msgctxt "speed"
 msgid "Normal"
 msgstr ""
 
@@ -321,7 +328,17 @@ msgid "Format"
 msgstr ""
 
 #: apps/video-editor/src/draw.rs
+msgctxt "size"
+msgid "Original"
+msgstr ""
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
+msgstr ""
+
+#: apps/video-editor/src/draw.rs
+msgctxt "speed"
+msgid "Original"
 msgstr ""
 
 #: apps/video-editor/src/draw.rs
@@ -332,14 +349,17 @@ msgstr ""
 msgid "Codec"
 msgstr ""
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr ""
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr ""
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr ""

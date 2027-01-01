@@ -26,6 +26,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         trc_later!("menu", "Game"),
         &[
+            // Translators: The verb: deal the cards for a new game
             ("deal", tr_later!("Deal"), "Ctrl+N"),
             ("same", tr_later!("Restart This Game"), "Ctrl+Shift+N"),
             LINE,
@@ -43,6 +44,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("draw", tr_later!("Draw from Stock"), "Ctrl+D"),
             ("home", tr_later!("Move All to Foundations"), "Ctrl+Shift+A"),
+            // Translators: Shows a move that is possible in the game
             ("hint", tr_later!("Hint"), "Ctrl+Shift+H"),
         ],
     ),
@@ -327,6 +329,7 @@ fn bar(app: &App) -> Vec<Part> {
     });
     let hidden = [flag("hidden")];
     vec![
+        // Translators: The verb: deal the cards for a new game
         button("deal", "sf:plus fd:document-new", tr!("Deal"), &[]),
         past,
         space,

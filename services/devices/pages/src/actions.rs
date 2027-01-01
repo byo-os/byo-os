@@ -49,6 +49,7 @@ pub struct Action {
 pub static ACTIONS: [Action; 7] = [
     Action {
         name: "files",
+        // Translators: The verb: shows the files of another device
         label: tr_later!("Open Files"),
         word: tr_later!("Files"),
         icon: "sf:folder fd:folder",
@@ -71,6 +72,7 @@ pub static ACTIONS: [Action; 7] = [
     },
     Action {
         name: "apps",
+        // Translators: The verb: shows the apps of another device
         label: tr_later!("Open Apps"),
         word: tr_later!("Apps"),
         icon: "sf:square.grid.2x2 fd:view-app-grid fd:view-grid",
@@ -121,6 +123,7 @@ pub static ACTIONS: [Action; 7] = [
     },
     Action {
         name: "ring",
+        // Translators: Makes the other device play a sound so that it can be found
         label: tr_later!("Ring"),
         word: "",
         icon: "",

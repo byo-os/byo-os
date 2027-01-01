@@ -540,6 +540,7 @@ impl<'a> Reader<'a> {
         let has_back = of(self.state.back).is_some_and(|c| c.iter().any(|part| *part < 230));
         // Links have their own color.
         if has_back || (has_color && self.state.format.link == 0) {
+            // Translators: Colors of text, in a list of what is lost when saving
             self.loses.insert(tr_later!("colors"));
         }
         if self.state.is_raised {
@@ -666,9 +667,11 @@ impl<'a> Reader<'a> {
             }
             // What we have nothing for
             "pict" | "shppict" | "object" | "shp" | "shpgrp" | "do" => {
+                // Translators: In a list of what this file has that the app can’t keep
                 self.skip_as(tr_later!("pictures"))
             }
             "NeXTGraphic" => {
+                // Translators: In a list of what this file has that the app can’t keep
                 self.skip_as(tr_later!("pictures"));
                 self.after_picture = true;
             }
@@ -676,6 +679,7 @@ impl<'a> Reader<'a> {
             "header" | "headerl" | "headerr" | "headerf" | "footer" | "footerl" | "footerr"
             | "footerf" => self.skip_as(tr_later!("headers and footers")),
             "footnote" => self.skip_as(tr_later!("footnotes")),
+            // Translators: Comments in a document, in a list of what is lost when saving
             "annotation" | "atnauthor" | "atnid" => self.skip_as(tr_later!("comments")),
             _ if is_optional => self.skip(),
 
@@ -910,9 +914,11 @@ impl<'a> Reader<'a> {
         }
         if !is_blank(&raw.runs) {
             if raw.layout.is_aligned {
+                // Translators: Alignment of text, in a list of what is lost when saving
                 self.loses.insert(tr_later!("alignment"));
             }
             if raw.layout.is_indented && matches!(block, Block::Plain | Block::Heading(_)) {
+                // Translators: In a list of what this file has that the app can’t keep. Space before lines
                 self.loses.insert(tr_later!("indents"));
             }
         }

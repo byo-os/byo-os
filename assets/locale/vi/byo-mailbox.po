@@ -58,6 +58,7 @@ msgstr "Hoàn tác gửi"
 msgid "The message couldn’t be sent"
 msgstr "Không thể gửi tin nhắn"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "Đính kèm"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "Chuyển tiếp"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "Đã đọc"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "Đã gắn cờ"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "Tóm tắt"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "Lưu trữ"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "Thư rác"
 
@@ -175,6 +180,7 @@ msgstr "Toàn màn hình"
 msgid "Folders"
 msgstr "Thư mục"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "Gắn cờ"
@@ -194,6 +200,10 @@ msgstr "Tất cả hộp thư đến"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "Hộp thư đến"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Đã gắn cờ"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "không an toàn"
 msgid "Review…"
 msgstr "Xem lại…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "đã khóa"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "Mở khóa"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "Đến: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "Chưa đọc"
 
@@ -402,6 +422,7 @@ msgstr "Danh sách dấu đầu dòng"
 msgid "Numbered List"
 msgstr "Danh sách đánh số"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "Trích dẫn"
@@ -434,10 +455,12 @@ msgstr "Kiểu văn bản"
 msgid "Lists"
 msgstr "Danh sách"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "Chèn"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "Đến"
@@ -450,6 +473,7 @@ msgstr "Cc"
 msgid "Bcc"
 msgstr "Bcc"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "Chủ đề"
@@ -458,6 +482,7 @@ msgstr "Chủ đề"
 msgid "Cc, Bcc"
 msgstr "Cc, Bcc"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "Từ"
@@ -609,6 +634,7 @@ msgstr "10 giây"
 msgid "30 seconds"
 msgstr "30 giây"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "Hỏi"
@@ -625,6 +651,7 @@ msgstr "Cho các máy chủ không thông báo thư mới"
 msgid "Notifications for new mail"
 msgstr "Thông báo khi có thư mới"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "Đang đọc"
@@ -641,6 +668,7 @@ msgstr "Tải hình ảnh từ xa"
 msgid "Senders can tell when you read their messages"
 msgstr "Người gửi có thể biết khi nào bạn đọc thư của họ"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "Soạn thư"
@@ -657,6 +685,7 @@ msgstr "Không có (chỉ trên máy tính này)"
 msgid "Account"
 msgstr "Tài khoản"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "Không thay đổi"
@@ -757,7 +786,11 @@ msgstr "Chứng chỉ của {server} không được máy tính này tin cậy. 
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "Trước đây bạn đã tin cậy một chứng chỉ khác. Đừng tiếp tục, trừ khi bạn biết rằng chứng chỉ đó đã được thay thế."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "Chữ ký"
 
@@ -772,3 +805,12 @@ msgstr "Thư từ {address} sẽ bị xóa khỏi máy tính này, kể cả nh�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Xóa cả mật khẩu đã lưu"
+
+#~ msgid "Junk"
+#~ msgstr "Thư rác"
+
+#~ msgid "Unread"
+#~ msgstr "Chưa đọc"
+
+#~ msgid "Signature"
+#~ msgstr "Chữ ký"

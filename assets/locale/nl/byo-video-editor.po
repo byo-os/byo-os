@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "Clip"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "Snij bij"
@@ -89,6 +90,7 @@ msgstr "Afspelen"
 msgid "Play or Pause"
 msgstr "Speel af of pauzeer"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "Spoel terug"
@@ -125,13 +127,18 @@ msgstr "Ga naar einde"
 msgid "Show Details"
 msgstr "Toon details"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "Vrij"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "Origineel"
+msgstr "Oorspronkelijk"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "Alleen audio"
 msgid "The picture is black here."
 msgstr "Het beeld is hier zwart."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "Zoek…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "Fade-out"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "Normaal"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "Formaat"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "Origineel"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Resolutie"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "Origineel"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "Beeldsnelheid"
 msgid "Codec"
 msgstr "Codec"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "Doel"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "Kwaliteit"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "Bestandsgrootte"
@@ -681,6 +709,15 @@ msgstr "ffmpeg meldde: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg is mislukt zonder foutmelding."
+
+#~ msgid "Free"
+#~ msgstr "Vrij"
+
+#~ msgid "Original"
+#~ msgstr "Origineel"
+
+#~ msgid "Normal"
+#~ msgstr "Normaal"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

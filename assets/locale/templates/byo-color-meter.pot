@@ -70,6 +70,7 @@ msgstr ""
 msgid "Area around the pointer"
 msgstr ""
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr ""
@@ -83,6 +84,7 @@ msgid "{side} × {side} pixels"
 msgstr ""
 
 #: apps/color-meter/src/draw.rs
+msgctxt "size"
 msgid "Aperture"
 msgstr ""
 
@@ -111,10 +113,12 @@ msgstr ""
 msgid "Hold two colors to compare their contrast"
 msgstr ""
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr ""
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr ""

@@ -39,10 +39,12 @@ msgstr "برگشت به نسخهٔ ذخیره‌شده"
 msgid "Not responding"
 msgstr "پاسخ نمی‌دهد"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "فعالیت"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "آزمایش"
@@ -59,6 +61,7 @@ msgstr "اتصال‌های برنامه‌ها"
 msgid "App Rules"
 msgstr "قاعده‌های برنامه‌ها"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "از system.toml"
 msgid "Profile “{name}”"
 msgstr "نمایهٔ «{name}»"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "در حال اجرا"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "در حال اجرا نیست"
@@ -236,21 +240,25 @@ msgstr "فقط ثبت می‌شود"
 msgid "Blocked"
 msgstr "مسدودشده"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "برنامه"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "کار"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "نتیجه"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "نشان می‌دهد کدام قاعده دربارهٔ یک کار ت
 msgid "Shows which rule decides about an action."
 msgstr "نشان می‌دهد کدام قاعده دربارهٔ یک کار تصمیم می‌گیرد."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "گیرنده"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "هر کدام"
@@ -318,6 +333,12 @@ msgstr "دیوار آتش"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "پروتکل میزکار"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "فرستادن رویدادها"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "رویداد"
 
@@ -642,6 +666,7 @@ msgstr "خواندن رویدادها"
 msgid "Send requests"
 msgstr "فرستادن درخواست‌ها"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "درخواست"
@@ -662,6 +687,7 @@ msgstr "بستن برنامه‌ها"
 msgid "Set environment variables"
 msgstr "تنظیم متغیرهای محیطی"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "متغیر"
@@ -772,6 +798,9 @@ msgstr "تعیین‌شده توسط قاعدهٔ شما «{rule}»."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "قاعده‌ای برای این وجود ندارد."
+
+#~ msgid "Event"
+#~ msgstr "رویداد"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "قاعدهٔ «{app}»"

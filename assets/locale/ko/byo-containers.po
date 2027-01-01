@@ -43,11 +43,13 @@ msgstr "엔진이 실행 중이 아닙니다."
 msgid "You don’t have permission to use the engine."
 msgstr "엔진을 사용할 권한이 없습니다."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "중단됨"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "이미지"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "로그"
 msgid "Terminal"
 msgstr "터미널"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "사용할 수 없음"
 msgid "Not supported"
 msgstr "지원되지 않음"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "엔진"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "엔진"
 msgid "Run Image"
 msgstr "이미지 실행"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "생성일"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "사용 중인 컨테이너"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "상태"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "CPU"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "드라이버"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "서브넷"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "이미지"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "맨 아래로 스크롤"
 msgid "The container isn’t running."
 msgstr "컨테이너가 실행 중이 아닙니다."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "정지하지 않는 한"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "작업 디렉토리"
 msgid "User"
 msgstr "사용자"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "시작됨"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "종료됨"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "다시 시작"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "다시 시작됨"
 
@@ -448,6 +471,7 @@ msgid "{count} CPU"
 msgid_plural "{count} CPUs"
 msgstr[0] "CPU {count}개"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "특권 모드"
@@ -468,6 +492,7 @@ msgstr "다른 컨테이너에서만"
 msgid "Only on this computer"
 msgstr "이 컴퓨터에서만"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "마운트"
@@ -490,9 +515,11 @@ msgid "{source}, read-only"
 msgstr "{source}, 읽기 전용"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "비어 있음"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -674,15 +701,18 @@ msgstr "이 엔진은 Compose 파일을 열 수 없습니다."
 msgid "Couldn’t open the browser: {error}"
 msgstr "브라우저를 열 수 없습니다: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "비정상"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "시작 중"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "다시 시작 중"
@@ -792,6 +822,7 @@ msgstr "유효한 이미지 이름이 아닙니다."
 msgid "Pull an image"
 msgstr "이미지 풀"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "풀"
@@ -876,6 +907,7 @@ msgstr "이미지의 기본값"
 msgid "Allow connections from other devices"
 msgstr "다른 기기에서의 연결 허용"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "한 줄에 하나씩"
@@ -912,6 +944,15 @@ msgstr "새 세션을 시작하려면 Enter 키를 누르세요."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "알 수 없는 오류"
+
+#~ msgid "Ended"
+#~ msgstr "종료됨"
+
+#~ msgid "Restarted"
+#~ msgstr "다시 시작됨"
+
+#~ msgid "Empty"
+#~ msgstr "비어 있음"
 
 #~ msgid "Images"
 #~ msgstr "이미지"

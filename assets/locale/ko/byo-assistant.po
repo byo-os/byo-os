@@ -59,6 +59,7 @@ msgstr "오류를 찾을 수 없음"
 msgid "The answer is empty"
 msgstr "답변이 비어 있습니다"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "교정"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "요약"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "번역"
 
@@ -203,3 +207,6 @@ msgstr "텍스트 보내기"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "이 컴퓨터의 {name} 사용"
+
+#~ msgid "Translate"
+#~ msgstr "번역"

@@ -56,6 +56,7 @@ msgstr "सबसे ऊपर ले जाएँ"
 msgid "Move to Bottom"
 msgstr "सबसे नीचे ले जाएँ"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "पीयर"
@@ -116,14 +117,16 @@ msgstr[0] "{count} में से {number} फ़ाइल, {size}"
 msgstr[1] "{count} में से {number} फ़ाइलें, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "डाउनलोड किया गया"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "अपलोड किया गया"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, अनुपात {ratio}"
@@ -136,6 +139,7 @@ msgstr "गति"
 msgid "Down {down}, up {up}"
 msgstr "डाउन {down}, अप {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} कनेक्टेड, {sending} भेज रहे हैं, {receiving} प्राप्त कर रहे हैं"
@@ -148,6 +152,7 @@ msgstr "{total} में से {size}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "हाँ, पीयर सिर्फ़ इसके ट्रैकर से मिलते हैं"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "निजी"
@@ -281,6 +286,10 @@ msgid "Torrent error"
 msgstr "टोरेंट त्रुटि"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "डाउनलोड किया गया"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "{count} पीयर से"
@@ -352,9 +361,13 @@ msgid "No peers available"
 msgstr "कोई पीयर उपलब्ध नहीं"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "डाउनलोड हो रहा है"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "सीड हो रहे"
@@ -363,6 +376,7 @@ msgstr "सीड हो रहे"
 msgid "Completed"
 msgstr "पूरा किया गया"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "त्रुटियाँ"
@@ -506,3 +520,6 @@ msgstr "“{name}” सिर्फ़ BitTorrent v2 का उपयोग क
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "टोरेंट {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "डाउनलोड हो रहा है"

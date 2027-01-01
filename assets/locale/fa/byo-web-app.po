@@ -112,6 +112,7 @@ msgstr "{host} می‌خواهد نام این برنامه را تغییر ده
 msgid "{host} has a new icon for this app."
 msgstr "{host} نماد جدیدی برای این برنامه دارد."
 
+#. The verb, on a button
 #: apps/web-app/src/draw.rs
 msgid "Change"
 msgstr "تغییر"

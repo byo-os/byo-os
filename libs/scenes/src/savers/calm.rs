@@ -15,6 +15,7 @@ use crate::walls::{art, fun};
 pub const ALL: &[About] = &[
     About {
         id: "aurora",
+        // Translators: The northern lights, a screen saver
         label: tr_later!("Aurora"),
         group: Group::Calm,
         note: tr_later!("Northern lights above quiet mountains."),
@@ -33,6 +34,7 @@ pub const ALL: &[About] = &[
     },
     About {
         id: "hello",
+        // Translators: The name of a screen saver that writes this word
         label: tr_later!("Hello"),
         group: Group::Calm,
         note: tr_later!("A friendly word in many languages, written by hand."),
@@ -69,6 +71,7 @@ pub const ALL: &[About] = &[
     },
     About {
         id: "sunset-drive",
+        // Translators: Driving a car into the sunset
         label: tr_later!("Sunset Drive"),
         group: Group::Calm,
         note: tr_later!("A road that never ends, in a summer that never was."),

@@ -80,6 +80,7 @@ msgstr "Semua item dalam folder ini baru."
 msgid "Changes since the last commit"
 msgstr "Perubahan sejak commit terakhir"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Perubahan"
@@ -141,6 +142,7 @@ msgstr "Folder tidak ada lagi."
 msgid "The file can’t be saved: {error}"
 msgstr "File tidak dapat disimpan: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Diubah"
@@ -149,15 +151,22 @@ msgstr "Diubah"
 msgid "Not tracked"
 msgstr "Tidak dilacak"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Diganti namanya"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Dihapus"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Ditambahkan"
 
@@ -209,6 +218,7 @@ msgstr "Versi oleh {author} dari {day} akan menggantikan versi saat ini, dan per
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "Versi oleh {author} dari {day} akan menggantikan versi saat ini, yang tetap ada dalam riwayat versi."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Dipulihkan"
@@ -216,3 +226,9 @@ msgstr "Dipulihkan"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Disimpan sebagai “{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "Dihapus"
+
+#~ msgid "Added"
+#~ msgstr "Ditambahkan"

@@ -58,6 +58,7 @@ msgstr "Скасувати надсилання"
 msgid "The message couldn’t be sent"
 msgstr "Не вдалося надіслати повідомлення"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "Вкласти"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "Переслати"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "Прочитано"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "З прапорцем"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "Стисло переказати"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "Архівувати"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "Спам"
 
@@ -175,6 +180,7 @@ msgstr "Повний екран"
 msgid "Folders"
 msgstr "Папки"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "Додати прапорець"
@@ -194,6 +200,10 @@ msgstr "Усі вхідні"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "Вхідні"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "З прапорцем"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "не захищено"
 msgid "Review…"
 msgstr "Переглянути…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "замкнено"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "Розблокувати"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "Кому: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "Непрочитано"
 
@@ -406,6 +426,7 @@ msgstr "Маркований список"
 msgid "Numbered List"
 msgstr "Нумерований список"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "Цитата"
@@ -438,10 +459,12 @@ msgstr "Стиль тексту"
 msgid "Lists"
 msgstr "Списки"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "Вставити"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "Кому"
@@ -454,6 +477,7 @@ msgstr "Копія"
 msgid "Bcc"
 msgstr "Прихована копія"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "Тема"
@@ -462,6 +486,7 @@ msgstr "Тема"
 msgid "Cc, Bcc"
 msgstr "Копія, прихована копія"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "Від"
@@ -627,6 +652,7 @@ msgstr "10 секунд"
 msgid "30 seconds"
 msgstr "30 секунд"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "Запитувати"
@@ -643,6 +669,7 @@ msgstr "Для серверів, які не сповіщають про нов�
 msgid "Notifications for new mail"
 msgstr "Сповіщення про нову пошту"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "Читання"
@@ -659,6 +686,7 @@ msgstr "Завантажувати віддалені зображення"
 msgid "Senders can tell when you read their messages"
 msgstr "Відправники можуть дізнатися, коли ви читаєте їхні листи"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "Створення листів"
@@ -675,6 +703,7 @@ msgstr "Немає (лише на цьому комп’ютері)"
 msgid "Account"
 msgstr "Обліковий запис"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "Без змін"
@@ -775,7 +804,11 @@ msgstr "Цей комп’ютер не довіряє сертифікату {s
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "Раніше ви довіряли іншому сертифікату. Не продовжуйте, якщо не знаєте напевно, що його замінено."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "Підпис"
 
@@ -790,3 +823,12 @@ msgstr "Пошту з {address} буде видалено з цього комп
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "Також видалити збережений пароль"
+
+#~ msgid "Junk"
+#~ msgstr "Спам"
+
+#~ msgid "Unread"
+#~ msgstr "Непрочитано"
+
+#~ msgid "Signature"
+#~ msgstr "Підпис"

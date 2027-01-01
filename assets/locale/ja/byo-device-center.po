@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Device"
 msgstr "デバイス"
 
+#. The verb: shows the files of another device
 #: apps/devices/src/draw.rs
 msgid "Open Files"
 msgstr "ファイルを開く"
@@ -27,6 +28,7 @@ msgstr "ファイルを開く"
 msgid "Open Terminal"
 msgstr "ターミナルを開く"
 
+#. The verb: shows the apps of another device
 #: apps/devices/src/draw.rs
 msgid "Open Apps"
 msgstr "アプリを開く"
@@ -39,6 +41,7 @@ msgstr "画面を表示"
 msgid "Use as Trackpad and Keyboard"
 msgstr "トラックパッドとキーボードとして使用"
 
+#. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
 msgstr "音を鳴らす"
@@ -55,10 +58,12 @@ msgstr "フルスクリーン"
 msgid "This Device"
 msgstr "このデバイス"
 
+#. The state of a device
 #: apps/devices/src/draw.rs
 msgid "Not confirmed"
 msgstr "未確認"
 
+#. The state of a device that its owner can’t find
 #: apps/devices/src/draw.rs
 msgid "Lost"
 msgstr "紛失"

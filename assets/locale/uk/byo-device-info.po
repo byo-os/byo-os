@@ -88,9 +88,16 @@ msgid "Server"
 msgstr "Сервер"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "Одноплатний комп’ютер"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -102,6 +109,7 @@ msgstr "Модель"
 msgid "Processor"
 msgstr "Процесор"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -137,6 +145,7 @@ msgstr "Операційна система"
 msgid "Kernel"
 msgstr "Ядро"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -169,6 +178,7 @@ msgstr "Процесори"
 msgid "Cores"
 msgstr "Ядра"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -182,15 +192,18 @@ msgstr "Максимальна частота"
 msgid "Minimum frequency"
 msgstr "Мінімальна частота"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "Регулятор частоти"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "Можливості"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -217,12 +230,16 @@ msgstr "Кешовані файли"
 msgid "Waiting to be written"
 msgstr "Очікує запису"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "Спільна"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "Установлено"
 
@@ -240,6 +257,7 @@ msgstr "Швидкість"
 msgid "Part number"
 msgstr "Номер деталі"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -249,16 +267,18 @@ msgstr "Драйвер"
 msgid "Driver version"
 msgstr "Версія драйвера"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "Використовується"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "Використана пам’ять"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "Шина"
@@ -284,6 +304,8 @@ msgstr "{size} дюймів ({width} × {height} см)"
 msgid "Native resolution"
 msgstr "Власна роздільність"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -351,6 +373,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "Ethernet"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "Міст"
@@ -378,6 +401,7 @@ msgstr "Адреси"
 msgid "Router"
 msgstr "Маршрутизатор"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "Сигнал"
@@ -416,6 +440,7 @@ msgstr "DNS-сервери"
 msgid "Adapter {name}"
 msgstr "Адаптер {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "Інтерфейс"
@@ -429,6 +454,7 @@ msgstr "Мікросхеми"
 msgid "Unknown device"
 msgstr "Невідомий пристрій"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -438,6 +464,7 @@ msgstr "Живлення"
 msgid "USB version"
 msgstr "Версія USB"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "Порт"
@@ -447,6 +474,9 @@ msgid "Card manufacturer"
 msgstr "Виробник карти"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "Посилання"
 
@@ -467,10 +497,12 @@ msgstr "Ігровий контролер"
 msgid "Mouse"
 msgstr "Миша"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "Кнопки"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -521,12 +553,14 @@ msgstr "Заряджено"
 msgid "Battery ({name})"
 msgstr "Акумулятор ({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "Рівень заряду"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -545,6 +579,7 @@ msgstr "Кількість циклів"
 msgid "Voltage"
 msgstr "Напруга"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "Технологія"
@@ -583,6 +618,7 @@ msgstr "Температури"
 msgid "Kernel build"
 msgstr "Збірка ядра"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "Пакети"
@@ -615,6 +651,7 @@ msgstr[0] "{count} байт"
 msgstr[1] "{count} байти"
 msgstr[2] "{count} байтів"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "Активність"
@@ -635,6 +672,13 @@ msgstr "Ядро {number}"
 msgid "Usage"
 msgstr "Використання"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "Доступно"
@@ -647,10 +691,12 @@ msgstr "Використаний файл підкачки"
 msgid "Removable, read-only"
 msgstr "Знімний, лише для читання"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "Знімний"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "Лише для читання"
@@ -692,6 +738,7 @@ msgstr "Енергоощадні"
 msgid "Level {number}"
 msgstr "Рівень {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "Частота"
@@ -709,10 +756,12 @@ msgstr "L1, інструкції"
 msgid "L1 data"
 msgstr "L1, дані"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "Модуль"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -726,6 +775,7 @@ msgstr "Увімкнено, основний дисплей"
 msgid "Resolution"
 msgstr "Роздільність"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -749,6 +799,7 @@ msgstr "Зовнішній"
 msgid "Location"
 msgstr "Місце"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "Канал"
@@ -761,6 +812,7 @@ msgstr "Сигнал і шум"
 msgid "Security"
 msgstr "Безпека"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "Адаптер"
@@ -785,11 +837,14 @@ msgstr "футляр {percent}"
 msgid "Output and input"
 msgstr "Вихід і вхід"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "Вихід"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -811,6 +866,7 @@ msgstr "Вхідні канали"
 msgid "Sample rate"
 msgstr "Частота дискретизації"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "Гніздо"
@@ -831,6 +887,7 @@ msgstr "Миша або трекпад"
 msgid "Touch or pen"
 msgstr "Сенсор або перо"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "Стан"
@@ -978,6 +1035,11 @@ msgstr "Масштаб"
 msgid "Muted"
 msgstr "Звук вимкнено"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Використовується"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "Гучність"
@@ -1045,9 +1107,16 @@ msgstr "Компоненти робочого стола"
 msgid "Not responding"
 msgstr "Не відповідає"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "Виконується"
+
+#~ msgid "Installed"
+#~ msgstr "Установлено"
+
+#~ msgid "Link"
+#~ msgstr "Посилання"
 
 #~ msgid "Received"
 #~ msgstr "Отримано"

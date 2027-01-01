@@ -110,9 +110,10 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("italic", tr_later!("Italic"), "Ctrl+I"),
             ("underline", tr_later!("Underline"), "Ctrl+U"),
             ("strike", tr_later!("Strikethrough"), "Ctrl+Shift+X"),
-            ("code", tr_later!("Code"), "Ctrl+E"),
+            ("code", tr_later!("programming", "Code"), "Ctrl+E"),
             ("link", tr_later!("Add Link…"), "Ctrl+K"),
             LINE,
+            // Translators: The style of ordinary text, as opposed to headings
             ("plain", tr_later!("Body"), "Ctrl+Alt+0"),
             ("heading-1", tr_later!("Heading 1"), "Ctrl+Alt+1"),
             ("heading-2", tr_later!("Heading 2"), "Ctrl+Alt+2"),

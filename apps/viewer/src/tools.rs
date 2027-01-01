@@ -50,15 +50,18 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
         ),
     ],
     &[
+        // Translators: A tool that makes a part of a page unreadable
         ("blur", "sf:drop.halffull fd:blurfx", tr_later!("Blur")),
         (
             "pixels",
             "sf:mosaic fd:pixelart-trace",
+            // Translators: A tool that hides a part of a picture under large squares
             tr_later!("Pixelate"),
         ),
         (
             "cover",
             "sf:rectangle.fill fd:draw-rectangle-filled",
+            // Translators: The verb: a tool that covers a part of a page with black
             tr_later!("Black Out"),
         ),
     ],
@@ -157,9 +160,11 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
                 let space = [flag("flexible")];
                 page.put("toolbar-space", &format!("before{n}"), &space);
                 let abouts = [
+                    // Translators: The activity, not a picture: a group of tools
                     (tr!("Drawing"), 4),
                     (tr!("Shapes"), 1),
                     (tr!("Text"), 2),
+                    // Translators: Tools that hide parts of a picture or document, such as with a black bar
                     (tr!("Redaction"), 0),
                 ];
                 for (i, (tools, (label, priority))) in TOOLS.iter().zip(abouts).enumerate() {

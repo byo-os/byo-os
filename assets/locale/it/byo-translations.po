@@ -74,6 +74,7 @@ msgstr "Cancella traduzione"
 msgid "Needs Work"
 msgstr "Da rivedere"
 
+#. Shows only texts without a translation
 #: apps/translations/src/draw.rs
 msgid "Untranslated"
 msgstr "Non tradotti"
@@ -131,6 +132,7 @@ msgstr "Usa terzo suggerimento"
 msgid "Suggest Translation"
 msgstr "Suggerisci traduzione"
 
+#. The verb: has mistakes in a text corrected
 #: apps/translations/src/draw.rs
 msgid "Proofread"
 msgstr "Correggi"
@@ -176,6 +178,12 @@ msgstr "Apri un file PO o inizia una traduzione da un modello."
 msgid "{number} of {count}"
 msgstr "{number} di {count}"
 
+#. A label for which texts are shown
+#: apps/translations/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
+
 #: apps/translations/src/draw.rs
 msgid "Order in File"
 msgstr "Ordine nel file"
@@ -184,14 +192,17 @@ msgstr "Ordine nel file"
 msgid "Untranslated First"
 msgstr "Prima i non tradotti"
 
+#. How texts are sorted
 #: apps/translations/src/draw.rs
 msgid "Alphabetical"
 msgstr "Ordine alfabetico"
 
+#. A label for the order of the texts
 #: apps/translations/src/draw.rs
 msgid "Sort"
 msgstr "Ordina"
 
+#. The state of a text
 #: apps/translations/src/draw.rs
 msgid "Translated"
 msgstr "Tradotti"
@@ -220,7 +231,11 @@ msgstr "Questo è un modello. Crea una traduzione da esso per tradurne i testi."
 msgid "New Translation…"
 msgstr "Nuova traduzione…"
 
+#. The text that gets translated. A noun
 #: apps/translations/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "text"
 msgid "Original"
 msgstr "Originale"
 
@@ -451,7 +466,11 @@ msgstr "Scegli una lingua"
 msgid "The plural forms aren’t valid"
 msgstr "Le forme plurali non sono valide"
 
+#. A heading above the name and email of the person who translates
 #: apps/translations/src/settings.rs
+#, fuzzy
+#| msgid "Translator"
+msgctxt "person"
 msgid "Translator"
 msgstr "Traduttore"
 
@@ -562,6 +581,12 @@ msgstr "Il numero di righe non corrisponde all’originale."
 #: apps/translations/src/words.rs
 msgid "There’s an invisible character."
 msgstr "C’è un carattere invisibile."
+
+#~ msgid "Original"
+#~ msgstr "Originale"
+
+#~ msgid "Translator"
+#~ msgstr "Traduttore"
 
 #~ msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
 #~ msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."

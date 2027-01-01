@@ -13,6 +13,7 @@ msgstr ""
 msgid "Calligraphy Pen"
 msgstr ""
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr ""
@@ -43,6 +44,7 @@ msgstr ""
 msgid "Move everything"
 msgstr ""
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr ""
@@ -51,6 +53,7 @@ msgstr ""
 msgid "Leave out Color 2"
 msgstr ""
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr ""
@@ -139,6 +142,7 @@ msgstr ""
 msgid "Resize Image"
 msgstr ""
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr ""
@@ -329,13 +333,21 @@ msgid "The file couldn’t be opened"
 msgstr ""
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+msgctxt "quality"
 msgid "High"
 msgstr ""
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr ""
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr ""
@@ -356,6 +368,7 @@ msgstr ""
 msgid "At 600% and above"
 msgstr ""
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr ""
@@ -364,6 +377,7 @@ msgstr ""
 msgid "JPEG quality"
 msgstr ""
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr ""
@@ -372,6 +386,7 @@ msgstr ""
 msgid "Filled with Outline"
 msgstr ""
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr ""
@@ -388,6 +403,7 @@ msgstr ""
 msgid "Eraser"
 msgstr ""
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr ""
@@ -436,10 +452,12 @@ msgstr ""
 msgid "Rounded Rectangle"
 msgstr ""
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr ""
 
 #: apps/paint/src/tools.rs
+msgctxt "colors"
 msgid "Similar"
 msgstr ""

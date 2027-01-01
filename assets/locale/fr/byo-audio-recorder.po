@@ -10,6 +10,7 @@ msgstr ""
 msgid "New Recording"
 msgstr "Nouvel enregistrement"
 
+#. Cuts off the beginning and end of a recording
 #: apps/audio-recorder/src/draw.rs
 msgid "Trim"
 msgstr "Raccourcir"
@@ -44,6 +45,7 @@ msgstr "Enregistreur audio"
 msgid "Export"
 msgstr "Exporter"
 
+#. A button that starts recording sound
 #: apps/audio-recorder/src/draw.rs
 msgid "Record"
 msgstr "Enregistrer"
@@ -85,7 +87,11 @@ msgstr "Enregistrement…"
 msgid "Waiting for the microphone…"
 msgstr "En attente du microphone…"
 
+#. A recording is being made
 #: apps/audio-recorder/src/draw.rs
+#, fuzzy
+#| msgid "Recording"
+msgctxt "state"
 msgid "Recording"
 msgstr "Enregistrement"
 
@@ -173,6 +179,7 @@ msgstr "Impossible de raccourcir l’enregistrement : {error}"
 msgid "Exporting “{name}”"
 msgstr "Exportation de « {name} »"
 
+#. The quality for recordings of people who talk, next to “Music”
 #: apps/audio-recorder/src/settings.rs
 msgid "Speech"
 msgstr "Voix"
@@ -232,3 +239,6 @@ msgstr "non enregistré avec cette app"
 #: apps/audio-recorder/src/wav.rs
 msgid "nothing would be left"
 msgstr "il ne resterait rien"
+
+#~ msgid "Recording"
+#~ msgstr "Enregistrement"

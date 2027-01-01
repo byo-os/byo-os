@@ -24,6 +24,11 @@ msgid "Failed"
 msgstr "Không thành công"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "Chưa sao chép gì"
 
@@ -31,18 +36,25 @@ msgstr "Chưa sao chép gì"
 msgid "App {number, number}"
 msgstr "Ứng dụng {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "Màn hình"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "Vùng chọn"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "Cửa sổ"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "Ghi"
@@ -95,6 +107,7 @@ msgstr "Không có sự kiện sắp tới"
 msgid "Reminders"
 msgstr "Lời nhắc"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "Quá hạn"
@@ -437,6 +450,7 @@ msgstr "Không tìm thấy đĩa"
 msgid "free on {name}"
 msgstr "còn trống trên {name}"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "Còn trống {size}"
@@ -484,3 +498,6 @@ msgstr "Giống trên thanh menu"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "Vị trí"
+
+#~ msgid "Selection"
+#~ msgstr "Vùng chọn"

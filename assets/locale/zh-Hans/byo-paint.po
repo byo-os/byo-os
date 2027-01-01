@@ -15,6 +15,7 @@ msgstr "画笔"
 msgid "Calligraphy Pen"
 msgstr "书法笔"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "马克笔"
@@ -45,6 +46,7 @@ msgstr "裁剪到所选区域"
 msgid "Move everything"
 msgstr "移动全部内容"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "不透明"
@@ -53,6 +55,7 @@ msgstr "不透明"
 msgid "Leave out Color 2"
 msgstr "忽略颜色 2"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "透明"
@@ -141,6 +144,7 @@ msgstr "画布大小"
 msgid "Resize Image"
 msgstr "调整图像大小"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "更改"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "无法打开文件"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "高"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "最高"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "绘图"
@@ -358,6 +372,7 @@ msgstr "显示像素网格"
 msgid "At 600% and above"
 msgstr "在 600% 及以上时"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "保存"
@@ -366,6 +381,7 @@ msgstr "保存"
 msgid "JPEG quality"
 msgstr "JPEG 质量"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "轮廓"
@@ -374,6 +390,7 @@ msgstr "轮廓"
 msgid "Filled with Outline"
 msgstr "填充并带轮廓"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "填充"
@@ -390,6 +407,7 @@ msgstr "矩形选区"
 msgid "Eraser"
 msgstr "橡皮擦"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "填充"
@@ -438,10 +456,20 @@ msgstr "椭圆"
 msgid "Rounded Rectangle"
 msgstr "圆角矩形"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "精确"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "近义词"
+
+#~ msgid "High"
+#~ msgstr "高"
+
+#~ msgid "Similar"
+#~ msgstr "近义词"

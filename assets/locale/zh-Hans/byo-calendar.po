@@ -58,6 +58,7 @@ msgstr "5 分钟后再提醒"
 msgid "Reminder"
 msgstr "提醒事项"
 
+#. The verb, on a button: mark a reminder as completed
 #: services/calendar/src/lib.rs
 msgid "Complete"
 msgstr "完成"

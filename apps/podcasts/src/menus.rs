@@ -62,6 +62,7 @@ pub const MENUS: [(&str, &[Entry]); 3] = [
     (
         trc_later!("menu", "View"),
         &[
+            // Translators: The newest episodes
             ("latest", tr_later!("Latest"), "Ctrl+1"),
             ("queue", tr_later!("Up Next"), "Ctrl+2"),
             ("shows", tr_later!("Podcasts"), "Ctrl+3"),

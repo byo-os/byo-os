@@ -319,6 +319,7 @@ fn head(window: &Window, item: &Item) -> Part {
                 let class = "w-full text-xs text-fg-muted truncate";
                 page.text("head-detail", &detail, class);
             });
+            // Translators: A noun: what was changed in a file
             let options = format!("preview={}\nchanges={}", tr!("Preview"), tr!("Changes"));
             let props = [
                 val("options", options),

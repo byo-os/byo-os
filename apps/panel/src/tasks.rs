@@ -6,7 +6,7 @@ use std::fmt::Write;
 use byo_kit::formats;
 use byo_kit::objects::{is, share, text};
 pub use byo_kit::pace::{Pace, runs};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use crate::draw::{Look, Part, quote};
 use crate::{Object, live};
@@ -14,7 +14,7 @@ use crate::{Object, live};
 /// The line below the bar
 fn details(task: &Object, pace: &Pace) -> String {
     match text(task, "state") {
-        "done" => return tr!("Done").to_owned(),
+        "done" => return trc!("state", "Done").to_owned(),
         "failed" => return String::new(),
         _ => {}
     }
@@ -44,6 +44,7 @@ fn details(task: &Object, pace: &Pace) -> String {
         "paused" => parts.push(tr!("paused").to_owned()),
         // If it says what for, that is enough.
         "waiting" if !text(task, "status").is_empty() => {}
+        // Translators: The state of a task, in a list such as “45 %, waiting”
         "waiting" => parts.push(tr!("waiting").to_owned()),
         _ => {
             if let Some(rate) = pace.rate().filter(|r| is_size && *r >= 1.0) {

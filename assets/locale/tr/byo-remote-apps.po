@@ -120,6 +120,7 @@ msgstr "Güncelle…"
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr "Oradaki uygulamaları listeler ve bağlantı kesildiğinde onları çalışır durumda tutar."
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr "Yardımcı program"
@@ -235,6 +236,7 @@ msgstr "“{name}” üzerinde komut çalıştırın"
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr "Komut, BYO/OS ile çalışan bir uygulama olmalıdır. Bağlantı kesildiğinde kapanır."
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr "Çalıştır"

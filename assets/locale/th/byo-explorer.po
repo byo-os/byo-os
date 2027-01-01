@@ -42,10 +42,12 @@ msgstr "ย้ายรายการมาที่นี่"
 msgid "Icons"
 msgstr "ไอคอน"
 
+#. Shows folders in a list that can be opened in place
 #: apps/explorer/src/main.rs
 msgid "Tree"
 msgstr "แผนผังต้นไม้"
 
+#. A view of files with one column for each folder
 #: apps/explorer/src/main.rs
 msgid "Columns"
 msgstr "คอลัมน์"
@@ -58,6 +60,7 @@ msgstr "เพิ่มขนาดไอคอน"
 msgid "Decrease Icon Size"
 msgstr "ลดขนาดไอคอน"
 
+#. Shows files of the same kind as one pile
 #: apps/explorer/src/main.rs
 msgid "Stacks"
 msgstr "กองซ้อน"
@@ -71,6 +74,7 @@ msgstr "แสดงไฟล์ที่ซ่อนอยู่"
 msgid "Up"
 msgstr "ขึ้น"
 
+#. The folder with all files of a person
 #: apps/explorer/src/main.rs
 msgid "Home"
 msgstr "บ้าน"
@@ -132,6 +136,7 @@ msgstr "เปิดไฟล์ไม่ได้"
 msgid "{path} or {other}"
 msgstr "{path} หรือ {other}"
 
+#. The button that goes to the folder that was entered
 #: apps/explorer/src/main.rs
 msgid "Go"
 msgstr "ไป"

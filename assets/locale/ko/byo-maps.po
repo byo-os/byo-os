@@ -69,6 +69,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "동의하면 이후 길찾기의 장소도 이 서버로 전송됩니다. 각 요청에는 이동 수단, 이 앱의 이름 및 컴퓨터의 IP 주소가 포함됩니다. 장소의 이름은 전송되지 않습니다."
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "길찾기"
@@ -122,6 +127,7 @@ msgstr "어두운 지도"
 msgid "Buildings"
 msgstr "건물"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -152,8 +158,12 @@ msgstr "이전 단계"
 msgid "Current Location"
 msgstr "현재 위치"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "표준"
 
@@ -163,6 +173,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "간결하게"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -187,10 +198,12 @@ msgstr "지도"
 msgid "Sidebar"
 msgstr "사이드바"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "즐겨찾기"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "길찾기"
@@ -208,11 +221,19 @@ msgid "Places you searched for appear here"
 msgstr "검색한 장소가 여기에 표시됩니다"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "즐겨찾기에서 제거"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "출발"
 
@@ -401,7 +422,11 @@ msgstr "마일"
 msgid "Move the map"
 msgstr "지도 이동"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "확대/축소"
 
@@ -481,6 +506,7 @@ msgstr "공항"
 msgid "Airfield"
 msgstr "비행장"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "역"
@@ -509,10 +535,12 @@ msgstr "성"
 msgid "Monument"
 msgstr "기념물"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "명소"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "전망대"
@@ -538,6 +566,9 @@ msgid "Tram stop"
 msgstr "트램 정류장"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "도서관"
 
@@ -589,6 +620,7 @@ msgstr "음식점"
 msgid "Café"
 msgstr "카페"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "바"
@@ -597,6 +629,7 @@ msgstr "바"
 msgid "Groceries"
 msgstr "식료품점"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "상점"
@@ -605,6 +638,7 @@ msgstr "상점"
 msgid "Post office"
 msgstr "우체국"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "은행"
@@ -613,6 +647,7 @@ msgstr "은행"
 msgid "Gas station"
 msgstr "주유소"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "주차장"
@@ -621,18 +656,22 @@ msgstr "주차장"
 msgid "Sports"
 msgstr "스포츠"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "수영장"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "놀이터"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "자동차"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "자전거"
@@ -923,6 +962,18 @@ msgstr "서버가 사용 중입니다. 나중에 다시 시도하세요."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "서버에서 오류를 보고했습니다({status})"
+
+#~ msgid "Standard"
+#~ msgstr "표준"
+
+#~ msgid "From"
+#~ msgstr "출발"
+
+#~ msgid "Zoom"
+#~ msgstr "확대/축소"
+
+#~ msgid "Library"
+#~ msgstr "도서관"
 
 #~ msgid "Quiet"
 #~ msgstr "차분하게"

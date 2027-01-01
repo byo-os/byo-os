@@ -52,6 +52,7 @@ msgstr[1] "Volle maan over {count} dagen"
 msgid "No Photos"
 msgstr "Geen foto’s"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Timer"

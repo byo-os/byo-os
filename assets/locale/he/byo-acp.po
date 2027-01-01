@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "לא לאפשר אף פעם"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "קלט"
 
@@ -198,7 +201,11 @@ msgstr "הסוכן הגיע למגבלת הבקשות שלו"
 msgid "The agent declined to continue"
 msgstr "הסוכן סירב להמשיך"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "נעצר"
 
@@ -277,3 +284,9 @@ msgstr "מצב"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "תמונה"
+
+#~ msgid "Input"
+#~ msgstr "קלט"
+
+#~ msgid "Stopped"
+#~ msgstr "נעצר"

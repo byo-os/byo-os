@@ -30,7 +30,11 @@ msgstr "No se ha encontrado ningún dispositivo de salida de sonido."
 msgid "The audio format {other} isn’t supported."
 msgstr "El formato de audio {other} no es compatible."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Voz"
 
@@ -42,6 +46,7 @@ msgstr "No hay ninguna voz para {language}."
 msgid "The text can’t be read aloud"
 msgstr "No se puede leer el texto en voz alta"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Leyendo en voz alta"
@@ -61,3 +66,6 @@ msgstr "Dejar de leer en voz alta"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Instalar voz…"
+
+#~ msgid "Speech"
+#~ msgstr "Voz"

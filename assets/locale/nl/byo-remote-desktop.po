@@ -75,6 +75,7 @@ msgstr "Beëindig sessie…"
 msgid "Match Window Size"
 msgstr "Volg venstergrootte"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Alleen bekijken"
@@ -289,10 +290,12 @@ msgstr "Als een andere computer om dit scherm vraagt"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Alleen mensen die via SSH op deze computer kunnen inloggen, kunnen verzoeken sturen"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Vraag"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Wijs af"

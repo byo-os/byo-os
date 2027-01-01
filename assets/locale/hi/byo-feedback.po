@@ -88,6 +88,7 @@ msgstr[1] "यह रिपोर्ट GitHub के लिए बहुत ल
 msgid "Nothing is sent until you confirm."
 msgstr "आपके पुष्टि करने तक कुछ नहीं भेजा जाता।"
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "फिर से खोलें"

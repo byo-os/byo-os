@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "کلیپ"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "برش تصویر"
@@ -89,6 +90,7 @@ msgstr "پخش"
 msgid "Play or Pause"
 msgstr "پخش یا مکث"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "عقب بردن"
@@ -125,13 +127,18 @@ msgstr "رفتن به انتها"
 msgid "Show Details"
 msgstr "نمایش جزئیات"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "آزاد"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "پروندهٔ اصلی"
+msgstr "اصلی"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "فقط صدا"
 msgid "The picture is black here."
 msgstr "تصویر در اینجا سیاه است."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "یافتن…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "محو تدریجی"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "معمولی"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "قالب"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "پروندهٔ اصلی"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "وضوح"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "پروندهٔ اصلی"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "نرخ فریم"
 msgid "Codec"
 msgstr "کدک"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "هدف"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "کیفیت"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "اندازهٔ پرونده"
@@ -681,6 +709,15 @@ msgstr "ffmpeg گزارش داد: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg بدون پیام خطا ناموفق بود."
+
+#~ msgid "Free"
+#~ msgstr "آزاد"
+
+#~ msgid "Original"
+#~ msgstr "پروندهٔ اصلی"
+
+#~ msgid "Normal"
+#~ msgstr "معمولی"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

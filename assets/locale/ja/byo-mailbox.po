@@ -58,6 +58,7 @@ msgstr "送信を取り消す"
 msgid "The message couldn’t be sent"
 msgstr "メッセージを送信できませんでした"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "添付"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "転送"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "既読"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "フラグ付き"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "要約"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "アーカイブ"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "迷惑メール"
 
@@ -175,6 +180,7 @@ msgstr "フルスクリーン"
 msgid "Folders"
 msgstr "フォルダー"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "フラグを付ける"
@@ -194,6 +200,10 @@ msgstr "全受信"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "受信"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "フラグ付き"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "安全ではありません"
 msgid "Review…"
 msgstr "確認…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "ロック中"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "ロックを解除"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "宛先：{people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "未読"
 
@@ -402,6 +422,7 @@ msgstr "箇条書き"
 msgid "Numbered List"
 msgstr "番号付きリスト"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "引用"
@@ -434,10 +455,12 @@ msgstr "テキストスタイル"
 msgid "Lists"
 msgstr "リスト"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "挿入"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "宛先"
@@ -450,6 +473,7 @@ msgstr "Cc"
 msgid "Bcc"
 msgstr "Bcc"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "件名"
@@ -458,6 +482,7 @@ msgstr "件名"
 msgid "Cc, Bcc"
 msgstr "Cc、Bcc"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "差出人"
@@ -609,6 +634,7 @@ msgstr "10秒"
 msgid "30 seconds"
 msgstr "30秒"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "確認"
@@ -625,6 +651,7 @@ msgstr "新着メールを通知しないサーバーで使われます"
 msgid "Notifications for new mail"
 msgstr "新着メールの通知"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "読み取り中"
@@ -641,6 +668,7 @@ msgstr "リモート画像を読み込む"
 msgid "Senders can tell when you read their messages"
 msgstr "メッセージを読んだことが差出人に伝わることがあります"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "作成"
@@ -657,6 +685,7 @@ msgstr "なし（このコンピューター上のみ）"
 msgid "Account"
 msgstr "アカウント"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "変更なし"
@@ -757,7 +786,11 @@ msgstr "{server}の証明書は、このコンピューターで信頼されて�
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "以前は別の証明書を信頼していました。証明書が交換されたことを知っている場合を除き、続けないでください。"
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "署名"
 
@@ -772,3 +805,12 @@ msgstr "{address}のメールが、まだサーバーに反映されていない
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "保存したパスワードも削除"
+
+#~ msgid "Junk"
+#~ msgstr "迷惑メール"
+
+#~ msgid "Unread"
+#~ msgstr "未読"
+
+#~ msgid "Signature"
+#~ msgstr "署名"

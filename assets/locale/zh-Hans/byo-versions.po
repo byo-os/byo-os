@@ -80,6 +80,7 @@ msgstr "此文件夹中的所有项目都是新的。"
 msgid "Changes since the last commit"
 msgstr "上次提交后的更改"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "更改"
@@ -141,6 +142,7 @@ msgstr "文件夹已不存在。"
 msgid "The file can’t be saved: {error}"
 msgstr "无法保存文件：{error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "修改时间"
@@ -149,15 +151,22 @@ msgstr "修改时间"
 msgid "Not tracked"
 msgstr "未跟踪"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "已重命名"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "已删除"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "已添加"
 
@@ -209,6 +218,7 @@ msgstr "当前版本将替换为 {author} 在{day}创建的版本，其中未提
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "当前版本将替换为 {author} 在{day}创建的版本，但仍会保留在版本历史记录中。"
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "已恢复"
@@ -216,3 +226,9 @@ msgstr "已恢复"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "已保存为“{name}”"
+
+#~ msgid "Deleted"
+#~ msgstr "已删除"
+
+#~ msgid "Added"
+#~ msgstr "已添加"

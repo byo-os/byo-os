@@ -39,6 +39,14 @@ msgstr "לא מותקן יישום שיכול לעשות זאת."
 msgid "The app couldn’t be opened: {error}"
 msgstr "לא ניתן היה לפתוח את היישום: {error}"
 
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+#, fuzzy
+#| msgid "Shared"
+msgctxt "noun"
+msgid "Share"
+msgstr "משותף"
+
 #: services/share/src/give.rs
 msgid "Save {count} File"
 msgid_plural "Save {count} Files"
@@ -117,6 +125,7 @@ msgstr "אנשי קשר…"
 msgid "All Apps…"
 msgstr "כל היישומים…"
 
+#. A heading above apps that can open the file
 #: services/share/src/sheet.rs
 msgid "Open with"
 msgstr "פתיחה באמצעות"

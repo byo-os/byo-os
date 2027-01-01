@@ -366,6 +366,7 @@ impl Making<'_> {
             props.extend((other.id == self.window.id).then(|| flag("checked")));
             let title = shorten(text(other, "title"), TITLE);
             let title = if title.is_empty() {
+                // Translators: Stands in for the title of a window without one
                 tr!("Window").to_owned()
             } else {
                 title

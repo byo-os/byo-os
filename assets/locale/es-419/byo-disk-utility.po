@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "Disco"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "Desbloquear…"
 msgid "Eject"
 msgstr "Expulsar"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "Primeros auxilios"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "Crear particiones"
@@ -72,6 +75,7 @@ msgstr "Desmontar"
 msgid "Erase"
 msgstr "Borrar"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "Este disco está vacío o tiene un formato desconocido. Borra el disco p
 msgid "Free space"
 msgstr "Espacio libre"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "Usado"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "Disponible"
@@ -142,10 +148,15 @@ msgstr "Unidad de disco duro"
 msgid "Not available"
 msgstr "No disponible"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "Identidad verificada"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "Con fallas"
@@ -232,6 +243,14 @@ msgstr "Agregar partición"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "Borrar “{name}”"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Partición de recuperación de Windows"
 msgid "Boot Loader Partition"
 msgstr "Partición del cargador de arranque"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -633,18 +653,21 @@ msgstr "Los nombres no pueden empezar con “-” ni “%”."
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "“{name}” está en uso por {by, select, swap {el sistema como espacio de intercambio} pool {un grupo de ZFS} group {un grupo de volúmenes} raid {un RAID} btrfs {un sistema de archivos Btrfs en varios discos} other {otro dispositivo}}."
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "Internos"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
-msgstr "Externos"
+msgstr "Externo"
 
 #: apps/disk-utility/src/model.rs
 msgid "Disk Images"
 msgstr "Imágenes de disco"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "Virtuales"
@@ -967,7 +990,11 @@ msgstr "Reparando el sistema de archivos"
 msgid "Erasing"
 msgstr "Borrando"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "Leyendo"
 
@@ -975,7 +1002,11 @@ msgstr "Leyendo"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "La imagen ocupa {size}, más que “{name}” ({space})."
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "Escribiendo"
 
@@ -989,9 +1020,22 @@ msgid_plural "Only {done} of {count} changes were made."
 msgstr[0] "Solo se hizo {done} de {count} cambio."
 msgstr[1] "Solo se hicieron {done} de {count} cambios."
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Abriendo"
+
+#~ msgid "Verified"
+#~ msgstr "Identidad verificada"
+
+#~ msgid "External"
+#~ msgstr "Externos"
+
+#~ msgid "Reading"
+#~ msgstr "Leyendo"
+
+#~ msgid "Writing"
+#~ msgstr "Escribiendo"
 
 #~ msgid "Format"
 #~ msgstr "Formato"

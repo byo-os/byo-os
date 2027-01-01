@@ -75,6 +75,7 @@ msgstr "สิ้นสุดเซสชัน…"
 msgid "Match Window Size"
 msgstr "ปรับตามขนาดหน้าต่าง"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "ดูเท่านั้น"
@@ -289,10 +290,12 @@ msgstr "เมื่อคอมพิวเตอร์เครื่องอ
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "เฉพาะคนที่เข้าสู่ระบบคอมพิวเตอร์เครื่องนี้ผ่าน SSH ได้เท่านั้นที่ส่งคำขอได้"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "ถาม"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "ปฏิเสธ"

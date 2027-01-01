@@ -75,6 +75,7 @@ msgstr "Akhiri Sesi…"
 msgid "Match Window Size"
 msgstr "Sesuaikan dengan Ukuran Jendela"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Hanya Lihat"
@@ -289,10 +290,12 @@ msgstr "Saat komputer lain meminta layar ini"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Hanya orang yang dapat masuk ke komputer ini melalui SSH yang dapat mengirim permintaan"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Tanyakan"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Tolak"

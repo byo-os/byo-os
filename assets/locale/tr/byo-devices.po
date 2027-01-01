@@ -305,6 +305,7 @@ msgstr "“{group}” grubuna çocuk olarak katılmak istiyor musunuz?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "Bu durumda kiminle bağlantı kurabileceğinize, hangi gruplara katılabileceğinize veya hangilerinden ayrılabileceğinize gruptaki yetişkinler karar verir. Hesabınıza yeniden girmenize de yardım edebilirler."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "Katıl"
@@ -364,6 +365,14 @@ msgstr "Üyeler grubu değiştiremez."
 msgid "Unnamed Device"
 msgstr "Adsız Aygıt"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "“{name}” şu anda yardım edemiyor"
@@ -412,7 +421,11 @@ msgstr "“{about}” yükledi"
 msgid "Locked the screen"
 msgstr "Ekranı kilitledi"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "Yeniden başlatılma"
 
@@ -667,10 +680,12 @@ msgstr "İki aygıtın da aynı numarayı göstermesi gerekir."
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "Aynı numarayı göstermesi gerekir. Aygıt eklemiyorsanız başka birisi parolanızı biliyor olabilir."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "Numaralar Aynı"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "Numaralar Farklı"
@@ -797,6 +812,7 @@ msgstr "“{device}” kayıp aygıt olarak kilitlensin mi?"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "Çevrimiçi olur olmaz kilitlenir ve siz onu bulduğunuzu belirtene kadar diğer aygıtlarınız ona hiçbir şey vermez."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "Kilitle"
@@ -1035,6 +1051,9 @@ msgstr "Sistem yanıt vermiyor."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Bu bilgisayar başka bir yerden yeniden başlatılamaz."
+
+#~ msgid "Restarted"
+#~ msgstr "Yeniden başlatılma"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "bu bilgisayarda parolalar denetlenemiyor"

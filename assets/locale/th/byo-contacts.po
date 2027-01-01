@@ -22,6 +22,7 @@ msgstr "บริษัท"
 msgid "Department"
 msgstr "แผนก"
 
+#. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
 msgstr "งาน"

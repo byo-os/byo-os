@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Disk"
 msgstr "Festplatte"
 
+#. The verb: makes what is on a disk available
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "Mount"
@@ -34,11 +35,13 @@ msgstr "Entsperren …"
 msgid "Eject"
 msgstr "Auswerfen"
 
+#. Checks and repairs a disk, as in Disk Utility of macOS
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/main.rs
 msgid "First Aid"
 msgstr "Erste Hilfe"
 
+#. The verb: divides a disk into partitions
 #: apps/disk-utility/src/draw.rs
 msgid "Partition"
 msgstr "Partitionieren"
@@ -72,6 +75,7 @@ msgstr "Aushängen"
 msgid "Erase"
 msgstr "Löschen"
 
+#. Writes a disk image to a disk, which replaces everything on it
 #: apps/disk-utility/src/draw.rs
 #: apps/disk-utility/src/words.rs
 msgid "Restore"
@@ -122,10 +126,12 @@ msgstr "Diese Festplatte ist leer oder hat ein unbekanntes Format. Lösche die F
 msgid "Free space"
 msgstr "Freier Speicherplatz"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Used"
 msgstr "Belegt"
 
+#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "Verfügbar"
@@ -142,10 +148,15 @@ msgstr "Festplattenlaufwerk"
 msgid "Not available"
 msgstr "Nicht verfügbar"
 
+#. The disk says that it is in good health
 #: apps/disk-utility/src/draw.rs
+#, fuzzy
+#| msgid "Verified"
+msgctxt "disk"
 msgid "Verified"
 msgstr "Verifiziert"
 
+#. The state of a disk that will soon stop working
 #: apps/disk-utility/src/draw.rs
 msgid "Failing"
 msgstr "Fällt aus"
@@ -232,6 +243,14 @@ msgstr "Partition hinzufügen"
 #: apps/disk-utility/src/draw.rs
 msgid "Erase “{name}”"
 msgstr "„{name}“ löschen"
+
+#. The name of a volume without one
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgctxt "disk"
+msgid "Untitled"
+msgstr ""
 
 #: apps/disk-utility/src/draw.rs
 msgid "Up to {size}"
@@ -393,6 +412,7 @@ msgstr "Windows-Wiederherstellungspartition"
 msgid "Boot Loader Partition"
 msgstr "Bootloader-Partition"
 
+#. Space on a disk that is used when memory is full
 #: apps/disk-utility/src/linux.rs
 #: apps/disk-utility/src/mac.rs
 #: apps/disk-utility/src/model.rs
@@ -633,11 +653,13 @@ msgstr "Namen dürfen nicht mit „-“ oder „%“ beginnen."
 msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
 msgstr "„{name}“ wird von {by, select, swap {dem System als Swap-Speicher} pool {einem ZFS-Pool} group {einer Volume-Gruppe} raid {einem RAID} btrfs {einem Btrfs-Dateisystem auf mehreren Festplatten} other {einem anderen Gerät}} verwendet."
 
+#. A heading above disks in the computer
 #: apps/disk-utility/src/model.rs
 msgid "Internal"
 msgstr "Intern"
 
 #: apps/disk-utility/src/model.rs
+msgctxt "disk"
 msgid "External"
 msgstr "Extern"
 
@@ -645,6 +667,7 @@ msgstr "Extern"
 msgid "Disk Images"
 msgstr "Festplatten-Images"
 
+#. A heading above disks that are made of others, such as with RAID
 #: apps/disk-utility/src/model.rs
 msgid "Virtual"
 msgstr "Virtuell"
@@ -967,7 +990,11 @@ msgstr "Dateisystem wird repariert"
 msgid "Erasing"
 msgstr "Wird gelöscht"
 
+#. What is being done: the disk is being read
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Reading"
+msgctxt "state"
 msgid "Reading"
 msgstr "Wird gelesen"
 
@@ -975,7 +1002,11 @@ msgstr "Wird gelesen"
 msgid "The image is {size}, which is larger than “{name}” ({space})."
 msgstr "Das Image ist {size} groß und damit größer als „{name}“ ({space})."
 
+#. What is being done: the disk is being written
 #: apps/disk-utility/src/work.rs
+#, fuzzy
+#| msgid "Writing"
+msgctxt "state"
 msgid "Writing"
 msgstr "Wird geschrieben"
 
@@ -989,9 +1020,22 @@ msgid_plural "Only {done} of {count} changes were made."
 msgstr[0] "Nur {done} von {count} Änderung wurde vorgenommen."
 msgstr[1] "Nur {done} von {count} Änderungen wurden vorgenommen."
 
+#. A step that is being done: a disk image is opened
 #: apps/disk-utility/src/work.rs
 msgid "Opening"
 msgstr "Wird geöffnet"
+
+#~ msgid "Verified"
+#~ msgstr "Verifiziert"
+
+#~ msgid "External"
+#~ msgstr "Extern"
+
+#~ msgid "Reading"
+#~ msgstr "Wird gelesen"
+
+#~ msgid "Writing"
+#~ msgstr "Wird geschrieben"
 
 #~ msgid "Format"
 #~ msgstr "Format"

@@ -19,6 +19,7 @@ pub const MENUS: [(&str, Items); 2] = [
         trc_later!("menu", "View"),
         &[
             ("keyboard", tr_later!("Text Field"), "Ctrl+K"),
+            // Translators: Keys of a keyboard
             ("keys", tr_later!("Keys"), "Ctrl+Shift+K"),
             ("-", "", ""),
             ("pace-slow", tr_later!("Slow Pointer"), ""),

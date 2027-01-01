@@ -75,6 +75,7 @@ msgstr "Zakończ sesję…"
 msgid "Match Window Size"
 msgstr "Dopasuj do rozmiaru okna"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Tylko podgląd"
@@ -289,10 +290,12 @@ msgstr "Gdy inny komputer prosi o ten ekran"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Prośby mogą wysyłać tylko osoby, które mogą zalogować się na ten komputer przez SSH"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Pytaj"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Odmów"

@@ -7,7 +7,7 @@ use byo_kit::page::{Page, Part, flag_if};
 use byo_kit::props::{get, has};
 use byo_kit::share;
 use byo_kit::split::{self, Panes, Route};
-use byo_kit::{tr, tr_later, tr_now, trc_later, trn};
+use byo_kit::{tr, tr_later, tr_now, trc, trc_later, trn};
 
 use super::{APP, Map, Row, SIZES};
 
@@ -38,6 +38,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("copy-html", tr_later!("Copy for HTML"), "Ctrl+Alt+C"),
             ("copy-name", tr_later!("Copy Name"), ""),
             LINE,
+            // Translators: Adds this to the favorites, or removes it
             ("favor", tr_later!("Favorite"), "Ctrl+D"),
             LINE,
             ("find", tr_later!("Find…"), "Ctrl+F"),
@@ -62,6 +63,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
 const ROWS: [(&str, &str, bool); 9] = [
     ("points", tr_later!("Code point"), true),
     ("block", trc_later!("characters", "Block"), false),
+    // Translators: A writing system, such as Latin or Arabic
     ("script", tr_later!("Script"), false),
     ("category", tr_later!("Category"), false),
     ("version", tr_later!("Emoji version"), false),
@@ -191,6 +193,7 @@ fn group_name(group: &str) -> &str {
     match group {
         "Emoji" => tr!("Emoji"),
         "Symbols" => tr!("Symbols"),
+        // Translators: Writing systems, such as Latin and Arabic
         "Scripts" => tr!("Scripts"),
         // Translators: The blocks of Unicode
         "Blocks" => tr!("Blocks"),
@@ -468,7 +471,8 @@ fn info_parts(map: &Map) -> Vec<Part> {
     let related: Vec<_> = of("related").lines().zip(shown).collect();
     if !related.is_empty() {
         all.push(Part::new("text", "related-title", |id, page| {
-            page.text(id, tr!("Related"), LABEL);
+            // Translators: A heading above characters that are related to this one
+            page.text(id, trc!("characters", "Related"), LABEL);
         }));
         all.push(choices("related", "rel", &related, ""));
     }

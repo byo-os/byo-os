@@ -308,6 +308,7 @@ msgstr "Dołączyć do „{group}” jako dziecko?"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "Osoby dorosłe będą wtedy decydować, z kim możesz nawiązać kontakt oraz do których grup dołączyć lub które opuścić. Mogą też pomóc Ci odzyskać dostęp do konta."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "Dołącz"
@@ -367,6 +368,14 @@ msgstr "Ta osoba nie może zmieniać grupy."
 msgid "Unnamed Device"
 msgstr "Urządzenie bez nazwy"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "„{name}” nie może teraz pomóc"
@@ -415,7 +424,11 @@ msgstr "Zainstalowano „{about}”"
 msgid "Locked the screen"
 msgstr "Zablokowano ekran"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "Uruchomiono ponownie"
 
@@ -671,10 +684,12 @@ msgstr "Oba urządzenia muszą pokazywać ten sam numer."
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "Musi pokazywać ten sam numer. Jeśli nie dodajesz urządzenia, ktoś inny może znać Twoje hasło."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "Numery są zgodne"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "Numery nie są zgodne"
@@ -802,6 +817,7 @@ msgstr "Zablokować „{device}” jako zgubione urządzenie?"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "Zostanie zablokowane, gdy tylko będzie online, a inne Twoje urządzenia niczego mu nie dadzą, dopóki nie oznaczysz go jako znalezione."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "Zablokuj"
@@ -1044,6 +1060,9 @@ msgstr "System nie odpowiada."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "Tego komputera nie można uruchomić ponownie zdalnie."
+
+#~ msgid "Restarted"
+#~ msgstr "Uruchomiono ponownie"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "na tym komputerze nie można sprawdzać haseł"

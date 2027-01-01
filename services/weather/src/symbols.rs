@@ -3,6 +3,7 @@
 //! The names are those of MET Norway, such as `lightrainshowersandthunder_day`. They are put together from
 //! parts, so new ones that are made in the same way are understood, too.
 
+use byo_kit::localized::source;
 use byo_kit::{tr_later, tr_now};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -18,7 +19,7 @@ const UNKNOWN: &str = "sf:thermometer.medium fd:weather-none-available";
 /// All texts that [`read`] makes, so that they can be translated
 #[rustfmt::skip]
 const TEXTS: [&str; 41] = [
-    tr_later!("Clear"),
+    tr_later!("sky", "Clear"),
     tr_later!("Mostly clear"),
     tr_later!("Partly cloudy"),
     tr_later!("Cloudy"),
@@ -62,7 +63,7 @@ const TEXTS: [&str; 41] = [
 ];
 
 fn symbol(text: &str, icon: &'static str) -> Symbol {
-    let known = TEXTS.iter().find(|t| **t == text);
+    let known = TEXTS.iter().find(|t| source(t) == text);
     Symbol {
         text: known.map_or(text, |t| tr_now!(t)).to_owned(),
         icon,
@@ -172,7 +173,7 @@ mod tests {
             let read = read(code);
             assert_eq!(read.text, text, "{code}");
             assert!(
-                text.is_empty() || TEXTS.contains(&text),
+                text.is_empty() || TEXTS.iter().any(|t| source(t) == text),
                 "{text} isn't translated"
             );
             assert!(

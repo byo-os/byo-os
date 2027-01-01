@@ -568,6 +568,7 @@ fn row(contacts: &Contacts, i: usize) -> Part {
             let label = trn!("{count} card", "{count} cards", *count);
             return Part::new("list-item", id, |id, page| {
                 heading(id, i, &label, page, |page| {
+                    // Translators: Makes one contact out of several
                     let props = [val("label", tr!("Merge")), val("size", "sm")];
                     page.put("button", &format!("do-same-{set}"), &props);
                 });
@@ -650,6 +651,7 @@ fn several(contacts: &Contacts) -> Part {
                 |page| {
                     for (name, label) in [
                         ("write", tr!("Email All")),
+                        // Translators: Makes one contact out of several
                         ("merge", tr!("Merge")),
                         ("delete", tr!("Delete")),
                     ] {
@@ -667,6 +669,7 @@ fn several(contacts: &Contacts) -> Part {
 fn label_of(label: &str) -> String {
     let known = match label {
         "iphone" => "iPhone",
+        // Translators: The phone number of a mobile phone
         "mobile" => tr!("Mobile"),
         // Translators: A phone number or address at home
         "home" => trc!("contact", "Home"),
@@ -678,7 +681,9 @@ fn label_of(label: &str) -> String {
         "fax" => tr!("Fax"),
         "home fax" => tr!("Home fax"),
         "work fax" => tr!("Work fax"),
+        // Translators: A small device for messages, and its number
         "pager" => tr!("Pager"),
+        // Translators: A phone number in a car
         "car" => tr!("Car"),
         "other" => tr!("Other"),
         _ => "",
@@ -702,9 +707,11 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
     let nickname = card.text("nickname");
     // What a button is about: the first number, address or place that there is
     let quick = [
+        // Translators: The verb, on a button: call this phone number
         (tr!("Call"), 0, "sf:phone fd:call-start"),
-        (tr!("Mail"), 1, "sf:envelope fd:mail-message-new"),
-        (tr!("Map"), 2, "sf:map fd:mark-location"),
+        (trc!("button", "Mail"), 1, "sf:envelope fd:mail-message-new"),
+        // Translators: Shows the address on a map
+        (trc!("button", "Map"), 2, "sf:map fd:mark-location"),
     ];
     Part::new("scroll-view", "card-scroll", |_, page| {
         let class = "flex-col items-center px-6 pt-6 pb-safe-or-6 gap-1";
@@ -733,7 +740,8 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
             page.view("card-quick", "shrink-0 flex-row gap-2 py-3", |page| {
                 if contacts.linked().is_some() {
                     let props = [
-                        val("label", tr!("Message")),
+                        // Translators: Writes a message to this person
+                        val("label", trc!("button", "Message")),
                         val("icon", "sf:message fd:chat-message-new"),
                         val("variant", "bubble"),
                     ];
@@ -847,7 +855,13 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
             }
         });
         if card::url_of(name, value).is_some() {
-            let label = [tr!("Call"), tr!("Email"), tr!("Map"), tr!("Open")][kind];
+            // Translators: The verb, on a button: call this phone number
+            let label = [
+                tr!("Call"),
+                trc!("button", "Email"),
+                trc!("button", "Map"),
+                tr!("Open"),
+            ][kind];
             let props = [
                 val("label", label),
                 val("variant", "ghost"),
@@ -1035,6 +1049,7 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
         if form.naming == Some((kind, i)) {
             let props = [
                 val("value", label),
+                // Translators: What an address or number of a contact is called, such as “Home” or “Work”
                 val("placeholder", tr!("Label")),
                 val("events", "change"),
                 val("class", "w-[120px] shrink-0"),

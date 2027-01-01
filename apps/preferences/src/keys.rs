@@ -56,6 +56,7 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
         };
         row("text-editing-r", tr!("Text editing"), note, page, |page| {
             let options = &options(&[
+                // Translators: The ordinary keys for editing text, next to “Emacs” and “Vim”
                 ("standard", tr!("Standard")),
                 ("emacs", "Emacs"),
                 ("vim", "Vim"),

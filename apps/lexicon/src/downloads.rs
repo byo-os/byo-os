@@ -9,7 +9,7 @@ use byo_kit::dictionary::Installed;
 use byo_kit::form;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 /// The one to start with
 const FIRST: &str = "wordnet-en";
@@ -208,7 +208,7 @@ impl Downloads {
             shown.extend(others);
         }
         shown.retain(|i| !is_there(i));
-        form::card("downloads", tr!("Available"), page, |page| {
+        form::card("downloads", trc!("downloads", "Available"), page, |page| {
             for i in shown {
                 self.draw_row(i, page);
             }

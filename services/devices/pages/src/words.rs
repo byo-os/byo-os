@@ -55,6 +55,7 @@ pub fn state(device: &Device, now: i64) -> String {
             None => tr!("As a guest").to_owned(),
         },
         State::Online => tr!("Online").to_owned(),
+        // Translators: The state of a device
         State::Asleep => tr!("Asleep").to_owned(),
         State::Offline => match device.seen {
             // Translators: “Last seen 5 minutes ago” or “Last seen on 3 May 2026”

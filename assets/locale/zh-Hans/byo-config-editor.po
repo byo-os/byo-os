@@ -18,6 +18,7 @@ msgstr "名称不能包含换行符"
 msgid "Names can only contain a–z, 0–9, -, _ and ."
 msgstr "名称只能包含 a–z、0–9、-、_ 和 ."
 
+#. Adds a value that is text
 #: apps/config-editor/src/draw.rs
 msgid "Text…"
 msgstr "文本…"
@@ -38,6 +39,7 @@ msgstr "日期…"
 msgid "List…"
 msgstr "列表…"
 
+#. Adds a kind of value: names with values
 #: apps/config-editor/src/draw.rs
 msgid "Table…"
 msgstr "表…"
@@ -95,6 +97,7 @@ msgstr "示例：appearance.accent"
 msgid "Undo and Redo"
 msgstr "撤销和重做"
 
+#. A key is the name of a setting in a file
 #: apps/config-editor/src/draw.rs
 #: apps/config-editor/src/sheet.rs
 msgid "New Key"
@@ -125,6 +128,7 @@ msgstr "没有更改过的设置"
 msgid "No keys"
 msgstr "无键"
 
+#. Column with the values of settings
 #: apps/config-editor/src/draw.rs
 msgid "Data"
 msgstr "数据"
@@ -300,6 +304,7 @@ msgstr "键盘快捷键"
 msgid "Menu with all apps"
 msgstr "包含所有应用的菜单"
 
+#. What is shown while the screen is locked. A noun
 #: apps/config-editor/src/known.rs
 msgid "Lock screen"
 msgstr "锁定屏幕"
@@ -352,6 +357,7 @@ msgstr "照片"
 msgid "Videos and music"
 msgstr "视频和音乐"
 
+#. The name of the app for feeds and books, not a person
 #: apps/config-editor/src/known.rs
 msgid "Reader"
 msgstr "阅读器"
@@ -376,6 +382,7 @@ msgstr "屏幕保护程序与睡眠"
 msgid "File search"
 msgstr "文件搜索"
 
+#. Settings of the menu Share, which sends files and links to apps and people
 #: apps/config-editor/src/known.rs
 msgid "Sharing"
 msgstr "共享"
@@ -2276,10 +2283,12 @@ msgstr "导入设置"
 msgid "The settings couldn’t be exported"
 msgstr "无法导出设置"
 
+#. The verb, such as on a button
 #: apps/config-editor/src/sheet.rs
 msgid "Import"
 msgstr "导入"
 
+#. All settings of one app, not an internet domain
 #: apps/config-editor/src/sheet.rs
 #: apps/config-editor/src/tree.rs
 msgid "Domain"
@@ -2407,6 +2416,7 @@ msgstr[0] "{count} 个域"
 msgid "Text"
 msgstr "文本"
 
+#. A kind of value
 #: apps/config-editor/src/value.rs
 msgid "Number"
 msgstr "数字"
@@ -2415,6 +2425,7 @@ msgstr "数字"
 msgid "Boolean"
 msgstr "布尔值"
 
+#. A kind of value in a file: names with values
 #: apps/config-editor/src/value.rs
 msgid "Table"
 msgstr "表"

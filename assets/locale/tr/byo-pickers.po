@@ -55,14 +55,17 @@ msgstr "Numara"
 msgid "Signature"
 msgstr "İmza"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "Bulanıklaştır"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "Pikselleştir"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "Karart"
@@ -106,6 +109,7 @@ msgstr "Hareketli görüntüler yalnızca kopya olarak kaydedilebilir"
 msgid "The file can’t be saved: {error}"
 msgstr "Dosya kaydedilemiyor: {error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "Çizim"
@@ -114,6 +118,7 @@ msgstr "Çizim"
 msgid "Shapes"
 msgstr "Şekiller"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "Sansürleme"
@@ -142,6 +147,7 @@ msgstr "Açık dosya yok"
 msgid "The path has to be absolute"
 msgstr "Yolun mutlak olması gerekir"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "Çark"
@@ -274,6 +280,7 @@ msgstr "Renkleri Göster…"
 msgid "Fire engine"
 msgstr "İtfaiye aracı"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "Kırmızıbiber"
@@ -286,6 +293,7 @@ msgstr "Kamp ateşi"
 msgid "Apricot jam"
 msgstr "Kayısı reçeli"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "Kadife çiçeği"
@@ -314,6 +322,7 @@ msgstr "Tenis kortu"
 msgid "Rose hip"
 msgstr "Kuşburnu"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "Ahududu"
@@ -362,6 +371,7 @@ msgstr "Küpe çiçeği"
 msgid "Bubble gum"
 msgstr "Balonlu sakız"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "Orkide"
@@ -414,6 +424,7 @@ msgstr "Yüzme havuzu"
 msgid "Clear sky"
 msgstr "Açık gökyüzü"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "Buzul"
@@ -426,6 +437,7 @@ msgstr "Liman sisi"
 msgid "Lagoon"
 msgstr "Lagün"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "Tavus kuşu"
@@ -454,6 +466,7 @@ msgstr "Kahve çekirdeği"
 msgid "Biscuit"
 msgstr "Bisküvi"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "Kumdan kale"
@@ -494,6 +507,7 @@ msgstr "Yağmur bulutu"
 msgid "Tin can"
 msgstr "Teneke kutu"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "Çakıl taşı"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "Tüm dosyalar"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "Temel"
 
@@ -603,6 +620,12 @@ msgstr "Temel"
 msgid "Pastel"
 msgstr "Pastel"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "Kaydedilenler"
@@ -698,6 +721,7 @@ msgstr "Yazıcı bulunamadı"
 msgid "Preset"
 msgstr "Ön ayar"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "Kopya sayısı"
@@ -719,6 +743,7 @@ msgstr "Sayfa {number, number}"
 msgid "Range"
 msgstr "Aralık"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "Yüzler"
@@ -743,10 +768,12 @@ msgstr "Kâğıt"
 msgid "Orientation"
 msgstr "Yön"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "Dikey"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "Yatay"
@@ -761,6 +788,7 @@ msgid_plural "{count} pages"
 msgstr[0] "{count} sayfa"
 msgstr[1] "{count} sayfa"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "Ölçek"
@@ -841,10 +869,12 @@ msgstr "US Letter"
 msgid "US Legal"
 msgstr "US Legal"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "Tabloid"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "Executive"
@@ -914,6 +944,9 @@ msgstr "Siyah"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Opaklık"
+
+#~ msgid "Basic"
+#~ msgstr "Temel"
 
 #~ msgid "Number"
 #~ msgstr "Sayı"

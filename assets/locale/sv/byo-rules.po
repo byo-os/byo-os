@@ -39,10 +39,12 @@ msgstr "Återgå"
 msgid "Not responding"
 msgstr "Svarar inte"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "Aktivitet"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "Testa"
@@ -59,6 +61,7 @@ msgstr "Appars anslutningar"
 msgid "App Rules"
 msgstr "Appregler"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "Från system.toml"
 msgid "Profile “{name}”"
 msgstr "Profilen ”{name}”"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "Körs"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Körs inte"
@@ -236,21 +240,25 @@ msgstr "Loggas endast"
 msgid "Blocked"
 msgstr "Blockerad"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "Program"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "Åtgärd"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "Resultat"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "Visar vilken regel som avgör en åtgärd. Ändringar som du inte har ve
 msgid "Shows which rule decides about an action."
 msgstr "Visar vilken regel som avgör en åtgärd."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "Mottagare"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "Alla"
@@ -318,6 +333,12 @@ msgstr "Brandvägg"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "Skrivbordsprotokoll"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "Skicka händelser"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "Händelse"
 
@@ -642,6 +666,7 @@ msgstr "Läsa händelser"
 msgid "Send requests"
 msgstr "Skicka förfrågningar"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "Förfrågan"
@@ -662,6 +687,7 @@ msgstr "Avsluta program"
 msgid "Set environment variables"
 msgstr "Ange miljövariabler"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "Variabel"
@@ -772,6 +798,9 @@ msgstr "Avgörs av din regel ”{rule}”."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "Ingen regel omfattar detta."
+
+#~ msgid "Event"
+#~ msgstr "Händelse"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "regeln för ”{app}”"

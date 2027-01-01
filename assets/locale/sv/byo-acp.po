@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "Tillåt aldrig"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "Inmatning"
 
@@ -198,7 +201,11 @@ msgstr "Agenten nådde sin gräns för förfrågningar"
 msgid "The agent declined to continue"
 msgstr "Agenten avböjde att fortsätta"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Stoppad"
 
@@ -277,3 +284,9 @@ msgstr "Läge"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Bild"
+
+#~ msgid "Input"
+#~ msgstr "Inmatning"
+
+#~ msgid "Stopped"
+#~ msgstr "Stoppad"

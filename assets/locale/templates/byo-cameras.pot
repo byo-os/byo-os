@@ -4,14 +4,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#. An effect that makes the colors stronger
 #: libs/cameras/src/effects.rs
 msgid "Vivid"
 msgstr ""
 
+#. An effect that makes the picture more yellow
 #: libs/cameras/src/effects.rs
 msgid "Warm"
 msgstr ""
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: libs/cameras/src/effects.rs
 msgid "Cool"
 msgstr ""

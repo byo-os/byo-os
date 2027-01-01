@@ -251,6 +251,7 @@ msgstr "Uruchamiaj z obrazu płyty"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Migawki zawierają dysk, ale nie to, co jest otwarte w pamięci."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Migawki"
@@ -267,7 +268,11 @@ msgstr "Port na tym komputerze, a potem port w maszynie. Może ich używać tylk
 msgid "Forwarded ports"
 msgstr "Przekierowane porty"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Udostępnianie"
 
@@ -565,6 +570,7 @@ msgstr "Nie można otworzyć"
 msgid "Shutting down…"
 msgstr "Wyłączanie…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Działa"
@@ -623,6 +629,7 @@ msgstr "Nie udało się utworzyć maszyny: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "„{name}” nie jest obrazem płyty ani dysku."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Migawka"
@@ -683,6 +690,7 @@ msgstr "Domyślny folder nowych maszyn"
 msgid "Closing the window with running machines"
 msgstr "Zamknięcie okna z działającymi maszynami"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Pytaj"
@@ -703,6 +711,7 @@ msgstr "Wysyłaj ⌘ do maszyn jako"
 msgid "Command or Windows key"
 msgstr "Command lub klawisz Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -722,6 +731,9 @@ msgstr "Nie masz uprawnień do używania KVM. Dodaj swoje konto do grupy „kvm�
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM jest niedostępny. Wirtualizacja sprzętowa może być wyłączona w ustawieniach oprogramowania układowego tego komputera."
+
+#~ msgid "Sharing"
+#~ msgstr "Udostępnianie"
 
 #~ msgid "Image"
 #~ msgstr "Obraz"

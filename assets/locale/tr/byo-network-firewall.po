@@ -31,10 +31,12 @@ msgstr "Bilinmeyen bir program {to} adresine bağlanabilsin mi?"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "“{name}” {to} adresine bağlanabilsin mi?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "Bir kez"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Yeniden başlatılana kadar"

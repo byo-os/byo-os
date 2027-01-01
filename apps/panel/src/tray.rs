@@ -103,6 +103,7 @@ const MEDIA: Own = Own(
 );
 const TASKS: Own = Own(
     "tasks",
+    // Translators: What takes the computer a while, such as copying files
     tr_later!("Tasks"),
     "sf:hourglass fd:appointment-soon",
     Mode::Show,
@@ -121,6 +122,7 @@ const SPACES: Own = Own(
 );
 const WINDOWS: Own = Own(
     "windows",
+    // Translators: Windows on the screen, not the system of Microsoft
     tr_later!("Windows"),
     "sf:rectangle.3.group fd:preferences-system-windows",
     Mode::Show,

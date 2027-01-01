@@ -159,10 +159,12 @@ msgstr "Yeni pencerelerde açılacak klasör"
 msgid "Home folder"
 msgstr "Ana klasör"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Kabuk"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "Yeni sekmeler için geçerlidir"

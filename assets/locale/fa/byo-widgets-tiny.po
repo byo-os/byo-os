@@ -52,6 +52,7 @@ msgstr[1] "ماه کامل تا {count} روز دیگر"
 msgid "No Photos"
 msgstr "عکسی نیست"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "زمان‌سنج"

@@ -6,14 +6,15 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "Произвольно"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "Оригинал"
+msgstr "Исходная"
 
 #: apps/photos/src/crop.rs
 msgid "Square"
@@ -155,6 +156,7 @@ msgstr "Альбомы"
 msgid "Video"
 msgstr "Видео"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "Импортированные"
@@ -176,9 +178,9 @@ msgid "Lens"
 msgstr "Объектив"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "Экспозиция"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -201,6 +203,7 @@ msgstr "Место"
 msgid "Folders"
 msgstr "Папки"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "Коррекция"
@@ -217,6 +220,7 @@ msgstr "Обрезка"
 msgid "Tools"
 msgstr "Инструменты"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "Улучшить"
@@ -233,6 +237,7 @@ msgstr "Выровнять"
 msgid "Aspect ratio"
 msgstr "Соотношение сторон"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "Отразить"
@@ -305,6 +310,11 @@ msgstr "Альбом без названия"
 msgid "Untitled Album {n}"
 msgstr "Альбом без названия {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Экспозиция"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "Контрастность"
@@ -313,6 +323,7 @@ msgstr "Контрастность"
 msgid "Highlights"
 msgstr "Светлые участки"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "Тени"
@@ -325,26 +336,39 @@ msgstr "Насыщенность"
 msgid "Warmth"
 msgstr "Теплота"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "Оттенок"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Оригинал"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "Яркий"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "Теплый"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "Холодный"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "Выцветание"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "Драматичный"
@@ -353,6 +377,7 @@ msgstr "Драматичный"
 msgid "Mono"
 msgstr "Монохромный"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "Нуар"
@@ -361,11 +386,15 @@ msgstr "Нуар"
 msgid "Sepia"
 msgstr "Сепия"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "Библиотека"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "Изменено"
 
@@ -596,3 +625,9 @@ msgstr "1/{part} с"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} с"
+
+#~ msgid "Fade"
+#~ msgstr "Выцветание"
+
+#~ msgid "Edited"
+#~ msgstr "Изменено"

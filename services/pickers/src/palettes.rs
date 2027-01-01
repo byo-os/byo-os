@@ -26,9 +26,9 @@ const DARK: [u32; 20] = [
 
 /// Palettes that are always there: how they are called in props, and what people see
 const BUILT_IN: [(&str, &str, &[u32]); 3] = [
-    ("basic", tr_later!("Basic"), &BASIC),
+    ("basic", tr_later!("colors", "Basic"), &BASIC),
     ("pastel", tr_later!("Pastel"), &PASTEL),
-    ("dark", tr_later!("Dark"), &DARK),
+    ("dark", tr_later!("colors", "Dark"), &DARK),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -51,6 +51,7 @@ impl Palette {
         let built_in = BUILT_IN.iter().enumerate();
         let built_in =
             built_in.map(|(i, (_, label, _))| (Self::BuiltIn(i), tr_now!(label).to_owned()));
+        // Translators: Colors that were used lately
         let used = [(Self::Recent, tr!("Recent")), (Self::Saved, tr!("Saved"))];
         let used = used.map(|(palette, label)| (palette, label.to_owned()));
         let own = saved.palettes.iter().enumerate();

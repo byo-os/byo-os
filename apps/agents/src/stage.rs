@@ -6,7 +6,7 @@ use std::ops::Range;
 use byo_kit::markdown::{self, Block, Rich};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Part, cut};
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 use crate::asks::{self, About, Ask, Entered, Field, Kind, Shape};
 use crate::diff::{self, Kind as Line};
@@ -402,7 +402,7 @@ fn terminal(id: &str, number: Option<u64>, cx: &Context, page: &mut Page) -> Opt
             },
         );
         let end = terminal.exit.map(|exit| match (exit.code, exit.signal) {
-            (Some(0), _) => tr!("Finished").to_owned(),
+            (Some(0), _) => trc!("process", "Finished").to_owned(),
             (Some(code), _) => tr!("Exited with status {code}", code),
             (None, Some(signal)) => tr!("Ended by signal {signal}", signal),
             (None, None) => tr!("Ended").to_owned(),
@@ -434,11 +434,17 @@ fn kind_icon(kind: &str) -> &'static str {
 
 fn status_icon(status: Status) -> (&'static str, &'static str) {
     match status {
+        // Translators: The state of a step that hasn’t begun yet
         Status::Pending => ("sf:circle.dotted fd:content-loading", tr!("Waiting")),
+        // Translators: The state of a command or tool of an agent
         Status::Running => ("sf:hourglass fd:content-loading", tr!("Running")),
-        Status::Done => ("sf:checkmark.circle fd:emblem-default", tr!("Done")),
+        Status::Done => (
+            "sf:checkmark.circle fd:emblem-default",
+            trc!("state", "Done"),
+        ),
         Status::Failed => ("sf:xmark.circle fd:dialog-error", tr!("Failed")),
-        Status::Stopped => ("sf:stop.fill fd:process-stop", tr!("Stopped")),
+        // Translators: Someone has stopped this step
+        Status::Stopped => ("sf:stop.fill fd:process-stop", trc!("canceled", "Stopped")),
     }
 }
 
@@ -600,6 +606,7 @@ pub fn item(item: &Item, is_open: bool, cx: &mut Context) -> Drawn {
                         fold(
                             &format!("fold-{n}"),
                             name,
+                            // Translators: What the agent has thought before it answered
                             tr!("Thoughts"),
                             is_open,
                             "",
@@ -752,6 +759,7 @@ pub fn plans(plans: &[(String, Plan)], is_working: bool, is_open: bool) -> Vec<P
         Plan::Steps(steps) => Some(describe_plan(steps)),
         Plan::Text(_) => None,
     });
+    // Translators: The steps that an agent is going to take. A noun
     let title = title.unwrap_or_else(|| tr!("Plan").to_owned());
     let line = Part::new("view", "plans", |id, page| {
         page.view(id, "w-full flex-col rounded-lg bg-control/50", |page| {
@@ -868,6 +876,7 @@ fn details(ask: &Ask, page: &mut Page) {
             fact("ask-path", tr!("File"), &path, page);
             if let (Some(line), Some(limit)) = (line, limit) {
                 let lines = tr!("{number}, from line {line}", number = limit, line);
+                // Translators: Which lines of a file an agent wants to read
                 fact("ask-lines", tr!("Lines"), &lines, page);
             }
         }
@@ -897,6 +906,7 @@ fn details(ask: &Ask, page: &mut Page) {
             fact("ask-folder", tr!("Folder"), &folder, page);
             for (i, (name, value)) in launch.variables.iter().enumerate() {
                 let line = words::reveal(&format!("{name}={value}"));
+                // Translators: An environment variable of a program
                 fact(&format!("ask-variable-{i}"), tr!("Variable"), &line, page);
             }
         }

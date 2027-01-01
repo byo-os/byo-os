@@ -18,14 +18,17 @@ msgstr "सेवा “{name}” अब नहीं चल रही है।
 msgid "A part of the desktop quit unexpectedly"
 msgstr "डेस्कटॉप का एक हिस्सा अचानक बंद हो गया"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "रिपोर्ट करें…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "“{name}” अचानक बंद हो गया"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "फिर से खोलें"

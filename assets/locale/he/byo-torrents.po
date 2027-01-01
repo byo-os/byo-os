@@ -56,6 +56,7 @@ msgstr "העברה לראש התור"
 msgid "Move to Bottom"
 msgstr "העברה לסוף התור"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "עמיתים"
@@ -117,14 +118,16 @@ msgstr[1] "{number} מתוך שני קבצים, {size}"
 msgstr[2] "{number} מתוך {count} קבצים, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "ירדו למכשיר"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "הועלה"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, יחס {ratio}"
@@ -137,6 +140,7 @@ msgstr "מהירות"
 msgid "Down {down}, up {up}"
 msgstr "הורדה {down}, העלאה {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} מחוברים, {sending} שולחים, {receiving} מקבלים"
@@ -149,6 +153,7 @@ msgstr "{size} מתוך {total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "כן, עמיתים נמצאים רק דרך הטראקרים שלו"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "פרטי"
@@ -283,6 +288,10 @@ msgid "Torrent error"
 msgstr "שגיאה בטורנט"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "ירדו למכשיר"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "מעמית אחד"
@@ -357,9 +366,13 @@ msgid "No peers available"
 msgstr "אין עמיתים זמינים"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "הורדה"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "בשיתוף המשך"
@@ -368,6 +381,7 @@ msgstr "בשיתוף המשך"
 msgid "Completed"
 msgstr "הושלמו"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "שגיאות"
@@ -511,3 +525,6 @@ msgstr "״{name}״ משתמש רק ב-BitTorrent v2, ש-Transmission לא תומ
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "טורנט {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "הורדה"

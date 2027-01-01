@@ -628,6 +628,7 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     others.push(small(
         "phone-quiet",
         "sf:bell.slash.fill fd:notifications-disabled",
+        // Translators: A switch: no notifications are shown while it is on
         tr!("Quiet"),
         controls.is_quiet,
     ));
@@ -641,8 +642,10 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         let (icon, label) = match panel.has_sensor() {
             true => (
                 "sf:rectangle.portrait.rotate fd:rotation-allowed",
+                // Translators: A switch: the screen turns when the phone is turned
                 tr!("Rotate"),
             ),
+            // Translators: The screen is wider than high
             false => ("sf:rectangle fd:video-display", tr!("Landscape")),
         };
         others.push(small("phone-turn", icon, label, panel.is_rotation_on()));
@@ -655,6 +658,7 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     if panel.own_recording().is_some() {
         others.push(small("phone-stop", record, tr!("Stop"), true));
     } else if !tree.objects_of_type("capture-tool").is_empty() {
+        // Translators: A button that starts recording a video of the screen
         others.push(small("phone-video", record, tr!("Record"), false));
     }
     // More than that are too narrow for what they are called.

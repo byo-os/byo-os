@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "Non consentire mai"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "Input"
 
@@ -198,7 +201,11 @@ msgstr "L’agente ha raggiunto il limite di richieste"
 msgid "The agent declined to continue"
 msgstr "L’agente ha rifiutato di continuare"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Interrotto"
 
@@ -277,3 +284,9 @@ msgstr "Modalità"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Immagine"
+
+#~ msgid "Input"
+#~ msgstr "Input"
+
+#~ msgid "Stopped"
+#~ msgstr "Interrotto"

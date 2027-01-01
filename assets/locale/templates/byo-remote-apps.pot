@@ -118,6 +118,7 @@ msgstr ""
 msgid "It lists the apps there, and keeps them running while the connection is lost."
 msgstr ""
 
+#. A small program that runs on the other computer
 #: apps/remote-apps/src/draw.rs
 msgid "Helper"
 msgstr ""
@@ -233,6 +234,7 @@ msgstr ""
 msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
 msgstr ""
 
+#. A button that starts a program
 #: apps/remote-apps/src/main.rs
 msgid "Run"
 msgstr ""

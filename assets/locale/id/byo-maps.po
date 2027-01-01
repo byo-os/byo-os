@@ -69,6 +69,11 @@ msgid "If you agree, the places of later directions are also sent to this server
 msgstr "Jika Anda setuju, tempat-tempat dalam petunjuk arah berikutnya juga dikirim ke server ini. Setiap permintaan menyertakan cara Anda bepergian, nama aplikasi ini, dan alamat IP komputer Anda. Nama tempat tidak dikirim."
 
 #: apps/maps/src/consent.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/maps/src/consent.rs
 #: apps/maps/src/draw.rs
 msgid "Get Directions"
 msgstr "Dapatkan Petunjuk Arah"
@@ -122,6 +127,7 @@ msgstr "Peta Gelap"
 msgid "Buildings"
 msgstr "Bangunan"
 
+#. Names of places on the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Labels"
@@ -152,8 +158,12 @@ msgstr "Langkah Sebelumnya"
 msgid "Current Location"
 msgstr "Lokasi Saat Ini"
 
+#. The ordinary look of the map, next to “Quiet”
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "map"
 msgid "Standard"
 msgstr "Standar"
 
@@ -163,6 +173,7 @@ msgctxt "map"
 msgid "Quiet"
 msgstr "Sederhana"
 
+#. A style of the map
 #: apps/maps/src/draw.rs
 #: apps/maps/src/settings.rs
 msgid "Classic"
@@ -187,10 +198,12 @@ msgstr "Peta"
 msgid "Sidebar"
 msgstr "Bar Samping"
 
+#. Adds this to the favorites, or removes it
 #: apps/maps/src/draw.rs
 msgid "Favorite"
 msgstr "Favorit"
 
+#. How to get to a place, a route
 #: apps/maps/src/draw.rs
 msgid "Directions"
 msgstr "Petunjuk Arah"
@@ -208,11 +221,19 @@ msgid "Places you searched for appear here"
 msgstr "Tempat yang Anda cari muncul di sini"
 
 #: apps/maps/src/draw.rs
+msgctxt "places"
+msgid "Recent"
+msgstr ""
+
+#: apps/maps/src/draw.rs
 msgid "Remove from Favorites"
 msgstr "Hapus dari Favorit"
 
 #. Where a route starts, above a field for the place
 #: apps/maps/src/draw.rs
+#, fuzzy
+#| msgid "From"
+msgctxt "route"
 msgid "From"
 msgstr "Dari"
 
@@ -401,7 +422,11 @@ msgstr "Mil"
 msgid "Move the map"
 msgstr "Geser peta"
 
+#. What the mouse wheel does: “Move the map” or “Zoom”
 #: apps/maps/src/settings.rs
+#, fuzzy
+#| msgid "Zoom"
+msgctxt "button"
 msgid "Zoom"
 msgstr "Zoom"
 
@@ -481,6 +506,7 @@ msgstr "Bandara"
 msgid "Airfield"
 msgstr "Lapangan terbang"
 
+#. A railway or bus station on the map
 #: apps/maps/src/style.rs
 msgid "Station"
 msgstr "Stasiun"
@@ -509,10 +535,12 @@ msgstr "Kastel"
 msgid "Monument"
 msgstr "Monumen"
 
+#. A sight for tourists, on a map
 #: apps/maps/src/style.rs
 msgid "Attraction"
 msgstr "Objek wisata"
 
+#. A place on the map with a nice view
 #: apps/maps/src/style.rs
 msgid "Viewpoint"
 msgstr "Titik pandang"
@@ -538,6 +566,9 @@ msgid "Tram stop"
 msgstr "Halte trem"
 
 #: apps/maps/src/style.rs
+#, fuzzy
+#| msgid "Library"
+msgctxt "map"
 msgid "Library"
 msgstr "Perpustakaan"
 
@@ -589,6 +620,7 @@ msgstr "Restoran"
 msgid "Café"
 msgstr "Kafe"
 
+#. A place where people drink, on a map
 #: apps/maps/src/style.rs
 msgid "Bar"
 msgstr "Bar"
@@ -597,6 +629,7 @@ msgstr "Bar"
 msgid "Groceries"
 msgstr "Toko bahan makanan"
 
+#. A kind of place on the map
 #: apps/maps/src/style.rs
 msgid "Shop"
 msgstr "Toko"
@@ -605,6 +638,7 @@ msgstr "Toko"
 msgid "Post office"
 msgstr "Kantor pos"
 
+#. A bank for money, on a map
 #: apps/maps/src/style.rs
 msgid "Bank"
 msgstr "Bank"
@@ -613,6 +647,7 @@ msgstr "Bank"
 msgid "Gas station"
 msgstr "SPBU"
 
+#. A kind of place on the map: where cars can park
 #: apps/maps/src/style.rs
 msgid "Parking"
 msgstr "Parkir"
@@ -621,18 +656,22 @@ msgstr "Parkir"
 msgid "Sports"
 msgstr "Olahraga"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Swimming"
 msgstr "Renang"
 
+#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "Taman bermain"
 
+#. The verb: go by car
 #: apps/maps/src/web.rs
 msgid "Drive"
 msgstr "Mobil"
 
+#. The verb: go by bicycle
 #: apps/maps/src/web.rs
 msgid "Cycle"
 msgstr "Sepeda"
@@ -923,6 +962,18 @@ msgstr "Server sedang sibuk. Coba lagi nanti."
 #: apps/maps/src/web.rs
 msgid "The server reported an error ({status})"
 msgstr "Server melaporkan kesalahan ({status})"
+
+#~ msgid "Standard"
+#~ msgstr "Standar"
+
+#~ msgid "From"
+#~ msgstr "Dari"
+
+#~ msgid "Zoom"
+#~ msgstr "Zoom"
+
+#~ msgid "Library"
+#~ msgstr "Perpustakaan"
 
 #~ msgid "Quiet"
 #~ msgstr "Tenang"

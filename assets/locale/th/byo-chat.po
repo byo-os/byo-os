@@ -120,6 +120,7 @@ msgstr "ลบข้อความแล้ว"
 msgid "Message not available"
 msgstr "ข้อความใช้งานไม่ได้"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "แก้ไขแล้ว"
@@ -208,6 +209,9 @@ msgid "Pictures and Files"
 msgstr "รูปภาพและไฟล์"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "ยังไม่มี"
 
@@ -328,6 +332,7 @@ msgstr "กำลังรออุปกรณ์เครื่องอื่
 msgid "Waiting for {people}"
 msgstr "กำลังรอ {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "ส่งแล้ว"
@@ -342,6 +347,7 @@ msgstr "ส่งไม่ถึง"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "อ่านแล้ว"
 
@@ -349,6 +355,7 @@ msgstr "อ่านแล้ว"
 msgid "Read by {people}"
 msgstr "{people} อ่านแล้ว"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "ส่งถึงแล้ว"
@@ -380,3 +387,9 @@ msgstr "บันทึกรูปภาพโดยอัตโนมัติ
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "ไม่เกินรูปละ 20 MB"
+
+#~ msgid "None yet"
+#~ msgstr "ยังไม่มี"
+
+#~ msgid "Read"
+#~ msgstr "อ่านแล้ว"

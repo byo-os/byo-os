@@ -2,7 +2,7 @@
 
 use super::*;
 use byo_kit::out::options_later;
-use byo_kit::{here, tr, trn};
+use byo_kit::{here, tr, trc, trn};
 
 /// All devices say this, as it could be somebody else.
 pub(super) fn someone_wants_in(account: &Account) -> Option<Part> {
@@ -209,6 +209,7 @@ fn ways(app: &Pages, account: &Account) -> Part {
             let (state, label) = match app.model.has_password() {
                 true if !account.email.is_empty() => (&*account.email, tr!("Change…")),
                 true => (tr!("On"), tr!("Change…")),
+                // Translators: A button to choose a passphrase
                 false => (tr!("Off"), tr!("Set…")),
             };
             form::wide_row(
@@ -361,7 +362,8 @@ fn passphrase(account: &Account) -> Part {
         );
         form::card_with_note(id, tr!("Remote access"), note, page, |page| {
             let state = if account.has_passphrase {
-                tr!("Set")
+                // Translators: There is a passphrase; the other state is “Not set”
+                trc!("state", "Set")
             } else {
                 tr!("Not set")
             };

@@ -58,6 +58,7 @@ msgstr "प्लेन टेक्स्ट बनाएँ"
 msgid "Clear Menu"
 msgstr "मेन्यू साफ़ करें"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -130,6 +131,12 @@ msgstr "छोटे-बड़े अक्षर मिलाएँ"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "इससे बदलें"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -209,6 +216,7 @@ msgstr "लिंक सेट करें"
 msgid "Remove Link"
 msgstr "लिंक हटाएँ"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "जाएँ"
@@ -270,10 +278,12 @@ msgstr "“{name}” को सेव किए गए संस्करण प
 msgid "Changes you made since you last saved will be lost."
 msgstr "पिछली बार सेव करने के बाद किए गए बदलाव खो जाएँगे।"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "लिंक"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "वेब या ईमेल पता डालें।"
@@ -319,6 +329,9 @@ msgid "Go to Line…"
 msgstr "पंक्ति पर जाएँ…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "कोड"
 
@@ -435,6 +448,7 @@ msgstr "चिह्न"
 msgid "characters in an old encoding"
 msgstr "पुरानी एन्कोडिंग के वर्ण"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "रंग"
@@ -443,6 +457,7 @@ msgstr "रंग"
 msgid "superscript and subscript"
 msgstr "सुपरस्क्रिप्ट और सबस्क्रिप्ट"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "तस्वीरें"
@@ -455,6 +470,7 @@ msgstr "हेडर और फ़ुटर"
 msgid "footnotes"
 msgstr "फ़ुटनोट"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "कमेंट"
@@ -479,10 +495,12 @@ msgstr "आकार सीमा के बाद का सब कुछ"
 msgid "list levels"
 msgstr "सूची के स्तर"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "अलाइनमेंट"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "इंडेंट"
@@ -499,6 +517,7 @@ msgstr "प्लेन टेक्स्ट"
 msgid "Wrap lines"
 msgstr "पंक्तियाँ रैप करें"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "विंडो"
@@ -522,3 +541,6 @@ msgstr "अलग-अलग तरह के पंक्ति-अंत"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "कंट्रोल वर्ण"
+
+#~ msgid "Code"
+#~ msgstr "कोड"

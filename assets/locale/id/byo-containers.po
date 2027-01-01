@@ -43,11 +43,13 @@ msgstr "Mesin tidak berjalan."
 msgid "You don’t have permission to use the engine."
 msgstr "Anda tidak memiliki izin untuk menggunakan mesin."
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "Dihentikan"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "Image"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "Log"
 msgid "Terminal"
 msgstr "Terminal"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "Tidak tersedia"
 msgid "Not supported"
 msgstr "Tidak didukung"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "Mesin"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "Mesin"
 msgid "Run Image"
 msgstr "Jalankan Image"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "Dibuat"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Digunakan oleh"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "Status"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "CPU"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "Driver"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Subnet"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "Image"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "Gulir ke Bawah"
 msgid "The container isn’t running."
 msgstr "Kontainer tidak berjalan."
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "Kecuali dihentikan"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "Direktori kerja"
 msgid "User"
 msgstr "Pengguna"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "Dimulai"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "Berakhir"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "Mulai Ulang"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "Dimulai ulang"
 
@@ -448,6 +471,7 @@ msgid "{count} CPU"
 msgid_plural "{count} CPUs"
 msgstr[0] "{count} CPU"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "Hak istimewa"
@@ -468,6 +492,7 @@ msgstr "Hanya untuk kontainer lain"
 msgid "Only on this computer"
 msgstr "Hanya di komputer ini"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "Pemasangan"
@@ -490,9 +515,11 @@ msgid "{source}, read-only"
 msgstr "{source}, hanya baca"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Kosong"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -674,15 +701,18 @@ msgstr "Mesin ini tidak dapat membuka file Compose."
 msgid "Couldn’t open the browser: {error}"
 msgstr "Tidak dapat membuka browser: {error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "Tidak sehat"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "Memulai"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "Memulai ulang"
@@ -792,6 +822,7 @@ msgstr "Ini bukan nama image yang valid."
 msgid "Pull an image"
 msgstr "Tarik image"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "Tarik"
@@ -876,6 +907,7 @@ msgstr "Milik image"
 msgid "Allow connections from other devices"
 msgstr "Izinkan sambungan dari perangkat lain"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "Satu per baris"
@@ -912,6 +944,15 @@ msgstr "Tekan Enter untuk memulai sesi baru."
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "Kesalahan tidak diketahui"
+
+#~ msgid "Ended"
+#~ msgstr "Berakhir"
+
+#~ msgid "Restarted"
+#~ msgstr "Dimulai ulang"
+
+#~ msgid "Empty"
+#~ msgstr "Kosong"
 
 #~ msgid "Images"
 #~ msgstr "Gambar"

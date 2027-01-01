@@ -121,6 +121,7 @@ msgstr "Bericht verwijderd"
 msgid "Message not available"
 msgstr "Bericht niet beschikbaar"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "Gewijzigd"
@@ -210,6 +211,9 @@ msgid "Pictures and Files"
 msgstr "Afbeeldingen en bestanden"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "Nog geen"
 
@@ -331,6 +335,7 @@ msgstr "Wachten op de andere apparaten"
 msgid "Waiting for {people}"
 msgstr "Wachten op {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "Verzonden"
@@ -345,6 +350,7 @@ msgstr "Niet afgeleverd"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
 msgstr "Gelezen"
 
@@ -352,6 +358,7 @@ msgstr "Gelezen"
 msgid "Read by {people}"
 msgstr "Gelezen door {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "Afgeleverd"
@@ -383,3 +390,9 @@ msgstr "Bewaar afbeeldingen automatisch"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "Tot 20 MB per stuk"
+
+#~ msgid "None yet"
+#~ msgstr "Nog geen"
+
+#~ msgid "Read"
+#~ msgstr "Gelezen"

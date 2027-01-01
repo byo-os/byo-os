@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "翻譯"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "翻譯"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "對調語言"
 msgid "Copy Translation"
 msgstr "複製譯文"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "喜好項目"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "書寫工具設定…"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "翻譯"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "譯文"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "譯文"
 msgid "Stop Speaking"
 msgstr "停止朗讀"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "朗讀"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "所有檔案"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "基本概念"
 
@@ -317,3 +333,6 @@ msgstr "我的包包被偷了。"
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "請報警。"
+
+#~ msgid "Basics"
+#~ msgstr "基本概念"

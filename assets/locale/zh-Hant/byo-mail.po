@@ -50,6 +50,7 @@ msgstr "帳號的部分資料無法刪除：{error}"
 msgid "Forwarded message"
 msgstr "轉寄的郵件"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "寄件人"
@@ -58,6 +59,7 @@ msgstr "寄件人"
 msgid "Subject"
 msgstr "主旨"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "收件人"
@@ -196,6 +198,7 @@ msgstr "標示為已讀"
 msgid "Mark as Unread"
 msgstr "標示為未讀"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "標旗"
@@ -208,6 +211,7 @@ msgstr "移除標旗"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "標旗必須是「seen」或「flagged」。"
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "封存"
 msgid "Move to Junk"
 msgstr "移到垃圾郵件"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "移動"
@@ -411,6 +416,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "封存"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "垃圾郵件"

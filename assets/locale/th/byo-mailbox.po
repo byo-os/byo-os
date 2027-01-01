@@ -58,6 +58,7 @@ msgstr "เลิกส่ง"
 msgid "The message couldn’t be sent"
 msgstr "ส่งข้อความไม่ได้"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "แนบ"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "ส่งต่อ"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "อ่านแล้ว"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "ติดธงไว้"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "สรุป"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "เก็บถาวร"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "อีเมลขยะ"
 
@@ -175,6 +180,7 @@ msgstr "เต็มหน้าจอ"
 msgid "Folders"
 msgstr "โฟลเดอร์"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "ติดธง"
@@ -194,6 +200,10 @@ msgstr "กล่องขาเข้าทั้งหมด"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "กล่องขาเข้า"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "ติดธงไว้"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "ไม่ปลอดภัย"
 msgid "Review…"
 msgstr "ตรวจสอบ…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "ล็อกอยู่"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "ปลดล็อก"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "ถึง: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "ยังไม่ได้อ่าน"
 
@@ -402,6 +422,7 @@ msgstr "รายการสัญลักษณ์หัวข้อย่อ
 msgid "Numbered List"
 msgstr "รายการลำดับเลข"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "คำพูดอ้างอิง"
@@ -434,10 +455,12 @@ msgstr "สไตล์ข้อความ"
 msgid "Lists"
 msgstr "รายการ"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "แทรก"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "ถึง"
@@ -450,6 +473,7 @@ msgstr "สำเนา"
 msgid "Bcc"
 msgstr "สำเนาลับ"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "หัวเรื่อง"
@@ -458,6 +482,7 @@ msgstr "หัวเรื่อง"
 msgid "Cc, Bcc"
 msgstr "สำเนา, สำเนาลับ"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "จาก"
@@ -609,6 +634,7 @@ msgstr "10 วินาที"
 msgid "30 seconds"
 msgstr "30 วินาที"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "ถาม"
@@ -625,6 +651,7 @@ msgstr "สำหรับเซิร์ฟเวอร์ที่ไม่แ
 msgid "Notifications for new mail"
 msgstr "การแจ้งเตือนเมื่อมีเมลใหม่"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "กำลังอ่าน"
@@ -641,6 +668,7 @@ msgstr "โหลดรูปภาพระยะไกล"
 msgid "Senders can tell when you read their messages"
 msgstr "ผู้ส่งจะรู้ได้ว่าคุณอ่านข้อความเมื่อใด"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "การเขียนข้อความ"
@@ -657,6 +685,7 @@ msgstr "ไม่มี (เฉพาะบนคอมพิวเตอร์�
 msgid "Account"
 msgstr "บัญชี"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "ไม่เปลี่ยนแปลง"
@@ -757,7 +786,11 @@ msgstr "คอมพิวเตอร์เครื่องนี้ไม่
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "ก่อนหน้านี้คุณเชื่อถือใบรับรองฉบับอื่น อย่าดำเนินการต่อ เว้นแต่คุณจะรู้ว่ามีการเปลี่ยนใบรับรอง"
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "ลายเซ็น"
 
@@ -772,3 +805,12 @@ msgstr "เมลจาก {address} จะถูกลบออกจากค�
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "ลบรหัสผ่านที่บันทึกไว้ด้วย"
+
+#~ msgid "Junk"
+#~ msgstr "อีเมลขยะ"
+
+#~ msgid "Unread"
+#~ msgstr "ยังไม่ได้อ่าน"
+
+#~ msgid "Signature"
+#~ msgstr "ลายเซ็น"

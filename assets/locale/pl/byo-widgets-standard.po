@@ -26,6 +26,11 @@ msgid "Failed"
 msgstr "Nie powiodło się"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "Nic jeszcze nie skopiowano"
 
@@ -33,18 +38,25 @@ msgstr "Nic jeszcze nie skopiowano"
 msgid "App {number, number}"
 msgstr "Aplikacja {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "Ekran"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "Zaznaczenie"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "Okno"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "Nagraj"
@@ -97,6 +109,7 @@ msgstr "Brak nadchodzących wydarzeń"
 msgid "Reminders"
 msgstr "Przypomnienia"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "Zaległe"
@@ -443,6 +456,7 @@ msgstr "Nie znaleziono dysków"
 msgid "free on {name}"
 msgstr "wolne na: {name}"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "wolne: {size}"
@@ -490,3 +504,6 @@ msgstr "Tak samo jak na pasku menu"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "Położenie"
+
+#~ msgid "Selection"
+#~ msgstr "Zaznaczenie"

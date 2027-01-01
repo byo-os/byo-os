@@ -18,14 +18,17 @@ msgstr "השירות ״{name}״ כבר לא פועל."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "חלק משולחן העבודה נסגר באופן לא צפוי"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "דיווח…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "״{name}״ נסגר באופן לא צפוי"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "פתיחה מחדש"

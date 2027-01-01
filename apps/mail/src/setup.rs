@@ -9,7 +9,7 @@ use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
 use byo_kit::props::{get, has};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use super::draw;
 use super::fitting::What;
@@ -586,6 +586,7 @@ fn field(setup: &Setup, name: &str, label: &str, more: &[Prop]) -> Part {
 fn password(setup: &Setup, label: &str) -> Part {
     let mut more = vec![val("purpose", "password")];
     if setup.stage == Stage::Edit {
+        // Translators: A placeholder in the field for the password, which stays as it is if nothing is typed
         more.push(val("placeholder", tr!("Unchanged")));
     }
     field(setup, "password", label, &more)
@@ -809,7 +810,8 @@ fn certificate(setup: &Setup) -> Vec<Part> {
 }
 
 fn edit(setup: &Setup) -> Vec<Part> {
-    let signature = row("signature", tr!("Signature"), |id, page| {
+    // Translators: The text at the end of each email
+    let signature = row("signature", trc!("mail", "Signature"), |id, page| {
         let props = [
             flag("multiline"),
             val("rows", "3"),

@@ -10,6 +10,7 @@ msgstr ""
 msgid "Text Field"
 msgstr "Bidang Teks"
 
+#. Keys of a keyboard
 #: apps/trackpad/src/draw.rs
 msgid "Keys"
 msgstr "Tombol"

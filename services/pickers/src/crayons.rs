@@ -33,9 +33,11 @@ pub const STAGES: usize = WEAR.len() + 1;
 /// The names, row by row, from the back to the front
 pub const ALL: [(&str, u32); 60] = [
     (tr_later!("Fire engine"), 0xd91e18),
+    // Translators: The name of a color, as of a crayon
     (tr_later!("Paprika"), 0xc2401c),
     (tr_later!("Campfire"), 0xf26b1d),
     (tr_later!("Apricot jam"), 0xf9a03f),
+    // Translators: The name of a color, as of a crayon
     (tr_later!("Marigold"), 0xf7b500),
     (tr_later!("Taxi"), 0xffd400),
     (tr_later!("Lemon peel"), 0xffee58),
@@ -43,6 +45,7 @@ pub const ALL: [(&str, u32); 60] = [
     (tr_later!("Granny’s apple"), 0x8bc53f),
     (tr_later!("Tennis court"), 0x3f8f3a),
     (tr_later!("Rose hip"), 0xb51235),
+    // Translators: The name of a color, a strong pink like the berry
     (tr_later!("Raspberry"), 0xe02a5f),
     (tr_later!("Flamingo"), 0xfc7a93),
     (tr_later!("Salmon run"), 0xff8c78),
@@ -55,6 +58,7 @@ pub const ALL: [(&str, u32); 60] = [
     (tr_later!("Beetroot"), 0x7a1244),
     (tr_later!("Fuchsia hedge"), 0xd62598),
     (tr_later!("Bubble gum"), 0xff9ccd),
+    // Translators: The name of a color, as of a crayon
     (tr_later!("Orchid"), 0xd87fd9),
     (tr_later!("Wisteria"), 0xc8b8f2),
     (tr_later!("Lavender field"), 0xa99be0),
@@ -68,9 +72,11 @@ pub const ALL: [(&str, u32); 60] = [
     (tr_later!("Cornflower"), 0x5c86ea),
     (tr_later!("Swimming pool"), 0x35a7e0),
     (tr_later!("Clear sky"), 0x8fceff),
+    // Translators: The name of a color, as of a crayon
     (tr_later!("Glacier"), 0xcdecf7),
     (tr_later!("Harbor fog"), 0x8fa8b3),
     (tr_later!("Lagoon"), 0x12b5b0),
+    // Translators: The name of a color, as of a crayon
     (tr_later!("Peacock"), 0x0b6e78),
     (tr_later!("Toffee"), 0xb06f2e),
     (tr_later!("Terracotta"), 0xc46a48),
@@ -78,6 +84,7 @@ pub const ALL: [(&str, u32); 60] = [
     (tr_later!("Cocoa powder"), 0x5a3421),
     (tr_later!("Coffee bean"), 0x38231a),
     (tr_later!("Biscuit"), 0xe3bd86),
+    // Translators: The name of a color, light yellow like sand
     (tr_later!("Sandcastle"), 0xe6d3a5),
     (tr_later!("Straw hat"), 0xf0dc9a),
     (tr_later!("Khaki tent"), 0x9a8f5a),
@@ -88,6 +95,7 @@ pub const ALL: [(&str, u32); 60] = [
     (tr_later!("Pencil lead"), 0x6e6e73),
     (tr_later!("Rain cloud"), 0x95979c),
     (tr_later!("Tin can"), 0xb8babd),
+    // Translators: The name of a color, as of a crayon
     (tr_later!("Pebble"), 0xd3d1cb),
     (tr_later!("Porcelain"), 0xeeeeea),
     (tr_later!("Fresh snow"), 0xffffff),

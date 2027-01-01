@@ -6,7 +6,7 @@
 
 use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 use super::APP;
 
@@ -136,7 +136,7 @@ impl Consent {
 
     fn yes(&self) -> &'static str {
         match self.service() {
-            Service::Search => tr!("Search"),
+            Service::Search => trc!("button", "Search"),
             Service::Routes => tr!("Get Directions"),
         }
     }

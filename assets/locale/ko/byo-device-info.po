@@ -86,9 +86,16 @@ msgid "Server"
 msgstr "서버"
 
 #: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
+
+#: apps/device-info/src/linux.rs
 msgid "Single board"
 msgstr "싱글 보드"
 
+#. The model of a computer or a part, such as a product name
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Model"
@@ -100,6 +107,7 @@ msgstr "모델"
 msgid "Processor"
 msgstr "프로세서"
 
+#. The graphics card of the computer
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/model.rs
@@ -135,6 +143,7 @@ msgstr "운영 체제"
 msgid "Kernel"
 msgstr "커널"
 
+#. How long the computer has been running since it was started
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Uptime"
@@ -167,6 +176,7 @@ msgstr "프로세서"
 msgid "Cores"
 msgstr "코어"
 
+#. How many things a processor can do at once
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Threads"
@@ -180,15 +190,18 @@ msgstr "최대 주파수"
 msgid "Minimum frequency"
 msgstr "최소 주파수"
 
+#. What decides how fast the processor runs (Linux cpufreq)
 #: apps/device-info/src/linux.rs
 msgid "Governor"
 msgstr "거버너"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Features"
 msgstr "기능"
 
+#. What a processor can do
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Supported"
@@ -215,12 +228,16 @@ msgstr "캐시된 파일"
 msgid "Waiting to be written"
 msgstr "쓰기 대기 중"
 
+#. Memory that several programs use together
 #: apps/device-info/src/linux.rs
 msgid "Shared"
 msgstr "공유됨"
 
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "memory"
 msgid "Installed"
 msgstr "설치됨"
 
@@ -238,6 +255,7 @@ msgstr "속도"
 msgid "Part number"
 msgstr "부품 번호"
 
+#. Software for hardware, not a person
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Driver"
@@ -247,16 +265,18 @@ msgstr "드라이버"
 msgid "Driver version"
 msgstr "드라이버 버전"
 
+#. The share that is used, in percent
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/live.rs
-#: apps/device-info/src/objects.rs
+msgctxt "usage"
 msgid "In use"
-msgstr "사용 중"
+msgstr ""
 
 #: apps/device-info/src/linux.rs
 msgid "Memory in use"
 msgstr "사용 중인 메모리"
 
+#. What connects the hardware in a computer
 #: apps/device-info/src/linux.rs
 msgid "Bus"
 msgstr "버스"
@@ -282,6 +302,8 @@ msgstr "{size}인치({width} × {height} cm)"
 msgid "Native resolution"
 msgstr "기본 해상도"
 
+#. When a display was made. A year follows
+#. When a battery or display was made. A year follows
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Manufactured"
@@ -349,6 +371,7 @@ msgstr "Wi-Fi"
 msgid "Ethernet"
 msgstr "이더넷"
 
+#. A kind of network connection
 #: apps/device-info/src/linux.rs
 msgid "Bridge"
 msgstr "브리지"
@@ -376,6 +399,7 @@ msgstr "주소"
 msgid "Router"
 msgstr "라우터"
 
+#. How strong the Wi-Fi signal is
 #: apps/device-info/src/linux.rs
 msgid "Signal"
 msgstr "신호"
@@ -414,6 +438,7 @@ msgstr "DNS 서버"
 msgid "Adapter {name}"
 msgstr "어댑터 {name}"
 
+#. A network interface, such as eth0
 #: apps/device-info/src/linux.rs
 msgid "Interface"
 msgstr "인터페이스"
@@ -427,6 +452,7 @@ msgstr "칩"
 msgid "Unknown device"
 msgstr "알 수 없는 기기"
 
+#. Electrical power, such as in watts
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Power"
@@ -436,6 +462,7 @@ msgstr "전원"
 msgid "USB version"
 msgstr "USB 버전"
 
+#. Where a USB device is plugged in
 #: apps/device-info/src/linux.rs
 msgid "Port"
 msgstr "포트"
@@ -445,6 +472,9 @@ msgid "Card manufacturer"
 msgstr "카드 제조업체"
 
 #: apps/device-info/src/linux.rs
+#, fuzzy
+#| msgid "Link"
+msgctxt "connection"
 msgid "Link"
 msgstr "링크"
 
@@ -465,10 +495,12 @@ msgstr "게임 컨트롤러"
 msgid "Mouse"
 msgstr "마우스"
 
+#. An input device with a few buttons, such as the power button
 #: apps/device-info/src/linux.rs
 msgid "Buttons"
 msgstr "버튼"
 
+#. How a device is connected
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Built-in"
@@ -519,12 +551,14 @@ msgstr "완전히 충전됨"
 msgid "Battery ({name})"
 msgstr "배터리({name})"
 
+#. How full a battery is
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Level"
 msgstr "잔량"
 
+#. Whether a disk works as it should
 #: apps/device-info/src/linux.rs
 #: apps/device-info/src/mac.rs
 msgid "Health"
@@ -543,6 +577,7 @@ msgstr "사이클 수"
 msgid "Voltage"
 msgstr "전압"
 
+#. The chemistry of a battery, such as lithium-ion
 #: apps/device-info/src/linux.rs
 msgid "Technology"
 msgstr "기술"
@@ -581,6 +616,7 @@ msgstr "온도"
 msgid "Kernel build"
 msgstr "커널 빌드"
 
+#. How many software packages are installed
 #: apps/device-info/src/linux.rs
 msgid "Packages"
 msgstr "패키지"
@@ -611,6 +647,7 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count}바이트"
 
+#. How busy the processor is
 #: apps/device-info/src/live.rs
 msgid "Activity"
 msgstr "활동"
@@ -631,6 +668,13 @@ msgstr "코어 {number}"
 msgid "Usage"
 msgstr "사용량"
 
+#. How much memory is used
+#. How much space on a disk is used
+#: apps/device-info/src/live.rs
+msgctxt "memory"
+msgid "In use"
+msgstr ""
+
 #: apps/device-info/src/live.rs
 msgid "Available"
 msgstr "사용 가능"
@@ -643,10 +687,12 @@ msgstr "사용 중인 스왑"
 msgid "Removable, read-only"
 msgstr "이동식, 읽기 전용"
 
+#. About a disk, such as a USB stick
 #: apps/device-info/src/live.rs
 msgid "Removable"
 msgstr "이동식"
 
+#. About a disk
 #: apps/device-info/src/live.rs
 msgid "Read-only"
 msgstr "읽기 전용"
@@ -688,6 +734,7 @@ msgstr "효율"
 msgid "Level {number}"
 msgstr "레벨 {number}"
 
+#. How fast the processor runs
 #: apps/device-info/src/mac.rs
 msgid "Frequency"
 msgstr "주파수"
@@ -705,10 +752,12 @@ msgstr "L1 명령어"
 msgid "L1 data"
 msgstr "L1 데이터"
 
+#. A memory module
 #: apps/device-info/src/mac.rs
 msgid "Module"
 msgstr "모듈"
 
+#. Apple’s software for graphics. Don’t translate it
 #: apps/device-info/src/mac.rs
 msgid "Metal"
 msgstr "Metal"
@@ -722,6 +771,7 @@ msgstr "켬, 주 디스플레이"
 msgid "Resolution"
 msgstr "해상도"
 
+#. A label before the size that everything looks like, such as 1440 × 900
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Scaled to"
@@ -745,6 +795,7 @@ msgstr "외장"
 msgid "Location"
 msgstr "위치"
 
+#. The channel of a Wi-Fi network
 #: apps/device-info/src/mac.rs
 msgid "Channel"
 msgstr "채널"
@@ -757,6 +808,7 @@ msgstr "신호 및 잡음"
 msgid "Security"
 msgstr "보안"
 
+#. The Bluetooth hardware of the computer
 #: apps/device-info/src/mac.rs
 msgid "Adapter"
 msgstr "어댑터"
@@ -781,11 +833,14 @@ msgstr "케이스 {percent}"
 msgid "Output and input"
 msgstr "출력 및 입력"
 
+#. For sound, such as loudspeakers
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"
 msgstr "출력"
 
+#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Input"
@@ -807,6 +862,7 @@ msgstr "입력 채널"
 msgid "Sample rate"
 msgstr "샘플률"
 
+#. Where a card is plugged in
 #: apps/device-info/src/mac.rs
 msgid "Slot"
 msgstr "슬롯"
@@ -827,6 +883,7 @@ msgstr "마우스 또는 트랙패드"
 msgid "Touch or pen"
 msgstr "터치 또는 펜"
 
+#. How worn the battery is
 #: apps/device-info/src/mac.rs
 msgid "Condition"
 msgstr "상태"
@@ -968,6 +1025,11 @@ msgstr "배율"
 msgid "Muted"
 msgstr "음소거됨"
 
+#. Whether this device plays or records the sound: “In use: Yes”
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "사용 중"
+
 #: apps/device-info/src/objects.rs
 msgid "Volume"
 msgstr "음량"
@@ -1035,9 +1097,16 @@ msgstr "데스크톱 구성요소"
 msgid "Not responding"
 msgstr "응답 없음"
 
+#. The state of a program
 #: apps/device-info/src/objects.rs
 msgid "Running"
 msgstr "실행 중"
+
+#~ msgid "Installed"
+#~ msgstr "설치됨"
+
+#~ msgid "Link"
+#~ msgstr "링크"
 
 #~ msgid "Received"
 #~ msgstr "받음"

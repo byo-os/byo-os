@@ -43,11 +43,13 @@ msgstr "引擎未运行。"
 msgid "You don’t have permission to use the engine."
 msgstr "你没有权限使用此引擎。"
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "已停止"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "镜像"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "日志"
 msgid "Terminal"
 msgstr "终端"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "不可用"
 msgid "Not supported"
 msgstr "不支持"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "引擎"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "引擎"
 msgid "Run Image"
 msgstr "运行镜像"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "创建时间"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "使用者"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "状态"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "CPU"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "驱动程序"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "子网"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "镜像"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "滚动到底部"
 msgid "The container isn’t running."
 msgstr "容器未运行。"
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "除非已停止"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "工作目录"
 msgid "User"
 msgstr "用户"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "启动时间"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "已结束"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "重新启动"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "已重新启动"
 
@@ -448,6 +471,7 @@ msgid "{count} CPU"
 msgid_plural "{count} CPUs"
 msgstr[0] "{count} 个 CPU"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "特权"
@@ -468,6 +492,7 @@ msgstr "仅限其他容器"
 msgid "Only on this computer"
 msgstr "仅限这台电脑"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "挂载"
@@ -490,9 +515,11 @@ msgid "{source}, read-only"
 msgstr "{source}，只读"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "空"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -674,15 +701,18 @@ msgstr "此引擎无法打开 Compose 文件。"
 msgid "Couldn’t open the browser: {error}"
 msgstr "无法打开浏览器：{error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "不健康"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "正在启动"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "正在重新启动"
@@ -792,6 +822,7 @@ msgstr "这不是有效的镜像名称。"
 msgid "Pull an image"
 msgstr "拉取镜像"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "拉取"
@@ -876,6 +907,7 @@ msgstr "镜像的默认设置"
 msgid "Allow connections from other devices"
 msgstr "允许来自其他设备的连接"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "每行一个"
@@ -912,6 +944,15 @@ msgstr "按下 Enter 键开始新会话。"
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "未知错误"
+
+#~ msgid "Ended"
+#~ msgstr "已结束"
+
+#~ msgid "Restarted"
+#~ msgstr "已重新启动"
+
+#~ msgid "Empty"
+#~ msgstr "空"
 
 #~ msgid "Images"
 #~ msgstr "图像"

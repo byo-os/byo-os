@@ -91,11 +91,15 @@ msgstr "Halaman lain tidak terpengaruh."
 msgid "User name"
 msgstr "Nama pengguna"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "Tetap di Sini"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "Keluar"
 
@@ -186,3 +190,6 @@ msgstr "Tidak ada teks yang dipilih"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "Salin Teks Baru"
+
+#~ msgid "Leave"
+#~ msgstr "Keluar"

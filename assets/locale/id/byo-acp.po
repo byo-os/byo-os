@@ -67,6 +67,9 @@ msgid "Never Allow"
 msgstr "Jangan Pernah Izinkan"
 
 #: libs/acp/src/asks.rs
+#, fuzzy
+#| msgid "Input"
+msgctxt "data"
 msgid "Input"
 msgstr "Input"
 
@@ -198,7 +201,11 @@ msgstr "Agen mencapai batas permintaannya"
 msgid "The agent declined to continue"
 msgstr "Agen menolak untuk melanjutkan"
 
+#. Someone has stopped the agent
 #: libs/acp/src/link.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Dihentikan"
 
@@ -277,3 +284,9 @@ msgstr "Mode"
 #: libs/acp/src/session.rs
 msgid "Image"
 msgstr "Gambar"
+
+#~ msgid "Input"
+#~ msgstr "Input"
+
+#~ msgid "Stopped"
+#~ msgstr "Dihentikan"

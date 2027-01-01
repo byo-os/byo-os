@@ -6,7 +6,7 @@ use std::ops::Range;
 
 use byo_kit::formats;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 use serde::Deserialize;
@@ -214,6 +214,7 @@ pub fn status(message: &Message, is_group: bool) -> String {
     match &*message.state {
         "waiting" if message.waits_for.is_empty() => tr!("Waiting for the other devices").into(),
         "waiting" => tr!("Waiting for {people}", people = names(&message.waits_for)),
+        // Translators: The state of a message
         "sent" => tr!("Sent").into(),
         "failed" => match (is_group, message.waits_for.is_empty()) {
             (true, false) => tr!(
@@ -223,10 +224,11 @@ pub fn status(message: &Message, is_group: bool) -> String {
             _ => tr!("Not delivered").into(),
         },
         // Translators: The other person has read this message.
-        "read" => tr!("Read").into(),
+        "read" => trc!("state", "Read").into(),
         "delivered" if is_group && !message.read_by.is_empty() => {
             tr!("Read by {people}", people = names(&message.read_by))
         }
+        // Translators: The state of a message
         "delivered" => tr!("Delivered").into(),
         _ => String::new(),
     }

@@ -150,6 +150,7 @@ fn mode_name(mode: &str) -> String {
 /// How many colors there are with so many bits
 fn depth_name(bits: u32) -> String {
     match bits {
+        // Translators: How many colors there are
         24 | 32 => tr!("Millions").to_owned(),
         16 => "65,536".to_owned(),
         15 => "32,768".to_owned(),
@@ -269,6 +270,7 @@ impl Displays {
                     page,
                     |page| {
                         let options = &options(&[
+                            // Translators: Each display has its own workspaces; the other choice is “Shared”
                             ("separate", tr!("Separate")),
                             ("together", trc!("one for all displays", "Shared")),
                         ]);
@@ -287,6 +289,7 @@ impl Displays {
                         note,
                         page,
                         |page| {
+                            // Translators: The button that shows on each display which one it is
                             button("screens-identify", tr!("Identify"), "default", page);
                         },
                     );
@@ -314,7 +317,7 @@ impl Displays {
         let options = &options(&[
             ("auto", tr!("Automatic")),
             ("phone", tr!("Phone")),
-            ("desktop", tr!("Desktop")),
+            ("desktop", trc!("computer", "Desktop")),
         ]);
         if !self.has_several() {
             let key = self.places.first().map_or("", |(key, _)| key);
@@ -350,7 +353,9 @@ impl Displays {
     fn draw_orientations(&self, settings: &Settings, page: &mut Page) {
         let options = &options(&[
             ("auto", tr!("Automatic")),
+            // Translators: The screen is higher than wide
             ("portrait", tr!("Portrait")),
+            // Translators: The screen is wider than high
             ("landscape", tr!("Landscape")),
         ]);
         let phones: Vec<&str> = (self.places.iter().map(|(key, _)| key.as_str()))
@@ -725,8 +730,9 @@ impl Displays {
                 );
                 Alert::new(tr!("Keep This Resolution?"))
                     .text(&text)
+                    // Translators: The button that keeps the new settings of displays, instead of restoring the old ones
                     .button("keep", tr!("Keep"))
-                    .button("cancel", tr!("Restore"))
+                    .button("cancel", trc!("settings", "Restore"))
                     .parent("settings")
                     .put(KEEP, &mut page);
                 let delay = [val("delay", (SECONDS * 1000).to_string())];

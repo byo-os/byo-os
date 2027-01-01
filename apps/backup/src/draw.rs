@@ -48,6 +48,7 @@ pub static MENUS: [(&str, Items); 4] = [
         trc_later!("menu", "History"),
         &[
             ("show", tr_later!("Show Files"), "Ctrl+Shift+F"),
+            // Translators: Goes to the backup before this one
             ("earlier", tr_later!("Earlier"), "Ctrl+["),
             ("later", tr_later!("Later"), "Ctrl+]"),
             LINE,
@@ -428,6 +429,7 @@ fn place(app: &App, place: &Place) -> Vec<Part> {
         form::card(id, "", page, |page| {
             // Otherwise, it is above.
             if place.is_running() || !place.message.is_empty() {
+                // Translators: There has been no backup yet
                 let last = place.last.map_or(tr!("None yet").to_owned(), time_alone);
                 fact("fact-last", tr!("Last backup"), &last, page);
             }
@@ -612,6 +614,7 @@ fn adding(app: &App) -> Vec<Part> {
                     &note,
                     page,
                     |page| {
+                        // Translators: A button that chooses this disk or device for backups
                         choose(&format!("use-disk-{i}"), tr!("Use"), true, page);
                     },
                 );
@@ -1101,6 +1104,7 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
         page.put_with("form-group", "offer-form", &[], |page| {
             let line = |(id, name): &(String, String)| format!("{id}={}", name.replace('\n', " "));
             let people: Vec<String> = app.can_get_offers().iter().map(line).collect();
+            // Translators: Label: the person who may store backups here
             form::row("offer-to-row", tr!("For"), "", page, |page| {
                 form::select_as_wide("offer-to", &people.join("\n"), &offering.to, "w-56", page);
             });
@@ -1117,7 +1121,8 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
                     tr!("{name} ({size} available)", name, size = bytes(d.free))
                 )
             }));
-            form::row("offer-disk-row", tr!("On"), "", page, |page| {
+            // Translators: Which disk backups of others are stored on, in front of the name of the disk
+            form::row("offer-disk-row", trc!("disk", "On"), "", page, |page| {
                 form::select_as_wide(
                     "offer-disk",
                     &places.join("\n"),
@@ -1132,6 +1137,7 @@ pub fn offering(app: &App, offering: &Offering, page: &mut Page) {
     };
     let actions = Actions::new()
         .cancel("do-end-offer", tr!("Cancel"))
+        // Translators: The verb: the button that lets others store backups here
         .confirm("do-make-offer", tr!("Offer"));
     sheet("offer-sheet", tr!("Offer Storage"), page, content, actions);
 }

@@ -26,6 +26,7 @@ msgstr "อาหารและเครื่องดื่ม"
 msgid "Travel and Places"
 msgstr "การเดินทางและสถานที่"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "กิจกรรม"
@@ -38,6 +39,7 @@ msgstr "สิ่งของ"
 msgid "Symbols and Signs"
 msgstr "สัญลักษณ์และเครื่องหมาย"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "ธง"
@@ -52,6 +54,9 @@ msgstr "คณิตศาสตร์"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "สกุลเงิน"
 
@@ -76,6 +81,7 @@ msgstr "รูปทรง"
 msgid "Stars and Ornaments"
 msgstr "ดาวและลวดลาย"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "เทคนิค"
@@ -128,6 +134,7 @@ msgstr "เซอร์โรเกต (UTF-16)"
 msgid "Noncharacter"
 msgstr "ไม่ใช่อักขระ"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "ไม่ได้กำหนด"
@@ -148,6 +155,7 @@ msgstr "ตัวพิมพ์ใหญ่ต้นคำ"
 msgid "Modifier letter"
 msgstr "ตัวอักษรขยาย"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "ตัวอักษร"
@@ -180,6 +188,7 @@ msgstr "ตัวเลขอื่นๆ"
 msgid "Connector punctuation"
 msgstr "เครื่องหมายวรรคตอนเชื่อมคำ"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "ขีด"
@@ -212,7 +221,11 @@ msgstr "สัญลักษณ์ขยาย"
 msgid "Symbol"
 msgstr "สัญลักษณ์"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "ช่องว่าง"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "สีเหลือง"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "สว่างปานกลาง"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "เข้มปานกลาง"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "สีผิว"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "แสดงในบล็อก"
+
+#~ msgid "Currency"
+#~ msgstr "สกุลเงิน"
+
+#~ msgid "Space"
+#~ msgstr "ช่องว่าง"

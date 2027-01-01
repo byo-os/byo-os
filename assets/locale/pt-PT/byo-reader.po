@@ -46,6 +46,7 @@ msgstr "Mostrar biblioteca"
 msgid "Export Highlights…"
 msgstr "Exportar destaques…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "Páginas"
 msgid "Continuous Scroll"
 msgstr "Deslocamento contínuo"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "Conteúdo"
@@ -125,6 +127,11 @@ msgstr "Marcadores"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "Destaques"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "Secção seguinte"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "Remover marcador"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "Copiar ligação"
 msgid "Show Only Unread"
 msgstr "Mostrar apenas não lidos"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "Leituras"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "Não lidos"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "Lido"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "Guardadas"
@@ -378,6 +394,7 @@ msgstr "As imagens de outros servidores não foram carregadas."
 msgid "Load Images"
 msgstr "Carregar imagens"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "Protegido"
@@ -386,6 +403,7 @@ msgstr "Protegido"
 msgid "Can’t Be Read"
 msgstr "Não é possível ler"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "Terminado"
@@ -478,6 +496,7 @@ msgstr[1] "Importar {count} feeds?"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "Serão pedidos regularmente novos artigos aos respetivos servidores, que veem o seu endereço IP."
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "Importar"
@@ -566,6 +585,7 @@ msgstr "Todos os dias"
 msgid "Manually"
 msgstr "Manualmente"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "A ler"
@@ -574,14 +594,19 @@ msgstr "A ler"
 msgid "Line spacing"
 msgstr "Espaçamento entre linhas"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "Reduzido"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "Normal"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "Amplo"
@@ -645,6 +670,9 @@ msgstr "Aspeto do texto"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "Abra um livro em Leituras"
+
+#~ msgid "Normal"
+#~ msgstr "Normal"
 
 #~ msgid "Highlights"
 #~ msgstr "Altas luzes"

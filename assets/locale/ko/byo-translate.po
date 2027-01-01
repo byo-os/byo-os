@@ -20,8 +20,9 @@ msgid "Translation"
 msgstr "번역"
 
 #: apps/translate/src/draw.rs
+msgctxt "button"
 msgid "Translate"
-msgstr "번역"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "Swap Languages"
@@ -31,6 +32,7 @@ msgstr "언어 맞바꾸기"
 msgid "Copy Translation"
 msgstr "번역 복사"
 
+#. Adds this to the favorites, or removes it
 #: apps/translate/src/draw.rs
 msgid "Favorite"
 msgstr "즐겨찾기"
@@ -48,8 +50,18 @@ msgid "Writing Tools Settings…"
 msgstr "글쓰기 도구 설정…"
 
 #: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "번역"
+
+#: apps/translate/src/draw.rs
 msgid "Translations"
 msgstr "번역 편집기"
+
+#. A label for what the sidebar shows, such as the history
+#: apps/translate/src/draw.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/translate/src/draw.rs
 msgid "{language} (Detected)"
@@ -84,6 +96,7 @@ msgstr "번역"
 msgid "Stop Speaking"
 msgstr "말하기 중단"
 
+#. A button that reads the text aloud
 #: apps/translate/src/draw.rs
 msgid "Speak"
 msgstr "읽어주기"
@@ -153,6 +166,9 @@ msgid "All files"
 msgstr "모든 파일"
 
 #: apps/translate/src/words.rs
+#, fuzzy
+#| msgid "Basics"
+msgctxt "phrases"
 msgid "Basics"
 msgstr "기본 사항"
 
@@ -317,3 +333,6 @@ msgstr "가방을 도난당했습니다."
 #: apps/translate/src/words.rs
 msgid "Please call the police."
 msgstr "경찰을 불러 주세요."
+
+#~ msgid "Basics"
+#~ msgstr "기본 사항"

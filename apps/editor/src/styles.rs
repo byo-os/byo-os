@@ -16,6 +16,7 @@ pub const CODE: u8 = 16;
 
 /// The kinds of paragraphs: what the field calls them, and what people do
 pub const BLOCKS: [(&str, &str, Block); 8] = [
+    // Translators: The style of ordinary text, as opposed to headings
     ("plain", tr_later!("Body"), Block::Plain),
     ("heading-1", tr_later!("Heading 1"), Block::Heading(1)),
     ("heading-2", tr_later!("Heading 2"), Block::Heading(2)),

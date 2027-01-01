@@ -78,10 +78,12 @@ msgid "Low Power"
 msgstr ""
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr ""
 
 #: apps/panel/src/controls.rs
+msgctxt "power"
 msgid "Performance"
 msgstr ""
 
@@ -119,14 +121,17 @@ msgstr ""
 msgid "Dark Mode"
 msgstr ""
 
+#. A switch: no notifications are shown while it is on
 #: apps/panel/src/phone/draw.rs
 msgid "Quiet"
 msgstr ""
 
+#. A switch: the screen turns when the phone is turned
 #: apps/panel/src/phone/draw.rs
 msgid "Rotate"
 msgstr ""
 
+#. The screen is wider than high
 #: apps/panel/src/phone/draw.rs
 msgid "Landscape"
 msgstr ""
@@ -135,10 +140,12 @@ msgstr ""
 msgid "Screenshot"
 msgstr ""
 
+#. A button that starts recording a video of the screen
 #: apps/panel/src/phone/draw.rs
 msgid "Record"
 msgstr ""
 
+#. Puts the computer to sleep
 #: apps/panel/src/phone.rs
 #: apps/panel/src/system.rs
 msgid "Sleep"
@@ -168,6 +175,7 @@ msgid "Force Quit…"
 msgstr ""
 
 #: apps/panel/src/system.rs
+msgctxt "button"
 msgid "Lock Screen"
 msgstr ""
 
@@ -220,6 +228,11 @@ msgid "{app} (not responding)"
 msgstr ""
 
 #: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/panel/src/tasks.rs
 msgid "{done} of {total}"
 msgstr ""
 
@@ -232,6 +245,7 @@ msgstr ""
 msgid "paused"
 msgstr ""
 
+#. The state of a task, in a list such as “45 %, waiting”
 #: apps/panel/src/tasks.rs
 msgid "waiting"
 msgstr ""
@@ -253,6 +267,7 @@ msgstr ""
 msgid "Now Playing"
 msgstr ""
 
+#. What takes the computer a while, such as copying files
 #: apps/panel/src/tray.rs
 msgid "Tasks"
 msgstr ""
@@ -261,6 +276,7 @@ msgstr ""
 msgid "Workspaces"
 msgstr ""
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/panel/src/tray.rs
 msgid "Windows"
 msgstr ""

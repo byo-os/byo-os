@@ -6,7 +6,7 @@
 
 use byo_kit::consent::Question;
 use byo_kit::page::{Page, cut};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use super::APP;
 
@@ -93,7 +93,7 @@ impl Consent {
 
     fn yes(&self) -> &'static str {
         match self.about {
-            About::Search(_) => tr!("Search"),
+            About::Search(_) => trc!("button", "Search"),
             About::Forecast(_) => tr!("Get Forecast"),
         }
     }

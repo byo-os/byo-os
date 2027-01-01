@@ -56,6 +56,7 @@ msgstr "En Üste Taşı"
 msgid "Move to Bottom"
 msgstr "En Alta Taşı"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "Peers"
 msgstr "Eşler"
@@ -116,14 +117,16 @@ msgstr[0] "{number}/{count} dosya, {size}"
 msgstr[1] "{number}/{count} dosya, {size}"
 
 #: apps/torrents/src/draw.rs
-#: apps/torrents/src/main.rs
+msgctxt "bytes"
 msgid "Downloaded"
-msgstr "İndirildi"
+msgstr ""
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "Uploaded"
 msgstr "Gönderilen"
 
+#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, oran {ratio}"
@@ -136,6 +139,7 @@ msgstr "Hız"
 msgid "Down {down}, up {up}"
 msgstr "İndirme {down}, gönderme {up}"
 
+#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} bağlı, {sending} gönderiyor, {receiving} alıyor"
@@ -148,6 +152,7 @@ msgstr "{size}/{total}"
 msgid "Yes, peers are only found through its trackers"
 msgstr "Evet, eşler yalnızca izleyicileri aracılığıyla bulunur"
 
+#. Whether others are only found through the trackers of a torrent: “Private: Yes”
 #: apps/torrents/src/draw.rs
 msgid "Private"
 msgstr "Gizli"
@@ -281,6 +286,10 @@ msgid "Torrent error"
 msgstr "Torrent hatası"
 
 #: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "İndirildi"
+
+#: apps/torrents/src/main.rs
 msgid "From {count} peer"
 msgid_plural "From {count} peers"
 msgstr[0] "{count} eşten"
@@ -352,9 +361,13 @@ msgid "No peers available"
 msgstr "Kullanılabilir eş yok"
 
 #: apps/torrents/src/model.rs
+#, fuzzy
+#| msgid "Downloading"
+msgctxt "state"
 msgid "Downloading"
 msgstr "İndiriliyor"
 
+#. The state of a torrent that is complete and uploaded to others
 #: apps/torrents/src/model.rs
 msgid "Seeding"
 msgstr "Gönderim"
@@ -363,6 +376,7 @@ msgstr "Gönderim"
 msgid "Completed"
 msgstr "Tamamlananlar"
 
+#. Torrents that have failed
 #: apps/torrents/src/model.rs
 msgid "Errors"
 msgstr "Hatalar"
@@ -506,3 +520,6 @@ msgstr "“{name}” yalnızca Transmission’ın desteklemediği BitTorrent v2�
 #: apps/torrents/src/source.rs
 msgid "Torrent {number}"
 msgstr "Torrent {number}"
+
+#~ msgid "Downloading"
+#~ msgstr "İndiriliyor"

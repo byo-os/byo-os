@@ -15,6 +15,7 @@ pub struct Role {
 
 const ORGANIZER: Role = Role {
     name: "organizer",
+    // Translators: The role of a person who manages a family
     label: tr_later!("Organizer"),
 
     note: tr_later!("Can also invite and remove people, and change roles."),

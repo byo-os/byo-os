@@ -20,6 +20,7 @@ msgstr "ज़ूम करें"
 msgid "Full Screen"
 msgstr "फ़ुल स्क्रीन"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "मैक्सिमाइज़ किया गया"
@@ -64,6 +65,7 @@ msgstr "मेन्यू बार"
 msgid "Edited"
 msgstr "संपादित"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "रिमोट"

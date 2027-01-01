@@ -30,14 +30,11 @@ msgstr "Банан"
 msgid "Cherry"
 msgstr "Вишня"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Галерея элементов"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Вперед"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "Вкл. или выкл."
 msgid "Checkboxes"
 msgstr "Флажки"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Смешанное состояние"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Недоступно"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Переключатель"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Сначала он включен."
@@ -79,6 +80,7 @@ msgstr "Один из нескольких"
 msgid "Pop-up menu"
 msgstr "Всплывающее меню"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Сегменты"
@@ -103,6 +105,7 @@ msgstr "Числа"
 msgid "Slider"
 msgstr "Ползунок"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Счетчик"
@@ -151,6 +154,7 @@ msgstr "Размером с доступное место"
 msgid "Bubble"
 msgstr "Пузырь"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "Какой-то текст"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Пусто"
 
@@ -172,6 +177,7 @@ msgstr "Пусто"
 msgid "Your name"
 msgstr "Ваше имя"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Это нельзя изменить"
@@ -220,10 +226,12 @@ msgstr "Вопрос об опасном действии"
 msgid "Delete and Cancel"
 msgstr "«Удалить» и «Отменить»"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Сохранение"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Три кнопки"
@@ -264,6 +272,7 @@ msgstr "Обед"
 msgid "All day"
 msgstr "Весь день"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Элементы управления"
@@ -323,3 +332,9 @@ msgstr "Запомнить пароль"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Новое событие"
+
+#~ msgid "Go"
+#~ msgstr "Вперед"
+
+#~ msgid "Empty"
+#~ msgstr "Пусто"

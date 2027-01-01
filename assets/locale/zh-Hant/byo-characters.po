@@ -26,6 +26,7 @@ msgstr "食物與飲料"
 msgid "Travel and Places"
 msgstr "旅遊與地點"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "活動"
@@ -38,6 +39,7 @@ msgstr "物品"
 msgid "Symbols and Signs"
 msgstr "符號與標誌"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "旗幟"
@@ -52,6 +54,9 @@ msgstr "數學"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "貨幣"
 
@@ -76,6 +81,7 @@ msgstr "形狀"
 msgid "Stars and Ornaments"
 msgstr "星形與裝飾符號"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "技術"
@@ -128,6 +134,7 @@ msgstr "代理字元（UTF-16）"
 msgid "Noncharacter"
 msgstr "非字元"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "未指定"
@@ -148,6 +155,7 @@ msgstr "標題大寫字母"
 msgid "Modifier letter"
 msgstr "修飾字母"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "字母"
@@ -180,6 +188,7 @@ msgstr "其他數字"
 msgid "Connector punctuation"
 msgstr "連接標點符號"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "破折號"
@@ -212,7 +221,11 @@ msgstr "修飾符號"
 msgid "Symbol"
 msgstr "符號"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "空格"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "黃色"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "中等偏淺"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "中等偏深"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "膚色"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "在區塊中顯示"
+
+#~ msgid "Currency"
+#~ msgstr "貨幣"
+
+#~ msgid "Space"
+#~ msgstr "空格"

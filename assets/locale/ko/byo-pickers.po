@@ -55,14 +55,17 @@ msgstr "번호"
 msgid "Signature"
 msgstr "서명"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "흐리게"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "픽셀화"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "검게 가리기"
@@ -106,6 +109,7 @@ msgstr "움직이는 이미지는 사본으로만 저장할 수 있습니다"
 msgid "The file can’t be saved: {error}"
 msgstr "파일을 저장할 수 없습니다: {error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "그리기"
@@ -114,6 +118,7 @@ msgstr "그리기"
 msgid "Shapes"
 msgstr "도형"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "가리기"
@@ -142,6 +147,7 @@ msgstr "열린 파일 없음"
 msgid "The path has to be absolute"
 msgstr "경로는 절대 경로여야 합니다"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "색상환"
@@ -274,6 +280,7 @@ msgstr "색상 보기…"
 msgid "Fire engine"
 msgstr "소방차"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "파프리카"
@@ -286,6 +293,7 @@ msgstr "모닥불"
 msgid "Apricot jam"
 msgstr "살구잼"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "금잔화"
@@ -314,6 +322,7 @@ msgstr "테니스 코트"
 msgid "Rose hip"
 msgstr "들장미 열매"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "라즈베리"
@@ -362,6 +371,7 @@ msgstr "푸크시아 울타리"
 msgid "Bubble gum"
 msgstr "풍선껌"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "난초"
@@ -414,6 +424,7 @@ msgstr "수영장"
 msgid "Clear sky"
 msgstr "맑은 하늘"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "빙하"
@@ -426,6 +437,7 @@ msgstr "항구의 안개"
 msgid "Lagoon"
 msgstr "석호"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "공작새"
@@ -454,6 +466,7 @@ msgstr "커피콩"
 msgid "Biscuit"
 msgstr "비스킷"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "모래성"
@@ -494,6 +507,7 @@ msgstr "비구름"
 msgid "Tin can"
 msgstr "깡통"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "조약돌"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "모든 파일"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "기본"
 
@@ -603,6 +620,12 @@ msgstr "기본"
 msgid "Pastel"
 msgstr "파스텔"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "저장됨"
@@ -698,6 +721,7 @@ msgstr "프린터를 찾을 수 없음"
 msgid "Preset"
 msgstr "프리셋"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "매수"
@@ -719,6 +743,7 @@ msgstr "{number, number}페이지"
 msgid "Range"
 msgstr "범위"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "인쇄 면"
@@ -743,10 +768,12 @@ msgstr "용지"
 msgid "Orientation"
 msgstr "방향"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "세로 방향"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "가로 방향"
@@ -760,6 +787,7 @@ msgid "{count} page"
 msgid_plural "{count} pages"
 msgstr[0] "{count}페이지"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "배율"
@@ -840,10 +868,12 @@ msgstr "US 레터"
 msgid "US Legal"
 msgstr "US 리걸"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "타블로이드"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "이그제큐티브"
@@ -912,6 +942,9 @@ msgstr "검은색"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "불투명도"
+
+#~ msgid "Basic"
+#~ msgstr "기본"
 
 #~ msgid "Number"
 #~ msgstr "숫자"

@@ -214,7 +214,11 @@ msgstr "Không thể khóa màn hình"
 msgid "Passwords can’t be checked on this computer."
 msgstr "Không thể kiểm tra mật khẩu trên máy tính này."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "Khóa"
 
@@ -240,6 +244,7 @@ msgstr "Mã PIN không đúng"
 msgid "Too many attempts. Enter your password."
 msgstr "Quá nhiều lần thử. Hãy nhập mật khẩu."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "Khóa màn hình"
@@ -292,6 +297,7 @@ msgstr "Quá nhiều lần thử. Hãy thử lại sau."
 msgid "Authentication failed ({result})"
 msgstr "Xác thực không thành công ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "Hình mở khóa"
@@ -448,6 +454,7 @@ msgstr "Giờ bạn có thể mở khóa màn hình bằng khóa bảo mật."
 msgid "You can unlock the screen with your face now."
 msgstr "Giờ bạn có thể mở khóa màn hình bằng khuôn mặt."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "Khóa bảo mật"
@@ -487,3 +494,6 @@ msgstr "Dùng tối đa 16 chữ số."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Mã PIN này quá dễ đoán."
+
+#~ msgid "Lock"
+#~ msgstr "Khóa"

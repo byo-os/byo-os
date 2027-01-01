@@ -69,6 +69,7 @@ static SCREEN_MENUS: [(&str, &[Item]); 2] = [
             ("fit", tr_later!("Zoom to Fit"), ""),
             ("actual", tr_later!("Actual Size"), ""),
             LINE,
+            // Translators: Shows the other computer without controlling it
             ("view-only", tr_later!("View Only"), ""),
             LINE,
             ("full", tr_later!("Enter Full Screen"), ""),

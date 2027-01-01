@@ -16,6 +16,7 @@ msgstr ""
 msgid "Voices"
 msgstr ""
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr ""
@@ -221,6 +222,7 @@ msgstr ""
 msgid "Names can’t contain “/”"
 msgstr ""
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr ""
@@ -328,6 +330,7 @@ msgstr[1] ""
 msgid "Contacts"
 msgstr ""
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr ""
@@ -356,6 +359,7 @@ msgstr ""
 msgid "Other Devices"
 msgstr ""
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr ""
@@ -412,6 +416,7 @@ msgstr ""
 msgid "Sidebar"
 msgstr ""
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr ""
@@ -472,7 +477,9 @@ msgstr ""
 msgid "Open in Translate"
 msgstr ""
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+msgctxt "button"
 msgid "Translate"
 msgstr ""
 

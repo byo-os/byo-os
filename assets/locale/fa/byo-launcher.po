@@ -25,11 +25,15 @@ msgstr "همهٔ برنامه‌ها"
 msgid "Internet"
 msgstr "اینترنت"
 
+#. A category of apps, such as for documents and spreadsheets
 #: apps/launcher/src/draw.rs
 msgid "Office"
 msgstr "اداری"
 
 #: apps/launcher/src/draw.rs
+#, fuzzy
+#| msgid "Graphics"
+msgctxt "apps"
 msgid "Graphics"
 msgstr "گرافیک"
 
@@ -37,6 +41,7 @@ msgstr "گرافیک"
 msgid "Audio and Video"
 msgstr "صدا و ویدیو"
 
+#. Apps for software development
 #: apps/launcher/src/draw.rs
 msgid "Development"
 msgstr "توسعه"
@@ -49,15 +54,20 @@ msgstr "بازی‌ها"
 msgid "Education"
 msgstr "آموزش"
 
+#. A group of apps, such as a calculator and a terminal
 #: apps/launcher/src/draw.rs
 msgid "Utilities"
 msgstr "ابزارها"
 
 #: apps/launcher/src/draw.rs
 #: apps/launcher/src/start/draw.rs
+#, fuzzy
+#| msgid "Pinned"
+msgctxt "apps"
 msgid "Pinned"
 msgstr "سنجاق‌شده"
 
+#. The folder with all files of a person
 #: apps/launcher/src/draw.rs
 msgid "Home"
 msgstr "خانه"
@@ -163,3 +173,9 @@ msgstr "برنامهٔ سنجاق‌شده‌ای نیست"
 #: apps/launcher/src/taskbar.rs
 msgid "Minimize"
 msgstr "کمینه کردن"
+
+#~ msgid "Graphics"
+#~ msgstr "گرافیک"
+
+#~ msgid "Pinned"
+#~ msgstr "سنجاق‌شده"

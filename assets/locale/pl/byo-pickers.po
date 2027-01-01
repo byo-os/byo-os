@@ -55,14 +55,17 @@ msgstr "Numer"
 msgid "Signature"
 msgstr "Podpis"
 
+#. A tool that makes a part of a picture unreadable
 #: services/pickers/src/annotate.rs
 msgid "Blur"
 msgstr "Rozmycie"
 
+#. A tool that hides a part of a picture under large squares
 #: services/pickers/src/annotate.rs
 msgid "Pixelate"
 msgstr "Pikselizacja"
 
+#. The verb: a tool that covers a part of a picture with black
 #: services/pickers/src/annotate.rs
 msgid "Black Out"
 msgstr "Zaczernienie"
@@ -106,6 +109,7 @@ msgstr "Animowane obrazy można zachowywać tylko jako kopię"
 msgid "The file can’t be saved: {error}"
 msgstr "Nie można zachować pliku: {error}"
 
+#. The activity, not a picture: a group of tools
 #: services/pickers/src/annotate.rs
 msgid "Drawing"
 msgstr "Rysowanie"
@@ -114,6 +118,7 @@ msgstr "Rysowanie"
 msgid "Shapes"
 msgstr "Kształty"
 
+#. Tools that hide parts of a picture or document, such as with a black bar
 #: services/pickers/src/annotate.rs
 msgid "Redaction"
 msgstr "Zamazywanie"
@@ -142,6 +147,7 @@ msgstr "Żaden plik nie jest otwarty"
 msgid "The path has to be absolute"
 msgstr "Ścieżka musi być bezwzględna"
 
+#. A circle with all colors to choose from
 #: services/pickers/src/chooser.rs
 msgid "Wheel"
 msgstr "Koło"
@@ -274,6 +280,7 @@ msgstr "Pokaż kolory…"
 msgid "Fire engine"
 msgstr "Wóz strażacki"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Paprika"
 msgstr "Papryka"
@@ -286,6 +293,7 @@ msgstr "Ognisko"
 msgid "Apricot jam"
 msgstr "Dżem morelowy"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Marigold"
 msgstr "Nagietek"
@@ -314,6 +322,7 @@ msgstr "Kort tenisowy"
 msgid "Rose hip"
 msgstr "Dzika róża"
 
+#. The name of a color, a strong pink like the berry
 #: services/pickers/src/crayons.rs
 msgid "Raspberry"
 msgstr "Malina"
@@ -362,6 +371,7 @@ msgstr "Żywopłot z fuksji"
 msgid "Bubble gum"
 msgstr "Guma balonowa"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Orchid"
 msgstr "Orchidea"
@@ -414,6 +424,7 @@ msgstr "Basen"
 msgid "Clear sky"
 msgstr "Czyste niebo"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Glacier"
 msgstr "Lodowiec"
@@ -426,6 +437,7 @@ msgstr "Mgła w porcie"
 msgid "Lagoon"
 msgstr "Laguna"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Peacock"
 msgstr "Paw"
@@ -454,6 +466,7 @@ msgstr "Ziarno kawy"
 msgid "Biscuit"
 msgstr "Herbatnik"
 
+#. The name of a color, light yellow like sand
 #: services/pickers/src/crayons.rs
 msgid "Sandcastle"
 msgstr "Zamek z piasku"
@@ -494,6 +507,7 @@ msgstr "Chmura deszczowa"
 msgid "Tin can"
 msgstr "Blaszana puszka"
 
+#. The name of a color, as of a crayon
 #: services/pickers/src/crayons.rs
 msgid "Pebble"
 msgstr "Kamyk"
@@ -596,6 +610,9 @@ msgid "All files"
 msgstr "Wszystkie pliki"
 
 #: services/pickers/src/palettes.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "colors"
 msgid "Basic"
 msgstr "Podstawowy"
 
@@ -603,6 +620,12 @@ msgstr "Podstawowy"
 msgid "Pastel"
 msgstr "Pastel"
 
+#: services/pickers/src/palettes.rs
+msgctxt "colors"
+msgid "Dark"
+msgstr ""
+
+#. Colors that were used lately
 #: services/pickers/src/palettes.rs
 msgid "Saved"
 msgstr "Zachowane"
@@ -698,6 +721,7 @@ msgstr "Nie znaleziono drukarek"
 msgid "Preset"
 msgstr "Ustawienie wstępne"
 
+#. How many copies to print
 #: services/pickers/src/print.rs
 msgid "Copies"
 msgstr "Kopie"
@@ -719,6 +743,7 @@ msgstr "Strona {number, number}"
 msgid "Range"
 msgstr "Zakres"
 
+#. Whether to print on one or both sides of the paper
 #: services/pickers/src/print.rs
 msgid "Sides"
 msgstr "Druk"
@@ -743,10 +768,12 @@ msgstr "Papier"
 msgid "Orientation"
 msgstr "Orientacja"
 
+#. The paper is higher than wide
 #: services/pickers/src/print.rs
 msgid "Portrait"
 msgstr "Pionowo"
 
+#. The paper is wider than high
 #: services/pickers/src/print.rs
 msgid "Landscape"
 msgstr "Poziomo"
@@ -762,6 +789,7 @@ msgstr[0] "{count} strona"
 msgstr[1] "{count} strony"
 msgstr[2] "{count} stron"
 
+#. How large the page is printed, in percent
 #: services/pickers/src/print.rs
 msgid "Scale"
 msgstr "Skala"
@@ -842,10 +870,12 @@ msgstr "US Letter"
 msgid "US Legal"
 msgstr "US Legal"
 
+#. A size of paper (11 × 17 inches)
 #: services/pickers/src/sheets.rs
 msgid "Tabloid"
 msgstr "Tabloid"
 
+#. A paper size
 #: services/pickers/src/sheets.rs
 msgid "Executive"
 msgstr "Executive"
@@ -916,6 +946,9 @@ msgstr "Czarny"
 #: services/pickers/src/tone.rs
 msgid "Opacity"
 msgstr "Krycie"
+
+#~ msgid "Basic"
+#~ msgstr "Podstawowy"
 
 #~ msgid "Number"
 #~ msgstr "Liczba"

@@ -16,6 +16,7 @@ msgstr "외장 디스크"
 msgid "Disk"
 msgstr "디스크"
 
+#. Why a disk can’t be chosen
 #: apps/installer/src/disks.rs
 msgid "In use"
 msgstr "사용 중"

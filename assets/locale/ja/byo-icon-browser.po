@@ -30,6 +30,7 @@ msgstr "矢印"
 msgid "Communication"
 msgstr "コミュニケーション"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "編集"
@@ -69,6 +70,13 @@ msgstr "人"
 msgid "Text"
 msgstr "テキスト"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "交通"
@@ -93,6 +101,7 @@ msgstr "単色"
 msgid "Interface Elements"
 msgstr "インターフェイス要素"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "顔"
@@ -201,7 +210,11 @@ msgstr "アイコンが選択されていません"
 msgid "Common sizes"
 msgstr "一般的なサイズ"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "使用率"
 
@@ -214,6 +227,9 @@ msgid "Equivalent icons"
 msgstr "同等のアイコン"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "書き出す"
 
@@ -338,6 +354,12 @@ msgstr "画像を作成できませんでした"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "アイコンサービスから画像を受け取れませんでした。"
+
+#~ msgid "Usage"
+#~ msgstr "使用率"
+
+#~ msgid "Export"
+#~ msgstr "書き出す"
 
 #~ msgid "Health"
 #~ msgstr "状態"

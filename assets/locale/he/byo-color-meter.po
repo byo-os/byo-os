@@ -72,6 +72,7 @@ msgstr "מד צבעים"
 msgid "Area around the pointer"
 msgstr "האזור שמסביב למצביע"
 
+#. The button that keeps the color that is shown, while the pointer moves on
 #: apps/color-meter/src/draw.rs
 msgid "Hold"
 msgstr "שמירה"
@@ -85,6 +86,9 @@ msgid "{side} × {side} pixels"
 msgstr "{side} × {side} פיקסלים"
 
 #: apps/color-meter/src/draw.rs
+#, fuzzy
+#| msgid "Aperture"
+msgctxt "size"
 msgid "Aperture"
 msgstr "אזור דגימה"
 
@@ -113,10 +117,12 @@ msgstr "העתקת הצבע"
 msgid "Hold two colors to compare their contrast"
 msgstr "שמרו שני צבעים כדי להשוות את הניגודיות ביניהם"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Text"
 msgstr "טקסט"
 
+#. The color behind a text
 #: apps/color-meter/src/draw.rs
 msgid "Background"
 msgstr "רקע"
@@ -164,3 +170,6 @@ msgstr "לטקסט גדול בלבד"
 #: apps/color-meter/src/notation.rs
 msgid "Too low for text"
 msgstr "נמוך מדי לטקסט"
+
+#~ msgid "Aperture"
+#~ msgstr "אזור דגימה"

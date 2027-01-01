@@ -278,6 +278,14 @@ pub fn within<T>(language: &str, f: impl FnOnce() -> T) -> T {
     result
 }
 
+/// What is between the context and the text in a constant from [`tr_later!`](crate::tr_later), as in the files of gettext
+const CONTEXT: char = '\u{4}';
+
+/// The English text that was marked with [`tr_later!`](crate::tr_later), without its context
+pub fn source(text: &str) -> &str {
+    text.split_once(CONTEXT).map_or(text, |(_, text)| text)
+}
+
 /// What a message is filled with, by name
 pub type Arguments<'a> = &'a [(&'a str, &'a dyn Display)];
 
@@ -286,9 +294,12 @@ pub type Arguments<'a> = &'a [(&'a str, &'a dyn Display)];
 pub struct Domain(pub &'static str);
 
 impl Domain {
-    /// A text that was marked with [`tr_later!`](crate::tr_later)
+    /// A text that was marked with [`tr_later!`](crate::tr_later), with its context if it has one
     pub fn of(self, text: &str) -> &str {
-        self.plain(None, text)
+        match text.split_once(CONTEXT) {
+            Some((context, text)) => self.plain(Some(context), text),
+            None => self.plain(None, text),
+        }
     }
 
     /// A text without arguments
@@ -426,15 +437,20 @@ macro_rules! trn {
     };
 }
 
-/// A text that is translated later, with [`tr_now!`]. It stays as it is, and can be in a constant.
+/// A text that is translated later, with [`tr_now!`]. It stays as it is, and can be in a constant. With a context, such as
+/// `tr_later!("noun", "Archive")`, it may only be used with [`tr_now!`], as the context is in there as well.
 #[macro_export]
 macro_rules! tr_later {
     ($text:literal) => {
         $text
     };
+    ($context:literal, $text:literal) => {
+        concat!($context, "\u{4}", $text)
+    };
 }
 
-/// The same as [`trc!`] for later, such as for the titles of menus: `trc_later!("menu", "Format")`
+/// A text whose context is known to whoever shows it, such as the titles of menus: `trc_later!("menu", "Format")`. The
+/// constant is only the text. If nobody else knows the context, [`tr_later!`] can have one.
 #[macro_export]
 macro_rules! trc_later {
     ($context:literal, $text:literal) => {
@@ -487,8 +503,9 @@ mod tests {
         let of = |n: usize| trn!("{count} note in {name}", "{count} notes in {name}", n, name);
         assert_eq!(of(1), "1 note in a.txt");
         assert_eq!(of(1200), "1,200 notes in a.txt");
-        const WORDS: [&str; 1] = [tr_later!("Later")];
+        const WORDS: [&str; 2] = [tr_later!("Later"), tr_later!("noun", "Archive")];
         assert_eq!(tr_now!(WORDS[0]), "Later");
+        assert_eq!(tr_now!(WORDS[1]), "Archive");
         assert_eq!(trc!("verb", "Open"), "Open");
     }
 
@@ -514,13 +531,16 @@ mod tests {
         std::fs::create_dir(&path).unwrap();
         let common = "msgid \"Cancel\"\nmsgstr \"Abbrechen\"\n";
         std::fs::write(path.join("common.po"), common).unwrap();
-        let own = "msgid \"Hi {name}\"\nmsgstr \"Hallo {name}\"\n\nmsgid \"Bad\"\nmsgstr \"{\"\n";
+        let own = "msgid \"Hi {name}\"\nmsgstr \"Hallo {name}\"\n\nmsgid \"Bad\"\nmsgstr \"{\"\n\n\
+                   msgctxt \"noun\"\nmsgid \"Archive\"\nmsgstr \"Archiv\"\n\nmsgid \"Archive\"\nmsgstr \"Archivieren\"\n";
         std::fs::write(path.join("byo-kit.po"), own).unwrap();
         let wanted = ["xx".to_owned(), "de-AT".to_owned()];
         HERE.set(Some(Arc::new(Language::choose(&wanted, &folder))));
         assert_eq!(tr!("Cancel"), "Abbrechen");
         assert_eq!(tr!("Hi {name}", name = "Ana"), "Hallo Ana");
         assert_eq!(tr!("Bad"), "Bad");
+        assert_eq!(tr!("Archive"), "Archivieren");
+        assert_eq!(tr_now!(tr_later!("noun", "Archive")), "Archiv");
         assert_eq!(tr!("Unknown"), "Unknown");
         assert_eq!(code(), "de-AT");
         HERE.set(None);

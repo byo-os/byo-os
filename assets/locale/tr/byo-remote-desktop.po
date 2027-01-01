@@ -75,6 +75,7 @@ msgstr "Oturumu Sonlandır…"
 msgid "Match Window Size"
 msgstr "Pencere Boyutuna Uydur"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "Yalnızca Görüntüle"
@@ -289,10 +290,12 @@ msgstr "Başka bir bilgisayar bu ekranı istediğinde"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "Yalnızca bu bilgisayarda SSH üzerinden oturum açabilen kişiler istek gönderebilir"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "Sor"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "Reddet"

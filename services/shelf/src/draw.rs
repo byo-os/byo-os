@@ -152,6 +152,7 @@ pub fn all(shelf: &Shelf, parts: &mut All, page: &mut Page) {
 
 fn head(shelf: &Shelf) -> Vec<Part> {
     let title = Part::new("text", "title", |id, page| {
+        // Translators: A small panel that holds files while they are dragged from one place to another
         page.text(id, tr!("Shelf"), "text-xs font-medium text-fg-muted");
     });
     let mut parts = vec![title];

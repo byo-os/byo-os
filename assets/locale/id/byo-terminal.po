@@ -158,10 +158,12 @@ msgstr "Jendela baru dibuka di"
 msgid "Home folder"
 msgstr "Folder rumah"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Shell"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "Berlaku untuk tab baru"

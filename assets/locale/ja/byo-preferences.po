@@ -179,18 +179,23 @@ msgstr "配色"
 msgid "Customize…"
 msgstr "カスタマイズ…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "非アクティブ"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "アクティブ"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "選択済み"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -371,6 +376,7 @@ msgstr "極小"
 msgid "Extra large"
 msgstr "特大"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "特大"
@@ -446,6 +452,7 @@ msgstr "シルバー"
 msgid "Teal"
 msgstr "ティール"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "ネイビー"
@@ -510,6 +517,7 @@ msgstr "ダークモードの画像"
 msgid "Use Same Image"
 msgstr "同じ画像を使用"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "拡大/縮小"
@@ -627,10 +635,12 @@ msgstr "テキストとコントロールがくっきり表示されます。縮
 msgid "Fractional scaling"
 msgstr "小数の拡大率"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "くっきり"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "均一"
@@ -655,6 +665,7 @@ msgstr "ソフトウェア（合成なし）"
 msgid "Software, Simplified"
 msgstr "ソフトウェア（簡易）"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -677,10 +688,12 @@ msgstr "グレー4階調"
 msgid "Black and White"
 msgstr "白黒"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "標準"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -780,6 +793,7 @@ msgstr "アプリのメニュー"
 msgid "Top of screen"
 msgstr "画面の上部"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -787,9 +801,9 @@ msgstr "ウィンドウ内"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "フローティング"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -993,12 +1007,13 @@ msgstr "音量"
 msgid "Unmute"
 msgstr "ミュートを解除"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "出力"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "入力"
 
@@ -1062,7 +1077,7 @@ msgid "Low Power"
 msgstr "低電力"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "バランス"
 
@@ -1158,6 +1173,7 @@ msgstr "1行の入力欄は挿入モードで始まります"
 msgid "Text editing"
 msgstr "テキスト編集"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "標準"
@@ -1185,6 +1201,7 @@ msgstr "スクロール時"
 msgid "Overscroll"
 msgstr "端を越えたスクロール"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "バウンス"
@@ -1228,6 +1245,7 @@ msgstr "ウィンドウのアニメーション"
 msgid "Fade and zoom"
 msgstr "フェードとズーム"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "フェード"
@@ -1399,6 +1417,7 @@ msgstr "byo-settingsが動作していないため、設定を利用できませ
 msgid "Nudge Flat"
 msgstr "Nudge Flat"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "オリジナル"
@@ -1411,6 +1430,7 @@ msgstr "角丸"
 msgid "Squircle"
 msgstr "スクワークル"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "円"
@@ -1444,6 +1464,7 @@ msgstr "Dockの位置"
 msgid "App menu style"
 msgstr "アプリのメニューのスタイル"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "タイトル"
@@ -1480,6 +1501,7 @@ msgstr "テーマの壁紙"
 msgid "Same for all"
 msgstr "すべて同じ"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "別々"
@@ -1543,6 +1565,7 @@ msgstr "デスクトップとDock"
 msgid "Menus"
 msgstr "メニュー"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1603,6 +1626,7 @@ msgstr "受信"
 msgid "Photos"
 msgstr "写真"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "ホーム"
@@ -1651,6 +1675,7 @@ msgstr "トマト"
 msgid "Not Next to It"
 msgstr "隣に置かない"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "上"
@@ -1663,6 +1688,7 @@ msgstr "下"
 msgid "Not on the same network"
 msgstr "同じネットワークにありません"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "ロック中"
@@ -1755,11 +1781,13 @@ msgstr "このコンピューターではVPNファイルを読み込めません
 msgid "Couldn’t import the file"
 msgstr "ファイルを読み込めませんでした"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "アーカイブを開くとき"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "展開"
@@ -1767,6 +1795,13 @@ msgstr "展開"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "内容を表示"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1791,6 +1826,7 @@ msgstr "オンラインのときだけ"
 msgid "Pause indexing"
 msgstr "索引の作成を一時停止"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1834,6 +1870,7 @@ msgstr "画面の隅に数秒間表示されます。押して開くか、ほか
 msgid "Include window shadows"
 msgstr "ウィンドウの影を含める"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "収録"
@@ -1890,6 +1927,7 @@ msgid "After {count} minute"
 msgid_plural "After {count} minutes"
 msgstr[0] "{count}分後"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "ロック画面"
@@ -1971,6 +2009,7 @@ msgstr "固定した項目は数に含まれません"
 msgid "Maximum number"
 msgstr "最大数"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "保存期間"
@@ -1991,6 +2030,7 @@ msgstr "30日"
 msgid "1 year"
 msgstr "1年"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "無期限"
@@ -2115,6 +2155,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "パネル タスクバー ドック"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2161,6 +2202,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "画面 モニター 解像度 配置 スクリーン"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "電源"
 
@@ -2232,10 +2276,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "システム コンピューター"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "情報"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2352,10 +2398,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "サンドボックス 制限 ファイル ネットワーク アクセス アプリ"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "画面をロック"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2857,16 +2905,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "大文字 文頭 画面キーボード shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "ピリオドの簡易入力"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "ピリオド 句点 ダブルタップ スペース 2回 画面キーボード"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2925,6 +2976,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "予測 文 単語 ai 言語モデル 画面キーボード"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2954,11 +3006,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab ターミナル コード 修飾キー"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "キーのクリック音"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3534,6 +3588,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "共有 印刷 プリント ほかのデバイス"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3554,6 +3609,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "停止 索引 インデックス バッテリー"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3917,6 +3973,7 @@ msgstr "下部のタブ"
 msgid "Separate page"
 msgstr "別のページ"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3956,10 +4013,15 @@ msgstr "ディスプレイとスリープ"
 msgid "Sleep when plugged in"
 msgstr "電源接続時のスリープ"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "スリープ"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "ランダム"
@@ -3972,6 +4034,7 @@ msgstr "毎回変わります。"
 msgid "Start Now"
 msgstr "今すぐ開始"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "メッセージ"
@@ -3980,7 +4043,11 @@ msgstr "メッセージ"
 msgid "Choose Folder…"
 msgstr "フォルダーを選択…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "開始"
 
@@ -4025,10 +4092,12 @@ msgstr "新しい単語を学習"
 msgid "Words stay on this device"
 msgstr "単語はこのデバイスに保管されます"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "スペースバーを2回押すとピリオドを入力します"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "組版用の引用符とダッシュを使います"
@@ -4062,9 +4131,15 @@ msgstr "左手"
 msgid "Right Hand"
 msgstr "右手"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "分割"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "フローティング"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4126,6 +4201,7 @@ msgstr "アドレスとパスワード用に常に含まれます"
 msgid "Add keyboard"
 msgstr "キーボードを追加"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "予測入力"
@@ -4153,6 +4229,12 @@ msgstr "スマートフォンのほか、テキスト入力欄を選択したと
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "テキストを入力する場所がなくても、画面に表示したままにします"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4182,6 +4264,7 @@ msgstr "約40言語のよく使われる単語をダウンロードします"
 msgid "Word lists"
 msgstr "単語リスト"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "入手…"
@@ -4203,12 +4286,12 @@ msgstr "学習した語"
 msgid "Removed suggestions"
 msgstr "取り除いた候補"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "復元"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "キー"
@@ -4258,6 +4341,7 @@ msgstr "ナビゲーションキーとテンキー"
 msgid "Additional keys"
 msgstr "追加のキー"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "フィードバック"
@@ -4265,6 +4349,12 @@ msgstr "フィードバック"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "マウスやタッチスクリーンで使うコンピューターのキーボード"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4312,6 +4402,7 @@ msgstr "ワークスペース"
 msgid "Shared ones switch on all displays at once"
 msgstr "共有の場合、すべてのディスプレイが同時に切り替わります"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "個別"
@@ -4329,6 +4420,7 @@ msgstr "各ディスプレイに番号と名前を表示します"
 msgid "Display numbers"
 msgstr "ディスプレイの番号"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "識別"
@@ -4357,10 +4449,12 @@ msgstr "用途"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "スマートフォンでは、ホーム画面が表示され、アプリは画面いっぱいに表示されます。ほかのディスプレイとは並べられません。"
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "縦"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "横向き"
@@ -4398,10 +4492,18 @@ msgstr[0] "新しい解像度を維持しない場合、{count}秒後に以前�
 msgid "Keep This Resolution?"
 msgstr "この解像度を維持しますか？"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "維持"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4415,10 +4517,12 @@ msgstr "WEP（安全ではありません）"
 msgid "WPA Enterprise"
 msgstr "WPAエンタープライズ"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "弱い"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "普通"
@@ -4427,6 +4531,7 @@ msgstr "普通"
 msgid "Good"
 msgstr "良好"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "非常に良好"
@@ -4491,6 +4596,7 @@ msgstr "変更を適用できませんでした"
 msgid "Automatic (DHCP)"
 msgstr "自動（DHCP）"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "手動"
@@ -4603,6 +4709,7 @@ msgstr "従量制ネットワーク"
 msgid "Connection"
 msgstr "接続"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "信号"
@@ -4612,6 +4719,7 @@ msgstr "信号"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel}（{band} GHz）"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "チャンネル"
@@ -4636,6 +4744,7 @@ msgstr "IPv6アドレス"
 msgid "Hardware address"
 msgstr "ハードウェアアドレス"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "インターフェイス"
@@ -4653,6 +4762,9 @@ msgid "Unpair…"
 msgstr "ペアリングを解除…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "参加"
 
@@ -4705,10 +4817,12 @@ msgstr "もう一度使うには、ペアリングし直す必要があります
 msgid "Its settings will be deleted."
 msgstr "設定は削除されます。"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "設定を削除"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "このネットワークにもう一度接続するには、パスワードが必要です。"
@@ -4721,6 +4835,7 @@ msgstr "ヘッドセット"
 msgid "Headphones"
 msgstr "ヘッドフォン"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "スピーカー"
@@ -4733,7 +4848,11 @@ msgstr "マウス"
 msgid "Game controller"
 msgstr "ゲームコントローラー"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "タブレット"
 
@@ -4765,6 +4884,7 @@ msgstr "Controlキーを2回押す"
 msgid "Press Alt Twice"
 msgstr "Altキーを2回押す"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "リアルタイム"
@@ -4773,10 +4893,17 @@ msgstr "リアルタイム"
 msgid "Online Service"
 msgstr "オンラインサービス"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "高速"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "バランス"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "高精度"
@@ -4793,6 +4920,7 @@ msgstr "話した内容はこのコンピューター上でテキストに変換
 msgid "Use the microphone for dictation"
 msgstr "音声入力にマイクを使用"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "ショートカット"
@@ -4820,6 +4948,9 @@ msgstr "十分に高速なコンピューターでは話している間に、そ
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "モデル"
 
@@ -4849,7 +4980,11 @@ msgstr "声"
 msgid "Not Installed"
 msgstr "未インストール"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "サンプル"
 
@@ -4881,6 +5016,7 @@ msgstr "言語を追加"
 msgid "Date and time"
 msgstr "日付と時刻"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "設定…"
@@ -4966,6 +5102,7 @@ msgstr "華氏"
 msgid "Temperature"
 msgstr "温度"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "メートル法"
@@ -4990,6 +5127,7 @@ msgstr "プリンターが見つかりません"
 msgid "Printing"
 msgstr "印刷中"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "準備完了"
@@ -5038,10 +5176,16 @@ msgstr "システム設定を開く"
 msgid "VPN files"
 msgstr "VPNファイル"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "モダン"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5054,6 +5198,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "ワークステーション"
@@ -5075,9 +5220,22 @@ msgstr "設定をテーマに合わせる…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "スペースが足りない場合、上にあるアイコンから非表示になります"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "順序"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5324,6 +5482,7 @@ msgstr "ハイダイナミックレンジ"
 msgid "Dock Hiding"
 msgstr "Dockの自動非表示"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "しまうときの動作"
@@ -5396,6 +5555,7 @@ msgstr "計測単位"
 msgid "First Day of the Week"
 msgstr "週の最初の曜日"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "タブ"
@@ -5524,6 +5684,7 @@ msgstr "テキスト編集"
 msgid "Keyboard Navigation"
 msgstr "キーボードナビゲーション"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5665,6 +5826,7 @@ msgstr "Shiftキーでの切り替え"
 msgid "Chinese Punctuation"
 msgstr "中国語の句読点"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "学習"
@@ -5674,6 +5836,7 @@ msgstr "学習"
 msgid "Provider"
 msgstr "プロバイダー"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5687,10 +5850,12 @@ msgstr "PIN"
 msgid "4 to 16 digits"
 msgstr "4〜16桁の数字"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "パターン"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PINほど安全ではありません"
@@ -5763,6 +5928,7 @@ msgstr "オンラインの提供元にはIPアドレスがわかります"
 msgid "Source"
 msgstr "入手元"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "トピック"
@@ -5951,6 +6117,27 @@ msgstr "テキストは作文ツールを選択したときだけ送信されま
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "テキストの送信を許可済み"
+
+#~ msgid "Power"
+#~ msgstr "電源"
+
+#~ msgid "Sleep"
+#~ msgstr "スリープ"
+
+#~ msgid "Start"
+#~ msgstr "開始"
+
+#~ msgid "Join"
+#~ msgstr "参加"
+
+#~ msgid "Tablet"
+#~ msgstr "タブレット"
+
+#~ msgid "Model"
+#~ msgstr "モデル"
+
+#~ msgid "Sample"
+#~ msgstr "サンプル"
 
 #~ msgid "Image"
 #~ msgstr "画像"

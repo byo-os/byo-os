@@ -31,10 +31,12 @@ msgstr "לאפשר לתוכנית לא ידועה להתחבר אל {to}?"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "לאפשר ל-״{name}״ להתחבר אל {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "פעם אחת"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "עד ההפעלה מחדש"

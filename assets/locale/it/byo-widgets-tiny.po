@@ -52,6 +52,7 @@ msgstr[1] "Luna piena tra {count} giorni"
 msgid "No Photos"
 msgstr "Nessuna foto"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "Timer"

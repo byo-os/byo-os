@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "片段"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "裁剪"
@@ -89,6 +90,7 @@ msgstr "播放"
 msgid "Play or Pause"
 msgstr "播放或暂停"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "快退"
@@ -125,13 +127,18 @@ msgstr "前往结尾"
 msgid "Show Details"
 msgstr "显示详细信息"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "可用"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "原始"
+msgstr "原始比例"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "仅音频"
 msgid "The picture is black here."
 msgstr "此处画面为黑色。"
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "查找…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "淡出"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "正常"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "格式"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "原始"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "分辨率"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "原始"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "帧率"
 msgid "Codec"
 msgstr "编解码器"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "目标"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "质量"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "文件大小"
@@ -679,6 +707,15 @@ msgstr "ffmpeg 报告：{error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg 失败，且未提供错误信息。"
+
+#~ msgid "Free"
+#~ msgstr "可用"
+
+#~ msgid "Original"
+#~ msgstr "原始"
+
+#~ msgid "Normal"
+#~ msgstr "正常"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

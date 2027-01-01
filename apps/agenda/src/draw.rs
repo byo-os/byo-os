@@ -268,17 +268,22 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         Mode::Month => "month",
     };
     let modes = Part::new("button-group", "modes", |id, page| {
-        page.put_with("button-group", id, &[val("label", tr!("View"))], |page| {
-            for (name, label) in [
-                ("day", tr!("Day")),
-                ("week", tr!("Week")),
-                ("month", tr!("Month")),
-            ] {
-                let mut props = vec![val("label", label)];
-                props.extend((name == mode).then(|| flag("selected")));
-                page.put("button", &format!("do-{name}"), &props);
-            }
-        });
+        page.put_with(
+            "button-group",
+            id,
+            &[val("label", trc!("noun", "View"))],
+            |page| {
+                for (name, label) in [
+                    ("day", tr!("Day")),
+                    ("week", tr!("Week")),
+                    ("month", tr!("Month")),
+                ] {
+                    let mut props = vec![val("label", label)];
+                    props.extend((name == mode).then(|| flag("selected")));
+                    page.put("button", &format!("do-{name}"), &props);
+                }
+            },
+        );
     });
     let find = Part::new("toolbar-item", "search", |id, page| {
         let props = [
@@ -586,6 +591,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page.put("switch", "in-whole", &props);
             });
             let time = |time: jiff::civil::DateTime| time.strftime("%H:%M").to_string();
+            // Translators: A label for the date and time when the event begins
             row(page, "from", tr!("Starts"), &|page| {
                 field(
                     page,
@@ -598,6 +604,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                     field(page, "from-time", &time(event.start), "", &short);
                 }
             });
+            // Translators: Label of the time when an event ends
             row(page, "to", tr!("Ends"), &|page| {
                 let last = if event.is_all_day {
                     event.last()
@@ -610,7 +617,8 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 }
             });
             let (every, end) = words::split_rule(&details.repeat, event.start.date());
-            row(page, "repeat", tr!("Repeat"), &|page| {
+            // Translators: A label for how often the event repeats
+            row(page, "repeat", trc!("noun", "Repeat"), &|page| {
                 let mut options: Vec<_> =
                     words::RULES.iter().map(|r| (r.0, tr_now!(r.1))).collect();
                 if !options.iter().any(|o| o.0 == every) {
@@ -630,6 +638,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 );
             });
             if !every.is_empty() {
+                // Translators: A label for the date on which an event stops repeating
                 row(page, "until", tr!("Until"), &|page| {
                     field(
                         page,
@@ -653,6 +662,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                     &event.calendar,
                 );
             });
+            // Translators: When to be reminded of an event
             row(page, "remind", tr!("Alert"), &|page| {
                 let mut options: Vec<(String, String)> = match event.is_all_day {
                     // At 9 on the day itself, the day before, and a week before
@@ -688,6 +698,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page,
                 "url",
                 &details.url,
+                // Translators: A web address. The noun
                 tr!("Link"),
                 &[val("class", "w-full shrink-0"), val("spelling", "off")],
             );

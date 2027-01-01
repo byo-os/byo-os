@@ -32,7 +32,9 @@ impl Banner {
             self.mount.size.map(formats::bytes),
             self.mount
                 .free
+                // Translators: Free space on a disk, such as “20 GB free”
                 .map(|f| tr!("{size} free", size = formats::bytes(f))),
+            // Translators: About the disk or folder that is shown
             (self.changes == Some(false)).then(|| tr!("read-only").to_owned()),
         ];
         let facts: Vec<String> = facts.into_iter().flatten().collect();

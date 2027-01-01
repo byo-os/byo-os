@@ -76,13 +76,23 @@ msgstr "زمان‌سنج"
 msgid "Camera"
 msgstr "دوربین"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "فلاش"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "زمان‌سنج"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "برای گرفتن عکس و ویدیو، دوربینی وصل کنی�
 msgid "No Camera Found"
 msgstr "دوربینی یافت نشد"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "ضبط"
@@ -124,6 +135,7 @@ msgstr "لغو زمان‌سنج"
 msgid "Stop Recording"
 msgstr "توقف ضبط"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "ضبط ویدیو"
@@ -212,3 +224,6 @@ msgstr "صدا دیگر ضبط نمی‌شود. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "ویدیو بدون صدا ضبط می‌شود. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "زمان‌سنج"

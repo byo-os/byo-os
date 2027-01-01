@@ -83,6 +83,7 @@ pub static MENUS: [(&str, &[Item]); 4] = [
 const TABS: [(Tab, &str, &str); 4] = [
     (Tab::General, "general", tr_later!("General")),
     (Tab::Files, "files", tr_later!("Files")),
+    // Translators: Computers of others that share the same torrent
     (Tab::Peers, "peers", tr_later!("Peers")),
     (Tab::Trackers, "trackers", tr_later!("Trackers")),
 ];
@@ -527,9 +528,14 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
     let limit = |text: &str| cut(&shown(text), 500);
     let mut facts = vec![
         ("size", tr!("Size"), formats::bytes(torrent.size)),
-        ("got", tr!("Downloaded"), formats::bytes(torrent.downloaded)),
+        (
+            "got",
+            trc!("bytes", "Downloaded"),
+            formats::bytes(torrent.downloaded),
+        ),
         (
             "sent",
+            // Translators: A label before how much was sent to others
             tr!("Uploaded"),
             tr!(
                 "{size}, ratio {ratio}",
@@ -548,6 +554,7 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
         ),
         (
             "people",
+            // Translators: Computers of others that share the same torrent
             tr!("Peers"),
             tr!(
                 "{connected} connected, {sending} sending, {receiving} receiving",
@@ -567,6 +574,7 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
     }
     if details.is_private {
         let note = tr!("Yes, peers are only found through its trackers");
+        // Translators: Whether others are only found through the trackers of a torrent: “Private: Yes”
         facts.push(("private", tr!("Private"), note.to_owned()));
     }
     if !details.comment.trim().is_empty() {

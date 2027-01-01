@@ -14,6 +14,7 @@ msgstr "Thiết bị không xác định"
 msgid "Make sure that the device shows the code {code}."
 msgstr "Hãy chắc chắn rằng thiết bị hiển thị mã {code}."
 
+#. The verb: connects a Bluetooth device for the first time
 #: services/hardware/src/bluetooth.rs
 msgid "Pair"
 msgstr "Ghép đôi"

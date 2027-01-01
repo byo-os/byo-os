@@ -6,14 +6,15 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "自由比例"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "原始檔案"
+msgstr "原始比例"
 
 #: apps/photos/src/crop.rs
 msgid "Square"
@@ -153,6 +154,7 @@ msgstr "相簿"
 msgid "Video"
 msgstr "影片"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "已匯入"
@@ -174,9 +176,9 @@ msgid "Lens"
 msgstr "鏡頭"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "曝光"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -199,6 +201,7 @@ msgstr "位置"
 msgid "Folders"
 msgstr "資料夾"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "調整"
@@ -215,6 +218,7 @@ msgstr "裁切"
 msgid "Tools"
 msgstr "工具"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "增強"
@@ -231,6 +235,7 @@ msgstr "拉直"
 msgid "Aspect ratio"
 msgstr "長寬比"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "翻轉"
@@ -303,6 +308,11 @@ msgstr "未命名相簿"
 msgid "Untitled Album {n}"
 msgstr "未命名相簿 {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "曝光"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "對比度"
@@ -311,6 +321,7 @@ msgstr "對比度"
 msgid "Highlights"
 msgstr "亮部"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "陰影"
@@ -323,26 +334,39 @@ msgstr "飽和度"
 msgid "Warmth"
 msgstr "暖色調"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "色調"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "原始檔案"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "鮮豔"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "暖色"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "冷色"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "褪色"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "戲劇"
@@ -351,6 +375,7 @@ msgstr "戲劇"
 msgid "Mono"
 msgstr "黑白"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "黑色電影"
@@ -359,11 +384,15 @@ msgstr "黑色電影"
 msgid "Sepia"
 msgstr "懷舊"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "圖書館"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "已編輯"
 
@@ -584,3 +613,9 @@ msgstr "1/{part} 秒"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} 秒"
+
+#~ msgid "Fade"
+#~ msgstr "褪色"
+
+#~ msgid "Edited"
+#~ msgstr "已編輯"

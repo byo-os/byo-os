@@ -48,6 +48,7 @@ msgstr "历史记录"
 msgid "Show Files"
 msgstr "显示文件"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "更早"
@@ -131,6 +132,7 @@ msgstr "查看文件以前的样子，并将其恢复。"
 msgid "Earlier versions"
 msgstr "较早的版本"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "尚无"
@@ -259,6 +261,7 @@ msgstr "磁盘"
 msgid "{free} of {total} available"
 msgstr "{free} 可用，共 {total}"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -465,6 +468,7 @@ msgstr "二维码"
 msgid "Backup Key"
 msgstr "备份密钥"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "提供给"
@@ -481,6 +485,13 @@ msgstr "这台电脑"
 msgid "{name} ({size} available)"
 msgstr "{name}（{size} 可用）"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "提供"
@@ -670,6 +681,7 @@ msgstr "更改“{name}”的大小"
 msgid "Size in GB"
 msgstr "大小（GB）"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "更改"
@@ -771,6 +783,7 @@ msgstr "使用可能产生费用的网络"
 msgid "Upload speed"
 msgstr "上传速度"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "不限制"

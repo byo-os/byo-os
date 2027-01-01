@@ -37,6 +37,14 @@ msgstr "이 작업을 할 수 있는 앱이 설치되어 있지 않습니다."
 msgid "The app couldn’t be opened: {error}"
 msgstr "앱을 열 수 없습니다: {error}"
 
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+#, fuzzy
+#| msgid "Shared"
+msgctxt "noun"
+msgid "Share"
+msgstr "공유됨"
+
 #: services/share/src/give.rs
 msgid "Save {count} File"
 msgid_plural "Save {count} Files"
@@ -109,6 +117,7 @@ msgstr "연락처…"
 msgid "All Apps…"
 msgstr "모든 앱…"
 
+#. A heading above apps that can open the file
 #: services/share/src/sheet.rs
 msgid "Open with"
 msgstr "다음으로 열기"

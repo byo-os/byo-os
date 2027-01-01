@@ -5,7 +5,7 @@ use byo_kit::letters::Sections;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 use super::board::At;
 use super::{Entry, Line, Style};
@@ -273,7 +273,8 @@ pub fn full_screen(launcher: &Launcher, mut props: Vec<Prop>, page: &mut Page) {
                         field(page);
                         views(page);
                     });
-                    let options = format!("pinned={}\nall={}", tr!("Pinned"), tr!("All Apps"));
+                    let options =
+                        format!("pinned={}\nall={}", trc!("apps", "Pinned"), tr!("All Apps"));
                     let props = [
                         val("options", options),
                         val("value", "pinned"),

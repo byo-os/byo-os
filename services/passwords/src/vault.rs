@@ -338,6 +338,7 @@ impl Vault {
             modernize(&mut file, &mut container);
         }
         if file.child("Root").and_then(|r| r.child("Group")).is_none() {
+            // Translators: Shown in “The file is damaged (…).”
             return Err(Error::Broken(tr!("invalid contents")).into());
         }
         Ok(Self {

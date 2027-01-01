@@ -43,11 +43,13 @@ msgstr "エンジンが動作していません。"
 msgid "You don’t have permission to use the engine."
 msgstr "エンジンを使用する権限がありません。"
 
+#. The state of a container that isn’t running
 #: apps/containers/src/backend.rs
 #: apps/containers/src/model.rs
 msgid "Stopped"
 msgstr "停止しました"
 
+#. Docker Compose, which isn’t translated
 #: apps/containers/src/compose.rs
 msgid "Compose"
 msgstr "Compose"
@@ -157,6 +159,7 @@ msgctxt "container"
 msgid "Images"
 msgstr "イメージ"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Volumes"
@@ -183,6 +186,7 @@ msgstr "ログ"
 msgid "Terminal"
 msgstr "ターミナル"
 
+#. The state of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/model.rs
 msgid "Running"
@@ -200,10 +204,12 @@ msgstr "利用できません"
 msgid "Not supported"
 msgstr "未対応"
 
+#. Programs that run containers, such as Docker
 #: apps/containers/src/draw.rs
 msgid "Engines"
 msgstr "エンジン"
 
+#. A program that runs containers, such as Docker
 #: apps/containers/src/draw.rs
 #: apps/containers/src/settings.rs
 msgid "Engine"
@@ -214,6 +220,7 @@ msgstr "エンジン"
 msgid "Run Image"
 msgstr "イメージを実行"
 
+#. A button that starts a container from an image
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Run"
@@ -281,22 +288,27 @@ msgctxt "date"
 msgid "Created"
 msgstr "作成日"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "使用元"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "State"
 msgstr "状態"
 
+#. Whether the container is running; not a country
 #: apps/containers/src/draw.rs
 msgid "CPU"
 msgstr "CPU"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Driver"
 msgstr "ドライバー"
 
+#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "サブネット"
@@ -307,6 +319,7 @@ msgctxt "container"
 msgid "Image"
 msgstr "イメージ"
 
+#. Network ports
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Ports"
@@ -381,11 +394,13 @@ msgstr "一番下までスクロール"
 msgid "The container isn’t running."
 msgstr "コンテナは実行されていません。"
 
+#. When the container is started again: always, unless someone has stopped it
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Unless stopped"
 msgstr "停止しない限り"
 
+#. When a container starts again
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "On failure"
@@ -413,11 +428,15 @@ msgstr "作業ディレクトリ"
 msgid "User"
 msgstr "ユーザー"
 
+#. A label for when the container was started
 #: apps/containers/src/draw.rs
 msgid "Started"
 msgstr "開始日時"
 
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Ended"
+msgctxt "date"
 msgid "Ended"
 msgstr "終了済み"
 
@@ -426,7 +445,11 @@ msgctxt "noun"
 msgid "Restart"
 msgstr "再起動"
 
+#. A label for how often the container was restarted, such as “3 times”
 #: apps/containers/src/draw.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "count"
 msgid "Restarted"
 msgstr "再起動回数"
 
@@ -448,6 +471,7 @@ msgid "{count} CPU"
 msgid_plural "{count} CPUs"
 msgstr[0] "{count}個のCPU"
 
+#. A container that may do everything on this computer
 #: apps/containers/src/draw.rs
 msgid "Privileged"
 msgstr "特権"
@@ -468,6 +492,7 @@ msgstr "ほかのコンテナのみ"
 msgid "Only on this computer"
 msgstr "このコンピューターのみ"
 
+#. Folders that a container can use. A noun
 #: apps/containers/src/draw.rs
 msgid "Mounts"
 msgstr "マウント"
@@ -490,9 +515,11 @@ msgid "{source}, read-only"
 msgstr "{source}、読み出し専用"
 
 #: apps/containers/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "空"
 
+#. The environment variables of a container
 #: apps/containers/src/draw.rs
 #: apps/containers/src/sheets.rs
 msgid "Environment"
@@ -674,15 +701,18 @@ msgstr "このエンジンはComposeファイルを開けません。"
 msgid "Couldn’t open the browser: {error}"
 msgstr "ブラウザを開けませんでした：{error}"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgid "Unhealthy"
 msgstr "異常"
 
+#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
 msgstr "起動中"
 
+#. The state of a container
 #: apps/containers/src/model.rs
 msgid "Restarting"
 msgstr "再起動中"
@@ -792,6 +822,7 @@ msgstr "正しいイメージ名ではありません。"
 msgid "Pull an image"
 msgstr "イメージをプル"
 
+#. The verb: downloads an image for containers
 #: apps/containers/src/sheets.rs
 msgid "Pull"
 msgstr "プル"
@@ -876,6 +907,7 @@ msgstr "イメージのもの"
 msgid "Allow connections from other devices"
 msgstr "ほかのデバイスからの接続を許可"
 
+#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "1行に1つ"
@@ -912,6 +944,15 @@ msgstr "Enterキーを押すと新しいセッションが始まります。"
 #: apps/containers/src/tool.rs
 msgid "Unknown error"
 msgstr "不明なエラー"
+
+#~ msgid "Ended"
+#~ msgstr "終了済み"
+
+#~ msgid "Restarted"
+#~ msgstr "再起動回数"
+
+#~ msgid "Empty"
+#~ msgstr "空"
 
 #~ msgid "Images"
 #~ msgstr "画像"

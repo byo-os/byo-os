@@ -179,18 +179,23 @@ msgstr "색상 구성"
 msgid "Customize…"
 msgstr "사용자화…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "비활성"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "활성"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "선택됨"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -371,6 +376,7 @@ msgstr "매우 작게"
 msgid "Extra large"
 msgstr "매우 크게"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "매우 크게"
@@ -446,6 +452,7 @@ msgstr "은색"
 msgid "Teal"
 msgstr "청록색"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "남색"
@@ -510,6 +517,7 @@ msgstr "다크 모드의 이미지"
 msgid "Use Same Image"
 msgstr "같은 이미지 사용"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "크기 조정"
@@ -627,10 +635,12 @@ msgstr "텍스트와 컨트롤이 선명합니다. 앱에서 직접 그리는 �
 msgid "Fractional scaling"
 msgstr "소수점 배율 조정"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "선명하게"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "균일하게"
@@ -655,6 +665,7 @@ msgstr "소프트웨어, 합성 없음"
 msgid "Software, Simplified"
 msgstr "소프트웨어, 단순화"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -677,10 +688,12 @@ msgstr "회색 4단계"
 msgid "Black and White"
 msgstr "흑백"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "보통"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -780,6 +793,7 @@ msgstr "앱 메뉴"
 msgid "Top of screen"
 msgstr "화면 상단"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -787,9 +801,9 @@ msgstr "창 안"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "떠 있음"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -993,12 +1007,13 @@ msgstr "음량"
 msgid "Unmute"
 msgstr "음소거 해제"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "출력"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "입력"
 
@@ -1062,7 +1077,7 @@ msgid "Low Power"
 msgstr "저전력"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "균형"
 
@@ -1158,6 +1173,7 @@ msgstr "한 줄 입력란은 삽입 모드에서 시작합니다"
 msgid "Text editing"
 msgstr "텍스트 편집"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "표준"
@@ -1185,6 +1201,7 @@ msgstr "스크롤할 때"
 msgid "Overscroll"
 msgstr "끝까지 스크롤할 때"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "튕기기"
@@ -1228,6 +1245,7 @@ msgstr "창 애니메이션"
 msgid "Fade and zoom"
 msgstr "페이드 및 확대/축소"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "페이드"
@@ -1399,6 +1417,7 @@ msgstr "byo-settings가 실행 중이 아니어서 설정을 사용할 수 없�
 msgid "Nudge Flat"
 msgstr "Nudge 플랫"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "원본"
@@ -1411,6 +1430,7 @@ msgstr "둥근 사각형"
 msgid "Squircle"
 msgstr "스쿼클"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "원"
@@ -1444,6 +1464,7 @@ msgstr "Dock 위치"
 msgid "App menu style"
 msgstr "앱 메뉴 스타일"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "제목"
@@ -1480,6 +1501,7 @@ msgstr "테마의 배경화면"
 msgid "Same for all"
 msgstr "모두 동일"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "서로 다름"
@@ -1543,6 +1565,7 @@ msgstr "바탕 화면 및 Dock"
 msgid "Menus"
 msgstr "메뉴"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1603,6 +1626,7 @@ msgstr "받은 편지함"
 msgid "Photos"
 msgstr "사진"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "홈"
@@ -1651,6 +1675,7 @@ msgstr "토마토"
 msgid "Not Next to It"
 msgstr "옆에 없음"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "위"
@@ -1663,6 +1688,7 @@ msgstr "아래"
 msgid "Not on the same network"
 msgstr "같은 네트워크에 있지 않음"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "잠김"
@@ -1755,11 +1781,13 @@ msgstr "이 컴퓨터에서는 VPN 파일을 가져올 수 없습니다"
 msgid "Couldn’t import the file"
 msgstr "파일을 가져올 수 없습니다"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "압축 파일 열기"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "압축 풀기"
@@ -1767,6 +1795,13 @@ msgstr "압축 풀기"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "내용 보기"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1791,6 +1826,7 @@ msgstr "온라인 상태일 때만"
 msgid "Pause indexing"
 msgstr "색인 생성 일시 정지"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1834,6 +1870,7 @@ msgstr "모서리에 몇 초 동안 나타납니다. 누르면 열리고, 다른
 msgid "Include window shadows"
 msgstr "창 그림자 포함"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "화면 기록"
@@ -1890,6 +1927,7 @@ msgid "After {count} minute"
 msgid_plural "After {count} minutes"
 msgstr[0] "{count}분 후"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "잠금 화면"
@@ -1971,6 +2009,7 @@ msgstr "고정된 항목은 개수에 포함되지 않습니다"
 msgid "Maximum number"
 msgstr "최대 개수"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "보관 기간"
@@ -1991,6 +2030,7 @@ msgstr "30일"
 msgid "1 year"
 msgstr "1년"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "영구히"
@@ -2115,6 +2155,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "패널 작업 표시줄"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2161,6 +2202,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "화면 모니터 해상도 정렬 배치"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "전원"
 
@@ -2232,10 +2276,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "시스템 컴퓨터"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "정보"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2352,10 +2398,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "샌드박스 제한 파일 네트워크 접근 앱"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "화면 잠금"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2857,16 +2905,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "대문자 문장 화면 키보드 shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "마침표 단축키"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "마침표 두 번 탭 스페이스 두 번 화면 키보드"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2925,6 +2976,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "예측 문장 단어 ai 언어 모델 화면 키보드"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2954,11 +3006,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab 터미널 코드 컨트롤"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "키 클릭음"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3534,6 +3588,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "공유 인쇄 다른 기기"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3554,6 +3609,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "중단 색인 배터리"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3917,6 +3973,7 @@ msgstr "아래쪽 탭"
 msgid "Separate page"
 msgstr "별도의 페이지"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3956,10 +4013,15 @@ msgstr "디스플레이 및 잠자기"
 msgid "Sleep when plugged in"
 msgstr "전원 연결 시 잠자기"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "잠자기"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "무작위"
@@ -3972,6 +4034,7 @@ msgstr "매번 바뀝니다."
 msgid "Start Now"
 msgstr "지금 시작"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "메시지"
@@ -3980,7 +4043,11 @@ msgstr "메시지"
 msgid "Choose Folder…"
 msgstr "폴더 선택…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "시작"
 
@@ -4025,10 +4092,12 @@ msgstr "새 단어 학습"
 msgid "Words stay on this device"
 msgstr "단어는 이 기기에만 보관됩니다"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "스페이스 바를 두 번 누르면 마침표가 삽입됩니다"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "둥근 따옴표와 긴 줄표를 사용합니다"
@@ -4062,9 +4131,15 @@ msgstr "왼손"
 msgid "Right Hand"
 msgstr "오른손"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "분할"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "떠 있음"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4126,6 +4201,7 @@ msgstr "주소와 암호를 입력할 수 있도록 항상 포함됩니다"
 msgid "Add keyboard"
 msgstr "키보드 추가"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "자동 완성"
@@ -4153,6 +4229,12 @@ msgstr "휴대전화에서는 항상, 다른 기기에서는 텍스트 입력란
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "텍스트를 입력할 곳이 없어도 화면에 계속 표시됩니다"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4182,6 +4264,7 @@ msgstr "약 40개 언어의 가장 많이 쓰이는 단어를 다운로드합니
 msgid "Word lists"
 msgstr "단어 목록"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "받기…"
@@ -4203,12 +4286,12 @@ msgstr "학습한 단어"
 msgid "Removed suggestions"
 msgstr "제거한 제안"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "복원"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "키"
@@ -4258,6 +4341,7 @@ msgstr "탐색 키 및 숫자 키패드"
 msgid "Additional keys"
 msgstr "추가 키"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "피드백"
@@ -4265,6 +4349,12 @@ msgstr "피드백"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "마우스나 터치스크린으로 사용하는 컴퓨터 키보드"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4312,6 +4402,7 @@ msgstr "작업 공간"
 msgid "Shared ones switch on all displays at once"
 msgstr "공유 작업 공간은 모든 디스플레이에서 동시에 전환됩니다"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "개별"
@@ -4329,6 +4420,7 @@ msgstr "각 디스플레이에 번호와 이름을 표시합니다"
 msgid "Display numbers"
 msgstr "디스플레이 번호"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "식별"
@@ -4357,10 +4449,12 @@ msgstr "사용 방식"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "휴대전화에는 홈 화면과 화면을 채우는 앱이 있습니다. 다른 디스플레이와 함께 정렬되지 않습니다."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "세로 방향"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "가로 방향"
@@ -4398,10 +4492,18 @@ msgstr[0] "새 해상도를 유지하지 않으면 {count}초 후에 이전 해�
 msgid "Keep This Resolution?"
 msgstr "이 해상도를 유지하겠습니까?"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "유지"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4415,10 +4517,12 @@ msgstr "WEP(안전하지 않음)"
 msgid "WPA Enterprise"
 msgstr "WPA 엔터프라이즈"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "약함"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "보통"
@@ -4427,6 +4531,7 @@ msgstr "보통"
 msgid "Good"
 msgstr "좋음"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "매우 좋음"
@@ -4491,6 +4596,7 @@ msgstr "변경 사항을 적용할 수 없습니다"
 msgid "Automatic (DHCP)"
 msgstr "자동(DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "수동"
@@ -4603,6 +4709,7 @@ msgstr "데이터 통신 연결 네트워크"
 msgid "Connection"
 msgstr "연결"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "신호"
@@ -4612,6 +4719,7 @@ msgstr "신호"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel}({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "채널"
@@ -4636,6 +4744,7 @@ msgstr "IPv6 주소"
 msgid "Hardware address"
 msgstr "하드웨어 주소"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "인터페이스"
@@ -4653,6 +4762,9 @@ msgid "Unpair…"
 msgstr "페어링 해제…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "가입"
 
@@ -4705,10 +4817,12 @@ msgstr "다시 사용하려면 다시 페어링해야 합니다."
 msgid "Its settings will be deleted."
 msgstr "해당 설정이 삭제됩니다."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "지우기"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "이 네트워크에 다시 연결하려면 암호가 필요합니다."
@@ -4721,6 +4835,7 @@ msgstr "헤드셋"
 msgid "Headphones"
 msgstr "헤드폰"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "스피커"
@@ -4733,7 +4848,11 @@ msgstr "마우스"
 msgid "Game controller"
 msgstr "게임 컨트롤러"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "태블릿"
 
@@ -4765,6 +4884,7 @@ msgstr "Control 키 두 번 누르기"
 msgid "Press Alt Twice"
 msgstr "Alt 키 두 번 누르기"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "실시간"
@@ -4773,10 +4893,17 @@ msgstr "실시간"
 msgid "Online Service"
 msgstr "온라인 서비스"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "빠름"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "균형"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "정확함"
@@ -4793,6 +4920,7 @@ msgstr "말하는 내용은 이 컴퓨터에서 텍스트로 변환되며 어디
 msgid "Use the microphone for dictation"
 msgstr "받아쓰기에 마이크 사용"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "단축키"
@@ -4820,6 +4948,9 @@ msgstr "컴퓨터가 충분히 빠르면 말하는 동안, 그렇지 않으면 �
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "모델"
 
@@ -4849,7 +4980,11 @@ msgstr "음성"
 msgid "Not Installed"
 msgstr "설치되지 않음"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "예시"
 
@@ -4881,6 +5016,7 @@ msgstr "언어 추가"
 msgid "Date and time"
 msgstr "날짜 및 시간"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "설정…"
@@ -4966,6 +5102,7 @@ msgstr "화씨"
 msgid "Temperature"
 msgstr "온도"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "미터법"
@@ -4990,6 +5127,7 @@ msgstr "프린터를 찾을 수 없음"
 msgid "Printing"
 msgstr "인쇄 중"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "준비됨"
@@ -5038,10 +5176,16 @@ msgstr "시스템 설정 열기"
 msgid "VPN files"
 msgstr "VPN 파일"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "모던"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5054,6 +5198,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "워크스테이션"
@@ -5075,9 +5220,22 @@ msgstr "테마에 설정 맞추기…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "공간이 부족하면 위쪽 아이콘부터 가려집니다"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "순서"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5324,6 +5482,7 @@ msgstr "HDR(High Dynamic Range)"
 msgid "Dock Hiding"
 msgstr "Dock 가리기"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "최소화"
@@ -5396,6 +5555,7 @@ msgstr "측정 단위"
 msgid "First Day of the Week"
 msgstr "주의 시작 요일"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "탭"
@@ -5524,6 +5684,7 @@ msgstr "텍스트 편집"
 msgid "Keyboard Navigation"
 msgstr "키보드 탐색"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5665,6 +5826,7 @@ msgstr "Shift 키로 전환"
 msgid "Chinese Punctuation"
 msgstr "중국어 문장 부호"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "학습"
@@ -5674,6 +5836,7 @@ msgstr "학습"
 msgid "Provider"
 msgstr "제공업체"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5687,10 +5850,12 @@ msgstr "PIN"
 msgid "4 to 16 digits"
 msgstr "4~16자리 숫자"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "패턴"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PIN보다 덜 안전함"
@@ -5763,6 +5928,7 @@ msgstr "온라인 출처는 사용자의 IP 주소를 볼 수 있습니다"
 msgid "Source"
 msgstr "소스"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "주제"
@@ -5951,6 +6117,27 @@ msgstr "글쓰기 도구를 선택할 때만 텍스트가 전송됩니다"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "텍스트 수신 허용됨"
+
+#~ msgid "Power"
+#~ msgstr "전원"
+
+#~ msgid "Sleep"
+#~ msgstr "잠자기"
+
+#~ msgid "Start"
+#~ msgstr "시작"
+
+#~ msgid "Join"
+#~ msgstr "가입"
+
+#~ msgid "Tablet"
+#~ msgstr "태블릿"
+
+#~ msgid "Model"
+#~ msgstr "모델"
+
+#~ msgid "Sample"
+#~ msgstr "예시"
 
 #~ msgid "Image"
 #~ msgstr "이미지"

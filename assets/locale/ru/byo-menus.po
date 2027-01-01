@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "Заполнить экран"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "Переместить и изменить размер"
 
@@ -165,6 +170,7 @@ msgstr "Переместить на {screen}"
 msgid "Bring All to Front"
 msgstr "Все окна — на передний план"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "Окно"

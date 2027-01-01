@@ -30,6 +30,7 @@ msgstr "ลูกศร"
 msgid "Communication"
 msgstr "การสื่อสาร"
 
+#. A group of symbols, such as a pencil and scissors
 #: apps/icon-browser/src/catalog.rs
 msgid "Editing"
 msgstr "การแก้ไข"
@@ -69,6 +70,13 @@ msgstr "คน"
 msgid "Text"
 msgstr "ข้อความ"
 
+#. A category of icons, such as clocks and calendars
+#: apps/icon-browser/src/catalog.rs
+msgctxt "noun"
+msgid "Time"
+msgstr ""
+
+#. A category of icons, such as cars and trains
 #: apps/icon-browser/src/catalog.rs
 msgid "Transport"
 msgstr "การคมนาคม"
@@ -93,6 +101,7 @@ msgstr "สีเดียว"
 msgid "Interface Elements"
 msgstr "องค์ประกอบอินเทอร์เฟซ"
 
+#. Icons of faces, such as smileys
 #: apps/icon-browser/src/catalog.rs
 msgid "Faces"
 msgstr "ใบหน้า"
@@ -201,7 +210,11 @@ msgstr "ไม่ได้เลือกไอคอน"
 msgid "Common sizes"
 msgstr "ขนาดที่ใช้บ่อย"
 
+#. A heading above the names with which programs use this icon
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Usage"
+msgctxt "icon"
 msgid "Usage"
 msgstr "การใช้งาน"
 
@@ -214,6 +227,9 @@ msgid "Equivalent icons"
 msgstr "ไอคอนที่เทียบเท่ากัน"
 
 #: apps/icon-browser/src/draw.rs
+#, fuzzy
+#| msgid "Export"
+msgctxt "noun"
 msgid "Export"
 msgstr "ส่งออก"
 
@@ -338,6 +354,12 @@ msgstr "สร้างรูปภาพไม่ได้"
 #: apps/icon-browser/src/lib.rs
 msgid "The icon service didn’t provide an image."
 msgstr "บริการไอคอนไม่ได้ให้รูปภาพมา"
+
+#~ msgid "Usage"
+#~ msgstr "การใช้งาน"
+
+#~ msgid "Export"
+#~ msgstr "ส่งออก"
 
 #~ msgid "Health"
 #~ msgstr "สุขภาพ"

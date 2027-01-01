@@ -75,6 +75,7 @@ msgstr "結束工作階段…"
 msgid "Match Window Size"
 msgstr "符合視窗大小"
 
+#. Shows the other computer without controlling it
 #: apps/remote-desktop/src/draw.rs
 msgid "View Only"
 msgstr "僅供檢視"
@@ -289,10 +290,12 @@ msgstr "當其他電腦要求此螢幕時"
 msgid "Only people who can log in to this computer over SSH can send requests"
 msgstr "只有可以透過 SSH 登入這部電腦的人才能傳送要求"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Ask"
 msgstr "詢問"
 
+#. An option in the settings: ask each time
 #: apps/remote-desktop/src/settings.rs
 msgid "Decline"
 msgstr "拒絕"

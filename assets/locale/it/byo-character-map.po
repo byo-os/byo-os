@@ -18,6 +18,7 @@ msgstr "Copia per HTML"
 msgid "Copy Name"
 msgstr "Copia nome"
 
+#. Adds this to the favorites, or removes it
 #: apps/character-map/src/draw.rs
 msgid "Favorite"
 msgstr "Preferito"
@@ -35,6 +36,7 @@ msgctxt "characters"
 msgid "Block"
 msgstr "Blocco"
 
+#. A writing system, such as Latin or Arabic
 #: apps/character-map/src/draw.rs
 msgid "Script"
 msgstr "Scrittura"
@@ -68,6 +70,7 @@ msgstr "Emoji"
 msgid "Symbols"
 msgstr "Simboli"
 
+#. Writing systems, such as Latin and Arabic
 #: apps/character-map/src/draw.rs
 msgid "Scripts"
 msgstr "Scritture"
@@ -111,9 +114,16 @@ msgstr "Noto anche come"
 msgid "Keywords"
 msgstr "Parole chiave"
 
+#. A heading above characters that are related to this one
 #: apps/character-map/src/draw.rs
+#, fuzzy
+#| msgid "Related"
+msgctxt "characters"
 msgid "Related"
 msgstr "Correlati"
+
+#~ msgid "Related"
+#~ msgstr "Correlati"
 
 #~ msgid "Block"
 #~ msgstr "Blocco"

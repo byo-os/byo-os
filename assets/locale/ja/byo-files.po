@@ -6,10 +6,12 @@ msgstr ""
 "Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "空き{size}"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "読み出し専用"
@@ -180,6 +182,7 @@ msgstr "サイドバーに追加"
 msgid "Move Item Here"
 msgstr "項目をここに移動"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "スタック"
@@ -244,6 +247,7 @@ msgid "Delete {count} item?"
 msgid_plural "Delete {count} items?"
 msgstr[0] "{count}項目を削除しますか？"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "手動"
@@ -353,6 +357,7 @@ msgstr "今日{time}"
 msgid "Yesterday at {time}"
 msgstr "昨日{time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -441,6 +446,7 @@ msgstr "検索は利用できません。検索サービスが動作していま
 msgid "Untitled Folder"
 msgstr "名称未設定フォルダー"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -623,12 +629,17 @@ msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count}個のファイル"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "変更日"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "作成日"
 
@@ -640,6 +651,9 @@ msgstr "場所"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "オリジナル"
 
@@ -735,10 +749,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "アーカイブを作成するサービスが動作していません"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "ロック中"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "実行可能"
 
@@ -827,10 +847,12 @@ msgstr "表示"
 msgid "Icons"
 msgstr "アイコン"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "ツリー"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "カラム"
@@ -886,3 +908,18 @@ msgstr "ファイルが含まれていません"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "「{name}」を作成できません：{error}"
+
+#~ msgid "Modified"
+#~ msgstr "変更日"
+
+#~ msgid "Created"
+#~ msgstr "作成日"
+
+#~ msgid "Original"
+#~ msgstr "オリジナル"
+
+#~ msgid "Locked"
+#~ msgstr "ロック中"
+
+#~ msgid "Executable"
+#~ msgstr "実行可能"

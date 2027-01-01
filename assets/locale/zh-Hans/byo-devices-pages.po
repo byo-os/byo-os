@@ -6,6 +6,7 @@ msgstr ""
 "Language: zh_Hans\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "打开文件"
@@ -26,6 +27,7 @@ msgstr "终端"
 msgid "Can’t open the terminal"
 msgstr "无法打开终端"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "打开应用"
@@ -66,6 +68,7 @@ msgstr "触控板"
 msgid "Can’t control this device"
 msgstr "无法控制此设备"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "此人将无法连接到你的设备或看到你何时在线，也不会
 msgid "Block “{title}”?"
 msgstr "阻止“{title}”？"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "阻止"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "选择丢失所有设备时如何重新登录。"
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "你还会通过电子邮件收到代码。"
 
@@ -383,6 +393,7 @@ msgstr "由他人确认是你本人"
 msgid "Trusted person"
 msgstr "信任的人"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "恢复"
@@ -563,6 +574,7 @@ msgstr "没有服务器时不可用"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "如果丢失所有设备，你将无法恢复账户。"
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "设定…"
@@ -636,10 +648,15 @@ msgstr "即使有人将设备加入你的账户，没有密码短语也无法控
 msgid "Remote access"
 msgstr "远程访问"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "已设定"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "未设定"
@@ -716,6 +733,7 @@ msgstr "儿童"
 msgid "For All My Devices"
 msgstr "适用于我的所有设备"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -795,6 +813,7 @@ msgstr "仅限同一网络，无需服务器"
 msgid "Set Up for a Child…"
 msgstr "为儿童设置…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "已丢失"
@@ -928,6 +947,7 @@ msgstr "共享文件夹和日历，并为儿童设定限制。"
 msgid "Add Member…"
 msgstr "添加成员…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -983,6 +1003,7 @@ msgstr "有人"
 msgid "Decline"
 msgstr "拒绝"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1013,6 +1034,8 @@ msgstr "离开群组…"
 msgid "To leave, make someone else an organizer first."
 msgstr "如需离开，请先让其他人成为组织者。"
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1026,6 +1049,7 @@ msgstr "儿童可以看到你的决定。"
 msgid "Update BYO/OS to allow this."
 msgstr "更新 BYO/OS 以允许此操作。"
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "已决定"
@@ -1211,6 +1235,7 @@ msgstr "想要连接"
 msgid "Needs help"
 msgstr "需要帮助"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "已恢复"
@@ -1219,6 +1244,7 @@ msgstr "已恢复"
 msgid "New role"
 msgstr "新角色"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "已询问"
@@ -1233,8 +1259,9 @@ msgid "Groups"
 msgstr "群组"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "已阻止"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1253,6 +1280,7 @@ msgstr "新建群组…"
 msgid "Add Person…"
 msgstr "添加联系人…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "结束"
@@ -1302,6 +1330,7 @@ msgstr "你已确认是其本人。对方的其他设备仍可以拒绝。"
 msgid "They have chosen you to confirm that it’s them."
 msgstr "对方选择了由你来确认其身份。"
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "帮助…"
@@ -1323,6 +1352,10 @@ msgid "Unblock"
 msgstr "取消阻止"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "已阻止"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "自定义权限"
 
@@ -1338,6 +1371,7 @@ msgstr "还包括共享文件夹和打印机"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "确认这些确实是对方的设备。双方都需要在场或正在通话。"
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1379,6 +1413,7 @@ msgstr "无法更改密码短语的询问时机"
 msgid "Can’t stop the session"
 msgstr "无法停止会话"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "组织者"
@@ -1531,10 +1566,12 @@ msgstr "此版本不支持的内容"
 msgid "Ask the first time"
 msgstr "首次询问"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "询问"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "日常"
@@ -1631,6 +1668,7 @@ msgstr "更新了共享文件夹的副本"
 msgid "Use my printers"
 msgstr "使用我的打印机"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "打印了内容"
@@ -1826,6 +1864,7 @@ msgstr "必须先由成人允许。"
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "你将无法再打开共享的内容。其他人仍是你的联系人。如需重新加入，必须有人邀请你。"
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "离开"
@@ -2148,6 +2187,7 @@ msgstr "仅当两台设备显示相同的数字时才确认："
 msgid "Confirm on the other device."
 msgstr "在另一台设备上确认。"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "数字一致"
@@ -2164,6 +2204,7 @@ msgstr "设备已丢失…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "输入发送到你的电子邮件地址的代码。如果你还有其他设备，必须在每台设备上确认此设备。"
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "代码"
@@ -2478,6 +2519,7 @@ msgstr "设备不在线，上线后会立即锁定。"
 msgid "Remove from Account…"
 msgstr "从账户中移除…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "锁定"
@@ -2726,6 +2768,7 @@ msgstr "此处的联系人、群组和共享文件夹会一并移动。如果没
 msgid "Don’t Move"
 msgstr "不移动"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "移动"
@@ -2851,6 +2894,9 @@ msgid "Install App"
 msgstr "安装应用"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "锁定屏幕"
 
@@ -2895,6 +2941,7 @@ msgstr "作为访客"
 msgid "Online"
 msgstr "在线"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "睡眠中"
@@ -3119,6 +3166,12 @@ msgstr "另一台设备无响应。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "另一台设备的 BYO/OS 版本不同。请更新两台设备后重试。"
+
+#~ msgid "Set"
+#~ msgstr "已设定"
+
+#~ msgid "Lock Screen"
+#~ msgstr "锁定屏幕"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "在新设备上，打开“设置”，然后选择“设置账户”和“登录…”。"

@@ -6,10 +6,12 @@ msgstr ""
 "Language: sv\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/files/src/banner.rs
 msgid "{size} free"
 msgstr "{size} ledigt"
 
+#. About the disk or folder that is shown
 #: services/files/src/banner.rs
 msgid "read-only"
 msgstr "skrivskyddad"
@@ -184,6 +186,7 @@ msgstr "Lägg till i sidofältet"
 msgid "Move Item Here"
 msgstr "Flytta hit objekt"
 
+#. Shows files of the same kind as one pile
 #: services/files/src/edit.rs
 msgid "Stacks"
 msgstr "Travar"
@@ -249,6 +252,7 @@ msgid_plural "Delete {count} items?"
 msgstr[0] "Vill du radera {count} objekt?"
 msgstr[1] "Vill du radera {count} objekt?"
 
+#. Files are sorted by hand
 #: services/files/src/edit.rs
 msgid "Manual"
 msgstr "Manuellt"
@@ -358,6 +362,7 @@ msgstr "Idag {time}"
 msgid "Yesterday at {time}"
 msgstr "Igår {time}"
 
+#. The folder with all files of a person
 #: services/files/src/folder.rs
 #: services/files/src/place.rs
 #: services/files/src/view.rs
@@ -446,6 +451,7 @@ msgstr "Sökning är inte tillgänglig. Söktjänsten körs inte."
 msgid "Untitled Folder"
 msgstr "Namnlös mapp"
 
+#. {name} is the folder in which one searches
 #: services/files/src/lib.rs
 #: services/files/src/view/drawing.rs
 msgid "Search “{name}”"
@@ -634,12 +640,17 @@ msgid_plural "{count} files"
 msgstr[0] "{count} fil"
 msgstr[1] "{count} filer"
 
+#. When a file was changed last
 #: services/files/src/panel.rs
 #: services/files/src/view/drawing.rs
+#, fuzzy
+#| msgid "Modified"
+msgctxt "date"
 msgid "Modified"
 msgstr "Ändrad"
 
 #: services/files/src/panel.rs
+msgctxt "date"
 msgid "Created"
 msgstr "Skapad"
 
@@ -651,6 +662,9 @@ msgstr "Plats"
 
 #. the file that an alias leads to
 #: services/files/src/panel.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "file"
 msgid "Original"
 msgstr "Original"
 
@@ -748,10 +762,16 @@ msgid "The service that creates archives isn’t running"
 msgstr "Tjänsten som skapar arkiv körs inte"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Locked"
+msgctxt "file"
 msgid "Locked"
 msgstr "Låst"
 
 #: services/files/src/system.rs
+#, fuzzy
+#| msgid "Executable"
+msgctxt "state"
 msgid "Executable"
 msgstr "Körbar"
 
@@ -841,10 +861,12 @@ msgstr "Visning"
 msgid "Icons"
 msgstr "Symboler"
 
+#. Shows folders in a list that can be opened in place
 #: services/files/src/view/drawing.rs
 msgid "Tree"
 msgstr "Träd"
 
+#. A view of files with one column for each folder
 #: services/files/src/view/drawing.rs
 msgid "Columns"
 msgstr "Kolumner"
@@ -900,3 +922,18 @@ msgstr "det finns inga filer i innehållet"
 #: services/files/src/work.rs
 msgid "Can’t create “{name}”: {error}"
 msgstr "Det går inte att skapa ”{name}”: {error}"
+
+#~ msgid "Modified"
+#~ msgstr "Ändrad"
+
+#~ msgid "Created"
+#~ msgstr "Skapad"
+
+#~ msgid "Original"
+#~ msgstr "Original"
+
+#~ msgid "Locked"
+#~ msgstr "Låst"
+
+#~ msgid "Executable"
+#~ msgstr "Körbar"

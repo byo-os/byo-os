@@ -6,14 +6,15 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. A picture can be cut to any shape
 #: apps/photos/src/crop.rs
 msgid "Freeform"
 msgstr "อิสระ"
 
 #: apps/photos/src/crop.rs
-#: apps/photos/src/look.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "ต้นฉบับ"
+msgstr "สัดส่วนเดิม"
 
 #: apps/photos/src/crop.rs
 msgid "Square"
@@ -153,6 +154,7 @@ msgstr "อัลบั้ม"
 msgid "Video"
 msgstr "วิดีโอ"
 
+#. On a photo of a memory card that is in the library already
 #: apps/photos/src/draw.rs
 msgid "Imported"
 msgstr "นำเข้าแล้ว"
@@ -174,9 +176,9 @@ msgid "Lens"
 msgstr "เลนส์"
 
 #: apps/photos/src/draw.rs
-#: apps/photos/src/look.rs
+msgctxt "time"
 msgid "Exposure"
-msgstr "การรับแสง"
+msgstr ""
 
 #: apps/photos/src/draw.rs
 msgid "Aperture"
@@ -199,6 +201,7 @@ msgstr "สถานที่"
 msgid "Folders"
 msgstr "โฟลเดอร์"
 
+#. A tab with sliders for the light and colors of a photo
 #: apps/photos/src/edit.rs
 msgid "Adjust"
 msgstr "ปรับ"
@@ -215,6 +218,7 @@ msgstr "ครอบตัด"
 msgid "Tools"
 msgstr "เครื่องมือ"
 
+#. The verb, on a button: improves a photo automatically
 #: apps/photos/src/edit.rs
 msgid "Enhance"
 msgstr "ปรับปรุง"
@@ -231,6 +235,7 @@ msgstr "ปรับให้ตรง"
 msgid "Aspect ratio"
 msgstr "อัตราส่วนภาพ"
 
+#. The verb: mirror a photo
 #: apps/photos/src/edit.rs
 msgid "Flip"
 msgstr "พลิก"
@@ -303,6 +308,11 @@ msgstr "อัลบั้มไม่มีชื่อ"
 msgid "Untitled Album {n}"
 msgstr "อัลบั้มไม่มีชื่อ {n}"
 
+#. A slider that makes a photo brighter or darker
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "การรับแสง"
+
 #: apps/photos/src/look.rs
 msgid "Contrast"
 msgstr "ความคมชัด"
@@ -311,6 +321,7 @@ msgstr "ความคมชัด"
 msgid "Highlights"
 msgstr "ส่วนสว่าง"
 
+#. A slider that changes how light the dark parts of a photo are
 #: apps/photos/src/look.rs
 msgid "Shadows"
 msgstr "ส่วนมืด"
@@ -323,26 +334,39 @@ msgstr "ความอิ่มสี"
 msgid "Warmth"
 msgstr "ความอบอุ่นของสี"
 
+#. A slider that makes a photo more green or more purple
 #: apps/photos/src/look.rs
 msgid "Tint"
 msgstr "โทนสี"
 
+#. A photo without a filter
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "ต้นฉบับ"
+
+#. A filter that makes the colors of photos stronger
 #: apps/photos/src/look.rs
 msgid "Vivid"
 msgstr "สีสด"
 
+#. A filter that makes photos more yellow
 #: apps/photos/src/look.rs
 msgid "Warm"
 msgstr "โทนอุ่น"
 
+#. A filter that makes colors more blue, the opposite of Warm
 #: apps/photos/src/look.rs
 msgid "Cool"
 msgstr "โทนเย็น"
 
 #: apps/photos/src/look.rs
+#, fuzzy
+#| msgid "Fade"
+msgctxt "photo"
 msgid "Fade"
 msgstr "จาง"
 
+#. A filter for photos
 #: apps/photos/src/look.rs
 msgid "Dramatic"
 msgstr "เข้มข้น"
@@ -351,6 +375,7 @@ msgstr "เข้มข้น"
 msgid "Mono"
 msgstr "ขาวดำ"
 
+#. A black and white look with much contrast, as in old films
 #: apps/photos/src/look.rs
 msgid "Noir"
 msgstr "นัวร์"
@@ -359,11 +384,15 @@ msgstr "นัวร์"
 msgid "Sepia"
 msgstr "ซีเปีย"
 
+#. All photos and videos that there are
 #: apps/photos/src/main.rs
 msgid "Library"
 msgstr "ห้องสมุด"
 
 #: apps/photos/src/main.rs
+#, fuzzy
+#| msgid "Edited"
+msgctxt "photos"
 msgid "Edited"
 msgstr "แก้ไขแล้ว"
 
@@ -584,3 +613,9 @@ msgstr "1/{part} วินาที"
 #: apps/photos/src/words.rs
 msgid "{seconds} s"
 msgstr "{seconds} วินาที"
+
+#~ msgid "Fade"
+#~ msgstr "จาง"
+
+#~ msgid "Edited"
+#~ msgstr "แก้ไขแล้ว"

@@ -30,7 +30,11 @@ msgstr "Không tìm thấy thiết bị đầu ra âm thanh."
 msgid "The audio format {other} isn’t supported."
 msgstr "Định dạng âm thanh {other} không được hỗ trợ."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "Giọng nói"
 
@@ -42,6 +46,7 @@ msgstr "Không có giọng nói cho {language}."
 msgid "The text can’t be read aloud"
 msgstr "Không thể đọc văn bản"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "Đang đọc"
@@ -61,3 +66,6 @@ msgstr "Dừng đọc"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "Cài đặt giọng nói…"
+
+#~ msgid "Speech"
+#~ msgstr "Giọng nói"

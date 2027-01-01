@@ -48,6 +48,7 @@ msgstr "تاریخچه"
 msgid "Show Files"
 msgstr "نمایش پرونده‌ها"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "قدیمی‌تر"
@@ -131,6 +132,7 @@ msgstr "پرونده‌هایتان را همان‌طور که بودند بب�
 msgid "Earlier versions"
 msgstr "نسخه‌های پیشین"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "هنوز هیچ"
@@ -259,6 +261,7 @@ msgstr "دیسک‌ها"
 msgid "{free} of {total} available"
 msgstr "{free} از {total} موجود است"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -467,6 +470,7 @@ msgstr "کد QR"
 msgid "Backup Key"
 msgstr "کلید پشتیبان"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "برای"
@@ -483,6 +487,13 @@ msgstr "این رایانه"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} موجود)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "ارائه"
@@ -676,6 +687,7 @@ msgstr "تغییر اندازه برای «{name}»"
 msgid "Size in GB"
 msgstr "اندازه به GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "تغییر"
@@ -778,6 +790,7 @@ msgstr "استفاده از شبکه‌هایی که ممکن است هزینه 
 msgid "Upload speed"
 msgstr "سرعت بارگذاری"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "نامحدود"

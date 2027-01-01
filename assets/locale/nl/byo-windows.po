@@ -20,6 +20,7 @@ msgstr "Maximaliseer"
 msgid "Full Screen"
 msgstr "Schermvullende weergave"
 
+#. The state of a window, with a check mark
 #: services/windows/src/manager.rs
 msgid "Maximized"
 msgstr "Gemaximaliseerd"
@@ -64,6 +65,7 @@ msgstr "Menubalk"
 msgid "Edited"
 msgstr "Gewijzigd"
 
+#. Stands in for the name of another computer
 #: services/windows/src/remote.rs
 msgid "Remote"
 msgstr "Op afstand"

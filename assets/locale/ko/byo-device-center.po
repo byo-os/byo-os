@@ -19,6 +19,7 @@ msgctxt "menu"
 msgid "Device"
 msgstr "기기"
 
+#. The verb: shows the files of another device
 #: apps/devices/src/draw.rs
 msgid "Open Files"
 msgstr "파일 열기"
@@ -27,6 +28,7 @@ msgstr "파일 열기"
 msgid "Open Terminal"
 msgstr "터미널 열기"
 
+#. The verb: shows the apps of another device
 #: apps/devices/src/draw.rs
 msgid "Open Apps"
 msgstr "앱 열기"
@@ -39,6 +41,7 @@ msgstr "화면 보기"
 msgid "Use as Trackpad and Keyboard"
 msgstr "트랙패드 및 키보드로 사용"
 
+#. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
 msgstr "벨 울리기"
@@ -55,10 +58,12 @@ msgstr "전체 화면"
 msgid "This Device"
 msgstr "이 기기"
 
+#. The state of a device
 #: apps/devices/src/draw.rs
 msgid "Not confirmed"
 msgstr "확인되지 않음"
 
+#. The state of a device that its owner can’t find
 #: apps/devices/src/draw.rs
 msgid "Lost"
 msgstr "분실됨"

@@ -31,10 +31,12 @@ msgstr "Vill du tillåta att ett okänt program ansluter till {to}?"
 msgid "Allow “{name}” to connect to {to}?"
 msgstr "Vill du tillåta att ”{name}” ansluter till {to}?"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Once"
 msgstr "En gång"
 
+#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Fram till omstart"

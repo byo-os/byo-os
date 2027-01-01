@@ -81,6 +81,7 @@ msgstr "Alle onderdelen in deze map zijn nieuw."
 msgid "Changes since the last commit"
 msgstr "Wijzigingen sinds de laatste commit"
 
+#. A noun: what was changed in a file
 #: services/versions/src/draw.rs
 msgid "Changes"
 msgstr "Wijzigingen"
@@ -143,6 +144,7 @@ msgstr "De map bestaat niet meer."
 msgid "The file can’t be saved: {error}"
 msgstr "Het bestand kan niet worden bewaard: {error}"
 
+#. The state of a file that differs from the last version
 #: services/versions/src/state.rs
 msgid "Modified"
 msgstr "Gewijzigd"
@@ -151,15 +153,22 @@ msgstr "Gewijzigd"
 msgid "Not tracked"
 msgstr "Niet gevolgd"
 
+#. The state of a file
 #: services/versions/src/state.rs
 msgid "Renamed"
 msgstr "Naam gewijzigd"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Deleted"
+msgctxt "file"
 msgid "Deleted"
 msgstr "Verwijderd"
 
 #: services/versions/src/state.rs
+#, fuzzy
+#| msgid "Added"
+msgctxt "file"
 msgid "Added"
 msgstr "Toegevoegd"
 
@@ -211,6 +220,7 @@ msgstr "De versie van {author} van {day} vervangt de huidige. De niet-gecommitte
 msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
 msgstr "De versie van {author} van {day} vervangt de huidige, die in de versiegeschiedenis blijft staan."
 
+#. The file is as it was in an older version
 #: services/versions/src/window.rs
 msgid "Restored"
 msgstr "Teruggezet"
@@ -218,3 +228,9 @@ msgstr "Teruggezet"
 #: services/versions/src/window.rs
 msgid "Saved as “{name}”"
 msgstr "Bewaard als ‘{name}’"
+
+#~ msgid "Deleted"
+#~ msgstr "Verwijderd"
+
+#~ msgid "Added"
+#~ msgstr "Toegevoegd"

@@ -18,6 +18,7 @@ msgstr "Woordenboeken"
 msgid "Voices"
 msgstr "Stemmen"
 
+#. Language and speech models
 #: libs/kit/src/component/list.rs
 msgid "Models"
 msgstr "Modellen"
@@ -223,6 +224,7 @@ msgstr "Deze naam is gereserveerd door Windows"
 msgid "Names can’t contain “/”"
 msgstr "Namen mogen geen ‘/’ bevatten"
 
+#. The name of the folder for files that others may see
 #: libs/kit/src/folders.rs
 msgid "Public"
 msgstr "Openbaar"
@@ -330,6 +332,7 @@ msgstr[1] "nog {count} dagen"
 msgid "Contacts"
 msgstr "Contacten"
 
+#. Events in a calendar
 #: libs/kit/src/found.rs
 msgid "Events"
 msgstr "Activiteiten"
@@ -358,6 +361,7 @@ msgstr "Geschiedenis"
 msgid "Other Devices"
 msgstr "Andere apparaten"
 
+#. The state of a device
 #: libs/kit/src/linked.rs
 msgid "Asleep"
 msgstr "In sluimerstand"
@@ -414,6 +418,7 @@ msgstr "Kies een map"
 msgid "Sidebar"
 msgstr "Zijbalk"
 
+#. The verb: has mistakes in a text corrected
 #: libs/kit/src/text_tools.rs
 msgid "Proofread"
 msgstr "Proeflees"
@@ -474,7 +479,11 @@ msgstr "Vat samen"
 msgid "Open in Translate"
 msgstr "Open in Vertaal"
 
+#. A submenu with languages, which translates the text
 #: libs/kit/src/text_tools.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "Vertaal"
 
@@ -561,6 +570,9 @@ msgstr "Middel"
 msgctxt "size"
 msgid "Large"
 msgstr "Groot"
+
+#~ msgid "Translate"
+#~ msgstr "Vertaal"
 
 #~ msgid "Speech Models"
 #~ msgstr "Spraakmodellen"

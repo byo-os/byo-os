@@ -15,6 +15,7 @@ msgstr "Pincel"
 msgid "Calligraphy Pen"
 msgstr "Pluma caligráfica"
 
+#. A thick pen to draw with
 #: apps/paint/src/brush.rs
 msgid "Marker"
 msgstr "Marcador"
@@ -45,6 +46,7 @@ msgstr "Recortar a la selección"
 msgid "Move everything"
 msgstr "Mover todo"
 
+#. When moving a selection, its background is moved, too
 #: apps/paint/src/draw.rs
 msgid "Opaque"
 msgstr "Opaco"
@@ -53,6 +55,7 @@ msgstr "Opaco"
 msgid "Leave out Color 2"
 msgstr "Omitir el color 2"
 
+#. Color 2 is left out when drawing
 #: apps/paint/src/draw.rs
 msgid "Transparent"
 msgstr "Transparente"
@@ -141,6 +144,7 @@ msgstr "Tamaño del lienzo"
 msgid "Resize Image"
 msgstr "Cambiar tamaño de la imagen"
 
+#. The verb, on a button: change the size of the canvas
 #: apps/paint/src/draw.rs
 msgid "Change"
 msgstr "Cambiar"
@@ -331,13 +335,23 @@ msgid "The file couldn’t be opened"
 msgstr "No se pudo abrir el archivo"
 
 #: apps/paint/src/settings.rs
+msgctxt "quality"
+msgid "Medium"
+msgstr ""
+
+#: apps/paint/src/settings.rs
+#, fuzzy
+#| msgid "High"
+msgctxt "quality"
 msgid "High"
 msgstr "Alta"
 
+#. The best quality of a saved image
 #: apps/paint/src/settings.rs
 msgid "Maximum"
 msgstr "Máxima"
 
+#. The activity, not a picture
 #: apps/paint/src/settings.rs
 msgid "Drawing"
 msgstr "Dibujo"
@@ -358,6 +372,7 @@ msgstr "Mostrar cuadrícula de píxeles"
 msgid "At 600% and above"
 msgstr "A partir del 600%"
 
+#. A heading above settings for how images are saved
 #: apps/paint/src/settings.rs
 msgid "Saving"
 msgstr "Guardar"
@@ -366,6 +381,7 @@ msgstr "Guardar"
 msgid "JPEG quality"
 msgstr "Calidad JPEG"
 
+#. Only the edge of a shape is drawn. A noun
 #: apps/paint/src/shapes.rs
 msgid "Outline"
 msgstr "Contorno"
@@ -374,6 +390,7 @@ msgstr "Contorno"
 msgid "Filled with Outline"
 msgstr "Relleno con contorno"
 
+#. Shapes are filled and have no outline
 #: apps/paint/src/shapes.rs
 msgid "Filled"
 msgstr "Relleno"
@@ -390,6 +407,7 @@ msgstr "Selección rectangular"
 msgid "Eraser"
 msgstr "Borrador"
 
+#. The verb: a tool that fills an area with a color
 #: apps/paint/src/tools.rs
 msgid "Fill"
 msgstr "Rellenar"
@@ -438,10 +456,20 @@ msgstr "Elipse"
 msgid "Rounded Rectangle"
 msgstr "Rectángulo redondeado"
 
+#. Only areas of exactly the same color are filled
 #: apps/paint/src/tools.rs
 msgid "Exact"
 msgstr "Exacto"
 
 #: apps/paint/src/tools.rs
+#, fuzzy
+#| msgid "Similar"
+msgctxt "colors"
 msgid "Similar"
 msgstr "Similares"
+
+#~ msgid "High"
+#~ msgstr "Alta"
+
+#~ msgid "Similar"
+#~ msgstr "Similares"

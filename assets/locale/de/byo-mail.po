@@ -50,6 +50,7 @@ msgstr "Einige Daten des Kontos konnten nicht gelöscht werden: {error}"
 msgid "Forwarded message"
 msgstr "Weitergeleitete Nachricht"
 
+#. Who sent an email, in front of the name
 #: services/mail/src/answer.rs
 msgid "From"
 msgstr "Von"
@@ -58,6 +59,7 @@ msgstr "Von"
 msgid "Subject"
 msgstr "Betreff"
 
+#. The people who get an email
 #: services/mail/src/answer.rs
 msgid "To"
 msgstr "An"
@@ -196,6 +198,7 @@ msgstr "Als gelesen markieren"
 msgid "Mark as Unread"
 msgstr "Als ungelesen markieren"
 
+#. The verb: mark a message with a flag
 #: services/mail/src/lists.rs
 msgid "Flag"
 msgstr "Markieren"
@@ -208,6 +211,7 @@ msgstr "Markierung entfernen"
 msgid "The flag must be “seen” or “flagged”."
 msgstr "Die Markierung muss „seen“ oder „flagged“ sein."
 
+#. The verb: moves messages to the archive
 #: services/mail/src/lists.rs
 #: services/mail/src/main.rs
 msgid "Archive"
@@ -217,6 +221,7 @@ msgstr "Archivieren"
 msgid "Move to Junk"
 msgstr "In „Spam“ bewegen"
 
+#. What was done to messages and can be undone
 #: services/mail/src/lists.rs
 msgid "Move"
 msgstr "Bewegen"
@@ -412,6 +417,7 @@ msgctxt "folder"
 msgid "Archive"
 msgstr "Archiv"
 
+#. The folder for unwanted messages
 #: services/mail/src/store.rs
 msgid "Junk"
 msgstr "Spam"

@@ -26,6 +26,7 @@ msgstr "Еда и напитки"
 msgid "Travel and Places"
 msgstr "Путешествия и места"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "Занятия"
@@ -38,6 +39,7 @@ msgstr "Предметы"
 msgid "Symbols and Signs"
 msgstr "Символы и знаки"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "Флаги"
@@ -52,6 +54,9 @@ msgstr "Математика"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "Валюта"
 
@@ -76,6 +81,7 @@ msgstr "Фигуры"
 msgid "Stars and Ornaments"
 msgstr "Звезды и орнаменты"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "Технические"
@@ -128,6 +134,7 @@ msgstr "Суррогат (UTF-16)"
 msgid "Noncharacter"
 msgstr "Не символ"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "Не назначен"
@@ -148,6 +155,7 @@ msgstr "Титульная буква"
 msgid "Modifier letter"
 msgstr "Буква-модификатор"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "Буква"
@@ -180,6 +188,7 @@ msgstr "Другое число"
 msgid "Connector punctuation"
 msgstr "Соединительная пунктуация"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "Тире"
@@ -212,7 +221,11 @@ msgstr "Символ-модификатор"
 msgid "Symbol"
 msgstr "Символ"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "Пробел"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "Желтый"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "Умеренно светлый"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "Умеренно темный"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "Тон кожи"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "Показать в блоке"
+
+#~ msgid "Currency"
+#~ msgstr "Валюта"
+
+#~ msgid "Space"
+#~ msgstr "Пробел"

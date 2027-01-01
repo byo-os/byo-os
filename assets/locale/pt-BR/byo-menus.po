@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "Preencher Tela"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "Mover e Redimensionar"
 
@@ -165,6 +170,7 @@ msgstr "Mover para {screen}"
 msgid "Bring All to Front"
 msgstr "Trazer Todas para a Frente"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "Janela"

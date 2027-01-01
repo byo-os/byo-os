@@ -39,10 +39,12 @@ msgstr "חזרה לגרסה השמורה"
 msgid "Not responding"
 msgstr "לא מגיב"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "פעילות"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "בדיקה"
@@ -59,6 +61,7 @@ msgstr "חיבורים של יישומים"
 msgid "App Rules"
 msgstr "כללים ליישומים"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "מתוך system.toml"
 msgid "Profile “{name}”"
 msgstr "הפרופיל ״{name}״"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "פועל"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "לא פועל"
@@ -236,21 +240,25 @@ msgstr "נרשם ביומן בלבד"
 msgid "Blocked"
 msgstr "חסומים"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "תוכנית"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "פעולה"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "תוצאה"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "מציג איזה כלל מחליט על פעולה. שינויים שע
 msgid "Shows which rule decides about an action."
 msgstr "מציג איזה כלל מחליט על פעולה."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "נמען"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "כלשהו"
@@ -318,6 +333,12 @@ msgstr "חומת אש"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "פרוטוקול שולחן העבודה"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "שליחת אירועים"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "אירוע"
 
@@ -642,6 +666,7 @@ msgstr "קריאת אירועים"
 msgid "Send requests"
 msgstr "שליחת בקשות"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "בקשה"
@@ -662,6 +687,7 @@ msgstr "סיום תוכניות"
 msgid "Set environment variables"
 msgstr "הגדרת משתני סביבה"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "משתנה"
@@ -772,6 +798,9 @@ msgstr "הוחלט לפי הכלל שלכם ״{rule}״."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "אין כלל שחל על כך."
+
+#~ msgid "Event"
+#~ msgstr "אירוע"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "הכלל עבור ״{app}״"

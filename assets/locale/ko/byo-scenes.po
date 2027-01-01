@@ -22,6 +22,7 @@ msgstr "시계"
 msgid "The time and the day, which wander around slowly."
 msgstr "시간과 날짜가 천천히 돌아다닙니다."
 
+#. The text that a screen saver shows. A noun
 #: libs/scenes/src/savers/basics.rs
 msgid "Message"
 msgstr "메시지"
@@ -42,6 +43,7 @@ msgstr "모서리를 향해"
 msgid "Our logo goes from edge to edge. Will it hit the corner?"
 msgstr "로고가 이쪽 끝에서 저쪽 끝으로 움직입니다. 과연 모서리에 딱 맞을까요?"
 
+#. The northern lights, a screen saver
 #: libs/scenes/src/savers/calm.rs
 msgid "Aurora"
 msgstr "오로라"
@@ -58,6 +60,7 @@ msgstr "바람결"
 msgid "Thousands of soft strokes that turn with a wind nobody feels."
 msgstr "아무도 느끼지 못하는 바람에 몸을 맡긴 수천 개의 부드러운 선."
 
+#. The name of a screen saver that writes this word
 #: libs/scenes/src/savers/calm.rs
 msgid "Hello"
 msgstr "안녕하세요"
@@ -90,6 +93,7 @@ msgstr "도시의 밤"
 msgid "Lights go on and off behind windows, and sometimes a star falls."
 msgstr "창문마다 불이 켜졌다 꺼지고, 가끔 별똥별도 떨어집니다."
 
+#. Driving a car into the sunset
 #: libs/scenes/src/savers/calm.rs
 #: libs/scenes/src/walls/fun.rs
 msgid "Sunset Drive"
@@ -155,6 +159,7 @@ msgstr "비눗방울"
 msgid "Bubbles float in front of your wallpaper."
 msgstr "비눗방울이 배경화면 앞을 둥둥 떠다닙니다."
 
+#. The name of a screen saver
 #: libs/scenes/src/savers/classics.rs
 msgid "Flurry"
 msgstr "빛의 소용돌이"
@@ -171,6 +176,7 @@ msgstr "글자 비"
 msgid "Green characters fall. You know the movie."
 msgstr "초록색 글자가 쏟아집니다. 어떤 영화인지 아시죠?"
 
+#. The name of a screen saver: Conway’s Game of Life
 #: libs/scenes/src/savers/classics.rs
 msgid "Life"
 msgstr "생명"
@@ -195,6 +201,7 @@ msgstr "불꽃놀이"
 msgid "Above a lake, without the noise."
 msgstr "호수 위에서, 시끄러운 소리 없이."
 
+#. A screen saver with jumping cards, as at the end of a card game
 #: libs/scenes/src/savers/classics.rs
 msgid "You Won"
 msgstr "승리했습니다"
@@ -203,6 +210,7 @@ msgstr "승리했습니다"
 msgid "The best part of a card game, without having to play it."
 msgstr "카드 게임의 가장 신나는 순간을 게임도 하지 않고 즐기세요."
 
+#. The name of a screen saver with pipes
 #: libs/scenes/src/savers/depth.rs
 msgid "Plumbing"
 msgstr "배관 공사"
@@ -308,14 +316,21 @@ msgid "Your wallpaper gets too warm."
 msgstr "배경화면이 더위를 먹었습니다."
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Basic"
+msgctxt "screen savers"
 msgid "Basic"
 msgstr "기본"
 
+#. A group of screen savers as they were in the past
 #: libs/scenes/src/savers.rs
 msgid "Classics"
 msgstr "클래식"
 
 #: libs/scenes/src/savers.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "mood"
 msgid "Calm"
 msgstr "차분함"
 
@@ -348,6 +363,7 @@ msgstr "유리 글자"
 msgid "Terminal Prompt"
 msgstr "터미널 프롬프트"
 
+#. The name of an abstract wallpaper
 #: libs/scenes/src/walls/art.rs
 msgid "Bloom"
 msgstr "블룸"
@@ -356,6 +372,7 @@ msgstr "블룸"
 msgid "Bloom, Rose"
 msgstr "블룸, 로즈"
 
+#. A wallpaper with long, smooth waves like those of the sea
 #: libs/scenes/src/walls/art.rs
 msgid "Swell"
 msgstr "너울"
@@ -416,6 +433,7 @@ msgstr "아쿠아, 그래파이트"
 msgid "Afterglow"
 msgstr "잔광"
 
+#. A wallpaper that looks like glazed ceramics
 #: libs/scenes/src/walls/art.rs
 msgid "Glazed"
 msgstr "유약"
@@ -592,6 +610,7 @@ msgstr "루트 창 무늬"
 msgid "Corduroy"
 msgstr "코듀로이"
 
+#. A wallpaper that looks like wool
 #: libs/scenes/src/walls/tiles.rs
 msgid "Knitted"
 msgstr "뜨개질"
@@ -640,6 +659,7 @@ msgstr "아주 작은 글자"
 msgid "Lost Pointers"
 msgstr "길 잃은 포인터"
 
+#. An adjective: abstract wallpapers
 #: libs/scenes/src/walls.rs
 msgid "Abstract"
 msgstr "추상"
@@ -651,3 +671,9 @@ msgstr "풍경"
 #: libs/scenes/src/walls.rs
 msgid "Patterns"
 msgstr "패턴"
+
+#~ msgid "Basic"
+#~ msgstr "기본"
+
+#~ msgid "Calm"
+#~ msgstr "차분함"

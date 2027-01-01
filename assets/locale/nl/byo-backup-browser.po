@@ -48,6 +48,7 @@ msgstr "Geschiedenis"
 msgid "Show Files"
 msgstr "Toon bestanden"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "Eerder"
@@ -131,6 +132,7 @@ msgstr "Bekijk je bestanden zoals ze waren en zet ze terug."
 msgid "Earlier versions"
 msgstr "Eerdere versies"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "Nog geen"
@@ -259,6 +261,7 @@ msgstr "Schijven"
 msgid "{free} of {total} available"
 msgstr "{free} van {total} beschikbaar"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -467,6 +470,7 @@ msgstr "QR-code"
 msgid "Backup Key"
 msgstr "Sleutel van reservekopieën"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "Voor"
@@ -483,6 +487,13 @@ msgstr "Deze computer"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} beschikbaar)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "Bied aan"
@@ -676,6 +687,7 @@ msgstr "Wijzig de grootte voor ‘{name}’"
 msgid "Size in GB"
 msgstr "Grootte in GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "Wijzig"
@@ -778,6 +790,7 @@ msgstr "Gebruik netwerken die geld kunnen kosten"
 msgid "Upload speed"
 msgstr "Uploadsnelheid"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "Onbeperkt"

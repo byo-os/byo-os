@@ -181,6 +181,7 @@ fn choices(of: &Question, around: &Around, page: &mut Page) {
             "options",
             format!(
                 "once={}\nrestart={}\nalways={}",
+                // Translators: How long an answer counts: only this time
                 tr!("Once"),
                 tr!("Until restart"),
                 tr!("Always")

@@ -179,18 +179,23 @@ msgstr "طرح رنگ"
 msgid "Customize…"
 msgstr "سفارشی کردن…"
 
+#. The title of a small window that doesn’t have the focus, to show its colors
 #: apps/preferences/src/colors.rs
 msgid "Inactive"
 msgstr "غیرفعال"
 
+#. Title of a small picture of the active window
 #: apps/preferences/src/colors.rs
 msgid "Active"
 msgstr "فعال"
 
+#. An example of text that is selected
 #: apps/preferences/src/colors.rs
 msgid "Selected"
 msgstr "انتخاب‌شده"
 
+#. An example of a button in a window
+#. The menus of an app are behind one button
 #: apps/preferences/src/colors.rs
 #: apps/preferences/src/matching.rs
 msgid "Button"
@@ -373,6 +378,7 @@ msgstr "خیلی کوچک"
 msgid "Extra large"
 msgstr "خیلی بزرگ"
 
+#. A size of icons
 #: apps/preferences/src/desktop.rs
 msgid "Huge"
 msgstr "خیلی بزرگ"
@@ -448,6 +454,7 @@ msgstr "نقره‌ای"
 msgid "Teal"
 msgstr "سبزآبی"
 
+#. The color navy blue
 #: apps/preferences/src/desktop.rs
 msgid "Navy"
 msgstr "سرمه‌ای"
@@ -512,6 +519,7 @@ msgstr "تصویر در حالت تیره"
 msgid "Use Same Image"
 msgstr "استفاده از همان تصویر"
 
+#. How the wallpaper fits the screen
 #: apps/preferences/src/desktop.rs
 msgid "Scaling"
 msgstr "مقیاس‌بندی"
@@ -629,10 +637,12 @@ msgstr "متن و کنترل‌ها واضح هستند. فقط آنچه برن�
 msgid "Fractional scaling"
 msgstr "مقیاس‌بندی کسری"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Sharp"
 msgstr "واضح"
 
+#. How text is drawn at scales such as 125 %: as sharp as possible
 #: apps/preferences/src/display.rs
 msgid "Uniform"
 msgstr "یکنواخت"
@@ -657,6 +667,7 @@ msgstr "نرم‌افزاری، بدون ترکیب لایه‌ها"
 msgid "Software, Simplified"
 msgstr "نرم‌افزاری، ساده‌شده"
 
+#. How many colors there are
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/screens.rs
 msgid "Millions"
@@ -679,10 +690,12 @@ msgstr "۴ درجهٔ خاکستری"
 msgid "Black and White"
 msgstr "سیاه و سفید"
 
+#. The size of pixels
 #: apps/preferences/src/display.rs
 msgid "Normal"
 msgstr "معمولی"
 
+#. What draws the screen: the graphics processor or software
 #: apps/preferences/src/display.rs
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/undo.rs
@@ -782,6 +795,7 @@ msgstr "منوی برنامه‌ها"
 msgid "Top of screen"
 msgstr "بالای صفحه"
 
+#. Where the menu bar of apps is
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "In windows"
@@ -789,9 +803,9 @@ msgstr "در پنجره‌ها"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
-#: apps/preferences/src/screen_keys.rs
+msgctxt "menu"
 msgid "Floating"
-msgstr "شناور"
+msgstr ""
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
@@ -997,12 +1011,13 @@ msgstr "بلندی صدا"
 msgid "Unmute"
 msgstr "باصدا"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
 msgid "Output"
 msgstr "خروجی"
 
+#. For sound, such as a microphone
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/system.rs
 msgid "Input"
 msgstr "ورودی"
 
@@ -1066,7 +1081,7 @@ msgid "Low Power"
 msgstr "کم‌مصرف"
 
 #: apps/preferences/src/hardware.rs
-#: apps/preferences/src/speech.rs
+msgctxt "power"
 msgid "Balanced"
 msgstr "متعادل"
 
@@ -1162,6 +1177,7 @@ msgstr "کادرهای تک‌خطی در حالت درج شروع می‌شون
 msgid "Text editing"
 msgstr "ویرایش متن"
 
+#. The ordinary keys for editing text, next to “Emacs” and “Vim”
 #: apps/preferences/src/keys.rs
 msgid "Standard"
 msgstr "استاندارد"
@@ -1189,6 +1205,7 @@ msgstr "هنگام پیمایش"
 msgid "Overscroll"
 msgstr "پیمایش فراتر از انتها"
 
+#. What happens when scrolling past the end
 #: apps/preferences/src/looks.rs
 msgid "Bounce"
 msgstr "جهش"
@@ -1232,6 +1249,7 @@ msgstr "پویانمایی پنجره‌ها"
 msgid "Fade and zoom"
 msgstr "محو شدن و بزرگ‌نمایی"
 
+#. An animation: windows fade in and out
 #: apps/preferences/src/looks.rs
 msgid "Fade"
 msgstr "رنگ‌پریده"
@@ -1403,6 +1421,7 @@ msgstr "تنظیمات در دسترس نیست، چون byo-settings در حا�
 msgid "Nudge Flat"
 msgstr "Nudge تخت"
 
+#. App icons keep the shape that they have
 #: apps/preferences/src/matching.rs
 msgid "Original"
 msgstr "پروندهٔ اصلی"
@@ -1415,6 +1434,7 @@ msgstr "گوشه‌گرد"
 msgid "Squircle"
 msgstr "مربع نرم"
 
+#. The shape of app icons
 #: apps/preferences/src/matching.rs
 msgid "Circle"
 msgstr "دایره"
@@ -1448,6 +1468,7 @@ msgstr "جای داک"
 msgid "App menu style"
 msgstr "سبک منوی برنامه‌ها"
 
+#. The menus of an app are shown as a row of titles, not as one button
 #: apps/preferences/src/matching.rs
 msgid "Titles"
 msgstr "عنوان‌ها"
@@ -1484,6 +1505,7 @@ msgstr "کاغذدیواری زمینه"
 msgid "Same for all"
 msgstr "یکسان برای همه"
 
+#. Each app has another accent color
 #: apps/preferences/src/matching.rs
 msgid "Different"
 msgstr "متفاوت"
@@ -1547,6 +1569,7 @@ msgstr "میزکار و داک"
 msgid "Menus"
 msgstr "منوها"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/matching.rs
 #: apps/preferences/src/pages.rs
 msgid "Windows"
@@ -1608,6 +1631,7 @@ msgstr "صندوق ورودی"
 msgid "Photos"
 msgstr "عکس‌ها"
 
+#. The folder with all files of a person
 #: apps/preferences/src/mini.rs
 msgid "Home"
 msgstr "خانه"
@@ -1656,6 +1680,7 @@ msgstr "گوجه‌فرنگی"
 msgid "Not Next to It"
 msgstr "کنار آن نیست"
 
+#. The other device is above this display
 #: apps/preferences/src/neighbors.rs
 msgid "Above"
 msgstr "بالای آن"
@@ -1668,6 +1693,7 @@ msgstr "پایین آن"
 msgid "Not on the same network"
 msgstr "در همین شبکه نیست"
 
+#. The state of another device, whose screen is locked
 #: apps/preferences/src/neighbors.rs
 msgid "Locked"
 msgstr "قفل‌شده"
@@ -1760,11 +1786,13 @@ msgstr "نمی‌توان پرونده‌های VPN را روی این رایا�
 msgid "Couldn’t import the file"
 msgstr "پرونده درون‌برد نشد"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Opening archives"
 msgstr "باز کردن بایگانی‌ها"
 
+#. An option: archives are extracted when opened
 #: apps/preferences/src/others.rs
 msgid "Extract"
 msgstr "استخراج"
@@ -1772,6 +1800,13 @@ msgstr "استخراج"
 #: apps/preferences/src/others.rs
 msgid "Show contents"
 msgstr "محتوا نمایش داده شود"
+
+#. A heading above settings for searching files
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/undo.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/preferences/src/others.rs
 msgid "When off, only file names are searched"
@@ -1796,6 +1831,7 @@ msgstr "فقط وقتی آنلاین هستند"
 msgid "Pause indexing"
 msgstr "مکث نمایه‌سازی"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/others.rs
 #: apps/preferences/src/pages.rs
 msgid "Index"
@@ -1839,6 +1875,7 @@ msgstr "چند ثانیه در گوشه ظاهر می‌شود. آن را بزن
 msgid "Include window shadows"
 msgstr "همراه با سایهٔ پنجره‌ها"
 
+#. A heading above settings for videos of the screen
 #: apps/preferences/src/others.rs
 msgid "Recordings"
 msgstr "ضبط‌ها"
@@ -1896,6 +1933,7 @@ msgid_plural "After {count} minutes"
 msgstr[0] "پس از {count} دقیقه"
 msgstr[1] "پس از {count} دقیقه"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/others.rs
 msgid "Lock screen"
 msgstr "صفحهٔ قفل"
@@ -1977,6 +2015,7 @@ msgstr "موارد سنجاق‌شده شمرده نمی‌شوند"
 msgid "Maximum number"
 msgstr "حداکثر تعداد"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/preferences/src/others.rs
 msgid "Keep for"
 msgstr "مدت نگهداری"
@@ -1997,6 +2036,7 @@ msgstr "۳۰ روز"
 msgid "1 year"
 msgstr "۱ سال"
 
+#. How long something is kept
 #: apps/preferences/src/others.rs
 msgid "Forever"
 msgstr "برای همیشه"
@@ -2122,6 +2162,7 @@ msgctxt "search"
 msgid "panel taskbar"
 msgstr "پنل نوار وظیفه تسک‌بار"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "hot corners"
@@ -2168,6 +2209,9 @@ msgid "screen screens monitor monitors resolution arrangement"
 msgstr "صفحه نمایشگر مانیتور وضوح رزولوشن چیدمان"
 
 #: apps/preferences/src/pages.rs
+#, fuzzy
+#| msgid "Power"
+msgctxt "battery"
 msgid "Power"
 msgstr "برق"
 
@@ -2239,10 +2283,12 @@ msgctxt "search"
 msgid "system computer"
 msgstr "سیستم سامانه رایانه کامپیوتر"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgid "About"
 msgstr "درباره"
 
+#. A page with information about this computer
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "version computer processor memory licenses"
@@ -2359,10 +2405,12 @@ msgctxt "search"
 msgid "sandbox restrict files network access apps"
 msgstr "سندباکس sandbox محدود پرونده فایل شبکه دسترسی برنامه"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgid "Lock Screen"
 msgstr "قفل کردن صفحه"
 
+#. What is shown while the screen is locked. A noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
@@ -2864,16 +2912,19 @@ msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "حروف بزرگ جمله صفحه‌کلید روی صفحه shift"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Period shortcut"
 msgstr "میان‌بر نقطه"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "full stop double tap space twice on-screen keyboard"
 msgstr "نقطه دو بار فاصله صفحه‌کلید روی صفحه"
 
+#. Each letter is shown larger while its key is pressed
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Character previews"
@@ -2932,6 +2983,7 @@ msgctxt "search"
 msgid "predict sentences words ai language model on-screen keyboard"
 msgstr "پیش‌بینی جمله کلمه واژه هوش مصنوعی ai مدل زبانی صفحه‌کلید کیبورد"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Smart punctuation"
@@ -2961,11 +3013,13 @@ msgctxt "search"
 msgid "control option command escape tab terminal code"
 msgstr "control option command escape tab ctrl alt پایانه ترمینال کد"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screen_keys.rs
 msgid "Key clicks"
 msgstr "صدای کلیدها"
 
+#. Sounds of the keyboard on the screen
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "sound of the on-screen keyboard"
@@ -3541,6 +3595,7 @@ msgctxt "search"
 msgid "share print other devices"
 msgstr "هم‌رسانی چاپ پرینت دستگاه‌های دیگر"
 
+#. What happens when someone opens an archive
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "an archive zip extract"
@@ -3561,6 +3616,7 @@ msgctxt "search"
 msgid "stop index battery"
 msgstr "توقف نمایه باتری"
 
+#. What makes finding files fast. The noun
 #: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "rebuild search missing results"
@@ -3928,6 +3984,7 @@ msgstr "زبانه‌ها در پایین"
 msgid "Separate page"
 msgstr "صفحهٔ جداگانه"
 
+#. The small numbers at the icons of apps
 #: apps/preferences/src/programs.rs
 #: apps/preferences/src/undo.rs
 msgid "Badges"
@@ -3968,10 +4025,15 @@ msgstr "نمایشگر و خواب"
 msgid "Sleep when plugged in"
 msgstr "خواب هنگام اتصال به برق"
 
+#. A label for how long it takes until the computer sleeps
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Sleep"
+msgctxt "noun"
 msgid "Sleep"
 msgstr "خواب"
 
+#. A different screen saver each time
 #: apps/preferences/src/saver.rs
 msgid "Random"
 msgstr "تصادفی"
@@ -3984,6 +4046,7 @@ msgstr "هر بار یکی دیگر."
 msgid "Start Now"
 msgstr "شروع هم‌اکنون"
 
+#. The text that a screen saver shows. A noun
 #: apps/preferences/src/saver.rs
 msgid "Message"
 msgstr "پیام"
@@ -3992,7 +4055,11 @@ msgstr "پیام"
 msgid "Choose Folder…"
 msgstr "انتخاب پوشه…"
 
+#. A label for how long it takes until the screen saver starts
 #: apps/preferences/src/saver.rs
+#, fuzzy
+#| msgid "Start"
+msgctxt "noun"
 msgid "Start"
 msgstr "شروع"
 
@@ -4037,10 +4104,12 @@ msgstr "یادگیری واژه‌های جدید"
 msgid "Words stay on this device"
 msgstr "واژه‌ها روی این دستگاه می‌مانند"
 
+#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "برای درج نقطه، کلید فاصله را دو بار بزنید"
 
+#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "از گیومه‌ها و خط تیره‌های حروف‌نگاری استفاده می‌کند"
@@ -4074,9 +4143,15 @@ msgstr "دست چپ"
 msgid "Right Hand"
 msgstr "دست راست"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: apps/preferences/src/screen_keys.rs
 msgid "Split"
 msgstr "دوبخشی"
+
+#. The on-screen keyboard floats above everything else
+#: apps/preferences/src/screen_keys.rs
+msgid "Floating"
+msgstr "شناور"
 
 #: apps/preferences/src/screen_keys.rs
 msgid "English (US)"
@@ -4138,6 +4213,7 @@ msgstr "برای نشانی‌ها و گذرواژه‌ها همیشه هست"
 msgid "Add keyboard"
 msgstr "افزودن صفحه‌کلید"
 
+#. How words are typed on number keys: with one press for each letter (T9)
 #: apps/preferences/src/screen_keys.rs
 msgid "Predictive"
 msgstr "پیش‌بینی‌کننده"
@@ -4165,6 +4241,12 @@ msgstr "در تلفن‌ها، و در جاهای دیگر هنگام انتخا
 #: apps/preferences/src/screen_keys.rs
 msgid "Stays on the screen, even if nothing takes text"
 msgstr "روی صفحه می‌ماند، حتی اگر جایی برای متن نباشد"
+
+#. A label for when the on-screen keyboard is shown: “Automatic”, “Always”, “Never”
+#: apps/preferences/src/screen_keys.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "In Text Fields"
@@ -4194,6 +4276,7 @@ msgstr "بارگیری رایج‌ترین واژه‌های حدود ۴۰ زب�
 msgid "Word lists"
 msgstr "فهرست‌های واژه"
 
+#. The button that downloads word lists or a model
 #: apps/preferences/src/screen_keys.rs
 msgid "Get…"
 msgstr "دریافت…"
@@ -4215,12 +4298,12 @@ msgstr "واژه‌های یادگرفته‌شده"
 msgid "Removed suggestions"
 msgstr "پیشنهادهای برداشته‌شده"
 
+#. Lets the keyboard suggest the removed words again
 #: apps/preferences/src/screen_keys.rs
-#: apps/preferences/src/screens.rs
-#: apps/preferences/src/sheet.rs
 msgid "Restore"
 msgstr "بازیابی"
 
+#. Keys of a keyboard
 #: apps/preferences/src/screen_keys.rs
 msgid "Keys"
 msgstr "کلیدها"
@@ -4270,6 +4353,7 @@ msgstr "کلیدهای ناوبری و صفحهٔ اعداد"
 msgid "Additional keys"
 msgstr "کلیدهای اضافی"
 
+#. Sounds and vibration when keys are pressed
 #: apps/preferences/src/screen_keys.rs
 msgid "Feedback"
 msgstr "بازخورد"
@@ -4277,6 +4361,12 @@ msgstr "بازخورد"
 #: apps/preferences/src/screen_keys.rs
 msgid "A computer keyboard for the mouse or a touchscreen"
 msgstr "صفحه‌کلید رایانه برای موشی یا صفحهٔ لمسی"
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+msgctxt "computer"
+msgid "Desktop"
+msgstr ""
 
 #: apps/preferences/src/screen_keys.rs
 msgid "Docked"
@@ -4324,6 +4414,7 @@ msgstr "فضاهای کاری"
 msgid "Shared ones switch on all displays at once"
 msgstr "فضاهای مشترک در همهٔ نمایشگرها هم‌زمان عوض می‌شوند"
 
+#. Each display has its own workspaces; the other choice is “Shared”
 #: apps/preferences/src/screens.rs
 msgid "Separate"
 msgstr "جداگانه"
@@ -4341,6 +4432,7 @@ msgstr "شماره و نام هر نمایشگر را روی آن نشان می�
 msgid "Display numbers"
 msgstr "شمارهٔ نمایشگرها"
 
+#. The button that shows on each display which one it is
 #: apps/preferences/src/screens.rs
 msgid "Identify"
 msgstr "شناسایی"
@@ -4369,10 +4461,12 @@ msgstr "استفاده به عنوان"
 msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
 msgstr "تلفن‌ها صفحهٔ خانه و برنامه‌هایی دارند که صفحه را پر می‌کنند. در کنار نمایشگرهای دیگر چیده نمی‌شوند."
 
+#. The screen is higher than wide
 #: apps/preferences/src/screens.rs
 msgid "Portrait"
 msgstr "عمودی"
 
+#. The screen is wider than high
 #: apps/preferences/src/screens.rs
 msgid "Landscape"
 msgstr "افقی"
@@ -4411,10 +4505,18 @@ msgstr[1] "اگر وضوح جدید را نگه ندارید، وضوح قبلی
 msgid "Keep This Resolution?"
 msgstr "این وضوح نگه داشته شود؟"
 
+#. The button that keeps the new settings of displays, instead of restoring the old ones
+#. The button that keeps the new settings, instead of restoring the old ones
 #: apps/preferences/src/screens.rs
 #: apps/preferences/src/sheet.rs
 msgid "Keep"
 msgstr "نگه داشتن"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgctxt "settings"
+msgid "Restore"
+msgstr ""
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -4428,10 +4530,12 @@ msgstr "WEP (ناامن)"
 msgid "WPA Enterprise"
 msgstr "WPA سازمانی"
 
+#. The Wi-Fi signal
 #: apps/preferences/src/sheet.rs
 msgid "Weak"
 msgstr "ضعیف"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Fair"
 msgstr "متوسط"
@@ -4440,6 +4544,7 @@ msgstr "متوسط"
 msgid "Good"
 msgstr "خوب"
 
+#. How strong a Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Excellent"
 msgstr "عالی"
@@ -4504,6 +4609,7 @@ msgstr "تغییرات اعمال نشدند"
 msgid "Automatic (DHCP)"
 msgstr "خودکار (DHCP)"
 
+#. Network addresses are entered by hand, instead of Automatic (DHCP)
 #: apps/preferences/src/sheet.rs
 msgid "Manual"
 msgstr "دستی"
@@ -4616,6 +4722,7 @@ msgstr "شبکهٔ حجمی"
 msgid "Connection"
 msgstr "اتصال"
 
+#. How strong the Wi-Fi signal is
 #: apps/preferences/src/sheet.rs
 msgid "Signal"
 msgstr "سیگنال"
@@ -4625,6 +4732,7 @@ msgstr "سیگنال"
 msgid "{channel} ({band} GHz)"
 msgstr "{channel} ({band} GHz)"
 
+#. The channel of a Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Channel"
 msgstr "کانال"
@@ -4649,6 +4757,7 @@ msgstr "نشانی IPv6"
 msgid "Hardware address"
 msgstr "نشانی سخت‌افزاری"
 
+#. A network interface, such as eth0
 #: apps/preferences/src/sheet.rs
 msgid "Interface"
 msgstr "رابط"
@@ -4666,6 +4775,9 @@ msgid "Unpair…"
 msgstr "لغو جفت‌سازی…"
 
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Join"
+msgctxt "network"
 msgid "Join"
 msgstr "پیوستن"
 
@@ -4718,10 +4830,12 @@ msgstr "برای استفادهٔ دوباره، باید آن را دوباره
 msgid "Its settings will be deleted."
 msgstr "تنظیمات آن حذف می‌شوند."
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "Forget"
 msgstr "فراموش کردن"
 
+#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "برای پیوستن دوباره به این شبکه به گذرواژه نیاز خواهید داشت."
@@ -4734,6 +4848,7 @@ msgstr "هدست"
 msgid "Headphones"
 msgstr "هدفون"
 
+#. A loudspeaker, not a person
 #: apps/preferences/src/sheet.rs
 msgid "Speaker"
 msgstr "بلندگو"
@@ -4746,7 +4861,11 @@ msgstr "موشی"
 msgid "Game controller"
 msgstr "دستهٔ بازی"
 
+#. A graphics tablet with a pen, not a computer
 #: apps/preferences/src/sheet.rs
+#, fuzzy
+#| msgid "Tablet"
+msgctxt "drawing"
 msgid "Tablet"
 msgstr "رایانهٔ لوحی"
 
@@ -4778,6 +4897,7 @@ msgstr "دو بار زدن Control"
 msgid "Press Alt Twice"
 msgstr "دو بار زدن Alt"
 
+#. A kind of dictation that writes words while someone speaks
 #: apps/preferences/src/speech.rs
 msgid "Live"
 msgstr "زنده"
@@ -4786,10 +4906,17 @@ msgstr "زنده"
 msgid "Online Service"
 msgstr "خدمت آنلاین"
 
+#. A speech model that is fast, but makes more mistakes
 #: apps/preferences/src/speech.rs
 msgid "Fast"
 msgstr "سریع"
 
+#. A speech model that is neither the fastest nor the most accurate
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "متعادل"
+
+#. A speech model that makes few mistakes
 #: apps/preferences/src/speech.rs
 msgid "Accurate"
 msgstr "دقیق"
@@ -4806,6 +4933,7 @@ msgstr "آنچه می‌گویید روی همین رایانه به متن تب
 msgid "Use the microphone for dictation"
 msgstr "استفاده از میکروفون برای دیکته"
 
+#. The keys that start dictation
 #: apps/preferences/src/speech.rs
 msgid "Shortcut"
 msgstr "میان‌بر"
@@ -4833,6 +4961,9 @@ msgstr "اگر رایانهٔ شما به اندازهٔ کافی سریع با�
 #: apps/preferences/src/speech.rs
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "مدل"
 
@@ -4862,7 +4993,11 @@ msgstr "صدا"
 msgid "Not Installed"
 msgstr "نصب نیست"
 
+#. A label next to a button that plays how the voice sounds
 #: apps/preferences/src/speech.rs
+#, fuzzy
+#| msgid "Sample"
+msgctxt "sound"
 msgid "Sample"
 msgstr "نمونه"
 
@@ -4894,6 +5029,7 @@ msgstr "افزودن زبان"
 msgid "Date and time"
 msgstr "تاریخ و زمان"
 
+#. A button to change the date and time
 #: apps/preferences/src/system.rs
 msgid "Set…"
 msgstr "تنظیم…"
@@ -4979,6 +5115,7 @@ msgstr "فارنهایت"
 msgid "Temperature"
 msgstr "دما"
 
+#. Units such as kilometers
 #: apps/preferences/src/system.rs
 msgid "Metric"
 msgstr "متریک"
@@ -5003,6 +5140,7 @@ msgstr "چاپگری یافت نشد"
 msgid "Printing"
 msgstr "در حال چاپ"
 
+#. The state of a printer
 #: apps/preferences/src/system.rs
 msgid "Ready"
 msgstr "آماده"
@@ -5051,10 +5189,16 @@ msgstr "باز کردن تنظیمات سامانه"
 msgid "VPN files"
 msgstr "پرونده‌های VPN"
 
+#: apps/preferences/src/system.rs
+msgctxt "keyboard and mouse"
+msgid "Input"
+msgstr ""
+
 #: apps/preferences/src/themes.rs
 msgid "Modern"
 msgstr "مدرن"
 
+#. A group of themes that look like Windows, named after the city
 #: apps/preferences/src/themes.rs
 msgid "Redmond"
 msgstr "Redmond"
@@ -5067,6 +5211,7 @@ msgstr "Cupertino"
 msgid "Mountain View"
 msgstr "Mountain View"
 
+#. A group of themes that look like Unix workstations of the 1990s
 #: apps/preferences/src/themes.rs
 msgid "Workstations"
 msgstr "ایستگاه‌های کاری"
@@ -5088,9 +5233,22 @@ msgstr "هماهنگ کردن تنظیمات با زمینه…"
 msgid "If there isn’t enough space, icons at the top are hidden first"
 msgstr "اگر فضای کافی نباشد، نمادهای بالای فهرست زودتر پنهان می‌شوند"
 
+#. Which icon comes after which
 #: apps/preferences/src/tray.rs
 msgid "Order"
 msgstr "ترتیب"
+
+#. A choice for an icon in the menu bar: “Show”, “Only when needed” or “Hide”
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Show"
+msgstr ""
+
+#. A choice for an icon in the menu bar: it is never shown
+#: apps/preferences/src/tray.rs
+msgctxt "state"
+msgid "Hide"
+msgstr ""
 
 #: apps/preferences/src/tray.rs
 msgid "In “{name}”"
@@ -5337,6 +5495,7 @@ msgstr "محدودهٔ دینامیکی بالا"
 msgid "Dock Hiding"
 msgstr "پنهان شدن داک"
 
+#. In “Undo Change of Minimizing”: where minimized windows go
 #: apps/preferences/src/undo.rs
 msgid "Minimizing"
 msgstr "کمینه کردن"
@@ -5409,6 +5568,7 @@ msgstr "واحدهای اندازه‌گیری"
 msgid "First Day of the Week"
 msgstr "نخستین روز هفته"
 
+#. Whether apps on a phone have a row of tabs at the bottom
 #: apps/preferences/src/undo.rs
 msgid "Tabs"
 msgstr "زبانه‌ها"
@@ -5537,6 +5697,7 @@ msgstr "ویرایش متن"
 msgid "Keyboard Navigation"
 msgstr "پیمایش با صفحه‌کلید"
 
+#. A small panel that holds files while they are dragged from one place to another
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/windows.rs
 msgid "Shelf"
@@ -5678,6 +5839,7 @@ msgstr "جابه‌جایی با Shift"
 msgid "Chinese Punctuation"
 msgstr "نشانه‌گذاری چینی"
 
+#. In “Undo Change of Learning”: whether input methods learn from what someone chooses
 #: apps/preferences/src/undo.rs
 msgid "Learning"
 msgstr "یادگیری"
@@ -5687,6 +5849,7 @@ msgstr "یادگیری"
 msgid "Provider"
 msgstr "ارائه‌دهنده"
 
+#. How long a language model thinks before it answers
 #: apps/preferences/src/undo.rs
 #: apps/preferences/src/writing.rs
 msgid "Effort"
@@ -5700,10 +5863,12 @@ msgstr "پین"
 msgid "4 to 16 digits"
 msgstr "۴ تا ۱۶ رقم"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Pattern"
 msgstr "الگو"
 
+#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "امنیت کمتر از پین"
@@ -5776,6 +5941,7 @@ msgstr "منبع‌های آنلاین می‌توانند نشانی IP شما 
 msgid "Source"
 msgstr "منبع"
 
+#. What the wallpapers show, such as landscapes
 #: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "موضوع"
@@ -5964,6 +6130,27 @@ msgstr "متن فقط وقتی فرستاده می‌شود که یک ابزار
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "اجازهٔ دریافت متن"
+
+#~ msgid "Power"
+#~ msgstr "برق"
+
+#~ msgid "Sleep"
+#~ msgstr "خواب"
+
+#~ msgid "Start"
+#~ msgstr "شروع"
+
+#~ msgid "Join"
+#~ msgstr "پیوستن"
+
+#~ msgid "Tablet"
+#~ msgstr "رایانهٔ لوحی"
+
+#~ msgid "Model"
+#~ msgstr "مدل"
+
+#~ msgid "Sample"
+#~ msgstr "نمونه"
 
 #~ msgid "Image"
 #~ msgstr "تصویر"

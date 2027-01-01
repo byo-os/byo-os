@@ -214,7 +214,11 @@ msgstr "Não é possível bloquear o ecrã"
 msgid "Passwords can’t be checked on this computer."
 msgstr "Não é possível verificar palavras-passe neste computador."
 
+#. The name of the program that locks the screen
 #: services/lock/src/main.rs
+#, fuzzy
+#| msgid "Lock"
+msgctxt "noun"
 msgid "Lock"
 msgstr "Bloquear"
 
@@ -240,6 +244,7 @@ msgstr "PIN incorreto"
 msgid "Too many attempts. Enter your password."
 msgstr "Demasiadas tentativas. Introduza a sua palavra-passe."
 
+#. What is shown while the screen is locked. A noun
 #: services/lock/src/main.rs
 msgid "Lock Screen"
 msgstr "Bloquear ecrã"
@@ -292,6 +297,7 @@ msgstr "Demasiadas tentativas. Tente novamente mais tarde."
 msgid "Authentication failed ({result})"
 msgstr "A autenticação falhou ({result})"
 
+#. What someone draws with a finger to unlock the screen
 #: services/lock/src/pattern.rs
 msgid "Pattern"
 msgstr "Padrão"
@@ -448,6 +454,7 @@ msgstr "Já pode desbloquear o ecrã com a sua chave de segurança."
 msgid "You can unlock the screen with your face now."
 msgstr "Já pode desbloquear o ecrã com o seu rosto."
 
+#. A small device to log in with, such as a YubiKey
 #: services/lock/src/tokens.rs
 msgid "Security key"
 msgstr "Chave de segurança"
@@ -487,3 +494,6 @@ msgstr "Utilize, no máximo, 16 algarismos."
 #: services/lock/src/ways.rs
 msgid "This PIN is too easy to guess."
 msgstr "Este PIN é demasiado fácil de adivinhar."
+
+#~ msgid "Lock"
+#~ msgstr "Bloquear"

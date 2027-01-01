@@ -9,6 +9,7 @@ msgstr ""
 msgid "Beginner"
 msgstr ""
 
+#. How difficult a game is, between Beginner and Expert
 #: apps/minefield/src/board.rs
 #: apps/minefield/src/draw.rs
 msgid "Intermediate"
@@ -46,6 +47,7 @@ msgid "Minefield"
 msgstr ""
 
 #: apps/minefield/src/draw.rs
+msgctxt "game"
 msgid "Level"
 msgstr ""
 
@@ -80,6 +82,7 @@ msgstr ""
 msgid "Width"
 msgstr ""
 
+#. How many mines there are in the game
 #: apps/minefield/src/draw.rs
 msgid "Mines"
 msgstr ""

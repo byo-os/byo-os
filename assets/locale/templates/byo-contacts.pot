@@ -20,6 +20,7 @@ msgstr ""
 msgid "Department"
 msgstr ""
 
+#. The job title of a person
 #: services/contacts/src/contact.rs
 msgid "Job"
 msgstr ""

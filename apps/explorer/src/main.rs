@@ -71,11 +71,14 @@ const MENUS: [(&str, &[Item]); 4] = [
         &[
             ("icons", tr_later!("Icons"), "Ctrl+1"),
             ("list", tr_later!("List"), "Ctrl+2"),
+            // Translators: Shows folders in a list that can be opened in place
             ("tree", tr_later!("Tree"), "Ctrl+3"),
+            // Translators: A view of files with one column for each folder
             ("columns", tr_later!("Columns"), "Ctrl+4"),
             LINE,
             ("larger", tr_later!("Increase Icon Size"), "Ctrl++"),
             ("smaller", tr_later!("Decrease Icon Size"), "Ctrl+-"),
+            // Translators: Shows files of the same kind as one pile
             ("stacks", tr_later!("Stacks"), ""),
             LINE,
             ("info", tr_later!("Show Info"), "Ctrl+I"),
@@ -291,6 +294,7 @@ fn is_place(path: &std::path::Path) -> bool {
 
 fn title_of(path: &std::path::Path) -> String {
     match path.file_name() {
+        // Translators: The folder with all files of a person
         _ if path == home() => tr!("Home").to_owned(),
         Some(name) => name.to_string_lossy().into_owned(),
         None => tr!("Computer").to_owned(),
@@ -535,6 +539,7 @@ impl Explorer {
                     other = "~/Documents"
                 ),
             )
+            // Translators: The button that goes to the folder that was entered
             .button("go", tr!("Go"))
             .cancel()
             .parent(&format!("w{number}"))

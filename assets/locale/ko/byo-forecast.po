@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "동의하면 여기나 메뉴 막대에 장소가 표시되는 동안 최대 30분에 한 번씩 이 서버에 각 장소의 예보를 요청합니다. 요청에는 이 앱의 이름이 포함됩니다. 장소의 이름은 전송되지 않으며 사용자의 현재 위치는 조회하지 않습니다."
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "예보 가져오기"
 
@@ -133,6 +139,7 @@ msgstr "비"
 msgid "Humidity"
 msgstr "습도"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "기압"
@@ -221,6 +228,7 @@ msgstr "섭씨"
 msgid "Fahrenheit"
 msgstr "화씨"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "노트"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "북서"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "고요"
 
@@ -398,14 +409,17 @@ msgstr "일출"
 msgid "Sunset"
 msgstr "일몰"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "태양"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "하루 종일 해가 떠 있음"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "하루 종일 해가 뜨지 않음"
@@ -425,3 +439,6 @@ msgstr "오늘 {low}~{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "내일 {low}~{high}, {text}"
+
+#~ msgid "Calm"
+#~ msgstr "고요"

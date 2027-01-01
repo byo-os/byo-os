@@ -91,11 +91,15 @@ msgstr "Другие страницы это не затронуло."
 msgid "User name"
 msgstr "Имя пользователя"
 
+#. A button that stays on the page without closing it
 #: services/webview/src/asks.rs
 msgid "Stay"
 msgstr "Остаться"
 
 #: services/webview/src/asks.rs
+#, fuzzy
+#| msgid "Leave"
+msgctxt "page"
 msgid "Leave"
 msgstr "Покинуть"
 
@@ -186,3 +190,6 @@ msgstr "Текст не выбран"
 #: services/webview/src/words.rs
 msgid "Copy New Text"
 msgstr "Скопировать новый текст"
+
+#~ msgid "Leave"
+#~ msgstr "Покинуть"

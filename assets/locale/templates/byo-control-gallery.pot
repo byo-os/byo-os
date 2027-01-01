@@ -28,13 +28,10 @@ msgstr ""
 msgid "Cherry"
 msgstr ""
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
-msgstr ""
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
 msgstr ""
 
 #: apps/gallery/src/draw.rs
@@ -49,18 +46,22 @@ msgstr ""
 msgid "Checkboxes"
 msgstr ""
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr ""
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr ""
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr ""
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr ""
@@ -77,6 +78,7 @@ msgstr ""
 msgid "Pop-up menu"
 msgstr ""
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr ""
@@ -101,6 +103,7 @@ msgstr ""
 msgid "Slider"
 msgstr ""
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr ""
@@ -149,6 +152,7 @@ msgstr ""
 msgid "Bubble"
 msgstr ""
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -163,6 +167,7 @@ msgid "Some text"
 msgstr ""
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr ""
 
@@ -170,6 +175,7 @@ msgstr ""
 msgid "Your name"
 msgstr ""
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr ""
@@ -216,10 +222,12 @@ msgstr ""
 msgid "Delete and Cancel"
 msgstr ""
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr ""
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr ""
@@ -260,6 +268,7 @@ msgstr ""
 msgid "All day"
 msgstr ""
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr ""

@@ -59,6 +59,7 @@ msgstr "沒有發現錯誤"
 msgid "The answer is empty"
 msgstr "回答是空的"
 
+#. The verb: has mistakes in a text corrected
 #: services/assistant/src/prompts.rs
 msgid "Proofread"
 msgstr "校對"
@@ -84,6 +85,9 @@ msgid "Summarize"
 msgstr "摘要"
 
 #: services/assistant/src/prompts.rs
+#, fuzzy
+#| msgid "Translate"
+msgctxt "button"
 msgid "Translate"
 msgstr "翻譯"
 
@@ -203,3 +207,6 @@ msgstr "傳送文字"
 #: services/assistant/src/writing.rs
 msgid "Use {name} on This Computer"
 msgstr "在這部電腦上使用 {name}"
+
+#~ msgid "Translate"
+#~ msgstr "翻譯"

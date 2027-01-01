@@ -30,14 +30,11 @@ msgstr "Chuối"
 msgid "Cherry"
 msgstr "Anh đào"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Thư viện điều khiển"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Đi"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "Bật hoặc tắt"
 msgid "Checkboxes"
 msgstr "Hộp kiểm"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Hỗn hợp"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Đã tắt"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Công tắc"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Ban đầu được bật."
@@ -79,6 +80,7 @@ msgstr "Một trong nhiều lựa chọn"
 msgid "Pop-up menu"
 msgstr "Menu bật lên"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Phân đoạn"
@@ -103,6 +105,7 @@ msgstr "Số"
 msgid "Slider"
 msgstr "Thanh trượt"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Nút tăng giảm"
@@ -151,6 +154,7 @@ msgstr "Rộng bằng chỗ chứa"
 msgid "Bubble"
 msgstr "Bong bóng"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "Một đoạn văn bản"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Trống"
 
@@ -172,6 +177,7 @@ msgstr "Trống"
 msgid "Your name"
 msgstr "Tên của bạn"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Không ai có thể thay đổi"
@@ -220,10 +226,12 @@ msgstr "Một câu hỏi nguy hiểm"
 msgid "Delete and Cancel"
 msgstr "Xóa và Hủy"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Lưu"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Ba nút"
@@ -264,6 +272,7 @@ msgstr "Bữa trưa"
 msgid "All day"
 msgstr "Cả ngày"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Điều khiển"
@@ -323,3 +332,9 @@ msgstr "Nhớ mật khẩu"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Sự kiện mới"
+
+#~ msgid "Go"
+#~ msgstr "Đi"
+
+#~ msgid "Empty"
+#~ msgstr "Trống"

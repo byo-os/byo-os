@@ -159,10 +159,12 @@ msgstr "Nieuwe vensters openen in"
 msgid "Home folder"
 msgstr "Thuismap"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Shell"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "Geldt voor nieuwe tabbladen"

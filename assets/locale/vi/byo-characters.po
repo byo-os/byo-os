@@ -26,6 +26,7 @@ msgstr "Đồ ăn và thức uống"
 msgid "Travel and Places"
 msgstr "Du lịch và địa điểm"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "Hoạt động"
@@ -38,6 +39,7 @@ msgstr "Đồ vật"
 msgid "Symbols and Signs"
 msgstr "Ký hiệu và biển báo"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "Cờ"
@@ -52,6 +54,9 @@ msgstr "Toán học"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "Tiền tệ"
 
@@ -76,6 +81,7 @@ msgstr "Hình khối"
 msgid "Stars and Ornaments"
 msgstr "Ngôi sao và họa tiết"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "Kỹ thuật"
@@ -128,6 +134,7 @@ msgstr "Thay thế (UTF-16)"
 msgid "Noncharacter"
 msgstr "Không phải ký tự"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "Chưa gán"
@@ -148,6 +155,7 @@ msgstr "Chữ hoa đầu từ"
 msgid "Modifier letter"
 msgstr "Chữ bổ nghĩa"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "Chữ cái"
@@ -180,6 +188,7 @@ msgstr "Số khác"
 msgid "Connector punctuation"
 msgstr "Dấu câu nối"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "Dấu gạch"
@@ -212,7 +221,11 @@ msgstr "Ký hiệu bổ nghĩa"
 msgid "Symbol"
 msgstr "Ký hiệu"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "Khoảng trắng"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "Vàng"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "Sáng vừa"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "Tối vừa"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "Màu da"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "Hiển thị trong khối"
+
+#~ msgid "Currency"
+#~ msgstr "Tiền tệ"
+
+#~ msgid "Space"
+#~ msgstr "Khoảng trắng"

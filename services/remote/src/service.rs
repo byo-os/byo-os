@@ -964,6 +964,7 @@ impl Service {
                 );
                 Alert::new(&tr!("Build the helper on “{name}”?", name))
                     .text(&text)
+                    // Translators: The verb, on a button: build a program from its source code
                     .button("yes", tr!("Build"))
             }
         };
@@ -1690,6 +1691,7 @@ impl Service {
                 );
                 let alert = Alert::new(&tr!("Trust “{name}”?", name)).text(&text);
                 alert
+                    // Translators: A button that says that the other computer is the right one
                     .button("yes", tr!("Trust"))
                     .cancel()
                     .with("default", "cancel")

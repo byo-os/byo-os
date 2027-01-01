@@ -48,6 +48,7 @@ msgstr "المحفوظات"
 msgid "Show Files"
 msgstr "إظهار الملفات"
 
+#. Goes to the backup before this one
 #: apps/backup/src/draw.rs
 msgid "Earlier"
 msgstr "أقدم"
@@ -131,6 +132,7 @@ msgstr "شاهد ملفاتك كما كانت، واستعدها."
 msgid "Earlier versions"
 msgstr "الإصدارات السابقة"
 
+#. There has been no backup yet
 #: apps/backup/src/draw.rs
 msgid "None yet"
 msgstr "لا يوجد بعد"
@@ -259,6 +261,7 @@ msgstr "الأقراص"
 msgid "{free} of {total} available"
 msgstr "{free} من {total} متاحة"
 
+#. A button that chooses this disk or device for backups
 #: apps/backup/src/draw.rs
 #: apps/backup/src/main.rs
 msgid "Use"
@@ -475,6 +478,7 @@ msgstr "رمز QR"
 msgid "Backup Key"
 msgstr "مفتاح النسخ الاحتياطية"
 
+#. Label: the person who may store backups here
 #: apps/backup/src/draw.rs
 msgid "For"
 msgstr "لـ"
@@ -491,6 +495,13 @@ msgstr "هذا الكمبيوتر"
 msgid "{name} ({size} available)"
 msgstr "{name} ({size} متاحة)"
 
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr ""
+
+#. The verb: the button that lets others store backups here
 #: apps/backup/src/draw.rs
 msgid "Offer"
 msgstr "توفير"
@@ -700,6 +711,7 @@ msgstr "تغيير الحجم لـ \"{name}\""
 msgid "Size in GB"
 msgstr "الحجم بوحدة GB"
 
+#. The verb, on a button
 #: apps/backup/src/main.rs
 msgid "Change"
 msgstr "تغيير"
@@ -806,6 +818,7 @@ msgstr "استخدام الشبكات التي قد تكون مكلفة"
 msgid "Upload speed"
 msgstr "سرعة الرفع"
 
+#. How fast backups may be uploaded
 #: apps/backup/src/settings.rs
 msgid "Unlimited"
 msgstr "غير محدودة"

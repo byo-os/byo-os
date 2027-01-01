@@ -83,6 +83,7 @@ impl Node {
     }
 
     pub fn read(xml: &[u8], stream: &mut Stream) -> Result<Self, Error> {
+        // Translators: Shown in “The file is damaged (…).”
         let bad = Error::Broken(tr!("invalid contents"));
         let mut reader = Reader::from_reader(xml);
         let mut open: Vec<Node> = Vec::new();

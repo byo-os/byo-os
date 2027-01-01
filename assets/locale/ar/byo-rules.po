@@ -39,10 +39,12 @@ msgstr "استرجاع"
 msgid "Not responding"
 msgstr "لا يستجيب"
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr "النشاط"
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr "اختبار"
@@ -59,6 +61,7 @@ msgstr "اتصالات التطبيقات"
 msgid "App Rules"
 msgstr "قواعد التطبيقات"
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -135,11 +138,12 @@ msgstr "من system.toml"
 msgid "Profile “{name}”"
 msgstr "ملف التعريف \"{name}\""
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr "قيد التشغيل"
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "لا يعمل"
@@ -236,21 +240,25 @@ msgstr "يُسجل فقط"
 msgid "Blocked"
 msgstr "محظور"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr "البرنامج"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr "الإجراء"
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr "النتيجة"
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -286,10 +294,17 @@ msgstr "يوضح القاعدة التي تحسم إجراءً ما. تُحتس�
 msgid "Shows which rule decides about an action."
 msgstr "يوضح القاعدة التي تحسم إجراءً ما."
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr "المستلم"
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr "أي"
@@ -318,6 +333,12 @@ msgstr "جدار الحماية"
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
 msgstr "بروتوكول سطح المكتب"
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
+msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Not Running"
@@ -631,6 +652,9 @@ msgid "Send events"
 msgstr "إرسال الأحداث"
 
 #: apps/rules/src/words.rs
+#, fuzzy
+#| msgid "Event"
+msgctxt "program"
 msgid "Event"
 msgstr "الحدث"
 
@@ -642,6 +666,7 @@ msgstr "قراءة الأحداث"
 msgid "Send requests"
 msgstr "إرسال الطلبات"
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr "الطلب"
@@ -662,6 +687,7 @@ msgstr "إنهاء البرامج"
 msgid "Set environment variables"
 msgstr "تعيين متغيرات البيئة"
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr "المتغير"
@@ -772,6 +798,9 @@ msgstr "حسمته قاعدتك \"{rule}\"."
 #: apps/rules/src/words.rs
 msgid "No rule covers this."
 msgstr "لا توجد قاعدة تشمل هذا."
+
+#~ msgid "Event"
+#~ msgstr "الحدث"
 
 #~ msgid "the rule for “{app}”"
 #~ msgstr "قاعدة \"{app}\""

@@ -1318,10 +1318,12 @@ impl Service {
         let current = session.current;
         let is_writing = session.pending.keys().any(|i| Some(*i) != current);
         let text = match (session.is_ending, &session.target, is_on) {
+            // Translators: What was said is being written as text
             (true, ..) => tr!("Writing…"),
             (_, None, _) => tr!("Select a text field"),
             (_, Some(_), false) => tr!("Starting…"),
             (_, Some(_), true) if is_writing => tr!("Writing…"),
+            // Translators: The computer hears what someone says, for dictation
             _ => tr!("Listening"),
         };
         let shown = Shown {

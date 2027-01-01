@@ -92,6 +92,7 @@ msgstr[5] "هذا التقرير أطول مما يسمح به GitHub. اختص�
 msgid "Nothing is sent until you confirm."
 msgstr "لا يُرسل أي شيء إلى أن تؤكد."
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr "إعادة فتح"

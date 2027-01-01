@@ -156,6 +156,7 @@ fn heading(label: impl Into<String>) -> Row {
 
 fn late() -> Row {
     Row::Heading {
+        // Translators: A heading above reminders that are late
         label: tr!("Overdue").to_owned(),
         is_late: true,
     }

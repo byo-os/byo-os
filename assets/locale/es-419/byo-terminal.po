@@ -159,10 +159,12 @@ msgstr "Las ventanas nuevas se abren en"
 msgid "Home folder"
 msgstr "Carpeta de inicio"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Shell"
 msgstr "Shell"
 
+#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "Se aplica a las pestañas nuevas"

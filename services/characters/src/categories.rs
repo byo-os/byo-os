@@ -27,9 +27,11 @@ static EMOJI: [(&str, &str, &str); 9] = [
     ("nature", tr_later!("Animals and Nature"), "🐻"),
     ("food", tr_later!("Food and Drink"), "🍔"),
     ("travel", tr_later!("Travel and Places"), "🚗"),
+    // Translators: A group of emoji, such as sports and games
     ("activities", tr_later!("Activities"), "⚽"),
     ("objects", tr_later!("Objects"), "💡"),
     ("signs", tr_later!("Symbols and Signs"), "🔣"),
+    // Translators: A group of emoji: flags of countries
     ("flags", tr_later!("Flags"), "🏁"),
 ];
 
@@ -95,7 +97,7 @@ static KINDS: [Kind; 16] = [
     ("math", tr_later!("Math"), "∑", &[(0, 0x1cfff, is_math)]),
     (
         "currency",
-        tr_later!("Currency"),
+        tr_later!("characters", "Currency"),
         "€",
         &[(0, 0x1ffff, is_currency)],
     ),
@@ -156,6 +158,7 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "technical",
+        // Translators: A category of characters, such as ⌘
         tr_later!("Technical"),
         "⌘",
         &[(0x2300, 0x23ff, any), (0x2400, 0x245f, any)],

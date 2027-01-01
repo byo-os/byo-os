@@ -2,7 +2,7 @@
 
 use byo_kit::out::options;
 use byo_kit::page::Page;
-use byo_kit::{tr, trn};
+use byo_kit::{tr, trc, trn};
 
 use crate::devices;
 use crate::finding::Index;
@@ -14,8 +14,10 @@ use crate::settings::Settings;
 /// “Files and Search”: `byo-files` and `byo-search`. `has_others`: there are other devices of one’s own.
 pub fn draw_files(settings: &Settings, index: &Index, has_others: bool, page: &mut Page) {
     card("archives", tr!("Archives"), page, |page| {
+        // Translators: What happens when someone opens an archive
         row("archives-r", tr!("Opening archives"), "", page, |page| {
             let options = &options(&[
+                // Translators: An option: archives are extracted when opened
                 ("extract", tr!("Extract")),
                 ("browse", tr!("Show contents")),
             ]);
@@ -23,7 +25,8 @@ pub fn draw_files(settings: &Settings, index: &Index, has_others: bool, page: &m
             select("opt-files-open-archives", options, value, page);
         });
     });
-    card("finding", tr!("Search"), page, |page| {
+    // Translators: A heading above settings for searching files
+    card("finding", trc!("noun", "Search"), page, |page| {
         let note = tr!("When off, only file names are searched");
         row(
             "content-r",
@@ -49,6 +52,7 @@ pub fn draw_files(settings: &Settings, index: &Index, has_others: bool, page: &m
         if index.is_there() {
             row(
                 "search-index-r",
+                // Translators: What makes finding files fast. The noun
                 tr!("Index"),
                 &index.state(),
                 page,
@@ -99,6 +103,7 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
             });
         }
     });
+    // Translators: A heading above settings for videos of the screen
     card("videos", tr!("Recordings"), page, |page| {
         row(
             "capture-sound-r",
@@ -147,6 +152,7 @@ fn minutes(value: &str) -> String {
 
 /// “Lock Screen”: `byo-lock` and `byo-passwords`
 pub fn draw_lock(settings: &Settings, page: &mut Page) {
+    // Translators: What is shown while the screen is locked. A noun
     card("locking", tr!("Lock screen"), page, |page| {
         let note = tr!("When the computer isn’t in use");
         row(
@@ -240,6 +246,7 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
                 select("opt-clipboard-count", &counts, count, page);
             },
         );
+        // Translators: For how long copied things are kept. A time follows, such as “7 days”
         row("clipboard-days-r", tr!("Keep for"), "", page, |page| {
             let days = settings.get("clipboard-days");
             let options = &options(&[
@@ -247,6 +254,7 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
                 ("7", tr!("7 days")),
                 ("30", tr!("30 days")),
                 ("365", tr!("1 year")),
+                // Translators: How long something is kept
                 ("0", tr!("Forever")),
             ]);
             let options = with_own(options, days, || {

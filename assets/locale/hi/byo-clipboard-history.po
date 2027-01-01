@@ -103,6 +103,7 @@ msgstr "अधिकतम संख्या"
 msgid "Pinned items aren’t counted"
 msgstr "पिन किए गए आइटम नहीं गिने जाते"
 
+#. For how long copied things are kept. A time follows, such as “7 days”
 #: apps/clipboard-history/src/preferences.rs
 msgid "Keep for"
 msgstr "इतने समय रखें"
@@ -123,6 +124,7 @@ msgstr "30 दिन"
 msgid "1 year"
 msgstr "1 साल"
 
+#. How long what was copied is kept
 #: apps/clipboard-history/src/preferences.rs
 msgid "Forever"
 msgstr "हमेशा"

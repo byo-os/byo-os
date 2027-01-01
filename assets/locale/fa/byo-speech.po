@@ -30,7 +30,11 @@ msgstr "دستگاه خروجی صدایی یافت نشد."
 msgid "The audio format {other} isn’t supported."
 msgstr "از قالب صوتی {other} پشتیبانی نمی‌شود."
 
+#. The name of the service that reads text aloud
 #: services/speech/src/service.rs
+#, fuzzy
+#| msgid "Speech"
+msgctxt "reading aloud"
 msgid "Speech"
 msgstr "گفتار"
 
@@ -42,6 +46,7 @@ msgstr "صدایی برای {language} وجود ندارد."
 msgid "The text can’t be read aloud"
 msgstr "نمی‌توان متن را با صدای بلند خواند"
 
+#. The title of a small panel while text is read aloud
 #: services/speech/src/service.rs
 msgid "Speaking"
 msgstr "در حال خواندن"
@@ -61,3 +66,6 @@ msgstr "توقف خواندن"
 #: services/speech/src/service.rs
 msgid "Install Voice…"
 msgstr "نصب صدا…"
+
+#~ msgid "Speech"
+#~ msgstr "گفتار"

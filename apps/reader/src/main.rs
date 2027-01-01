@@ -280,6 +280,7 @@ impl App {
             byo_kit::here!(),
             settings::DOMAIN,
             APP,
+            // Translators: The name of the app for feeds and books, not a person
             byo_kit::tr_later!("Reader"),
             &settings::CARDS,
         );
@@ -1014,6 +1015,7 @@ impl App {
         self.page(|page| {
             Alert::new(&title)
                 .text(tr!("Their servers will be asked for new articles regularly, and see your IP address."))
+                // Translators: The verb, such as on a button
                 .button("import", tr!("Import"))
                 .cancel()
                 .parent("w")

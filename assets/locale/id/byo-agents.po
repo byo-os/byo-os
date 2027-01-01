@@ -124,6 +124,12 @@ msgid "Ended"
 msgstr "Berakhir"
 
 #: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: apps/agents/src/draw.rs
 msgid "Show Earlier"
 msgstr "Tampilkan yang Sebelumnya"
 
@@ -153,7 +159,11 @@ msgstr "Lampirkan File"
 msgid "{used} of {total}"
 msgstr "{used} dari {total}"
 
+#. Sends the message as soon as the agent has finished what it is doing
 #: apps/agents/src/draw.rs
+#, fuzzy
+#| msgid "Queue"
+msgctxt "button"
 msgid "Queue"
 msgstr "Antrean"
 
@@ -258,6 +268,7 @@ msgstr "Daftar tidak dapat dimuat: {error}"
 msgid "Downloaded on start"
 msgstr "Diunduh saat dimulai"
 
+#. The state of an agent, which is a program
 #: apps/agents/src/draw.rs
 msgid "Installed"
 msgstr "Diinstal"
@@ -350,6 +361,9 @@ msgid "The terminal output is no longer available"
 msgstr "Output terminal tidak lagi tersedia"
 
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Finished"
+msgctxt "process"
 msgid "Finished"
 msgstr "Selesai"
 
@@ -361,10 +375,12 @@ msgstr "Berakhir dengan status {code}"
 msgid "Ended by signal {signal}"
 msgstr "Diakhiri oleh sinyal {signal}"
 
+#. The state of a step that hasn’t begun yet
 #: apps/agents/src/stage.rs
 msgid "Waiting"
 msgstr "Menunggu"
 
+#. The state of a command or tool of an agent
 #: apps/agents/src/stage.rs
 msgid "Running"
 msgstr "Berjalan"
@@ -373,7 +389,11 @@ msgstr "Berjalan"
 msgid "Failed"
 msgstr "Gagal"
 
+#. Someone has stopped this step
 #: apps/agents/src/stage.rs
+#, fuzzy
+#| msgid "Stopped"
+msgctxt "canceled"
 msgid "Stopped"
 msgstr "Dihentikan"
 
@@ -385,6 +405,7 @@ msgstr "Sesuatu"
 msgid "With {name}"
 msgstr "Dengan {name}"
 
+#. What the agent has thought before it answered
 #: apps/agents/src/stage.rs
 msgid "Thoughts"
 msgstr "Pemikiran"
@@ -433,6 +454,7 @@ msgstr "Masuk ke {name} untuk melanjutkan"
 msgid "Restart"
 msgstr "Mulai Ulang"
 
+#. The steps that an agent is going to take. A noun
 #: apps/agents/src/stage.rs
 msgid "Plan"
 msgstr "Rencana"
@@ -517,10 +539,12 @@ msgstr "Tautan"
 msgid "{number}, from line {line}"
 msgstr "{number}, dari baris {line}"
 
+#. Which lines of a file an agent wants to read
 #: apps/agents/src/stage.rs
 msgid "Lines"
 msgstr "Baris"
 
+#. An environment variable of a program
 #: apps/agents/src/stage.rs
 msgid "Variable"
 msgstr "Variabel"
@@ -557,3 +581,12 @@ msgstr "Jangan Buka"
 msgid "{count} more"
 msgid_plural "{count} more"
 msgstr[0] "{count} lainnya"
+
+#~ msgid "Queue"
+#~ msgstr "Antrean"
+
+#~ msgid "Finished"
+#~ msgstr "Selesai"
+
+#~ msgid "Stopped"
+#~ msgstr "Dihentikan"

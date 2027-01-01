@@ -55,6 +55,9 @@ msgid "Server"
 msgstr "Máy chủ"
 
 #: services/dictation/src/consent.rs
+#, fuzzy
+#| msgid "Model"
+msgctxt "AI"
 msgid "Model"
 msgstr "Kiểu máy"
 
@@ -157,6 +160,7 @@ msgstr "Đọc chính tả không khả dụng"
 msgid "The microphone is silent. Check that it’s connected and not muted."
 msgstr "Micrô không có tín hiệu. Hãy kiểm tra xem micrô đã được kết nối và không bị tắt tiếng."
 
+#. What was said is being written as text
 #: services/dictation/src/service.rs
 msgid "Writing…"
 msgstr "Đang viết…"
@@ -169,6 +173,7 @@ msgstr "Chọn một trường văn bản"
 msgid "Starting…"
 msgstr "Đang khởi động…"
 
+#. The computer hears what someone says, for dictation
 #: services/dictation/src/service.rs
 msgid "Listening"
 msgstr "Đang nghe"
@@ -176,3 +181,6 @@ msgstr "Đang nghe"
 #: services/dictation/src/sherpa.rs
 msgid "The speech model can’t be opened."
 msgstr "Không thể mở mô hình giọng nói."
+
+#~ msgid "Model"
+#~ msgstr "Kiểu máy"

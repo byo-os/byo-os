@@ -121,6 +121,7 @@ msgstr "پیام حذف شد"
 msgid "Message not available"
 msgstr "پیام در دسترس نیست"
 
+#. Shown at a message that was changed after it was sent
 #: apps/chat/src/draw.rs
 msgid "Edited"
 msgstr "ویرایش‌شده"
@@ -210,6 +211,9 @@ msgid "Pictures and Files"
 msgstr "تصویرها و پرونده‌ها"
 
 #: apps/chat/src/draw.rs
+#, fuzzy
+#| msgid "None yet"
+msgctxt "files"
 msgid "None yet"
 msgstr "هنوز هیچ"
 
@@ -331,6 +335,7 @@ msgstr "در انتظار دستگاه‌های دیگر"
 msgid "Waiting for {people}"
 msgstr "در انتظار {people}"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Sent"
 msgstr "ارسال شد"
@@ -345,13 +350,15 @@ msgstr "تحویل داده نشد"
 
 #. The other person has read this message.
 #: apps/chat/src/model.rs
+msgctxt "state"
 msgid "Read"
-msgstr "خوانده شد"
+msgstr "خوانده‌شده"
 
 #: apps/chat/src/model.rs
 msgid "Read by {people}"
 msgstr "{people} خوانده‌اند"
 
+#. The state of a message
 #: apps/chat/src/model.rs
 msgid "Delivered"
 msgstr "تحویل داده شد"
@@ -383,3 +390,9 @@ msgstr "ذخیرهٔ خودکار تصویرها"
 #: apps/chat/src/settings.rs
 msgid "Up to 20 MB each"
 msgstr "هر کدام تا ۲۰ MB"
+
+#~ msgid "None yet"
+#~ msgstr "هنوز هیچ"
+
+#~ msgid "Read"
+#~ msgstr "خوانده شد"

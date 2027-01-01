@@ -52,6 +52,7 @@ msgctxt "menu"
 msgid "Clip"
 msgstr "Клип"
 
+#. The verb: cut off the edges of a picture
 #: apps/video-editor/src/draw.rs
 msgid "Crop"
 msgstr "Обрезка"
@@ -89,6 +90,7 @@ msgstr "Воспроизведение"
 msgid "Play or Pause"
 msgstr "Воспроизвести или приостановить"
 
+#. Plays the video backwards
 #: apps/video-editor/src/draw.rs
 msgid "Rewind"
 msgstr "Перемотать назад"
@@ -125,13 +127,18 @@ msgstr "Перейти в конец"
 msgid "Show Details"
 msgstr "Показать подробности"
 
+#. Any proportions when cropping
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Free"
+msgctxt "crop"
 msgid "Free"
 msgstr "Свободно"
 
 #: apps/video-editor/src/draw.rs
+msgctxt "shape"
 msgid "Original"
-msgstr "Оригинал"
+msgstr "Исходная"
 
 #: apps/video-editor/src/draw.rs
 msgid "16:9 (widescreen)"
@@ -185,6 +192,7 @@ msgstr "Только аудио"
 msgid "The picture is black here."
 msgstr "Здесь изображение черное."
 
+#. Lets someone choose a file that can’t be found any more
 #: apps/video-editor/src/draw.rs
 msgid "Locate…"
 msgstr "Найти…"
@@ -258,6 +266,9 @@ msgid "Fade out"
 msgstr "Затухание"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "speed"
 msgid "Normal"
 msgstr "Обычный"
 
@@ -323,8 +334,22 @@ msgid "Format"
 msgstr "Формат"
 
 #: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "size"
+msgid "Original"
+msgstr "Оригинал"
+
+#: apps/video-editor/src/draw.rs
 msgid "Resolution"
 msgstr "Разрешение"
+
+#: apps/video-editor/src/draw.rs
+#, fuzzy
+#| msgid "Original"
+msgctxt "speed"
+msgid "Original"
+msgstr "Оригинал"
 
 #: apps/video-editor/src/draw.rs
 msgid "Frame rate"
@@ -334,14 +359,17 @@ msgstr "Частота кадров"
 msgid "Codec"
 msgstr "Кодек"
 
+#. What the exported video should have: a certain quality or a certain file size
 #: apps/video-editor/src/draw.rs
 msgid "Target"
 msgstr "Цель"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "Quality"
 msgstr "Качество"
 
+#. How good the exported video looks
 #: apps/video-editor/src/draw.rs
 msgid "File size"
 msgstr "Размер файла"
@@ -683,6 +711,15 @@ msgstr "ffmpeg сообщает: {error}"
 #: apps/video-editor/src/tools.rs
 msgid "ffmpeg failed without an error message."
 msgstr "ffmpeg завершился ошибкой без сообщения."
+
+#~ msgid "Free"
+#~ msgstr "Свободно"
+
+#~ msgid "Original"
+#~ msgstr "Оригинал"
+
+#~ msgid "Normal"
+#~ msgstr "Обычный"
 
 #~ msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
 #~ msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."

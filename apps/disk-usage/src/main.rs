@@ -845,6 +845,7 @@ impl App {
         let props = [
             val("mode", "folder"),
             val("title", tr!("Choose Folder")),
+            // Translators: A button that finds out what takes space in a folder or on a disk
             val("accept", tr!("Scan")),
             val("folder", byo_kit::folders::home().to_string_lossy()),
             val("parent", "w"),

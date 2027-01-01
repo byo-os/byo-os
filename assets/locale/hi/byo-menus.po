@@ -89,6 +89,11 @@ msgid "Fill"
 msgstr "स्क्रीन भरें"
 
 #: services/menus/src/lib.rs
+msgctxt "window"
+msgid "Center"
+msgstr ""
+
+#: services/menus/src/lib.rs
 msgid "Move & Resize"
 msgstr "स्थानांतरित करें और आकार बदलें"
 
@@ -165,6 +170,7 @@ msgstr "{screen} पर ले जाएँ"
 msgid "Bring All to Front"
 msgstr "सभी को सामने लाएँ"
 
+#. Stands in for the title of a window without one
 #: services/menus/src/standard.rs
 msgid "Window"
 msgstr "विंडो"

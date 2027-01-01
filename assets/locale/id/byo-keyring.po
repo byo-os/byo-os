@@ -30,6 +30,7 @@ msgstr "Impor Kata Sandi…"
 msgid "Change Vault Password…"
 msgstr "Ubah Kata Sandi Brankas…"
 
+#. The verb, such as on a button
 #: apps/keyring/src/draw.rs
 msgid "Lock"
 msgstr "Kunci"
@@ -130,6 +131,7 @@ msgstr "Anda dapat menempelkannya selama 30 detik."
 msgid "Changed on {time}"
 msgstr "Diubah pada {time}"
 
+#. A one-time code to sign in
 #: apps/keyring/src/draw.rs
 msgid "Code"
 msgstr "Kode"
@@ -143,6 +145,7 @@ msgstr "{count} dtk"
 msgid "Edit Password"
 msgstr "Edit Kata Sandi"
 
+#. The button that makes a random password
 #: apps/keyring/src/draw.rs
 msgid "Generate"
 msgstr "Buat Otomatis"
@@ -175,10 +178,12 @@ msgstr "Ditampilkan situs web bersama kode QR-nya"
 msgid "Group"
 msgstr "Grup"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Secret"
 msgstr "Rahasia"
 
+#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Value"
 msgstr "Nilai"

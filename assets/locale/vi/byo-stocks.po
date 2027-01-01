@@ -43,6 +43,7 @@ msgstr "Di chuyển mã lên"
 msgid "Move Symbol Down"
 msgstr "Di chuyển mã xuống"
 
+#. Shares of companies, not goods in a warehouse
 #: apps/stocks/src/draw.rs
 #: apps/stocks/src/main.rs
 msgid "Stocks"
@@ -149,9 +150,15 @@ msgid "Name or symbol"
 msgstr "Tên hoặc mã"
 
 #: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/stocks/src/draw.rs
 msgid "Results"
 msgstr "Kết quả"
 
+#. On a button, if the stock is in the list already
 #: apps/stocks/src/draw.rs
 msgid "Added"
 msgstr "Đã thêm"
@@ -198,6 +205,7 @@ msgstr "1 năm"
 msgid "5Y"
 msgstr "5 năm"
 
+#. Shares and funds that someone follows
 #: apps/stocks/src/lists.rs
 msgid "Watchlist"
 msgstr "Danh sách theo dõi"
@@ -428,6 +436,7 @@ msgstr "Lấy giá tiền mã hóa trực tuyến?"
 msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
 msgstr "Nếu bạn đồng ý, giá được yêu cầu từ máy chủ này khi bạn mở hoặc sử dụng Chứng khoán, nhiều nhất là vài phút một lần. Yêu cầu có kèm tên của ứng dụng này và loại tiền tệ bạn đã chọn."
 
+#. Something like a password for a server
 #: apps/stocks/src/sheets.rs
 msgid "Key"
 msgstr "Khóa"
@@ -472,9 +481,13 @@ msgid "Previous close"
 msgstr "Giá đóng cửa trước"
 
 #: apps/stocks/src/sources/alpha_vantage.rs
+#, fuzzy
+#| msgid "Volume"
+msgctxt "shares"
 msgid "Volume"
 msgstr "Khối lượng"
 
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
 #: apps/stocks/src/sources/alpha_vantage.rs
 #: apps/stocks/src/sources/ecb.rs
 msgid "since {day}"
@@ -655,6 +668,9 @@ msgstr "{label} không có giá cho mã này."
 #: apps/stocks/src/words.rs
 msgid "{label} sent an answer that can’t be read."
 msgstr "{label} đã gửi một phản hồi không thể đọc được."
+
+#~ msgid "Volume"
+#~ msgstr "Khối lượng"
 
 #~ msgid "High"
 #~ msgstr "Cao"

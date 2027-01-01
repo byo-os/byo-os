@@ -60,6 +60,7 @@ const FOLDER: [Item; 11] = [
     ("paste", tr_later!("Paste"), "Ctrl+V"),
     ("*move-here", tr_later!("Move Item Here"), "Ctrl+Alt+V"),
     ("", "", ""),
+    // Translators: Shows files of the same kind as one pile
     ("stacks", tr_later!("Stacks"), ""),
     ("sort", tr_later!("Sort By"), ""),
     ("size", tr_later!("Icon Size"), ""),
@@ -1085,6 +1086,7 @@ impl View {
                         let is_by_hand = self.is_by_hand();
                         if self.can_arrange() && (is_by_hand || self.has_spots()) {
                             let id = format!("{}-do-by-hand", self.prefix);
+                            // Translators: Files are sorted by hand
                             let mut props = vec![val("label", tr!("Manual")), val("type", "radio")];
                             byo_kit::page::flag_if(&mut props, "checked", is_by_hand);
                             page.put("menu-item", &id, &props);

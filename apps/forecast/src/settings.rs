@@ -19,6 +19,7 @@ const WINDS: Control = Control::Select(&[
     ("kmh", "km/h"),
     ("mph", "mph"),
     ("ms", "m/s"),
+    // Translators: The unit of speed, for wind
     ("kn", tr_later!("Knots")),
 ]);
 

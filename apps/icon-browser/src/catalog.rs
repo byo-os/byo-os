@@ -108,6 +108,7 @@ const TOPICS: &[(&str, &str)] = &[
          simcard battery cable powerplug",
     ),
     (
+        // Translators: A group of symbols, such as a pencil and scissors
         tr_later!("Editing"),
         "pencil scissors paintbrush paintpalette eraser lasso crop wand eyedropper highlighter \
          slider ruler scribble selection",
@@ -152,10 +153,12 @@ const TOPICS: &[(&str, &str)] = &[
               paragraphsign textbox abc number",
     ),
     (
-        tr_later!("Time"),
+        // Translators: A category of icons, such as clocks and calendars
+        tr_later!("noun", "Time"),
         "clock timer stopwatch alarm calendar hourglass metronome",
     ),
     (
+        // Translators: A category of icons, such as cars and trains
         tr_later!("Transport"),
         "car bus tram train airplane ferry bicycle scooter sailboat fuelpump truck \
          motorcycle parkingsign road map mappin location signpost",
@@ -203,6 +206,7 @@ fn label_of(set: Set, group: &str) -> String {
         (_, SYMBOLIC) => tr!("Single Color"),
         (Set::Theme, "mimetypes") => tr!("File Types"),
         (Set::Theme, "ui") => tr!("Interface Elements"),
+        // Translators: Icons of faces, such as smileys
         (Set::Theme, "emotes") => tr!("Faces"),
         (Set::Kinds, "image") => tr!("Images"),
         (Set::Kinds, "font") => tr!("Fonts"),

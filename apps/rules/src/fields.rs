@@ -218,6 +218,7 @@ impl Fields {
             (
                 "of",
                 if action.has_target {
+                    // Translators: The program that gets a message, event or request
                     tr_later!("Recipient")
                 } else {
                     ""
@@ -231,6 +232,7 @@ impl Fields {
             // An empty type isn't for all, so that nobody allows that by accident.
             let hint = match (has_all, name) {
                 (false, _) => "",
+                // Translators: In an empty field: objects of any program
                 (true, "of") => tr!("Any"),
                 (true, _) => tr!("Use * for all"),
             };

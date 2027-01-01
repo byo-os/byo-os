@@ -19,10 +19,12 @@ msgstr "Afficher le clavier"
 msgid "On-Screen Keyboard"
 msgstr "Clavier à l’écran"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Aller"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "Corriger"
@@ -51,6 +53,7 @@ msgstr "Autocollant"
 msgid "Don’t Suggest Again"
 msgstr "Ne plus suggérer"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "Pleine largeur"
@@ -63,10 +66,12 @@ msgstr "Pour gaucher"
 msgid "Right-Handed"
 msgstr "Pour droitier"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "Divisé"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "Flottants"

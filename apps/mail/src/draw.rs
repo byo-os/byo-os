@@ -67,11 +67,12 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("forward", trc_later!("mail", "Forward"), "Ctrl+Shift+J"),
             LINE,
             ("read", tr_later!("Read"), "Ctrl+Shift+U"),
-            ("flag", tr_later!("Flagged"), "Ctrl+Shift+L"),
+            ("flag", tr_later!("state", "Flagged"), "Ctrl+Shift+L"),
             ("summarize", tr_later!("Summarize"), ""),
             LINE,
+            // Translators: The verb: moves messages to the archive
             ("archive", tr_later!("Archive"), "Ctrl+Shift+A"),
-            ("junk", tr_later!("Junk"), "Ctrl+Shift+B"),
+            ("junk", tr_later!("button", "Junk"), "Ctrl+Shift+B"),
             ("notjunk", tr_later!("Not Junk"), ""),
             ("to", tr_later!("Move To"), ""),
         ],
@@ -100,10 +101,11 @@ pub const FOR_MAIL: [Item; 13] = [
     ("forward", trc_later!("mail", "Forward"), ""),
     LINE,
     ("read", tr_later!("Read"), ""),
-    ("flag", tr_later!("Flagged"), ""),
+    ("flag", tr_later!("state", "Flagged"), ""),
     LINE,
+    // Translators: The verb: moves messages to the archive
     ("archive", tr_later!("Archive"), ""),
-    ("junk", tr_later!("Junk"), ""),
+    ("junk", tr_later!("button", "Junk"), ""),
     ("notjunk", tr_later!("Not Junk"), ""),
     ("to", tr_later!("Move To"), ""),
     ("share", share::LABEL, ""),
@@ -236,6 +238,7 @@ fn swipe(mail: &Mail) -> Prop {
     let delete = format!("delete={},sf:trash fd:user-trash,danger", tr!("Delete"));
     let has_archive = !mail.has_drafts() && !matches!(mail.role(), "archive" | "trash" | "junk");
     let archive = match has_archive {
+        // Translators: The verb: moves messages to the archive
         true => format!("\narchive={},sf:archivebox fd:mail-archive", tr!("Archive")),
         false => String::new(),
     };
@@ -414,9 +417,14 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             "sf:tray.and.arrow.down fd:mail-mark-notjunk",
             tr!("Not Junk"),
         ),
-        false => ("junk", "sf:xmark.bin fd:mail-mark-junk", tr!("Junk")),
+        false => (
+            "junk",
+            "sf:xmark.bin fd:mail-mark-junk",
+            trc!("button", "Junk"),
+        ),
     };
     let away = [
+        // Translators: The verb: moves messages to the archive
         ("archive", "sf:archivebox fd:mail-archive", tr!("Archive")),
         ("delete", "sf:trash fd:edit-delete", tr!("Delete")),
         junk,
@@ -443,6 +451,7 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
         "sf:square.and.pencil fd:mail-message-new",
         tr!("New Message"),
     );
+    // Translators: The verb: mark a message with a flag
     let flag_it = button("flag", "sf:flag fd:mail-flag", tr!("Flag"));
     let share = share::button("do-share", can(mail, "share"));
     if mail.is_narrow() {
@@ -556,6 +565,7 @@ fn trouble(account: &Account) -> Option<(&'static str, &'static str)> {
         "offline" => (tr!("offline"), tr!("Try Again")),
         "login" | "password" => (tr!("sign-in required"), tr!("Password…")),
         "certificate" => (tr!("not secure"), tr!("Review…")),
+        // Translators: Follows the name of an account whose passwords are locked: “Work: locked”
         "locked" => (tr!("locked"), tr!("Unlock")),
         _ => return None,
     })
@@ -722,8 +732,14 @@ fn row(mail: &Mail, i: usize) -> Part {
         if !mail.has_drafts() {
             // Translators: What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
             let read = match is_unread {
-                true => format!("read={},sf:envelope.open fd:mail-read", tr!("Read")),
-                false => format!("read={},sf:envelope.badge fd:mail-unread", tr!("Unread")),
+                true => format!(
+                    "read={},sf:envelope.open fd:mail-read",
+                    trc!("button", "Read")
+                ),
+                false => format!(
+                    "read={},sf:envelope.badge fd:mail-unread",
+                    trc!("button", "Unread")
+                ),
             };
             props.push(val("swipe-start", read));
         }
@@ -882,10 +898,11 @@ fn several(mail: &Mail) -> Part {
                 tr!("Mark as Read")
             };
             let all = [
+                // Translators: The verb: moves messages to the archive
                 ("archive", tr!("Archive")),
                 ("read", read),
                 ("flag", tr!("Flag")),
-                ("junk", tr!("Junk")),
+                ("junk", trc!("button", "Junk")),
                 ("delete", tr!("Delete")),
             ];
             for (name, label) in all.iter().filter(|(name, _)| can(mail, name)) {

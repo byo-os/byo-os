@@ -86,6 +86,7 @@ msgstr[1] ""
 msgid "Nothing is sent until you confirm."
 msgstr ""
 
+#. A button that opens the app again that has crashed
 #: apps/feedback/src/draw.rs
 msgid "Reopen"
 msgstr ""

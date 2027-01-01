@@ -325,6 +325,7 @@ impl Performance {
         figures.extend(speed.clone().map(|s| figure(tr!("Speed"), s)));
         if let Some((processes, threads)) = sample.counts {
             figures.push(figure(tr!("Processes"), processes.to_string()));
+            // Translators: Parts of processes that run at the same time
             figures.push(figure(tr!("Threads"), threads.to_string()));
         }
         figures.push(figure(tr!("Uptime"), describe_duration(sample.uptime)));
@@ -361,13 +362,17 @@ impl Performance {
             },
             cores: None,
         };
-        let mut charts = vec![show(tr!("In use"), &self.memory, total)];
-        let mut figures = vec![figure(tr!("In use"), describe_size(used))];
+        // Translators: How much memory is used
+        let mut charts = vec![show(trc!("memory", "In use"), &self.memory, total)];
+        // Translators: How much memory is used
+        let mut figures = vec![figure(trc!("memory", "In use"), describe_size(used))];
         figures.extend(sample.facts.iter().cloned());
         let mut facts = Vec::new();
         let (swapped, swap) = (sample.swap.0 as f64, sample.swap.1 as f64);
         if swap > 0.0 {
+            // Translators: Space on a disk that is used when memory is full
             charts.push(show(tr!("Swap"), &self.swap, swap));
+            // Translators: Space on a disk that is used when memory is full
             facts.push(figure(tr!("Swap"), describe_part(swapped, swap)));
         }
         Resource {
@@ -446,6 +451,7 @@ impl Performance {
         let label = tr!("Received (solid), sent (dashed)");
         let chart = fitting(label, vec![received, sent], LEAST_RATE, describe_rate);
         let facts = [
+            // Translators: A network interface, such as eth0
             (tr!("Interface"), network.name.clone()),
             (tr!("Addresses"), network.addresses.join("\n")),
             (tr!("MAC address"), network.hardware.clone()),
@@ -486,6 +492,7 @@ impl Performance {
         if let Some(battery) = &power.battery {
             charts.push(in_percent(tr!("Charge (%)"), &self.level_history));
             let level = percent(Some(battery.level));
+            // Translators: A noun: how full the battery is
             figures.push(figure(tr!("Charge"), &*level));
             value.insert(0, level);
             if let Some(charge) = battery.power.filter(|_| battery.is_charging) {
@@ -496,7 +503,7 @@ impl Performance {
         }
         let name = match power.battery {
             Some(_) => tr!("Battery"),
-            None => tr!("Power"),
+            None => trc!("battery", "Power"),
         };
         (!charts.is_empty()).then(|| Resource {
             id: "power".to_owned(),
@@ -617,6 +624,7 @@ impl Performance {
                     let props = [
                         val(
                             "options",
+                            // Translators: One chart for all cores of the processor together
                             format!("all={}\neach={}", tr!("Overall"), tr!("Each core")),
                         ),
                         val("value", value),
@@ -762,6 +770,7 @@ fn graphics<'a>(
         .heat
         .map(|h| tr!("{number} °C", number = formats::number(h, 0)));
     figures.extend(heat.clone().map(|h| figure(tr!("Temperature"), h)));
+    // Translators: Electrical power, such as in watts
     figures.extend(gpu.power.map(|p| figure(tr!("Power"), describe_watts(p))));
     let used = gpu.load.map(|load| percent(Some(load)));
     let value: Vec<String> = used.into_iter().chain(heat).collect();

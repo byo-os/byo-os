@@ -23,6 +23,13 @@ msgstr "Exportar como texto…"
 msgid "Undo Delete"
 msgstr "Deshacer eliminación"
 
+#. A paragraph style for the largest heading
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgctxt "heading"
+msgid "Title"
+msgstr ""
+
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Heading"
@@ -32,6 +39,7 @@ msgstr "Encabezado"
 msgid "Subheading"
 msgstr "Subencabezado"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/notes/src/draw.rs
 #: apps/notes/src/settings.rs
 msgid "Body"
@@ -70,6 +78,9 @@ msgid "Strikethrough"
 msgstr "Tachado"
 
 #: apps/notes/src/draw.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Código"
 
@@ -82,6 +93,7 @@ msgctxt "menu"
 msgid "Note"
 msgstr "Nota"
 
+#. A menu item with a check mark: whether the note stays at the top
 #: apps/notes/src/draw.rs
 msgid "Pinned"
 msgstr "Fijadas"
@@ -137,6 +149,7 @@ msgstr "Listas"
 msgid "Add Link"
 msgstr "Añadir enlace"
 
+#. The list of deleted notes
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 msgid "Recently Deleted"
@@ -329,3 +342,6 @@ msgid "{count} note"
 msgid_plural "{count} notes"
 msgstr[0] "{count} nota"
 msgstr[1] "{count} notas"
+
+#~ msgid "Code"
+#~ msgstr "Código"

@@ -251,6 +251,7 @@ msgstr "Mulai dari image cakram"
 msgid "Snapshots contain the disk, but not what is open in memory."
 msgstr "Snapshot berisi disk, tetapi tidak berisi apa yang terbuka di memori."
 
+#. Saved states of a virtual machine; not photos
 #: apps/machines/src/draw.rs
 msgid "Snapshots"
 msgstr "Snapshot"
@@ -267,7 +268,11 @@ msgstr "Port di komputer ini, lalu port di mesin. Hanya komputer ini yang dapat 
 msgid "Forwarded ports"
 msgstr "Port yang diteruskan"
 
+#. What a virtual machine shares with this computer: the clipboard and a folder
 #: apps/machines/src/draw.rs
+#, fuzzy
+#| msgid "Sharing"
+msgctxt "machine"
 msgid "Sharing"
 msgstr "Berbagi"
 
@@ -563,6 +568,7 @@ msgstr "Tidak dapat dibuka"
 msgid "Shutting down…"
 msgstr "Mematikan…"
 
+#. The state of a virtual machine
 #: apps/machines/src/main.rs
 msgid "Running"
 msgstr "Berjalan"
@@ -621,6 +627,7 @@ msgstr "Tidak dapat membuat mesin: {error}"
 msgid "“{name}” isn’t a disc or disk image."
 msgstr "“{name}” bukan image cakram atau disk."
 
+#. The name of a saved state of a virtual machine; not a photo
 #: apps/machines/src/main.rs
 msgid "Snapshot"
 msgstr "Snapshot"
@@ -681,6 +688,7 @@ msgstr "Folder default untuk mesin baru"
 msgid "Closing the window with running machines"
 msgstr "Menutup jendela saat ada mesin yang berjalan"
 
+#. An option in the settings: ask each time
 #: apps/machines/src/settings.rs
 msgid "Ask"
 msgstr "Tanyakan"
@@ -701,6 +709,7 @@ msgstr "Kirim ⌘ ke mesin sebagai"
 msgid "Command or Windows key"
 msgstr "Command atau tombol Windows"
 
+#. The key Ctrl on a keyboard
 #: apps/machines/src/settings.rs
 msgid "Control"
 msgstr "Control"
@@ -720,6 +729,9 @@ msgstr "Anda tidak memiliki izin untuk menggunakan KVM. Tambahkan akun Anda ke g
 #: apps/machines/src/system.rs
 msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
 msgstr "KVM tidak tersedia. Virtualisasi perangkat keras mungkin dimatikan di pengaturan firmware komputer ini."
+
+#~ msgid "Sharing"
+#~ msgstr "Berbagi"
 
 #~ msgid "Image"
 #~ msgstr "Gambar"

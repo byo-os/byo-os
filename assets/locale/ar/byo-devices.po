@@ -317,6 +317,7 @@ msgstr "هل تريد الانضمام إلى \"{group}\" كطفل؟"
 msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
 msgstr "عندئذٍ يقرر البالغون فيها مع من يمكنك الاتصال، وما المجموعات التي يمكنك الانضمام إليها أو مغادرتها. يمكنهم أيضًا مساعدتك في استعادة الوصول إلى حسابك."
 
+#. The button to become a member of a group
 #: services/devices/src/service/groups.rs
 msgid "Join"
 msgstr "انضمام"
@@ -376,6 +377,14 @@ msgstr "لا يمكنه تغيير المجموعة."
 msgid "Unnamed Device"
 msgstr "جهاز بدون اسم"
 
+#. Stands in for the name of a person
+#. Stands in for the name of a person or device
+#: services/devices/src/service/help.rs
+#: services/devices/src/service/manage.rs
+msgctxt "person"
+msgid "Unknown"
+msgstr ""
+
 #: services/devices/src/service/help.rs
 msgid "“{name}” can’t help now"
 msgstr "لا يمكن لـ \"{name}\" المساعدة الآن"
@@ -424,7 +433,11 @@ msgstr "ثبّت \"{about}\""
 msgid "Locked the screen"
 msgstr "قفل الشاشة"
 
+#. What a person has done: restarted the device
 #: services/devices/src/service/manage.rs
+#, fuzzy
+#| msgid "Restarted"
+msgctxt "done"
 msgid "Restarted"
 msgstr "أُعيد التشغيل"
 
@@ -683,10 +696,12 @@ msgstr "يجب أن يظهر الرقم نفسه على كلا الجهازين.
 msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
 msgstr "يجب أن يظهر الرقم نفسه عليه. إذا لم تكن تضيف جهازًا، فقد يكون شخص آخر يعرف كلمة سرك."
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Match"
 msgstr "الرقمان متطابقان"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/src/service/questions.rs
 msgid "Numbers Don’t Match"
 msgstr "الرقمان غير متطابقين"
@@ -817,6 +832,7 @@ msgstr "هل تريد قفل \"{device}\" كجهاز مفقود؟"
 msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
 msgstr "يُقفل بمجرد اتصاله، ولا تمنحه أجهزتك الأخرى أي شيء إلى أن تبلغ عن العثور عليه."
 
+#. The verb, such as on a button
 #: services/devices/src/service/questions.rs
 msgid "Lock"
 msgstr "قفل"
@@ -1071,6 +1087,9 @@ msgstr "النظام لا يستجيب."
 #: services/devices/src/tasks.rs
 msgid "This computer can’t be restarted from elsewhere."
 msgstr "لا يمكن إعادة تشغيل هذا الكمبيوتر من مكان آخر."
+
+#~ msgid "Restarted"
+#~ msgstr "أُعيد التشغيل"
 
 #~ msgid "passwords can't be checked on this computer"
 #~ msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر"

@@ -58,6 +58,7 @@ msgstr "Chuyển thành văn bản thuần"
 msgid "Clear Menu"
 msgstr "Xóa menu"
 
+#. The style of ordinary text, as opposed to headings
 #: apps/editor/src/draw.rs
 #: apps/editor/src/lib.rs
 #: apps/editor/src/styles.rs
@@ -129,6 +130,12 @@ msgstr "Phân biệt chữ hoa chữ thường"
 #: apps/editor/src/draw.rs
 msgid "Replace with"
 msgstr "Thay thế bằng"
+
+#. Replaces the text that was found
+#: apps/editor/src/draw.rs
+msgctxt "text"
+msgid "Replace"
+msgstr ""
 
 #: apps/editor/src/draw.rs
 msgid "Document Font"
@@ -205,6 +212,7 @@ msgstr "Đặt liên kết"
 msgid "Remove Link"
 msgstr "Gỡ bỏ liên kết"
 
+#. The button that goes to the line that was entered
 #: apps/editor/src/draw.rs
 msgid "Go"
 msgstr "Đi"
@@ -266,10 +274,12 @@ msgstr "Hoàn nguyên “{name}” về phiên bản đã lưu?"
 msgid "Changes you made since you last saved will be lost."
 msgstr "Các thay đổi kể từ lần lưu gần nhất sẽ bị mất."
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Link"
 msgstr "Liên kết"
 
+#. A web address. The noun
 #: apps/editor/src/draw.rs
 msgid "Enter a web or email address."
 msgstr "Nhập địa chỉ web hoặc email."
@@ -315,6 +325,9 @@ msgid "Go to Line…"
 msgstr "Đi tới dòng…"
 
 #: apps/editor/src/lib.rs
+#, fuzzy
+#| msgid "Code"
+msgctxt "programming"
 msgid "Code"
 msgstr "Mã"
 
@@ -431,6 +444,7 @@ msgstr "ký hiệu"
 msgid "characters in an old encoding"
 msgstr "ký tự trong bảng mã cũ"
 
+#. Colors of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "colors"
 msgstr "màu"
@@ -439,6 +453,7 @@ msgstr "màu"
 msgid "superscript and subscript"
 msgstr "chỉ số trên và chỉ số dưới"
 
+#. In a list of what this file has that the app can’t keep
 #: apps/editor/src/rtf.rs
 msgid "pictures"
 msgstr "hình"
@@ -451,6 +466,7 @@ msgstr "đầu trang và chân trang"
 msgid "footnotes"
 msgstr "cước chú"
 
+#. Comments in a document, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "comments"
 msgstr "nhận xét"
@@ -475,10 +491,12 @@ msgstr "mọi nội dung vượt quá giới hạn kích cỡ"
 msgid "list levels"
 msgstr "cấp danh sách"
 
+#. Alignment of text, in a list of what is lost when saving
 #: apps/editor/src/rtf.rs
 msgid "alignment"
 msgstr "căn lề"
 
+#. In a list of what this file has that the app can’t keep. Space before lines
 #: apps/editor/src/rtf.rs
 msgid "indents"
 msgstr "thụt lề"
@@ -495,6 +513,7 @@ msgstr "Văn bản thuần"
 msgid "Wrap lines"
 msgstr "Ngắt dòng"
 
+#. Windows on the screen, not the system of Microsoft
 #: apps/editor/src/settings.rs
 msgid "Windows"
 msgstr "Cửa sổ"
@@ -518,3 +537,6 @@ msgstr "dấu kết thúc dòng không đồng nhất"
 #: apps/editor/src/text.rs
 msgid "control characters"
 msgstr "ký tự điều khiển"
+
+#~ msgid "Code"
+#~ msgstr "Mã"

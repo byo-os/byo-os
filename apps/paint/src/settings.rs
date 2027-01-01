@@ -4,13 +4,15 @@ use byo_kit::settings::{Card, Control, setting};
 use byo_kit::tr_later;
 
 const QUALITIES: &[(&str, &str)] = &[
-    ("75", tr_later!("Medium")),
-    ("90", tr_later!("High")),
+    ("75", tr_later!("quality", "Medium")),
+    ("90", tr_later!("quality", "High")),
+    // Translators: The best quality of a saved image
     ("100", tr_later!("Maximum")),
 ];
 
 pub static CARDS: [Card; 2] = [
     Card {
+        // Translators: The activity, not a picture
         title: tr_later!("Drawing"),
         settings: &[
             setting(
@@ -30,6 +32,7 @@ pub static CARDS: [Card; 2] = [
         ],
     },
     Card {
+        // Translators: A heading above settings for how images are saved
         title: tr_later!("Saving"),
         settings: &[setting(
             "jpeg-quality",

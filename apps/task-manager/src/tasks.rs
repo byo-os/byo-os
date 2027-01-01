@@ -11,7 +11,7 @@ use byo_kit::objects::{Object, is, share, text};
 use byo_kit::out::{flag, val};
 use byo_kit::pace::{Pace, runs};
 use byo_kit::page::{Page, Part, Parts};
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 
 use crate::groups::local;
 use crate::history::History;
@@ -66,6 +66,7 @@ fn describe(task: &Object, pace: &Pace) -> String {
     parts.extend(known.map(|s| formats::percent((s * 100.0).floor() / 100.0)));
     match text(task, "state") {
         "paused" => parts.push(tr!("Paused").to_owned()),
+        // Translators: The state of a task
         "waiting" => parts.push(tr!("Waiting").to_owned()),
         "done" | "failed" => {}
         _ => {
@@ -183,9 +184,9 @@ impl Tasks {
             let app = app_of(task, tree);
             let end = match text(task, "state") {
                 "failed" => tr_later!("Failed"),
-                "done" => tr_later!("Done"),
+                "done" => tr_later!("state", "Done"),
                 _ if entry.is_cancelled => tr_later!("Cancelled"),
-                _ if share(task).is_some_and(|s| s > 0.999) => tr_later!("Done"),
+                _ if share(task).is_some_and(|s| s > 0.999) => tr_later!("state", "Done"),
                 // Most just take it away, whether it was done or not.
                 _ => tr_later!("Ended"),
             };
@@ -298,7 +299,12 @@ impl Tasks {
             parts.push(Part::new("view", "past-head", |id, page| {
                 let class = "w-full flex-row items-center justify-between pt-3 shrink-0";
                 page.view(id, class, |page| {
-                    page.text("past-title", tr!("Recent"), "text-sm font-semibold text-fg");
+                    // Translators: A heading above tasks that have ended lately
+                    page.text(
+                        "past-title",
+                        trc!("tasks", "Recent"),
+                        "text-sm font-semibold text-fg",
+                    );
                     let props = [
                         val("label", tr!("Clear")),
                         val("size", "sm"),
@@ -417,7 +423,7 @@ fn card(entry: &Entry, tree: &ObjectTree, pictures: &mut Pictures) -> Part {
                     }
                     let details = match text(task, "state") {
                         "failed" => tr!("Failed").to_owned(),
-                        "done" => tr!("Done").to_owned(),
+                        "done" => trc!("state", "Done").to_owned(),
                         _ => describe(task, &entry.pace),
                     };
                     if !details.is_empty() {

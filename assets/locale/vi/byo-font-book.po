@@ -22,6 +22,7 @@ msgstr "Sao chép ký tự"
 msgid "Disable or Enable"
 msgstr "Tắt hoặc bật"
 
+#. A page that shows all letters of a font
 #: apps/font-book/src/draw.rs
 msgid "Specimen"
 msgstr "Mẫu phông chữ"
@@ -71,6 +72,11 @@ msgid "Handwriting"
 msgstr "Viết tay"
 
 #: apps/font-book/src/draw.rs
+msgctxt "font"
+msgid "Display"
+msgstr ""
+
+#: apps/font-book/src/draw.rs
 msgid "Symbols"
 msgstr "Ký hiệu"
 
@@ -116,8 +122,9 @@ msgid "All of its styles will be moved to the Trash, and apps can’t use this f
 msgstr "Tất cả các kiểu của phông chữ này sẽ được chuyển vào Thùng rác và ứng dụng không thể dùng phông chữ này nữa."
 
 #: apps/font-book/src/draw.rs
+msgctxt "noun"
 msgid "View"
-msgstr "Xem"
+msgstr "Chế độ xem"
 
 #: apps/font-book/src/draw.rs
 msgid "Smaller"
@@ -139,6 +146,7 @@ msgstr "Tắt"
 msgid "Languages"
 msgstr "Ngôn ngữ"
 
+#. The text that shows what the fonts look like
 #: apps/font-book/src/draw.rs
 msgid "Sample"
 msgstr "Mẫu"
@@ -147,6 +155,7 @@ msgstr "Mẫu"
 msgid "Enter sample text"
 msgstr "Nhập văn bản mẫu"
 
+#. The state of a font
 #: apps/font-book/src/draw.rs
 msgid "Disabled"
 msgstr "Đã tắt"
@@ -271,32 +280,35 @@ msgstr "Giấy phép"
 msgid "License website"
 msgstr "Trang web về giấy phép"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Latin"
 msgstr "Chữ Latinh"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Greek"
-msgstr "Chữ Hy Lạp"
+msgstr ""
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Cyrillic"
 msgstr "Chữ Kirin"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Armenian"
 msgstr "Chữ Armenia"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Hebrew"
-msgstr "Chữ Do Thái"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Arabic"
-msgstr "Chữ Ả Rập"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
 msgid "Syriac"
@@ -306,10 +318,12 @@ msgstr "Chữ Syriac"
 msgid "Thaana"
 msgstr "Chữ Thaana"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Devanagari"
 msgstr "Chữ Devanagari"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Bengali"
 msgstr "Chữ Bengal"
@@ -318,6 +332,7 @@ msgstr "Chữ Bengal"
 msgid "Gurmukhi"
 msgstr "Chữ Gurmukhi"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Gujarati"
 msgstr "Chữ Gujarat"
@@ -334,10 +349,12 @@ msgstr "Chữ Tamil"
 msgid "Telugu"
 msgstr "Chữ Telugu"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Kannada"
 msgstr "Chữ Kannada"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Malayalam"
 msgstr "Chữ Malayalam"
@@ -351,6 +368,7 @@ msgstr "Chữ Sinhala"
 msgid "Thai"
 msgstr "Chữ Thái"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Lao"
 msgstr "Chữ Lào"
@@ -359,6 +377,7 @@ msgstr "Chữ Lào"
 msgid "Tibetan"
 msgstr "Chữ Tạng"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Burmese"
 msgstr "Chữ Miến Điện"
@@ -367,10 +386,12 @@ msgstr "Chữ Miến Điện"
 msgid "Georgian"
 msgstr "Chữ Gruzia"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Ethiopic"
 msgstr "Chữ Ethiopia"
 
+#. The script, not the language
 #: apps/font-book/src/fonts.rs
 msgid "Cherokee"
 msgstr "Chữ Cherokee"
@@ -379,19 +400,20 @@ msgstr "Chữ Cherokee"
 msgid "Khmer"
 msgstr "Chữ Khmer"
 
+#. A writing system (script), not the language
 #: apps/font-book/src/fonts.rs
 msgid "Mongolian"
 msgstr "Chữ Mông Cổ"
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Japanese"
-msgstr "Tiếng Nhật"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
-#: apps/font-book/src/texts.rs
+msgctxt "script"
 msgid "Korean"
-msgstr "Tiếng Hàn"
+msgstr ""
 
 #: apps/font-book/src/fonts.rs
 #: apps/font-book/src/texts.rs
@@ -467,6 +489,7 @@ msgstr "Tiếng Phần Lan"
 msgid "Icelandic"
 msgstr "Tiếng Iceland"
 
+#. The language of Poland
 #: apps/font-book/src/texts.rs
 msgid "Polish"
 msgstr "Tiếng Ba Lan"
@@ -512,5 +535,28 @@ msgid "Bulgarian"
 msgstr "Tiếng Bulgaria"
 
 #: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr "Chữ Hy Lạp"
+
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr "Chữ Do Thái"
+
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr "Chữ Ả Rập"
+
+#: apps/font-book/src/texts.rs
 msgid "Hindi"
 msgstr "Tiếng Hindi"
+
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr "Tiếng Nhật"
+
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr "Tiếng Hàn"
+
+#~ msgid "View"
+#~ msgstr "Xem"

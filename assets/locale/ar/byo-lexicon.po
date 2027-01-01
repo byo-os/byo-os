@@ -7,6 +7,9 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
 #: apps/lexicon/src/downloads.rs
+#, fuzzy
+#| msgid "Available"
+msgctxt "downloads"
 msgid "Available"
 msgstr "متاح"
 
@@ -55,6 +58,9 @@ msgid "No results for “{text}”"
 msgstr "لا توجد نتائج للبحث عن \"{text}\""
 
 #: apps/lexicon/src/draw.rs
+#, fuzzy
+#| msgid "Installed"
+msgctxt "dictionaries"
 msgid "Installed"
 msgstr "مثبت"
 
@@ -69,3 +75,9 @@ msgstr "ستُحذف ملفاته."
 #: apps/lexicon/src/lib.rs
 msgid "Couldn’t remove “{name}”: {error}"
 msgstr "تعذرت إزالة \"{name}\": {error}"
+
+#~ msgid "Available"
+#~ msgstr "متاح"
+
+#~ msgid "Installed"
+#~ msgstr "مثبت"

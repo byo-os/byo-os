@@ -81,8 +81,9 @@ msgid "Navigation"
 msgstr "Điều hướng"
 
 #: apps/agenda/src/draw.rs
+msgctxt "noun"
 msgid "View"
-msgstr "Xem"
+msgstr "Chế độ xem"
 
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/lib.rs
@@ -116,18 +117,25 @@ msgstr "Vị trí"
 msgid "All day"
 msgstr "Cả ngày"
 
+#. A label for the date and time when the event begins
 #: apps/agenda/src/draw.rs
 msgid "Starts"
 msgstr "Bắt đầu"
 
+#. Label of the time when an event ends
 #: apps/agenda/src/draw.rs
 msgid "Ends"
 msgstr "Kết thúc"
 
+#. A label for how often the event repeats
 #: apps/agenda/src/draw.rs
+#, fuzzy
+#| msgid "Repeat"
+msgctxt "noun"
 msgid "Repeat"
 msgstr "Lặp lại"
 
+#. A label for the date on which an event stops repeating
 #: apps/agenda/src/draw.rs
 msgid "Until"
 msgstr "Cho đến"
@@ -136,6 +144,7 @@ msgstr "Cho đến"
 msgid "Date or “{example}”"
 msgstr "Ngày hoặc “{example}”"
 
+#. When to be reminded of an event
 #: apps/agenda/src/draw.rs
 #: apps/agenda/src/settings.rs
 msgid "Alert"
@@ -179,6 +188,7 @@ msgstr "30 phút trước"
 msgid "1 hour before"
 msgstr "1 giờ trước"
 
+#. A web address. The noun
 #: apps/agenda/src/draw.rs
 msgid "Link"
 msgstr "Liên kết"
@@ -260,6 +270,7 @@ msgstr "Sự kiện mới"
 msgid "Duration"
 msgstr "Thời lượng"
 
+#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Không áp dụng cho sự kiện cả ngày"
@@ -287,6 +298,12 @@ msgstr "Hằng tháng"
 #: apps/agenda/src/words.rs
 msgid "Every year"
 msgstr "Hằng năm"
+
+#~ msgid "View"
+#~ msgstr "Xem"
+
+#~ msgid "Repeat"
+#~ msgstr "Lặp lại"
 
 #~ msgid "Only this"
 #~ msgstr "Chỉ sự kiện này"

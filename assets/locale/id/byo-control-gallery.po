@@ -30,14 +30,11 @@ msgstr "Pisang"
 msgid "Cherry"
 msgstr "Ceri"
 
+#. An app that shows buttons, switches, sliders and so on
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Control Gallery"
 msgstr "Galeri Kontrol"
-
-#: apps/gallery/src/draw.rs
-msgid "Go"
-msgstr "Mulai"
 
 #: apps/gallery/src/draw.rs
 msgid "Fruit"
@@ -51,18 +48,22 @@ msgstr "Nyala atau mati"
 msgid "Checkboxes"
 msgstr "Kotak centang"
 
+#. A checkbox that is neither on nor off
 #: apps/gallery/src/draw.rs
 msgid "Mixed"
 msgstr "Campuran"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Disabled"
 msgstr "Nonaktif"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "Switch"
 msgstr "Sakelar"
 
+#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Nyala sejak awal."
@@ -79,6 +80,7 @@ msgstr "Salah satu dari beberapa"
 msgid "Pop-up menu"
 msgstr "Menu pop-up"
 
+#. A control with a few choices next to each other
 #: apps/gallery/src/draw.rs
 msgid "Segments"
 msgstr "Segmen"
@@ -103,6 +105,7 @@ msgstr "Angka"
 msgid "Slider"
 msgstr "Penggeser"
 
+#. A control with a plus and a minus to change a number
 #: apps/gallery/src/draw.rs
 msgid "Stepper"
 msgstr "Stepper"
@@ -151,6 +154,7 @@ msgstr "Sebesar tempatnya"
 msgid "Bubble"
 msgstr "Gelembung"
 
+#. Where one enters text
 #: apps/gallery/src/draw.rs
 #: apps/gallery/src/lib.rs
 msgid "Fields"
@@ -165,6 +169,7 @@ msgid "Some text"
 msgstr "Teks contoh"
 
 #: apps/gallery/src/draw.rs
+msgctxt "state"
 msgid "Empty"
 msgstr "Kosong"
 
@@ -172,6 +177,7 @@ msgstr "Kosong"
 msgid "Your name"
 msgstr "Nama Anda"
 
+#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Tidak dapat diubah"
@@ -220,10 +226,12 @@ msgstr "Pertanyaan berbahaya"
 msgid "Delete and Cancel"
 msgstr "Hapus dan Batal"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Saving"
 msgstr "Menyimpan"
 
+#. An example of an alert that asks whether to save
 #: apps/gallery/src/draw.rs
 msgid "Three buttons"
 msgstr "Tiga tombol"
@@ -264,6 +272,7 @@ msgstr "Makan Siang"
 msgid "All day"
 msgstr "Sepanjang hari"
 
+#. Buttons, switches, sliders and so on in windows
 #: apps/gallery/src/lib.rs
 msgid "Controls"
 msgstr "Kontrol"
@@ -323,3 +332,9 @@ msgstr "Ingat kata sandi"
 #: apps/gallery/src/lib.rs
 msgid "New Event"
 msgstr "Acara Baru"
+
+#~ msgid "Go"
+#~ msgstr "Mulai"
+
+#~ msgid "Empty"
+#~ msgstr "Kosong"

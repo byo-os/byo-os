@@ -46,6 +46,7 @@ msgstr "แสดงคลังหนังสือ"
 msgid "Export Highlights…"
 msgstr "ส่งออกไฮไลต์…"
 
+#. Marks the selected text with a color
 #: apps/reader/src/book.rs
 #: apps/reader/src/text.rs
 msgid "Highlight"
@@ -113,6 +114,7 @@ msgstr "หน้า"
 msgid "Continuous Scroll"
 msgstr "เลื่อนต่อเนื่อง"
 
+#. The table of contents of a book
 #: apps/reader/src/book.rs
 msgid "Contents"
 msgstr "สารบัญ"
@@ -125,6 +127,11 @@ msgstr "ที่คั่นหน้า"
 msgctxt "marked text"
 msgid "Highlights"
 msgstr "ไฮไลต์"
+
+#: apps/reader/src/book.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Your place in the book couldn’t be saved to the disk."
@@ -170,6 +177,12 @@ msgstr "ส่วนถัดไป"
 #: apps/reader/src/book.rs
 msgid "Remove Bookmark"
 msgstr "เอาที่คั่นหน้าออก"
+
+#. A label for what the sidebar shows, such as the contents
+#: apps/reader/src/book.rs
+msgctxt "label"
+msgid "Show"
+msgstr ""
 
 #: apps/reader/src/book.rs
 msgid "Search in Book"
@@ -252,11 +265,13 @@ msgstr "คัดลอกลิงก์"
 msgid "Show Only Unread"
 msgstr "แสดงเฉพาะที่ยังไม่ได้อ่าน"
 
+#. The name of the app for feeds and books, not a person
 #: apps/reader/src/draw.rs
 #: apps/reader/src/main.rs
 msgid "Reader"
 msgstr "ตัวอ่าน"
 
+#. The list of articles that weren’t read yet
 #: apps/reader/src/draw.rs
 msgid "Unread"
 msgstr "ยังไม่ได้อ่าน"
@@ -266,6 +281,7 @@ msgctxt "state"
 msgid "Read"
 msgstr "อ่านแล้ว"
 
+#. The articles that someone has saved for later
 #: apps/reader/src/draw.rs
 msgid "Saved"
 msgstr "บันทึกไว้"
@@ -378,6 +394,7 @@ msgstr "ไม่ได้โหลดรูปภาพจากเซิร์
 msgid "Load Images"
 msgstr "โหลดรูปภาพ"
 
+#. A book that can’t be read because of copy protection
 #: apps/reader/src/draw.rs
 msgid "Protected"
 msgstr "มีการป้องกัน"
@@ -386,6 +403,7 @@ msgstr "มีการป้องกัน"
 msgid "Can’t Be Read"
 msgstr "อ่านไม่ได้"
 
+#. Someone has read the whole book
 #: apps/reader/src/draw.rs
 msgid "Finished"
 msgstr "เสร็จแล้ว"
@@ -476,6 +494,7 @@ msgstr[0] "นำเข้า {count} ฟีดหรือไม่"
 msgid "Their servers will be asked for new articles regularly, and see your IP address."
 msgstr "ระบบจะตรวจหาบทความใหม่จากเซิร์ฟเวอร์ของฟีดเป็นประจำ และเซิร์ฟเวอร์จะเห็นที่อยู่ IP ของคุณ"
 
+#. The verb, such as on a button
 #: apps/reader/src/main.rs
 msgid "Import"
 msgstr "นำเข้า"
@@ -564,6 +583,7 @@ msgstr "ทุกวัน"
 msgid "Manually"
 msgstr "ด้วยตัวเอง"
 
+#. A heading above settings for reading articles and books
 #: apps/reader/src/settings.rs
 msgid "Reading"
 msgstr "กำลังอ่าน"
@@ -572,14 +592,19 @@ msgstr "กำลังอ่าน"
 msgid "Line spacing"
 msgstr "ระยะห่างบรรทัด"
 
+#. Little space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Tight"
 msgstr "ชิด"
 
 #: apps/reader/src/settings.rs
+#, fuzzy
+#| msgid "Normal"
+msgctxt "spacing"
 msgid "Normal"
 msgstr "ปกติ"
 
+#. Much space between lines of text
 #: apps/reader/src/settings.rs
 msgid "Wide"
 msgstr "กว้าง"
@@ -643,6 +668,9 @@ msgstr "รูปลักษณ์ข้อความ"
 #: apps/reader/src/widgets.rs
 msgid "Open a book in Reader"
 msgstr "เปิดหนังสือในตัวอ่าน"
+
+#~ msgid "Normal"
+#~ msgstr "ปกติ"
 
 #~ msgid "Highlights"
 #~ msgstr "ส่วนสว่าง"

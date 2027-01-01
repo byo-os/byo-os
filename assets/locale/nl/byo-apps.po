@@ -18,14 +18,17 @@ msgstr "De service ‘{name}’ is niet meer actief."
 msgid "A part of the desktop quit unexpectedly"
 msgstr "Een deel van het bureaublad is onverwacht gestopt"
 
+#. A button that opens a window to report the crash
 #: services/apps/src/crashes.rs
 msgid "Report…"
 msgstr "Meld…"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "“{name}” quit unexpectedly"
 msgstr "‘{name}’ is onverwacht gestopt"
 
+#. A button that opens the app again
 #: services/apps/src/crashes.rs
 msgid "Reopen"
 msgstr "Open opnieuw"

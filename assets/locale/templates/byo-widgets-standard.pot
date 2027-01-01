@@ -23,6 +23,11 @@ msgid "Failed"
 msgstr ""
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr ""
 
@@ -30,18 +35,23 @@ msgstr ""
 msgid "App {number, number}"
 msgstr ""
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr ""
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+msgctxt "area"
 msgid "Selection"
 msgstr ""
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr ""
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr ""
@@ -94,6 +104,7 @@ msgstr ""
 msgid "Reminders"
 msgstr ""
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr ""
@@ -438,6 +449,7 @@ msgstr ""
 msgid "free on {name}"
 msgstr ""
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr ""

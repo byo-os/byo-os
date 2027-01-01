@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "同意すると、ここかメニューバーに表示されている場所の予報が、最大で30分ごとにこのサーバーから取得されます。リクエストにはこのアプリの名前が含まれます。場所の名前は送信されず、現在地が調べられることもありません。"
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "予報を取得"
 
@@ -133,6 +139,7 @@ msgstr "雨"
 msgid "Humidity"
 msgstr "湿度"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "気圧"
@@ -221,6 +228,7 @@ msgstr "摂氏"
 msgid "Fahrenheit"
 msgstr "華氏"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "ノット"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "北西"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "無風"
 
@@ -398,14 +409,17 @@ msgstr "日の出"
 msgid "Sunset"
 msgstr "日の入り"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "太陽"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "一日中沈みません"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "一日中昇りません"
@@ -425,3 +439,6 @@ msgstr "今日は{low}〜{high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "明日は{low}〜{high}、{text}"
+
+#~ msgid "Calm"
+#~ msgstr "無風"

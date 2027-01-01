@@ -17,6 +17,7 @@ msgctxt "menu"
 msgid "Device"
 msgstr ""
 
+#. The verb: shows the files of another device
 #: apps/devices/src/draw.rs
 msgid "Open Files"
 msgstr ""
@@ -25,6 +26,7 @@ msgstr ""
 msgid "Open Terminal"
 msgstr ""
 
+#. The verb: shows the apps of another device
 #: apps/devices/src/draw.rs
 msgid "Open Apps"
 msgstr ""
@@ -37,6 +39,7 @@ msgstr ""
 msgid "Use as Trackpad and Keyboard"
 msgstr ""
 
+#. Makes the other device play a sound so that it can be found
 #: apps/devices/src/draw.rs
 msgid "Ring"
 msgstr ""
@@ -53,10 +56,12 @@ msgstr ""
 msgid "This Device"
 msgstr ""
 
+#. The state of a device
 #: apps/devices/src/draw.rs
 msgid "Not confirmed"
 msgstr ""
 
+#. The state of a device that its owner can’t find
 #: apps/devices/src/draw.rs
 msgid "Lost"
 msgstr ""

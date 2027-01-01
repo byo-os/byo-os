@@ -26,6 +26,7 @@ msgstr "खाना-पीना"
 msgid "Travel and Places"
 msgstr "यात्रा और जगहें"
 
+#. A group of emoji, such as sports and games
 #: services/characters/src/categories.rs
 msgid "Activities"
 msgstr "गतिविधियाँ"
@@ -38,6 +39,7 @@ msgstr "वस्तुएँ"
 msgid "Symbols and Signs"
 msgstr "चिह्न और संकेत"
 
+#. A group of emoji: flags of countries
 #: services/characters/src/categories.rs
 msgid "Flags"
 msgstr "झंडे"
@@ -52,6 +54,9 @@ msgstr "गणित"
 
 #: services/characters/src/categories.rs
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Currency"
+msgctxt "characters"
 msgid "Currency"
 msgstr "मुद्रा"
 
@@ -76,6 +81,7 @@ msgstr "आकृतियाँ"
 msgid "Stars and Ornaments"
 msgstr "तारे और सजावट"
 
+#. A category of characters, such as ⌘
 #: services/characters/src/categories.rs
 msgid "Technical"
 msgstr "तकनीकी"
@@ -128,6 +134,7 @@ msgstr "सरोगेट (UTF-16)"
 msgid "Noncharacter"
 msgstr "ग़ैर-वर्ण"
 
+#. There is no character with this number in Unicode
 #: services/characters/src/details.rs
 msgid "Unassigned"
 msgstr "अनिर्धारित"
@@ -148,6 +155,7 @@ msgstr "टाइटलकेस अक्षर"
 msgid "Modifier letter"
 msgstr "मॉडिफ़ायर अक्षर"
 
+#. A kind of character, such as in an alphabet
 #: services/characters/src/details.rs
 msgid "Letter"
 msgstr "अक्षर"
@@ -180,6 +188,7 @@ msgstr "अन्य संख्या"
 msgid "Connector punctuation"
 msgstr "जोड़ने वाला विराम चिह्न"
 
+#. A kind of character, such as –
 #: services/characters/src/details.rs
 msgid "Dash"
 msgstr "डैश"
@@ -212,7 +221,11 @@ msgstr "मॉडिफ़ायर चिह्न"
 msgid "Symbol"
 msgstr "चिह्न"
 
+#. The category of characters such as the space between words
 #: services/characters/src/details.rs
+#, fuzzy
+#| msgid "Space"
+msgctxt "characters"
 msgid "Space"
 msgstr "स्पेस"
 
@@ -245,12 +258,27 @@ msgid "Yellow"
 msgstr "पीला"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Light"
 msgstr "मध्यम हल्का"
 
 #: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#: services/characters/src/view.rs
 msgid "Medium Dark"
 msgstr "मध्यम गहरा"
+
+#: services/characters/src/view.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
 
 #: services/characters/src/view.rs
 msgid "Your favorites appear here"
@@ -275,3 +303,9 @@ msgstr "त्वचा का रंग"
 #: services/characters/src/view.rs
 msgid "Show in Block"
 msgstr "ब्लॉक में दिखाएँ"
+
+#~ msgid "Currency"
+#~ msgstr "मुद्रा"
+
+#~ msgid "Space"
+#~ msgstr "स्पेस"

@@ -37,10 +37,12 @@ msgstr ""
 msgid "Not responding"
 msgstr ""
 
+#. What was allowed and blocked recently
 #: apps/rules/src/draw.rs
 msgid "Activity"
 msgstr ""
 
+#. The name of a page where one can try out which rule applies
 #: apps/rules/src/draw.rs
 msgid "Test"
 msgstr ""
@@ -57,6 +59,7 @@ msgstr ""
 msgid "App Rules"
 msgstr ""
 
+#. The verb: hide a message
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Dismiss"
@@ -133,11 +136,12 @@ msgstr ""
 msgid "Profile “{name}”"
 msgstr ""
 
+#. The state of a program
 #: apps/rules/src/draw.rs
-#: apps/rules/src/main.rs
 msgid "Running"
 msgstr ""
 
+#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr ""
@@ -234,21 +238,25 @@ msgstr ""
 msgid "Blocked"
 msgstr ""
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/words.rs
 msgid "Program"
 msgstr ""
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/fields.rs
 msgid "Action"
 msgstr ""
 
+#. The title of a column that says whether something was allowed or blocked
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Result"
 msgstr ""
 
+#. Column: how often something has happened
 #: apps/rules/src/draw.rs
 #: apps/rules/src/network_draw.rs
 msgid "Count"
@@ -284,10 +292,17 @@ msgstr ""
 msgid "Shows which rule decides about an action."
 msgstr ""
 
+#: apps/rules/src/draw.rs
+msgctxt "button"
+msgid "Test"
+msgstr ""
+
+#. The program that gets a message, event or request
 #: apps/rules/src/fields.rs
 msgid "Recipient"
 msgstr ""
 
+#. In an empty field: objects of any program
 #: apps/rules/src/fields.rs
 msgid "Any"
 msgstr ""
@@ -315,6 +330,12 @@ msgstr ""
 
 #: apps/rules/src/main.rs
 msgid "Desktop Protocol"
+msgstr ""
+
+#. A heading above the programs that are running
+#: apps/rules/src/main.rs
+msgctxt "programs"
+msgid "Running"
 msgstr ""
 
 #: apps/rules/src/main.rs
@@ -629,6 +650,7 @@ msgid "Send events"
 msgstr ""
 
 #: apps/rules/src/words.rs
+msgctxt "program"
 msgid "Event"
 msgstr ""
 
@@ -640,6 +662,7 @@ msgstr ""
 msgid "Send requests"
 msgstr ""
 
+#. The kind of request that a program sends to another one
 #: apps/rules/src/words.rs
 msgid "Request"
 msgstr ""
@@ -660,6 +683,7 @@ msgstr ""
 msgid "Set environment variables"
 msgstr ""
 
+#. An environment variable of a program
 #: apps/rules/src/words.rs
 msgid "Variable"
 msgstr ""

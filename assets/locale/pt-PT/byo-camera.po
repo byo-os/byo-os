@@ -76,13 +76,23 @@ msgstr "Temporizador"
 msgid "Camera"
 msgstr "Câmara"
 
+#. The light of a camera
 #: apps/camera/src/draw.rs
 msgid "Flash"
 msgstr "Flash"
 
+#. Waits some seconds before the photo is taken
 #: apps/camera/src/draw.rs
+#, fuzzy
+#| msgid "Timer"
+msgctxt "camera"
 msgid "Timer"
 msgstr "Temporizador"
+
+#: apps/camera/src/draw.rs
+msgctxt "lines"
+msgid "Grid"
+msgstr ""
 
 #: apps/camera/src/draw.rs
 msgid "Effect"
@@ -112,6 +122,7 @@ msgstr "Ligue uma câmara para tirar fotografias e gravar vídeos."
 msgid "No Camera Found"
 msgstr "Nenhuma câmara encontrada"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record"
 msgstr "Gravar"
@@ -124,6 +135,7 @@ msgstr "Cancelar temporizador"
 msgid "Stop Recording"
 msgstr "Parar gravação"
 
+#. A button that starts recording a video
 #: apps/camera/src/draw.rs
 msgid "Record Video"
 msgstr "Gravar vídeo"
@@ -212,3 +224,6 @@ msgstr "O som já não está a ser gravado. {why}"
 #: apps/camera/src/video.rs
 msgid "The video is being recorded without sound. {error}"
 msgstr "O vídeo está a ser gravado sem som. {error}"
+
+#~ msgid "Timer"
+#~ msgstr "Temporizador"

@@ -58,6 +58,7 @@ msgstr "भेजना पूर्ववत करें"
 msgid "The message couldn’t be sent"
 msgstr "संदेश नहीं भेजा जा सका"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "अटैच करें"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "फ़ॉरवर्ड करें"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "पढ़ लिया गया"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "फ़्लैग किए गए"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "सारांश बनाएँ"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "आर्काइव करें"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "जंक"
 
@@ -175,6 +180,7 @@ msgstr "फ़ुल स्क्रीन"
 msgid "Folders"
 msgstr "फ़ोल्डर"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "फ़्लैग करें"
@@ -194,6 +200,10 @@ msgstr "सभी इनबॉक्स"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "इनबॉक्स"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "फ़्लैग किए गए"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "सुरक्षित नहीं"
 msgid "Review…"
 msgstr "समीक्षा करें…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "लॉक है"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "अनलॉक करें"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "प्रति: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "बिना पढ़ा"
 
@@ -404,6 +424,7 @@ msgstr "बुलेट वाली सूची"
 msgid "Numbered List"
 msgstr "नंबर वाली सूची"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "उद्धरण"
@@ -436,10 +457,12 @@ msgstr "टेक्स्ट शैली"
 msgid "Lists"
 msgstr "सूचियाँ"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "इंसर्ट करें"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "प्रति"
@@ -452,6 +475,7 @@ msgstr "Cc"
 msgid "Bcc"
 msgstr "Bcc"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "विषय"
@@ -460,6 +484,7 @@ msgstr "विषय"
 msgid "Cc, Bcc"
 msgstr "Cc, Bcc"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "प्रेषक"
@@ -618,6 +643,7 @@ msgstr "10 सेकंड"
 msgid "30 seconds"
 msgstr "30 सेकंड"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "पूछें"
@@ -634,6 +660,7 @@ msgstr "उन सर्वर के लिए जो नई मेल की �
 msgid "Notifications for new mail"
 msgstr "नई मेल की सूचनाएँ"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "पढ़ा जा रहा है"
@@ -650,6 +677,7 @@ msgstr "रिमोट इमेज लोड करें"
 msgid "Senders can tell when you read their messages"
 msgstr "भेजने वालों को पता चल सकता है कि आपने उनके संदेश कब पढ़े"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "संदेश लिखना"
@@ -666,6 +694,7 @@ msgstr "कोई नहीं (सिर्फ़ इसी कंप्यू�
 msgid "Account"
 msgstr "खाता"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "कोई बदलाव नहीं"
@@ -766,7 +795,11 @@ msgstr "यह कंप्यूटर {server} के सर्टिफ़ि
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "आपने पहले किसी दूसरे सर्टिफ़िकेट पर भरोसा किया था। जब तक आप नहीं जानते कि उसे बदला गया है, जारी न रखें।"
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "हस्ताक्षर"
 
@@ -781,3 +814,12 @@ msgstr "{address} की मेल इस कंप्यूटर से डि
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "सेव किया गया पासवर्ड भी डिलीट करें"
+
+#~ msgid "Junk"
+#~ msgstr "जंक"
+
+#~ msgid "Unread"
+#~ msgstr "बिना पढ़ा"
+
+#~ msgid "Signature"
+#~ msgstr "हस्ताक्षर"

@@ -32,6 +32,7 @@ pub const ALL: &[About] = &[
     },
     About {
         id: "message",
+        // Translators: The text that a screen saver shows. A noun
         label: tr_later!("Message"),
         group: Group::Basic,
         note: tr_later!("Your own words, as letters that wave."),

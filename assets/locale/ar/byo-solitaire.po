@@ -11,17 +11,35 @@ msgid "Yellow"
 msgstr "أصفر"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Light"
+msgstr ""
+
+#. A skin tone
+#: apps/solitaire/src/backs.rs
 msgid "Medium-light"
 msgstr "فاتح متوسط"
 
+#: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Medium"
+msgstr ""
+
+#. A skin tone
 #: apps/solitaire/src/backs.rs
 msgid "Medium-dark"
 msgstr "داكن متوسط"
 
 #: apps/solitaire/src/backs.rs
+msgctxt "skin tone"
+msgid "Dark"
+msgstr ""
+
+#: apps/solitaire/src/backs.rs
 msgid "Castle"
 msgstr "قلعة"
 
+#. A pattern on the back of playing cards, not the suit
 #: apps/solitaire/src/backs.rs
 msgid "Diamonds"
 msgstr "معيّنات"
@@ -51,6 +69,7 @@ msgctxt "menu"
 msgid "Game"
 msgstr "اللعبة"
 
+#. The verb: deal the cards for a new game
 #: apps/solitaire/src/draw.rs
 msgid "Deal"
 msgstr "توزيع"
@@ -71,6 +90,7 @@ msgstr "السحب من كومة السحب"
 msgid "Move All to Foundations"
 msgstr "نقل الكل إلى أكوام الأساس"
 
+#. Shows a move that is possible in the game
 #: apps/solitaire/src/draw.rs
 msgid "Hint"
 msgstr "تلميح"
@@ -194,7 +214,11 @@ msgstr "ثلاث أوراق"
 msgid "Scoring"
 msgstr "احتساب النقاط"
 
+#. The ordinary way to count points, next to “Vegas”
 #: apps/solitaire/src/settings.rs
+#, fuzzy
+#| msgid "Standard"
+msgctxt "scoring"
 msgid "Standard"
 msgstr "قياسي"
 
@@ -229,3 +253,6 @@ msgstr "إظهار شريط الحالة"
 #: apps/solitaire/src/settings.rs
 msgid "Outline dragging"
 msgstr "سحب الحدود فقط"
+
+#~ msgid "Standard"
+#~ msgstr "قياسي"

@@ -50,6 +50,7 @@ msgstr[1] ""
 msgid "No Photos"
 msgstr ""
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr ""

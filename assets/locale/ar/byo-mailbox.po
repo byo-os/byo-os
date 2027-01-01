@@ -58,6 +58,7 @@ msgstr "تراجع عن الإرسال"
 msgid "The message couldn’t be sent"
 msgstr "تعذر إرسال الرسالة"
 
+#. The verb, on a button: attach files to a message
 #: apps/mail/src/compose.rs
 msgid "Attach"
 msgstr "إرفاق"
@@ -114,24 +115,28 @@ msgctxt "mail"
 msgid "Forward"
 msgstr "إعادة توجيه"
 
-#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
 #: apps/mail/src/draw.rs
 msgid "Read"
 msgstr "قُرئت"
 
 #: apps/mail/src/draw.rs
+msgctxt "state"
 msgid "Flagged"
-msgstr "مميزة بعلم"
+msgstr ""
 
 #: apps/mail/src/draw.rs
 msgid "Summarize"
 msgstr "تلخيص"
 
+#. The verb: moves messages to the archive
 #: apps/mail/src/draw.rs
 msgid "Archive"
 msgstr "أرشفة"
 
 #: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Junk"
+msgctxt "button"
 msgid "Junk"
 msgstr "البريد غير الهام"
 
@@ -175,6 +180,7 @@ msgstr "ملء الشاشة"
 msgid "Folders"
 msgstr "المجلدات"
 
+#. The verb: mark a message with a flag
 #: apps/mail/src/draw.rs
 msgid "Flag"
 msgstr "تمييز بعلم"
@@ -194,6 +200,10 @@ msgstr "كل الوارد"
 #: apps/mail/src/draw.rs
 msgid "Inbox"
 msgstr "الوارد"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "مميزة بعلم"
 
 #: apps/mail/src/draw.rs
 msgid "Drafts"
@@ -224,10 +234,12 @@ msgstr "غير آمن"
 msgid "Review…"
 msgstr "مراجعة…"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "locked"
 msgstr "مقفل"
 
+#. Follows the name of an account whose passwords are locked: “Work: locked”
 #: apps/mail/src/draw.rs
 msgid "Unlock"
 msgstr "فتح القفل"
@@ -271,6 +283,14 @@ msgid "To: {people}"
 msgstr "إلى: {people}"
 
 #: apps/mail/src/draw.rs
+msgctxt "button"
+msgid "Read"
+msgstr ""
+
+#: apps/mail/src/draw.rs
+#, fuzzy
+#| msgid "Unread"
+msgctxt "button"
 msgid "Unread"
 msgstr "غير مقروءة"
 
@@ -412,6 +432,7 @@ msgstr "قائمة نقطية"
 msgid "Numbered List"
 msgstr "قائمة مرقمة"
 
+#. A paragraph style for text that someone else has written
 #: apps/mail/src/letter.rs
 msgid "Quote"
 msgstr "اقتباس"
@@ -444,10 +465,12 @@ msgstr "نمط النص"
 msgid "Lists"
 msgstr "القوائم"
 
+#. The name of a group of buttons that put something into an email
 #: apps/mail/src/letter.rs
 msgid "Insert"
 msgstr "إدراج"
 
+#. The people who get an email
 #: apps/mail/src/letter.rs
 msgid "To"
 msgstr "إلى"
@@ -460,6 +483,7 @@ msgstr "نسخة إلى"
 msgid "Bcc"
 msgstr "نسخة مخفية إلى"
 
+#. The subject line of an email
 #: apps/mail/src/letter.rs
 msgid "Subject"
 msgstr "الموضوع"
@@ -468,6 +492,7 @@ msgstr "الموضوع"
 msgid "Cc, Bcc"
 msgstr "نسخة إلى، نسخة مخفية إلى"
 
+#. Who sends an email, in front of the address
 #: apps/mail/src/letter.rs
 msgid "From"
 msgstr "من"
@@ -654,6 +679,7 @@ msgstr "10 ثوانٍ"
 msgid "30 seconds"
 msgstr "30 ثانية"
 
+#. An option in the settings: ask each time
 #: apps/mail/src/settings.rs
 msgid "Ask"
 msgstr "السؤال"
@@ -670,6 +696,7 @@ msgstr "للخوادم التي لا تُعلن عن البريد الجديد"
 msgid "Notifications for new mail"
 msgstr "إشعارات البريد الجديد"
 
+#. A heading above settings for reading mail
 #: apps/mail/src/settings.rs
 msgid "Reading"
 msgstr "جارٍ القراءة"
@@ -686,6 +713,7 @@ msgstr "تحميل الصور البعيدة"
 msgid "Senders can tell when you read their messages"
 msgstr "يمكن للمرسِلين معرفة متى تقرأ رسائلهم"
 
+#. Settings for writing messages
 #: apps/mail/src/settings.rs
 msgid "Composing"
 msgstr "الإنشاء"
@@ -702,6 +730,7 @@ msgstr "بدون (على هذا الكمبيوتر فقط)"
 msgid "Account"
 msgstr "الحساب"
 
+#. A placeholder in the field for the password, which stays as it is if nothing is typed
 #: apps/mail/src/setup.rs
 msgid "Unchanged"
 msgstr "لم يتغير"
@@ -802,7 +831,11 @@ msgstr "شهادة {server} غير موثوقة لدى هذا الكمبيوتر
 msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
 msgstr "لقد وثقت بشهادة مختلفة من قبل. لا تتابع ما لم تكن تعلم أنها استُبدلت."
 
+#. The text at the end of each email
 #: apps/mail/src/setup.rs
+#, fuzzy
+#| msgid "Signature"
+msgctxt "mail"
 msgid "Signature"
 msgstr "التوقيع"
 
@@ -817,3 +850,12 @@ msgstr "سيُحذف بريد {address} من هذا الكمبيوتر، بما 
 #: apps/mail/src/setup.rs
 msgid "Also delete the saved password"
 msgstr "حذف كلمة السر المحفوظة أيضًا"
+
+#~ msgid "Junk"
+#~ msgstr "البريد غير الهام"
+
+#~ msgid "Unread"
+#~ msgstr "غير مقروءة"
+
+#~ msgid "Signature"
+#~ msgstr "التوقيع"

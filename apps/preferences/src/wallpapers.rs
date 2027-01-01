@@ -112,6 +112,7 @@ impl Wallpapers {
                 select("web-source", self.of("sources"), source, page);
             });
             if is_shown {
+                // Translators: What the wallpapers show, such as landscapes
                 row("web-topic-r", tr!("Topic"), "", page, |page| {
                     let topic = self.of("browse-topic");
                     select("web-topic", self.of("browse-topics"), topic, page);

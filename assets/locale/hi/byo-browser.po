@@ -164,6 +164,7 @@ msgstr "पीछे और आगे"
 msgid "Remove Bookmark"
 msgstr "बुकमार्क हटाएँ"
 
+#. The verb, on a button: bookmark this page
 #: apps/browser/src/draw.rs
 msgid "Bookmark"
 msgstr "बुकमार्क"
@@ -192,6 +193,7 @@ msgstr "{total} में से {number}"
 msgid "Pages can’t be displayed"
 msgstr "पेज नहीं दिखाए जा सकते"
 
+#. The title of an empty tab in a private window
 #: apps/browser/src/draw.rs
 msgid "Private"
 msgstr "निजी"
@@ -343,6 +345,7 @@ msgstr "होम पेज"
 msgid "Match the desktop"
 msgstr "डेस्कटॉप जैसा"
 
+#. The ordinary look of the browser, next to “Match the desktop”
 #: apps/browser/src/settings.rs
 msgid "Standard"
 msgstr "मानक"
@@ -374,6 +377,12 @@ msgstr "डाउनलोड यहाँ सेव करें"
 #: apps/browser/src/settings.rs
 msgid "Downloads folder"
 msgstr "डाउनलोड फ़ोल्डर"
+
+#. A heading above settings for searching the web
+#: apps/browser/src/settings.rs
+msgctxt "noun"
+msgid "Search"
+msgstr ""
 
 #: apps/browser/src/settings.rs
 msgid "Search engine"

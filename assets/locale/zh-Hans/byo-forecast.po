@@ -39,6 +39,12 @@ msgid "If you agree, forecasts are requested from this server for each place whi
 msgstr "如果你同意，当地点显示在此处或菜单栏中时，会向此服务器请求该地点的预报，最多每半小时一次。请求中包含此应用的名称。不会发送地点的名称，也不会查询你自己的位置。"
 
 #: apps/forecast/src/consent.rs
+#: apps/forecast/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr ""
+
+#: apps/forecast/src/consent.rs
 msgid "Get Forecast"
 msgstr "获取预报"
 
@@ -133,6 +139,7 @@ msgstr "雨"
 msgid "Humidity"
 msgstr "湿度"
 
+#. The pressure of the air
 #: apps/forecast/src/draw.rs
 msgid "Pressure"
 msgstr "气压"
@@ -221,6 +228,7 @@ msgstr "摄氏度"
 msgid "Fahrenheit"
 msgstr "华氏度"
 
+#. The unit of speed, for wind
 #: apps/forecast/src/settings.rs
 msgid "Knots"
 msgstr "节"
@@ -361,6 +369,9 @@ msgid "NW"
 msgstr "西北"
 
 #: apps/forecast/src/words.rs
+#, fuzzy
+#| msgid "Calm"
+msgctxt "wind"
 msgid "Calm"
 msgstr "无风"
 
@@ -398,14 +409,17 @@ msgstr "日出"
 msgid "Sunset"
 msgstr "日落"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Sun"
 msgstr "太阳"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Up all day"
 msgstr "极昼"
 
+#. The sun in the sky, not short for Sunday
 #: apps/forecast/src/words.rs
 msgid "Down all day"
 msgstr "极夜"
@@ -425,3 +439,6 @@ msgstr "今天 {low} 到 {high}"
 #: apps/forecast/src/words.rs
 msgid "Tomorrow between {low} and {high}, {text}"
 msgstr "明天 {low} 到 {high}，{text}"
+
+#~ msgid "Calm"
+#~ msgstr "无风"

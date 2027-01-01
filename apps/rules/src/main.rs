@@ -24,7 +24,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::routes;
-use byo_kit::{tr, tr_later, tr_now};
+use byo_kit::{tr, tr_later, tr_now, trc};
 use byo_network_firewall::KIND;
 use byo_orchestrator::firewall::Firewall;
 use byo_orchestrator::journal::{Entries, Entry};
@@ -320,7 +320,8 @@ impl App {
         for (heading, places) in [
             (tr!("Network"), network),
             (tr!("Desktop Protocol"), vec![Place::Activity, Place::Test]),
-            (tr!("Running"), programs(true)),
+            // Translators: A heading above the programs that are running
+            (trc!("programs", "Running"), programs(true)),
             (tr!("Not Running"), programs(false)),
             (tr!("Profiles"), profiles),
         ] {

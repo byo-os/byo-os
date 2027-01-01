@@ -19,10 +19,12 @@ msgstr "显示键盘"
 msgid "On-Screen Keyboard"
 msgstr "屏幕键盘"
 
+#. The Enter key of the keyboard on the screen, if it opens an address. It must be short
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "前往"
 
+#. The verb: has mistakes in a text corrected
 #: services/keyboard/src/service/helping.rs
 msgid "Proofread"
 msgstr "校对"
@@ -51,6 +53,7 @@ msgstr "贴纸"
 msgid "Don’t Suggest Again"
 msgstr "不再建议"
 
+#. The keyboard on the screen is as wide as the screen
 #: services/keyboard/src/service/touching.rs
 msgid "Full Width"
 msgstr "全宽"
@@ -63,10 +66,12 @@ msgstr "左手模式"
 msgid "Right-Handed"
 msgstr "右手模式"
 
+#. The on-screen keyboard in two halves, one for each hand
 #: services/keyboard/src/service/touching.rs
 msgid "Split"
 msgstr "分离"
 
+#. The on-screen keyboard floats above everything else
 #: services/keyboard/src/service/touching.rs
 msgid "Floating"
 msgstr "浮动"

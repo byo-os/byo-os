@@ -113,6 +113,7 @@ pub fn special() -> Vec<(PathBuf, &'static str)> {
         ("PICTURES", tr_later!("Pictures"), "pictures"),
         ("MUSIC", tr_later!("Music"), "music"),
         ("VIDEOS", tr_later!("Videos"), "videos"),
+        // Translators: The name of the folder for files that others may see
         ("PUBLICSHARE", tr_later!("Public"), "public"),
     ];
     let home = home();

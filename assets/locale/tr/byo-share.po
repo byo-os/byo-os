@@ -38,6 +38,14 @@ msgstr "Bunu yapabilecek yüklü uygulama yok."
 msgid "The app couldn’t be opened: {error}"
 msgstr "Uygulama açılamadı: {error}"
 
+#. The name of the service, above a message that something couldn’t be shared
+#: services/share/src/give.rs
+#, fuzzy
+#| msgid "Shared"
+msgctxt "noun"
+msgid "Share"
+msgstr "Paylaşılan"
+
 #: services/share/src/give.rs
 msgid "Save {count} File"
 msgid_plural "Save {count} Files"
@@ -113,6 +121,7 @@ msgstr "Kişiler…"
 msgid "All Apps…"
 msgstr "Tüm Uygulamalar…"
 
+#. A heading above apps that can open the file
 #: services/share/src/sheet.rs
 msgid "Open with"
 msgstr "Birlikte aç"

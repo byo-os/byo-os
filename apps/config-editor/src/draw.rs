@@ -24,11 +24,13 @@ const LINE: Item = ("-", "", "");
 
 /// The submenu of `new`
 pub const NEW: [Item; 6] = [
+    // Translators: Adds a value that is text
     ("new-text", tr_later!("Text…"), "Ctrl+N"),
     ("new-number", tr_later!("Number…"), ""),
     ("new-switch", tr_later!("Boolean…"), ""),
     ("new-date", tr_later!("Date…"), ""),
     ("new-list", tr_later!("List…"), ""),
+    // Translators: Adds a kind of value: names with values
     ("new-table", tr_later!("Table…"), ""),
 ];
 
@@ -259,6 +261,7 @@ fn bar(app: &App) -> Vec<Part> {
             );
         });
     }));
+    // Translators: A key is the name of a setting in a file
     all.push(button("new", "sf:plus fd:list-add", tr!("New Key")));
     all
 }
@@ -470,11 +473,13 @@ fn middle(app: &mut App, page: &mut Page) {
     };
     let (id, label) = match is_searching {
         true => ("place", tr!("Folder")),
+        // Translators: The kind of value, such as a number or text; not the verb
         false => ("kind", tr!("Type")),
     };
     let columns = format!(
         "name={} {name}\n{id}={label} {second}\ndata={}",
         tr!("Name"),
+        // Translators: Column with the values of settings
         tr!("Data")
     );
     let table = Part::new("list-view", list.clone(), |id, page| {

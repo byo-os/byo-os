@@ -6,6 +6,7 @@ msgstr ""
 "Language: zh_Hant\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. The verb: shows the files of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Files"
 msgstr "打開檔案"
@@ -26,6 +27,7 @@ msgstr "終端機"
 msgid "Can’t open the terminal"
 msgstr "無法打開終端機"
 
+#. The verb: shows the apps of another device
 #: services/devices/pages/src/actions.rs
 msgid "Open Apps"
 msgstr "打開 App"
@@ -66,6 +68,7 @@ msgstr "觸控板"
 msgid "Can’t control this device"
 msgstr "無法控制此裝置"
 
+#. Makes the other device play a sound so that it can be found
 #: services/devices/pages/src/actions.rs
 #: services/devices/pages/src/draw/devices.rs
 msgid "Ring"
@@ -189,6 +192,7 @@ msgstr "此人無法連接你的裝置，也看不到你是否在線上，而且
 msgid "Block “{title}”?"
 msgstr "要封鎖「{title}」嗎？"
 
+#. The verb, on a button: block a person
 #: services/devices/pages/src/acts.rs
 msgid "Block"
 msgstr "封鎖"
@@ -351,6 +355,12 @@ msgid "Choose how you get back in if you lose all of your devices."
 msgstr "選擇遺失所有裝置時重新登入的方式。"
 
 #: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/sheets.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/devices/pages/src/begin.rs
 msgid "You also get a code by email."
 msgstr "你也會透過電子郵件收到代碼。"
 
@@ -383,6 +393,7 @@ msgstr "由某人確認是你本人"
 msgid "Trusted person"
 msgstr "信任的人"
 
+#. How to get back into an account if all devices are lost
 #: services/devices/pages/src/begin.rs
 msgid "Recovery"
 msgstr "復原"
@@ -563,6 +574,7 @@ msgstr "沒有伺服器時無法使用"
 msgid "If you lose all of your devices, you can’t recover your account."
 msgstr "如果遺失所有裝置，你將無法復原帳號。"
 
+#. A button to choose a passphrase
 #: services/devices/pages/src/draw/account.rs
 msgid "Set…"
 msgstr "設定…"
@@ -636,10 +648,15 @@ msgstr "即使有人將裝置加入你的帳號，沒有密語也無法控制其
 msgid "Remote access"
 msgstr "遠端取用"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
+#, fuzzy
+#| msgid "Set"
+msgctxt "state"
 msgid "Set"
 msgstr "已設定"
 
+#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "未設定"
@@ -716,6 +733,7 @@ msgstr "兒童"
 msgid "For All My Devices"
 msgstr "適用於我的所有裝置"
 
+#. {time} is a date or a time, such as “5 May 2027” or “tomorrow at 10:00”
 #: services/devices/pages/src/draw/allowed.rs
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/words.rs
@@ -795,6 +813,7 @@ msgstr "僅限相同的網路，不使用伺服器"
 msgid "Set Up for a Child…"
 msgstr "為兒童設定…"
 
+#. The state of a device that its owner can’t find
 #: services/devices/pages/src/draw/devices.rs
 msgid "Lost"
 msgstr "已遺失"
@@ -928,6 +947,7 @@ msgstr "分享資料夾和行事曆，並為兒童設定限制。"
 msgid "Add Member…"
 msgstr "加入成員…"
 
+#. The state of a person who hasn’t joined a group yet
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Invited"
@@ -983,6 +1003,7 @@ msgstr "某人"
 msgid "Decline"
 msgstr "拒絕"
 
+#. The button to become a member of a group
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Join"
@@ -1013,6 +1034,8 @@ msgstr "離開群組…"
 msgid "To leave, make someone else an organizer first."
 msgstr "若要離開，請先讓其他人成為組織者。"
 
+#. A heading above changes to a group that have to be confirmed
+#. A heading above people who want to connect
 #: services/devices/pages/src/draw/groups.rs
 #: services/devices/pages/src/draw/people.rs
 msgid "Requests"
@@ -1026,6 +1049,7 @@ msgstr "兒童會看到你的決定。"
 msgid "Update BYO/OS to allow this."
 msgstr "請更新 BYO/OS 以允許此項目。"
 
+#. Heading of a list of requests of a child that were answered
 #: services/devices/pages/src/draw/groups.rs
 msgid "Decided"
 msgstr "已決定"
@@ -1211,6 +1235,7 @@ msgstr "想要連接"
 msgid "Needs help"
 msgstr "需要協助"
 
+#. This person has recovered their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Recovered"
 msgstr "已復原"
@@ -1219,6 +1244,7 @@ msgstr "已復原"
 msgid "New role"
 msgstr "新角色"
 
+#. This person was asked to connect, and hasn’t answered yet
 #: services/devices/pages/src/draw/people.rs
 msgid "Asked"
 msgstr "已詢問"
@@ -1233,8 +1259,9 @@ msgid "Groups"
 msgstr "群組"
 
 #: services/devices/pages/src/draw/people.rs
+msgctxt "people"
 msgid "Blocked"
-msgstr "已封鎖"
+msgstr ""
 
 #: services/devices/pages/src/draw/people.rs
 msgid "New Guest Pass…"
@@ -1253,6 +1280,7 @@ msgstr "新增群組…"
 msgid "Add Person…"
 msgstr "加入人員…"
 
+#. The verb, on a button: a guest pass ends now
 #: services/devices/pages/src/draw/people.rs
 msgid "End"
 msgstr "結束"
@@ -1302,6 +1330,7 @@ msgstr "你已確認是對方本人。對方的其他裝置仍可以拒絕。"
 msgid "They have chosen you to confirm that it’s them."
 msgstr "對方選擇由你來確認其身分。"
 
+#. The verb: helps a person to recover their account
 #: services/devices/pages/src/draw/people.rs
 msgid "Help…"
 msgstr "協助…"
@@ -1323,6 +1352,10 @@ msgid "Unblock"
 msgstr "解除封鎖"
 
 #: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "已封鎖"
+
+#: services/devices/pages/src/draw/people.rs
 msgid "Custom Permissions"
 msgstr "自訂權限"
 
@@ -1338,6 +1371,7 @@ msgstr "還有共用資料夾和印表機"
 msgid "Make sure that these are really their devices. You both have to be there, or in a call."
 msgstr "請確認這些確實是對方的裝置。你們必須都在場或正在通話。"
 
+#. The keys of a person haven’t been compared yet
 #: services/devices/pages/src/draw/people.rs
 #: services/devices/pages/src/sheets.rs
 msgid "Not verified"
@@ -1379,6 +1413,7 @@ msgstr "無法更改詢問密語的時機"
 msgid "Can’t stop the session"
 msgstr "無法停止工作階段"
 
+#. The role of a person who manages a family
 #: services/devices/pages/src/family.rs
 msgid "Organizer"
 msgstr "組織者"
@@ -1531,10 +1566,12 @@ msgstr "此版本不認識的項目"
 msgid "Ask the first time"
 msgstr "第一次時詢問"
 
+#. An option in the settings: ask each time
 #: services/devices/pages/src/features.rs
 msgid "Ask"
 msgstr "詢問"
 
+#. Heading: things for everyday life
 #: services/devices/pages/src/features.rs
 msgid "Everyday"
 msgstr "日常"
@@ -1631,6 +1668,7 @@ msgstr "更新了共用資料夾的副本"
 msgid "Use my printers"
 msgstr "使用我的印表機"
 
+#. What a device has done here: “Printed”, in a list of what happened
 #: services/devices/pages/src/features.rs
 msgid "Printed"
 msgstr "列印了文件"
@@ -1826,6 +1864,7 @@ msgstr "必須先由成人允許。"
 msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
 msgstr "你將無法再打開共用的內容。其他人仍是你的聯絡人。若要重新加入，必須由某人邀請你。"
 
+#. The button to leave a group of people
 #: services/devices/pages/src/groups.rs
 msgid "Leave"
 msgstr "離開"
@@ -2148,6 +2187,7 @@ msgstr "只有在兩部裝置顯示相同的數字時才確認："
 msgid "Confirm on the other device."
 msgstr "請在另一部裝置上確認。"
 
+#. A sentence on a button: both devices show the same numbers
 #: services/devices/pages/src/sheets.rs
 msgid "Numbers Match"
 msgstr "數字相符"
@@ -2164,6 +2204,7 @@ msgstr "裝置已遺失…"
 msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
 msgstr "請輸入傳送到你電子郵件地址的代碼。如果你還有其他裝置，必須在每部裝置上確認這部裝置。"
 
+#. A code that one enters to sign in or connect
 #: services/devices/pages/src/sheets.rs
 msgid "Code"
 msgstr "代碼"
@@ -2478,6 +2519,7 @@ msgstr "它不在線上，一上線就會鎖定。"
 msgid "Remove from Account…"
 msgstr "從帳號移除…"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Lock"
 msgstr "鎖定"
@@ -2726,6 +2768,7 @@ msgstr "你在這裡的人員、群組和共用資料夾會一併移轉。如果
 msgid "Don’t Move"
 msgstr "不移動"
 
+#. The verb, such as on a button
 #: services/devices/pages/src/sheets.rs
 msgid "Move"
 msgstr "移動"
@@ -2851,6 +2894,9 @@ msgid "Install App"
 msgstr "安裝 App"
 
 #: services/devices/pages/src/tasks.rs
+#, fuzzy
+#| msgid "Lock Screen"
+msgctxt "button"
 msgid "Lock Screen"
 msgstr "鎖定螢幕"
 
@@ -2895,6 +2941,7 @@ msgstr "以訪客身分"
 msgid "Online"
 msgstr "在線上"
 
+#. The state of a device
 #: services/devices/pages/src/words.rs
 msgid "Asleep"
 msgstr "睡眠中"
@@ -3119,6 +3166,12 @@ msgstr "另一部裝置沒有回應。"
 #: services/devices/pages/src/words.rs
 msgid "The other device has a different version of BYO/OS. Update both, then try again."
 msgstr "另一部裝置的 BYO/OS 版本不同。請更新兩部裝置，然後再試一次。"
+
+#~ msgid "Set"
+#~ msgstr "已設定"
+
+#~ msgid "Lock Screen"
+#~ msgstr "鎖定螢幕"
 
 #~ msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
 #~ msgstr "在新裝置上，打開「設定」，然後選擇「設定帳號」和「登入…」。"

@@ -24,6 +24,11 @@ msgid "Failed"
 msgstr "실패"
 
 #: services/widgets/standard/src/apps.rs
+msgctxt "state"
+msgid "Done"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
 msgid "Nothing copied yet"
 msgstr "아직 복사한 항목 없음"
 
@@ -31,18 +36,25 @@ msgstr "아직 복사한 항목 없음"
 msgid "App {number, number}"
 msgstr "앱 {number, number}"
 
+#. Takes a picture of the whole screen
 #: services/widgets/standard/src/apps.rs
 msgid "Screen"
 msgstr "화면"
 
+#. Takes a picture of a selected part of the screen
 #: services/widgets/standard/src/apps.rs
+#, fuzzy
+#| msgid "Selection"
+msgctxt "area"
 msgid "Selection"
 msgstr "선택 영역"
 
+#. Takes a picture of one window
 #: services/widgets/standard/src/apps.rs
 msgid "Window"
 msgstr "창"
 
+#. A button that starts recording a video of the screen
 #: services/widgets/standard/src/apps.rs
 msgid "Record"
 msgstr "녹화"
@@ -95,6 +107,7 @@ msgstr "예정된 이벤트 없음"
 msgid "Reminders"
 msgstr "미리 알림"
 
+#. The state of one reminder
 #: services/widgets/standard/src/calendar.rs
 msgid "Overdue"
 msgstr "기한 지남"
@@ -437,6 +450,7 @@ msgstr "디스크를 찾을 수 없습니다"
 msgid "free on {name}"
 msgstr "{name}에서 사용 가능"
 
+#. Free space on a disk, such as “20 GB free”
 #: services/widgets/standard/src/system.rs
 msgid "{size} free"
 msgstr "{size} 사용 가능"
@@ -484,3 +498,6 @@ msgstr "메뉴 막대와 동일"
 #: services/widgets/standard/src/weather.rs
 msgid "Location"
 msgstr "위치"
+
+#~ msgid "Selection"
+#~ msgstr "선택 영역"

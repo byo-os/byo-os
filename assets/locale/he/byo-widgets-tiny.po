@@ -53,6 +53,7 @@ msgstr[2] "ירח מלא בעוד {count} ימים"
 msgid "No Photos"
 msgstr "אין תמונות"
 
+#. Counts down a time and then rings
 #: services/widgets/tiny/src/timer.rs
 msgid "Timer"
 msgstr "טיימר"

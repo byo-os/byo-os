@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use byo::tree::ObjectTree;
 use byo_kit::apps::rank;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::tr;
+use byo_kit::{tr, trc};
 
 /// Where someone has put a slider, by the ID of the object, and whether they have let go of it
 pub type Wanted = HashMap<String, (f64, bool)>;
@@ -85,10 +85,10 @@ fn number(object: &Object, name: &str) -> f64 {
 fn channel(object: &Object) -> String {
     let channel = text(object, "channel");
     let known = match channel {
-        "FL" => tr!("Left"),
+        "FL" => trc!("sound", "Left"),
         "FR" => tr!("Right"),
-        "MONO" => tr!("Mono"),
-        "FC" => tr!("Center"),
+        "MONO" => trc!("sound", "Mono"),
+        "FC" => trc!("loudspeaker", "Center"),
         "LFE" => tr!("Subwoofer"),
         "RL" => tr!("Rear left"),
         "RR" => tr!("Rear right"),
