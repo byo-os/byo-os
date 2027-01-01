@@ -438,6 +438,81 @@ async fn claiming_again_draws_all_anew() {
     assert!(out.contains("+native controls:x"), "{out}");
 }
 
+/// That is also so for those that wait for others to be drawn.
+#[tokio::test]
+async fn claiming_again_while_others_wait() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (slow, mut slow_rx) = mock_process(3, "slow");
+    let (app, _app_rx) = mock_process(4, "app");
+    for process in [compositor, controls, slow, app] {
+        router.add_process(process);
+    }
+    send_byo(&mut router, pid(1), "#observe view,native").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "#claim icon").await;
+    send_byo(&mut router, pid(4), "+button x +icon i").await;
+    recv_byo_raw(&mut controls_rx);
+    recv_byo_raw(&mut slow_rx);
+    send_byo(&mut router, pid(2), ".expand 0 { +view x }").await;
+    send_byo(&mut router, pid(2), "#unclaim button #claim button").await;
+    assert_no_message(&mut controls_rx);
+
+    send_byo(&mut router, pid(3), ".expand 0 { +view i }").await;
+    let out = recv_byo_raw(&mut controls_rx);
+    byo_assert_eq!(out, ?expand 1 app:x kind=button);
+    while compositor_rx.try_recv().is_ok() {}
+    send_byo(&mut router, pid(2), ".expand 1 { +native x }").await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    assert!(out.contains("+native controls:x"), "{out}");
+}
+
+/// What a daemon has in a slot until an app has something there can also come later.
+#[tokio::test]
+async fn a_fallback_can_come_later() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (app, _app_rx) = mock_process(3, "app");
+    router.add_process(compositor);
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view,text").await;
+    send_byo(&mut router, pid(2), "#claim row").await;
+    send_byo(
+        &mut router,
+        pid(3),
+        "+row a +row b { ::start { +view own } }",
+    )
+    .await;
+    recv_byo_raw(&mut controls_rx);
+    recv_byo_raw(&mut controls_rx);
+    send_byo(
+        &mut router,
+        pid(2),
+        ".expand 0 { +view a { +view a-box { ::start {} } } }",
+    )
+    .await;
+    send_byo(
+        &mut router,
+        pid(2),
+        ".expand 1 { +view b { +view b-box { ::start {} } } }",
+    )
+    .await;
+    while compositor_rx.try_recv().is_ok() {}
+
+    send_byo(
+        &mut router,
+        pid(2),
+        "@view a-box { ::start { +text a-icon } } @view b-box { ::start { +text b-icon } }",
+    )
+    .await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    byo_assert_eq!(out, @view controls:a-box { +text controls:a-icon });
+    assert_no_message(&mut compositor_rx);
+}
+
 /// A daemon learns which of its own controls another one is in.
 #[tokio::test]
 async fn items_know_their_list() {

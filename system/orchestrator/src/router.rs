@@ -172,6 +172,8 @@ pub struct Router {
     claimed: Vec<String>,
     /// Types that a daemon has released, whose objects still are as it has drawn them
     unclaimed: HashMap<String, ProcessId>,
+    /// When `claims_epoch` was this, a daemon claimed a type again that it had released.
+    reclaimed: HashMap<String, u64>,
     /// Process name → ProcessId for lookup.
     name_to_id: HashMap<String, ProcessId>,
     /// Per (destination, event_type): next outbound seq.
@@ -229,6 +231,7 @@ impl Default for Router {
             claims_epoch: 0,
             claimed: Vec::new(),
             unclaimed: HashMap::new(),
+            reclaimed: HashMap::new(),
             name_to_id: HashMap::new(),
             event_seqs: HashMap::new(),
             pending_acks: HashMap::new(),
@@ -1496,7 +1499,11 @@ impl Router {
         // Types claimed while the batch was waiting.
         if batch.claims_epoch != self.claims_epoch {
             let created: Vec<QualifiedId> = changes.created.clone();
-            self.expand_existing(created.iter(), |_| false);
+            // What has answered before it released the type and claimed it again is as old as the rest.
+            let reclaimed = self.reclaimed.iter();
+            let reclaimed = reclaimed.filter(|(_, at)| **at > batch.claims_epoch);
+            let old: HashSet<String> = reclaimed.map(|(kind, _)| kind.clone()).collect();
+            self.expand_existing(created.iter(), |kind| old.contains(kind));
             // Whoever has claimed them has seen the old props.
             let mut changed: Vec<QualifiedId> = changes.touched.keys().cloned().collect();
             changed.retain(|id| !applied.contains(id) && !created.contains(id));
@@ -2018,6 +2025,7 @@ impl Router {
         for kind in &types {
             let before = self.unclaimed.remove(kind);
             if before.is_some() && before == self.claims.get(kind).copied() {
+                self.reclaimed.insert(kind.clone(), self.claims_epoch);
                 again.insert(kind.as_str());
             }
         }
