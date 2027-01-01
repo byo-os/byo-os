@@ -647,7 +647,8 @@ impl App {
             || matches!(name, privacy::SANDBOXES | pages::GENERAL | pages::WORKSPACE);
         if self.look.id.is_none() && !is_from_others && name != "about" {
             let text = "Settings aren’t available because byo-settings isn’t running";
-            return page.text("nobody", text, "text-sm text-fg-muted");
+            // The page before is there, too.
+            return page.text(&format!("nobody-{name}"), text, "text-sm text-fg-muted");
         }
         match name {
             "looks" => {

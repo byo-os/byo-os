@@ -1858,3 +1858,13 @@ fn pages_have_an_address() {
     has_not(&out, "handled=true");
     assert_eq!(t.0.route(), "/general");
 }
+
+/// Each page is there together with the one before.
+#[test]
+fn a_page_before_anyone_has_said_something() {
+    let (out, take) = test_out();
+    let mut app = App::new(out);
+    app.go_to_address("byo-settings:screen-keys");
+    app.open(None);
+    has(&take(), "+text nobody-screen-keys");
+}
