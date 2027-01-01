@@ -602,6 +602,71 @@ fn bubbles_have_a_line(is_plain: bool) {
     }
 }
 
+/// With more colors, edges are smooth, and the line is only a bit darker than what is there, also next to those of glass.
+#[test]
+fn bubbles_have_a_faint_line_with_more_colors() {
+    for paper in [Screen::Indexed, Screen::Bits(5, 6, 5), Screen::Gray(16)] {
+        for class in ["bubble", "bubble mirror-160 film-60 bg-control/50"] {
+            let mut app = drawing(Software {
+                paper: Some(paper.clone()),
+                ..default()
+            });
+            send(
+                &mut app,
+                &format!(
+                    "+appearance a color-scheme=light
+                     +view w class=\"absolute left-0 top-0 w-full h-full bg-white\"
+                     +view a class=\"absolute left-10 top-10 w-20 h-20 rounded-full {class}\""
+                ),
+            );
+            app.update();
+            let picture = picture(&mut app);
+            let light = |at: [(u32, u32); 4]| {
+                let green = at.map(|(x, y)| picture.row(y)[x as usize] >> 8 & 0xff);
+                green.iter().sum::<u32>() / 4
+            };
+            let right = light([(120, 78), (120, 79), (120, 80), (120, 81)]);
+            let farther = light([(122, 78), (122, 79), (122, 80), (122, 81)]);
+            assert!((120..240).contains(&right), "{paper:?} {class}: {right}");
+            assert!(farther >= 248, "{paper:?} {class}: {farther} farther right");
+        }
+    }
+}
+
+/// From the middle of a round one, there is only its outline and then the line, without a gap anywhere.
+#[test]
+fn lines_of_bubbles_touch_them() {
+    for size in [20, 27, 28, 33, 44, 80] {
+        let mut app = drawing(Software {
+            paper: Some(Screen::Mono),
+            ..default()
+        });
+        send(
+            &mut app,
+            &format!(
+                "+appearance a color-scheme=light
+                 +view w class=\"absolute left-0 top-0 w-full h-full bg-white\"
+                 +view a class=\"absolute left-[20px] top-[20px] w-[{size}px] h-[{size}px] rounded-full bg-white border border-black bubble\""
+            ),
+        );
+        app.update();
+        let picture = picture(&mut app);
+        let is_black = |x: u32, y: u32| picture.row(y)[x as usize] == 0xff00_0000;
+        let middle = 20 + size / 2;
+        for at in middle..20 + size {
+            let row: Vec<bool> = (middle..120).map(|x| is_black(x, at)).collect();
+            let column: Vec<bool> = (middle..120).map(|y| is_black(at, y)).collect();
+            for line in [row, column] {
+                let first = line.iter().position(|b| *b).expect("an outline");
+                let last = line.iter().rposition(|b| *b).unwrap();
+                let is_whole = line[first..=last].iter().all(|b| *b);
+                assert!(is_whole, "{size} at {at}: {line:?}");
+                assert!(last > first, "{size} at {at} has no line");
+            }
+        }
+    }
+}
+
 /// Letters have colored edges where that makes them sharper, which are only there if a pixel is one of the display.
 #[test]
 fn letters_use_the_strips_of_pixels() {

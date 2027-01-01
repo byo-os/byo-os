@@ -109,7 +109,7 @@ without any, and what is different from what it is on stays so. With four grays 
   narrower than on other screens because of that.
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
 - Shadows aren't soft, as they would only be dirt. Things that are above others have one of every other pixel at the right and below, 4 pixels wide for
-  the window in front, and 2 for other windows, menus and so on. Bubbles, such as buttons in toolbars, have a line of one pixel, which is gray if there is a gray and the appearance is light, or else black, and a whole outline. That of one that can't be used is dotted. Ordinary buttons have none.
+  the window in front, and 2 for other windows, menus and so on. Bubbles, such as buttons in toolbars, have a line of one pixel right next to them, which is gray if there is a gray and the appearance is light, or else black, and a whole outline. That of one that can't be used is dotted. Ordinary buttons have none.
 
 Gradients have all patterns, as one would see where they go from one to another otherwise. [Photos](#photos-and-videos) have none.
 
@@ -135,6 +135,7 @@ picture with what has changed in it, see [`SCREENS.md`](SCREENS.md).
 | `all`                     | no limit                                                                          |
 
 Those without enough colors for smooth edges (`cga`, `16`, `8`, `64`, `gray4`, `mono` and inks) have the lines, letters and shadows of [e-ink](#e-ink), and nothing is seen through glass.
+The others have soft shadows, and bubbles the thin line, too, but only a bit darker than what is there.
 
 A window still gets all 24 bits for each pixel, so this shows what it would look like. On [`--kms`](KMS.md#few-colors), it happens by itself, as the screen has it. `Layout` of `byo-raster` writes them as such screens want them, packed
 or in planes.
@@ -156,7 +157,7 @@ How colors are mixed depends on what something is:
 - Things with one color have even patterns.
 - Photos that stay as they are have what is wrong about each pixel passed on to those next to it (Floyd and Steinberg, or Atkinson in black and white). This is
   done once for the whole photo, and kept, so it doesn't flicker when something moves in front of it. A picture is a photo if it is at least 48 pixels wide and high and has many colors.
-- Videos, and photos for as long as they move, have noise that is the same in each picture, or they would flicker. So do gradients and shadows with 256 colors.
+- Videos, and photos for as long as they move, have noise that is the same in each picture, or they would flicker. So do gradients, shadows, glass and the light on bubbles with 256 colors.
 
 ## How it works
 
