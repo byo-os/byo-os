@@ -160,7 +160,6 @@ fn the_sidebar() {
     assert!(place("Choir") < place("Ana") && place("Ana") < place("Olga"));
     has(&out, "\"Ben: Hi\"");
     has(&out, "+text item-0-count content=2");
-    has(&out, "badge=2");
     let out = t.send("@conversation messages:p-old pinned");
     has(&out, "+icon item-0-pinned");
     let out = t.send("!pointerdown 0 list-box button=2 client-x=5 client-y=5 target=app:item-0");

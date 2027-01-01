@@ -35,6 +35,8 @@ rules = [
   # What icons are drawn from. Whoever wants one uses `+icon name="app:…"`, so that it looks as people have chosen.
   "deny  make    app-icon",
   "deny  observe app-icon",
+  # How much is new in an app, from a service that knows it. Apps say it in their `app` object, which is only about themselves.
+  "deny  make    app-badge",
   # Where widgets are, and which apps have icons that change by themselves. Whoever shows a board or a widget could see what is in it.
   # Anyone may have a `widget-provider` for the widgets in its file, see services/widgets/WIDGETS.md.
   "deny  make    widget-board,widget-view,live-icon",

@@ -49,6 +49,8 @@ To find free audiobooks, choose *File › Find Free Audiobooks…*. They are rea
 
 Add the [widget](help:widgets) Episodes to go on with an episode, or to start a new one.
 
+The number at the icon of Podcasts is how many episodes are new. To turn that off, open [Notifications](byo-settings:notifications) in Settings.
+
 ## What is sent to servers
 
 | Action | Server | What it gets |

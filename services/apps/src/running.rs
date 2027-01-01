@@ -156,8 +156,10 @@ pub struct Told {
     pub is_starting: bool,
     /// One can see what it writes.
     pub has_console: bool,
-    /// The `badge` of its `app` object: a number, or nothing if it doesn't say how many
+    /// A number, or nothing if nobody says how many, see `badges.rs`
     pub badge: Option<String>,
+    /// It has a badge at times.
+    pub counts: bool,
     /// Those that only we know about
     pub windows: Vec<String>,
 }
@@ -169,22 +171,6 @@ pub fn text<'a>(object: &'a ObjectState, name: &str) -> &'a str {
     }
 }
 
-/// Only a number is shown, or that there is something.
-fn badge_of(app: &ObjectState) -> Option<String> {
-    let badge = match app.props.get("badge")? {
-        PropValue::Str(badge) => badge.trim(),
-        _ => "",
-    };
-    let digits = badge.trim_start_matches('0');
-    let is_number = !badge.is_empty() && badge.bytes().all(|b| b.is_ascii_digit());
-    match (is_number, digits) {
-        (true, "") => None,
-        (true, digits) if digits.len() <= 3 => Some(digits.to_owned()),
-        (true, _) => Some("999".to_owned()),
-        (false, _) => Some(String::new()),
-    }
-}
-
 fn client(id: &str) -> &str {
     id.split(':').next().unwrap_or_default()
 }
@@ -192,7 +178,11 @@ fn client(id: &str) -> &str {
 impl Apps {
     /// The app that a window or an `app` object says it belongs to
     fn said_app(&self, object: &ObjectState) -> Option<String> {
-        let id = text(object, "app-id");
+        self.named(text(object, "app-id"))
+    }
+
+    /// The app that is meant by the name of a `.desktop` file, or what its windows have as `app-id`
+    pub fn named(&self, id: &str) -> Option<String> {
         let best = self.shown.iter().filter_map(|(object, shown)| {
             let rank = byo_kit::apps::rank(id, shown.app.window_id(), object)?;
             Some((rank, shown.app.is_hidden, object))
@@ -213,7 +203,7 @@ impl Apps {
     }
 
     /// The app that a window or an `app` object belongs to, also if it doesn't say so
-    fn app_of(&self, object: &ObjectState) -> Option<String> {
+    pub fn app_of(&self, object: &ObjectState) -> Option<String> {
         let placed = || self.placed.get(text(object, "window")).cloned();
         let said = self.said_app(object);
         said.or_else(placed).or_else(|| self.started_app(object))
@@ -838,12 +828,7 @@ impl Apps {
         for started in &mut self.started {
             started.has_shown |= there.contains(&started.app) || shows.contains(&started.process);
         }
-        let badges: Vec<(String, String)> = self
-            .tree
-            .objects_of_type("app")
-            .iter()
-            .filter_map(|o| Some((badge_of(o)?, self.app_of(o)?)))
-            .collect();
+        let badges = self.follow_badges();
         for (id, shown) in &self.shown {
             let is_there = there.contains(id);
             let mut own = self.started.iter().filter(|s| s.app == *id).peekable();
@@ -856,10 +841,8 @@ impl Apps {
                 windows,
                 is_running: is_there || (has_process && !is_starting),
                 is_starting,
-                badge: badges
-                    .iter()
-                    .find(|(_, app)| app == id)
-                    .map(|(badge, _)| badge.clone()),
+                badge: badges.badges.get(id).cloned(),
+                counts: badges.counts.contains(id),
                 has_console: terminal.as_ref() != Some(id) && self.console_of(id, None).is_some(),
             };
             if told != shown.told {
@@ -888,6 +871,9 @@ impl Apps {
                         Some("") => flag("badge"),
                         Some(badge) => val("badge", badge),
                     });
+                }
+                if told.counts != self.shown[id].told.counts {
+                    props.push(set("counts", told.counts));
                 }
                 if told.windows != self.shown[id].told.windows {
                     props.push(match told.windows.is_empty() {

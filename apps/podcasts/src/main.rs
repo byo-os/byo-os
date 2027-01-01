@@ -107,6 +107,8 @@ pub struct App {
     now_at: i64,
 
     is_open: bool,
+    /// What is at the icon
+    badge: Option<usize>,
     is_over: bool,
     is_full: bool,
     width: f64,
@@ -189,6 +191,7 @@ impl App {
             zone,
             now_at,
             is_open: false,
+            badge: None,
             is_over: false,
             is_full: false,
             width: 0.0,
@@ -257,7 +260,17 @@ impl App {
         }
     }
 
+    /// How many episodes are new, at the icon. It is still true once the app is closed.
+    fn show_count(&mut self) {
+        let count = self.library.all_new();
+        if self.badge.replace(count) != Some(count) {
+            let props = [val("badge", count.to_string()), flag("badge-stays")];
+            self.out.batch(|em| em.patch("app", "main", &props));
+        }
+    }
+
     fn draw(&mut self) {
+        self.show_count();
         if !self.is_open {
             return;
         }

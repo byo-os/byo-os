@@ -179,7 +179,6 @@ struct App {
     has_reactions: bool,
     looked: (Option<String>, Option<Instant>),
     said: Option<Instant>,
-    badge: u64,
     is_open: bool,
     is_active: bool,
     is_minimized: bool,
@@ -284,7 +283,6 @@ impl App {
             has_reactions: false,
             looked: (None, None),
             said: None,
-            badge: 0,
             is_open: false,
             is_active: false,
             is_minimized: false,
@@ -407,17 +405,6 @@ impl App {
         let added = added.and_then(|known| self.all.iter().find(|c| is_new(c, known)));
         if let Some(added) = added.map(|c| c.id.clone()) {
             self.choose(Some(added));
-        }
-        let unread: u64 = self
-            .all
-            .iter()
-            .filter(|c| !c.is_muted)
-            .map(|c| c.unread)
-            .sum();
-        if self.badge != unread {
-            self.badge = unread;
-            let badge = [val("badge", unread.to_string())];
-            self.page(|page| page.patch("app", "main", &badge));
         }
         self.load();
     }

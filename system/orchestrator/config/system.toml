@@ -72,7 +72,7 @@ profile = "file-source"
 name = "messages"
 command = "cargo run -p byo-messages"
 profile = ["peers", "device-mail"]
-rules = ["allow make messages,conversation", "allow observe linked-group,group-member,transfer", "allow ask transfers?send-for,accept"]
+rules = ["allow make messages,conversation,app-badge", "allow observe linked-group,group-member,transfer", "allow ask transfers?send-for,accept"]
 
 # Connections with one's other devices, and those of friends and family
 [[process]]
@@ -132,7 +132,7 @@ name = "widgets"
 command = "cargo run -p byo-widgets"
 rules = [
   "allow claim widget-board,widget-view",
-  "allow make live-icon",
+  "allow make live-icon,app-badge",
   "allow observe widget-provider,widget-content,widget-settings,widget-watcher",
   "allow ask widget-provider?*",
   "allow event widget-provider!*",
@@ -187,6 +187,7 @@ rules = ["allow claim color-*,image-picker,annotation-view,print-dialog,code-sca
 name = "mail"
 command = "cargo run -p byo-mail"
 profile = ["passwords", "search-source"]
+rules = ["allow make app-badge"]
 
 # Giving files, links and texts to other apps and people
 [[process]]
@@ -262,6 +263,7 @@ name = "dbus"
 command = "cargo run -p byo-dbus"
 # For apps that keep passwords in it
 profile = "passwords"
+rules = ["allow make app-badge"]
 
 # Menus of everything
 [[process]]
@@ -308,6 +310,7 @@ profile = "search"
 name = "calendar"
 command = "cargo run -p byo-calendar"
 profile = "search-source"
+rules = ["allow make app-badge"]
 
 # What the weather will be like. It asks nobody before someone has allowed it.
 [[process]]

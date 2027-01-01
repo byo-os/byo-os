@@ -505,6 +505,54 @@ fn badges_of_apps() {
 }
 
 #[test]
+fn badges_of_closed_apps() {
+    let mut t = Test::new();
+    let out = t.send("+app-badge mail:badge for=org.a.Other count=0");
+    has(&out, "@application org_a_Other");
+    has(&out, " counts");
+    has_no(&out, " badge");
+    has(&t.send("@app-badge mail:badge count=4"), " badge=4");
+    // The largest counts, if several know something.
+    has(
+        &t.send("+app-badge x:badge for=org.a.Other count=12"),
+        " badge=12",
+    );
+    has(&t.send("-app-badge x:badge"), " badge=4");
+    t.send("+app-badge x:badge for=org.a.Nobody count=12");
+
+    // What an app that runs says itself comes first.
+    t.send("+process orchestrator:app-own +app-badge x:own for=org.a.Own count=2");
+    let out = t.send("+app app-own:main app-id=org.a.Own badge=7");
+    has(&out, " badge=7");
+    has(&t.send("-app app-own:main"), " badge=2");
+    t.send("-app-badge x:own");
+
+    // Some know that it is still true after they end.
+    t.send("+app app-own:main app-id=org.a.Own badge=5 badge-stays");
+    has_no(&t.send("-app app-own:main"), "badge");
+    // It doesn't say anything yet when it starts again.
+    has_no(&t.send("+app app-own:main app-id=org.a.Own"), "badge");
+    has(&t.send("@app app-own:main badge=0 badge-stays"), "~badge");
+    has_no(&t.send("-app app-own:main"), "badge");
+}
+
+#[test]
+fn people_can_turn_badges_off() {
+    let mut t = Test::new();
+    t.send("+app-badge mail:badge for=org.a.Other count=3 +app-badge x:own for=org.a.Own count=2");
+    let out = t.send("!change 0 set-without-badge value=\"org_a_Other\\norg_a_Else\" type=list");
+    has(&out, "@application org_a_Other ~running ~starting ~badge");
+    has_no(&out, "org_a_Own");
+    has(&t.send("!change 1 set-badges value=false"), "~badge");
+    // They still are in the settings.
+    has_no(&t.send("@app-badge mail:badge count=4"), "counts");
+    let out = t
+        .send("!change 2 set-badges value=true unset !change 3 set-without-badge value=\"\" unset");
+    has(&out, " badge=4");
+    has(&out, " badge=2");
+}
+
+#[test]
 fn websites_open_something_only_if_nothing_else_does() {
     let all = [
         ("web", true, true),

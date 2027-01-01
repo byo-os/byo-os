@@ -4,13 +4,15 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::find::rank;
 use byo_kit::objects::{Object, is, text};
-use byo_kit::out::val;
+use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, cut};
 use byo_kit::props::get;
 
 use crate::defaults::Defaults;
 use crate::devices;
-use crate::parts::{app_icon, button, card, label, link, plain_row, row, select};
+use crate::parts::{
+    app_icon, button, card, label, link, plain_row, row, row_with_icon, select, switch,
+};
 use crate::privacy::Privacy;
 use crate::settings::Settings;
 
@@ -21,6 +23,9 @@ pub const OBSERVED: &str = "action";
 
 /// What apps call the action that shows their settings
 const ACTIONS: [&str; 2] = ["settings", "preferences"];
+
+/// The setting with those whose badges are off
+const WITHOUT: &str = "apps-without-badge";
 
 /// From how many apps on there is a field to search in
 const MANY: usize = 12;
@@ -58,7 +63,65 @@ pub fn draw_tabs(settings: &Settings, page: &mut Page) {
     });
 }
 
+/// The switch for the badge of one app was pressed. Returns whether it was one.
+pub fn badge_event(
+    kind: &str,
+    id: &str,
+    props: &[Prop],
+    settings: &mut Settings,
+    out: &SharedOut,
+) -> bool {
+    let Some(app) = id.strip_prefix("app-badge-").filter(|_| kind == "change") else {
+        return false;
+    };
+    let mut without = without_badge(settings);
+    without.retain(|a| a != app);
+    if get(props, "checked") == Some("false") {
+        without.push(app.to_owned());
+    }
+    settings.set_list(WITHOUT, &without, out);
+    true
+}
+
+fn without_badge(settings: &Settings) -> Vec<String> {
+    let apps = settings.get(WITHOUT).lines().filter(|l| !l.is_empty());
+    apps.map(str::to_owned).collect()
+}
+
 impl Programs {
+    /// Which apps may show how much is new in them. Only those that have done so at some time are there.
+    pub fn draw_badges(&self, settings: &Settings, page: &mut Page) {
+        let note = "Such as the number of unread messages, also when the app is closed";
+        card("badges", "Badges", page, |page| {
+            let is_on = settings.is("apps-badges");
+            row("badges-r", "Show badges on app icons", note, page, |page| {
+                switch("opt-apps-badges", is_on, page);
+            });
+            if !is_on {
+                return;
+            }
+            let without = without_badge(settings);
+            let apps = self.tree.objects_of_type("application").into_iter();
+            let apps = apps.filter(|a| is(a, "counts") && !is(a, "hidden"));
+            let mut apps: Vec<(&str, &str)> = apps.map(|a| (local(a), text(a, "name"))).collect();
+            apps.sort_by_cached_key(|(name, label)| (label.to_lowercase(), *name));
+            for (name, label) in apps {
+                let id = format!("app-badge-{name}");
+                let icon = app_icon(name);
+                row_with_icon(
+                    &format!("{id}-r"),
+                    &icon,
+                    &cut(label, 60),
+                    "",
+                    page,
+                    |page| {
+                        switch(&id, !without.iter().any(|a| a == name), page);
+                    },
+                );
+            }
+        });
+    }
+
     /// Something came in. Returns whether it was about an app.
     pub fn update(&mut self, commands: &[Command]) -> bool {
         let is_about = |c: &Command| match c {

@@ -126,6 +126,8 @@ struct App {
     is_dirty: bool,
 
     is_open: bool,
+    /// What is at the icon
+    badge: Option<usize>,
     is_full: bool,
     width: f64,
     step: Step,
@@ -285,6 +287,7 @@ impl App {
             pictures: Pictures::default(),
             is_dirty: false,
             is_open: false,
+            badge: None,
             is_full: false,
             width: 0.0,
             step: Step::Side,
@@ -369,8 +372,18 @@ impl App {
             || self.store.subs().iter().any(|s| s.notifies)
     }
 
+    /// How many articles are unread, at the icon. It is still true once the app is closed.
+    fn show_count(&mut self) {
+        let count = self.store.all_unread();
+        if self.badge.replace(count) != Some(count) {
+            let props = [val("badge", count.to_string()), flag("badge-stays")];
+            self.out.batch(|em| em.patch("app", "main", &props));
+        }
+    }
+
     /// Draw everything that has changed since the last time.
     fn draw(&mut self) {
+        self.show_count();
         // What isn't allowed is only found out while something is drawn.
         for _ in 0..2 {
             self.is_dirty = false;

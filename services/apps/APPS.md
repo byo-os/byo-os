@@ -22,6 +22,7 @@ something is installed, the objects change.
 | `native`       | A flag: it was made for BYO/OS                                           |
 | `web`          | A flag: it was made from a [website](../../apps/browser/BROWSER.md#websites-as-apps) |
 | `badge`        | What is [new in it](#badges): a number, or nothing if it doesn't say how many |
+| `counts`       | A flag: it has a badge at times, so people can turn it off               |
 | `starting`     | A flag: it was started, but has nothing to show yet                      |
 | `running`      | A flag: it runs, with or without windows                                 |
 | `console`      | A flag: what it writes [can be shown](#consoles)                         |
@@ -115,7 +116,32 @@ An app can say how much is new in it, such as mail that nobody has read:
 ```
 
 The dock and taskbar show the number at its icon, up to “99+”, or a dot if there is none. `badge=0` is the same as no badge. Other words
-aren't shown. It is gone when the app ends.
+aren't shown. It is gone when the app ends, unless what it counts is still true then, as with articles that nobody has read:
+
+```
+@app main badge=3 badge-stays
+```
+
+Say both together, as what stayed from the last time is shown until then. It is in `~/.local/state/byo-os/badges`.
+
+What changes while the app is closed has to come from somebody who knows it then:
+
+- **A service** has an `app-badge`, and changes it at any time. `byo-mail`, `byo-messages` and `byo-calendar` do so for Mail, Chat and
+  Reminders. In Rust, that is `byo_kit::apps::Badge`. It can be for any app, so it needs the rule `allow make app-badge`.
+
+  ```
+  +app-badge badge for=byo-mailbox count=3
+  ```
+- **A provider of widgets** is asked now and then, and can say ahead of time what comes later, without a service. Anyone can have one. See
+  [`WIDGETS.md`](../widgets/WIDGETS.md#badges-of-apps).
+- **Programs that use D-Bus** have `count` and `count-visible` of `com.canonical.Unity.LauncherEntry`, while they run.
+
+What the app says while it runs counts first, then the largest of these, then what stayed.
+
+Badges have nothing to do with notifications: an app can have one without the other, and closing a notification changes no badge.
+
+People can turn off all badges, or those of single apps, in Settings > Notifications: `badges` and the list `without-badge`, with IDs of
+`application` objects, in the domain `apps`. Apps aren't told. An `application` has the flag `counts` if there is something to turn off.
 
 An app decides itself when it ends. `byo-explorer` goes on without windows, so that the next one is
 there at once, and the dock still shows that it runs. `byo-preferences` ends with its last window.

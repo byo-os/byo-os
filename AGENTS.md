@@ -1113,7 +1113,8 @@ socket with `byo-attach`. See
 installed apps: each is an `application` object that takes `?launch`, and `?open` opens files and
 URLs. An app is one thing, however many processes it has. Ours only have one: they make an `app`
 object, and get `!activate`, `!open`, `!action` and `!quit` for it instead of being started again. See
-[`services/apps/APPS.md`](services/apps/APPS.md).
+[`services/apps/APPS.md`](services/apps/APPS.md). The number at its icon is its `badge`. Services that know it while the app is closed say it with
+`byo_kit::apps::Badge`, and apps whose number stays add `badge-stays`.
 
 ### Terminals
 

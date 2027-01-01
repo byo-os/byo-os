@@ -29,6 +29,8 @@ Many feeds only have the start of each article. Choose *Article › Show Full Te
 
 Images from other servers aren’t loaded, as these would see what you read. To see them, choose *Load Images* above the article.
 
+The number at the icon of Reader is how many articles are unread. To turn that off, open [Notifications](byo-settings:notifications) in Settings.
+
 ## Bring your feeds with you
 
 Most programs for feeds can save their list as an OPML file. Choose *File › Import Feeds…* to add all feeds of such a list, and *File › Export Feeds…* to save yours.

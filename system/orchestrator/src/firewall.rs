@@ -932,6 +932,10 @@ mod tests {
                 let access = firewall.access(name, &rules, &Profiles::None).unwrap();
                 assert_eq!(may(&access, Action::Observe), name == "icons", "{name}");
                 assert_eq!(may(&access, Action::Make), name == "apps", "{name}");
+                // They know how much is new in an app that isn't their own.
+                let knows = ["mail", "messages", "calendar", "widgets", "dbus"].contains(&name);
+                let may = access.may("p", Action::Make, "app-badge", "", "");
+                assert_eq!(may, knows, "{name}");
             }
         }
     }

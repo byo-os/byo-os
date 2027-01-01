@@ -706,7 +706,9 @@ impl App {
                 programs::draw_tabs(&self.settings, page);
                 self.programs.draw(&self.privacy, &self.defaults, page);
             }
-            "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
+            "notifications" => {
+                others::draw_notifications(&self.settings, &self.privacy, &self.programs, page);
+            }
             "clipboard" => others::draw_clipboard(&self.settings, page),
             "files" => {
                 let has_others = self.account.has_others();
@@ -992,6 +994,7 @@ impl App {
         };
         let is_about = self.account.event(kind, id, props)
             || self.programs.event(kind, id, props)
+            || programs::badge_event(kind, id, props, &mut self.settings, out)
             || self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.writing.event(kind, id, props, out)

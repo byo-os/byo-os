@@ -1087,6 +1087,33 @@ fn sandboxes() {
 }
 
 #[test]
+fn badges_of_apps() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+application apps:byo-chat name=Messages counts badge=2
+         +application apps:byo-mailbox name=Mail counts
+         +application apps:byo-notes name=Notes",
+    );
+    let out = t.send("!activate 0 to-notifications");
+    has(&out, "+switch opt-apps-badges checked=true");
+    has(&out, "+switch app-badge-byo-chat checked=true");
+    has(&out, "+switch app-badge-byo-mailbox checked=true");
+    has_not(&out, "app-badge-byo-notes");
+    let out = t.send("!change 0 app-badge-byo-chat checked=false");
+    has(&out, ".set set-apps-without-badge value=byo-chat type=list");
+    let out = t.send("!change 1 app-badge-byo-mailbox checked=false");
+    has(&out, "value=\"byo-chat\\nbyo-mailbox\" type=list");
+    let out = t.send("!change 2 app-badge-byo-chat checked=true");
+    has(
+        &out,
+        ".set set-apps-without-badge value=byo-mailbox type=list",
+    );
+    let out = t.send("!change 3 opt-apps-badges checked=false");
+    has(&out, ".set set-apps-badges value=false");
+    has_not(&out, "+switch app-badge-byo-chat");
+}
+
+#[test]
 fn notifications_and_the_clipboard() {
     let mut t = Test::with_settings();
     t.send(
