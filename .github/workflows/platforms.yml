@@ -126,8 +126,10 @@ jobs:
         run: |
           app=$PWD/$(find target/native/macos/notes -name '*.app' -maxdepth 1 | head -1)
           register=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-          $register -f "$app"; $register -dump | grep -A40 "path: *$app" > shots/open-types.txt || true
+          $register -f "$app"
           mkdir files; echo "# The first file" > files/first.md; echo "# The second file" > files/second.md
+          # What is in the menu Open With
+          osascript -l JavaScript -e "ObjC.import('AppKit'); \$.NSWorkspace.sharedWorkspace.URLsForApplicationsToOpenURL(\$.NSURL.fileURLWithPath('$PWD/files/first.md')).js.map(u => u.path.js).join('\n')" > shots/open-with.txt || true
           for name in first second; do
             open -a "$app" files/$name.md; sleep 15; screencapture -x shots/open-$name.png || true
           done
