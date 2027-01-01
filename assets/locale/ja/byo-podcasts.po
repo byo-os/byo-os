@@ -1,0 +1,697 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "ポッドキャストをオンラインで検索しますか？"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "無料のオーディオブックをオンラインで検索しますか？"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "検索テキスト「{text}」とIPアドレスが、無料のポッドキャストディレクトリであるPodcast Index LLCのサーバーapi.podcastindex.orgに送信されます。同意するまで何も送信されません。"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "検索テキスト「{text}」とIPアドレスがlibrivox.orgに送信されます。LibriVoxでは、米国でパブリックドメインになっている本をボランティアが朗読しています。同意するまで何も送信されません。"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "同意すると、今後の検索内容もこのサーバーに送信されます。リクエストにはこのアプリの名前が含まれます。入力中は何も送信されません。フォロー中のポッドキャストや聴いた内容は送信されません。"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "同意すると、今後の検索内容もこのサーバーに送信されます。リクエストにはこのアプリの名前が含まれます。入力中は何も送信されません。本をダウンロードするとき、ファイルはInternet Archive（archive.org）のサーバーから取得され、そこにもIPアドレスが送信されます。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "サーバーに接続できませんでした。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "ファイルはもうサーバーにありません。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "ファイルを保存できませんでした。空き領域が足りない可能性があります。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "サーバーの応答に時間がかかりすぎました。"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "ファイルが大きすぎます。"
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "接続が中断されました。"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "ポッドキャスト"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "最新"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "次に再生"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "オーディオブック"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Following"
+msgstr "フォロー中"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "オーディオブックを開く…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "ポッドキャストをフォロー"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "30秒進む"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "15秒戻る"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep"
+msgstr "スリープ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "スリープ：{minutes}分"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "スリープ：終了時"
+
+#: apps/podcasts/src/draw.rs
+msgid "Position"
+msgstr "再生位置"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "{title}を表示"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "再生中"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "詳細を表示"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "「{text}」の検索結果なし"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "何も送信されませんでした。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "このフィードにはエピソードがありません。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "このウェブサイトには複数のフィードがあります。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "「{title}」を取得中…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "この本にはファイルがありません。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "「{title}」をダウンロード中"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "ポッドキャストを読み込めませんでした"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "このファイルにはポッドキャストのリストがありません。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "{count}件のポッドキャストを読み込みました"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "ポッドキャストを書き出せませんでした"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "ファイルを保存できませんでした。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "ダウンロードの上限は{limit} GBです。「設定」で変更できます。"
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "このダウンロード用の空き領域が足りません"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "オーディオブックを保存できませんでした"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "フォルダーの名称を変更できませんでした。"
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "許可済み"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "変更を保存できませんでした"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "ディスクの空き領域が足りない可能性があります。"
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "ポッドキャストを読み込む"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "ポッドキャストを書き出す"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "オーディオブックを開く"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "「{podcast}」のフォローを解除しますか？"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "ダウンロードとエピソードの再生位置が取り除かれます。"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "フォローを解除"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "ポッドキャストをフォロー…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "無料のオーディオブックを探す…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "ポッドキャストを読み込む…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "ポッドキャストを書き出す…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "再生"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "前のチャプター"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "次のチャプターまたはエピソード"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "遅く"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "速く"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "スリープタイマー"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "ブックマークを追加"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "再生中の項目へ移動"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "再生済みのエピソードを非表示"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count}分"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "チャプターの終わり"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "本の終わり"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "エピソードの終わり"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "次に再生"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "「次に再生」から取り除く"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "「次に再生」に追加"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "ダウンロードを取り除く"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "ダウンロードをキャンセル"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "未再生にする"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "再生済みにする"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "ポッドキャストへ移動"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "ウェブサイトを開く"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "すべてを再生済みにする"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "フォローを解除…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "未読了にする"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "読了にする"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "オーディオブックから取り除く"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name}が受け取ったリクエストが多すぎます。後でもう一度試してください。"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name}で検索できませんでした（エラー{number}）。"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name}の応答に時間がかかりすぎました。"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name}に接続できませんでした。"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "Podcast Indexの応答を読み取れませんでした。"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "LibriVoxの応答を読み取れませんでした。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "ポッドキャスト"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "エピソード"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "オーディオブック"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "無料のオーディオブック"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "残り{duration}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "再生済み"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} / {count}ファイル"
+
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "待機中"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "一時停止中 · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "新着{count}件"
+
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "完了"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "ダウンロード済み"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "エピソードなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "オーディオブックをフォルダー「{folder}」に入れるか、ほかの場所から開いてください。"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "オーディオブックなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "ダウンロードなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "ポッドキャストなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "フォロー中のポッドキャストの新しいエピソードがここに表示されます。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "無料のオーディオブックを探す"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "エピソードのメニューから追加してください。順番に再生されます。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "次に再生する項目なし"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "このエピソードはもう利用できません"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "チャプターなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "メモなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "チャプター{number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "文字起こしなし"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "このオーディオブックはもう利用できません"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "ブックマーク{number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "ブックマークを取り除く"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "チャプター"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count}個のファイル"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "タイトルまたは著者"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "LibriVoxを検索"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVoxには、ボランティアが朗読した無料のオーディオブックがあります。タイトルは先頭の語句で、著者は姓で検索されます。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "アドレスまたは名前"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "ポッドキャストのアドレスまたは名前"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "ポッドキャストまたはそのウェブサイトのアドレスを入力するか、名前を入力してPodcast Indexを検索してください。"
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "検索結果"
+
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "フォロー"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "録音提供：LibriVox、Internet Archive。"
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "再生できません。"
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "事前に確認"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30分ごと"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "1時間ごと"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "6時間ごと"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "毎日"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "手動"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "各ポッドキャストの最新エピソード"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "各ポッドキャストの最新エピソード3件"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "各ポッドキャストの最新エピソード5件"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "無制限"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "新しいエピソードを確認"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "「次に再生」を続けて再生"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "自動的にダウンロード"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "再生済みのダウンロードを取り除く"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "容量の上限"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "再生済みのエピソードから先に取り除かれます"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "オーディオブックのフォルダー"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "ホームフォルダー内の「Audiobooks」"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "ポッドキャストをオンラインで検索"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "検索テキストをPodcast Indexに送信します"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "無料のオーディオブックをオンラインで検索"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "検索テキストをLibriVoxに送信します"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours}時間"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours}時間{minutes}分"

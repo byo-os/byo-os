@@ -1,0 +1,353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "名前なし"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "番地"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "建物名など"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "郵便番号"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "市区町村"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "国"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "敬称（名前の前）"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "名"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "ミドルネーム"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "姓"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "敬称（名前の後）"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "ニックネーム"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "会社"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "部署"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "役職"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "新規連絡先"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "新規グループ"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "すべて書き出す…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "カード"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "メールを送信"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "グループ"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "選択した連絡先を統合"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "重複を表示"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "グループの名称変更"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "グループを削除"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "姓で並べ替え"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "名で並べ替え"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "全員にメール"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "連絡先"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "すべての連絡先"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "アドレス帳"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "重複"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "検索結果"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "すべて統合"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count}件のカード"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "統合"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "連絡先サービスが動作していません"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "連絡先が選択されていません"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "連絡先なし"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count}件の連絡先"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "携帯電話"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "自宅"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "勤務先"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "勤務先の携帯電話"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "代表"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "ファックス"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "自宅のファックス"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "勤務先のファックス"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "ポケットベル"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "自動車電話"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "電話"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "メール"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "地図"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "メッセージ"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count}歳"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "誕生日"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "メモ"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "新規連絡先"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "連絡先を編集"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "その他の入力欄"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date}または{short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "写真を選択…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "写真を取り除く"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "ラベル"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "連絡先サービスが動作していないか、「連絡先」に使用が許可されていません。"
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "この変更を行う権限がありません。"
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "アドレス帳"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "整理"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "リンクを開けるアプリがないか、「連絡先」にほかのアプリを開くことが許可されていません。"
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "この項目を開けませんでした"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "連絡先を保存できませんでした"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "グループの名称を変更できませんでした"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "新規グループ{n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "ファイルとリンクを開くサービスが動作していません。"
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "最初のアドレス帳"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "並べ替え"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "デフォルトのアドレス帳"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "アドレス帳が選択されていない場合に、新規連絡先に使われます"

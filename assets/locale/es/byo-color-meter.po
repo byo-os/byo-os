@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "Copiar color como texto"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "Copiar color como imagen"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "Borrar colores retenidos"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "Color"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "Retener color"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "Mostrar colores"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "Contraste"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "Bloquear posición"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "Bloquear X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Bloquear Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "Aumentar apertura"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "Reducir apertura"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "De 0 a 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "Medidor de color"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "Área alrededor del puntero"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "Retener"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 píxel"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} píxeles"
+
+#: apps/color-meter/src/draw.rs
+msgid "Aperture"
+msgstr "Apertura"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "Formato"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "Colores"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "Elige “Retener” para conservar un color"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "Pulsa Espacio para retener un color"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "Copiar color"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "Retén dos colores para comparar su contraste"
+
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "Texto"
+
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "Fondo"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "Intercambiar colores"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "La pantalla está bloqueada"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "Sin permiso para ver la pantalla"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "No se puede leer la pantalla"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "Los colores de la pantalla no están disponibles"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (bloqueado)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (bloqueado), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "Excelente para texto"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "Bueno para texto"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "Solo texto grande"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "Demasiado bajo para texto"

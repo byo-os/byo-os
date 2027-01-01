@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "別の情報：{name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "ニックネーム"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "会社"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "部署"
+
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "仕事"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "誕生日：{date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "誕生日の形式が正しくありません。例：1985-04-12 または --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "この画像は大きすぎます。"
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "このファイルは対応している画像ではありません。"
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "連絡先"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "連絡先がありません。"
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "この連絡先には写真がありません。"
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "写真を読み込めませんでした。"
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "変更できるアドレス帳がありません。"
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "統合するには、2件以上の連絡先を選択してください。"
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "グループがありません。"
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "ファイルがありません。"
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "アドレス帳がありません。"

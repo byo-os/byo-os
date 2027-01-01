@@ -1,0 +1,755 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "新規ルール…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "変更を適用"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "変更を元に戻す"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "プログラムを検索"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "新規ルール"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "取り消す/やり直す"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "元に戻す"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "応答なし"
+
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "アクティビティ"
+
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "テスト"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "受信接続"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "アプリの接続"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "アプリのルール"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "閉じる"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "変更は、許可すると適用されます。"
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "確認を待っています…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.tomlで「log-only」がオンになっています。ルールはチェックされて「アクティビティ」に表示されますが、強制されません。"
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "何もブロックされていません"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "セッションは次のオプション付きで開始されました：--safe. 次に通常どおり開始すると、ルールがもう一度適用されます。"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "ルールはオフになっています"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "一部のルールを読み取れなかったため、使用されていません"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "ルールなし"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "アクティビティなし"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "ルールによってブロックされた操作がここに表示されます。"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "「{query}」の検索結果なし"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "自分のルール"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "プロファイル「{name}」の自分のルール"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "このプロファイルを持つすべてのプログラムに適用されます"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "このプログラムのルール"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "system.tomlのルール"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "プロファイル「{name}」"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+msgid "Running"
+msgstr "実行中"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "停止中"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "system.toml内"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "名前で割り当てられたプロファイル：{names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "含まれるプロファイル：{include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "使用しているプログラムはありません"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "使用元：{programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "リストの上にあるルールが優先されます。"
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "デスクトップはこのプログラムに依存しているため、自分のルールで何かを拒否することはできません。"
+
+#: apps/rules/src/draw.rs
+msgid "Deny"
+msgstr "拒否"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "{name}という名前のすべてのプログラム用"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "このプログラムには効果がありません"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "その他"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "{name}という名前のすべてのプログラムの新規ルール"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "{name}という名前のすべてのプログラムのルール"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "「{name}」の新規ルール"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "「{name}」のルール"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "プロファイル「{name}」を持つすべてのプログラムの新規ルール"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "プロファイル「{name}」を持つすべてのプログラムのルール"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "このルールを適用するには、すでに実行中のプログラムを開き直す必要があります。"
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "{program}にのみ適用されます"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "許可済み"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "ログのみ"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "ブロック中"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "拒否…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "許可…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "ルール：{rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "ルールを表示"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "許可された操作を含める"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "操作を判断するルールを表示します。適用していない変更も含まれます。"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "操作を判断するルールを表示します。"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "プログラム"
+
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "操作"
+
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "受信者"
+
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "任意"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "*はすべてを表します"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "ルールを編集"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "ルール"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "ルールの種類"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "ファイアウォール"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "デスクトッププロトコル"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "停止中"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "プロファイル"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "ルールを読み取れませんでした"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "「ファイアウォール」をランチャーまたはDockから開いてください。ターミナルから起動した場合はルールを表示できません。"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "オーケストレーターが応答していません。"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "ルールを読み込めませんでした"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "この操作だけを正確に表すルールは作成できません。"
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "これを許可できるのはsystem.tomlだけです。"
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "閉じる前に変更を適用しますか？"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "適用しないと、ルールへの変更は失われます。"
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "適用しない"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "テストを実行できませんでした"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "オーケストレーターからの報告：{error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "許可を求めます"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "許可されていません"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "サービスまたはポートを許可"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "ネットワークファイアウォールサービスが動作していません。"
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "「ファイアウォール」をランチャーまたはDockから開いてから、もう一度試してください。"
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "サービスの名前、または8080/tcpのようなポートを入力してください。"
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "SSHのルールを取り除きますか？"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "ほかのコンピューターからこのコンピューターに接続できなくなる可能性があります。"
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "「{name}」を削除しますか？"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "「{program}」のルールを削除しますか？"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "次に必要になったときに、もう一度確認されます。"
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "変更できませんでした"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "{name}をインストール中…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "ファイアウォールを利用できません"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "ファイアウォールのルールを読み込めませんでした"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "管理：{by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "その他の受信接続"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "ほかのゾーンに割り当てられていないネットワーク用"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "デフォルトのゾーン"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "すべての受信接続をブロック"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "ステルスモード"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "「システム設定」を開く…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "アプリ"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "ルール"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "ゾーン「{zone}」で許可"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "管理者パスワードが必要です。"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "アプリなし"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "サービスまたはポートを許可…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "すべてのネットワーク用"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "ゾーン「{zone}」内"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "サービスまたはポート"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "sshまたは8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitchはオフです"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "オンにすると、アプリの接続先を制御できます。"
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "接続とルールをここに表示するには、OpenSnitchアプリを終了してください。"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitchが開いています"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "構成に別のコンピューターのアドレスが含まれています。"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitchはリモートで管理されています"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "接続なし"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "アプリの接続がここに表示されます。"
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "接続に関する確認への回答がここに表示されます。"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "常に拒否"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "常に許可"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "ルールなし"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "任意のアプリ"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app}：{details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "再起動まで"
+
+#. this becomes the {what} in “Remove {what}”
+#: apps/rules/src/network_draw.rs
+msgid "the rule for “{app}”"
+msgstr "「{app}」のルール"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "ほかのアプリでの入力や画面の閲覧を含む、すべてを許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "ロックが解除されている間、パスワードの読み取りを許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "入力やクリックの読み取りと模倣を許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "画面の内容の閲覧を許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "コピーした内容の読み取りを許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "ほかのプログラムの起動、終了、変更を許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "ほかのデバイスがこのコンピューターで接続できるものの変更を許可します。"
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "複数のプログラムに適用されます。"
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "デスクトップの一部が動作しなくなることがあります。"
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "オブジェクトの作成"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "オブジェクトの種類"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "オブジェクトの表示"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "オブジェクトの描画"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "イベントの送信"
+
+#: apps/rules/src/words.rs
+msgid "Event"
+msgstr "イベント"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "イベントの読み取り"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "リクエストの送信"
+
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "リクエスト"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "リクエストへの応答"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "プログラムの起動"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "プログラムの終了"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "環境変数の設定"
+
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "変数"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "すべて"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {すべての種類のオブジェクトを作成} other {{objects}のオブジェクトを作成}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {すべての種類のオブジェクトを表示} other {{objects}のオブジェクトを表示}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {すべての種類のオブジェクトを描画} other {{objects}のオブジェクトを描画}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {すべての種類} other {{objects}}}に{names, select, all {すべてのイベント} other {{names}イベント}}を送信"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {すべての種類} other {{objects}}}の{names, select, all {すべてのイベント} other {{names}イベント}}を読み取る"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {すべての種類} other {{objects}}}に{names, select, all {すべてのリクエスト} other {{names}リクエスト}}を送信"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{objects, select, all {すべての種類} other {{objects}}}への{names, select, all {すべてのリクエスト} other {{names}リクエスト}}に応答"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {すべてのプログラムを起動} other {{objects}を起動}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {すべてのプログラムを終了} other {{objects}を終了}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {すべての環境変数を設定} other {{objects}を設定}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action}（すべてのプログラム）"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action}（{programs}）"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "このルールは正しくありません：{error}。"
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "変更は許可されませんでした"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "別の変更が確認を待っています。"
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "その間にルールが変更されました。変更内容を確認してから、もう一度適用してください。"
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "自分のルールのファイルに書き込めません。"
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "変更には確認が必要ですが、byo-permissionsが動作していません。"
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "変更を適用できませんでした"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "プログラムは自分のオブジェクトにはいつでも送信できます。"
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "「設定」の権限「{name}」によって判断されます。"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "system.tomlのこのプログラム用のルール「{rule}」によって判断されます。"
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "プロファイル「{name}」の「{rule}」によって判断されます。"
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "自分のルール「{rule}」によって判断されます。"
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "該当するルールはありません。"

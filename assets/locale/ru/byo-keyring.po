@@ -1,0 +1,327 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "Поделиться сайтом…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "Новый пароль"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "Новое хранилище…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "Открыть файл KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "Импортировать пароли…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "Изменить пароль хранилища…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "Заблокировать"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "Скопировать имя пользователя"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "Скопировать пароль"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "Скопировать код"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "Открыть сайт"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "Пароли"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "С кодами"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "Слабые или повторяющиеся"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "Удаленные"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "Храните пароли в одном месте"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Ваши пароли хранятся на этом компьютере в зашифрованном файле, который можете разблокировать только вы. Его могут использовать и другие приложения, поддерживающие файлы KeePass."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "Создать хранилище"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "Открыть существующий файл…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "Хранилище «{name}» заблокировано"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "Разблокировать"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "Нет паролей"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "Пароль не выбран"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "Этот пароль легко угадать. Измените его на сайте или в приложении, а затем обновите здесь."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "Этот пароль используется и в других местах. Если кто-то его узнает, все эти учетные записи окажутся под угрозой."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "Имя пользователя"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Сайт"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "Заметки"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "Его можно вставить в течение 30 секунд."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "Изменено {time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "Код"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} с"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "Изменение пароля"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "Создать"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "Например, {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "Например, «Работа»"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "Сайт или приложение"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "Или адрес эл. почты"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "Ключ настройки"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "Показывается на сайте вместе с QR-кодом"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "Группа"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "Секрет"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "Значение"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "Добавить поле"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "Добавить секретное поле"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "Отменить удаление"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "Повторить удаление"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "Удалить этот пароль навсегда?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "Отменить это действие нельзя."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "У вас есть несохраненные изменения"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "Сначала сохраните или отмените изменения."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "Файлы CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "Импорт паролей"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "Открытие файла KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "Пароли {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "Служба паролей не запущена, или «Паролям» не разрешено ее использовать."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "Объект больше не существует."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "В объекте нет этих сведений."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "Хранилище больше не существует."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Не удалось завершить действие"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "Импортирован {count} пароль"
+msgstr[1] "Импортировано {count} пароля"
+msgstr[2] "Импортировано {count} паролей"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "Удалите исходный файл. Пароли в нем может прочитать кто угодно."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 минута"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 минут"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 час"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 символов"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 символов"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 символов"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 символа"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 символа"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "Блокировать автоматически через"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "Новые пароли"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "Длина"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "Включать символы"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "Избегать похожих символов"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "Например, 0 и O"

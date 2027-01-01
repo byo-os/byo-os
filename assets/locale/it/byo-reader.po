@@ -1,0 +1,637 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/reader/src/add.rs
+msgid "The website will be asked for new articles regularly, and sees your IP address."
+msgstr "Al sito web verranno chiesti regolarmente i nuovi articoli, e vedrà il tuo indirizzo IP."
+
+#: apps/reader/src/add.rs
+msgid "Add Feed"
+msgstr "Aggiungi feed"
+
+#: apps/reader/src/add.rs
+msgid "Add a feed"
+msgstr "Aggiungi un feed"
+
+#: apps/reader/src/add.rs
+msgid "Address of a website or feed"
+msgstr "Indirizzo di un sito web o di un feed"
+
+#: apps/reader/src/add.rs
+msgid "Enter the address of a website or feed."
+msgstr "Inserisci l’indirizzo di un sito web o di un feed."
+
+#: apps/reader/src/add.rs
+msgid "Looking for feeds…"
+msgstr "Ricerca di feed…"
+
+#: apps/reader/src/add.rs
+msgid "Suggestions"
+msgstr "Suggerimenti"
+
+#: apps/reader/src/add.rs
+msgid "Feeds of this website"
+msgstr "Feed di questo sito web"
+
+#: apps/reader/src/book.rs
+msgid "Show Library"
+msgstr "Mostra libreria"
+
+#: apps/reader/src/book.rs
+msgid "Export Highlights…"
+msgstr "Esporta evidenziazioni…"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/text.rs
+msgid "Highlight"
+msgstr "Evidenzia"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/text.rs
+msgid "Add Note…"
+msgstr "Aggiungi nota…"
+
+#: apps/reader/src/book.rs
+msgid "Next Page"
+msgstr "Pagina successiva"
+
+#: apps/reader/src/book.rs
+msgid "Previous Page"
+msgstr "Pagina precedente"
+
+#: apps/reader/src/book.rs
+msgid "Next Chapter"
+msgstr "Capitolo successivo"
+
+#: apps/reader/src/book.rs
+msgid "Previous Chapter"
+msgstr "Capitolo precedente"
+
+#: apps/reader/src/book.rs
+msgid "Go Back"
+msgstr "Torna indietro"
+
+#: apps/reader/src/book.rs
+msgid "Beginning of Book"
+msgstr "Inizio del libro"
+
+#: apps/reader/src/book.rs
+msgid "Bookmark This Page"
+msgstr "Aggiungi pagina ai segnalibri"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/draw.rs
+#: apps/reader/src/text.rs
+msgid "Speak Text"
+msgstr "Leggi testo"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/draw.rs
+#: apps/reader/src/text.rs
+msgid "Larger Text"
+msgstr "Testo più grande"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/draw.rs
+#: apps/reader/src/text.rs
+msgid "Smaller Text"
+msgstr "Testo più piccolo"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/settings.rs
+#: apps/reader/src/text.rs
+msgid "Pages"
+msgstr "Pagine"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/text.rs
+msgid "Continuous Scroll"
+msgstr "Scorrimento continuo"
+
+#: apps/reader/src/book.rs
+msgid "Contents"
+msgstr "Contenuti"
+
+#: apps/reader/src/book.rs
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+#: apps/reader/src/book.rs
+msgid "Highlights"
+msgstr "Luci"
+
+#: apps/reader/src/book.rs
+msgid "Your place in the book couldn’t be saved to the disk."
+msgstr "Impossibile salvare su disco la posizione nel libro."
+
+#: apps/reader/src/book.rs
+msgid "Edit Note…"
+msgstr "Modifica nota…"
+
+#: apps/reader/src/book.rs
+msgid "Delete Note"
+msgstr "Elimina nota"
+
+#: apps/reader/src/book.rs
+msgid "Remove Highlight"
+msgstr "Rimuovi evidenziazione"
+
+#: apps/reader/src/book.rs
+msgid "Note"
+msgstr "Nota"
+
+#: apps/reader/src/book.rs
+msgid "Export Highlights"
+msgstr "Esporta evidenziazioni"
+
+#: apps/reader/src/book.rs
+msgid "The highlights couldn’t be exported"
+msgstr "Impossibile esportare le evidenziazioni"
+
+#: apps/reader/src/book.rs
+#: apps/reader/src/main.rs
+msgid "The file couldn’t be written."
+msgstr "Impossibile scrivere il file."
+
+#: apps/reader/src/book.rs
+msgid "Page {page} of {count} in this section · {share}"
+msgstr "Pagina {page} di {count} in questa sezione · {share}"
+
+#: apps/reader/src/book.rs
+msgid "Next Section"
+msgstr "Sezione successiva"
+
+#: apps/reader/src/book.rs
+msgid "Remove Bookmark"
+msgstr "Rimuovi segnalibro"
+
+#: apps/reader/src/book.rs
+msgid "Search in Book"
+msgstr "Cerca nel libro"
+
+#: apps/reader/src/book.rs
+msgid "Search in book"
+msgstr "Cerca nel libro"
+
+#: apps/reader/src/book.rs
+msgid "This book has no table of contents."
+msgstr "Questo libro non ha un indice."
+
+#: apps/reader/src/book.rs
+msgid "No Bookmarks"
+msgstr "Nessun segnalibro"
+
+#: apps/reader/src/book.rs
+msgid "No Highlights"
+msgstr "Nessuna evidenziazione"
+
+#: apps/reader/src/book.rs
+msgid "Press Enter to search."
+msgstr "Premi Invio per cercare."
+
+#: apps/reader/src/draw.rs
+msgid "Add Feed…"
+msgstr "Aggiungi feed…"
+
+#: apps/reader/src/draw.rs
+msgid "Add Books…"
+msgstr "Aggiungi libri…"
+
+#: apps/reader/src/draw.rs
+msgid "Import Feeds…"
+msgstr "Importa feed…"
+
+#: apps/reader/src/draw.rs
+msgid "Export Feeds…"
+msgstr "Esporta feed…"
+
+#: apps/reader/src/draw.rs
+msgctxt "menu"
+msgid "Article"
+msgstr "Articolo"
+
+#: apps/reader/src/draw.rs
+msgid "Next Article"
+msgstr "Articolo successivo"
+
+#: apps/reader/src/draw.rs
+msgid "Previous Article"
+msgstr "Articolo precedente"
+
+#: apps/reader/src/draw.rs
+msgid "Mark as Read"
+msgstr "Segna come letto"
+
+#: apps/reader/src/draw.rs
+msgid "Save Article"
+msgstr "Salva articolo"
+
+#: apps/reader/src/draw.rs
+msgid "Mark All as Read"
+msgstr "Segna tutti come letti"
+
+#: apps/reader/src/draw.rs
+msgid "Show Full Text"
+msgstr "Mostra testo completo"
+
+#: apps/reader/src/draw.rs
+msgid "Open in Browser"
+msgstr "Apri nel browser"
+
+#: apps/reader/src/draw.rs
+msgid "Copy Link"
+msgstr "Copia link"
+
+#: apps/reader/src/draw.rs
+msgid "Show Only Unread"
+msgstr "Mostra solo non letti"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/main.rs
+msgid "Reader"
+msgstr "Lettore"
+
+#: apps/reader/src/draw.rs
+msgid "Unread"
+msgstr "Non letto"
+
+#: apps/reader/src/draw.rs
+msgid "Saved"
+msgstr "Salvata"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/main.rs
+#: apps/reader/src/settings.rs
+msgid "Books"
+msgstr "Libri"
+
+#: apps/reader/src/draw.rs
+#: apps/reader/src/main.rs
+#: apps/reader/src/settings.rs
+msgid "Feeds"
+msgstr "Feed"
+
+#: apps/reader/src/draw.rs
+msgid "Move to Folder…"
+msgstr "Sposta nella cartella…"
+
+#: apps/reader/src/draw.rs
+msgid "Remove from Folder"
+msgstr "Rimuovi dalla cartella"
+
+#: apps/reader/src/draw.rs
+msgid "Copy Address"
+msgstr "Copia indirizzo"
+
+#: apps/reader/src/draw.rs
+msgid "Load All Images"
+msgstr "Carica tutte le immagini"
+
+#: apps/reader/src/draw.rs
+msgid "Remove Feed…"
+msgstr "Rimuovi feed…"
+
+#: apps/reader/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Segna come non letto"
+
+#: apps/reader/src/draw.rs
+msgid "Remove from Saved"
+msgstr "Rimuovi dagli articoli salvati"
+
+#: apps/reader/src/draw.rs
+msgid "Show Feed Text"
+msgstr "Mostra testo del feed"
+
+#: apps/reader/src/draw.rs
+msgid "Show All Articles"
+msgstr "Mostra tutti gli articoli"
+
+#: apps/reader/src/draw.rs
+msgid "No Article Selected"
+msgstr "Nessun articolo selezionato"
+
+#: apps/reader/src/draw.rs
+msgid "Looking for books…"
+msgstr "Ricerca di libri…"
+
+#: apps/reader/src/draw.rs
+msgid "Add EPUB books, or put them into the folder for books."
+msgstr "Aggiungi libri EPUB o mettili nella cartella dei libri."
+
+#: apps/reader/src/draw.rs
+msgid "No Books"
+msgstr "Nessun libro"
+
+#: apps/reader/src/draw.rs
+msgid "Search articles"
+msgstr "Cerca articoli"
+
+#: apps/reader/src/draw.rs
+msgid "No Feeds"
+msgstr "Nessun feed"
+
+#: apps/reader/src/draw.rs
+msgid "Follow websites to have their new articles here."
+msgstr "Segui dei siti web per avere qui i loro nuovi articoli."
+
+#: apps/reader/src/draw.rs
+msgid "No Saved Articles"
+msgstr "Nessun articolo salvato"
+
+#: apps/reader/src/draw.rs
+msgid "Articles you save are kept here."
+msgstr "Gli articoli che salvi vengono conservati qui."
+
+#: apps/reader/src/draw.rs
+msgid "No Unread Articles"
+msgstr "Nessun articolo non letto"
+
+#: apps/reader/src/draw.rs
+msgid "No Articles"
+msgstr "Nessun articolo"
+
+#: apps/reader/src/draw.rs
+msgid "Loading full text…"
+msgstr "Caricamento del testo completo…"
+
+#: apps/reader/src/draw.rs
+msgid "The feed has no text for this article."
+msgstr "Il feed non contiene testo per questo articolo."
+
+#: apps/reader/src/draw.rs
+msgid "Images from other servers weren’t loaded."
+msgstr "Le immagini di altri server non sono state caricate."
+
+#: apps/reader/src/draw.rs
+msgid "Load Images"
+msgstr "Carica immagini"
+
+#: apps/reader/src/draw.rs
+msgid "Protected"
+msgstr "Protetto"
+
+#: apps/reader/src/draw.rs
+msgid "Can’t Be Read"
+msgstr "Illeggibile"
+
+#: apps/reader/src/draw.rs
+msgid "Finished"
+msgstr "Terminato"
+
+#: apps/reader/src/epub.rs
+msgid "The book couldn’t be opened"
+msgstr "Impossibile aprire il libro"
+
+#: apps/reader/src/epub.rs
+msgid "The file couldn’t be read. It may have been moved or deleted."
+msgstr "Impossibile leggere il file. Potrebbe essere stato spostato o eliminato."
+
+#: apps/reader/src/epub.rs
+msgid "The file is damaged or isn’t an EPUB book."
+msgstr "Il file è danneggiato o non è un libro EPUB."
+
+#: apps/reader/src/epub.rs
+msgid "This book is protected"
+msgstr "Questo libro è protetto"
+
+#: apps/reader/src/epub.rs
+msgid "Books with copy protection (DRM) can only be read in the apps of the store they are from."
+msgstr "I libri con protezione dalla copia (DRM) possono essere letti solo nelle app del negozio da cui provengono."
+
+#: apps/reader/src/epub.rs
+msgid "There are no pages in this file."
+msgstr "In questo file non ci sono pagine."
+
+#: apps/reader/src/library.rs
+msgid "Yellow"
+msgstr "Giallo"
+
+#: apps/reader/src/library.rs
+msgid "Green"
+msgstr "Verde"
+
+#: apps/reader/src/library.rs
+msgid "Blue"
+msgstr "Blu"
+
+#: apps/reader/src/library.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: apps/reader/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Impossibile salvare le modifiche su disco."
+
+#: apps/reader/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Impossibile completare l’azione"
+
+#: apps/reader/src/main.rs
+msgid "{count} new article, such as “{title}”"
+msgid_plural "{count} new articles, such as “{title}”"
+msgstr[0] "{count} nuovo articolo: “{title}”"
+msgstr[1] "{count} nuovi articoli, tra cui “{title}”"
+
+#: apps/reader/src/main.rs
+msgid "The article couldn’t be found on its page."
+msgstr "Impossibile trovare l’articolo nella sua pagina."
+
+#: apps/reader/src/main.rs
+msgid "The page is too large."
+msgstr "La pagina è troppo grande."
+
+#: apps/reader/src/main.rs
+msgid "The book couldn’t be added"
+msgstr "Impossibile aggiungere il libro"
+
+#: apps/reader/src/main.rs
+msgid "Check that there is enough space on the disk."
+msgstr "Controlla che ci sia spazio sufficiente sul disco."
+
+#: apps/reader/src/main.rs
+msgid "The file isn’t a list of feeds (OPML)."
+msgstr "Il file non è un elenco di feed (OPML)."
+
+#: apps/reader/src/main.rs
+msgid "No feeds could be imported"
+msgstr "Impossibile importare i feed"
+
+#: apps/reader/src/main.rs
+msgid "Import {count} feed?"
+msgid_plural "Import {count} feeds?"
+msgstr[0] "Importare {count} feed?"
+msgstr[1] "Importare {count} feed?"
+
+#: apps/reader/src/main.rs
+msgid "Their servers will be asked for new articles regularly, and see your IP address."
+msgstr "Ai loro server verranno chiesti regolarmente i nuovi articoli, e vedranno il tuo indirizzo IP."
+
+#: apps/reader/src/main.rs
+msgid "Import"
+msgstr "Importa"
+
+#: apps/reader/src/main.rs
+msgid "The feeds couldn’t be exported"
+msgstr "Impossibile esportare i feed"
+
+#: apps/reader/src/main.rs
+msgid "Import Feeds"
+msgstr "Importa feed"
+
+#: apps/reader/src/main.rs
+msgid "Lists of feeds"
+msgstr "Elenchi di feed"
+
+#: apps/reader/src/main.rs
+msgid "All files"
+msgstr "Tutti i file"
+
+#: apps/reader/src/main.rs
+msgid "Export Feeds"
+msgstr "Esporta feed"
+
+#: apps/reader/src/main.rs
+msgid "Add Books"
+msgstr "Aggiungi libri"
+
+#: apps/reader/src/main.rs
+msgid "Rename folder"
+msgstr "Rinomina cartella"
+
+#: apps/reader/src/main.rs
+msgid "Rename feed"
+msgstr "Rinomina feed"
+
+#: apps/reader/src/main.rs
+msgid "Move to folder"
+msgstr "Sposta nella cartella"
+
+#: apps/reader/src/main.rs
+msgid "Name of the folder"
+msgstr "Nome della cartella"
+
+#: apps/reader/src/main.rs
+msgid "Remove “{feed}”?"
+msgstr "Rimuovere “{feed}”?"
+
+#: apps/reader/src/main.rs
+msgid "Its articles are removed as well, including those you saved."
+msgstr "Vengono rimossi anche i suoi articoli, compresi quelli che hai salvato."
+
+#: apps/reader/src/paper.rs
+msgid "Image not loaded"
+msgstr "Immagine non caricata"
+
+#: apps/reader/src/settings.rs
+msgid "Same as System"
+msgstr "Come il sistema"
+
+#: apps/reader/src/settings.rs
+msgid "Sepia"
+msgstr "Seppia"
+
+#: apps/reader/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "Ogni 15 minuti"
+
+#: apps/reader/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Ogni 30 minuti"
+
+#: apps/reader/src/settings.rs
+msgid "Every hour"
+msgstr "Ogni ora"
+
+#: apps/reader/src/settings.rs
+msgid "Every 4 hours"
+msgstr "Ogni 4 ore"
+
+#: apps/reader/src/settings.rs
+msgid "Every day"
+msgstr "Ogni giorno"
+
+#: apps/reader/src/settings.rs
+msgid "Manually"
+msgstr "Manualmente"
+
+#: apps/reader/src/settings.rs
+msgid "Reading"
+msgstr "Lettura"
+
+#: apps/reader/src/settings.rs
+msgid "Line spacing"
+msgstr "Interlinea"
+
+#: apps/reader/src/settings.rs
+msgid "Tight"
+msgstr "Stretta"
+
+#: apps/reader/src/settings.rs
+msgid "Normal"
+msgstr "Normale"
+
+#: apps/reader/src/settings.rs
+msgid "Wide"
+msgstr "Ampia"
+
+#: apps/reader/src/settings.rs
+msgid "Colors"
+msgstr "Colori"
+
+#: apps/reader/src/settings.rs
+msgid "Justify text"
+msgstr "Giustifica testo"
+
+#: apps/reader/src/settings.rs
+msgid "Check for new articles"
+msgstr "Controlla nuovi articoli"
+
+#: apps/reader/src/settings.rs
+msgid "Mark articles as read when scrolled past"
+msgstr "Segna gli articoli come letti quando vengono superati scorrendo"
+
+#: apps/reader/src/settings.rs
+msgid "Show images in articles"
+msgstr "Mostra immagini negli articoli"
+
+#: apps/reader/src/settings.rs
+msgid "Images from other servers are only loaded when you ask"
+msgstr "Le immagini di altri server vengono caricate solo su richiesta"
+
+#: apps/reader/src/settings.rs
+msgid "Show books as"
+msgstr "Mostra i libri come"
+
+#: apps/reader/src/settings.rs
+msgid "Continuous scroll"
+msgstr "Scorrimento continuo"
+
+#: apps/reader/src/settings.rs
+msgid "Books in your Documents folder"
+msgstr "Libri nella cartella Documenti"
+
+#: apps/reader/src/text.rs
+msgid "Select Paragraph"
+msgstr "Seleziona paragrafo"
+
+#: apps/reader/src/text.rs
+msgid "Look Up “{text}”"
+msgstr "Cerca “{text}”"
+
+#: apps/reader/src/text.rs
+msgid "Stop Speaking"
+msgstr "Interrompi lettura"
+
+#: apps/reader/src/text.rs
+msgid "Speak from Here"
+msgstr "Leggi ad alta voce da qui"
+
+#: apps/reader/src/text.rs
+msgid "Text Appearance"
+msgstr "Aspetto del testo"

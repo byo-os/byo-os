@@ -1,0 +1,702 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "¿Buscar podcasts en línea?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "¿Buscar audiolibros gratuitos en línea?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "El texto de búsqueda “{text}” y tu dirección IP se envían a api.podcastindex.org, un servidor de Podcast Index LLC, un directorio gratuito de podcasts. No se envía nada hasta que aceptes."
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "El texto de búsqueda “{text}” y tu dirección IP se envían a librivox.org, donde voluntarios leen libros que son de dominio público en EE. UU. No se envía nada hasta que aceptes."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "Si aceptas, este servidor también recibirá tus búsquedas posteriores. Las solicitudes incluyen el nombre de esta app. No se envía nada mientras escribes. Tampoco se envía qué podcasts sigues ni qué escuchas."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "Si aceptas, este servidor también recibirá tus búsquedas posteriores. Las solicitudes incluyen el nombre de esta app. No se envía nada mientras escribes. Cuando descargas un libro, sus archivos vienen de servidores de Internet Archive (archive.org), que también reciben tu dirección IP."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "No se ha podido acceder al servidor."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "El archivo ya no está en el servidor."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "No se ha podido guardar el archivo. Puede que no haya suficiente espacio."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "El servidor ha tardado demasiado."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "El archivo es demasiado grande."
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "Se ha interrumpido la conexión."
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "Podcasts"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "Lo más reciente"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "A continuación"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "Audiolibros"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Following"
+msgstr "Siguiendo"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "Abrir audiolibro…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "Seguir un podcast"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "Avanzar 30 segundos"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "Retroceder 15 segundos"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep"
+msgstr "Reposo"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "Temporizador: {minutes} min"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "Temporizador: al final"
+
+#: apps/podcasts/src/draw.rs
+msgid "Position"
+msgstr "Posición"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "Mostrar {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "En reproducción"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "Mostrar detalles"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "No hay resultados para “{text}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "No se ha enviado nada."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "Esta fuente no tiene episodios."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "Este sitio web tiene varias fuentes."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "Obteniendo “{title}”…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "Este libro no tiene archivos."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "Descargando “{title}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "No se han podido importar los podcasts"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "Este archivo no tiene ninguna lista de podcasts."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "Se ha importado {count} podcast"
+msgstr[1] "Se han importado {count} podcasts"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "No se han podido exportar los podcasts"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "No se ha podido guardar el archivo."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "Las descargas pueden ocupar hasta {limit} GB. Puedes cambiarlo en Ajustes."
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "No hay suficiente espacio para esta descarga"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "No se ha podido guardar el audiolibro"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "No se ha podido renombrar su carpeta."
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "Permitido"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "No se han podido guardar tus cambios"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "Puede que no haya suficiente espacio en el disco."
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "Importar podcasts"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "Exportar podcasts"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "Abrir audiolibro"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "Todos los archivos"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "¿Dejar de seguir “{podcast}”?"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "Se quitarán sus descargas y el punto por el que ibas en sus episodios."
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "Dejar de seguir"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "Seguir un podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "Buscar audiolibros gratuitos…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "Importar podcasts…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "Exportar podcasts…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Reproducción"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "Capítulo anterior"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "Capítulo o episodio siguiente"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "Más lento"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "Más rápido"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "Velocidad"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "Temporizador de apagado"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "Añadir marcador"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "Ir al elemento actual"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "Ocultar episodios reproducidos"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} minuto"
+msgstr[1] "{count} minutos"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "Final del capítulo"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "Final del libro"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "Final del episodio"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "Reproducir a continuación"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "Quitar de “A continuación”"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "Añadir a “A continuación”"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "Quitar descarga"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "Cancelar descarga"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "Marcar como no reproducido"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "Marcar como reproducido"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "Ir al podcast"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "Abrir sitio web"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "Marcar todo como reproducido"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "Dejar de seguir…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "Marcar como no terminado"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "Marcar como terminado"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "Quitar de audiolibros"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} ha recibido demasiadas solicitudes. Vuelve a intentarlo más tarde."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} no ha podido buscar (error {number})."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} ha tardado demasiado en responder."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "No se ha podido acceder a {name}."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "No se ha podido leer la respuesta de Podcast Index."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "No se ha podido leer la respuesta de LibriVox."
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "Episodio"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "Audiolibro"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "Audiolibros gratuitos"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "{duration} restantes"
+
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "Reproducido"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number} de {count} archivo"
+msgstr[1] "{number} de {count} archivos"
+
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "En espera"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "En pausa · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} nuevo"
+msgstr[1] "{count} nuevos"
+
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "Terminado"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "Descargado"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "No hay episodios"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "Coloca audiolibros en la carpeta “{folder}” o ábrelos desde otro lugar."
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "No hay audiolibros"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "No hay descargas"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "No hay podcasts"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "Aquí aparecen los episodios nuevos de los podcasts que sigues."
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "Buscar audiolibros gratuitos"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "Añade episodios desde su menú. Se reproducen uno tras otro."
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "No hay nada a continuación"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "Este episodio ya no está disponible"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "No hay capítulos"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "No hay notas"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "Capítulo {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "No hay transcripción"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "Este audiolibro ya no está disponible"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "Marcador {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "Quitar marcador"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Capítulos"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} archivo"
+msgstr[1] "{count} archivos"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "Título o autor"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "Buscar en LibriVox"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox tiene audiolibros gratuitos, leídos por voluntarios. Los títulos se buscan por su comienzo y los autores, por su apellido."
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "Dirección o nombre"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "Dirección o nombre de un podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "Introduce la dirección de un podcast o de su sitio web, o un nombre para buscarlo en Podcast Index."
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "Resultados"
+
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "Seguir"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "Las grabaciones son de LibriVox e Internet Archive."
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "Esto no se puede reproducir."
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "Preguntar antes"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Cada 30 minutos"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "Cada hora"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "Cada 6 horas"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "Cada día"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "Manualmente"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "El último episodio de cada podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "Los 3 últimos episodios de cada podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "Los 5 últimos episodios de cada podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "Sin límite"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "Buscar episodios nuevos"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "Seguir con “A continuación”"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "Descargar automáticamente"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "Quitar descargas reproducidas"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "Límite de almacenamiento"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "Antes se quitan los episodios reproducidos"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "Carpeta de audiolibros"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "Audiobooks en tu carpeta de inicio"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "Buscar podcasts en línea"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "Envía el texto de búsqueda a Podcast Index"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "Buscar audiolibros gratuitos en línea"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "Envía el texto de búsqueda a LibriVox"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} h"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} h {minutes} min"

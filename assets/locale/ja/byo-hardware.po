@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "不明なデバイス"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "デバイスにコード{code}が表示されていることを確認してください。"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "ペアリング"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "「{name}」とペアリングしますか？"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "「{name}」に接続を許可しますか？"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "デバイスで{code}と入力し、Enterキーを押してください。"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "「{name}」とペアリング"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Wi-Fiネットワーク"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "システム設定"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "ウェブコンテンツ"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "システム"

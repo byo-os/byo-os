@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Nuevo evento"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Nuevo calendario"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Eliminar evento"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "Día"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Semana"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Mes"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Azul"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Turquesa"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Verde"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Dorado"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Naranja"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Rojo"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Morado"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Calendario"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Navegación"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "Vista"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Calendarios"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Evento"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "Solo este"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "Futuros"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Ubicación"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Todo el día"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Inicio"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Fin"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "Repetir"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "Hasta"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Fecha o “{example}”"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Alerta"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "El día del evento"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 día antes"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 semana antes"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "A la hora del evento"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 minutos antes"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 minutos antes"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 minutos antes"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 hora antes"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Enlace"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "Notas"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "No hay eventos"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} más"
+msgstr[1] "{count} más"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "El servicio de calendarios no se está ejecutando o Calendario no tiene permiso para usarlo."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "No tienes permiso para cambiar este calendario."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "No se ha podido completar la acción"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Lunes"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Sábado"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Domingo"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 minutos"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 minutos"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 minutos"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 hora"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ horas"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 horas"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Vista predeterminada"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Primer día de la semana"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Eventos nuevos"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Duración"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "No para eventos de todo el día"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Cada día"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Cada día laborable"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Cada semana"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Cada 2 semanas"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Cada mes"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Cada año"

@@ -1,0 +1,569 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Новый сеанс…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Новый сеанс в той же папке"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Показать прошлые сеансы"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Вложить файлы…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Убрать из списка"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Скопировать последний ответ"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Скопировать беседу"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Вставить изображение или файлы"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Найти сеанс…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Перейти к ожидающему сеансу"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Следующий сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Предыдущий сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Прокрутить в конец"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Агент"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Добавить агента…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Добавить из реестра…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Управление агентами"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Показывать размышления"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Агенты"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Новый сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} в «{folder}»"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Прошлые сеансы"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Ожидает вас"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Выполняется…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Запуск…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Требуется вход"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Показать предыдущие"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Начните сеанс"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Такие агенты, как Claude Code и Codex, работают с файлами в папке."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "{count, plural, =1 {Будет отправлено, когда агент закончит: {first}} other {Когда агент закончит, будет отправлено # сообщение. Следующее: {first}}}"
+msgstr[1] "Когда агент закончит, будут отправлены {count} сообщения. Следующее: {first}"
+msgstr[2] "Когда агент закончит, будет отправлено {count} сообщений. Следующее: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Сообщение для {name}. Чтобы добавить файлы, введите @"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Вложение файлов"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} из {total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "В очередь"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Добавление агента"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Добавление из реестра"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Открыть ссылку"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} будет загружен."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "или {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} не установлен."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Выберите агента"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "Агент может читать и изменять файлы в этой папке и запускать программы."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Меньше сведений"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Запустить"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "Агент"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} ожидает. Если открылось окно браузера, продолжите там."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} выполняет вход самостоятельно и хранит все необходимое. Это приложение никогда не видит ваш пароль или ключ."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Этот агент не сообщает, как войти. Чтобы войти, запустите его один раз в терминале."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "без аргументов"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "В терминале: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "В терминале: {command}, переменные: {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Добавьте любую программу, которая работает с Agent Client Protocol через stdin и stdout. Команда должна быть указана на ее сайте."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Команда, например my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Переменные среды, например ИМЯ=значение, по одной в строке"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Из реестра…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Агенты из реестра Agent Client Protocol. Их создали сторонние разработчики, и в BYO/OS их никто не проверял. Они загружаются при запуске."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Загрузка списка…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Не удалось загрузить список: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Загружается при запуске"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Установлено"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Не установлено"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Эту ссылку написал агент. Она ведет на:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Эту ссылку написал агент. Это не сайт, поэтому ее можно только скопировать:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Служба агентов не запущена"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Выберите папку"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Эта папка не существует"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Не удалось выполнить действие"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Служба агентов не ответила."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Выберите папку для агента"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Последний использованный"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Новые сеансы"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Агент"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Показывать размышления агента"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Уведомлять, когда агент закончил или ожидает"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Только если его сеанс не виден"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "Еще {count} строка"
+msgstr[1] "Еще {count} строки"
+msgstr[2] "Еще {count} строк"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Невозможно показать это изображение ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Новый файл, {count} строка"
+msgstr[1] "Новый файл, {count} строки"
+msgstr[2] "Новый файл, {count} строк"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Строка {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "Еще {count} строка здесь не показана"
+msgstr[1] "Еще {count} строки здесь не показаны"
+msgstr[2] "Еще {count} строк здесь не показано"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "Вывод терминала больше недоступен"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "Завершено"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Завершено с кодом {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Завершено сигналом {signal}"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Ожидание"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Выполняется"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Ошибка"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "Остановлено"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Неизвестное действие"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Инструмент: {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Размышления"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} с)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} мин)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Этот сеанс закрыт"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Этот сеанс еще не начался"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "Запуск {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Если агент не установлен, сначала он будет загружен. Это может занять некоторое время."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "Остановка {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} ожидает вашего ответа"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} работает…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Чтобы продолжить, войдите в {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Перезапустить"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "План"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "План, выполнено {done} из {total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "Разрешить {name} выполнить команду?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "Разрешить {name} прочитать данные?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "Разрешить {name} внести изменения?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "Разрешить {name} удалить данные?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "Разрешить {name} переместить данные?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "Разрешить {name} выполнить поиск?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "Разрешить {name} выполнить код?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "Разрешить {name} доступ к сети?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "Разрешить {name} перейти в другой режим?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "Разрешить {name} использовать инструмент?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "Разрешить {name} прочитать файл вне своей папки?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "Разрешить {name} изменить файл, который определяет, что разрешено программам?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "Разрешить {name} изменить файл вне своей папки?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} задает вопрос"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "Разрешить {name} открыть сайт?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Команда"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Описание от агента"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Ссылка"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, начиная со строки {line}"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Строки"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Переменная"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (необязательно)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Разрешить в «{folder}» для этого сеанса"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Разрешить файл для этого сеанса"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Разрешить команду для этого сеанса"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Отклонить"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Открыть в браузере"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Не открывать"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Еще {count}"
+msgstr[1] "Еще {count}"
+msgstr[2] "Еще {count}"

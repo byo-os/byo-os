@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site}にカメラの使用を許可しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site}にマイクの使用を許可しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site}に位置情報の使用を許可しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site}に通知の表示を許可しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site}に制限された機能の使用を許可しますか？"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site}からのメッセージ"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "{site}にサインイン"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "このページから移動しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site}に別のアプリを開くことを許可しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site}にクリップボードの読み取りを許可しますか？"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "カラーを選択"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "時刻を選択"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "月を選択"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "週を選択"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "日付を選択"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "このページがクラッシュしました"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "パスワード"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "入力した内容は暗号化されません。ネットワーク上のほかの人に読み取られる可能性があります。"
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "行った変更が保存されないことがあります。"
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "ほかのページに影響はありません。"
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "ユーザー名"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "とどまる"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "離れる"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "{site}からダウンロード"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "{site}から"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "対応しているファイル"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "ウェブエンジンが予期せず終了しました。"
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "このページは表示できません"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "このウェブサイトは{site}にリダイレクトされますが、ここでは開けません。"
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "「{words}」をウェブで検索"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "ブラウザエンジンが何度もクラッシュしました。"
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "このアドレスはここでは開けません。"
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "リンクをブラウザで開く"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "リンクをコピー"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "リンク先を別名で保存…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "画像を別名で保存…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "画像をコピー"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "候補が見つかりません"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "スペルを学習"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "スペルを無視"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "作文ツールを使うテキストを選択してください。"
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "テキストが選択されていません"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "新しいテキストをコピー"

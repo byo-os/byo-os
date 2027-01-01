@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Сохранить изменения в «{name}»?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "Если не сохранить пометки, они будут потеряны."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "Заменить «{name}»?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "Все за пределами рамки будет удалено. Отменить это действие нельзя."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "Сохранить копию…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "Навигация"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "Страница {number, number} из {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} из {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "Масштаб"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "Разметка"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "Кадрировать…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "Изображения и документы"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "Все файлы"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "Удалить пометку"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "Сетка прозрачности"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "Фигуры с заливкой"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "Новая подпись…"
+
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "В начало"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "В конец"
+
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "Просмотр"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "Откройте изображения или документы для просмотра"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "Сохранение копии"
+
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} (копия)"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "Копия должна быть файлом того же типа, что и «{name}»."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "Не удалось сохранить копию"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "Служба разметки не запущена."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "Не удалось сохранить файл"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "Обрезка"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "Не удалось сохранить изображение"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "По размеру окна"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "Фактический размер"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "Масштаб по умолчанию"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "Показывать страницы документа на боковой панели"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "Показывать сетку за прозрачными изображениями"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "Выделить"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "Перо"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "Маркер"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "Ластик"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "Линия"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "Стрелка"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "Прямоугольник"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "Овал"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/viewer/src/tools.rs
+msgid "Note"
+msgstr "Заметка"
+
+#: apps/viewer/src/tools.rs
+msgid "Number"
+msgstr "Число"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "Подпись"
+
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "Размыть"
+
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "Пикселизировать"
+
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "Закрасить черным"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "Волосная"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "Тонкая"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Средняя"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "Толстая"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "Очень толстая"
+
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "Рисование"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "Фигуры"
+
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "Скрытие содержимого"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "Толщина линии"

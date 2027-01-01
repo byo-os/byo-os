@@ -1,0 +1,395 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "リモートアプリ"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "「{name}」がこのコンピューターにサインインしています"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "ターミナルとすべてのファイルを使用できます。「設定」で変更できます。"
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "接続が切れました。"
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "相手のコンピューターが応答していません。"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "相手のコンピューターからシステムの種類を取得できません。"
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "ここでは「{system}」用のヘルパーをビルドできません。"
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why}相手のコンピューターにはRustがインストールされていないため、そこでもビルドできません。"
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "ヘルパーは相手のコンピューターでビルドされましたが、動作しません。"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "ヘルパーを読み取れませんでした：{error}。"
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "{system}用のヘルパーは相手のコンピューターで動作しません。"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "ヘルパーをコピーできませんでした。相手のコンピューターに十分な空き領域があることを確認してください。"
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "ヘルパーは~/.local/binにコピーされましたが、動作しません。"
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "ソースを相手のコンピューターにコピーできませんでした。"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "相手のコンピューターでヘルパーをビルドできませんでした。"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "相手のコンピューターで~/.local/binへのファイルの追加が許可されていません。"
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "正しくない鍵が送られてきました"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "macOS用のヘルパーはMacでのみビルドできます。"
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "{system}用のヘルパーのビルドに必要なRustが、このコンピューターにインストールされていません。"
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "ソースを書き込めませんでした：{error}。"
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "ターゲット{target}がインストールされていないため、このコンピューターのRustでは{system}用にビルドできません。"
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Rustのターゲット{target}をダウンロードできませんでした。"
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "このコンピューターで{system}用のヘルパーをビルドできませんでした。"
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "ヘルパーを保存できませんでした：{error}。"
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "接続がすぐに終了します"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "相手側のヘルパーのバージョンが異なります。"
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "相手側にヘルパーがインストールされていません。"
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "接続とともに終了しました"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "2台のコンピューターの間で送信内容が一致しません"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "「{name}」を開けません"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "アプリは時間内にこのコンピューターに追加されませんでした。"
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "回答を待っています…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "もう一度サインインするには再接続してください。"
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "「{name}」がオンラインになるのを待っています"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "「{name}」に接続できません"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "「{computer}」には、このファイルを開けるBYO/OS対応アプリがありません。"
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "「{name}」にヘルパーをインストール中"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "「{name}」用のヘルパーはこのコンピューターでビルドできます。そのためにrustupがRustプロジェクトからRustのターゲット{target}をダウンロードします。"
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "{system}用のビルドにRustが必要とするものをダウンロードしますか？"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why}「{name}」にはRustがインストールされているため、そこでビルドできます。ソースコードはそのコンピューターにコピーされ、後で取り除かれます。"
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "「{name}」でヘルパーをビルドしますか？"
+
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "ビルド"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "「{name}」にヘルパーをインストールできません"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "コンピューターのリストを保存できませんでした：{error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "ヘルパーはすでにインストール中です。"
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/configを変更できませんでした：{error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "office.example.comやana@office.example.comのようなアドレスを入力してください。"
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "ポートは1〜65535の数値にしてください。"
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "このコンピューターは「リモートアプリ」から取り除かれました。"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "「{computer}」の「{app}」を開けません"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "ヘルパーをインストール"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "ヘルパーをアップデート"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"このコンピューターへの初めての接続です。{kind}鍵の指紋が「{name}」のものと同じであることを確認してください。異なる場合は、誰かが接続を傍受している可能性があります。\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "「{name}」を信頼しますか？"
+
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "信頼"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "「{name}」のパスワードを入力"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "このコンピューターにあるこの鍵は「{name}」へのサインインに使用されます。"
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "「{file}」のパスフレーズを入力"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "「{name}」が追加の情報を求めています"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "「{name}」にこれを許可しますか？"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "「{computer}」の「{app}」からのリンクを開きますか？"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"このコンピューターのアプリで開きます：\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "報告された内容"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "確認を待っています…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "相手のコンピューターから予期しない応答がありました"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "リモートコンピューター"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "「{name}」に接続していません"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "このコンピューターにOpenSSHがインストールされていません"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "「{address}」という名前のコンピューターが見つかりません"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "「{name}」が接続を拒否しました。そこでSSHサーバーが動作していることを確認してください。"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "「{name}」が応答していません"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "このネットワークからは「{name}」に接続できません"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "「{name}」のホスト鍵が変更されました。誰かが接続を傍受しているか、コンピューターが設定し直された可能性があります。心当たりがある場合は、~/.ssh/known_hostsから古い鍵を取り除いてください。"
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "「{name}」の識別情報が確認されませんでした"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "「{name}」がユーザー名、パスワード、または鍵を拒否しました"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "「{name}」はオフラインかスリープ中です"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "「{name}」が許可していません。「{name}」の「設定」の「ターミナル、アプリ、ファイル」で変更できます。"
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "「{name}」で回答がありませんでした"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "「{name}」はロックされています"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "「{name}」では「リモートアプリ」を利用できません"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "「{name}」にSSHサーバーがありません。「{name}」の「設定」＞「コンポーネント」でOpenSSHサーバーをインストールしてください。"
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "「{name}」のSSHサーバーを起動できません"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "現在、このコンピューターではデバイスを利用できません"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux（x86-64）"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux（64ビットARM）"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux（32ビットARM）"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS（Intel）"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS（Appleシリコン）"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "準備中…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "コピー中…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "{system}用のRustのターゲットをダウンロード中…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "{system}用にビルド中…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "相手のコンピューターでビルド中…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "「{name}」を起動できませんでした：{error}。"

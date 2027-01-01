@@ -1,0 +1,3131 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Files"
+msgstr "Открыть файлы"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the files"
+msgstr "Не удалось открыть файлы"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Terminal"
+msgstr "Открыть терминал"
+
+#: services/devices/pages/src/actions.rs
+msgid "Terminal"
+msgstr "Терминал"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the terminal"
+msgstr "Не удалось открыть терминал"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Apps"
+msgstr "Открыть приложения"
+
+#: services/devices/pages/src/actions.rs
+msgid "Apps"
+msgstr "Приложения"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the apps"
+msgstr "Не удалось открыть приложения"
+
+#: services/devices/pages/src/actions.rs
+msgid "Show Screen"
+msgstr "Показать экран"
+
+#: services/devices/pages/src/actions.rs
+msgid "Screen"
+msgstr "Экран"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t show the screen"
+msgstr "Не удалось показать экран"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t send the files"
+msgstr "Не удалось отправить файлы"
+
+#: services/devices/pages/src/actions.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Использовать как трекпад и клавиатуру"
+
+#: services/devices/pages/src/actions.rs
+msgid "Trackpad"
+msgstr "Трекпад"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t control this device"
+msgstr "Не удалось управлять этим устройством"
+
+#: services/devices/pages/src/actions.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Ring"
+msgstr "Позвонить"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t ring this device"
+msgstr "Не удалось подать сигнал на этом устройстве"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t unlock this device"
+msgstr "Не удалось разблокировать это устройство"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change who can send you files"
+msgstr "Не удалось изменить, кто может отправлять вам файлы"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your Name"
+msgstr "Ваше имя"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. To sign in again, you need another device or a way to recover your account."
+msgstr "Файлы на нем останутся. Чтобы снова войти, понадобится другое устройство или способ восстановить учетную запись."
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+msgstr "Файлы на нем останутся. Это ваше единственное устройство, поэтому снова войти можно будет, только восстановив учетную запись."
+
+#: services/devices/pages/src/acts.rs
+msgid "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+msgstr "Это ваше единственное устройство, а восстановление не настроено. Если выйти, учетная запись будет потеряна. Файлы на этом устройстве останутся."
+
+#: services/devices/pages/src/acts.rs
+msgid "Sign out on this device?"
+msgstr "Выйти на этом устройстве?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete your account?"
+msgstr "Удалить учетную запись?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+msgstr "Ваши устройства больше не будут связаны ни друг с другом, ни с вашими знакомыми. Сервер забудет все о вас. Файлы на устройствах останутся. Отменить это действие нельзя."
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete Account"
+msgstr "Удалить учетную запись"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the email address and password?"
+msgstr "Убрать адрес эл. почты и пароль?"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can’t recover your account with them any more. The server forgets both."
+msgstr "С их помощью больше нельзя будет восстановить учетную запись. Сервер забудет и то и другое."
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t set the passphrase"
+msgstr "Не удалось задать парольную фразу"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the passphrase for remote access?"
+msgstr "Убрать парольную фразу для удалённого доступа?"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can then only allow a device to control another one at that one itself."
+msgstr "После этого разрешить одному устройству управлять другим можно будет только на самом этом другом устройстве."
+
+#: services/devices/pages/src/acts.rs
+msgid "Stop using this server?"
+msgstr "Прекратить использовать этот сервер?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+msgstr "Тогда ваши устройства смогут находить друг друга только в одной сети. Для восстановления учетной записи одних доверенных людей может не хватить."
+
+#: services/devices/pages/src/acts.rs
+msgid "Refuse the new device?"
+msgstr "Отклонить новое устройство?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+msgstr "Тогда оно не сможет использовать вашу учетную запись. Сделайте это, если вы не теряли устройство или не знаете, кто это."
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/rare.rs
+msgid "Refuse"
+msgstr "Отклонить"
+
+#: services/devices/pages/src/acts.rs
+msgid "New List"
+msgstr "Новый список"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Group"
+msgstr "Новая группа"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Team"
+msgstr "Новая команда"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Group"
+msgstr "Переименовать группу"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Device"
+msgstr "Переименование устройства"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename This Device"
+msgstr "Переименование этого устройства"
+
+#: services/devices/pages/src/acts.rs
+msgid "This person can’t connect to your devices or see when you’re online, and isn’t told. What they have already received stays with them."
+msgstr "Этот человек не сможет подключаться к вашим устройствам и видеть, когда вы в сети, и не узнает об этом. То, что уже получено, у него останется."
+
+#: services/devices/pages/src/acts.rs
+msgid "Block “{title}”?"
+msgstr "Заблокировать «{title}»?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Block"
+msgstr "Блок"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change sharing"
+msgstr "Не удалось изменить общий доступ"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your other devices, or to the people that you know. Files aren’t changed."
+msgstr "Оно больше не сможет подключаться к другим вашим устройствам и к вашим знакомым. Файлы не изменятся."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove this device from your account?"
+msgstr "Убрать это устройство из вашей учетной записи?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It gets nothing from this device then. Your other devices decide by themselves, so do the same on them."
+msgstr "Тогда оно ничего не получит от этого устройства. Другие ваши устройства решают сами, поэтому сделайте то же самое и на них."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}” from your devices?"
+msgstr "Убрать «{name}» из ваших устройств?"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your devices, or use your account. Files that are already on it stay there. To add it again, you have to pair it."
+msgstr "Оно больше не сможет подключаться к вашим устройствам и использовать вашу учетную запись. Файлы, которые уже на нем, останутся. Чтобы добавить его снова, понадобится повторное сопряжение."
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices can no longer connect to those of this person. Shared folders are no longer shared, but copies stay with both of you."
+msgstr "Ваши устройства больше не смогут подключаться к устройствам этого человека. Общий доступ к папкам прекратится, но копии останутся у вас обоих."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}”?"
+msgstr "Убрать «{name}»?"
+
+#: services/devices/pages/src/acts.rs
+msgid "The people in it stay connected, but can no longer do what only this list allowed."
+msgstr "Люди из списка останутся на связи, но больше не смогут делать то, что разрешал только этот список."
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the list “{name}”?"
+msgstr "Удалить список «{name}»?"
+
+#: services/devices/pages/src/acts.rs
+msgid "Send to “{name}”"
+msgstr "Отправка «{name}»"
+
+#: services/devices/pages/src/answers.rs
+msgid "This address can’t be used. Check it, then try again."
+msgstr "Этот адрес нельзя использовать. Проверьте его и повторите попытку."
+
+#: services/devices/pages/src/answers.rs
+msgid "These words are incorrect. Check them, then try again."
+msgstr "Слова неверны. Проверьте их и повторите попытку."
+
+#: services/devices/pages/src/answers.rs
+msgid "This server has no account for this recovery kit. Check its address, then try again."
+msgstr "На этом сервере нет учетной записи для этого комплекта восстановления. Проверьте адрес и повторите попытку."
+
+#: services/devices/pages/src/answers.rs
+msgid "One of these addresses can’t be found. Check them, then try again."
+msgstr "Не удалось найти один из этих адресов. Проверьте их и повторите попытку."
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t make a recovery kit"
+msgstr "Не удалось создать комплект восстановления"
+
+#: services/devices/pages/src/answers.rs
+msgid "If nobody else helps, they may have to wait until they can use their account."
+msgstr "Если никто больше не поможет, до доступа к учетной записи, возможно, придется подождать."
+
+#: services/devices/pages/src/answers.rs
+msgid "You’ve helped “{name}”"
+msgstr "Вы помогли «{name}»"
+
+#: services/devices/pages/src/answers.rs
+msgid "The code has expired. Sign in again."
+msgstr "Срок действия кода истек. Войдите снова."
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t choose this person for recovery"
+msgstr "Не удалось выбрать этого человека для восстановления"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "The service gave an answer that this app doesn’t understand."
+msgstr "Служба дала ответ, который это приложение не понимает."
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t change what is allowed"
+msgstr "Не удалось изменить разрешения"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t open this"
+msgstr "Не удалось открыть"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t make this change"
+msgstr "Не удалось внести это изменение"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "Не удалось разрешить это без запроса. Снимите флажки и повторите попытку."
+
+#: services/devices/pages/src/begin.rs
+msgid "Test Server"
+msgstr "Тестовый сервер"
+
+#: services/devices/pages/src/begin.rs
+msgid "Other…"
+msgstr "Другой…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Local Account"
+msgstr "Локальная учетная запись"
+
+#: services/devices/pages/src/begin.rs
+msgid "Provider"
+msgstr "Поставщик"
+
+#: services/devices/pages/src/begin.rs
+msgid "Address of the provider"
+msgstr "Адрес поставщика"
+
+#: services/devices/pages/src/begin.rs
+msgid "Step {step} of {count}"
+msgstr "Шаг {step} из {count}"
+
+#: services/devices/pages/src/begin.rs
+msgid "e.g. ana"
+msgstr "напр., anna"
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "Только буквы от a до z, цифры, точки и дефисы"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your devices only find each other in the same network."
+msgstr "Ваши устройства находят друг друга только в одной сети."
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Invitation"
+msgstr "Приглашение"
+
+#: services/devices/pages/src/begin.rs
+msgid "New accounts need one here. Ask whoever runs it."
+msgstr "Для новых учетных записей здесь нужно приглашение. Попросите его у владельца сервера."
+
+#: services/devices/pages/src/begin.rs
+msgid "Create Account"
+msgstr "Создание учетной записи"
+
+#: services/devices/pages/src/begin.rs
+msgid "Choose how you get back in if you lose all of your devices."
+msgstr "Выберите, как вернуть доступ, если вы потеряете все свои устройства."
+
+#: services/devices/pages/src/begin.rs
+msgid "You also get a code by email."
+msgstr "Код также приходит по эл. почте."
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up…"
+msgstr "Настроить…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Email and password"
+msgstr "Эл. почта и пароль"
+
+#: services/devices/pages/src/begin.rs
+msgid "A page or file for a safe place"
+msgstr "Страница или файл для надежного места"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/paper.rs
+#: services/devices/pages/src/recovery.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Recovery Kit"
+msgstr "Комплект восстановления"
+
+#: services/devices/pages/src/begin.rs
+msgid "Someone confirms that it’s you"
+msgstr "Кто-то подтверждает, что это вы"
+
+#: services/devices/pages/src/begin.rs
+msgid "Trusted person"
+msgstr "Доверенный человек"
+
+#: services/devices/pages/src/begin.rs
+msgid "Recovery"
+msgstr "Восстановление"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "Общие файлы, буфер обмена и уведомления на всех устройствах."
+
+#: services/devices/pages/src/begin.rs
+msgid "Without a second device, your account is lost if you lose this one."
+msgstr "Если у вас нет второго устройства, при потере этого вы потеряете и учетную запись."
+
+#: services/devices/pages/src/begin.rs
+msgid "Have it turned on and with you"
+msgstr "Включите его и держите рядом"
+
+#: services/devices/pages/src/begin.rs
+msgid "Another device"
+msgstr "Другое устройство"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Add Device…"
+msgstr "Добавить устройство…"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your Devices"
+msgstr "Ваши устройства"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share folders and calendars, and help each other."
+msgstr "Общие папки и календари и взаимная помощь."
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up Family"
+msgstr "Настройка семьи"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/family.rs
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/groups.rs
+msgid "Family"
+msgstr "Семья"
+
+#: services/devices/pages/src/begin.rs
+msgid "An adult"
+msgstr "Взрослый"
+
+#: services/devices/pages/src/begin.rs
+msgid "Has their own account"
+msgstr "Имеет свою учетную запись"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+msgid "A child"
+msgstr "Ребенок"
+
+#: services/devices/pages/src/begin.rs
+msgid "Adults approve who they get to know"
+msgstr "Взрослые одобряют новые знакомства"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your account already has:"
+msgstr "В вашей учетной записи уже есть:"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "People"
+msgstr "Люди"
+
+#: services/devices/pages/src/begin.rs
+msgid "You’re Signed In"
+msgstr "Вход выполнен"
+
+#: services/devices/pages/src/begin.rs
+msgid "One moment…"
+msgstr "Секунду…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A new device wants to use your account"
+msgstr "Новое устройство хочет использовать вашу учетную запись"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now. It can use your account from {time}."
+msgstr "Отклоните, если это не вы делаете прямо сейчас. Устройство сможет использовать вашу учетную запись с {time}."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now."
+msgstr "Отклоните, если это не вы делаете прямо сейчас."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse…"
+msgstr "Отклонить…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changes to recovery"
+msgstr "Изменения в восстановлении"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Trusted people"
+msgstr "Доверенные люди"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Something else"
+msgstr "Что-то другое"
+
+#. The word is in “It counts from tomorrow”.
+#: services/devices/pages/src/draw/account.rs
+msgid "tomorrow"
+msgstr "завтрашнего дня"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on this device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "Изменено на этом устройстве. Действует с {time}. Если это были не вы, отклоните изменение."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on “{device}”. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "Изменено на «{device}». Действует с {time}. Если это были не вы, отклоните изменение."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on another device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "Изменено на другом устройстве. Действует с {time}. Если это были не вы, отклоните изменение."
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Sign-In and Recovery"
+msgstr "Вход и восстановление"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Shared Between My Devices"
+msgstr "Общее для моих устройств"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Shared Folders"
+msgstr "Общие папки"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "What Adults Decide"
+msgstr "Что решают взрослые"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "My devices"
+msgstr "Мои устройства"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/words.rs
+msgid "This device"
+msgstr "Это устройство"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Sign Out…"
+msgstr "Выйти…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "Это ваше единственное устройство. Если вы его потеряете, учетную запись нельзя будет восстановить без доверенного человека, пароля или комплекта восстановления."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Delete Account…"
+msgstr "Удалить учетную запись…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ways to recover your account"
+msgstr "Способы восстановить учетную запись"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not available without a server"
+msgstr "Недоступно без сервера"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "If you lose all of your devices, you can’t recover your account."
+msgstr "Если вы потеряете все свои устройства, учетную запись нельзя будет восстановить."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Set…"
+msgstr "Задать…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "On. Anyone who has this page can use your account."
+msgstr "Включено. Любой, у кого есть эта страница, может использовать вашу учетную запись."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "They can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "Эти люди могут подтвердить, что это вы. Они не видят ваши файлы и не могут использовать вашу учетную запись."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No waiting"
+msgstr "Без ожидания"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} week"
+msgid_plural "{count} weeks"
+msgstr[0] "{count} неделя"
+msgstr[1] "{count} недели"
+msgstr[2] "{count} недель"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} день"
+msgstr[1] "{count} дня"
+msgstr[2] "{count} дней"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery."
+msgstr "Сколько времени ваши устройства могут отклонить восстановление."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery. Your server always uses this time."
+msgstr "Сколько времени ваши устройства могут отклонить восстановление. Ваш сервер всегда использует это время."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Waiting time"
+msgstr "Время ожидания"
+
+#. {duration} is such as “1 week”, and {time} is when that is the new waiting time.
+#: services/devices/pages/src/draw/account.rs
+msgid "“{duration}” from {time}"
+msgstr "«{duration}» с {time}"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A shorter time only counts once the current one has passed."
+msgstr "Более короткое время начнет действовать только после того, как пройдет текущее."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Cancel Change"
+msgstr "Отменить изменение"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No server"
+msgstr "Без сервера"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/sheets.rs
+#: services/devices/pages/src/words.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Use a Server…"
+msgstr "Использовать сервер…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Even someone who gets a device into your account can’t control the others without it. It is never sent to a server."
+msgstr "Без нее даже тот, кто добавит устройство в вашу учетную запись, не сможет управлять остальными. Она никогда не отправляется на сервер."
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Remote access"
+msgstr "Удалённый доступ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Set"
+msgstr "Готово"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not set"
+msgstr "Не задана"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Passphrase"
+msgstr "Парольная фраза"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ask for it"
+msgstr "Запрашивать"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Can’t find out what is allowed. The service gave no answer that this app understands."
+msgstr "Не удалось узнать, что разрешено. Служба не дала ответа, понятного этому приложению."
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What my devices may do here"
+msgstr "Что здесь можно моим устройствам"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What “{name}” may do here"
+msgstr "Что здесь можно «{name}»"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What members can do on my devices"
+msgstr "Что участники могут делать на моих устройствах"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "New choices last"
+msgstr "Новые решения действуют"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Until changed"
+msgstr "До изменения"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 hour"
+msgstr "1 час"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 day"
+msgstr "1 день"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 week"
+msgstr "1 неделю"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "30 days"
+msgstr "30 дней"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Only you decide this. The others don’t see it."
+msgstr "Это решаете только вы. Другие этого не видят."
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Who this is for"
+msgstr "Для кого это"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Different for Children…"
+msgstr "По-другому для детей…"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Members"
+msgstr "Участники"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Children"
+msgstr "Дети"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "For All My Devices"
+msgstr "Для всех моих устройств"
+
+#: services/devices/pages/src/draw/allowed.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/words.rs
+msgid "Until {time}"
+msgstr "До {time}"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used recently"
+msgstr "Использовалось недавно"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Managed this device"
+msgstr "Управление этим устройством"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used something else"
+msgstr "Использование другой функции"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Not allowed"
+msgstr "Не разрешено"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Allow…"
+msgstr "Разрешить…"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Guest passes"
+msgstr "Гостевые пропуска"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Waiting for a Trusted Person"
+msgstr "Ожидание доверенного человека"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "They have to enter digits that you tell them."
+msgstr "Этот человек должен ввести цифры, которые вы сообщите."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Show Digits…"
+msgstr "Показать цифры…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Another Way…"
+msgstr "Использовать другой способ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You Can Use Your Account From {time}"
+msgstr "Учетную запись можно использовать с {time}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "This Device Was Removed"
+msgstr "Это устройство убрано"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Your Devices Together"
+msgstr "Используйте устройства вместе"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can sign in again."
+msgstr "Вы можете войти снова."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Works everywhere, and can be recovered"
+msgstr "Работает везде, и ее можно восстановить"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Cloud Account"
+msgstr "Облачная учетная запись"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Only in the same network, without a server"
+msgstr "Только в одной сети, без сервера"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Set Up for a Child…"
+msgstr "Настроить для ребенка…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost"
+msgstr "Потеряно"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not confirmed"
+msgstr "Не подтверждено"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not rejoined"
+msgstr "Не присоединено снова"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you have confirmed it here."
+msgstr "Оно ничего не получит от этого устройства, пока вы не подтвердите его здесь."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Review…"
+msgstr "Проверить…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm it there. Until then, it doesn’t share anything with this one."
+msgstr "Подтвердите там. До этого у него не будет ничего общего с этим устройством."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Remove This Device…"
+msgstr "Убрать это устройство…"
+
+#. {list} is what a guest may do there, such as “Play and Print”.
+#: services/devices/pages/src/draw/devices.rs
+msgid "You’re a guest here: {list}"
+msgstr "Вы здесь гость: {list}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Belongs to {name}"
+msgstr "Владелец: {name}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Also used by {names}"
+msgstr "Также используют: {names}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you confirm it here, at this device. If this wasn’t you, someone else is in your account. Remove it."
+msgstr "Оно ничего не получит от этого устройства, пока вы не подтвердите его здесь, на этом устройстве. Если это были не вы, в вашу учетную запись вошел кто-то другой. Уберите это устройство."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm…"
+msgstr "Подтвердить…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Locked, because it’s lost"
+msgstr "Заблокировано, так как потеряно"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It’s locked as soon as it is online"
+msgstr "Будет заблокировано, как только появится в сети"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "I Found It"
+msgstr "Устройство нашлось"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "“{device}” hasn’t rejoined"
+msgstr "«{device}» еще не присоединилось снова"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/grants.rs
+msgid "Permissions"
+msgstr "Разрешения"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost Device…"
+msgstr "Устройство потеряно…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can manage this device"
+msgstr "Вы можете управлять этим устройством"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "What you do is in a log that its users can read."
+msgstr "Ваши действия записываются в журнал, который могут читать его пользователи."
+
+#. The title of a list of what it can do. The device asks before everything else.
+#: services/devices/pages/src/draw/devices.rs
+msgid "Without asking, “{device}” can"
+msgstr "Без запроса «{device}» может"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Otherwise, this device asks first."
+msgstr "В остальных случаях это устройство сначала спрашивает."
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "More…"
+msgstr "Еще…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that you manage"
+msgstr "Устройства под вашим управлением"
+
+#. {names} are people who use a device, and {state} is such as “Online”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{names}. {state}"
+msgstr "{names}. {state}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that this group knows"
+msgstr "Устройства, которые видит эта группа"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Of the others, members only see that there are more."
+msgstr "Об остальных участники знают только то, что они есть."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What members can do"
+msgstr "Что могут участники"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Only you can see this list."
+msgstr "Этот список видите только вы."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You’re invited to “{name}”"
+msgstr "Вас приглашают в «{name}»"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Share folders and calendars, and set limits for children."
+msgstr "Общие папки и календари и ограничения для детей."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Add Member…"
+msgstr "Добавить участника…"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Invited"
+msgstr "Приглашены"
+
+#. {role} is such as “Adult”. It was checked that it’s really this person.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{role}, verified"
+msgstr "{role}, проверено"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone sees the same members"
+msgstr "Все видят одних и тех же участников"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You"
+msgstr "Вы"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone in it sees who else is. What the others can do on your devices is still up to you."
+msgstr "Каждый участник видит остальных. Что другие могут делать на ваших устройствах, по-прежнему решаете вы."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The others see which devices you have."
+msgstr "Другие видят, какие у вас есть устройства."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You choose which of your devices the others know."
+msgstr "Вы выбираете, о каких ваших устройствах знают другие."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "As a child, adults in it decide who you get to know outside of it, and you need one of them to leave."
+msgstr "Вы здесь ребенок: взрослые решают, с кем вы можете общаться за ее пределами, и выйти можно только с помощью одного из них."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "В настройках всегда видно, что они решили. Никто не может тайно видеть ваш экран, файлы или сообщения."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You help to decide who the children in it get to know."
+msgstr "Вы участвуете в решении, с кем могут общаться дети из семьи."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You can leave at any time."
+msgstr "Выйти можно в любое время."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Someone"
+msgstr "Кто-то"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Decline"
+msgstr "Отклонить"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Join"
+msgstr "Вступить"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept"
+msgstr "Принять"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Create Setup Code…"
+msgstr "Создать код настройки…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Family…"
+msgstr "Покинуть семью…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Team…"
+msgstr "Покинуть команду…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Group…"
+msgstr "Покинуть группу…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "Чтобы выйти, сначала назначьте организатором кого-то другого."
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Requests"
+msgstr "Запросы"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees what you decide."
+msgstr "Ребенок видит, что вы решили."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Update BYO/OS to allow this."
+msgstr "Чтобы разрешить это, обновите BYO/OS."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Decided"
+msgstr "Решено"
+
+#. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by {name}, {time}."
+msgstr "{what}. Разрешено: {name}, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by {name}, {time}."
+msgstr "{what}. Не разрешено: {name}, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by you, {time}."
+msgstr "{what}. Разрешено вами, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by you, {time}."
+msgstr "{what}. Не разрешено вами, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed, {time}."
+msgstr "{what}. Разрешено, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed, {time}."
+msgstr "{what}. Не разрешено, {time}."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What “{name}” can do"
+msgstr "Что может «{name}»"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees all of this. If the child is in two families, the stricter answer counts. Someone who can reinstall the device can get around it."
+msgstr "Ребенок видит все это. Если ребенок состоит в двух семьях, действует более строгое решение. Тот, кто может переустановить систему на устройстве, способен это обойти."
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults who decide"
+msgstr "Взрослые, которые решают"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What you can do"
+msgstr "Что можете вы"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "Взрослые также могут помочь вам восстановить учетную запись. Они не могут видеть ваш экран, файлы или сообщения так, чтобы это устройство в тот же момент не показало это."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Whoever has your code"
+msgstr "Тот, у кого ваш код"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Waiting for an answer"
+msgstr "Ожидание ответа"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can make administrator changes"
+msgstr "Может вносить изменения как администратор"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees and controls this device"
+msgstr "Видит это устройство и управляет им"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees your screen"
+msgstr "Видит ваш экран"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Someone sees your screen, for as long as you want."
+msgstr "Кто-то видит ваш экран столько, сколько вы захотите."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help with this device"
+msgstr "Помощь с этим устройством"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Get Help…"
+msgstr "Получить помощь…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help someone else"
+msgstr "Помочь другому человеку"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help Someone…"
+msgstr "Помочь человеку…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "New Team…"
+msgstr "Новая команда…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "Они могут изменять настройки, устанавливать приложения и перезагружать это устройство, даже когда рядом никого нет."
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Who can manage this device"
+msgstr "Кто может управлять этим устройством"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your device"
+msgstr "Ваше устройство"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Administrators of this team"
+msgstr "Администраторы этой команды"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Nobody"
+msgstr "Никто"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Someone else"
+msgstr "Кто-то другой"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Enter Setup Code…"
+msgstr "Ввести код настройки…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Allow Management By…"
+msgstr "Разрешить управление…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "What administrators did here"
+msgstr "Что здесь делали администраторы"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can’t show this"
+msgstr "Не удалось показать"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Once for each device"
+msgstr "Один раз для каждого устройства"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "After 30 days"
+msgstr "Через 30 дней"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Every time"
+msgstr "Каждый раз"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Only at the computer itself"
+msgstr "Только у самого компьютера"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "The service for connected devices isn’t running"
+msgstr "Служба подключенных устройств не запущена"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Pause sharing with this device"
+msgstr "Приостановить общий доступ с этим устройством"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "It appears offline to all others, which can still share with each other"
+msgstr "Для всех остальных оно будет выглядеть как «Не в сети», а между ними общий доступ сохранится"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "For files from someone who isn’t one of your contacts. You’re always asked."
+msgstr "Для файлов от тех, кого нет в ваших контактах. Вас всегда спросят."
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Allow for 10 Minutes"
+msgstr "Разрешить на 10 минут"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Receive from anyone nearby"
+msgstr "Получать от всех поблизости"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect"
+msgstr "Хочет подключиться"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Needs help"
+msgstr "Нужна помощь"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Recovered"
+msgstr "Учетная запись восстановлена"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New role"
+msgstr "Новая роль"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Asked"
+msgstr "Запрос отправлен"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Verified"
+msgstr "Проверено"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Groups"
+msgstr "Группы"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "Заблокировано"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Guest Pass…"
+msgstr "Новый гостевой пропуск…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New List…"
+msgstr "Новый список…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Group…"
+msgstr "Новая группа…"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person…"
+msgstr "Добавить человека…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "End"
+msgstr "Завершить"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other device…"
+msgstr "Ожидание другого устройства…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This is the new device of a child."
+msgstr "Это новое устройство ребенка."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This person wants to connect with you."
+msgstr "Этот человек хочет связаться с вами."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This device wants to be added to your devices."
+msgstr "Это устройство хочет стать одним из ваших устройств."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Continue…"
+msgstr "Продолжить…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "Принимайте, только если знаете, кто это. После этого человек сможет видеть, когда вы в сети, писать вам и предлагать вам файлы."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect with you"
+msgstr "Хочет связаться с вами"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Block…"
+msgstr "Заблокировать…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to recover their account"
+msgstr "Хочет восстановить свою учетную запись"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You’ve confirmed that it’s them. Their other devices can still refuse it."
+msgstr "Вы подтвердили, что это действительно этот человек. Другие его устройства еще могут это отклонить."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "They have chosen you to confirm that it’s them."
+msgstr "Этот человек выбрал вас, чтобы вы подтвердили его личность."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Help…"
+msgstr "Помочь…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "The account of “{name}” was recovered"
+msgstr "Учетная запись «{name}» восстановлена"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare the numbers with “{name}” again, in person or in a call. Until then, you’re asked about everything."
+msgstr "Еще раз сравните числа с «{name}», лично или по телефону. До этого вас будут спрашивать обо всем."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare Numbers…"
+msgstr "Сравнить числа…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Unblock"
+msgstr "Разблокировать"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Custom Permissions"
+msgstr "Особые разрешения"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Messages and files only"
+msgstr "Только сообщения и файлы"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Also shared folders and printers"
+msgstr "Также общие папки и принтеры"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Make sure that these are really their devices. You both have to be there, or in a call."
+msgstr "Убедитесь, что это действительно устройства этого человека. Вы должны быть рядом или на связи по телефону."
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Not verified"
+msgstr "Не проверено"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "No contact chosen"
+msgstr "Контакт не выбран"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Name and photo are from a contact"
+msgstr "Имя и фото взяты из контакта"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Choose Contact…"
+msgstr "Выбрать контакт…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You can help to recover this account"
+msgstr "Вы можете помочь восстановить эту учетную запись"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "If {name} loses all devices, tell them the address of their account ({theirs}) and yours ({yours})."
+msgstr "Если {name} потеряет все устройства, сообщите адрес учетной записи этого человека ({theirs}) и своей ({yours})."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Only you can see these lists."
+msgstr "Эти списки видите только вы."
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t change when the passphrase is asked for"
+msgstr "Не удалось изменить, когда запрашивается парольная фраза"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t stop the session"
+msgstr "Не удалось остановить сеанс"
+
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "Организатор"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also invite and remove people, and change roles."
+msgstr "Также может приглашать и убирать людей и менять роли."
+
+#: services/devices/pages/src/family.rs
+msgid "Adult"
+msgstr "Взрослый"
+
+#: services/devices/pages/src/family.rs
+msgid "Has their own account, and helps to decide for the children."
+msgstr "Имеет свою учетную запись и участвует в решениях за детей."
+
+#: services/devices/pages/src/family.rs
+msgid "Child"
+msgstr "Ребенок"
+
+#: services/devices/pages/src/family.rs
+msgid "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+msgstr "Взрослые одобряют, с кем он общается и кто может отправлять ему файлы или видеть его экран. Ребенок видит эти правила."
+
+#: services/devices/pages/src/family.rs
+msgid "Administrator"
+msgstr "Администратор"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also manage devices that allow it."
+msgstr "Также может управлять устройствами, которые это разрешают."
+
+#: services/devices/pages/src/family.rs
+msgid "Member"
+msgstr "Участник"
+
+#: services/devices/pages/src/family.rs
+msgid "Uses what the team shares."
+msgstr "Пользуется тем, что в команде общее."
+
+#: services/devices/pages/src/family.rs
+msgid "Group"
+msgstr "Группа"
+
+#: services/devices/pages/src/family.rs
+msgid "Team"
+msgstr "Команда"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {{name} приглашает вас в семью «{group}» в роли организатора} team {{name} приглашает вас в команду «{group}» в роли организатора} other {{name} приглашает вас в группу «{group}» в роли организатора}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}"
+msgstr "{kind, select, family {{name} приглашает вас в семью «{group}» в роли взрослого} team {{name} приглашает вас в команду «{group}» в роли взрослого} other {{name} приглашает вас в группу «{group}» в роли взрослого}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}"
+msgstr "{kind, select, family {{name} приглашает вас в семью «{group}» в роли ребенка} team {{name} приглашает вас в команду «{group}» в роли ребенка} other {{name} приглашает вас в группу «{group}» в роли ребенка}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}"
+msgstr "{kind, select, family {{name} приглашает вас в семью «{group}» в роли администратора} team {{name} приглашает вас в команду «{group}» в роли администратора} other {{name} приглашает вас в группу «{group}» в роли администратора}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}"
+msgstr "{kind, select, family {{name} приглашает вас в семью «{group}» в роли участника} team {{name} приглашает вас в команду «{group}» в роли участника} other {{name} приглашает вас в группу «{group}» в роли участника}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "Организатор предлагает вам роль организатора"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "Организатор предлагает вам роль взрослого"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "Организатор предлагает вам роль ребенка"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "Организатор предлагает вам роль администратора"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "Организатор предлагает вам роль участника"
+
+#: services/devices/pages/src/family.rs
+msgid "Get to know people outside the family"
+msgstr "Знакомиться с людьми вне семьи"
+
+#: services/devices/pages/src/family.rs
+msgid "Join other groups"
+msgstr "Вступать в другие группы"
+
+#: services/devices/pages/src/family.rs
+msgid "Leave the family"
+msgstr "Покинуть семью"
+
+#: services/devices/pages/src/family.rs
+msgid "Get files from people outside the family"
+msgstr "Получать файлы от людей вне семьи"
+
+#: services/devices/pages/src/family.rs
+msgid "Show their screen to people outside the family"
+msgstr "Показывать свой экран людям вне семьи"
+
+#: services/devices/pages/src/family.rs
+msgid "Let people outside the family control their devices"
+msgstr "Разрешать людям вне семьи управлять своими устройствами"
+
+#: services/devices/pages/src/family.rs
+msgid "Ask an adult"
+msgstr "Спросить взрослого"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to add “{name}”"
+msgstr "«{child}» хочет добавить «{name}»"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to join “{name}”"
+msgstr "«{child}» хочет вступить в «{name}»"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "«{child}» хочет покинуть «{name}»"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to get files from “{name}”"
+msgstr "«{child}» хочет получать файлы от «{name}»"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to show their screen to “{name}”"
+msgstr "«{child}» хочет показать свой экран «{name}»"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to let their devices be controlled by “{name}”"
+msgstr "«{child}» хочет разрешить «{name}» управлять своими устройствами"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants something that this version doesn’t know: “{name}”"
+msgstr "«{child}» хочет то, что неизвестно этой версии: «{name}»"
+
+#: services/devices/pages/src/family.rs
+msgid "Something that this version doesn’t know"
+msgstr "То, что неизвестно этой версии"
+
+#: services/devices/pages/src/features.rs
+msgid "Ask the first time"
+msgstr "Спросить в первый раз"
+
+#: services/devices/pages/src/features.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Ask"
+msgstr "Запросить"
+
+#: services/devices/pages/src/features.rs
+msgid "Everyday"
+msgstr "Повседневное"
+
+#: services/devices/pages/src/features.rs
+msgid "See when I’m online"
+msgstr "Видеть, когда я в сети"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw that you’re online"
+msgstr "Просмотр вашего статуса «в сети»"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "Отправлять мне файлы, ссылки и текст"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you something"
+msgstr "Отправка вам файла, ссылки или текста"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me messages"
+msgstr "Отправлять мне сообщения"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you a message"
+msgstr "Отправка вам сообщения"
+
+#: services/devices/pages/src/features.rs
+msgid "Shared clipboard"
+msgstr "Общий буфер обмена"
+
+#: services/devices/pages/src/features.rs
+msgid "Passwords are never shared."
+msgstr "Пароли никогда не передаются."
+
+#: services/devices/pages/src/features.rs
+msgid "Used the clipboard"
+msgstr "Использование буфера обмена"
+
+#: services/devices/pages/src/features.rs
+msgid "Continue on other devices"
+msgstr "Продолжение на других устройствах"
+
+#: services/devices/pages/src/features.rs
+msgid "What you are working on can be continued on them."
+msgstr "То, над чем вы работаете, можно продолжить на них."
+
+#: services/devices/pages/src/features.rs
+msgid "Continued in an app"
+msgstr "Продолжение работы в приложении"
+
+#: services/devices/pages/src/features.rs
+msgid "Show and answer my notifications"
+msgstr "Показывать мои уведомления и отвечать на них"
+
+#: services/devices/pages/src/features.rs
+msgid "Showed notifications"
+msgstr "Показ уведомлений"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "Синхронизировать настройки и темы"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "Синхронизация настроек"
+
+#: services/devices/pages/src/features.rs
+msgid "Files and printing"
+msgstr "Файлы и печать"
+
+#: services/devices/pages/src/features.rs
+msgid "Open shared folders"
+msgstr "Открывать общие папки"
+
+#: services/devices/pages/src/features.rs
+msgid "Only folders that you share with them"
+msgstr "Только папки, к которым вы открыли доступ"
+
+#: services/devices/pages/src/features.rs
+msgid "Opened a shared folder"
+msgstr "Открытие общей папки"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep shared folders on their devices"
+msgstr "Хранить общие папки на своих устройствах"
+
+#: services/devices/pages/src/features.rs
+msgid "Updated a copy of a shared folder"
+msgstr "Обновление копии общей папки"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my printers"
+msgstr "Использовать мои принтеры"
+
+#: services/devices/pages/src/features.rs
+msgid "Printed"
+msgstr "Печать"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep encrypted backups here"
+msgstr "Хранить здесь зашифрованные резервные копии"
+
+#: services/devices/pages/src/features.rs
+msgid "You can’t see what is in them."
+msgstr "Вы не можете видеть, что в них."
+
+#: services/devices/pages/src/features.rs
+msgid "Stored a backup"
+msgstr "Сохранение резервной копии"
+
+#: services/devices/pages/src/features.rs
+msgid "Search my files"
+msgstr "Искать в моих файлах"
+
+#: services/devices/pages/src/features.rs
+msgid "Searched your files"
+msgstr "Поиск в ваших файлах"
+
+#: services/devices/pages/src/features.rs
+msgid "Sound and video"
+msgstr "Звук и видео"
+
+#: services/devices/pages/src/features.rs
+msgid "See and control what is playing"
+msgstr "Видеть, что воспроизводится, и управлять этим"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled what is playing"
+msgstr "Управление воспроизведением"
+
+#: services/devices/pages/src/features.rs
+msgid "Play sound and videos here"
+msgstr "Воспроизводить здесь звук и видео"
+
+#: services/devices/pages/src/features.rs
+msgid "Played something here"
+msgstr "Воспроизведение здесь"
+
+#: services/devices/pages/src/features.rs
+msgid "Screen and control"
+msgstr "Экран и управление"
+
+#: services/devices/pages/src/features.rs
+msgid "See my screen"
+msgstr "Видеть мой экран"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw your screen"
+msgstr "Просмотр вашего экрана"
+
+#: services/devices/pages/src/features.rs
+msgid "Control the pointer and keyboard"
+msgstr "Управлять указателем и клавиатурой"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled the pointer and keyboard"
+msgstr "Управление указателем и клавиатурой"
+
+#: services/devices/pages/src/features.rs
+msgid "Use an app together with me"
+msgstr "Пользоваться приложением вместе со мной"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an app with you"
+msgstr "Работа с вами в одном приложении"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "Использовать терминал, приложения и все файлы"
+
+#: services/devices/pages/src/features.rs
+msgid "This allows everything that you can do yourself."
+msgstr "Это разрешает все, что можете делать вы."
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "Использование терминала, приложений или файлов"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my agents"
+msgstr "Использовать моих агентов"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an agent"
+msgstr "Использование агента"
+
+#. {answer} is what counts if nobody chooses anything, such as “Ask”.
+#: services/devices/pages/src/features.rs
+msgid "{answer} (default)"
+msgstr "{answer} (по умолчанию)"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow children in “{name}” to do this?"
+msgstr "Всегда разрешать это детям из «{name}»?"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow “{name}” to do this?"
+msgstr "Всегда разрешать это «{name}»?"
+
+#. {feature} is such as “Use my agents”.
+#: services/devices/pages/src/grants.rs
+msgid "“{feature}” is allowed without asking you, also while you aren’t at this device."
+msgstr "«{feature}»: разрешено без запроса, даже когда вас нет рядом с этим устройством."
+
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/rare.rs
+msgid "Always Allow"
+msgstr "Всегда разрешать"
+
+#: services/devices/pages/src/grants.rs
+msgid "Account"
+msgstr "Учетная запись"
+
+#: services/devices/pages/src/grants.rs
+msgid "People and Groups"
+msgstr "Люди и группы"
+
+#: services/devices/pages/src/grants.rs
+msgid "Help and Management"
+msgstr "Помощь и управление"
+
+#: services/devices/pages/src/grants.rs
+msgid "This Device"
+msgstr "Это устройство"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}"
+msgstr "{kind, select, family {Назначить «{name}» ребенком в семье?} team {Назначить «{name}» ребенком в команде?} other {Назначить «{name}» ребенком в группе?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+msgstr "Тогда взрослые будут решать, с кем общается «{name}». Сначала требуется согласие «{name}»."
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}"
+msgstr "{kind, select, family {Назначить «{name}» администратором семьи?} team {Назначить «{name}» администратором команды?} other {Назначить «{name}» администратором группы?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then manage devices that allow it, and give out codes for new ones."
+msgstr "Тогда «{name}» сможет управлять устройствами, которые это разрешают, и выдавать коды для новых."
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {Назначить «{name}» организатором семьи?} team {Назначить «{name}» организатором команды?} other {Назначить «{name}» организатором группы?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then invite and remove people, and change roles, also yours."
+msgstr "Тогда «{name}» сможет приглашать и убирать людей и менять роли, в том числе вашу."
+
+#: services/devices/pages/src/groups.rs
+msgid "Change Role"
+msgstr "Изменить роль"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the role"
+msgstr "Не удалось изменить роль"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}"
+msgstr "{kind, select, family {Убрать «{name}» из семьи?} team {Убрать «{name}» из команды?} other {Убрать «{name}» из группы?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+msgstr "Это действует для всех участников. «{name}» больше не сможет открывать общее содержимое, но останется в ваших контактах."
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t join this group"
+msgstr "Не удалось вступить в эту группу"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t decline the invitation"
+msgstr "Не удалось отклонить приглашение"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t refuse this role"
+msgstr "Не удалось отказаться от этой роли"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}"
+msgstr "{kind, select, family {Покинуть семью «{name}»?} team {Покинуть команду «{name}»?} other {Покинуть группу «{name}»?}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "An adult has to allow this first."
+msgstr "Сначала это должен разрешить взрослый."
+
+#: services/devices/pages/src/groups.rs
+msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+msgstr "Вы больше не сможете открывать общее содержимое. Остальные останутся в ваших контактах. Чтобы вернуться, понадобится приглашение."
+
+#: services/devices/pages/src/groups.rs
+msgid "Leave"
+msgstr "Покинуть"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t answer this"
+msgstr "Не удалось ответить на запрос"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change what this child can do"
+msgstr "Не удалось изменить, что может этот ребенок"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the lists"
+msgstr "Не удалось изменить списки"
+
+#: services/devices/pages/src/management.rs
+msgid "Don’t allow “{name}” to manage this device any more?"
+msgstr "Больше не разрешать «{name}» управлять этим устройством?"
+
+#: services/devices/pages/src/management.rs
+msgid "What was changed stays as it is."
+msgstr "Внесенные изменения останутся."
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on “{device}”"
+msgstr "Установка приложения на «{device}»"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on {count} device"
+msgid_plural "Install an app on {count} devices"
+msgstr[0] "Установка приложения на {count} устройство"
+msgstr[1] "Установка приложения на {count} устройства"
+msgstr[2] "Установка приложения на {count} устройств"
+
+#: services/devices/pages/src/management.rs
+msgid "Name of the app"
+msgstr "Название приложения"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart “{device}”?"
+msgstr "Перезагрузить «{device}»?"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart {count} device?"
+msgid_plural "Restart {count} devices?"
+msgstr[0] "Перезагрузить {count} устройство?"
+msgstr[1] "Перезагрузить {count} устройства?"
+msgstr[2] "Перезагрузить {count} устройств?"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on “{device}”?"
+msgstr "Установить обновления на «{device}»?"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on {count} device?"
+msgid_plural "Install updates on {count} devices?"
+msgstr[0] "Установить обновления на {count} устройство?"
+msgstr[1] "Установить обновления на {count} устройства?"
+msgstr[2] "Установить обновления на {count} устройств?"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Device"
+msgstr "Устройство без имени"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Person"
+msgstr "Человек без имени"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Group"
+msgstr "Группа без названия"
+
+#: services/devices/pages/src/model.rs
+msgid "someone without a name"
+msgstr "человек без имени"
+
+#: services/devices/pages/src/model.rs
+msgid "Friends"
+msgstr "Друзья"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Administrator"
+msgstr "Администратор без имени"
+
+#: services/devices/pages/src/pairing.rs
+#: services/devices/pages/src/recovery.rs
+msgid "This code is for something else."
+msgstr "Этот код предназначен для другого."
+
+#: services/devices/pages/src/paper.rs
+msgid "With this page, you can recover your BYO/OS account if you lose all of your devices."
+msgstr "С этой страницей можно восстановить учетную запись BYO/OS, если вы потеряете все свои устройства."
+
+#: services/devices/pages/src/paper.rs
+msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgstr "На новом устройстве откройте настройки и выберите «Настройка учетной записи», а затем «Войти…»."
+
+#: services/devices/pages/src/paper.rs
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+msgstr "Любой, у кого есть эта страница, может использовать вашу учетную запись. Храните ее в надежном месте, никогда"
+
+#: services/devices/pages/src/paper.rs
+msgid "enter what is on it on a website, and never tell it to anyone."
+msgstr "не вводите ее содержимое на сайтах и никому его не сообщайте."
+
+#: services/devices/pages/src/paper.rs
+msgid "The same as words:"
+msgstr "То же словами:"
+
+#: services/devices/pages/src/paper.rs
+msgid "Server of the account:"
+msgstr "Сервер учетной записи:"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t choose this contact"
+msgstr "Не удалось выбрать этот контакт"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t accept the request"
+msgstr "Не удалось принять запрос"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t decline the request"
+msgstr "Не удалось отклонить запрос"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t unblock this person"
+msgstr "Не удалось разблокировать этого человека"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this device"
+msgstr "Не удалось переименовать это устройство"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this device"
+msgstr "Не удалось убрать это устройство"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this person"
+msgstr "Не удалось убрать этого человека"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t block this person"
+msgstr "Не удалось заблокировать этого человека"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t change your name"
+msgstr "Не удалось изменить ваше имя"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t sign out"
+msgstr "Не удалось выйти"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the group"
+msgstr "Не удалось создать группу"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the list"
+msgstr "Не удалось создать список"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this group"
+msgstr "Не удалось переименовать эту группу"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this"
+msgstr "Не удалось переименовать"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the list"
+msgstr "Не удалось удалить список"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t leave this group"
+msgstr "Не удалось покинуть эту группу"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the server"
+msgstr "Не удалось убрать сервер"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t end management"
+msgstr "Не удалось прекратить управление"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the change"
+msgstr "Не удалось отклонить изменение"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t delete your account"
+msgstr "Не удалось удалить вашу учетную запись"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the new device"
+msgstr "Не удалось отклонить новое устройство"
+
+#: services/devices/pages/src/rare.rs
+msgid "Replace “{name}” with this device?"
+msgstr "Заменить «{name}» этим устройством?"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{name}” is no longer one of your devices. Files that are on it stay there."
+msgstr "«{name}» больше не будет одним из ваших устройств. Файлы на нем останутся."
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change this"
+msgstr "Не удалось изменить"
+
+#: services/devices/pages/src/rare.rs
+msgid "Removed Device"
+msgstr "Убранное устройство"
+
+#: services/devices/pages/src/rare.rs
+msgid "Allow “{name}” to do this?"
+msgstr "Разрешить это «{name}»?"
+
+#: services/devices/pages/src/rare.rs
+msgid "This version doesn’t know what it wanted"
+msgstr "Этой версии неизвестно, что было запрошено"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{what}”. If you’re asked again, you can decide each time."
+msgstr "«{what}». Если вас спросят снова, вы сможете решать каждый раз."
+
+#: services/devices/pages/src/rare.rs
+msgid "Ask Me Again"
+msgstr "Спросить снова"
+
+#: services/devices/pages/src/rare.rs
+msgid "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+msgstr "Все останется как раньше. Если вы не вносили это изменение, возможно, одним из ваших устройств пользуется кто-то другой."
+
+#: services/devices/pages/src/rare.rs
+msgid "Refuse this change?"
+msgstr "Отклонить это изменение?"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change what this group knows"
+msgstr "Не удалось изменить, что видит эта группа"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Save Recovery Kit"
+msgstr "Сохранение комплекта восстановления"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t print the recovery kit"
+msgstr "Не удалось напечатать комплект восстановления"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file isn’t a recovery kit, or was changed. Enter the words instead."
+msgstr "Этот файл не является комплектом восстановления или был изменен. Вместо него введите слова."
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file doesn’t say where your account is. Enter the address of your server."
+msgstr "В этом файле не указано, где находится ваша учетная запись. Введите адрес своего сервера."
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t choose this person"
+msgstr "Не удалось выбрать этого человека"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t change the waiting time"
+msgstr "Не удалось изменить время ожидания"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t save the recovery kit"
+msgstr "Не удалось сохранить комплект восстановления"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Choose a folder on this device."
+msgstr "Выберите папку на этом устройстве."
+
+#: services/devices/pages/src/recovery.rs
+msgid "This code doesn’t say where your account is. Enter the words and the address of your server."
+msgstr "В этом коде не указано, где находится ваша учетная запись. Введите слова и адрес своего сервера."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Play videos and music here"
+msgstr "Воспроизводить здесь видео и музыку"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Send files to this device"
+msgstr "Отправлять файлы на это устройство"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your name"
+msgstr "Ваше имя"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ana Silva"
+msgstr "напр., Анна Смирнова"
+
+#: services/devices/pages/src/sheets.rs
+msgid "People you connect with see this name."
+msgstr "Это имя видят люди, с которыми вы связаны."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Another Device"
+msgstr "Другое устройство"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter a code that it shows"
+msgstr "Введите код, который оно показывает"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Then confirm on a device or by email"
+msgstr "Затем подтвердите на устройстве или по эл. почте"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you’ve lost all of your devices"
+msgstr "Если вы потеряли все свои устройства"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of your account"
+msgstr "Адрес вашей учетной записи"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Turn on one of your other devices. It asks you to confirm."
+msgstr "Включите одно из других своих устройств. Оно попросит подтвердить вход."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm if both show the same numbers:"
+msgstr "Подтверждайте, только если на обоих одинаковые числа:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the other device."
+msgstr "Подтвердите на другом устройстве."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Match"
+msgstr "Числа совпадают"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on Another Device"
+msgstr "Подтверждение на другом устройстве"
+
+#: services/devices/pages/src/sheets.rs
+msgid "I’ve Lost Them…"
+msgstr "Они потеряны…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
+msgstr "Введите код, отправленный на ваш адрес эл. почты. Если у вас еще есть другие устройства, нужно подтвердить это устройство на каждом из них."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code"
+msgstr "Код"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Check Your Email"
+msgstr "Проверьте почту"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can use your account from {time}."
+msgstr "Учетную запись можно использовать с {time}."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recover Account"
+msgstr "Восстановление учетной записи"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email."
+msgstr "Если вы потеряете все свои устройства, с этими данными можно войти на новом и ввести код, который придет по эл. почте."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email address"
+msgstr "Адрес эл. почты"
+
+#: services/devices/pages/src/sheets.rs
+msgid "New password"
+msgstr "Новый пароль"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Repeat the password"
+msgstr "Повторите пароль"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The passwords are different."
+msgstr "Пароли не совпадают."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email and Password"
+msgstr "Эл. почта и пароль"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Password"
+msgstr "Задать пароль"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the page in front of the camera."
+msgstr "Поднесите страницу к камере."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recovering…"
+msgstr "Восстановление…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Words…"
+msgstr "Ввести слова…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open the file that you saved, or enter what is on the page."
+msgstr "Откройте сохраненный файл или введите то, что написано на странице."
+
+#: services/devices/pages/src/sheets.rs
+msgid "24 words"
+msgstr "24 слова"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Server of the account"
+msgstr "Сервер учетной записи"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open File…"
+msgstr "Открыть файл…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Have the child’s device in front of you."
+msgstr "Держите устройство ребенка перед собой."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Name of the child"
+msgstr "Имя ребенка"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ben"
+msgstr "напр., Миша"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Child’s Name"
+msgstr "Имя ребенка"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
+msgstr "Кто-то хочет восстановить учетную запись «{name}». Позвоните этому человеку по известному вам номеру или встретьтесь с ним."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account."
+msgstr "Продолжайте, только если уверены, что это действительно этот человек. Сообщения могут быть от кого-то другого, кто затем сможет использовать учетную запись."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The six digits that they tell you"
+msgstr "Шесть цифр, которые вам сообщат"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Is This “{name}”?"
+msgstr "Это «{name}»?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It’s Them"
+msgstr "Да, это этот человек"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed."
+msgstr "Другой человек открывает настройки, выбирает «Основные», «Помощь и управление», а затем «Получить помощь…» и сообщает вам код. Вы увидите его экран, когда он согласится."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Help Someone"
+msgstr "Помощь другому человеку"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other person to allow it…"
+msgstr "Ожидание разрешения от другого человека…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "Этот код есть у администратора вашей команды. После ввода администраторы смогут изменять настройки, устанавливать приложения и перезагружать это устройство, даже когда рядом никого нет."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Setup Code"
+msgstr "Ввод кода настройки"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "Ваши устройства находят друг друга и в других местах. Сервер видит их сетевые адреса, а также какие из них подключаются, когда и сколько данных отправляют. Он не может читать то, что они отправляют, или добавить устройство, если только его владелец не угадает пароль, который вы задали для своей учетной записи."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the server"
+msgstr "Адрес сервера"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The name and photo of the contact are shown for this person. It doesn’t change what they can do."
+msgstr "Для этого человека показываются имя и фото контакта. На разрешения это не влияет."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Contact"
+msgstr "Контакт"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose"
+msgstr "Выбрать"
+
+#: services/devices/pages/src/sheets.rs
+msgid "No contacts found"
+msgstr "Контакты не найдены"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose Contact"
+msgstr "Выбор контакта"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else."
+msgstr "Владелец сервера может попытаться угадать пароль. Выберите длинный пароль, который вы больше нигде не используете."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your other devices are told, and can refuse this until then."
+msgstr "Другие ваши устройства получат уведомление и до этого смогут отклонить запрос."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The page or file that you’ve kept"
+msgstr "Страница или файл, которые вы сохранили"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Trusted Person"
+msgstr "Доверенный человек"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They confirm that it’s you"
+msgstr "Он подтверждает, что это вы"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you."
+msgstr "Позвоните человеку, которому доверяете, или встретьтесь с ним и назовите эти цифры, но не отправляйте их в сообщении. Он откроет настройки, выберет «Люди и группы», а затем вас."
+
+#: services/devices/pages/src/sheets.rs
+msgid "You may have to wait after that. Your other devices are told, and can refuse it."
+msgstr "После этого, возможно, придется подождать. Другие ваши устройства получат уведомление и смогут отклонить запрос."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The person you trust finds both addresses in Settings: they choose People and Groups, and then you."
+msgstr "Человек, которому вы доверяете, найдет оба адреса в настройках: нужно выбрать «Люди и группы», а затем вас."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the person you trust"
+msgstr "Адрес человека, которому вы доверяете"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for one of their devices to answer…"
+msgstr "Ожидание ответа от одного из устройств этого человека…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "Если вы потеряете все свои устройства, этот человек сможет подтвердить, что это вы. Он не видит ваши файлы и не может использовать вашу учетную запись."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust."
+msgstr "Двое таких людей вместе или один из них и владелец вашего сервера могут восстановить вашу учетную запись, а значит, и использовать ее без вас. Выбирайте тех, кому доверяете."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person to choose them here."
+msgstr "Чтобы выбрать человека здесь, сначала добавьте его."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Adult in “{family}”"
+msgstr "Взрослый в «{family}»"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose a Trusted Person"
+msgstr "Выбор доверенного человека"
+
+#: services/devices/pages/src/sheets.rs
+msgid "A child without an account"
+msgstr "Ребенок без учетной записи"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Can help me recover my account"
+msgstr "Может помочь мне восстановить учетную запись"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two trusted people together, or one and whoever runs your server, can recover your account."
+msgstr "Двое доверенных людей вместе или один из них и владелец вашего сервера могут восстановить вашу учетную запись."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Member"
+msgstr "Добавление участника"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "Сообщайте этот код только тому, кого знаете. Сотрудники банков, магазинов и компаний-разработчиков не звонят, чтобы его узнать."
+
+#: services/devices/pages/src/sheets.rs
+msgid "They go to Settings > General > Help and Management, and choose Help Someone."
+msgstr "Этот человек открывает Настройки > Основные > Помощь и управление и выбирает «Помочь человеку…»."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Creating a code…"
+msgstr "Создание кода…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Or ask"
+msgstr "Или обратитесь к"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Get Help"
+msgstr "Получение помощи"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device."
+msgstr "На устройстве откройте Настройки > Основные > Помощь и управление и выберите «Ввести код настройки…». После этого администраторы вашей команды смогут управлять устройством. Код действует неделю и только для одного устройства."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Setup Code"
+msgstr "Код настройки"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "Тот, кого вы выберете, сможет изменять настройки, устанавливать приложения и перезагружать это устройство, даже когда рядом никого нет. Вы видите, что было сделано, и можете прекратить это в любой момент."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person or another device first."
+msgstr "Сначала добавьте человека или другое устройство."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Allow Management"
+msgstr "Разрешение на управление"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again."
+msgstr "Это устройство получит общие папки и резервные копии старого и его разрешения. Старое устройство будет убрано. Некоторые вопросы будут заданы снова."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Which one does this device replace?"
+msgstr "Какое устройство заменяет это?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Replace a Device"
+msgstr "Замена устройства"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lost Device"
+msgstr "Потерянное устройство"
+
+#. The title of a window about a device that someone has lost
+#: services/devices/pages/src/sheets.rs
+msgid "Lost “{device}”"
+msgstr "«{device}» потеряно"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Message on its lock screen"
+msgstr "Сообщение на экране блокировки"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Phone number or message"
+msgstr "Номер телефона или сообщение"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It isn’t online, and is locked as soon as it is."
+msgstr "Оно не в сети и будет заблокировано, как только появится."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Remove from Account…"
+msgstr "Убрать из учетной записи…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lock"
+msgstr "Заблокировать"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts."
+msgstr "Любой, у кого есть пропуск, может делать это, не представляясь. Такие люди не попадают в ваши контакты."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until"
+msgstr "Действует до"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of today"
+msgstr "Конец сегодняшнего дня"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of tomorrow"
+msgstr "Конец завтрашнего дня"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Guest Pass"
+msgstr "Гостевой пропуск"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "Гость открывает «Устройства», выбирает «Добавить устройство…» и сканирует этот код или вводит его как текст. Кодом может воспользоваться любой, у кого он есть."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until {time}"
+msgstr "Действует до {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Copy as Text"
+msgstr "Скопировать как текст"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for an answer…"
+msgstr "Ожидание ответа…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use files, apps and the terminal"
+msgstr "Использовать файлы, приложения и терминал"
+
+#: services/devices/pages/src/sheets.rs
+msgid "See this screen"
+msgstr "Видеть этот экран"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Control this device"
+msgstr "Управлять этим устройством"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, “{device}” can:"
+msgstr "Без запроса «{device}» может:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, the other device can:"
+msgstr "Без запроса другое устройство может:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can change this later in Settings."
+msgstr "Это можно изменить позже в настройках."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
+msgstr "На устройстве ребенка откройте настройки, выберите «Настройка учетной записи» и «Настроить для ребенка…». Затем введите этот код."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your own device, add a child in Settings > Family. Then enter the code that you get."
+msgstr "На своем устройстве добавьте ребенка в разделе Настройки > Семья. Затем введите полученный код."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+msgstr "Другой человек выбирает «Добавить человека…» и «Ввести код…» в разделе Настройки > Люди и группы."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code or the address of the other person."
+msgstr "Введите код или адрес другого человека."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "На другом устройстве откройте настройки и выберите «Настройка учетной записи», «Войти…» и «Другое устройство». Никогда не сообщайте этот код посторонним."
+
+#: services/devices/pages/src/sheets.rs
+msgid "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
+msgstr "На устройстве с вашей учетной записью выберите «Добавить устройство…» в разделе Настройки > Учетная запись. Затем введите код, который оно покажет."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Both devices have to be in the same network."
+msgstr "Оба устройства должны быть в одной сети."
+
+#: services/devices/pages/src/sheets.rs
+msgid "With different providers, both devices have to be in the same network."
+msgstr "Если поставщики разные, оба устройства должны быть в одной сети."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Compare Numbers"
+msgstr "Сравнение чисел"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up a Child’s Device"
+msgstr "Настройка устройства ребенка"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person"
+msgstr "Добавить человека"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Device"
+msgstr "Добавить устройство"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter your name on the other device."
+msgstr "Введите свое имя на другом устройстве."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Answer the question that this device shows in another window."
+msgstr "Ответьте на вопрос, который это устройство показывает в другом окне."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Their code or address"
+msgstr "Код или адрес этого человека"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code from the other device"
+msgstr "Код с другого устройства"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Looking for the other device… Both have to be on, and in the same network."
+msgstr "Поиск другого устройства… Оба должны быть включены и находиться в одной сети."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Show a Code Instead"
+msgstr "Показать код"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Code…"
+msgstr "Ввести код…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan Code…"
+msgstr "Сканировать код…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the code of the other device in front of the camera."
+msgstr "Поднесите код другого устройства к камере."
+
+#: services/devices/pages/src/sheets.rs
+msgid "QR code"
+msgstr "QR-код"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan this code there, or copy it as text."
+msgstr "Отсканируйте этот код на другом устройстве или скопируйте его как текст."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Nearby devices"
+msgstr "Устройства поблизости"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An adult has to confirm this on their device."
+msgstr "Взрослый должен подтвердить это на своем устройстве."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the child’s device."
+msgstr "Подтвердите на устройстве ребенка."
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” has to confirm this, too."
+msgstr "Требуется подтверждение и от «{name}»."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up this device for a child?"
+msgstr "Настроить это устройство для ребенка?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+msgstr "«{name}» и другие взрослые в семье решают, с кем может общаться ребенок. Ребенок видит все это."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up"
+msgstr "Настроить"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add this device to “{name}”?"
+msgstr "Добавить это устройство к «{name}»?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
+msgstr "Продолжайте, только если это вы. После этого другие ваши устройства смогут использовать его буфер обмена и отправлять ему файлы."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one."
+msgstr "Это устройство сможет делать на другом то, что разрешает пропуск, до конца его действия. Другое устройство увидит имя этого."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use this guest pass?"
+msgstr "Использовать этот гостевой пропуск?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use Pass"
+msgstr "Использовать пропуск"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass has ended. Ask for a new one."
+msgstr "Срок действия этого гостевого пропуска истек. Попросите новый."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Too many devices have used this guest pass. Ask for a new one."
+msgstr "Этот гостевой пропуск использовало слишком много устройств. Попросите новый."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass can’t be used any more. Ask for a new one."
+msgstr "Этот гостевой пропуск больше нельзя использовать. Попросите новый."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This took too long. Try again."
+msgstr "Прошло слишком много времени. Повторите попытку."
+
+#: services/devices/pages/src/sheets.rs
+msgid "This code was used already."
+msgstr "Этот код уже использован."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The code was entered incorrectly too many times. This is a new one."
+msgstr "Код слишком много раз введен неверно. Это новый код."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to the other account?"
+msgstr "Перенести это устройство в другую учетную запись?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to {name}’s account?"
+msgstr "Перенести это устройство в учетную запись «{name}»?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead."
+msgstr "Продолжайте, только если другое устройство тоже ваше. Для чужого устройства выберите «Добавить человека»."
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "Ваши люди, группы и общие папки с этого устройства перейдут вместе с ним. Если нынешнюю учетную запись не использует ни одно другое устройство, она перестанет существовать."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Move"
+msgstr "Не переносить"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move"
+msgstr "Перенести"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
+msgstr "«{name}» видит те же числа? Спросите лично или по телефону, а не в сообщении."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Do both devices show these numbers?"
+msgstr "Оба устройства показывают эти числа?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Don’t Match"
+msgstr "Числа не совпадают"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can install apps and updates, and restart it. The child sees this."
+msgstr "Они смогут устанавливать приложения и обновления и перезагружать устройство. Ребенок это видит."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Let adults manage this device"
+msgstr "Разрешить взрослым управлять этим устройством"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for a child?"
+msgstr "Настроить «{name}» для ребенка?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for “{child}”?"
+msgstr "Настроить «{name}» для «{child}»?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules."
+msgstr "Ребенок получит собственную учетную запись и будет видеть, что решают взрослые. Тот, кто может переустановить систему на устройстве, способен обойти эти правила."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Set Up"
+msgstr "Не настраивать"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Connect with “{name}”?"
+msgstr "Связаться с «{name}»?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "Этот человек сможет видеть, когда вы в сети, писать вам и предлагать вам файлы. Обо всем остальном сначала спросят, или это не разрешено."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Connect"
+msgstr "Не связываться"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add “{name}” to your devices?"
+msgstr "Добавить «{name}» к вашим устройствам?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only add a device that is yours, and in front of you."
+msgstr "Добавляйте только свое устройство, которое находится перед вами."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Add"
+msgstr "Не добавлять"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device."
+msgstr "Подтверждайте, только если это устройство добавлено вами. После этого оно получит с этого устройства ваши сообщения, буфер обмена и общие настройки."
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm “{name}”?"
+msgstr "Подтвердить «{name}»?"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: services/devices/pages/src/state.rs
+msgid "Nobody has approved this in time. Sign in again."
+msgstr "Никто не одобрил вход вовремя. Войдите снова."
+
+#: services/devices/pages/src/steps.rs
+msgid "Enter an address such as devices.example.org."
+msgstr "Введите адрес, например devices.example.org."
+
+#: services/devices/pages/src/steps.rs
+msgid "Open Recovery Kit"
+msgstr "Открытие комплекта восстановления"
+
+#: services/devices/pages/src/steps.rs
+msgid "Remove “{device}” from your account?"
+msgstr "Убрать «{device}» из вашей учетной записи?"
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "Оно больше не сможет подключаться к вашим устройствам и потеряет все, что синхронизировано. После этого вы не сможете подать на нем сигнал или заблокировать его."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Status"
+msgstr "Показать статус"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Logs"
+msgstr "Показать журналы"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Logs"
+msgstr "Журналы"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Updates"
+msgstr "Установить обновления"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "Приложения могут закрыться, а устройство, возможно, потребуется перезагрузить."
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Pages…"
+msgstr "Установить Pages…"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Pages"
+msgstr "Установить Pages"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Lock Screen"
+msgstr "Заблокировать экран"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Restart"
+msgstr "Перезапустить"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Whoever uses the device can lose what isn’t saved."
+msgstr "Тот, кто пользуется устройством, может потерять несохраненные данные."
+
+#: services/devices/pages/src/words.rs
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#: services/devices/pages/src/words.rs
+msgid "Desktop computer"
+msgstr "Настольный компьютер"
+
+#: services/devices/pages/src/words.rs
+msgid "Tablet"
+msgstr "Планшет"
+
+#: services/devices/pages/src/words.rs
+msgid "TV"
+msgstr "Телевизор"
+
+#: services/devices/pages/src/words.rs
+msgid "a long time ago"
+msgstr "давно"
+
+#. When something was, such as after “Last seen”
+#: services/devices/pages/src/words.rs
+msgid "on {date}"
+msgstr "{date}"
+
+#: services/devices/pages/src/words.rs
+msgid "As a guest"
+msgstr "Как гость"
+
+#: services/devices/pages/src/words.rs
+msgid "Online"
+msgstr "В сети"
+
+#: services/devices/pages/src/words.rs
+msgid "Asleep"
+msgstr "В режиме сна"
+
+#. “Last seen 5 minutes ago” or “Last seen on 3 May 2026”
+#: services/devices/pages/src/words.rs
+msgid "Last seen {time}"
+msgstr "Последняя активность: {time}"
+
+#: services/devices/pages/src/words.rs
+msgid "Offline"
+msgstr "Не в сети"
+
+#: services/devices/pages/src/words.rs
+msgid "Local network only"
+msgstr "Только локальная сеть"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect without a valid invitation"
+msgstr "Без действительного приглашения подключиться нельзя"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect"
+msgstr "Не удалось подключиться"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with email and password"
+msgstr "«{device}» добавлено с помощью эл. почты и пароля"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with the help of a trusted person"
+msgstr "«{device}» добавлено с помощью доверенного человека"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with a recovery kit"
+msgstr "«{device}» добавлено с помощью комплекта восстановления"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added without your other devices"
+msgstr "«{device}» добавлено без участия других ваших устройств"
+
+#: services/devices/pages/src/words.rs
+msgid "Something went wrong. Try again."
+msgstr "Что-то пошло не так. Повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device didn’t allow this."
+msgstr "Другое устройство не разрешило это."
+
+#: services/devices/pages/src/words.rs
+msgid "The service for this isn’t running."
+msgstr "Нужная служба не запущена."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Другое устройство заблокировано. Разблокируйте его и повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Другое устройство занято. Повторите попытку чуть позже."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device can’t be reached. Make sure that it is on and connected to a network."
+msgstr "Другое устройство недоступно. Убедитесь, что оно включено и подключено к сети."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is asleep."
+msgstr "Другое устройство в режиме сна."
+
+#: services/devices/pages/src/words.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Срок действия кода истек. Создайте новый на другом устройстве."
+
+#: services/devices/pages/src/words.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Этот код уже использован. Создайте новый на другом устройстве."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Неверный код. Проверьте его и повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Код слишком много раз введен неверно. Создайте новый на другом устройстве."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Этот код предназначен для другого. Коды для своих устройств и для людей различаются."
+
+#: services/devices/pages/src/words.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Числа не совпали, поэтому ничего не подключено. Возможно, в этой сети кто-то вмешивается."
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "Отменено на другом устройстве."
+
+#: services/devices/pages/src/words.rs
+msgid "The connection was lost. Try again."
+msgstr "Соединение потеряно. Повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "This device was reported as lost."
+msgstr "Это устройство отмечено как потерянное."
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody answered. Try again."
+msgstr "Никто не ответил. Повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re already connected with this device."
+msgstr "Вы уже связаны с этим устройством."
+
+#: services/devices/pages/src/words.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Это код этого же устройства. Введите его на другом."
+
+#: services/devices/pages/src/words.rs
+msgid "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
+msgstr "На обоих устройствах уже есть учетная запись. Откройте «Устройства» на одном из них, выберите «Убрать это устройство…» и повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "Neither device has an account yet. Try again, and enter your name on one of them."
+msgstr "Ни на одном из устройств еще нет учетной записи. Повторите попытку и введите свое имя на одном из них."
+
+#: services/devices/pages/src/words.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Без сервера короткие коды работают только в одной сети. Используйте QR-код или его текст."
+
+#: services/devices/pages/src/words.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Это устройство еще не готово. Повторите попытку чуть позже."
+
+#: services/devices/pages/src/words.rs
+msgid "This is no longer available."
+msgstr "Это больше недоступно."
+
+#: services/devices/pages/src/words.rs
+msgid "This is too large to be sent."
+msgstr "Слишком большой объем для отправки."
+
+#: services/devices/pages/src/words.rs
+msgid "The server has no more room for this."
+msgstr "На сервере больше нет места."
+
+#: services/devices/pages/src/words.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Это имя нельзя использовать. Выберите другое."
+
+#: services/devices/pages/src/words.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Это имя уже занято. Выберите другое."
+
+#: services/devices/pages/src/words.rs
+msgid "This server requires an invitation. Ask the person who runs it for one."
+msgstr "Этому серверу нужно приглашение. Попросите его у владельца сервера."
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Такого адреса нет. Проверьте его и повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Теперь этот адрес ведет к другому человеку. Уточните у этого человека, верно ли это."
+
+#: services/devices/pages/src/words.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Этот человек не выбирал вас доверенным."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device hasn’t confirmed this one. Confirm it there, then try again."
+msgstr "Другое устройство не подтвердило это. Подтвердите его там и повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "Set a passphrase for remote access first."
+msgstr "Сначала задайте парольную фразу для удалённого доступа."
+
+#: services/devices/pages/src/words.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Человек за тем устройством не является его администратором."
+
+#: services/devices/pages/src/words.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Это устройство не разрешает вам управлять им."
+
+#: services/devices/pages/src/words.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Правила вашей семьи или группы этого не разрешают."
+
+#: services/devices/pages/src/words.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Сначала это должен разрешить взрослый. Запрос отправлен."
+
+#: services/devices/pages/src/words.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Этот пароль слишком легко угадать. Выберите более длинный."
+
+#: services/devices/pages/src/words.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Неверный адрес или пароль. Проверьте их и повторите попытку."
+
+#: services/devices/pages/src/words.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "На этом сервере нельзя входить с паролем."
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Вы единственный организатор. Сначала назначьте организатором кого-то другого."
+
+#: services/devices/pages/src/words.rs
+msgid "One of your devices has refused this."
+msgstr "Одно из ваших устройств отклонило запрос."
+
+#: services/devices/pages/src/words.rs
+msgid "No app can open this."
+msgstr "Нет приложения, которое может это открыть."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device isn’t responding."
+msgstr "Другое устройство не отвечает."
+
+#: services/devices/pages/src/words.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "На другом устройстве другая версия BYO/OS. Обновите оба устройства и повторите попытку."

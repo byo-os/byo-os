@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "固定していない項目を削除"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "履歴を消去…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "標準テキストとしてコピー"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "すべての項目"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "クリップボード履歴はオフです。「設定」でオンにできます。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "一時停止中です。新しい項目は追加されません。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "クリップボード履歴を利用できません"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboardが動作していません。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "選択項目なし"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "コピーした項目がここに表示されます。ペーストするには、どのアプリでも{keys}を押します。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "項目なし"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "クリップボード履歴を消去しますか？"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "固定した項目も含め、すべての項目が削除されます。この操作は取り消せません。"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "履歴を消去"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "クリップボード履歴を保存"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "オフにすると、固定した項目も含めて履歴が削除されます"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "選択した項目をすぐにペースト"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "オフの場合、選択した項目はコピーだけされます"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "キーボードショートカット"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "例：Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "上限"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "最大数"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "固定した項目は数に含まれません"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "保存期間"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1日"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7日"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30日"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1年"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "無期限"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "最大合計サイズ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "項目の最大サイズ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "画像を含める"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "履歴をディスクに保存"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "ファイルは暗号化されません。オフの場合、ログアウトすると履歴が削除されます。"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "除外するアプリ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "アプリIDをスペースで区切って入力します。パスワードマネージャーは常に除外されます。"

@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "サービス「{name}」を再起動しました。"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "サービス「{name}」は動作していません。"
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "デスクトップの一部が予期せず終了しました"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "報告…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "「{name}」が予期せず終了しました"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "もう一度開く"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "「{name}」を開けませんでした"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "詳細を表示"

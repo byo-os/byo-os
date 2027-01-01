@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "ゲストパスを開く"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "このデバイスを「設定」で追加"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "テキストをコピー"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3秒"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10秒"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "最後の画像を開く"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "カメラ"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "写真を撮る"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "写真"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "ビデオ"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "次のカメラ"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "プレビューを左右反転"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "グリッドを表示"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "タイマー"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "カメラ"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "フラッシュ"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "タイマー"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "エフェクト"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "保存中…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "起動中…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "カメラを利用できません"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OSはまだこのデバイスのカメラに対応していません。"
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "写真やビデオを撮影するには、カメラを接続してください。"
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "カメラが見つかりません"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "録音"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "タイマーをキャンセル"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "録音を停止"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "ビデオを録画"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "録画を開始できませんでした：{error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "リンクを開けませんでした：{error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "「設定」を開けませんでした：{error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "ファイルを開けませんでした：{error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "「ファイル」を開けませんでした：{error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "写真を保存できませんでした。{error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "中断されたビデオを復旧しました。"
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "「{folder}」に書き込めません：{error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "デフォルトのマイク"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "保存先"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "解像度"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "マイク"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "プレビューを左右反転"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "背面カメラは左右反転されません。"
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "プレビューどおりに保存"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "写真とビデオも左右反転されます。"
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "グリッドを表示"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "ビデオを保存できませんでした：{error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "録画が途中で終了しました。{error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "音声は録音されていません。{why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "ビデオを音声なしで録画しています。{error}"

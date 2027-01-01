@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "コンピューターを追加…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "コマンドを実行…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "コンピューターを取り除く…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "コンピューター"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "アプリを更新"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "ヘルパーをインストール…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "リンクされたデバイスをターミナルで使用"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "リモートアプリ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "コンピューターを追加"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "コマンドを実行"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "応答なし"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "再接続中…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "接続が切れました"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "接続できません"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "リモートアプリサービスが動作していません"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "コンピューターなし"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "コンピューターを追加すると、そのアプリとファイルをSSH経由で使えます。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "アプリなし"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "BYO/OSに対応するアプリのみが表示されます。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "リンクされたデバイス"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}、{number} ms"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "再接続"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "ヘルパーをインストール中…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "このコンピューターにヘルパーがインストールされていません"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "このコンピューターのヘルパーのバージョンが異なります"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "アップデート…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "そのコンピューターのアプリを一覧表示し、接続が切れている間もアプリを実行したままにします。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "ヘルパー"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "開いているアプリ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "開いています…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "接続が切れました。アプリは相手のコンピューターで実行中です。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "実行されていません"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "もう一度開く"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "ほかの{count}個のアプリはBYO/OSに対応していません。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "アプリ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "ランチャーから取り除く"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "ランチャーに追加"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "任意"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "ポート"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "ほかの人のデバイス"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "ヘルパーをインストール中"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "このコンピューターに接続されていません。"
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "もうありません。"
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "この項目を開けるアプリがありません。"
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "リモートアプリサービスが応答していません。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "ランチャーを変更できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "「{name}」にヘルパーをインストールできません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "このコンピューターを取り除けません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "コマンドを実行できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "SSHの構成を変更できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "接続を解除できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "リストを更新できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "ファイルを表示できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "「{name}」でコマンドを実行"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "コマンドはBYO/OSに対応するアプリである必要があります。接続が切れると終了します。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "実行"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "「{name}」を取り除きますか？"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "そのアプリも、このコンピューターのランチャーとDockから取り除かれます。相手のコンピューターでは何も変更されません。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "「{name}」にヘルパーをインストールしますか？"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helperがそのコンピューターの~/.local/binにコピーされます。ヘルパーはそのコンピューターのアプリを一覧表示し、接続が切れている間もアプリを実行したままにします。そのシステム用のヘルパーがまだない場合は、先にビルドします。"
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "~/.ssh/configに1行が追加され、「ssh laptop」のようなコマンドをどのターミナルでも使えるようになります。デバイスは、ここで一度接続すると含まれるようになります。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "リンクされたデバイスをターミナルで使用しますか？"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "停止できません"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "アプリを開けません"

@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "スマイリーと感情"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "人と身体"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "動物と自然"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "食べ物と飲み物"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "旅行と場所"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "活動"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "物"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "記号と標識"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "旗"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "矢印"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "数学"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "通貨"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "句読点"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "文字様記号"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "図形"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "星と装飾"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "技術用"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "罫線とブロック"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "ゲーム"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "点字"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "音声記号"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "結合用アクセント"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "スペースと不可視文字"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "最近使用"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "よく使われる記号"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "制御文字"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "私用領域"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "サロゲート（UTF-16）"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "非文字"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "未割り当て"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "大文字"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "小文字"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "タイトルケース文字"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "修飾文字"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "文字"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "幅なし結合記号"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "幅あり結合記号"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "囲み記号"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "数字"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "文字数字"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "その他の数字"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "接続句読点"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "ダッシュ"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "開き括弧"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "閉じ括弧"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "開始引用符"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "終了引用符"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "数学記号"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "修飾記号"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "記号"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "スペース"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "行区切り"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "段落区切り"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "書式文字"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "絵文字：{group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "文字"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "文字パレットで開く"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "イエロー"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "やや明るい"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "やや暗い"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "お気に入りがここに表示されます"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "使用した文字がここに表示されます"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "お気に入りから取り除く"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "お気に入りに追加"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "肌の色"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "ブロックで表示"

@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "コードポイントをコピー"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "HTML用にコピー"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "名前をコピー"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "お気に入り"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "ブロックで表示"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "コードポイント"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "ブロック"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "文字体系"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "カテゴリ"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "絵文字のバージョン"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "エスケープシーケンス"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "文字パレット"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "情報"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "絵文字"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "記号"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "文字体系"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "ブロック"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count}文字"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "カテゴリ"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "お気に入りから取り除く"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "お気に入りに追加"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "名前、コード、または文字"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "文字を選択すると詳細が表示されます"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "別名"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "キーワード"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "関連"

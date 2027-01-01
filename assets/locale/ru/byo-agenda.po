@@ -1,0 +1,284 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Новое событие"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Новый календарь"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Удалить событие"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "День"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Неделя"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Месяц"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Синий"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Бирюзовый"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Зеленый"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Золотой"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Оранжевый"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Красный"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Розовый"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Фиолетовый"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Календарь"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Навигация"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "Вид"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Календари"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Событие"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "Только это"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "Будущие"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Место"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Весь день"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Начало"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Конец"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "Повтор"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "До"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Дата или «{example}»"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Напоминание"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "В день события"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "За 1 день"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "За 1 неделю"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "В момент события"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "За 5 минут"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "За 10 минут"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "За 30 минут"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "За 1 час"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Ссылка"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "Заметки"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Нет событий"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Еще {count}"
+msgstr[1] "Еще {count}"
+msgstr[2] "Еще {count}"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "Служба календаря не запущена, или «Календарю» не разрешено ее использовать."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "У вас нет разрешения изменять этот календарь."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Не удалось завершить действие"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Понедельник"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Суббота"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Воскресенье"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 минут"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 минут"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 минут"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 час"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1,5 часа"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 часа"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Вид по умолчанию"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Первый день недели"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Новые события"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Длительность"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Кроме событий на весь день"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Каждый день"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "По будням"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Каждую неделю"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Каждые 2 недели"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Каждый месяц"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Каждый год"

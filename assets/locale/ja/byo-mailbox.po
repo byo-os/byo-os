@@ -1,0 +1,770 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "下書きを開けませんでした"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "このメッセージはすでに送信されています"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "「送信済み」フォルダーへの追加を再試行しています。"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "下書きを保存できませんでした"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "メールサービスが動作していません。変更内容は、利用できるようになると保存されます。"
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "変更内容を保存できませんでした。{error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "宛先を1件以上入力してください。"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "送信中…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "「{subject}」を送信中…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "メール"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "送信を取り消す"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "メッセージを送信できませんでした"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "添付"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "新規メッセージ"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "新着メールを受信"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "添付ファイルを保存…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "アカウントを追加…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "アカウント"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "フォルダーを空にする"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "サーバーで検索"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "メッセージ"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "下書きを編集"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "返信"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "全員に返信"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "既読"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "フラグ付き"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "要約"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "アーカイブ"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "迷惑メール"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "迷惑メールでない"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "移動先"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "スレッドにまとめる"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "未読のみ"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "画像を読み込む"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "標準テキストとして表示"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "すべての宛先を表示"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "メッセージを再読み込み"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "転送"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "フラグを付ける"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "返信と転送"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "アーカイブと削除"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "全受信"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "受信"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "下書き"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "送信待ち"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "オフライン"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "サインインが必要"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "パスワード…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "安全ではありません"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "確認…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "ロック中"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "ロックを解除"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "サーバーでの検索結果"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "検索結果"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "すべてを表示"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "メールサービスが動作していないか、「メール」に使用が許可されていません。"
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "アカウントなし"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "未読メッセージなし"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "メッセージなし"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "宛先なし"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "宛先：{people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "未読"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "件名なし"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "送信待ち"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "メッセージが選択されていません"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count}件のメッセージ"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "未読にする"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "既読にする"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "このメッセージを送信できませんでした。{error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "送信待ちです。{error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "キャンセルして編集"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Cc：{people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "簡易表示"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "差出人の名前がメールアドレスのように見えますが、このメッセージは{address}から送信されました。"
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "アドレス{address}には、ほかの文字と紛らわしい文字が含まれています。見かけどおりの差出人ではない可能性があります。"
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "返信先のドメインが差出人のドメインと異なります。"
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "このメッセージは暗号化されているため、表示できません。"
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "リモート画像{count}件が読み込まれていません。読み込むと、このメッセージを読んだことが差出人に伝わることがあります。"
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "すべて保存…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}、プログラムとして実行可能"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "メールがこのコンピューターとサーバーから削除されます。この操作は取り消せません。"
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "このリンクを開きますか？"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "このアドレスには特殊な文字が含まれています。知っているウェブサイトになりすましている可能性があります。"
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "このウェブサイトは暗号化されていません。入力した内容をネットワーク上のほかの人に読み取られる可能性があります。"
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "下書きを保存"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "ファイルを添付…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "下書きを削除"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "リッチテキスト"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "太字"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "下線"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "箇条書き"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "番号付きリスト"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "引用"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "リンクを追加…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "リンクを取り除く"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "CcとBccを表示"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "ファイルを添付"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "リンクを追加"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "テキストスタイル"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "挿入"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "宛先"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Cc"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "件名"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Cc、Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "差出人"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "添付中…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "リンクのアドレス"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count}件のメッセージを削除しました"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count}件のメッセージをアーカイブしました"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count}件のメッセージを移動しました"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count}件のメッセージを「迷惑メール」に移動しました"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count}件のメッセージを「受信」に移動しました"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "メッセージはまだここにありません"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "このデバイスの「メール」がまだ受信していないか、アカウントが設定されていません。"
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "サーバーで検索できませんでした"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "この項目を開けるアプリがないか、「メール」にほかのアプリを開くことが許可されていません。"
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "この項目を開けませんでした"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "長すぎます。"
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "作文ツールは「設定」でオフになっています。"
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "作文ツールのサービスが動作していないか、「メール」に使用が許可されていません。"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "メッセージを要約できませんでした"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "添付ファイルを開けませんでした"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "添付ファイルを保存できませんでした"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "ファイルを添付できませんでした"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "{count, plural, =1 {このメッセージを削除しますか？} other {これら#件のメッセージを削除しますか？}}"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "このリンクは開けません"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "リンク先はウェブサイトではありません。"
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "ファイルとリンクを開くサービスが動作していません。"
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "ここに保存"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "サーバーに接続できません"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "このフォルダーのメッセージ{count}件をすべて削除しますか？"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "1分ごと"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "5分ごと"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "15分ごと"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30分ごと"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "1時間ごと"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5秒"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10秒"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30秒"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "リクエスト"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "新着メールを確認"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "新着メールを通知しないサーバーで使われます"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "新着メールの通知"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "読み取り中"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "スレッドにまとめる"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "リモート画像を読み込む"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "メッセージを読んだことが差出人に伝わることがあります"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "作成"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "送信取り消しの猶予時間"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "アカウント"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "変更なし"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "暗号化"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "アカウントを追加"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "サーバーを確認してください"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "サーバーの身元を検証できません"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "このアカウントを取り除きますか？"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "{address}のパスワードを入力してください。「パスワード」に保存されます。"
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "取り除き中…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "それでも信頼"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "アドレスの「@」より後の部分を使ってサーバーを検索します。パスワードが送信される前に、サーバーを確認できます。"
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "受信者に表示されます"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "メールアドレス"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "このプロバイダーの既知のサーバーです。"
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "プロバイダーが示しているサーバーです。"
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "ドメインが示しているサーバーです。"
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "このアドレスのサーバーの情報は見つかりませんでした。以下は推測なので、よく確認してください。"
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "入力するサーバーをプロバイダーに問い合わせてください。"
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source}パスワードはこれらのサーバーに送信されます。"
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "{website}を開く"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "受信メール"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "送信メール"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "ユーザー名"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "暗号化しないと、ネットワーク上の誰でもメールとパスワードを読み取れます。これは、このコンピューター上のサーバーでだけ許可されます。"
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "{server}の証明書は、このコンピューターで信頼されていません。誰かが接続を傍受し、パスワードを入手する可能性があります。自分のサーバーで、次の指紋（SHA-256）が一致する場合だけ続けてください："
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "以前は別の証明書を信頼していました。証明書が交換されたことを知っている場合を除き、続けないでください。"
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "署名"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "アカウント名"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "{address}のメールが、まだサーバーに反映されていない変更も含めて、このコンピューターから削除されます。サーバーのメールは残ります。"
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "保存したパスワードも削除"

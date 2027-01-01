@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "«{device}» не разрешает это."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "Другое устройство не разрешает это."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "На «{device}» не подтверждено это устройство. Подтвердите его в настройках на «{device}» и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "На другом устройстве не подтверждено это устройство. Подтвердите его в настройках на другом устройстве и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "На «{device}» никто не ответил."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "На другом устройстве никто не ответил."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "«{device}» не поддерживает это."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "Другое устройство не поддерживает это."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "Устройство «{device}» заблокировано."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "Другое устройство заблокировано."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "Устройство «{device}» занято."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "Другое устройство занято."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "Устройство «{device}» не в сети."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "Другое устройство не в сети."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "Устройство «{device}» в режиме сна."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "Другое устройство в режиме сна."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "Соединение с «{device}» потеряно."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "Соединение с другим устройством потеряно."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "Устройство «{device}» отмечено как потерянное, поэтому на него ничего не отправляется."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "Другое устройство отмечено как потерянное, поэтому на него ничего не отправляется."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "Этому приложению не разрешено использовать другие устройства."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "Подключенные устройства на этом компьютере не настроены."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "Не удалось подключиться к «{device}»: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "Не удалось подключиться к другому устройству: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "На «{device}» никто не ответил. Повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "На другом устройстве никто не ответил. Повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "Устройство «{device}» заблокировано. Разблокируйте его и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Другое устройство заблокировано. Разблокируйте его и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "Устройство «{device}» занято. Повторите попытку через некоторое время."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Другое устройство занято. Повторите попытку чуть позже."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "Устройство «{device}» не в сети. Убедитесь, что оно включено и подключено к сети."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "Другое устройство не в сети. Убедитесь, что оно включено и подключено к сети."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "Соединение с «{device}» потеряно. Повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "Соединение с другим устройством потеряно. Повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "Нужная служба не запущена."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Это устройство еще не готово. Повторите попытку чуть позже."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "Это больше недоступно."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Правила вашей семьи или группы этого не разрешают."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Срок действия кода истек. Создайте новый на другом устройстве."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Этот код уже использован. Создайте новый на другом устройстве."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Неверный код. Проверьте его и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Код слишком много раз введен неверно. Создайте новый на другом устройстве."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Этот код предназначен для другого. Коды для своих устройств и для людей различаются."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Числа не совпали, поэтому ничего не подключено. Возможно, в этой сети кто-то вмешивается."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "Отменено на другом устройстве."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "Вы уже связаны с этим устройством."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Это код этого же устройства. Введите его на другом."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "Оба устройства уже настроены. Выберите на одном из них «Убрать это устройство…» и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "Ни одно из устройств еще не настроено. Выберите на одном из них «Настроить это устройство…» и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Без сервера короткие коды работают только в одной сети. Используйте QR-код или его текст."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "Слишком большой объем для отправки."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "На сервере больше нет места."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Это имя нельзя использовать. Выберите другое."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Это имя уже занято. Выберите другое."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "Для этого сервера нужно приглашение. Обратитесь к его владельцу."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Такого адреса нет. Проверьте его и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Теперь этот адрес ведет к другому человеку. Уточните у этого человека, верно ли это."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Этот человек не выбирал вас доверенным."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "Сначала выберите парольную фразу для удалённого доступа."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Человек за тем устройством не является его администратором."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Это устройство не разрешает вам управлять им."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Сначала это должен разрешить взрослый. Запрос отправлен."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Этот пароль слишком легко угадать. Выберите более длинный."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Неверный адрес или пароль. Проверьте их и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "На этом сервере нельзя входить с паролем."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Вы единственный организатор. Сначала назначьте организатором кого-то другого."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "Одно из ваших устройств отклонило запрос."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "Нет приложения, которое может это открыть."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "На другом устройстве другая версия BYO/OS. Обновите оба устройства и повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "Что-то пошло не так. Повторите попытку."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "Другое устройство не отвечает."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "Устройство «{device}» не отвечает."

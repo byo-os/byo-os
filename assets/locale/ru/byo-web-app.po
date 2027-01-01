@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Не удалось обновить приложение"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Не удалось удалить данные приложения: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Не удалось открыть это в приложении"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "Здесь слишком много текста."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Открыть в браузере"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Удалить приложение…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgid "Home"
+msgstr "Домашняя папка"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Обновить страницу"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Показать кнопки навигации"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Скрыть строку заголовка"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Открывать другие сайты здесь"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Назад и вперед"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Найти на странице"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Не найдено"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} из {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} — не часть {name}, поэтому он открыт в браузере."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} продолжает работу на {site}, возможно, для входа."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Открыть здесь"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} получает копию того, что вы открываете в этом приложении."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Больше не спрашивать"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "Переименовать «{name}» в «{new}»?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "Изменить значок «{name}»?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} хочет изменить имя и значок этого приложения."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} хочет изменить имя этого приложения."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "У {host} есть новый значок для этого приложения."
+
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Изменить"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Не изменять"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "На сайт это не повлияет, и вы сможете снова установить приложение из браузера. К его данным относится, например, то, что вы вошли на сайт."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Убрать «{name}»?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Также удалить данные приложения"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "Соединение с сайтом не зашифровано."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Не удалось связаться с сайтом."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "Сайт слишком долго не отвечает."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "Сайт не прислал запрошенные данные."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "Сайт прислал недопустимый ответ."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Как приложения можно устанавливать только сайты."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Как приложения можно устанавливать только сайты с шифрованием (https)."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "Открыть «{file}» в «{app}»?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "Открыть {count} объект в «{app}»?"
+msgstr[1] "Открыть {count} объекта в «{app}»?"
+msgstr[2] "Открыть {count} объектов в «{app}»?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "Не удалось открыть «{file}»"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "Не удалось открыть {count} объект"
+msgstr[1] "Не удалось открыть {count} объекта"
+msgstr[2] "Не удалось открыть {count} объектов"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "За раз можно открыть до {count} файла."
+msgstr[1] "За раз можно открыть до {count} файлов."
+msgstr[2] "За раз можно открыть до {count} файлов."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "Не удалось прочитать «{name}»: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "Веб-приложения могут открыть за раз до {most} МБ."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "С сайта {site}"

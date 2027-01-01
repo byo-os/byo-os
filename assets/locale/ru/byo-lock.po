@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Войти"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Разблокировать"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Имя пользователя"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Выберите пользователя"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Сменить пользователя"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Другой пользователь…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Скрыть клавиатуру"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Показать клавиатуру"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Режим сна"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Перезапустить"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Выключить"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Не удалось войти"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Не удалось начать сеанс"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Не удалось заблокировать экран"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "На этом компьютере невозможно проверить пароли."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Заблокировать"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Неверный пароль"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "На этом компьютере невозможно проверить пароли"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "На этом компьютере невозможно проверить пароли ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Слишком много попыток. Повторите попытку позже."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Ошибка аутентификации ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Смахните вверх, чтобы разблокировать"

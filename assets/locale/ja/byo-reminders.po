@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "新規リマインダー"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "新規サブタスク"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "新規リスト"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "リマインダー"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "完了済み"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "フラグ付き"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "詳細を表示"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "期限"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "優先度"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "移動先"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "リマインダーをインデント"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "リマインダーのインデントを解除"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "リスト"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "アイコン"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "リストを削除"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "手動で並べ替え"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "期限で並べ替え"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "優先度で並べ替え"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "タイトルで並べ替え"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "完了済みを表示"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "日時設定あり"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "今夜"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "1週間後"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "日付なし"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "ブルー"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "ターコイズ"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "グリーン"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "ゴールド"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "オレンジ"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "レッド"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "ピンク"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "パープル"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "ホーム"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "仕事"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "学校"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "買い物"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "食べ物"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "プレゼント"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "誕生日"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "旅行"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "本"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "スポーツ施設"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "状態"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "ペット"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "庭"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "修理"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "お金"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "スター"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "リマインダー"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "フラグを付ける"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "検索結果"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "優先度：低"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "優先度：中"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "優先度：高"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "テキストのままにしました"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "日付を使用"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "テキストのままにする"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "カレンダーサービスが動作していません"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "今日のリマインダーなし"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "完了済みのリマインダーなし"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "フラグ付きのリマインダーなし"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "日時設定ありのリマインダーなし"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "リマインダーなし"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "リマインダー"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "メモ"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "期限"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "繰り返し"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "終了日"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "日付または「{example}」"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "通知"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "タグ"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "家、庭"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "リンク"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "サブタスクを追加"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "カレンダーサービスが動作していないか、「リマインダー」に使用が許可されていません。"
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "このリストを変更する権限がありません。"
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "リスト"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "期限：{date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "期限：{date} {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "カレンダー"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "最初のリスト"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "デフォルトの表示"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "完了済みのリマインダーを表示"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "新規リマインダー"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "デフォルトのリスト"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "リストが選択されていない場合"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "通知するタイミング"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "日付があり時刻がないリマインダー"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "期限切れ"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "不明な日付"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "{count, plural, =1 {毎日} other {#日ごと}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "平日のみ"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "{count, plural, =1 {毎週} other {#週間ごと}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2週間ごと"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "{count, plural, =1 {毎月} other {#か月ごと}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "{count, plural, =1 {毎年} other {#年ごと}}"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "当日9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "当日18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1日前の9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1週間前の9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "期限の時刻"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5分前"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15分前"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30分前"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1時間前"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1日前"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "低"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "高"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day}{time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "繰り返し"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "毎週{days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}、{days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every}、月の最終日"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}、{day}日"

@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "Nessun nome"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "Via"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "Indirizzo riga 2"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "CAP"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "Città"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "Paese"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "Sito web"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "Prefisso"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "Nome"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "Secondo nome"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "Cognome"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "Suffisso"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "Soprannome"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "Azienda"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "Reparto"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "Posizione lavorativa"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "Nuovo contatto"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "Nuovo gruppo"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "Esporta tutto…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "Scheda"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "Invia email"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "Gruppi"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "Unisci selezionati"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "Mostra duplicati"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "Rinomina gruppo"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "Elimina gruppo"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "Ordina per cognome"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "Ordina per nome"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "Schermo intero"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "Email a tutti"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Contatti"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "Tutti i contatti"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "Rubrica"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "Duplicati"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "Risultati"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "Unisci tutto"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} scheda"
+msgstr[1] "{count} schede"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "Unisci"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Il servizio dei contatti non è in esecuzione"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "Nessun contatto selezionato"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "Nessun contatto"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} contatto"
+msgstr[1] "{count} contatti"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "Cellulare"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "Casa"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "Lavoro"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "Cellulare di lavoro"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "Principale"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "Fax"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "Fax di casa"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "Fax di lavoro"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "Cercapersone"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "Auto"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "Chiama"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "Mappa"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "Messaggio"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} anno"
+msgstr[1] "{count} anni"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "Compleanno"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "Note"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "Nuovo contatto"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "Modifica contatto"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "Altri campi"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} o {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "Scegli foto…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "Rimuovi foto"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "Etichetta"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "Il servizio dei contatti non è in esecuzione o Contatti non ha il permesso di usarlo."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "Non hai il permesso di apportare questa modifica."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "Rubriche"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "Pulizia"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "Nessuna app può aprire i link o Contatti non ha il permesso di aprire altre app."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Impossibile aprire questo elemento"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "Impossibile salvare il contatto"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "Impossibile rinominare il gruppo"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Impossibile completare l’azione"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "Nuovo gruppo {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Il servizio che apre file e link non è in esecuzione."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "Immagini"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "Prima rubrica"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "Ordina per"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "Rubrica predefinita"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "Per i nuovi contatti, se nessuna rubrica è selezionata"

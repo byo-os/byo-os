@@ -1,0 +1,592 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "Libero"
+
+#: apps/photos/src/crop.rs
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Originale"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "Quadrato"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "Il file non esiste più."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "Impossibile leggere il file: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "L’elemento non è un file."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "Il file è troppo grande."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "Non hai il permesso di aprire il file."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "Impossibile convertire il file."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "Questo formato di immagine non è supportato."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "Installa FFmpeg per modificare immagini in questo formato."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "Aggiungi all’album"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "Nuovo album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "Aggiungi cartella…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "Ripristina originale"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Aggiungi ai preferiti"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "Rimuovi dall’album"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "Mostra in Mappe"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "Anni"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "Mesi"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "Giorni"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "Tutte le foto"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "Riproduci presentazione"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "Elimina album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "Foto"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "Rimuovi dai preferiti"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "Raggruppa per"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "Importa selezionati"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "Importa tutti i nuovi elementi"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "Importa {count} nuovo elemento"
+msgstr[1] "Importa {count} nuovi elementi"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "Album"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "Importati"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "Dimensioni"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "Durata"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "Fotocamera"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "Obiettivo"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Esposizione"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "Apertura"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "Lunghezza focale"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "Luogo"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "Cartelle"
+
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "Regola"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "Filtri"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "Ritaglia"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "Strumenti"
+
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "Migliora"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "Reimposta regolazioni"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "Raddrizza"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "Proporzioni"
+
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "Capovolgi"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "Reimposta ritaglio"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "Lo spazio libero non è sufficiente."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "Impossibile copiare “{name}”. {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "Annulla preferito"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "Annulla modifica album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "Annulla album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "Annulla rinomina"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "Annulla modifica"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "Annulla spostamento nel Cestino"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "Ripristina preferito"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "Ripristina modifica album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "Ripristina album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "Ripristina rinomina"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "Ripristina modifica"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "Ripristina spostamento nel Cestino"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "Album senza titolo"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "Album senza titolo {n}"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "Contrasto"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "Luci"
+
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "Ombre"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "Saturazione"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "Calore"
+
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "Tinta"
+
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "Vivido"
+
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "Caldo"
+
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "Freddo"
+
+#: apps/photos/src/look.rs
+msgid "Fade"
+msgstr "Sbiadito"
+
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "Drammatico"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "Noir"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "Seppia"
+
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "Biblioteca"
+
+#: apps/photos/src/main.rs
+msgid "Edited"
+msgstr "Modificato"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "Luoghi"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "Nascondi info"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Esportazione di {count} elemento…"
+msgstr[1] "Esportazione di {count} elementi…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "Importazione in corso…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Caricamento delle foto: {done, number} di {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "La cartella “{folder}” non è disponibile."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "Nessuna foto su questo dispositivo"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "Caricamento delle foto…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Aggiungi una cartella che contiene foto o importale da una fotocamera."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "Nessuna foto"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "Nessun preferito"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Seleziona una foto e premi il cuore per aggiungerla qui."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "Nessun video"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "Nessuna foto modificata"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "Nessun luogo"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "Le foto che contengono una posizione appaiono qui."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Trascina qui le foto per aggiungerle a questo album."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "Impossibile importare le foto"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Importazione di {count} elemento"
+msgstr[1] "Importazione di {count} elementi"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "Impossibile importare alcuni elementi"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "“{name}” è ancora al suo posto. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Impossibile spostare alcuni elementi nel Cestino"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” è ancora nel Cestino. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "Impossibile rimettere a posto alcuni elementi"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "Impossibile modificare la foto"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "Salvare le modifiche a questa foto?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "La foto originale non viene modificata."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Riprova tra poco. Se non funziona, ripristina le foto che non è stato possibile modificare."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Alcune modifiche non sono ancora terminate"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "Aggiungi una cartella a Foto"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "Scegli da dove importare"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "Scegli"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "Esporta in"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "Esporta"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "Rinomina questo luogo"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "Impossibile esportare alcuni elementi"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "La memoria non è sufficiente per modificare questa foto."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "La foto è troppo grande."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "Prima le più recenti"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "Prima le meno recenti"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "Per giorno"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "Per mese"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "Nessuna sottocartella"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "Ordina le foto"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "Mostra ogni diapositiva per"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "Organizza le foto importate"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "Nessun elemento"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} foto"
+msgstr[1] "{count} foto"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} video"
+msgstr[1] "{count} video"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, one {# foto} other {# foto}}, {videos, plural, one {# video} other {# video}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} elemento"
+msgstr[1] "{count} elementi"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} s"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} s"

@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "この種類のアーカイブは作成できません"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "別のプログラムが同時にアーカイブを変更しました"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "フォルダーをそれ自身の中に入れることはできません"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "この項目は別の項目へのリンクです"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "ディスクの空き領域が足りません。内容には{size}が必要です。"
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "「{name}」は{small}しかありませんが、内容には{size}以上が必要です。ディスクをいっぱいにする目的で作られた可能性があります。"
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIPアーカイブ"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7zアーカイブ"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tarアーカイブ"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tarアーカイブ、{format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "{format}で圧縮"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format}アーカイブ"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "このファイルは空です"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "この種類のアーカイブには対応していません"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "このアーカイブに含まれるファイルが多すぎます"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "この種類のアーカイブにはlibarchiveが必要ですが、インストールされていません"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "パスワードで保護されたRARアーカイブには対応していません"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "「{name}」は変更できません"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "この名前はアーカイブ内では使えません"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "アーカイブが変更されました。もう一度試してください。"
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "アーカイブではありません"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "このアーカイブは壊れているか、不完全です"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "このアーカイブにはパスワードが必要です"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "パスワードが正しくありません"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "操作を完了できませんでした：{error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "このアーカイブでは、対応していない機能が使われています"

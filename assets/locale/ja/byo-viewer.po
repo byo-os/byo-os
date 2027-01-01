@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "「{name}」への変更を保存しますか？"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "保存しないと、注釈は失われます。"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "「{name}」を置き換えますか？"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "トリミング範囲の外側はすべて削除されます。この操作は取り消せません。"
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "コピーを保存…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "ページ{number, number} / {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} / {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "拡大/縮小率"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "マークアップ"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "サイドバー"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "トリミング…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "画像とドキュメント"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "注釈を削除"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "透明グリッド"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "塗りつぶした図形"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "新規署名…"
+
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "最初"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "最後"
+
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "ビューア"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "画像やドキュメントを開くとここに表示されます"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "コピーを保存"
+
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name}のコピー"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "コピーは「{name}」と同じ種類のファイルにする必要があります。"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "コピーを保存できませんでした"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "マークアップサービスが動作していません。"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "ファイルを保存できませんでした"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "トリミング"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "画像を保存できませんでした"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "サイズを合わせる"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "実際のサイズ"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "デフォルトの拡大/縮小率"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "ドキュメントのページをサイドバーに表示"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "透明な画像の背景にグリッドを表示"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "選択"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "ペン"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "蛍光ペン"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "消しゴム"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "直線"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "矢印"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "長方形"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "楕円"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/viewer/src/tools.rs
+msgid "Note"
+msgstr "メモ"
+
+#: apps/viewer/src/tools.rs
+msgid "Number"
+msgstr "数値"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "署名"
+
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "ぼかし"
+
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "モザイク"
+
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "黒塗り"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "極細"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "細い"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "中"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "太い"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "極太"
+
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "描画"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "図形"
+
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "墨消し"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "線の太さ"

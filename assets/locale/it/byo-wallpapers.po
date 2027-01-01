@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Autore sconosciuto"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Immagine del giorno"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Paesaggi"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Acqua"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Cielo e spazio"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Mammiferi"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Uccelli"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Città"
+
+#: services/wallpapers/src/commons.rs
+msgid "Architecture"
+msgstr "Architettura"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Notte"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "Impossibile raggiungere {who}"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} al momento non è disponibile. Riprova più tardi."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} ha rifiutato la richiesta. Riprova domani."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} ha inviato una risposta non valida"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} non ha altre immagini adatte a questo schermo"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Nessuna origine online selezionata"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "L’immagine non è più lo sfondo"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Impossibile salvare l’immagine: {error}"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Immagine"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} di {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Pubblico dominio"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Artista sconosciuto"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Fiori"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Animali"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Impressionismo"

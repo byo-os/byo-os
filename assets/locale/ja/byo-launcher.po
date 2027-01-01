@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — {device}から"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — スマートフォンから"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "すべてのアプリ"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "インターネット"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "オフィス"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "オーディオとビデオ"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "開発"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "ゲーム"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "教育"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "ユーティリティ"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "固定済み"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "ホーム"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "「ファイル」で開く"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "{app}の開いているウィンドウ"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "グループ解除"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Dockから取り除く"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Dockに追加"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "すべてのウィンドウを表示"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "コンソールを表示"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Dockまたはタスクバーに残す"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Dockに残す"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "タスクバーに残す"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "デスクトップを表示"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "左に配置"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "下に配置"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "右に配置"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "上に配置"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "自動的に隠す"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "背景を表示"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "アプリのアイコンにしまう"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "タスクバーから取り除く"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "デスクトップにファイルを表示"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "アイコン"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "固定されたアプリはありません"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "しまう"

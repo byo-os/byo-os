@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Весь день"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Событие"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Нет событий"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Открыть календарь"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} ч"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "До полной зарядки: {time}"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Заряжается"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Полностью заряжен"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Подключен, не заряжается"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "Осталось {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Работа от аккумулятора"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Подключение к {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Не беспокоить"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Энергосбережение"
+
+#: apps/panel/src/controls.rs
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+#: apps/panel/src/controls.rs
+msgid "Performance"
+msgstr "Производительность"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Камера используется"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "Используется «{name}»"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Нет уведомлений"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Ничего не воспроизводится"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Приложение"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Меню"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Меню приложения «{app}»"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Темный режим"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Спокойный"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Повернуть"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Альбомная ориентация"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Записать"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Режим сна"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Перезагрузить…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Выключить…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Завершить сеанс…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Об этом компьютере"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Принудительно завершить…"
+
+#: apps/panel/src/system.rs
+msgid "Lock Screen"
+msgstr "Заблокировать экран"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Перезагрузить компьютер?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Все приложения будут закрыты. Несохраненные изменения будут потеряны."
+
+#: apps/panel/src/system.rs
+msgid "Restart"
+msgstr "Перезапустить"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Выключить компьютер?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Выключить"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Завершить сеанс?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Завершить сеанс"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Принудительно завершить"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Если приложение не отвечает, выберите его и нажмите «Принудительно завершить»."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (не отвечает)"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} из {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} из {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "приостановлено"
+
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "ожидание"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/с"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Нет задач"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Открыть диспетчер задач"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Сейчас воспроизводится"
+
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Задачи"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Рабочие пространства"
+
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Окна"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Быстрые настройки"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Погода"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Буфер обмена"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Метод ввода"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Открыть погоду"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Мин. {low}, макс. {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Обновлено {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Показать все окна"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Показать окна этого приложения"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Показать рабочий стол"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Новое пространство"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Во весь экран"

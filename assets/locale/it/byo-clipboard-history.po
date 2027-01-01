@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Elimina elementi non fissati"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Cancella cronologia…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Copia come solo testo"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Appunti"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Tutti gli elementi"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "La cronologia degli appunti non è attiva. Puoi attivarla in Impostazioni."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "In pausa. I nuovi elementi non vengono aggiunti."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "La cronologia degli appunti non è disponibile"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard non è in esecuzione."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Nessuna selezione"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Gli elementi che copi appaiono qui. Premi {keys} in qualsiasi app per incollarli."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Nessun elemento"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "Cancellare la cronologia degli appunti?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Tutti gli elementi verranno eliminati, compresi quelli fissati. Non puoi annullare questa azione."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Cancella cronologia"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Conserva la cronologia degli appunti"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Se disattivi l’opzione, la cronologia viene eliminata, compresi gli elementi fissati"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Incolla subito l’elemento scelto"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Se non è attiva, l’elemento scelto viene solo copiato"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Scorciatoia da tastiera"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Esempio: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Limiti"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Numero massimo"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Gli elementi fissati non vengono contati"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Conserva per"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 giorno"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 giorni"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 giorni"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 anno"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "Per sempre"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Dimensioni totali massime"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Dimensioni massime di un elemento"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Includi immagini"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Salva cronologia su disco"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "I file non sono crittografati. Se non è attiva, la cronologia viene eliminata quando esegui il logout."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "App ignorate"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "ID delle app, separati da spazi. I gestori di password vengono sempre ignorati."

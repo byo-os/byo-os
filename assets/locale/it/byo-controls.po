@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "Spazio"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "Spazio flessibile"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "Separatore"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "Altro"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "Icona e testo"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "Solo icona"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "Personalizza barra degli strumenti"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "Trascina gli elementi nella barra degli strumenti per aggiungerli, o fuori per rimuoverli."
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "Nascosto perché la barra degli strumenti è troppo stretta"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "Indice delle sezioni"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "Riordina {name}"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "Cerca nelle schede"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "Chiudi schede sottostanti"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "Chiudi schede a destra"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "Non fissare più la scheda"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "Fissa scheda"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "Attiva audio scheda"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "Disattiva audio scheda"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "Sposta scheda in una nuova finestra"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "Mostra tutte le schede"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "Chiudi altre schede"

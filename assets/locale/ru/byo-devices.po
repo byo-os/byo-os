@@ -1,0 +1,1046 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can't be checked on this computer"
+msgstr "на этом компьютере нельзя проверять пароли"
+
+#: services/devices/src/main.rs
+msgid "there can't be any connections: {error}"
+msgstr "подключения невозможны: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "запустите это через sudo от имени пользователя, которому принадлежит учетная запись"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "служба подключенных устройств не отвечает: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "служба подключенных устройств завершила работу"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Нет устройства с таким ID или именем, которое этого ожидает, или их несколько. Используйте ID."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Это не разрешено. Используйте терминал на самом этом компьютере, а не через сеть, и проверьте пароль."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Что-то пошло не так."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "не указано устройство"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "Ошибка на {count} устройстве"
+msgstr[1] "Ошибка на {count} устройствах"
+msgstr[2] "Ошибка на {count} устройствах"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Оно не разрешает вам это делать, либо нет устройства с таким ID или именем, либо их несколько."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Такой задачи нет, или для нее нужен идентификатор приложения."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Оно не подключено."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Сначала выберите в настройках парольную фразу для удалённого доступа."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Оно занято другим."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Никто не ввел парольную фразу."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Соединение потеряно."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Оно отмечено как потерянное."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Это занимает слишком много времени."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "Не получилось."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices не запущен для этого пользователя."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Пароль можно ввести только в терминале."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "Это сделано с другого вашего устройства. Это устройство можно добавить снова."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "На этом устройстве выполнен выход"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Он относился к старому ключу восстановления. Выберите новый пароль."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Восстановление с помощью пароля выключено"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Запрос отклонен на одном из устройств этой учетной записи."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Вернуться в учетную запись нельзя"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Другие ваши устройства должны снова присоединиться по одному. На каждом из них это нужно подтвердить."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Вы снова в своей учетной записи"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "«{name}» просит помочь вернуться в учетную запись"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Позвоните этому человеку. Если это действительно он, введите цифры, которые он вам назовет."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "«{name}» больше не нуждается в помощи"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Запрос отклонен на одном из устройств этого человека, поэтому новое устройство ничего не получило."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "«{device}» пытается вернуться в вашу учетную запись"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Если это не вы, отклоните запрос."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "Выйдите на нем и добавьте его снова как новое."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Это устройство не может снова присоединиться к вашей учетной записи"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Это устройство снова присоединилось к вашей учетной записи"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Оно ничего не получит от этого устройства. Если у учетной записи был пароль, выберите новый и проверьте свои устройства."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Запрос другого устройства отклонен"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Если вы потеряете все свои устройства и восстановите учетную запись, новое устройство сразу сможет читать ваши резервные копии здесь."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Если вы потеряете все свои устройства и восстановите учетную запись, новое устройство сможет читать ваши резервные копии здесь через {count} день."
+msgstr[1] "Если вы потеряете все свои устройства и восстановите учетную запись, новое устройство сможет читать ваши резервные копии здесь через {count} дня."
+msgstr[2] "Если вы потеряете все свои устройства и восстановите учетную запись, новое устройство сможет читать ваши резервные копии здесь через {count} дней."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Прежде чем восстановленная учетная запись сможет читать ваши резервные копии, ее нужно подтвердить здесь."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "На «{name}» изменено, что возможно после восстановления учетной записи"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "На нем восстановлена ваша учетная запись."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "На нем восстановлена ваша учетная запись. Оно сможет читать ваши резервные копии здесь через {count} день, если ни одно из ваших устройств не отклонит запрос."
+msgstr[1] "На нем восстановлена ваша учетная запись. Оно сможет читать ваши резервные копии здесь через {count} дня, если ни одно из ваших устройств не отклонит запрос."
+msgstr[2] "На нем восстановлена ваша учетная запись. Оно сможет читать ваши резервные копии здесь через {count} дней, если ни одно из ваших устройств не отклонит запрос."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "«{name}» хочет читать ваши резервные копии"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Восстановленная учетная запись не может читать ваши резервные копии"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "Запрос отклонен на «{name}»."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Это устройство не настроено для ребенка"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Семья не ответила. Повторите попытку."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Вы больше не ребенок в своей семье"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Теперь учетная запись принадлежит только вам."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Кто-то"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "«{by}» хочет изменить вашу роль в «{name}»"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "«{by}» приглашает вас в «{name}»"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Примите или отклоните приглашение."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Вы больше не состоите в «{name}»"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Ребенок"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "«{child}» хочет связаться с «{about}»"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "«{child}» хочет вступить в «{about}»"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "«{child}» хочет покинуть «{name}»"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "«{child}» просит разрешения"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "Разрешите или отклоните."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "Взрослый разрешил то, о чем вы просили: «{what}»"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "Взрослый не разрешил то, о чем вы просили: «{what}»"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Теперь повторите попытку."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "Изменить ограничения для «{child}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "Они действуют во всех семьях, в которых вы оба состоите."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Изменить"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "Вступить в «{group}» в роли ребенка?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Тогда взрослые в ней будут решать, с кем вам можно связываться и в какие группы вступать или какие покидать. Они также смогут помочь вам вернуться в учетную запись."
+
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Вступить"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "Убрать «{person}» из «{group}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Этот человек потеряет доступ ко всему, что группа может использовать на устройствах участников."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "Назначить «{person}» организатором в «{group}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Организаторы могут приглашать и убирать всех участников и менять их роли."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "Назначить «{person}» администратором в «{group}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Администраторы могут получить доступ к управлению устройствами участников, которые это разрешают."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "Назначить «{person}» взрослым в «{group}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Взрослые решают, что можно делать детям."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "Назначить «{person}» ребенком в «{group}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Взрослые решают, с кем детям можно связываться. Сначала этот человек должен согласиться."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "Назначить «{person}» участником в «{group}»?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Участники не могут изменять группу."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Устройство без имени"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "«{name}» сейчас не может помочь"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Можно попросить кого-то другого."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "«{name}» хочет связаться с вами"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "Примите или отклоните запрос."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "Теперь вы связаны с «{name}»"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Получен доступ администратора"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Отказано в доступе администратора"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Просмотрено состояние"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Просмотрены журналы"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Установлены обновления"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "Установлено приложение «{about}»"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Заблокирован экран"
+
+#: services/devices/src/service/manage.rs
+msgid "Restarted"
+msgstr "Перезапусков"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "Выполнено «{text}»"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "Нажато «{text}»"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Другие ваши устройства"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "Администраторы «{team}»"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Запретить другим вашим устройствам управлять этим устройством?} team {Запретить администраторам «{name}» управлять этим устройством?} other {Запретить «{name}» управлять этим устройством?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Запретить управлять этим устройством человеку, которого вы больше не знаете?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "Здесь больше нельзя будет делать ничего, для чего нужны права администратора."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Даже когда здесь никого нет, этим устройством можно будет управлять, устанавливать приложения, читать журналы и перезагружать его. Скрипты смогут в любое время просматривать его состояние и устанавливать обновления."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Даже когда здесь никого нет, этим устройством можно будет управлять, устанавливать приложения и обновления, читать журналы и перезагружать его."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Разрешить другим вашим устройствам управлять этим устройством?} team {Разрешить администраторам «{name}» управлять этим устройством?} other {Разрешить «{name}» управлять этим устройством?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Этим устройством управляют"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Управляет «{name}». Завершить это можно в меню Настройки > Помощь и управление."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "Для того, кто управляет этим устройством"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "Управлять «{device}»?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "Управлять {count} устройством?"
+msgstr[1] "Управлять {count} устройствами?"
+msgstr[2] "Управлять {count} устройствами?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Парольная фраза неверна или слишком много раз введена неправильно."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "Журнал «{name}» изменен"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "В нем указано, кто управлял этим устройством. Возможно, кто-то там удалил часть записей."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Журнал управления этим устройством изменен"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Возможно, кто-то удалил часть записей. Начат новый журнал, а старый сохранен."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "Разрешить «{name}» использовать ваш буфер обмена?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "Разрешить «{name}» отправить вам что-то?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "Разрешить «{name}» продолжить то, что вы делаете?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "Разрешить «{name}» видеть ваши уведомления?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "Разрешить «{name}» использовать те же настройки?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "Разрешить «{name}» печатать здесь?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "Разрешить «{name}» использовать ваши общие папки?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "Разрешить «{name}» синхронизировать папку с этим устройством?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "Разрешить «{name}» управлять воспроизведением?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "Разрешить «{name}» воспроизводить что-то здесь?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "Разрешить «{name}» видеть ваш экран?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "Разрешить «{name}» управлять этим устройством?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "Разрешить «{name}» использовать приложение вместе с вами?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "Разрешить «{name}» использовать ваши файлы, приложения и терминал?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "Разрешить «{name}» использовать ваших агентов?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "Разрешить «{name}» искать в ваших файлах?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "Разрешить «{name}» хранить здесь резервные копии?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "Разрешить «{name}» отправлять вам сообщения?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "Разрешить «{name}» видеть, когда вы в сети?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "Разрешить «{name}» использовать это устройство?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "На время этого вопроса показ экрана остановлен."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Это одно из ваших устройств."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "С устройства «{device}»."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "В этой сети трафик может быть платным."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Этот человек ввел ваш код. Разрешайте, только если знаете его."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Разрешайте, только если на обоих устройствах одинаковое число."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Введите парольную фразу для удалённого доступа. Она не отправляется на другое устройство. Разрешить это можно и на нем."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "Использовать «{name}» отсюда?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Парольная фраза"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Спросить на другом устройстве"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Она запрашивается, когда одно из ваших устройств хочет удалённо управлять другим. Не используйте пароль учетной записи."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Выберите парольную фразу для удалённого доступа"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Введите парольную фразу еще раз"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Задать парольную фразу"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "Настроить «{device}» для «{name}»?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Настроить"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Настроить это устройство для ребенка из «{name}»?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "Связаться с «{name}»?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "Добавить «{device}» к вашим устройствам?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Добавить устройство"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "На обоих устройствах должно быть одинаковое число."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "На нем должно быть такое же число. Если вы не добавляете устройство, возможно, кто-то другой знает ваш пароль."
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Числа совпадают"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Числа не совпадают"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Введите парольную фразу для удалённого доступа. Ваши действия записываются там в журнал."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Вы сможете видеть экран устройства этого человека, пока кто-то из вас это не завершит. Если понадобится и управлять им, сначала будет запрошено его согласие."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "Помочь «{name}»?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "Разрешить «{name}» вносить изменения с правами администратора?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Тогда этот человек сможет нажимать все, что обычно доступно только людям у этого устройства, кроме настроек доступа к нему."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Чтобы продолжить, введите пароль этого компьютера."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Только в этот раз"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "На этот сеанс"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "Разрешить «{name}» управлять этим устройством?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Даже когда здесь никого нет, администраторы смогут устанавливать приложения и обновления, читать журналы и перезагружать это устройство."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Даже когда здесь никого нет, этим устройством можно будет управлять, устанавливать приложения и обновления, читать журналы и перезагружать его. Рекомендуется для устройства ребенка."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "«{device}» — ваше устройство?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Тогда оно сможет использовать здесь все, что доступно вашим собственным устройствам."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Создать комплект восстановления?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Тот, у кого он окажется, сможет войти в вашу учетную запись."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Снова присоединиться к учетной записи?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Это устройство и то, на котором восстановлена учетная запись, снова смогут использовать друг друга."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Присоединиться"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "Учетная запись «{name}» восстановлена на «{device}»"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Пока это устройство не присоединится снова, оно ничего не дает другому. Если это сделали не вы, возможно, в вашу учетную запись вошел кто-то другой."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Присоединиться…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Это не я"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "Разрешить «{name}» снова присоединиться к учетной записи?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Это устройство было в учетной записи до ее восстановления. Не разрешайте, если вы его потеряли."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Ваша учетная запись восстановлена на «{name}». Это устройство теперь может читать ваши резервные копии, но не изменять их. Если это не вы, не разрешайте."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Ваша учетная запись восстановлена на «{name}». Через {count} день это устройство сможет читать ваши резервные копии, но не изменять их. Если это не вы, не разрешайте."
+msgstr[1] "Ваша учетная запись восстановлена на «{name}». Через {count} дня это устройство сможет читать ваши резервные копии, но не изменять их. Если это не вы, не разрешайте."
+msgstr[2] "Ваша учетная запись восстановлена на «{name}». Через {count} дней это устройство сможет читать ваши резервные копии, но не изменять их. Если это не вы, не разрешайте."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "«{name}» хочет читать ваши резервные копии на «{there}»"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "Заблокировать «{device}» как потерянное устройство?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Устройство заблокируется, как только окажется в сети, и ваши другие устройства ничего не будут ему давать, пока вы не сообщите, что нашли его."
+
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Заблокировать"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "Вы нашли «{device}»?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Это устройство снова сможет использовать другие ваши устройства."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Отметить как найденное"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Удалить учетную запись?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "На всех ваших устройствах будет выполнен выход, а все, что синхронизировано с других ваших устройств, будет на них удалено. Отменить это действие нельзя."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Удалить учетную запись"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "Убрать «{device}» из вашей учетной записи?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Это устройство больше ничего не получит от других ваших устройств, а синхронизированное на нем будет удалено."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "Разрешить «{name}» помогать вам вернуться в учетную запись?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Вместе с вашим сервером или другим человеком, которому вы доверяете, этот человек сможет войти в вашу учетную запись."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Задать пароль для возвращения в учетную запись?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Тот, кто знает его и может читать вашу почту, сможет войти в вашу учетную запись, если ни одно из ваших устройств не отклонит запрос."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Задать пароль"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Разрешить чтение резервных копий после восстановления учетной записи?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Если вы потеряете все свои устройства, тот, кто войдет в вашу учетную запись, сможет читать эти резервные копии, когда истечет срок и ни одно из ваших устройств не отклонит запрос."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Изменить срок восстановления учетной записи?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "До его истечения ваши устройства могут отклонить восстановление. Более короткий срок начнет действовать только после текущего, и другие ваши устройства получат уведомление."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Выбрать парольную фразу для удалённого доступа?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "С ней другие ваши устройства смогут удалённо управлять этим."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Парольные фразы не совпадают."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Неверный пароль."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Кто-то ищет это устройство"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "С устройства «{from}»"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Это то самое устройство, которое вы ищете. Вызывает {from}."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Это устройство отмечено как потерянное"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "Неверные парольные фразы для «{device}»"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "Они поступили с «{device}». Если это не вы, уберите это устройство."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "«{name}» добавлено в вашу учетную запись"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Если это не вы, уберите это устройство."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Кто-то утверждает, что не восстанавливал вашу учетную запись"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "Другое ваше устройство не хочет снова присоединяться. Прежде чем это сделать, проверьте свои устройства."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "«{device}» использует старый ключ восстановления"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "Этот ключ заменен, поэтому он может быть у кого-то другого. Устройство ничего не получит от этого."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "Учетная запись «{name}» восстановлена"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "Уточните у «{name}», сделал ли это действительно этот человек, и снова сравните числа."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} день"
+msgstr[1] "{count} дня"
+msgstr[2] "{count} дней"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Срок изменится с «{old}» на «{new}» через {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Теперь он составляет {count} день."
+msgstr[1] "Теперь он составляет {count} дня."
+msgstr[2] "Теперь он составляет {count} дней."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Если это не вы, верните прежнее значение в настройках и проверьте свои устройства."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "Другое устройство"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "На «{name}» изменен срок восстановления вашей учетной записи"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Установка обновлений"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "Установка «{app}»"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Журнала нет."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Нет программы для обновлений."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Нет программы для приложений."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Не удалось заблокировать экран."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} не работает: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "Включен {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "Доступно {free} из {total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} час"
+msgstr[1] "{count} часа"
+msgstr[2] "{count} часов"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} минута"
+msgstr[1] "{count} минуты"
+msgstr[2] "{count} минут"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "меньше минуты"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Система не разрешает это: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Система не отвечает."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Этот компьютер нельзя перезагрузить удалённо."

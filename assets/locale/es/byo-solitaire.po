@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Amarillo"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Claro medio"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Oscuro medio"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "Castillo"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Rombos"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Peces"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Hojas"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Noche"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Robot"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Olas"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Partida"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Repartir"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Reiniciar esta partida"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Reverso de las cartas…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Robar del mazo"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Mover todo a las bases"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "Pista"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Barra de estado"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Arrastrar solo el contorno"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Cómo se juega"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Solitario"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Deshacer y rehacer"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Mover a las bases"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Reverso de las cartas"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Puntuación: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Tiempo: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Reverso de las cartas"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Tono de piel"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Bonificación por tiempo: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Tiempo: {count} segundo"
+msgstr[1] "Tiempo: {count} segundos"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Has ganado"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Volver a repartir"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Mueve todas las cartas a las cuatro bases de arriba a la derecha, cada palo en orden del as al rey."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "En las siete columnas, coloca una carta sobre otra de valor inmediatamente superior y del color contrario. Puedes mover varias cartas juntas si están en orden. Solo un rey puede ir a una columna vacía."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Pulsa el mazo para robar cartas. Haz doble clic en una carta para moverla a su base, o clic con el botón derecho en cualquier lugar para mover todas las cartas que encajen."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Puntuación estándar: 10 puntos por mover una carta a una base y 5 por mover una del mazo a una columna o por darle la vuelta a una. Recuperar una carta de una base cuesta 15, y cada 10 segundos cuestan 2. Volver a pasar el mazo cuesta 100 después de la primera vez si robas una carta, y 20 después de la tercera si robas tres. Si ganas, recibes una bonificación por tiempo."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Puntuación Las Vegas: una partida cuesta 52 $ y cada carta en una base da 5 $. Solo puedes pasar el mazo una vez, o tres si robas tres cartas."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Teclado: usa las flechas para seleccionar cartas, y la flecha arriba para seleccionar más de una columna. Pulsa Espacio o Intro para cogerlas o soltarlas, D para robar, F para mover una carta a su base, A para mover todas y H para ver una pista."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "No quedan movimientos. Vuelve a repartir o deshaz un movimiento."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "Estas cartas no pueden ir ahí."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "A partir de la próxima partida"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Robar del mazo"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "Una carta"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "Tres cartas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Puntuación"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "Estándar"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Las Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Partida con tiempo"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Puntuación Las Vegas acumulada"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Se conserva de una partida a otra"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Dar la vuelta a las cartas automáticamente"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "Cuando quedan descubiertas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Mostrar la barra de estado"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Arrastrar solo el contorno"

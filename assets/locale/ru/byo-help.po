@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Скопировать страницу"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Искать во всех темах"
+
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Темы"
+
+#: apps/help/src/draw.rs
+msgid "Go"
+msgstr "Вперед"
+
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Содержание"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Страницы руководства"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Не найдено"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} из {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "Найдено: {count}"
+msgstr[1] "Найдено: {count}"
+msgstr[2] "Найдено: {count}"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Найти на этой странице"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "По запросу «{text}» ничего не найдено"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Нет страниц"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} результат"
+msgstr[1] "{count} результата"
+msgstr[2] "{count} результатов"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Результаты поиска"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} страница"
+msgstr[1] "{count} страницы"
+msgstr[2] "{count} страниц"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Основы"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Приложения"
+
+#: apps/help/src/lib.rs
+msgid "Manual"
+msgstr "Вручную"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Не удалось открыть «{name}»"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "Возможно, страница отсутствует или повреждена."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Выберите тему на боковой панели или найдите ее."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Нет справки по этой теме"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Команды"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Администрирование системы"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Форматы файлов"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Обзоры и соглашения"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Игры"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Системные вызовы"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Библиотечные функции"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Функции ядра"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Команды Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Локальные страницы"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Такой страницы нет"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Такого файла нет"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "Страница отсутствует или пуста"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "Это заняло слишком много времени"

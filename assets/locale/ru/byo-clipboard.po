@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Изображение, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Изображение"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} и еще {count}"
+msgstr[1] "{name} и еще {count}"
+msgstr[2] "{name} и еще {count}"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Еще {count}"
+msgstr[1] "Еще {count}"
+msgstr[2] "Еще {count}"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "Неизвестное приложение"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Текст с форматированием"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "История буфера обмена"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Поиск в истории буфера обмена"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "Открыть в окне"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Вставить как простой текст"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Текст"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Ссылки"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Цвета"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "История буфера обмена (приостановлена)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Буфер обмена"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Удалить незакрепленные объекты"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "История буфера обмена приостановлена. Чтобы продолжить, выберите «Возобновить» в меню буфера обмена в строке меню."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Здесь появляется то, что вы копируете"

@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Apri pass ospite"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Aggiungi questo dispositivo in Impostazioni"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Testo"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Copia testo"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 secondi"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 secondi"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Apri ultima immagine"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Fotocamera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Scatta foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Fotocamera successiva"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Anteprima speculare"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Mostra griglia"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Fotocamera"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Flash"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Effetto"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Salvataggio in corso…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Avvio in corso…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Fotocamera non disponibile"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS non può ancora usare la fotocamera di questo dispositivo."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Collega una fotocamera per scattare foto e registrare video."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Nessuna fotocamera trovata"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Registra"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Annulla timer"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Interrompi registrazione"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Registra video"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Impossibile avviare la registrazione: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Impossibile aprire il link: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Impossibile aprire Impostazioni: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Impossibile aprire il file: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Impossibile aprire File: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Impossibile salvare la foto. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Un video è stato interrotto ed è stato recuperato."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Impossibile scrivere in “{folder}”: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Microfono predefinito"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Salva in"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Risoluzione"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Microfono"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Anteprima speculare"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Le fotocamere posteriori non sono mai speculari."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Salva come nell’anteprima"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Anche le foto e i video sono speculari."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Mostra griglia"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Impossibile salvare il video: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "La registrazione è terminata in anticipo. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "L’audio non viene più registrato. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Il video viene registrato senza audio. {error}"

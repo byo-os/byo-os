@@ -1,0 +1,1028 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can't be checked on this computer"
+msgstr "このコンピューターではパスワードを確認できません"
+
+#: services/devices/src/main.rs
+msgid "there can't be any connections: {error}"
+msgstr "接続できません：{error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "アカウントの持ち主としてsudoで実行してください"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "デバイス接続サービスが応答しません：{error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "デバイス接続サービスが終了しました"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "このIDまたは名前で待機しているデバイスがないか、複数あります。IDを使ってください。"
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "許可されていません。ネットワーク経由ではなく、このコンピューター本体のターミナルを使い、パスワードを確認してください。"
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "問題が発生しました。"
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "デバイスが指定されていません"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count}台のデバイスで失敗しました"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "デバイスがこの操作を許可していないか、このIDまたは名前のデバイスがないか、複数あります。"
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "このタスクがないか、アプリのIDが必要です。"
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "接続されていません。"
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "先に「設定」でリモートアクセスのパスフレーズを選択してください。"
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "ほかの処理を実行中です。"
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "パスフレーズが入力されませんでした。"
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "接続が切れました。"
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "紛失が報告されています。"
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "時間がかかりすぎています。"
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "うまくいきませんでした。"
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "このユーザーのbyo-devicesが動作していません。"
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "パスワードはターミナルでのみ入力できます。"
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "自分の別のデバイスで行われました。もう一度追加できます。"
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "このデバイスはサインアウトされました"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "以前の復旧キーに対応するものでした。新しいパスワードを選択してください。"
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "パスワードによる復旧はオフです"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "このアカウントのデバイスを持つ人が拒否しました。"
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "アカウントに復帰できません"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "ほかのデバイスは1台ずつ再参加する必要があります。それぞれのデバイスで同意が必要です。"
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "アカウントに復帰しました"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "「{name}」がアカウントへの復帰に助けを必要としています"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "電話をかけてください。本人に間違いなければ、相手が伝える数字を入力してください。"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "「{name}」への手助けは不要になりました"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "この人のデバイスで拒否されたため、新しいデバイスには何も渡されませんでした。"
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "「{device}」がアカウントに復帰しようとしています"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "心当たりがない場合は拒否してください。"
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "そのデバイスでサインアウトし、新しいデバイスとしてもう一度追加してください。"
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "このデバイスはアカウントに再参加できません"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "このデバイスはアカウントに再参加しました"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "このデバイスからは何も渡されません。アカウントにパスワードを設定していた場合は新しいパスワードを選択し、デバイスを確認してください。"
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "もう一方のデバイスを拒否しました"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "すべてのデバイスを紛失してアカウントを復旧した場合、新しいデバイスはここにあるバックアップをすぐに読み取れます。"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "すべてのデバイスを紛失してアカウントを復旧した場合、新しいデバイスはここにあるバックアップを{count}日後に読み取れるようになります。"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "復旧したアカウントがここにあるバックアップを読み取るには、ここで誰かがアカウントを確認する必要があります。"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "「{name}」がアカウントの復旧後にできることを変更しました"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "アカウントが復旧されました。"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "アカウントが復旧されました。自分のどのデバイスも拒否しなければ、{count}日後にここにあるバックアップを読み取れるようになります。"
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "「{name}」がバックアップの読み取りを求めています"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "復旧したアカウントはバックアップを読み取れません"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "「{name}」で拒否されました。"
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "このデバイスは子ども用に設定されませんでした"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "ファミリーから応答がありませんでした。もう一度試してください。"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "ファミリーでの「子ども」の役割が終了しました"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "アカウントを自分だけで管理できるようになりました。"
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "誰か"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "「{by}」が「{name}」での役割を変更しようとしています"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "「{by}」が「{name}」に招待しています"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "承諾または辞退してください。"
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "「{name}」のメンバーではなくなりました"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "子ども"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "「{child}」が「{about}」と接続しようとしています"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "「{child}」が「{about}」に参加しようとしています"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "「{child}」が「{name}」から退出しようとしています"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "「{child}」からリクエストがあります"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "許可または拒否してください。"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "大人がリクエストを許可しました：「{what}」"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "大人がリクエストを許可しませんでした：「{what}」"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "もう一度試してください。"
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "「{child}」の制限を変更しますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "二人とも参加しているすべてのファミリーに適用されます。"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "変更"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "「{group}」に子どもとして参加しますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "参加すると、接続できる相手や、参加または退出できるグループを、そのグループの大人が決めるようになります。アカウントへの復帰も手伝ってもらえます。"
+
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "参加"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "「{person}」を「{group}」から取り除きますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "グループがメンバーのデバイスで使えるものを、この人は使えなくなります。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "「{person}」を「{group}」のオーガナイザーにしますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "オーガナイザーは、全員を招待したり取り除いたり、役割を変更したりできます。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "「{person}」を「{group}」の管理者にしますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "管理者は、許可したメンバーのデバイスを管理できます。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "「{person}」を「{group}」の大人にしますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "大人は、子どもができることを決めます。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "「{person}」を「{group}」の子どもにしますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "大人は、子どもが接続できる相手を決めます。先に本人の同意が必要です。"
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "「{person}」を「{group}」のメンバーにしますか？"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "グループを変更することはできません。"
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "名称未設定のデバイス"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "「{name}」は今は手助けできません"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "ほかの人に頼むことができます。"
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "「{name}」から接続のリクエストがあります"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "リクエストを承諾または辞退してください。"
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "「{name}」と接続しました"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "管理者アクセスを取得"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "管理者アクセスが拒否されました"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "状態を表示"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "ログを表示"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "アップデートをインストール"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "「{about}」をインストール"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "画面をロック"
+
+#: services/devices/src/service/manage.rs
+msgid "Restarted"
+msgstr "再起動回数"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "「{text}」を実行"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "「{text}」を押した"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "自分のほかのデバイス"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "「{team}」の管理者"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {自分のほかのデバイスによるこのデバイスの管理を停止しますか？} team {「{name}」の管理者によるこのデバイスの管理を停止しますか？} other {「{name}」によるこのデバイスの管理を停止しますか？}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "もう知り合いではない人によるこのデバイスの管理を停止しますか？"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "管理者の権限が必要な操作を、このデバイスで行えなくなります。"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "誰もいないときでも、このデバイスの操作、アプリのインストール、ログの表示、再起動ができます。スクリプトはいつでも状態を表示し、アップデートをインストールできます。"
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "誰もいないときでも、このデバイスの操作、アプリやアップデートのインストール、ログの表示、再起動ができます。"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {自分のほかのデバイスにこのデバイスの管理を許可しますか？} team {「{name}」の管理者にこのデバイスの管理を許可しますか？} other {「{name}」にこのデバイスの管理を許可しますか？}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "このデバイスは管理されています"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "管理者：「{name}」。「設定」＞「ヘルプと管理」で終了できます。"
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "このデバイスを管理する人へ"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "「{device}」を管理しますか？"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "{count}台のデバイスを管理しますか？"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "パスフレーズが正しくないか、間違った入力の回数が多すぎます。"
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "「{name}」のログが変更されました"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "このログには、そのデバイスを管理した人が記録されています。そのデバイスで誰かが一部を削除した可能性があります。"
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "このデバイスを管理した人のログが変更されました"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "誰かが一部を削除した可能性があります。新しいログを開始し、以前のログは保存しました。"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "「{name}」にクリップボードの使用を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "「{name}」に項目の送信を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "「{name}」に現在の作業の続行を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "「{name}」に通知の表示を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "「{name}」に同じ設定の使用を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "「{name}」にここでの印刷を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "「{name}」に共有フォルダーの使用を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "「{name}」にこのデバイスとのフォルダーの同期を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "「{name}」に再生中の項目の操作を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "「{name}」にここでの再生を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "「{name}」に画面の表示を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "「{name}」にこのデバイスの操作を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "「{name}」にアプリをいっしょに使うことを許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "「{name}」にファイル、アプリ、ターミナルの使用を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "「{name}」にエージェントの使用を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "「{name}」にファイルの検索を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "「{name}」にここへのバックアップの保管を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "「{name}」にメッセージの送信を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "「{name}」にオンライン状態の表示を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "「{name}」にこのデバイスの使用を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "この確認のため、画面共有は停止されました。"
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "これは自分のデバイスの1つです。"
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "デバイス「{device}」から。"
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "このネットワークではデータ通信料がかかる可能性があります。"
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "この人はコードを入力しました。知っている人の場合だけ許可してください。"
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "両方のデバイスに同じ数字が表示されている場合だけ許可してください。"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "リモートアクセスのパスフレーズを入力してください。もう一方のデバイスには送信されません。そのデバイスで許可することもできます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "「{name}」をここから使用しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "パスフレーズ"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "もう一方のデバイスで確認"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "自分のデバイスが別のデバイスを離れた場所から操作しようとするときに求められます。アカウントのパスワードは使わないでください。"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "リモートアクセスのパスフレーズを選択"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "パスフレーズをもう一度入力"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "パスフレーズを設定"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "「{device}」を「{name}」用に設定しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "設定"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "このデバイスを「{name}」の子ども用に設定しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "「{name}」と接続しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "「{device}」を自分のデバイスに追加しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "デバイスを追加"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "両方のデバイスに同じ数字が表示されている必要があります。"
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "同じ数字が表示されている必要があります。デバイスを追加していない場合は、ほかの人にパスワードを知られている可能性があります。"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "数字が一致している"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "数字が一致しない"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "リモートアクセスのパスフレーズを入力してください。行った操作は、操作先のデバイスのログに記録されます。"
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "どちらかが終了するまで、相手のデバイスの画面を見ることができます。操作も必要な場合は、先に相手に確認されます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "「{name}」を手伝いますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "「{name}」に管理者としての変更を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "このデバイスにアクセスできる人の変更を除き、通常はこのデバイスの前にいる人しか押せないものもすべて押せるようになります。"
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text}続けるには、このコンピューターのパスワードを入力してください。"
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "今回のみ"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "このセッションの間"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "「{name}」にこのデバイスの管理を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "誰もいないときでも、管理者はアプリやアップデートのインストール、ログの表示、このデバイスの再起動ができます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "誰もいないときでも、このデバイスの操作、アプリやアップデートのインストール、ログの表示、再起動ができます。子どものデバイスにお勧めです。"
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "「{device}」は自分のデバイスですか？"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "確認すると、自分のデバイスに許可されているここのすべてのものを使えるようになります。"
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "確認"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "復旧キットを作成しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "これを持っている人は誰でもアカウントにアクセスできます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "アカウントに再参加しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "このデバイスと、アカウントの復旧に使ったデバイスが、もう一度互いを使えるようになります。"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "再参加"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "{name}のアカウントが「{device}」で復旧されました"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "このデバイスが再参加するまで、そのデバイスには何も渡されません。心当たりがない場合は、ほかの人がアカウントに侵入した可能性があります。"
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "再参加…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "心当たりがない"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "「{name}」にアカウントへの再参加を許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "アカウントを復旧する前に、このアカウントで使われていたデバイスです。紛失したデバイスの場合は許可しないでください。"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "アカウントが「{name}」で復旧されました。このデバイスはバックアップを読み取れるようになっていますが、変更はできません。心当たりがない場合は許可しないでください。"
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "アカウントが「{name}」で復旧されました。このデバイスは{count}日後にバックアップを読み取れるようになりますが、変更はできません。心当たりがない場合は許可しないでください。"
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "「{name}」が「{there}」にあるバックアップの読み取りを求めています"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "「{device}」を紛失したデバイスとしてロックしますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "オンラインになるとすぐにロックされます。見つかったと報告するまで、ほかのデバイスからは何も渡されません。"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "ロック"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "「{device}」は見つかりましたか？"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "ほかのデバイスをもう一度使えるようになります。"
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "見つかったと報告"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "アカウントを削除しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "すべてのデバイスがサインアウトされ、ほかのデバイスから同期されたものは各デバイスで削除されます。この操作は取り消せません。"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "アカウントを削除"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "「{device}」をアカウントから取り除きますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "ほかのデバイスから何も渡されなくなり、そのデバイスに同期されたものは削除されます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "「{name}」にアカウントへの復帰を手伝ってもらいますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "この人は、サーバーまたは別の信頼できる人と協力すると、アカウントにアクセスできます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "アカウントへの復帰用のパスワードを設定しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "このパスワードを知っていてメールを読める人は、自分のどのデバイスも拒否しなければ、アカウントにアクセスできます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "パスワードを設定"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "アカウントの復旧後にバックアップの読み取りを許可しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "すべてのデバイスを紛失した場合、アカウントにアクセスした人は、期間が過ぎて自分のどのデバイスも拒否しなければ、これらのバックアップを読み取れます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "アカウントの復旧にかかる期間を変更しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "その期間内は、自分のデバイスで拒否できます。短い期間への変更は現在の期間が過ぎてから有効になり、ほかのデバイスにも通知されます。"
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "リモートアクセスのパスフレーズを選択しますか？"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "これを使うと、ほかのデバイスからこのデバイスを離れた場所から操作できます。"
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "パスフレーズが一致しませんでした。"
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "パスワードが正しくありません。"
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "このデバイスを探している人がいます"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "「{from}」から"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "探しているデバイスはこれです。{from}が呼び出しています。"
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "このデバイスは紛失が報告されています"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "「{device}」に間違ったパスフレーズが入力されました"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "「{device}」から入力されました。心当たりがない場合は、そのデバイスを取り除いてください。"
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "「{name}」がアカウントに追加されました"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "心当たりがない場合は取り除いてください。"
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "アカウントを復旧していないという報告があります"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "自分の別のデバイスが再参加を拒否しています。再参加する前に自分のデバイスを確認してください。"
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "「{device}」が古い復旧キーを使用しました"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "そのキーはすでに置き換えられているため、ほかの人が持っている可能性があります。このデバイスからは何も渡されません。"
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "{name}のアカウントが復旧されました"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "本人が行ったことかどうかを{name}に確かめ、もう一度数字を照合してください。"
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count}日"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "{left}後に{old}から{new}に変わります。"
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "現在は{count}日です。"
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what}心当たりがない場合は、「設定」で元に戻し、自分のデバイスを確認してください。"
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "別のデバイス"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "「{name}」がアカウントの復旧にかかる期間を変更しました"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "アップデートをインストール中"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "「{app}」をインストール中"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "ログがありません。"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "アップデート用のプログラムがありません。"
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "アプリ用のプログラムがありません。"
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "画面をロックできません。"
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program}が動作しません：{error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "稼働時間：{duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "空き{free} / {total}"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}時間"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count}分"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "1分未満"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "システムが許可していません：{error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "システムが応答しません。"
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "このコンピューターはほかの場所から再起動できません。"

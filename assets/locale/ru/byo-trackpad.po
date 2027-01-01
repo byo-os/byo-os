@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Текстовое поле"
+
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Клавиши"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Медленный указатель"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Обычный указатель"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Быстрый указатель"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Трекпад"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Выбрать устройство"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Нет устройств"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Чтобы управлять устройством отсюда, добавьте его."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Переподключение…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Медленное соединение"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Введите или продиктуйте текст"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Влево"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Вниз"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Вверх"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Вправо"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Назад"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Воспроизвести или приостановить"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Далее"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Выключить звук"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Тише"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Громче"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Выберите устройство"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "Ожидание разрешения от «{device}»"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "Устройство «{device}» заблокировано"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Чтобы продолжить, разблокируйте его."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "«{device}» не разрешает это"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Разрешите этому устройству управление в настройках на том устройстве."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "Остановлено на «{device}»"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "«{device}» управляет другое устройство"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "Ожидание «{device}»"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "Не удалось подключиться к «{device}»"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "Подключение к «{device}»…"

@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Смайлики и эмоции"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Люди и тело"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Животные и природа"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Еда и напитки"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Путешествия и места"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Занятия"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Предметы"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Символы и знаки"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Флаги"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Стрелки"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Математика"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "Валюта"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Пунктуация"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Числа"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Буквоподобные символы"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Фигуры"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Звезды и орнаменты"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Технические"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Линии и блоки"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Игры"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Шрифт Брайля"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Фонетика"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Комбинируемые диакритические знаки"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Пробелы и невидимые символы"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Недавно использованные"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Частые символы"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Управляющий символ"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Для частного использования"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Суррогат (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Не символ"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Не назначен"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Прописная буква"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Строчная буква"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Титульная буква"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Буква-модификатор"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Буква"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Знак без ширины"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Знак с шириной"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Охватывающий знак"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Цифра"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Буквенное число"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Другое число"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Соединительная пунктуация"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Тире"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Открывающая скобка"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Закрывающая скобка"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Открывающая кавычка"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Закрывающая кавычка"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Математический символ"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Символ-модификатор"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Символ"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "Пробел"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Разделитель строк"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Разделитель абзацев"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Символ форматирования"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Эмодзи: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Символы"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Открыть в «Таблице символов»"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Желтый"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Умеренно светлый"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Умеренно темный"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Здесь появится избранное"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Здесь появятся символы, которые вы используете"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Убрать из избранного"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Добавить в избранное"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Тон кожи"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Показать в блоке"

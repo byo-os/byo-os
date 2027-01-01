@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "サーバーが変更されました。もう一度試してください。"
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "サーバーに接続できません。"
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "サーバーから正しくない応答がありました。"
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "サーバーがリクエストを拒否しました。"
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "サーバーが混み合っています。後でもう一度試してください。"
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "サーバーがエラーを報告しました。"
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "場所がありません。"
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "場所が存在しません。"
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "取り消せる操作はありません。"
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "座標が正しくありません。"
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "名前がありません。"
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "検索テキストがありません。"
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "気象データ提供：MET Norway"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "おおむね晴れ"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "晴れ時々曇り"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "曇り"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "霧"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "雨"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "雨と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "にわか雨"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "にわか雨と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "弱い雨"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "弱い雨と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "弱いにわか雨"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "弱いにわか雨と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "強い雨"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "強い雨と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "強いにわか雨"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "強いにわか雨と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "みぞれ"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "みぞれと雷"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "一時みぞれ"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "一時みぞれと雷"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "弱いみぞれ"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "弱いみぞれと雷"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "一時弱いみぞれ"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "一時弱いみぞれと雷"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "強いみぞれ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "強いみぞれと雷"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "一時強いみぞれ"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "一時強いみぞれと雷"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "雪"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "雪と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "にわか雪"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "にわか雪と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "弱い雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "弱い雪と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "弱いにわか雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "弱いにわか雪と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "強い雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "強い雪と雷"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "強いにわか雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "強いにわか雪と雷"

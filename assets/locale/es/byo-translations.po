@@ -1,0 +1,564 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "El archivo no existe."
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "No tienes permiso."
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "El disco está lleno."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Este no es un archivo normal."
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "El archivo es demasiado grande."
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "El archivo no es texto UTF-8. Conviértelo antes con msgconv."
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "No es un archivo con traducciones."
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "Nueva desde plantilla…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "Abrir recientes"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "Volver a la versión guardada"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "Actualizar desde plantilla…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "Actualizar desde código fuente…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "Idioma y formas del plural…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "Elegir glosario…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "Copiar original"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "Borrar traducción"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "Por revisar"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "Sin traducir"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "Con problemas"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "Ordenar como en el archivo"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "Ordenar primero sin traducir"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "Ordenar alfabéticamente"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "Aprobar y continuar"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "Siguiente sin terminar"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "Anterior sin terminar"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Traducción"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "Usar primera sugerencia"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "Usar segunda sugerencia"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "Usar tercera sugerencia"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "Sugerir traducción"
+
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "Corregir"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "Traducir lo que falta"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "Detener traducción"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "Encargar a un agente…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Ajustes de las herramientas de escritura…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "Traducciones"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — Editado"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "Vaciar menú"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "No hay ninguna traducción abierta"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "Abre un archivo PO o empieza una traducción desde una plantilla."
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number} de {count}"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "Orden del archivo"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "Primero sin traducir"
+
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "Alfabético"
+
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "Ordenar"
+
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "Traducidos"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "Textos"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "Traduciendo {number} de {count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "{number} de {count} traducidos"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "Ningún texto seleccionado"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "Esto es una plantilla. Crea una traducción desde ella para traducir sus textos."
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "Nueva traducción…"
+
+#: apps/translations/src/draw.rs
+msgid "Original"
+msgstr "Original"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "Plural"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "Original anterior"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "Contexto: {context}"
+
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} más"
+msgstr[1] "{count} más"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "Insertar en la traducción"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "Traducción para {numbers}"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "Traducción"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "El glosario tiene “{translation}” para “{term}”."
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "Traduciendo…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "Sugerencias"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "Este archivo"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "No se puede mostrar la traducción."
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "Aún sin traducir"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "Comentario de traducción"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "Un comentario para otras personas que traducen"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "Nueva traducción"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "Idioma y formas del plural"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "Qué forma del plural corresponde a cada número, tal como lo escribe Gettext"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "Formas del plural"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "Todos los archivos"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "Plantillas"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” no se puede abrir"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "No se puede guardar el archivo"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "¿Quieres guardar los cambios en “{name}”?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Si no guardas los cambios, se perderán."
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "Tienes cambios sin guardar y otro programa también ha modificado el archivo."
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}” ha cambiado"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "Descartar mis cambios"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "Conservar mis cambios"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "¿Volver a la versión guardada de “{name}”?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "Se perderán todos los cambios hechos desde entonces."
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "Revertir"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "Las herramientas de escritura no están disponibles"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "Revisa los ajustes de las herramientas de escritura."
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "Abrir Ajustes"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "Abrir traducción"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "Elige una plantilla"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "Guardar traducción"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "Elige la carpeta del programa"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "Elige un glosario"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "Glosarios"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "No se puede leer el glosario"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "Un glosario es un archivo TOML con una lista de términos."
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "No se han encontrado textos"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "La carpeta debe ser la de un programa en Rust con textos en tr!."
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "No se puede leer la carpeta"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} texto nuevo"
+msgstr[1] "{count} textos nuevos"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} texto similar, por revisar"
+msgstr[1] "{count} textos similares, por revisar"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count} texto quitado"
+msgstr[1] "{count} textos quitados"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "La traducción está actualizada"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "Se ha actualizado la traducción"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "Hay {count} texto sin traducir"
+msgstr[1] "Hay {count} textos sin traducir"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "Elige un idioma"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "Las formas del plural no son válidas"
+
+#: apps/translations/src/settings.rs
+msgid "Translator"
+msgstr "Traductor"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "Tu nombre y tu correo se guardan en los archivos que tienen un campo para la última persona que los tradujo"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "Sugerir a partir de otros archivos"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "Busca textos similares en archivos del mismo idioma cercanos al que está abierto"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "Traduciendo “{name}”"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "No se ha podido traducir {count} texto"
+msgstr[1] "No se han podido traducir {count} textos"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "Las respuestas no conservaban lo que el programa inserta en el texto."
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "No se ha podido traducir el texto"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "Traduce el archivo {path} a este idioma: {language}."
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "Contiene {count} texto sin terminar: los que no tienen traducción y los marcados como dudosos."
+msgstr[1] "Contiene {count} textos sin terminar: los que no tienen traducción y los marcados como dudosos."
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "Conserva tal como están los argumentos entre llaves y todos los demás textos."
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "Usa los términos y el estilo del glosario {path}."
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "Comprueba el resultado con este comando: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "Marca como dudoso aquello de lo que no tengas certeza."
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "No se puede abrir Agentes"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "Comprueba que la app Agentes esté instalada."
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "Hay {found} formas del plural en lugar de {expected}."
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "Las llaves no coinciden."
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} no está en el original."
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "Falta {name}."
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "Hay un espacio de más al principio o al final."
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "El original tiene un espacio al principio o al final."
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "Los “…” del final no coinciden con el original."
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "Usa “…” en lugar de tres puntos."
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "El original no termina en punto."
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "El número de líneas no coincide con el original."
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "Hay un carácter invisible."

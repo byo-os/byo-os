@@ -1,0 +1,916 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "свободно {size}"
+
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "только чтение"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "Распаковать…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Пусто"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} объект, {size}"
+msgstr[1] "{count} объекта, {size}"
+msgstr[2] "{count} объектов, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "и еще {count}"
+msgstr[1] "и еще {count}"
+msgstr[2] "и еще {count}"
+
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Еще {count}"
+msgstr[1] "Еще {count}"
+msgstr[2] "Еще {count}"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Открыть терминал"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "Показать экран"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "Настройки устройства…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "Служба отправки файлов не запущена."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "Не удалось отправить файлы"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "Нет соединения с «{name}»."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "Устройство больше не связано с этим."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "это устройство"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "Подключение к «{name}»…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "Файлы на «{name}» недоступны."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "Ожидание парольной фразы…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"Ожидание «{name}»\n"
+"Чтобы увидеть файлы, разрешите доступ на «{name}»."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Не удалось подключиться к «{name}»."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "Выберите папку"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "Выбрать"
+
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "Выбрано: {count}"
+msgstr[1] "Выбрано: {count}"
+msgstr[2] "Выбрано: {count}"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "«{name}» уже существует. Заменить?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "Имя папки"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "Папку нельзя так назвать"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "«{name}» уже существует"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "У вас нет разрешения создавать здесь папки"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "Не удалось создать папку: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "Открыть в новой вкладке"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "Показать содержимое"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "Распаковать сюда"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "Распаковать в…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "Скопировать как путь"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "Сжать"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "Сжать в tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "Отправить"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "Удалить сразу"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "Просмотреть версии"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "Добавить на боковую панель"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "Переместить объект сюда"
+
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "Стопки"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "Размер значков"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "Показать столбцы"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "Показывать скрытые файлы"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "Показать изменения"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "Скопировать в…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "Вернуть на место"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Очистить Корзину"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "Дата изменения"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "Это расположение доступно только для чтения"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "Разблокировка «{name}»"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "Разблокировать"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "Отменить это действие нельзя."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "Удалить «{name}»?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "Удалить {count} объект?"
+msgstr[1] "Удалить {count} объекта?"
+msgstr[2] "Удалить {count} объектов?"
+
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "Вручную"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "Нет доступных приложений"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "Эта папка не существует"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "У вас нет разрешения открывать эту папку"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "Это не папка"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "Не удалось открыть эту папку: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "Простой текст"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "Документ PDF"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "Исполняемый файл"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "Приложение"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "Текстовый документ"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "Электронная таблица"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "Презентация"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "Архив"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "Изображение {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "Видео {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "Аудио {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "Шрифт {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "Текстовый файл {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "Файл {format}"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "Изображение"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "Видео"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "Аудио"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "Текстовый файл"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "Сегодня в {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "Вчера в {time}"
+
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "Домашняя папка"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "Дата последнего открытия"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "Дата добавления"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "Дата создания"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "Теги"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "Архивы"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "До 1 КБ"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "От 1 КБ до 1 МБ"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "От 1 до 100 МБ"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "От 100 МБ до 1 ГБ"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "Более 1 ГБ"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "Без даты"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "Предыдущие 7 дней"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "Предыдущие 30 дней"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "Без тегов"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "Неизвестное приложение"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "Искать можно только в папках на этом компьютере"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "Поиск недоступен. Служба поиска не запущена."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "Папка без названия"
+
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "Поиск в «{name}»"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "«{text}» в «{name}»"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "Не удалось открыть «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "Копирование"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "Перемещение"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "Удаление"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "Распаковка"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "Сжатие"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "Создание папки"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "В папке «{folder}»"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "В домашнюю папку"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "В папку «{folder}»"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "Копирование «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "Перемещение «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "Удаление «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "Распаковка «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "Сжатие «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "Копирование {count} объекта"
+msgstr[1] "Копирование {count} объектов"
+msgstr[2] "Копирование {count} объектов"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "Перемещение {count} объекта"
+msgstr[1] "Перемещение {count} объектов"
+msgstr[2] "Перемещение {count} объектов"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "Удаление {count} объекта"
+msgstr[1] "Удаление {count} объектов"
+msgstr[2] "Удаление {count} объектов"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "Распаковка {count} объекта"
+msgstr[1] "Распаковка {count} объектов"
+msgstr[2] "Распаковка {count} объектов"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "Сжатие {count} объекта"
+msgstr[1] "Сжатие {count} объектов"
+msgstr[2] "Сжатие {count} объектов"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, уже {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "Не удалось переместить «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "Не удалось переименовать «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "Не удалось удалить «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "Не удалось скопировать «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "у вас нет разрешения"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "объект больше не существует"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "недостаточно места на диске"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "диск доступен только для чтения"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "объект с таким именем уже существует"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "это имя не разрешено"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "недопустимое имя"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "папку нельзя поместить в нее саму"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "файл изменился во время копирования"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "это не обычный файл"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "файл изменился во время копирования, поэтому оригинал сохранен"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "Очень маленький"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "Очень большой"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "Огромный"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файла"
+msgstr[2] "{count} файлов"
+
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Modified"
+msgstr "Изменен"
+
+#: services/files/src/panel.rs
+msgid "Created"
+msgstr "Создан"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "Где"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgid "Original"
+msgstr "Оригинал"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "Не удалось изменить этот файл: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "Убрать с боковой панели"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "Восстановить папки по умолчанию"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "Места"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} файл"
+msgstr[1] "{size}, {count} файла"
+msgstr[2] "{size}, {count} файлов"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} файл…"
+msgstr[1] "{size}, {count} файла…"
+msgstr[2] "{size}, {count} файлов…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "Требуются имя и пароль"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "Требуется пароль"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "Это действие может быть небезопасным"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "Объект больше не существует"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "У вас нет разрешения на это действие"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "Нет подключения"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "Объект с таким именем уже существует"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "Недостаточно места на диске"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "В этом расположении такое действие невозможно"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Отменено"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "Файл поврежден"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "Служба, предоставляющая эти файлы, завершила работу"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "Не удалось завершить операцию"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "Служба для этого расположения не запущена"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "Неверный пароль"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "Служба создания архивов не запущена"
+
+#: services/files/src/system.rs
+msgid "Locked"
+msgstr "Защищен"
+
+#: services/files/src/system.rs
+msgid "Executable"
+msgstr "Исполняемый"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "В Windows ссылки можно создавать только в режиме разработчика"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "Вставка"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "Пропущен {count} объект: специальные файлы или файлы, которым место вне этой папки"
+msgstr[1] "Пропущено {count} объекта: специальные файлы или файлы, которым место вне этой папки"
+msgstr[2] "Пропущено {count} объектов: специальные файлы или файлы, которым место вне этой папки"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "В этом расположении нет Корзины"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "«{name}» нельзя изменить"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Папку нельзя поместить в нее саму"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "Некоторые объекты не удалось скопировать, поэтому оригиналы сохранены"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "Перемещать объекты между этими расположениями нельзя"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "Внутри есть объекты, которые нельзя скопировать"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "Этот тип архивов не поддерживается"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "Архивы можно распаковывать только в папку на этом компьютере"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "Этот архив пуст"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "Архивы можно создавать только на этом компьютере"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "Сначала скопируйте эти объекты на этот компьютер"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "Назад и вперед"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "Вышестоящая папка"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "Путь"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Вид"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "Значки"
+
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "Дерево"
+
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "Столбцы"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "Введите текст для поиска"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "Нет подходящих объектов"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "Эта папка пуста"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "Это копия. Изменения не сохраняются в «{root}»."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "Не удалось создать папку: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "Исходное расположение неизвестно. Вместо этого скопируйте объект в папку."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "Распаковать в"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "Распаковать"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "Не удалось изменить боковую панель: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "Не удалось вставить: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "пусто"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "нет файлов"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "Не удалось создать «{name}»: {error}"

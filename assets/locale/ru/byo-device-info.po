@@ -1,0 +1,1047 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Сохранить отчет…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Сохранить отчет с именами, адресами и серийными номерами…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Скопировать раздел"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Предыдущий раздел"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Следующий раздел"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Сведения об устройстве"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Результаты поиска"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} результат"
+msgstr[1] "{count} результата"
+msgstr[2] "{count} результатов"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Разделы"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "Сбор сведений…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Нет сведений"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Этот компьютер"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Вспомогательное ПО"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Виртуальная машина"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Ноутбук"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Планшет"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "Моноблок"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Сервер"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Одноплатный компьютер"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Модель"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Процессор"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "Графика"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Материнская плата"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Прошивка"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Серийный номер"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Система"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Операционная система"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Ядро"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Время работы"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Семейство {family}, модель {model}, степпинг {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Производитель"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Архитектура"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Микрокод"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Процессоры"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Ядра"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Потоки"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Максимальная частота"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Минимальная частота"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Регулятор частоты"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Возможности"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Поддерживается"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level}, данные"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level}, инструкции"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Кэш"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "Кэшированные файлы"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "Ожидает записи"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Общая"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "Установлено"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Модуль {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Скорость"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Номер компонента"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Драйвер"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Версия драйвера"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Используется"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Используемая память"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Шина"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Встроенный монитор"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} дюйм. ({width} × {height} см)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Собственное разрешение"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Дата выпуска"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Подключен к"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Система"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Домашние папки"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Загрузка системы"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Карта памяти"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Оптический дисковод"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Виртуальный диск"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Съемный диск"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Жесткий диск"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Раздел {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Мост"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN или виртуальная машина"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Виртуальная"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Адреса"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Маршрутизатор"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Сигнал"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "Получено"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "Отправлено"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MAC-адрес"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNS-серверы"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Адаптер {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Микросхемы"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Неизвестное устройство"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Питание"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "Версия USB"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Порт"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Производитель карты"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "Ссылка"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Трекпад"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Сенсорный экран"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Игровой контроллер"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Мышь"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Кнопки"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Встроенное"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Встроенное (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Встроенное (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "Соединение"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Блок питания ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Подключен, не заряжается"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "Заряжается"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "Разряжается"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Заряжен"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Аккумулятор ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Уровень"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Состояние"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Емкость при полном заряде"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Циклов зарядки"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Напряжение"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Технология"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Температура {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} об/мин"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Вентилятор {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Мощность {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Напряжение {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Ток {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Температура"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Сборка ядра"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Пакеты"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Процессор ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "Графика ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Диск ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Материнская плата ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} байт"
+msgstr[1] "{count} байта"
+msgstr[2] "{count} байт"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Активность"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Средняя нагрузка (1, 5, 15 мин)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Нагрузка на ядра"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Ядро {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Использование"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Доступно"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Используемая подкачка"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Съемный, только чтение"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Съемный"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Только чтение"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "Формат"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Точка монтирования"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Идентификатор модели"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Номер модели"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID оборудования"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Производительные"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Энергоэффективные"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Уровень {number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Частота"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "Ядра: {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1, инструкции"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1, данные"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Модуль"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Вкл., основной монитор"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Разрешение"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Масштабировано до"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Внутренний"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Внешний"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Место"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Канал"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Сигнал и шум"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Безопасность"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Адаптер"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Микросхема"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "левый {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "правый {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "футляр {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Вывод и ввод"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Вывод"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Ввод"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "По умолчанию для"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Каналы вывода"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Каналы ввода"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Частота дискретизации"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Слот"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Скорость соединения"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Ширина соединения"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Мышь или трекпад"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Касание или перо"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Состояние"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Блок питания"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Загрузочный диск"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Защита целостности системы"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Пользователь"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, осталось {time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "Сбор сведений об этом компьютере"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Сохранение отчета"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Не удалось сохранить отчет"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Обзор"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Мониторы"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Устройства ввода"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Датчики"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Программное обеспечение"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} КБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} ГБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} ТБ"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} ПБ"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} из {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} день"
+msgstr[1] "{count} дня"
+msgstr[2] "{count} дней"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} час"
+msgstr[1] "{count} часа"
+msgstr[2] "{count} часов"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} минута"
+msgstr[1] "{count} минуты"
+msgstr[2] "{count} минут"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Меньше минуты"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Сведения об устройстве, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Версия {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (рекомендуется)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Звук выключен"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Громкость"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Подключение по Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Подключение по Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "Подключение по VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "Подключение {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Уровень сигнала"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Зашифровано"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Текущее состояние"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "До полного заряда"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Осталось времени"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Энергосбережение"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Сбалансированный"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Высокая производительность"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Режим питания"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Компоненты рабочего стола"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Не отвечает"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "Выполняется"

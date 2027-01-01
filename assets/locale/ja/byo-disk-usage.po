@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "新規スキャン"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "フォルダーをスキャン…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "もう一度スキャン"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "スキャンを停止"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "選択したフォルダーをもう一度スキャン"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "パスをコピー"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "リストとマップ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "マップのみ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "リストのみ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "上位フォルダーを選択"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "サイドバーを表示/非表示"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "ディスク使用量"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "種類"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "ファイルのマップ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "表示"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "ボリューム"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "ボリュームが見つかりません"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "フォルダー"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "ホーム"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "スキャン"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "ほかのフォルダー"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "空き{free} / {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "「{name}」をスキャン中"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "「{name}」を読み取れませんでした。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "一部のフォルダーを読み取れなかったため、そのサイズは含まれていません。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "スキャンが停止されたため、サイズは不完全です。"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "読み取れません"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "ほかのボリューム"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "ほかの場所で計算済み"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "クラウド上"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "未スキャン"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "リンク"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "{path}内の小さいファイル"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "ゴミ箱への移動を取り消す"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "ゴミ箱への移動をやり直す"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "「{name}」を復元できませんでした"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "「{name}」をゴミ箱に入れられませんでした"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "オーディオ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "アーカイブとディスクイメージ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "アプリケーション"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "ソースコード"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "データ"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "「{name}」を開けません"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "名前に対応していない文字が含まれています。"
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "フォルダーを選択"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "「{name}」をゴミ箱に入れました。空き領域を増やすには、ゴミ箱を空にしてください。"
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "この種類のファイルに対応するアプリがありません。"
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "項目を開けませんでした"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "サイズ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "ディスク上のサイズ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "ファイルのサイズ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "ほかのボリュームを含める"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "次回のスキャンから適用されます"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count}個のファイル"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

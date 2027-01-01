@@ -1,0 +1,516 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts…"
+msgstr "フォントをインストール…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Opened Fonts"
+msgstr "開いたフォントをインストール"
+
+#: apps/font-book/src/draw.rs
+msgid "Copy Character"
+msgstr "文字をコピー"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable or Enable"
+msgstr "使用停止/使用"
+
+#: apps/font-book/src/draw.rs
+msgid "Specimen"
+msgstr "見本"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangrams"
+msgstr "パングラム"
+
+#: apps/font-book/src/draw.rs
+msgid "Characters"
+msgstr "文字"
+
+#: apps/font-book/src/draw.rs
+msgid "Font Info"
+msgstr "フォント情報"
+
+#: apps/font-book/src/draw.rs
+msgid "Next Pangram"
+msgstr "次のパングラム"
+
+#: apps/font-book/src/draw.rs
+msgid "All Fonts"
+msgstr "すべてのフォント"
+
+#: apps/font-book/src/draw.rs
+msgid "My Fonts"
+msgstr "マイフォント"
+
+#: apps/font-book/src/draw.rs
+msgid "Recently Added"
+msgstr "最近追加した項目"
+
+#: apps/font-book/src/draw.rs
+msgid "Sans Serif"
+msgstr "サンセリフ"
+
+#: apps/font-book/src/draw.rs
+msgid "Serif"
+msgstr "セリフ"
+
+#: apps/font-book/src/draw.rs
+msgid "Monospaced"
+msgstr "等幅"
+
+#: apps/font-book/src/draw.rs
+msgid "Handwriting"
+msgstr "手書き"
+
+#: apps/font-book/src/draw.rs
+msgid "Symbols"
+msgstr "記号"
+
+#: apps/font-book/src/draw.rs
+msgid "Aa"
+msgstr "Aa"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangram"
+msgstr "パングラム"
+
+#: apps/font-book/src/draw.rs
+msgid "Alphabet"
+msgstr "アルファベット"
+
+#: apps/font-book/src/draw.rs
+msgid "Custom text"
+msgstr "カスタムテキスト"
+
+#: apps/font-book/src/draw.rs
+msgid "Info"
+msgstr "情報"
+
+#: apps/font-book/src/draw.rs
+#: apps/font-book/src/lib.rs
+msgid "Font Book"
+msgstr "フォントブック"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts"
+msgstr "フォントをインストール"
+
+#: apps/font-book/src/draw.rs
+msgid "Fonts"
+msgstr "フォント"
+
+#: apps/font-book/src/draw.rs
+msgid "Move “{font}” to the Trash?"
+msgstr "「{font}」をゴミ箱に入れますか？"
+
+#: apps/font-book/src/draw.rs
+msgid "All of its styles will be moved to the Trash, and apps can’t use this font anymore."
+msgstr "すべてのスタイルがゴミ箱に入り、アプリでこのフォントを使えなくなります。"
+
+#: apps/font-book/src/draw.rs
+msgid "View"
+msgstr "表示"
+
+#: apps/font-book/src/draw.rs
+msgid "Smaller"
+msgstr "小さく"
+
+#: apps/font-book/src/draw.rs
+msgid "Larger"
+msgstr "大きく"
+
+#: apps/font-book/src/draw.rs
+msgid "Enable"
+msgstr "使用"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable"
+msgstr "使用停止"
+
+#: apps/font-book/src/draw.rs
+msgid "Languages"
+msgstr "言語"
+
+#: apps/font-book/src/draw.rs
+msgid "Sample"
+msgstr "サンプル"
+
+#: apps/font-book/src/draw.rs
+msgid "Enter sample text"
+msgstr "サンプルテキストを入力"
+
+#: apps/font-book/src/draw.rs
+msgid "Disabled"
+msgstr "無効"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} style"
+msgid_plural "{count} styles"
+msgstr[0] "{count}個のスタイル"
+
+#: apps/font-book/src/draw.rs
+msgid "Emoji"
+msgstr "絵文字"
+
+#. A font whose weight and so on can be changed freely
+#: apps/font-book/src/draw.rs
+msgid "variable"
+msgstr "バリアブル"
+
+#: apps/font-book/src/draw.rs
+msgid "disabled in all apps"
+msgstr "すべてのアプリで使用停止中"
+
+#: apps/font-book/src/draw.rs
+msgid "This font is installed"
+msgstr "このフォントはインストール済みです"
+
+#: apps/font-book/src/draw.rs
+msgid "This font isn’t installed"
+msgstr "このフォントはインストールされていません"
+
+#: apps/font-book/src/draw.rs
+msgid "Installing…"
+msgstr "インストール中…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install {count} File"
+msgid_plural "Install {count} Files"
+msgstr[0] "{count}個のファイルをインストール"
+
+#: apps/font-book/src/draw.rs
+msgid "No Fonts"
+msgstr "フォントなし"
+
+#: apps/font-book/src/draw.rs
+msgid "Select a font to preview it"
+msgstr "プレビューするフォントを選択してください"
+
+#: apps/font-book/src/draw.rs
+msgid "Digits and punctuation"
+msgstr "数字と句読点"
+
+#: apps/font-book/src/draw.rs
+msgid "Sizes"
+msgstr "サイズ"
+
+#: apps/font-book/src/draw.rs
+msgid "Styles"
+msgstr "スタイル"
+
+#: apps/font-book/src/draw.rs
+msgid "Default sample"
+msgstr "デフォルトのサンプル"
+
+#: apps/font-book/src/draw.rs
+msgid "Search by name, code or character"
+msgstr "名前、コード、または文字で検索"
+
+#: apps/font-book/src/draw.rs
+msgid "Loading characters…"
+msgstr "文字を読み込み中…"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count}文字"
+
+#: apps/font-book/src/draw.rs
+msgid "Unnamed character"
+msgstr "名前のない文字"
+
+#: apps/font-book/src/draw.rs
+msgid "Glyphs"
+msgstr "グリフ"
+
+#: apps/font-book/src/draw.rs
+msgid "Undo Move to Trash"
+msgstr "ゴミ箱への移動を取り消す"
+
+#: apps/font-book/src/draw.rs
+msgid "Redo Move to Trash"
+msgstr "ゴミ箱への移動をやり直す"
+
+#: apps/font-book/src/fonts.rs
+msgid "The fonts can’t be loaded"
+msgstr "フォントを読み込めません"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer"
+msgstr "デザイナー"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer website"
+msgstr "デザイナーのウェブサイト"
+
+#: apps/font-book/src/fonts.rs
+msgid "Manufacturer"
+msgstr "製造元"
+
+#: apps/font-book/src/fonts.rs
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: apps/font-book/src/fonts.rs
+msgid "Copyright"
+msgstr "著作権"
+
+#: apps/font-book/src/fonts.rs
+msgid "License"
+msgstr "ライセンス"
+
+#: apps/font-book/src/fonts.rs
+msgid "License website"
+msgstr "ライセンスのウェブサイト"
+
+#: apps/font-book/src/fonts.rs
+msgid "Latin"
+msgstr "ラテン文字"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr "ギリシャ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Cyrillic"
+msgstr "キリル文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Armenian"
+msgstr "アルメニア文字"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr "ヘブライ文字"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr "アラビア文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Syriac"
+msgstr "シリア文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Thaana"
+msgstr "ターナ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Devanagari"
+msgstr "デーヴァナーガリー文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Bengali"
+msgstr "ベンガル文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Gurmukhi"
+msgstr "グルムキー文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Gujarati"
+msgstr "グジャラート文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Odia"
+msgstr "オリヤー文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tamil"
+msgstr "タミル文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Telugu"
+msgstr "テルグ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Kannada"
+msgstr "カンナダ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Malayalam"
+msgstr "マラヤーラム文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Sinhala"
+msgstr "シンハラ文字"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "タイ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Lao"
+msgstr "ラオ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tibetan"
+msgstr "チベット文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Burmese"
+msgstr "ビルマ文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Georgian"
+msgstr "グルジア文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Ethiopic"
+msgstr "エチオピア文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Cherokee"
+msgstr "チェロキー文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Khmer"
+msgstr "クメール文字"
+
+#: apps/font-book/src/fonts.rs
+msgid "Mongolian"
+msgstr "モンゴル文字"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr "日本語"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr "韓国語"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, simplified"
+msgstr "中国語（簡体字）"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, traditional"
+msgstr "中国語（繁体字）"
+
+#: apps/font-book/src/fonts.rs
+msgid "Yi"
+msgstr "イ文字"
+
+#: apps/font-book/src/texts.rs
+msgid "English: fox"
+msgstr "英語：キツネ"
+
+#: apps/font-book/src/texts.rs
+msgid "English: sphinx"
+msgstr "英語：スフィンクス"
+
+#: apps/font-book/src/texts.rs
+msgid "English: jugs"
+msgstr "英語：水差し"
+
+#: apps/font-book/src/texts.rs
+msgid "German: boxers"
+msgstr "ドイツ語：ボクサー"
+
+#: apps/font-book/src/texts.rs
+msgid "German: dwarf"
+msgstr "ドイツ語：こびと"
+
+#: apps/font-book/src/texts.rs
+msgid "French: whisky"
+msgstr "フランス語：ウイスキー"
+
+#: apps/font-book/src/texts.rs
+msgid "French: kiwis"
+msgstr "フランス語：キウイ"
+
+#: apps/font-book/src/texts.rs
+msgid "Spanish"
+msgstr "スペイン語"
+
+#: apps/font-book/src/texts.rs
+msgid "Portuguese"
+msgstr "ポルトガル語"
+
+#: apps/font-book/src/texts.rs
+msgid "Italian"
+msgstr "イタリア語"
+
+#: apps/font-book/src/texts.rs
+msgid "Dutch"
+msgstr "オランダ語"
+
+#: apps/font-book/src/texts.rs
+msgid "Danish"
+msgstr "デンマーク語"
+
+#: apps/font-book/src/texts.rs
+msgid "Swedish"
+msgstr "スウェーデン語"
+
+#: apps/font-book/src/texts.rs
+msgid "Finnish"
+msgstr "フィンランド語"
+
+#: apps/font-book/src/texts.rs
+msgid "Icelandic"
+msgstr "アイスランド語"
+
+#: apps/font-book/src/texts.rs
+msgid "Polish"
+msgstr "ポーランド語"
+
+#: apps/font-book/src/texts.rs
+msgid "Czech"
+msgstr "チェコ語"
+
+#: apps/font-book/src/texts.rs
+msgid "Slovak"
+msgstr "スロバキア語"
+
+#: apps/font-book/src/texts.rs
+msgid "Hungarian"
+msgstr "ハンガリー語"
+
+#: apps/font-book/src/texts.rs
+msgid "Croatian"
+msgstr "クロアチア語"
+
+#: apps/font-book/src/texts.rs
+msgid "Turkish"
+msgstr "トルコ語"
+
+#: apps/font-book/src/texts.rs
+msgid "Lithuanian"
+msgstr "リトアニア語"
+
+#: apps/font-book/src/texts.rs
+msgid "Esperanto"
+msgstr "エスペラント語"
+
+#: apps/font-book/src/texts.rs
+msgid "Russian"
+msgstr "ロシア語"
+
+#: apps/font-book/src/texts.rs
+msgid "Ukrainian"
+msgstr "ウクライナ語"
+
+#: apps/font-book/src/texts.rs
+msgid "Bulgarian"
+msgstr "ブルガリア語"
+
+#: apps/font-book/src/texts.rs
+msgid "Hindi"
+msgstr "ヒンディー語"

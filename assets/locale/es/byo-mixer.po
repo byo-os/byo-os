@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Monitor"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Sonido"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Subir volumen"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Bajar volumen"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Mezclador"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Panel de conexiones"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Mostrar canales"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Mezclador de audio"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Modo"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "El servicio de sonido no responde."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Mezclador de audio requiere PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "El sonido no está disponible"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Apps que usan el micrófono"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Activar sonido"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Volumen"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Salida"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Entrada"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "No hay dispositivos de salida"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "No hay dispositivos de entrada"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Este dispositivo no tiene control de volumen"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Predeterminado ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Varios dispositivos"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "En macOS aún no se puede cambiar el volumen ni el dispositivo de cada app."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Ninguna app está reproduciendo audio"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} flujo"
+msgstr[1] "{count} flujos"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Fuentes"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Destinos"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Trasero izquierdo"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Trasero derecho"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Lateral izquierdo"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Lateral derecho"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Canal {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Mostrar niveles"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Mostrar el nivel de entrada"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Activa el micrófono mientras Mezclador de audio está abierto"

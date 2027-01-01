@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "システムの声"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "読み上げエンジンはもうインストールされていません。"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "読み上げエンジンから音声が返されませんでした。"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "読み上げエンジンが予期せず終了しました。"
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "サウンド出力デバイスが見つかりません。"
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "オーディオ形式{other}には対応していません。"
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "会話"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "{language}の声がありません。"
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "テキストを読み上げられません"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "読み上げ中"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "遅く"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "速く"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "読み上げを停止"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "声をインストール…"

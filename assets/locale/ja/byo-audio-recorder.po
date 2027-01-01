@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "新規録音"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "トリム"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "再生"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "再生/一時停止"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10秒戻る"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10秒進む"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "先頭へ移動"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "オーディオレコーダー"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "書き出す"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "録音"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "デフォルトのマイク"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "会話（モノラル、16ビット）"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "音楽（ステレオ、24ビット）"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "録音なし"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "赤いボタンを押すと開始します。録音は随時保存されます。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "「録音」を選択すると開始します。録音は随時保存されます。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "録音が選択されていません"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "保存中…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "マイクを待っています…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "録音中"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "マイクの音声がありません。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "マイクの音声がありません。ミュートされているか、別のマイクが選択されている可能性があります。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "ハンドルをドラッグして、残す部分を選択してください。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length}が残ります。"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "トリム中…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "録音を停止"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV（オリジナル）"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "「.{kind}」は対応している形式ではありません。"
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "WAVファイルはこれがなくても書き出せます。"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpegを起動できませんでした：{error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpegがエラーメッセージなしで失敗しました。"
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "この録音は中断されましたが、復旧しました。中断されるまでのすべてが含まれています。"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "録音の名称を変更できませんでした：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "録音をゴミ箱に入れられませんでした：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "録音を書き出す"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "「{name}」を書き出せませんでした。{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "録音 {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "録音を開始できませんでした：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "「ファイル」を開けませんでした：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "録音をトリムできませんでした：{error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "「{name}」を書き出し中"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "会話"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "アプリのフォルダー"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "マイク"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "音質"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "録音の保存先"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "ゴミ箱への移動を取り消す"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "トリムを取り消す"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "ゴミ箱への移動をやり直す"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "トリムをやり直す"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "もうゴミ箱にありません。"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "「{name}」を復元できませんでした。{error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "WAVファイルの最大の長さに達しました"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "WAVファイルではありません"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "このアプリの録音ではありません"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "何も残りません"

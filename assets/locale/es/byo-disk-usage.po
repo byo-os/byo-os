@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Nuevo análisis"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Analizar carpeta…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Volver a analizar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Detener análisis"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Volver a analizar carpeta seleccionada"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Copiar ruta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Lista y mapa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Solo mapa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Solo lista"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Seleccionar carpeta contenedora"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Mostrar u ocultar barra lateral"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Uso del disco"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Tipos"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Mapa de archivos"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "Vista"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Volúmenes"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "No se han encontrado volúmenes"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Carpetas"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Inicio"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Analizar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Otra carpeta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} disponibles de {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Analizando “{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "No se ha podido leer “{name}”."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "No se han podido leer algunas carpetas, así que falta su tamaño."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Se ha detenido el análisis, así que los tamaños están incompletos."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "No se puede leer"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Otro volumen"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Contado en otro lugar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "En la nube"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Sin analizar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "Enlace"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Archivos pequeños de {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Deshacer traslado a la papelera"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Rehacer traslado a la papelera"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "No se ha podido restaurar “{name}”"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "No se ha podido trasladar “{name}” a la papelera"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Imágenes"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Archivos comprimidos e imágenes de disco"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Código fuente"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Datos"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” no se puede abrir"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Su nombre contiene caracteres que no son compatibles."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Elegir carpeta"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "Se ha trasladado “{name}” a la papelera. Vacía la papelera para liberar su espacio."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "No hay ninguna app para este tipo de archivo."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "No se ha podido abrir el elemento"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Tamaños"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Tamaño en el disco"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Tamaño del archivo"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Incluir otros volúmenes"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Se aplica al próximo análisis"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} archivo"
+msgstr[1] "{count} archivos"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number} %"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number} %"

@@ -1,0 +1,325 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "ウェブサイトを共有…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "新規パスワード"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "新規保管庫…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "KeePassファイルを開く…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "パスワードを読み込む…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "保管庫のパスワードを変更…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "ロック"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "ユーザー名をコピー"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "パスワードをコピー"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "コードをコピー"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "ウェブサイトを開く"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "パスワード"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "コードあり"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "脆弱または使い回し"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "削除済み"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "パスワードを1か所に保管"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "パスワードは、自分だけがロックを解除できる、このコンピューター上の暗号化ファイルに保管されます。KeePassファイルに対応するほかのアプリでも使用できます。"
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "保管庫を作成"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "既存のファイルを開く…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "「{name}」はロックされています"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "ロックを解除"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "パスワードなし"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "パスワードが選択されていません"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "このパスワードは簡単に推測されます。ウェブサイトまたはアプリで変更してから、ここで更新してください。"
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "このパスワードはほかでも使われています。誰かに知られると、これらのアカウントすべてが危険にさらされます。"
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "ユーザー名"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "ウェブサイト"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "メモ"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "30秒間ペーストできます。"
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "変更日時：{time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "コード"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count}秒"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "パスワードを編集"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "生成"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "例：{group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "例：仕事"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "ウェブサイトまたはアプリ"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "またはメールアドレス"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "設定キー"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "ウェブサイトでQRコードとともに表示されます"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "グループ"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "シークレット"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "値"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "フィールドを追加"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "シークレットフィールドを追加"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "削除を取り消す"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "削除をやり直す"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "このパスワードを完全に削除しますか？"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "保存されていない変更があります"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "先に変更を保存するかキャンセルしてください。"
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSVファイル"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "パスワードを読み込む"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "KeePassファイルを開く"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "パスワード {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "パスワードサービスが動作していないか、「パスワード」に使用が許可されていません。"
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "項目はもうありません。"
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "項目にこの情報は含まれていません。"
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "保管庫はもうありません。"
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "操作を完了できませんでした"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count}件のパスワードを読み込みました"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "元のファイルを削除してください。中のパスワードは誰でも読むことができます。"
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1分"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5分"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10分"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30分"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1時間"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12文字"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16文字"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20文字"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32文字"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64文字"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "自動ロックまでの時間"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "新規パスワード"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "長さ"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "記号を含める"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "似た文字を使わない"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "0とOなど"

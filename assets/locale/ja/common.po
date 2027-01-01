@@ -25,32 +25,32 @@ msgstr "表示"
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "挿入"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "フォーマット"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "移動"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr "ウインドウ"
+msgstr "ウィンドウ"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "ヘルプ"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "ツール"
 
 msgid "OK"
 msgstr "OK"
@@ -68,10 +68,10 @@ msgid "Save As…"
 msgstr "別名で保存…"
 
 msgid "Save…"
-msgstr ""
+msgstr "保存…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "保存しない"
 
 msgid "Don't Save"
 msgstr "保存しない"
@@ -80,28 +80,28 @@ msgid "Delete"
 msgstr "削除"
 
 msgid "Delete…"
-msgstr ""
+msgstr "削除…"
 
 msgid "Remove"
 msgstr "取り除く"
 
 msgid "Remove…"
-msgstr ""
+msgstr "取り除く…"
 
 msgid "Add"
 msgstr "追加"
 
 msgid "Add…"
-msgstr ""
+msgstr "追加…"
 
 msgid "Create"
-msgstr ""
+msgstr "作成"
 
 msgid "Continue"
 msgstr "続ける"
 
 msgid "Skip"
-msgstr ""
+msgstr "スキップ"
 
 msgid "Try Again"
 msgstr "再試行"
@@ -110,13 +110,13 @@ msgid "Allow"
 msgstr "許可"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "許可しない"
 
 msgid "Don't Allow"
 msgstr "許可しない"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "一度だけ許可"
 
 msgid "More Info"
 msgstr "詳しい情報"
@@ -134,13 +134,13 @@ msgid "Search"
 msgstr "検索"
 
 msgid "Print"
-msgstr ""
+msgstr "印刷"
 
 msgid "Print…"
-msgstr "プリント…"
+msgstr "印刷…"
 
 msgid "Share"
-msgstr ""
+msgstr "共有"
 
 msgid "Share…"
 msgstr "共有…"
@@ -167,560 +167,560 @@ msgid "Quit"
 msgstr "終了"
 
 msgid "Find"
-msgstr ""
+msgstr "検索"
 
 msgid "Find…"
-msgstr ""
+msgstr "検索…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "次を検索"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "前を検索"
 
 msgid "Replace"
-msgstr ""
+msgstr "置換"
 
 msgid "Replace…"
-msgstr ""
+msgstr "置換…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "すべて置換"
 
 #. The verb: a window or so
 msgid "Close"
 msgstr "閉じる"
 
 msgid "Close Window"
-msgstr ""
+msgstr "ウィンドウを閉じる"
 
 #. The verb, such as on a button
 msgid "Open"
 msgstr "開く"
 
 msgid "Open…"
-msgstr ""
+msgstr "開く…"
 
 msgid "Open With"
-msgstr ""
+msgstr "このアプリケーションで開く"
 
 msgid "Open With…"
-msgstr ""
+msgstr "このアプリケーションで開く…"
 
 #. To the page before
 msgid "Back"
 msgstr "戻る"
 
 msgid "Forward"
-msgstr ""
+msgstr "進む"
 
 msgid "Next"
-msgstr ""
+msgstr "次へ"
 
 msgid "Previous"
-msgstr ""
+msgstr "前へ"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 msgid "Edit…"
-msgstr ""
+msgstr "編集…"
 
 msgid "Rename"
-msgstr ""
+msgstr "名称変更"
 
 msgid "Rename…"
-msgstr ""
+msgstr "名称変更…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "複製"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "新規"
 
 msgid "New Window"
-msgstr ""
+msgstr "新規ウィンドウ"
 
 msgid "New Tab"
-msgstr ""
+msgstr "新規タブ"
 
 msgid "New Folder"
-msgstr ""
+msgstr "新規フォルダー"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "タブを閉じる"
 
 msgid "Choose…"
-msgstr ""
+msgstr "選択…"
 
 msgid "Change…"
-msgstr ""
+msgstr "変更…"
 
 msgid "Apply"
-msgstr ""
+msgstr "適用"
 
 msgid "Reset"
-msgstr ""
+msgstr "リセット"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "消去"
 
 msgid "Refresh"
-msgstr ""
+msgstr "更新"
 
 msgid "Reload"
-msgstr ""
+msgstr "再読み込み"
 
 msgid "Update"
-msgstr ""
+msgstr "アップデート"
 
 msgid "Install"
-msgstr ""
+msgstr "インストール"
 
 msgid "Install…"
-msgstr ""
+msgstr "インストール…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "アンインストール"
 
 msgid "Download"
-msgstr ""
+msgstr "ダウンロード"
 
 msgid "Export…"
-msgstr ""
+msgstr "書き出す…"
 
 msgid "Import…"
-msgstr ""
+msgstr "読み込む…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "表示"
 
 msgid "Hide"
-msgstr ""
+msgstr "非表示"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "「ファイル」で表示"
 
 msgid "Show Info"
-msgstr ""
+msgstr "情報を見る"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "ゴミ箱に入れる"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "拡大"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "縮小"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "実際のサイズ"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "サイズを合わせる"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "フルスクリーンにする"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "フルスクリーンを解除"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "ツールバーをカスタマイズ…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "サイドバーを非表示"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "サイドバーを表示"
 
 msgid "Play"
-msgstr ""
+msgstr "再生"
 
 msgid "Pause"
-msgstr ""
+msgstr "一時停止"
 
 msgid "Resume"
-msgstr ""
+msgstr "再開"
 
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 msgid "Mute"
-msgstr ""
+msgstr "ミュート"
 
 msgid "Connect"
-msgstr ""
+msgstr "接続"
 
 msgid "Connect…"
-msgstr ""
+msgstr "接続…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "接続解除"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "接続中…"
 
 msgid "Connected"
-msgstr ""
+msgstr "接続済み"
 
 msgid "Not connected"
-msgstr ""
+msgstr "未接続"
 
 msgid "Loading…"
-msgstr ""
+msgstr "読み込み中…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "待機中…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "検索中…"
 
 msgid "Paused"
-msgstr ""
+msgstr "一時停止中"
 
 msgid "No Results"
-msgstr ""
+msgstr "検索結果なし"
 
 msgid "No results"
-msgstr ""
+msgstr "検索結果なし"
 
 msgid "Untitled"
-msgstr ""
+msgstr "名称未設定"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "なし"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "その他"
 
 msgid "Unknown"
-msgstr ""
+msgstr "不明"
 
 msgid "Automatic"
-msgstr ""
+msgstr "自動"
 
 msgid "Default"
-msgstr ""
+msgstr "デフォルト"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "カスタム"
 
 msgid "Custom…"
-msgstr ""
+msgstr "カスタム…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "オン"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "オフ"
 
 msgid "Yes"
-msgstr ""
+msgstr "はい"
 
 msgid "No"
-msgstr ""
+msgstr "いいえ"
 
 msgid "Never"
-msgstr ""
+msgstr "しない"
 
 msgid "Always"
-msgstr ""
+msgstr "常に"
 
 msgid "Today"
-msgstr ""
+msgstr "今日"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "昨日"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "明日"
 
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 msgid "Title"
-msgstr ""
+msgstr "タイトル"
 
 msgid "Size"
-msgstr ""
+msgstr "サイズ"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "種類"
 
 msgid "Type"
-msgstr ""
+msgstr "タイプ"
 
 msgid "Status"
-msgstr ""
+msgstr "状態"
 
 msgid "Date"
-msgstr ""
+msgstr "日付"
 
 msgid "Time"
-msgstr ""
+msgstr "時刻"
 
 msgid "Description"
-msgstr ""
+msgstr "説明"
 
 msgid "Details"
-msgstr ""
+msgstr "詳細"
 
 msgid "Version"
-msgstr ""
+msgstr "バージョン"
 
 msgid "Password"
-msgstr ""
+msgstr "パスワード"
 
 msgid "Username"
-msgstr ""
+msgstr "ユーザー名"
 
 msgid "Email"
-msgstr ""
+msgstr "メール"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "アドレス"
 
 msgid "Folder"
-msgstr ""
+msgstr "フォルダー"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "ファイル"
 
 msgid "Files"
-msgstr ""
+msgstr "ファイル"
 
 msgid "Device"
-msgstr ""
+msgstr "デバイス"
 
 msgid "Devices"
-msgstr ""
+msgstr "デバイス"
 
 msgid "Computer"
-msgstr ""
+msgstr "コンピューター"
 
 msgid "Phone"
-msgstr ""
+msgstr "スマートフォン"
 
 msgid "Color"
-msgstr ""
+msgstr "カラー"
 
 msgid "Font"
-msgstr ""
+msgstr "フォント"
 
 msgid "Language"
-msgstr ""
+msgstr "言語"
 
 msgid "Region"
-msgstr ""
+msgstr "地域"
 
 msgid "General"
-msgstr ""
+msgstr "一般"
 
 msgid "Appearance"
-msgstr ""
+msgstr "外観"
 
 msgid "Advanced"
-msgstr ""
+msgstr "詳細設定"
 
 msgid "Privacy"
-msgstr ""
+msgstr "プライバシー"
 
 msgid "Notifications"
-msgstr ""
+msgstr "通知"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "キーボード"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "ディスプレイ"
 
 msgid "Sound"
-msgstr ""
+msgstr "サウンド"
 
 msgid "Network"
-msgstr ""
+msgstr "ネットワーク"
 
 msgid "Battery"
-msgstr ""
+msgstr "バッテリー"
 
 msgid "Storage"
-msgstr ""
+msgstr "ストレージ"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "メモリ"
 
 msgid "Help"
 msgstr "ヘルプ"
 
 msgid "Learn More"
-msgstr ""
+msgstr "さらに詳しく"
 
 msgid "Get Started"
-msgstr ""
+msgstr "始める"
 
 msgid "Sign In"
-msgstr ""
+msgstr "サインイン"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "サインイン…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "サインアウト"
 
 msgid "Turn On"
-msgstr ""
+msgstr "オンにする"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "オフにする"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "左"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "右"
 
 msgid "Center"
-msgstr ""
+msgstr "中央"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "上"
 
 msgid "Bottom"
-msgstr ""
+msgstr "下"
 
 msgid "Small"
-msgstr ""
+msgstr "小"
 
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 msgid "Large"
-msgstr ""
+msgstr "大"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "ライト"
 
 msgid "Dark"
-msgstr ""
+msgstr "ダーク"
 
 msgid "Desktop"
-msgstr ""
+msgstr "デスクトップ"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ダウンロード"
 
 msgid "Documents"
-msgstr ""
+msgstr "ドキュメント"
 
 msgid "Pictures"
-msgstr ""
+msgstr "ピクチャ"
 
 msgid "Music"
-msgstr ""
+msgstr "ミュージック"
 
 msgid "Videos"
-msgstr ""
+msgstr "ビデオ"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "ゴミ箱"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "クイックルック"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "送信"
 
 msgid "Send…"
-msgstr ""
+msgstr "送信…"
 
 msgid "Receive"
-msgstr ""
+msgstr "受信"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "最近使った項目"
 
 msgid "Favorites"
-msgstr ""
+msgstr "お気に入り"
 
 msgid "Sort By"
-msgstr ""
+msgstr "並べ替え"
 
 msgid "View As"
-msgstr ""
+msgstr "表示方法"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "リスト"
 
 msgid "Grid"
-msgstr ""
+msgstr "グリッド"
 
 msgid "Error"
-msgstr ""
+msgstr "エラー"
 
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 msgid "Move Up"
-msgstr ""
+msgstr "上へ移動"
 
 msgid "Move Down"
-msgstr ""
+msgstr "下へ移動"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "左に回転"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "右に回転"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "前のタブ"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "次のタブ"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "固定"
 
 msgid "Unpin"
-msgstr ""
+msgstr "固定を解除"
 
 msgid "Preview"
-msgstr ""
+msgstr "プレビュー"
 
 msgid "Options"
-msgstr ""
+msgstr "オプション"
 
 msgid "Not Now"
-msgstr ""
+msgstr "後で"

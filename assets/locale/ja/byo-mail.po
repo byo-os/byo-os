@@ -1,0 +1,455 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "ポートは数字で入力してください。"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "メール"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "アカウントがありません。"
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "正しいメールアドレスではありません。"
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "このアドレスのサーバーが見つかりませんでした。"
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "このアカウントはすでに追加されています。"
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "パスワードを入力してください。"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "ディスクに書き込めませんでした：{error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "アカウントの一部のデータを削除できませんでした：{error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "転送されたメッセージ"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "差出人"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "件名"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "宛先"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Cc"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who}のメッセージ："
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date}、{who}のメッセージ："
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "ほかのアプリで接続するには、先にプロバイダーのウェブサイトの設定でIMAPをオンにする必要があります。"
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Googleでは、通常のパスワードの代わりにアプリパスワードが必要です。作成するには、2段階認証プロセスを有効にする必要があります。"
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Appleでは、通常のパスワードの代わりにアプリ用パスワードが必要です。"
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoftは登録済みのアプリだけを受け付け、それ以外のアプリからのパスワードは受け付けません。「メール」は登録されていません。"
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahooでは、通常のパスワードの代わりにアプリパスワードが必要です。アカウント設定で作成してください。"
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOLでは、通常のパスワードの代わりにアプリパスワードが必要です。アカウント設定で作成してください。"
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmailでは、通常のパスワードの代わりにアプリパスワードが必要です。Fastmailの設定で作成してください。"
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Onlineでは、メールアプリ専用のパスワードが必要です。カスタマーセンターで設定できます。"
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "ほかのアプリは、Proton Mail Bridge経由でのみ接続できます。このコンピューターで動作している場合は、表示されるサーバーとパスワードを入力してください。"
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "このプロバイダーでは、パスワードでサインインできない可能性があります。"
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "「{address}」は正しいメールアドレスではありません。"
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "宛先を1件以上入力してください。"
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "添付ファイルは合計50 MBまでです。"
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "下書きがありません。"
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "「{file}」を読み込めません：{error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "サーバーがこのメッセージを確認する前に接続が切れたため、すでに送信されている可能性があります。もう一度送信する前に、「送信済み」フォルダーを確認するか、受信者に問い合わせてください。"
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "添付できるのはファイルだけです。"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server}はポート{port}で暗号化に対応していません。"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "サーバーが接続を閉じました。"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "パスワードによるサインインが許可されていません"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "フォルダーがありません。"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "このメッセージはもうありません。"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "ファイルが指定されていません。"
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "ファイルがありません。"
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "パスはスラッシュで始まる必要があります。"
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "このファイルはプログラムとして実行できるため、保存だけが可能で、開くことはできません。"
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "ファイルを保存できませんでした：{error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "既読にする"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "未読にする"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "フラグを付ける"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "フラグを外す"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "フラグは「seen」または「flagged」である必要があります。"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "アーカイブ"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "迷惑メールにする"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "移動"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "メッセージをアカウント間で移動することはできません。"
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "このメッセージはすでにゴミ箱にあります。"
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "空にできるのは「ゴミ箱」と「迷惑メール」だけです。"
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "取り消せる操作はありません。"
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "検索するテキストが指定されていません。"
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "アカウントがありません。"
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "このメッセージは大きすぎて表示できません。"
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "現在サーバーに接続できません。"
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "ユーザー名またはパスワードが正しくありません。"
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "サーバーの証明書は信頼されていません。"
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "パスワードがロックされています。"
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "このアカウントのパスワードは保存されていません。"
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "このメッセージは移動中です。"
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "このメッセージはもうサーバーにありません。"
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "サーバーにフォルダー「{name}」を作成できませんでした：{reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "（件名なし）"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "「{subject}」をダウンロード中"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "サーバーで変更を行えませんでした"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count}件の新着メッセージ"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "返信"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "メッセージをアーカイブできませんでした"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "「{subject}」を送信中"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "サーバー名が正しくありません。"
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "ポートが正しくありません。"
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "暗号化しない場合、このコンピューター上のサーバーだけを使えます。"
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "サーバーがユーザー名またはパスワードを拒否しました：{reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server}の証明書は信頼されていません：{reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "サーバーの応答：{answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "サーバーから予期しない応答がありました：{reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "サーバーが応答していません。"
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "サーバーが接続を拒否しました。"
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "有効期限が切れているか、このコンピューターの時計が間違っています"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "まだ有効になっていないか、このコンピューターの時計が間違っています"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "別のサーバーのものです"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "失効しています"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "このコンピューターが信頼する認証局によって署名されていません。誰かが接続を傍受している可能性があります"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "正しくありません"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server}が見つかりません。"
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server}はポート{port}で暗号化接続に対応していません。"
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "このメッセージは大きすぎます。サーバーが受け付けるのは{limit} MBまでです。"
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "サーバーはアドレスに含まれる特殊文字に対応していません。"
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "正しくないアドレスがあります。"
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "受信"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "下書き"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "送信済み"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "迷惑メール"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "すべてのメール"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "サーバーのフォルダーが変更されました。"
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "この下書きはもうありません。"
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "送信に使えるアカウントがありません。"
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "このメッセージはすでに送信中です。"
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "このメッセージは送信中です。"
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "「{name}」を添付できませんでした：{error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "このメッセージはすでに送信されています。"
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "「{subject}」を送信できませんでした"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "作成に使ったアカウントはもうありません。"
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "メッセージは送信されましたが、「送信済み」フォルダーに追加できませんでした：{reason}"

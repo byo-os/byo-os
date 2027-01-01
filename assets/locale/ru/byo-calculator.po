@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Обычный"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Инженерный"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Программист"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Неверное выражение"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Делить на ноль нельзя"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Не вещественное число"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Не определено"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Слишком большое число"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Только целые числа от 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Слишком большой угол"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Скопировать вычисление"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Использовать выбранный результат"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Скопировать выбранный результат"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Очистить историю"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Память"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Вызвать"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Вычесть"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "История"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Числа"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Градусы"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Радианы"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Шестнадцатеричное"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Десятичное"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Восьмеричное"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Двоичное"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Со знаком"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Калькулятор"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Сюда это вставить нельзя"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Использовать"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Град"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Рад"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Случ"

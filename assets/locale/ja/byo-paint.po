@@ -1,0 +1,447 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "ブラシ"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "カリグラフィペン"
+
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "マーカー"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "クレヨン"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "メニューを消去"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "サイズを変更…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "拡大/縮小"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "選択範囲でトリミング"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "すべてを移動"
+
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "不透明"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "カラー2を除外"
+
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "透明"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "この色だけを塗りつぶす"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "似た色も塗りつぶす"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "フォント…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "カラー{number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "カラーを入れ替える"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height}ピクセル"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "「{name}」の変更内容を保存しますか？"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "保存しないと、変更内容は失われます。"
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "「{name}」がほかのアプリによって変更されました"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "新しいバージョンを読み込むと、変更内容は失われます。"
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "新しいバージョンを読み込むか、自分のバージョンを残すことができます。"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "ファイルを編集中のバージョンで置き換えますか？"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "置き換えますか？"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "「{name}」を保存時の状態に戻しますか？"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "最後に保存してから行った変更は失われます。"
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "自分のバージョンを残す"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "新しいバージョンを読み込む"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "元に戻す"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "キャンバスサイズ"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "画像のサイズを変更"
+
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "変更"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "サイズを変更"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "幅"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "高さ"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "ピクセル"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "パーセント"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "縦横比を固定"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "ファイルはもうありません。"
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "このファイルにアクセスする権限がありません。"
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "ディスクに空き領域がありません。"
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "ディスクは読み出し専用です。"
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "「ペイント」で開ける画像ではありません。"
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "画像が大きすぎます：{width} × {height}ピクセル。"
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "画像が壊れています。"
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "ファイルではありません。"
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "ファイルが大きすぎます。"
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "画像を{format}に変換できませんでした：{error}。"
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "画像"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "クリップボードから新規作成"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "最近使った項目を開く"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "保存時の状態に戻す"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "選択を解除"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "画像"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "キャンバスサイズ…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "180°回転"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "左右反転"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "上下反転"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "カラーを反転"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "背景を透明にする"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "ピクセルグリッド"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "クリップボードに画像がありません。"
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "ペイント"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "名称未設定{count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "「{name}」を開いています"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "「{name}」を開けませんでした"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "「{name}」を保存中"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "「{name}」を保存できませんでした"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "別名で保存"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "画像を準備中"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "画像を共有できませんでした"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "画像"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "画像をコピー中"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "画像をペースト中"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "画像をペーストできませんでした"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "ファイルを開けませんでした"
+
+#: apps/paint/src/settings.rs
+msgid "High"
+msgstr "高"
+
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "最高"
+
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "描画"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "縁を滑らかにする"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "オフの場合、各ピクセルは選択した色そのままになります"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "ピクセルグリッドを表示"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "600%以上の場合"
+
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "保存"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "JPEGの品質"
+
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "輪郭"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "塗りつぶしと輪郭"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "塗りつぶし"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "自由選択"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "長方形選択"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "消しゴム"
+
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "画面いっぱいに広げる"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "スポイト"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "拡大鏡"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "鉛筆"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "エアブラシ"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "直線"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "曲線"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "長方形"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "多角形"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "楕円"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "角丸長方形"
+
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "正確"
+
+#: apps/paint/src/tools.rs
+msgid "Similar"
+msgstr "似ている語"

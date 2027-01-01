@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "Без имени"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "Улица"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "Вторая строка адреса"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "Индекс"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "Город"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "Страна"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "Сайт"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "Обращение"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "Имя"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "Отчество или второе имя"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "Фамилия"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "Суффикс"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "Псевдоним"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "Компания"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "Отдел"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "Должность"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "Новый контакт"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "Новая группа"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "Экспортировать все…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "Карточка"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "Отправить письмо"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "Группы"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "Объединить выбранные"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "Показать дубликаты"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "Переименовать группу"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "Удалить группу"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "Сортировать по фамилии"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "Сортировать по имени"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "Во весь экран"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "Написать всем"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Контакты"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "Все контакты"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "Адресная книга"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "Дубликаты"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "Результаты"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "Объединить все"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} карточка"
+msgstr[1] "{count} карточки"
+msgstr[2] "{count} карточек"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "Объединить"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Служба контактов не запущена"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "Контакт не выбран"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "Нет контактов"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} контакт"
+msgstr[1] "{count} контакта"
+msgstr[2] "{count} контактов"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "Мобильный"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "Домашний"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "Рабочий"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "Рабочий мобильный"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "Основной"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "Факс"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "Домашний факс"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "Рабочий факс"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "Пейджер"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "Автомобильный"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "Позвонить"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "Почта"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "Карта"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "Сообщение"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} год"
+msgstr[1] "{count} года"
+msgstr[2] "{count} лет"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "День рождения"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "Заметки"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "Новый контакт"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "Изменение контакта"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "Другие поля"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} или {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "Выбрать фото…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "Убрать фото"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "Метка"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "Служба контактов не запущена, или «Контактам» не разрешено ее использовать."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "У вас нет разрешения вносить это изменение."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "Адресные книги"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "Очистка"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "Нет приложения для открытия ссылок, или «Контактам» не разрешено открывать другие приложения."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Не удалось открыть этот объект"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "Не удалось сохранить контакт"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "Не удалось переименовать группу"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Не удалось завершить действие"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "Новая группа {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Служба, открывающая файлы и ссылки, не запущена."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "Первая адресная книга"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "Сортировать по"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "Адресная книга по умолчанию"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "Для новых контактов, если адресная книга не выбрана"

@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Iniciar sesión"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Nombre de usuario"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Elige un usuario"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Cambiar de usuario"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Otro usuario…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Ocultar teclado"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Mostrar teclado"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Reposo"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Apagar"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "No se ha podido iniciar sesión"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "No se ha podido iniciar la sesión"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "No se puede bloquear la pantalla"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "No se pueden comprobar contraseñas en este ordenador."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Bloquear"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Contraseña incorrecta"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "No se pueden comprobar contraseñas en este ordenador"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "No se pueden comprobar contraseñas en este ordenador ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Demasiados intentos. Vuelve a intentarlo más tarde."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Error de autenticación ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Desliza hacia arriba para desbloquear"

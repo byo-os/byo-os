@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Символы"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Тема значков"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Типы файлов"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Приложения"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Стрелки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Общение"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Правка"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Файлы и папки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "Состояние"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "Домашняя папка"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Мультимедиа"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Деньги и покупки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Природа"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "Люди"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Транспорт"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Погода"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Буквы и цифры"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Фигуры"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Одноцветные"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Элементы интерфейса"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Лица"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Шрифты"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D-модели"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Документы приложений"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Папки и устройства"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Особые папки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Диски и карты"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Все значки"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "Отсутствуют в {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Открыть папку…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Открыть изображение…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Сохранить изображение…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Скопировать имя"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Скопировать как команду"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Скопировать изображение"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Увеличить значки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Уменьшить значки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Значки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} значок"
+msgstr[1] "{count} значка"
+msgstr[2] "{count} значков"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Открытие папки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Показать {count} значок"
+msgstr[1] "Показать {count} значка"
+msgstr[2] "Показать {count} значков"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Служба значков (byo-icons) недоступна."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Нет значков"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Значок не выбран"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Обычные размеры"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "Использование"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Источник"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Равнозначные значки"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "Экспортировать"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Файл изображения"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "Нет в «{theme}», показан из «{other}»"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "Нет в «{theme}», показан из другой темы"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Акцентный цвет на акцентном фоне"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Акцентный цвет"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Путь"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Команда"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "любой"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Предоставлен приложением"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Нет ни в одной теме, рисует система"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Значок"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Размеры в пикселях"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Есть в"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Нет в"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Другие имена"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Недоступно"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} пикс."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Обзор значков"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Сохранение изображения"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Открытие изображения"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Не удалось открыть папку"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Изображения не найдены"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Эта папка очень большая"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Показано только {count} изображение."
+msgstr[1] "Показано только {count} изображения."
+msgstr[2] "Показано только {count} изображений."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Не удалось показать файл"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Нет приложения, которое может открывать папки."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Не удалось сохранить изображение"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Не удалось поделиться изображением"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Не удалось создать изображение"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Служба значков не предоставила изображение."

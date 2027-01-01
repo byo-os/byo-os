@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "ログイン"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "ロックを解除"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "ユーザー名"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "ユーザーを選択"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "ユーザーを切り替え"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "ほかのユーザー…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "キーボードを非表示"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "キーボードを表示"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "スリープ"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "再起動"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "システム終了"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "ログインに失敗しました"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "セッションを開始できませんでした"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "画面をロックできません"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "このコンピューターではパスワードを確認できません。"
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "ロック"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "パスワードが正しくありません"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "このコンピューターではパスワードを確認できません"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "このコンピューターではパスワードを確認できません（{result}）"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "試行回数が多すぎます。時間をおいてもう一度試してください。"
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "認証に失敗しました（{result}）"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "上にスワイプしてロック解除"

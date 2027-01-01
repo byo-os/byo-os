@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "Сервер изменился. Повторите попытку."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "Сервер недоступен."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "Сервер прислал недопустимый ответ."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "Сервер отклонил запрос."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "Сервер перегружен. Повторите попытку позже."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "Сервер сообщил об ошибке."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "Нет мест."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "Место не существует."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "Нет действий для отмены."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Недопустимые координаты."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "Не указано название."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "Не указан текст для поиска."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "Данные о погоде: MET Norway"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "Преимущественно ясно"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "Переменная облачность"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "Облачно"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "Туман"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "Дождь"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "Дождь с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "Кратковременный дождь"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "Кратковременный дождь с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "Небольшой дождь"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "Небольшой дождь с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "Небольшой кратковременный дождь"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "Небольшой кратковременный дождь с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "Сильный дождь"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "Сильный дождь с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "Ливень"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "Ливень с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "Мокрый снег"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "Мокрый снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "Кратковременный мокрый снег"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "Кратковременный мокрый снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "Небольшой мокрый снег"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "Небольшой мокрый снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "Небольшой кратковременный мокрый снег"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "Небольшой кратковременный мокрый снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "Сильный мокрый снег"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "Сильный мокрый снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "Сильный кратковременный мокрый снег"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "Сильный кратковременный мокрый снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "Снег"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "Снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "Кратковременный снег"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "Кратковременный снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "Небольшой снег"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "Небольшой снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "Небольшой кратковременный снег"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "Небольшой кратковременный снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "Сильный снег"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "Сильный снег с грозой"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "Сильный кратковременный снег"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "Сильный кратковременный снег с грозой"

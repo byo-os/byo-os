@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "Modello"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "Processore"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "Sistema di base"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "Kernel"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "Versione {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "Informazioni su questo computer"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "Altre informazioni…"

@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "キーボードを非表示"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "キーボードを表示"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "画面キーボード"
+
+#: services/keyboard/src/draw.rs
+msgid "Go"
+msgstr "実行"

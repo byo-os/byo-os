@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Об этом изображении"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Следующее изображение"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Оставить это изображение"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Больше не показывать"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Новое окно «Файлов»"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Сжать"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Скопировать как путь"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Переместить объект сюда"
+
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Стопки"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Увеличить значки"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Уменьшить значки"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Размер значков по умолчанию"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Показывать скрытые файлы"
+
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Вручную"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Дата изменения"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Дата последнего открытия"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Дата добавления"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Дата создания"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Теги"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Приложение"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Изменить обои…"
+
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Домашняя папка"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Показать веб-страницу"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Показать лицензию"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "Невозможно открыть файлы, так как byo-apps не запущен"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Изображения из интернета недоступны"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "Изображение сохранено в папке «Изображения»"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Нет установленного приложения, которое может открыть этот файл"

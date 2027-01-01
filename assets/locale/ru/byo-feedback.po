@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "Новый отзыв"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "Сохранить в файл…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "Отчет о проблеме"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "Обратная связь"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "К чему относится"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "Включается в отчет. Здесь можно изменить или удалить что угодно."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "Что вы делали, когда это произошло"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "Что вы сделали, чего ожидали и что произошло вместо этого"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "Что вы хотите сделать и что можно улучшить"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "Проблема"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "Предложение"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "Сбор сведений…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "Служба «{name}» неожиданно завершила работу"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "Приложение «{app}» неожиданно завершило работу"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "Чтобы помочь устранить проблему, опишите, что произошло."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "Включается, только если сохранить отчет в файл"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "Убрать снимок экрана"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "Этот отчет слишком длинный для GitHub. Сократите его примерно на {count} символ или сохраните в файл."
+msgstr[1] "Этот отчет слишком длинный для GitHub. Сократите его примерно на {count} символа или сохраните в файл."
+msgstr[2] "Этот отчет слишком длинный для GitHub. Сократите его примерно на {count} символов или сохраните в файл."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "Без вашего подтверждения ничего не отправляется."
+
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "Открыть снова"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "Сообщить на GitHub"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "Удалить этот отчет?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "Изменения будут потеряны."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "Удалить"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "Не удалось открыть приложение."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "Не удалось открыть страницу. Сохраните отчет в файл."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "Открыто в браузере. Отправьте отчет там."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "Сохранено как «{name}»."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "Заголовок, описание и подробности отправляются на GitHub, когда страница открывается в браузере. Отчет станет общедоступным, когда вы отправите его там. Для этого нужна учетная запись GitHub."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "Снимок экрана не включен."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "Открыть этот отчет на GitHub?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "Нет приложения, которое может открывать сайты. Сохраните отчет в файл."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "Сохранение отчета"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "Добавление снимка экрана"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "Добавлять можно только изображения."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "Снимок экрана — не изображение."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "Снимок экрана больше не существует."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "Снимок экрана слишком большой."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "Не удалось открыть снимок экрана."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "У вас нет разрешения на сохранение в эту папку."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "Недостаточно места, чтобы сохранить отчет."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "Не удалось сохранить отчет: {error}"

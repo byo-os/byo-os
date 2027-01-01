@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "Разрешить {site} использовать камеру?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "Разрешить {site} использовать микрофон?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "Разрешить {site} использовать вашу геопозицию?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "Разрешить {site} показывать уведомления?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "Разрешить {site} использовать ограниченную функцию?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "Сообщение от {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Вход на {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Покинуть эту страницу?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "Разрешить {site} открыть другое приложение?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "Разрешить {site} читать буфер обмена?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Выберите цвет"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Выберите время"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Выберите месяц"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Выберите неделю"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Выберите дату"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "На этой странице произошел сбой"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Пароли"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Вводимые данные не шифруются. Их могут прочитать другие пользователи сети."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Внесенные изменения могут не сохраниться."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Другие страницы это не затронуло."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Имя пользователя"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Остаться"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "Покинуть"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Загружено с {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "С сайта {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Подходящие файлы"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Все файлы"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Веб-движок неожиданно завершил работу."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Невозможно отобразить эту страницу"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Этот сайт перенаправляет на {site}, который здесь нельзя открыть."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Искать «{words}» в интернете"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Сайт"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Движок браузера несколько раз аварийно завершил работу."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Этот адрес здесь нельзя открыть."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Открыть ссылку в браузере"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Скопировать ссылку"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Сохранить ссылку как…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Сохранить изображение как…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Скопировать изображение"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Варианты не найдены"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Запомнить написание"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Пропускать это слово"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Выберите текст, к которому нужно применить инструменты для текста."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Текст не выбран"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Скопировать новый текст"

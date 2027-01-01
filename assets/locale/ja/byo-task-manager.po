@@ -1,0 +1,609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "終了…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "強制終了…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "アプリ"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "プロセス"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "パフォーマンス"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "エネルギー"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "タスク"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "リスト表示"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "ツリー表示"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "コアごとのグラフ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "最近のタスクを消去"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "ユーザー"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "電源"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "平均"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "スリープ解除/秒"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "エネルギー影響"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "タスクマネージャー"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "ページ"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "表示"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "応答なし"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count}項目を選択中"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count}個のプロセス"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "メモリ {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "「{name}」を強制終了しますか？"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "「{name}」を終了しますか？"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "{count}個のプロセスを強制終了しますか？"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "{count}個のプロセスを終了しますか？"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "先に変更の保存を求められることがあります。"
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "保存していない変更は失われます。"
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "これはBYO/OSの一部です。ほとんどの部分は自動的に再起動しますが、コンポジターなど一部を終了すると、すべてのアプリが閉じます。保存していない変更は失われます。"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "強制終了"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "プロセスID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "親プロセス"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "開始日時"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "実行時間"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "ディスクからの読み込み"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "ディスクへの書き込み"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "実行可能"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "コマンド"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "作業フォルダー"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "ソケット"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "コア"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "論理プロセッサ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level}キャッシュ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "高性能コア"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "高効率コア"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name}コア"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "コアあたりのL1キャッシュ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2キャッシュ"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3キャッシュ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "キャッシュ済み"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "コミット済み"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "仮想ディスク"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "ハードディスク"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "「{name}」を終了できませんでした"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "このプロセスを終了する権限がありません。"
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "プロセスが見つかりませんでした。"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "ディスク"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "使用率"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "スレッド"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "稼働時間"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "使用率（%）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "コアごとの使用率（%）"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "使用中"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "スワップ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "読み込み（実線）、書き込み（破線）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "アクティブな時間（%）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "アクティブな時間"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "既読"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "書き込み"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "容量"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "起動後の読み込み"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "起動後の書き込み"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "受信（実線）、送信（破線）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "インターフェイス"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "アドレス"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MACアドレス"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "受信合計"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "送信合計"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "受信済み"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "送信済み"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "充電残量（%）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "充電残量"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "充電電力"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "全体"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "各コア"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}：{power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}、{state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "スリープを抑止中"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "システムの電力"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "プロセッサの電力"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "メモリ（CPUと共有）"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "温度"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "macOSによる測定値。自分のプロセスのみ。"
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "プロセッサとグラフィックスの使用状況、スリープ解除の回数から推定しています。100は、1つのコアを最大限に使った場合に相当します。"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "合計電力を利用できません。このコンピューターでは管理者のみが読み取れます。"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "合計電力を利用できません。このコンピューターは現在この値を報告していません。"
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "モデル"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "電圧"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "状態"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "充放電回数"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "バッテリーで動作中"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "電源に接続済み、充電していません"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "フル充電"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}、フル充電まで{time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}、残り{time}"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "空き"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "空き"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "1秒ごと"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "2秒ごと"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "5秒ごと"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "10秒ごと"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "このアプリケーションで開く"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "プロセスを更新"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "アプリとプロセスを終了する前に確認"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "背景"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/秒"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} / {total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "待機中"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "失敗"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "終了済み"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "タスクなし"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "ダウンロードやコピーなど、時間のかかるタスクが実行中にここに表示されます。"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state}：{time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds}秒"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes}分"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}時間{minutes}分"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days}日{hours}時間"

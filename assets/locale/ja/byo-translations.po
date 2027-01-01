@@ -1,0 +1,557 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "ファイルがありません。"
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "権限がありません。"
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "ディスクに空き領域がありません。"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "通常のファイルではありません。"
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "ファイルが大きすぎます。"
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "ファイルがUTF-8テキストではありません。先にmsgconvで変換してください。"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "翻訳を含むファイルではありません。"
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "テンプレートから新規作成…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "最近使った項目を開く"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "保存時の状態に戻す"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "テンプレートから更新…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "ソースコードから更新…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "言語と複数形…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "用語集を選択…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "原文をコピー"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "翻訳を消去"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "要確認"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "未翻訳"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "問題あり"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "ファイル内の順序で並べ替え"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "未翻訳を先頭に並べ替え"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "アルファベット順に並べ替え"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "フルスクリーン"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "承認して続ける"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "次の未完了項目"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "前の未完了項目"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "翻訳"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "1番目の候補を使用"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "2番目の候補を使用"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "3番目の候補を使用"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "翻訳を提案"
+
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "校正"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "未翻訳のテキストを翻訳"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "翻訳を停止"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "エージェントに引き継ぐ…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "作文ツールの設定…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "翻訳エディター"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — 編集済み"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "メニューを消去"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "開いている翻訳なし"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "POファイルを開くか、テンプレートから翻訳を始めてください。"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number} / {count}"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "ファイル内の順序"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "未翻訳を先頭に"
+
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "アルファベット順"
+
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "並べ替え"
+
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "翻訳済み"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "テキスト"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "翻訳中（{number} / {count}）…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "{number} / {count}翻訳済み"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "テキストが選択されていません"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "これはテンプレートです。テキストを翻訳するには、ここから翻訳を作成してください。"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "新規翻訳…"
+
+#: apps/translations/src/draw.rs
+msgid "Original"
+msgstr "オリジナル"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "複数形"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "以前の原文"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "コンテキスト：{context}"
+
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "ほか{count}件"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "翻訳に挿入"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "{numbers}の場合の翻訳"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "翻訳"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "用語集では「{term}」の訳は「{translation}」です。"
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "翻訳中…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "候補"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "このファイル"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "翻訳を表示できません。"
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "まだ翻訳されていません"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "翻訳者のコメント"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "ほかの翻訳者へのコメント"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "新規翻訳"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "言語と複数形"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "数ごとの複数形（Gettextの表記）"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "複数形"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "テンプレート"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "「{name}」を開けません"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "ファイルを保存できません"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "「{name}」への変更を保存しますか？"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "保存しないと、変更内容は失われます。"
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "保存していない変更がありますが、別のプログラムもファイルを変更しました。"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "「{name}」が変更されました"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "自分の変更を破棄"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "自分の変更を残す"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "「{name}」を保存時の状態に戻しますか？"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "それ以降の変更はすべて失われます。"
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "元に戻す"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "作文ツールは利用できません"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "作文ツールの設定を確認してください。"
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "「設定」を開く"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "翻訳を開く"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "テンプレートを選択"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "翻訳を保存"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "プログラムのフォルダーを選択"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "用語集を選択"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "用語集"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "用語集を読み取れません"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "用語集は、用語のリストを含むTOMLファイルです。"
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "テキストが見つかりません"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "tr!でテキストを記述したRustプログラムのフォルダーを選択してください。"
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "フォルダーを読み取れません"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count}件の新しいテキスト"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count}件の類似テキスト（要確認）"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count}件のテキストを取り除きました"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "翻訳は最新です"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "翻訳を更新しました"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count}件のテキストが未翻訳です"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "言語を選択"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "複数形が正しくありません"
+
+#: apps/translations/src/settings.rs
+msgid "Translator"
+msgstr "翻訳ツール"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "名前とメールアドレスは、最終翻訳者のフィールドがあるファイルに保存されます"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "ほかのファイルから提案"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "開いているファイルの近くにある同じ言語のファイルから、類似テキストを探します"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "「{name}」を翻訳中"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count}件のテキストを翻訳できませんでした"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "回答で、プログラムがテキストに挿入する部分が失われました。"
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "テキストを翻訳できませんでした"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "ファイル{path}を{language}に翻訳してください。"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "このファイルには未完了のテキストが{count}件あります：翻訳がないものと、要確認（fuzzy）になっているものです。"
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "波括弧内の引数と、ほかのすべてのテキストはそのまま残してください。"
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "用語集{path}の用語と文体を使ってください。"
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "次のコマンドで結果を確認してください：{command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "確信が持てないものは要確認（fuzzy）にしてください。"
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "「エージェント」を開けません"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "アプリ「エージェント」がインストールされていることを確認してください。"
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "複数形の数が{expected}ではなく{found}になっています。"
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "波括弧が対応していません。"
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name}は原文にありません。"
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "{name}がありません。"
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "先頭または末尾に余分なスペースがあります。"
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "原文の先頭または末尾にはスペースがあります。"
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "末尾の「…」が原文と一致しません。"
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "ピリオド3つではなく「…」を使ってください。"
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "原文の末尾に句点がありません。"
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "行数が原文と一致しません。"
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "不可視文字があります。"

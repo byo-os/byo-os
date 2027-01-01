@@ -1,0 +1,918 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Выделить"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Перо"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Маркер"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Ластик"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Линия"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Стрелка"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Прямоугольник"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Овал"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Текст"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "Заметка"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "Число"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Подпись"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Размыть"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Пикселизировать"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Закрасить черным"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Волосная"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Тонкая"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Средняя"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Толстая"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Очень толстая"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Не удалось открыть этот файл: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Изображения можно сохранять только в PNG, JPEG или WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Анимированные изображения можно сохранять только как копию"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Не удалось сохранить файл: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Рисование"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Фигуры"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Скрытие содержимого"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Толщина линии"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Фигуры с заливкой"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Новая подпись…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Распишитесь здесь"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Нет открытого файла"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Путь должен быть абсолютным"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Круг"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Ползунки"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Палитры"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Изображение"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Мелки"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "Серый"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Еще"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Тон и насыщенность"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Спектр"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Открыть изображение…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Не удалось открыть"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Выберите мелок"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Начать новую коробку мелков?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Все мелки снова станут целыми во всех приложениях."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Новая коробка"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Добавить цвет в палитру"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Цвета"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Нет цветов"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Взять цвет с экрана"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Предыдущий цвет"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Сохранить цвет"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Новая палитра"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Переименовать палитру"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Удалить палитру"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Новая коробка мелков…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Мои цвета"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Выбор образа"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Выбрать"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Выбор цвета"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Показать цвета…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Пожарная машина"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Паприка"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Костер"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Абрикосовый джем"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Бархатцы"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Такси"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Лимонная цедра"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Кожица груши"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Бабушкино яблоко"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Теннисный корт"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Шиповник"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Малина"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Фламинго"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Лосось на нересте"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Персиковый пушок"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Заварной крем"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Лаймовая газировка"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Весенний лист"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "Мятный чай"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Сосновая хвоя"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Свекла"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Куст фуксии"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Жевательная резинка"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Орхидея"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Глициния"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Лавандовое поле"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Фиолетовые сумерки"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Виноградная газировка"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Баклажан"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Сливовый пирог"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Полуночный поезд"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Школьная форма"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Синька чертежа"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Василек"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Бассейн"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Ясное небо"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Ледник"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Туман в гавани"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Лагуна"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Павлин"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Ириска"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Терракота"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Палочка корицы"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Какао-порошок"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Кофейное зерно"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Печенье"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Песочный замок"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Соломенная шляпа"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Палатка хаки"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Банка оливок"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Школьная доска"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Угольный погреб"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Мокрый сланец"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Грифель карандаша"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Дождевая туча"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Жестяная банка"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Галька"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Фарфор"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Свежий снег"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Свечной воск"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Произвольно"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Исходная"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Квадрат"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Папки"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Нет недавних изображений"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Отразить по горизонтали"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Отразить по вертикали"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Выровнять"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Открытие…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Сохранение…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "Выбрать другое…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "Не удалось сохранить изображение: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Нечего печатать"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Не удалось открыть файл: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Эта страница не существует"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Это изображение не существует"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Отменено"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "Изображения"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "Все файлы"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "Обычный"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Пастель"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Сохраненные"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "Не удалось подготовить страницу: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Не удалось показать эту страницу"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "Для показа PDF нужна программа «pdftoppm» из пакета Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Не удалось открыть этот документ"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Это недопустимый PDF"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Этот документ защищен паролем"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "В этом документе нет страницы {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Недостаточно памяти"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "В этом документе используется неподдерживаемая возможность"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Этот документ поврежден"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Файл не существует"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Этот файл — не изображение или слишком большой"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "Не удалось открыть изображение: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Этот формат изображений не поддерживается"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Введите номера страниц, например 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "Лист {number, number} из {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Предыдущий лист"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Следующий лист"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Принтер"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "Сохранить как PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Принтеры не найдены"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Набор параметров"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Копии"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "Разобрать по копиям"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Страницы"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "Страница {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Диапазон"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Стороны"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Односторонняя"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Двусторонняя, по длинному краю"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Двусторонняя, по короткому краю"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Бумага"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "Ориентация"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Книжная"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Альбомная ориентация"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "На листе"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} страница"
+msgstr[1] "{count} страницы"
+msgstr[2] "{count} страниц"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Масштаб"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "По размеру бумаги"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Черно-белая"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Название набора"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Сохранить набор параметров…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Удалить набор параметров"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "Сохранить как PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Документ"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "Не удалось подготовить задание печати: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "Печать «{name}»"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "Сохранение «{name}»"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Принтеры других устройств сейчас недоступны"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Отправлено на принтер"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "Служба печати не отвечает"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "Служба печати не приняла задание"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Камера не найдена."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Сканер кодов"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Следующая камера"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "Конверт № 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "«{part}» — не страница и не диапазон страниц"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Есть только {count} страница"
+msgstr[1] "Есть только {count} страницы"
+msgstr[2] "Есть только {count} страниц"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "В диапазоне слишком много страниц"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "В диапазоне нет страниц"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Красный"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Зеленый"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Синий"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Тон"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Насыщенность"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Яркость"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Голубой"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Пурпурный"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Желтый"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Черный"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Непрозрачность"

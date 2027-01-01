@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "絶対パスを指定する必要があります"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "フォントが指定されていません"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "このフォントはインストールされていません"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "サンセリフ"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "セリフ"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "等幅"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "手書き"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "記号"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "絵文字"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "システムフォント"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "システムの等幅フォント"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "すべてのフォント"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "最近使用"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} イタリック"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "レギュラー"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "太字"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "ボールドイタリック"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "フォントなし"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "ファイルが不完全です"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "フォントのファイルではありません"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "ファイルにフォントがないか、多すぎます"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "ウェブフォント（WOFF）はインストールできません。このフォントのTTFまたはOTFバージョンを使ってください"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "ファイルが大きすぎます"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "フォントが壊れているか、対応していません"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "フォントに文字がありません"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "フォントに入力できる文字がありません"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "フォントに名前がありません"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "このファイルのフォントの1つが壊れています"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "ファイルにこのフォントはありません"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "ファイル名に対応していない文字が含まれています"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "「{name}」はすでにあります"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "「{name}」はもうゴミ箱にありません"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "ファイルに名前がありません"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "名前がドットで始まるファイルはインストールできません"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "「{font}」はシステムフォントのため変更できません"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "「{name}」をゴミ箱に入れられませんでした"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "「{file}」はシンボリックリンクのため移動できません"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "フォントを読み込み中です"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "一度に受け取ったリクエストが多すぎます。しばらくしてからもう一度試してください"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "ファイルが指定されていません"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "絶対パスを指定する必要があります"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "一度にインストールできるファイルは{count}個までです"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "フォントをインストール中"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "フォント"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "選択"

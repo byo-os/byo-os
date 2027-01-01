@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "ディスクイメージを開く…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "選択項目から新規イメージ…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "ディスク"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "マウント"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "ロックを解除…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "取り出す"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "First Aid"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "パーティション"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "消去…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "イメージから復元…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "ディスクユーティリティ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "ロックを解除"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "マウント解除"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "消去"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "復元"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "このディスクは故障しかけています。ファイルを別のディスクにコピーしてから、このディスクを交換してください。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "ディスクを読み取れませんでした"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "ディスクなし"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "ディスク：{disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "システムで使用中です。消去できません。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "{by, select, swap {システムのスワップ領域として使用中です} pool {ZFSプールで使用中です} group {ボリュームグループで使用中です} raid {RAIDで使用中です} btrfs {複数のディスクにまたがるBtrfsファイルシステムで使用中です} other {別のデバイスで使用中です}}。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "暗号化"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}、暗号化"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "このディスクにはパーティション用の領域がありません。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "このディスクは空か、フォーマットが不明です。使用するにはディスクを消去してください。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "空き領域"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "使用済み"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "空き"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "SSD"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "ハードディスク"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "利用できません"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "確認済み"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "故障の兆候あり"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "容量"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "パーティションマップ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "パーティション"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "接続"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "S.M.A.R.T.状況"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "シリアル番号"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "マウントされていません"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "マウントポイント"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "形式"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "ディスク"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "変更するパーティションまたは空き領域を選択してください。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "「適用」を選択するまで何も変更されません。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "予定されている変更"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "最後の変更を取り消す"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "パーティションを追加…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "サイズを変更…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "ディスクを消去"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "ボリュームを消去"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "パーティションを追加"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "「{name}」を消去"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "最大{size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "「{name}」のロックを解除"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "このボリュームのパスワードを入力してください。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "「{name}」の名称変更"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "{least}〜{most}のサイズを入力してください。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "「{name}」のサイズを変更"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "サイズを変更"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "その間にディスクが取り外されたか、変更されました。何も変更されていません。ディスクを確認してから、もう一度試してください。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "コンピューターはこのディスクから起動しています。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "このボリュームはシステムで必要です。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "このディスクは読み出し専用です。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "先にボリュームを選択してください。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "このボリュームは対応していません。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "このディスクは取り出せません。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "このディスクにはパーティションマップがありません。作成するにはディスクを消去してください。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "先にこのボリュームのロックを解除してください。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "このボリュームにはマウントできるファイルシステムがありません。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "このボリュームはすでにマウントされています。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "このボリュームはマウントされていません。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "このボリュームはロックされていません。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "先にディスクまたはパーティションを選択してください。"
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "ディスクイメージを「{disk}」自体に置くことはできません。別のディスクのファイルを選択してください。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "「{name}」はもうありません。"
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "「{name}」を開く権限がありません。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "「{name}」を読み取れませんでした：{error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "「{name}」はファイルではありません。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "「{name}」は空です。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "「{name}」は圧縮されています。先に展開してから、イメージを復元してください。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "「{name}」は{program}の仮想ディスクです。復元できるのは、.isoや.imgなどのRAWイメージだけです。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "「{name}」はAppleのディスクイメージです。復元できるのは、.isoや.imgなどのRAWイメージだけです。"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "{total}のうち{done}で読み取りが終了しました。"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "{done}まで読み取った後に失敗しました：{error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "ディスクイメージ用の空き領域が足りません。"
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "書き込みに失敗しました：{error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFIシステムパーティション"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOSブートパーティション"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft予約パーティション"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows回復パーティション"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "ブートローダーパーティション"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "スワップ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SDカード"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "ディスクイメージ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "暗号化ボリューム"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVMボリューム"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAIDボリューム"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "不良セクター"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "温度"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}時間"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "通電時間"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "ディスクサービスが動作していません。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "パスワードが入力されませんでした。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "この操作を行う権限がありません。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "使用中です。このディスクのファイルを開いているアプリを終了してから、もう一度試してください。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "すでにマウントされています。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "マウントされていません。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "ディスクが応答していません。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "ディスクサービスがディスクを開きませんでした：{error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "ディスクが取り外されました。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "パスワードが正しくない可能性があります。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "このディスクにはパーティションマップがありません。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "ファイルシステムに修復できないエラーがあります。サイズは変更されていません。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "ファイルを読み取れませんでした：{error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFSコンテナ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBootシステムコンテナ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "復旧コンテナ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "ブートパーティション"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "パーティションマップ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "「{name}」を起動できませんでした：{error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "「{name}」が予期せず終了しました。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "「{name}」の応答を読み取れませんでした。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "「authopen」に出力がありません。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "「authopen」に入力がありません。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "このイメージには開けるものがありません。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOSがすべてをディスクに書き込みませんでした。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "キャンセル中…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "先に、予定されている変更を適用するかキャンセルしてください。"
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "ディスクが変更されたため、予定されていた変更を破棄しました。"
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "First Aidが「{name}」でエラーを検出しました。"
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "ディスクイメージを開けませんでした。{error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "このディスクでの現在の操作が終わるまでお待ちください。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "「{name}」を開いています"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "ファイルシステムを作成するプログラムがインストールされていません。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "20 GBのようにサイズを入力してください。"
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "サイズではありません。"
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "このサイズにはできません。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "ディスクイメージ"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "ディスクイメージを開く"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "イメージから復元"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "ディスクイメージを作成"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "新規イメージ…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUIDパーティションマップ"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "マスターブートレコード"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format}の名前は最大{count}文字です。"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format}の名前に「{character}」は使えません。"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "名前の先頭に「-」や「%」は使えません。"
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "「{name}」は{by, select, swap {システムのスワップ領域として使用中です} pool {ZFSプールで使用中です} group {ボリュームグループで使用中です} raid {RAIDで使用中です} btrfs {複数のディスクにまたがるBtrfsファイルシステムで使用中です} other {別のデバイスで使用中です}}。"
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "内蔵"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "外付け"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "ディスクイメージ"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "仮想"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "このパーティションはもうありません。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "この新しいパーティションを削除してから、別のサイズで追加してください。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "サイズを変更できるのは、ファイルシステムのあるパーティションだけです。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "このコンピューターでは{format}パーティションのサイズ変更に対応していません。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "どこまで小さくできるかを調べるには、先にこのボリュームをマウントしてください。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "このパーティションのサイズを変更する空き領域がありません。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "削除できるのはパーティションだけです。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "サイズは{least}〜{most}にしてください。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "マスターブートレコードのディスクに作成できるパーティションは4つまでです。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "このパーティション用の空き領域が足りません。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "このディスクには拡張パーティションがありますが、まだ対応していません。"
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format}にはGUIDパーティションマップが必要です。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format}には{size}以上が必要です。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format}は最大{size}です。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "「{name}」はシステムで必要です。"
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "シリアル番号{number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "暗号化"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part}使用"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "ほか{count}個のボリューム"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "この操作は取り消せません。"
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "ディスク：{disk}。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "マウントされているボリュームは、先にマウント解除されます。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "中のデータはすべて削除されます。"
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "次のボリュームが、中のすべてのファイルとともに削除されます："
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "「{title}」を消去しますか？"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "「{title}」の内容をすべて「{image}」に置き換えますか？"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "削除されるパーティションのファイルはすべて失われます。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "先にファイルをバックアップしてください。完了するまで、ディスクを取り外したり、コンピューターの電源を切ったりしないでください。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "「{title}」に変更を適用しますか？"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "First Aidはファイルシステムのエラーを調べます。完了するまでボリュームを利用できないことがあります。"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "First Aidはファイルシステムのエラーを調べます。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "「{title}」でFirst Aidを実行しますか？"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "実行"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "First Aidがファイルシステムのエラーを検出しました。修復すると、壊れたファイルが削除されることがあります。このボリュームに必要なファイルがある場合は、先に別のディスクにコピーしてください。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "「{title}」を修復しますか？"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "修復"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "「{name}」（{size}）を削除"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "パーティションを追加（{format}、{size}）"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "「{name}」を追加（{format}、{size}）"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "「{name}」のサイズを{old}から{new}に変更"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "「{name}」を削除中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "パーティションを追加中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "「{name}」を追加中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "「{name}」のサイズを変更中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "「{title}」をマウント中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "「{title}」をマウント解除中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "「{title}」のロックを解除中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "「{title}」を取り出し中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "「{title}」を確認中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "「{title}」を修復中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "「{title}」の名称を変更中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "「{title}」を消去中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "「{title}」にパーティションを作成中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "「{title}」のイメージを作成中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "「{title}」を復元中"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "「{title}」の復元がキャンセルされました。使用する前にディスクを消去する必要があります。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "「{title}」を修復しました。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "「{title}」に問題はないようです。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "「{title}」を修復できませんでした。ファイルを別のディスクにコピーしてから、ボリュームを消去してください。"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "「{title}」のイメージを作成しました。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "「{title}」を復元しました。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "「{title}」をマウントできませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "「{title}」をマウント解除できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "「{title}」のロックを解除できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "「{title}」を取り出せませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "「{title}」を確認できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "「{title}」を修復できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "「{title}」の名称を変更できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "「{title}」を消去できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "「{title}」にパーティションを作成できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "「{title}」のイメージを作成できませんでした。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "「{title}」を復元できませんでした。"
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "ディスクを管理するサービスがインストールされていません。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "「{name}」をマウント解除中"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "「{name}」はまだ使用中です。使用しているアプリを終了してから、もう一度試してください。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "ファイルシステムを確認中"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "ファイルシステムを修復中"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "消去中"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "読み取り中"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "イメージは{size}で、「{name}」（{space}）より大きいです。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "書き込み中"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "仕上げ中"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "{count}件の変更のうち{done}件だけが行われました。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "開いています"

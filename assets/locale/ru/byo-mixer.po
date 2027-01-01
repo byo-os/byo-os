@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Монитор"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Звук"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Увеличить громкость"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Уменьшить громкость"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Микшер"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Коммутатор"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Показывать каналы"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Аудиомикшер"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Служба звука не отвечает."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Для «Аудиомикшера» нужен PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Звук недоступен"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Приложения"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Приложения, использующие микрофон"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Включить звук"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Громкость"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Вывод"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Ввод"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Нет устройств вывода"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Нет устройств ввода"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "У этого устройства нет регулировки громкости"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "По умолчанию ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Несколько устройств"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "В macOS пока нельзя менять громкость и устройство отдельных приложений."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Ни одно приложение не воспроизводит звук"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} поток"
+msgstr[1] "{count} потока"
+msgstr[2] "{count} потоков"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Источники"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Назначения"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "Монохромный"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Сабвуфер"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Задний левый"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Задний правый"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Боковой левый"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Боковой правый"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Канал {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Показывать уровни"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Показывать уровень ввода"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Включает микрофон, пока открыт «Аудиомикшер»"

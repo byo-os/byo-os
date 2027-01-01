@@ -1,0 +1,997 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Открыть образ диска…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Новый образ из выбранного…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Смонтировать"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Разблокировать…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Извлечь"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Первая помощь"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Раздел"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Стереть…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Восстановить из образа…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Дисковая утилита"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Разблокировать"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Размонтировать"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Стереть"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Восстановить"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Этот диск выходит из строя. Скопируйте файлы на другой диск, а затем замените этот."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Не удалось прочитать диски"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Нет дисков"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "на {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Используется системой. Его нельзя стереть."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Используется {by, select, swap {системой как пространство подкачки} pool {пулом ZFS} group {группой томов} raid {массивом RAID} btrfs {файловой системой Btrfs на нескольких дисках} other {другим устройством}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Зашифровано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, зашифрован"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "На этом диске нет места для разделов."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Этот диск пуст или имеет неизвестный формат. Чтобы использовать его, сотрите его."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Свободное место"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Использовано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Доступно"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Твердотельный накопитель"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Жесткий диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Недоступно"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "Проверено"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Выходит из строя"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Емкость"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Схема разделов"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Разделы"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Соединение"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "Состояние SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Серийный номер"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Не смонтировано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Точка монтирования"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "Формат"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Чтобы внести изменения, выберите раздел или свободное место."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Ничего не меняется, пока вы не выберете «Применить»."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Запланированные изменения"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Отменить последнее изменение"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Добавить раздел…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Изменить размер…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Стереть диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Стереть том"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Добавление раздела"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Стирание «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "До {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Разблокировка «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Введите пароль этого тома."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Переименование «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Введите размер от {least} до {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Изменение размера «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Изменить размер"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Диск тем временем был отключен или изменился. Никаких изменений не внесено. Проверьте диск и повторите попытку."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Ваш компьютер работает с этого диска."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Этот том нужен системе."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Этот диск доступен только для чтения."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Сначала выберите том."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Это не поддерживается для этого тома."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Этот диск нельзя извлечь."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "На этом диске нет схемы разделов. Чтобы создать ее, сотрите диск."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Сначала разблокируйте этот том."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "На этом томе нет файловой системы, которую можно смонтировать."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Этот том уже смонтирован."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Этот том не смонтирован."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Этот том не заблокирован."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Сначала выберите диск или раздел."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Образ диска не может находиться на самом «{disk}». Выберите файл на другом диске."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "«{name}» больше не существует."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "У вас нет разрешения на открытие «{name}»."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "Не удалось прочитать «{name}»: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "«{name}» — не файл."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "Файл «{name}» пуст."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "Файл «{name}» сжат. Сначала распакуйте его, а затем восстановите образ."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "«{name}» — виртуальный диск {program}. Восстановить можно только несжатые образы, например файлы .iso и .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "«{name}» — образ диска Apple. Восстановить можно только несжатые образы, например файлы .iso и .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Чтение прервалось после {done} из {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Не удалось прочитать данные после {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Недостаточно свободного места для образа диска."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Не удалось записать данные: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "Системный раздел EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "Загрузочный раздел BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Зарезервированный раздел Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Раздел восстановления Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Раздел загрузчика"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Подкачка"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD-карта"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Образ диска"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Зашифрованный том"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "Том LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "Том RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Поврежденные секторы"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Температура"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} час"
+msgstr[1] "{count} часа"
+msgstr[2] "{count} часов"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Время во включенном состоянии"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Служба дисков не запущена."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Пароль не введен."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "У вас нет разрешения это делать."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Диск используется. Завершите приложения, в которых открыты файлы с него, и повторите попытку."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Уже смонтировано."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Не смонтировано."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Диск не отвечает."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Служба дисков не открыла диск: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Диск отключен."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Возможно, пароль неверный."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "На этом диске нет схемы разделов."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "В файловой системе есть ошибки, которые не удалось исправить. Размер не изменен."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Не удалось прочитать файл: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "Контейнер APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "Системный контейнер iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Контейнер восстановления"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Загрузочный раздел"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Схема разделов"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "Не удалось запустить «{name}»: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "Программа «{name}» неожиданно завершила работу."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Не удалось прочитать ответ «{name}»."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "У «authopen» нет вывода."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "У «authopen» нет ввода."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "В этом образе нет ничего, что можно открыть."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS записала на диск не все данные."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Отмена…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Сначала примените или отмените запланированные изменения."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Запланированные изменения сброшены, так как диск изменился."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "«Первая помощь» нашла ошибки на «{name}»."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Не удалось открыть образ диска. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Дождитесь завершения текущей операции на этом диске."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Открытие «{name}»"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Программы для создания файловых систем не установлены."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Введите размер, например 20 ГБ."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Это не размер."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Такой размер невозможен."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Образы дисков"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Все файлы"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Открытие образа диска"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Восстановление из образа"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Создание образа диска"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Новый образ…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "Схема разделов GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Главная загрузочная запись"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Имена в {format} могут содержать до {count} символа."
+msgstr[1] "Имена в {format} могут содержать до {count} символов."
+msgstr[2] "Имена в {format} могут содержать до {count} символов."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Имена в {format} не могут содержать «{character}»."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Имена не могут начинаться с «-» или «%»."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "«{name}» используется {by, select, swap {системой как пространство подкачки} pool {пулом ZFS} group {группой томов} raid {массивом RAID} btrfs {файловой системой Btrfs на нескольких дисках} other {другим устройством}}."
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Внутренний"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "Внешний"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Образы дисков"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Виртуальный"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Этот раздел больше не существует."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Удалите этот новый раздел и добавьте раздел другого размера."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Изменить размер можно только у разделов с файловой системой."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Изменение размера разделов {format} на этом компьютере не поддерживается."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Сначала смонтируйте этот том, чтобы узнать, до какого размера его можно уменьшить."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Нет свободного места для изменения размера этого раздела."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Удалять можно только разделы."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Размер должен быть от {least} до {most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "На диске с главной загрузочной записью может быть до 4 разделов."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Недостаточно свободного места для этого раздела."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "На этом диске есть расширенный раздел, который пока не поддерживается."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "Для {format} нужна схема разделов GUID."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "Для {format} нужно не менее {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "Размер {format} может быть до {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "«{name}» нужен системе."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "серийный номер {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "зашифрован"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "использовано {part}"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "и еще {count} том"
+msgstr[1] "и еще {count} тома"
+msgstr[2] "и еще {count} томов"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Отменить это действие нельзя."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Расположение: {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Сначала будут размонтированы смонтированные тома."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Все данные на нем будут удалены."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Будет удалено вместе со всеми файлами:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "Стереть «{title}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Заменить все содержимое «{title}» на «{image}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Все файлы на удаленных разделах будут потеряны."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Сначала создайте резервную копию файлов. Не отключайте диск и не выключайте компьютер до завершения."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Применить изменения к «{title}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "«Первая помощь» проверяет файловую систему на наличие ошибок. До завершения том может быть недоступен."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "«Первая помощь» проверяет файловую систему на наличие ошибок."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Запустить «Первую помощь» для «{title}»?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Запустить"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "«Первая помощь» нашла ошибки в файловой системе. При исправлении поврежденные файлы могут быть удалены. Если вам нужны файлы с этого тома, сначала скопируйте их на другой диск."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "Исправить «{title}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Исправить"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Удалить «{name}» ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Добавить раздел ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Добавить «{name}» ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Изменить размер «{name}» с {old} на {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "Удаление «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Добавление раздела"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "Добавление «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Изменение размера «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "Монтирование «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "Размонтирование «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "Разблокировка «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "Извлечение «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "Проверка «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "Исправление «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Переименование «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "Стирание «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "Разбиение «{title}» на разделы"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Создание образа «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "Восстановление «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Восстановление «{title}» отменено. Прежде чем использовать диск, его нужно стереть."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "Ошибки на «{title}» исправлены."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "На «{title}» ошибок не найдено."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "Не удалось исправить «{title}». Скопируйте файлы на другой диск, а затем сотрите том."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "Образ «{title}» создан."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "Восстановление «{title}» завершено."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "Не удалось смонтировать «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "Не удалось размонтировать «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "Не удалось разблокировать «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "Не удалось извлечь «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "Не удалось проверить «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "Не удалось исправить «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "Не удалось переименовать «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "Не удалось стереть «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "Не удалось разбить «{title}» на разделы."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "Не удалось создать образ «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "Не удалось восстановить «{title}»."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Служба управления дисками не установлена."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "Размонтирование «{name}»"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "«{name}» еще используется. Завершите приложения, которые его используют, и повторите попытку."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Проверка файловой системы"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Исправление файловой системы"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Стирание"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "Чтение"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Размер образа — {size}, это больше, чем «{name}» ({space})."
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "Запись"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Завершение"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Внесено только {done} из {count} изменения."
+msgstr[1] "Внесено только {done} из {count} изменений."
+msgstr[2] "Внесено только {done} из {count} изменений."
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Открытие"

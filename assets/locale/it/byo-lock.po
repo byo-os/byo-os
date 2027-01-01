@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Accedi"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Sblocca"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Nome utente"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Scegli un utente"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Cambia utente"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Altro utente…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Nascondi tastiera"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Mostra tastiera"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Sospendi"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Riavvia"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Spegni"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Accesso non riuscito"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Impossibile avviare la sessione"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Impossibile bloccare lo schermo"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Impossibile verificare le password su questo computer."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Blocca"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Password non corretta"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Impossibile verificare le password su questo computer"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Impossibile verificare le password su questo computer ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Troppi tentativi. Riprova più tardi."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Autenticazione non riuscita ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Scorri verso l’alto per sbloccare"

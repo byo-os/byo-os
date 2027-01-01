@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Voce di sistema"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Il motore vocale non è più installato."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Il motore vocale non ha restituito alcun audio."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Il motore vocale si è chiuso in modo imprevisto."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Nessun dispositivo di uscita audio trovato."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Il formato audio {other} non è supportato."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "Voce"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Nessuna voce disponibile per questa lingua: {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Impossibile leggere il testo ad alta voce"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Lettura in corso"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Più lento"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Più veloce"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Interrompi lettura"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Installa voce…"

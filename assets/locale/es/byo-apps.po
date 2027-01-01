@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "El servicio “{name}” se ha reiniciado."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "El servicio “{name}” ya no se está ejecutando."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "Una parte del escritorio se ha cerrado inesperadamente"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "Informar…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” se ha cerrado inesperadamente"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "Volver a abrir"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "No se ha podido abrir “{name}”"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "Mostrar detalles"

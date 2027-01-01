@@ -1,0 +1,1037 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "レポートを保存…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "名前、アドレス、シリアル番号を含むレポートを保存…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "セクションをコピー"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "前のセクション"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "次のセクション"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "デバイス情報"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "検索結果"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count}件の結果"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "セクション"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "情報を収集中…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "情報がありません"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "このコンピューター"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "支援ソフトウェア"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "仮想マシン"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "ノートパソコン"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "タブレット"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "一体型"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "サーバー"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "シングルボード"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "モデル"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "プロセッサ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "マザーボード"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "ファームウェア"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "シリアル番号"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "システム"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "オペレーティングシステム"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "カーネル"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "稼働時間"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "ファミリー{family}、モデル{model}、ステッピング{step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "製造元"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "マイクロコード"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "プロセッサ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "コア"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "スレッド"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "最大周波数"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "最小周波数"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "ガバナー"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "機能"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "対応"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level}データ"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level}命令"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "キャッシュ"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "キャッシュされたファイル"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "書き込み待ち"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "共有"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "インストール済み"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "モジュール{place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "部品番号"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "ドライバー"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "ドライバーのバージョン"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "使用中"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "使用中のメモリ"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "バス"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "内蔵ディスプレイ"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size}インチ（{width} × {height} cm）"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "ネイティブ解像度"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "製造時期"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "接続先"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "システム"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "ホームフォルダー"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "起動"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD（NVMe）"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "メモリカード"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "光学式ドライブ"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "仮想ディスク"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "リムーバブルディスク"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "ハードディスク"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "パーティション{name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "ブリッジ"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPNまたは仮想マシン"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "仮想"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "アドレス"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "ルーター"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "信号"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "受信済み"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "送信済み"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "MACアドレス"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "DNSサーバー"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "アダプター{name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "インターフェイス"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "チップ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "不明なデバイス"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "電源"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "USBのバージョン"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "ポート"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "カードの製造元"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "リンク"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "トラックパッド"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "タッチスクリーン"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "ゲームコントローラー"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "マウス"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "ボタン"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "内蔵"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "内蔵（I²C）"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "内蔵（SPI）"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "接続"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "電源（{name}）"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "電源に接続済み、充電していません"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "充電中"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "放電中"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "フル充電"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "バッテリー（{name}）"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "残量"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "状態"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "フル充電時の容量"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "充放電回数"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "電圧"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "種類"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "温度{number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} rpm"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "ファン{number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "電力{number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "電圧{number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "電流{number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "温度"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "カーネルのビルド"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "パッケージ"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "プロセッサ（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "グラフィックス（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "ディスク（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "マザーボード（{name}）"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi（{name}）"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count}バイト"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "アクティビティ"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "平均負荷（1、5、15分）"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "コアの使用率"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "コア{number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "使用率"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "空き"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "使用中のスワップ"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "リムーバブル、読み出し専用"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "リムーバブル"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "読み出し専用"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "形式"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "マウントポイント"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "モデルID"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "モデル番号"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "ハードウェアUUID"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "高性能"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "高効率"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "レベル{number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "周波数"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "{name}コア"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1命令"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1データ"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "モジュール"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "オン、メインディスプレイ"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "解像度"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "表示サイズ"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "ディスク"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "内蔵"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "外付け"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "場所"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "チャンネル"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "信号とノイズ"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "セキュリティ"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "アダプター"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "チップ"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "左{percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "右{percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "ケース{percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "出力と入力"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "出力"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "入力"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "デフォルトの用途"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "出力チャンネル"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "入力チャンネル"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "サンプルレート"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "スロット"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "リンク速度"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "リンク幅"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "マウスまたはトラックパッド"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "タッチまたはペン"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "状態"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "電源"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "起動ディスク"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "システム整合性保護"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "ユーザー"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}、残り{time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "このコンピューターの情報を収集中"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "レポートを保存"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "テキスト"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "レポートを保存できませんでした"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "概要"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "ディスプレイ"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "入力デバイス"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "センサー"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "ソフトウェア"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} / {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count}日"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count}時間"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count}分"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "1分未満"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "デバイス情報、{time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "バージョン{number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent}（推奨）"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "拡大率"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "ミュート中"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "音量"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Wi-Fi接続"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Ethernet接続"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "VPN接続"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "{name}接続"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "信号強度"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "暗号化"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "現在の状態"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "フル充電までの時間"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "残り時間"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "低電力"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "バランス"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "高パフォーマンス"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "電力プロファイル"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "デスクトップのコンポーネント"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "応答なし"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "実行中"
