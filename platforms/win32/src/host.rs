@@ -45,14 +45,16 @@ const TIMER: usize = 1;
 /// A window without content comes after this time anyway.
 const PATIENCE: Duration = Duration::from_millis(500);
 
+// It is there until the program ends. Giving back what Direct3D has can wait forever by then, as its threads are gone, and Windows takes it
+// back anyway.
 thread_local! {
-    static HOST: OnceCell<Rc<Host>> = const { OnceCell::new() };
+    static HOST: OnceCell<&'static Host> = const { OnceCell::new() };
 }
 
 /// The host, once there is one
-pub fn host() -> Option<Rc<Host>> {
+pub fn host() -> Option<&'static Host> {
     // While the program ends, windows still get messages.
-    HOST.try_with(|host| host.get().cloned()).ok().flatten()
+    HOST.try_with(|host| host.get().copied()).ok().flatten()
 }
 
 pub struct Host {
@@ -173,7 +175,7 @@ pub fn run() -> Result<()> {
         has_app_id: false,
         shot: Shot::wanted(),
     };
-    let host = Rc::new(Host {
+    let host: &Host = Box::leak(Box::new(Host {
         engine: RefCell::new(engine),
         state: RefCell::new(state),
         inputs: RefCell::default(),
@@ -189,9 +191,9 @@ pub fn run() -> Result<()> {
         dialogs: Dialogs::default(),
         selects: RefCell::default(),
         is_woken,
-    });
+    }));
     HOST.with(|cell| {
-        let _ = cell.set(host.clone());
+        let _ = cell.set(host);
     });
     host.step();
     host.turn();
