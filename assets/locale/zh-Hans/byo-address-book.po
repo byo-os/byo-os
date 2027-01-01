@@ -1,0 +1,353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "无名称"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "街道"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "地址第 2 行"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "邮政编码"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "城市"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "国家/地区"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "网站"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "前缀"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "名字"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "中间名"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "姓氏"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "后缀"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "昵称"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "公司"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "部门"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "职务"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "新建联系人"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "新建群组"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "全部导出…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "名片"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "发送电子邮件"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "群组"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "合并所选项"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "显示重复项"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "重命名群组"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "删除群组"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "按姓氏排序"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "按名字排序"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "向全部发送电子邮件"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "所有联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "通讯录"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "重复项"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "结果"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "全部合并"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} 张名片"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "合并"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "联系人服务未运行"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "未选择联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "无联系人"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} 位联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "手机"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "住宅"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "工作"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "工作手机"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "主要"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "传真"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "住宅传真"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "工作传真"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "寻呼机"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "车载电话"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "呼叫"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "邮件"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "地图"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "消息"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} 岁"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "生日"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "备忘录"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "新联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "编辑联系人"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "更多栏位"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} 或 {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "选取照片…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "移除照片"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "标签"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "联系人服务未运行，或“联系人”未获准使用该服务。"
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "你没有权限进行此更改。"
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "通讯录"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "清理"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "没有应用可以打开链接，或“联系人”未获准打开其他应用。"
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "无法打开此项目"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "无法保存联系人"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "无法重命名群组"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "无法完成此操作"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "新群组 {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "用于打开文件和链接的服务未运行。"
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "图像"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "第一个通讯录"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "排序方式"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "默认通讯录"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "适用于未选择通讯录时新建的联系人"

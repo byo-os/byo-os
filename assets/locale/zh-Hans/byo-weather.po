@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "服务器已更改。请重试。"
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "无法连接到服务器。"
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "服务器发送了无效的响应。"
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "服务器拒绝了请求。"
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "服务器繁忙。请稍后重试。"
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "服务器报告了错误。"
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "没有地点。"
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "该地点不存在。"
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "没有可撤销的操作。"
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "坐标无效。"
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "缺少名称。"
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "缺少搜索文本。"
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "天气数据来自挪威气象研究所 (MET Norway)"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "大部晴朗"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "局部多云"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "多云"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "雾"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "雨"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "雷雨"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "阵雨"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "雷阵雨"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "小雨"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "小雷雨"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "小阵雨"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "小雷阵雨"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "大雨"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "强雷雨"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "强阵雨"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "强雷阵雨"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "雷电伴雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "阵性雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "雷电伴阵性雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "小雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "雷电伴小雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "小阵性雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "雷电伴小阵性雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "强雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "雷电伴强雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "强阵性雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "雷电伴强阵性雨夹雪"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "雪"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "雷电伴雪"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "阵雪"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "雷电伴阵雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "小雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "雷电伴小雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "小阵雪"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "雷电伴小阵雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "大雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "雷电伴大雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "强阵雪"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "雷电伴强阵雪"

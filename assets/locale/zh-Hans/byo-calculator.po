@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "基本"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "科学"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "程序员"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "表达式无效"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "不能除以零"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "不是实数"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "未定义"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "数值过大"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "仅限从 0 开始的整数"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "角度过大"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "复制算式"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "使用所选结果"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "复制所选结果"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "清除历史记录"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "记忆"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "读取"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "减去"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "历史记录"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "数字"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "角度"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "弧度"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "十六进制"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "十进制"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "八进制"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "二进制"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "有符号"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "计算器"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "模式"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "无法在此处粘贴该内容"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "使用"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "角度"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "弧度"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "随机"

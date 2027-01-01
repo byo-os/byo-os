@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Available"
+msgstr "可用"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "显示更少"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "显示全部"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "其他下载项"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "管理组件…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "更多语言"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "词典"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "词典"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "返回和前进"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "词典服务未运行"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "键入词语以查询"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "没有“{text}”的结果"
+
+#: apps/lexicon/src/draw.rs
+msgid "Installed"
+msgstr "已安装"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "移除“{name}”？"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "其文件将被删除。"
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "无法移除“{name}”：{error}"

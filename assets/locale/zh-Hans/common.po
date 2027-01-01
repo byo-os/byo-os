@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "文件"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "编辑"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "显示"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "插入"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "格式"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "前往"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "窗口"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "帮助"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "工具"
 
 msgid "OK"
-msgstr ""
+msgstr "确定"
 
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 msgid "Save As…"
-msgstr ""
+msgstr "另存为…"
 
 msgid "Save…"
-msgstr ""
+msgstr "保存…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "不保存"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "不保存"
 
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 msgid "Delete…"
-msgstr ""
+msgstr "删除…"
 
 msgid "Remove"
-msgstr ""
+msgstr "移除"
 
 msgid "Remove…"
-msgstr ""
+msgstr "移除…"
 
 msgid "Add"
-msgstr ""
+msgstr "添加"
 
 msgid "Add…"
-msgstr ""
+msgstr "添加…"
 
 msgid "Create"
-msgstr ""
+msgstr "创建"
 
 msgid "Continue"
-msgstr ""
+msgstr "继续"
 
 msgid "Skip"
-msgstr ""
+msgstr "跳过"
 
 msgid "Try Again"
-msgstr ""
+msgstr "重试"
 
 msgid "Allow"
-msgstr ""
+msgstr "允许"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "不允许"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "不允许"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "允许一次"
 
 msgid "More Info"
-msgstr ""
+msgstr "更多信息"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "恢复默认设置"
 
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 msgid "Settings…"
-msgstr ""
+msgstr "设置…"
 
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 msgid "Print"
-msgstr ""
+msgstr "打印"
 
 msgid "Print…"
-msgstr ""
+msgstr "打印…"
 
 msgid "Share"
-msgstr ""
+msgstr "共享"
 
 msgid "Share…"
-msgstr ""
+msgstr "共享…"
 
 msgid "Undo"
-msgstr ""
+msgstr "撤销"
 
 msgid "Redo"
-msgstr ""
+msgstr "重做"
 
 msgid "Cut"
-msgstr ""
+msgstr "剪切"
 
 msgid "Copy"
-msgstr ""
+msgstr "复制"
 
 msgid "Paste"
-msgstr ""
+msgstr "粘贴"
 
 msgid "Select All"
-msgstr ""
+msgstr "全选"
 
 msgid "Quit"
-msgstr ""
+msgstr "退出"
 
 msgid "Find"
-msgstr ""
+msgstr "查找"
 
 msgid "Find…"
-msgstr ""
+msgstr "查找…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "查找下一个"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "查找上一个"
 
 msgid "Replace"
-msgstr ""
+msgstr "替换"
 
 msgid "Replace…"
-msgstr ""
+msgstr "替换…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "全部替换"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 msgid "Close Window"
-msgstr ""
+msgstr "关闭窗口"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "打开"
 
 msgid "Open…"
-msgstr ""
+msgstr "打开…"
 
 msgid "Open With"
-msgstr ""
+msgstr "打开方式"
 
 msgid "Open With…"
-msgstr ""
+msgstr "打开方式…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 msgid "Forward"
-msgstr ""
+msgstr "前进"
 
 msgid "Next"
-msgstr ""
+msgstr "下一个"
 
 msgid "Previous"
-msgstr ""
+msgstr "上一个"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "编辑"
 
 msgid "Edit…"
-msgstr ""
+msgstr "编辑…"
 
 msgid "Rename"
-msgstr ""
+msgstr "重命名"
 
 msgid "Rename…"
-msgstr ""
+msgstr "重命名…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "制作副本"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "新建"
 
 msgid "New Window"
-msgstr ""
+msgstr "新建窗口"
 
 msgid "New Tab"
-msgstr ""
+msgstr "新建标签页"
 
 msgid "New Folder"
-msgstr ""
+msgstr "新建文件夹"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "关闭标签页"
 
 msgid "Choose…"
-msgstr ""
+msgstr "选取…"
 
 msgid "Change…"
-msgstr ""
+msgstr "更改…"
 
 msgid "Apply"
-msgstr ""
+msgstr "应用"
 
 msgid "Reset"
-msgstr ""
+msgstr "重置"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "清除"
 
 msgid "Refresh"
-msgstr ""
+msgstr "刷新"
 
 msgid "Reload"
-msgstr ""
+msgstr "重新载入"
 
 msgid "Update"
-msgstr ""
+msgstr "更新"
 
 msgid "Install"
-msgstr ""
+msgstr "安装"
 
 msgid "Install…"
-msgstr ""
+msgstr "安装…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "卸载"
 
 msgid "Download"
-msgstr ""
+msgstr "下载"
 
 msgid "Export…"
-msgstr ""
+msgstr "导出…"
 
 msgid "Import…"
-msgstr ""
+msgstr "导入…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "显示"
 
 msgid "Hide"
-msgstr ""
+msgstr "隐藏"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "在“文件”中显示"
 
 msgid "Show Info"
-msgstr ""
+msgstr "显示简介"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "移到回收站"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "放大"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "缩小"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "实际大小"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "缩放以适合"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "进入全屏"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "退出全屏"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "自定义工具栏…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "隐藏边栏"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "显示边栏"
 
 msgid "Play"
-msgstr ""
+msgstr "播放"
 
 msgid "Pause"
-msgstr ""
+msgstr "暂停"
 
 msgid "Resume"
-msgstr ""
+msgstr "继续"
 
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 msgid "Mute"
-msgstr ""
+msgstr "静音"
 
 msgid "Connect"
-msgstr ""
+msgstr "连接"
 
 msgid "Connect…"
-msgstr ""
+msgstr "连接…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "断开连接"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "正在连接…"
 
 msgid "Connected"
-msgstr ""
+msgstr "已连接"
 
 msgid "Not connected"
-msgstr ""
+msgstr "未连接"
 
 msgid "Loading…"
-msgstr ""
+msgstr "正在载入…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "正在等待…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "正在搜索…"
 
 msgid "Paused"
-msgstr ""
+msgstr "已暂停"
 
 msgid "No Results"
-msgstr ""
+msgstr "无结果"
 
 msgid "No results"
-msgstr ""
+msgstr "无结果"
 
 msgid "Untitled"
-msgstr ""
+msgstr "未命名"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "其他"
 
 msgid "Unknown"
-msgstr ""
+msgstr "未知"
 
 msgid "Automatic"
-msgstr ""
+msgstr "自动"
 
 msgid "Default"
-msgstr ""
+msgstr "默认"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "自定义"
 
 msgid "Custom…"
-msgstr ""
+msgstr "自定义…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "开"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "关"
 
 msgid "Yes"
-msgstr ""
+msgstr "是"
 
 msgid "No"
-msgstr ""
+msgstr "否"
 
 msgid "Never"
-msgstr ""
+msgstr "永不"
 
 msgid "Always"
-msgstr ""
+msgstr "始终"
 
 msgid "Today"
-msgstr ""
+msgstr "今天"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "昨天"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "明天"
 
 msgid "Name"
-msgstr ""
+msgstr "名称"
 
 msgid "Title"
-msgstr ""
+msgstr "标题"
 
 msgid "Size"
-msgstr ""
+msgstr "大小"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "种类"
 
 msgid "Type"
-msgstr ""
+msgstr "类型"
 
 msgid "Status"
-msgstr ""
+msgstr "状态"
 
 msgid "Date"
-msgstr ""
+msgstr "日期"
 
 msgid "Time"
-msgstr ""
+msgstr "时间"
 
 msgid "Description"
-msgstr ""
+msgstr "描述"
 
 msgid "Details"
-msgstr ""
+msgstr "详细信息"
 
 msgid "Version"
-msgstr ""
+msgstr "版本"
 
 msgid "Password"
-msgstr ""
+msgstr "密码"
 
 msgid "Username"
-msgstr ""
+msgstr "用户名"
 
 msgid "Email"
-msgstr ""
+msgstr "电子邮件"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "地址"
 
 msgid "Folder"
-msgstr ""
+msgstr "文件夹"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "文件"
 
 msgid "Files"
-msgstr ""
+msgstr "文件"
 
 msgid "Device"
-msgstr ""
+msgstr "设备"
 
 msgid "Devices"
-msgstr ""
+msgstr "设备"
 
 msgid "Computer"
-msgstr ""
+msgstr "电脑"
 
 msgid "Phone"
-msgstr ""
+msgstr "手机"
 
 msgid "Color"
-msgstr ""
+msgstr "颜色"
 
 msgid "Font"
-msgstr ""
+msgstr "字体"
 
 msgid "Language"
-msgstr ""
+msgstr "语言"
 
 msgid "Region"
-msgstr ""
+msgstr "地区"
 
 msgid "General"
-msgstr ""
+msgstr "通用"
 
 msgid "Appearance"
-msgstr ""
+msgstr "外观"
 
 msgid "Advanced"
-msgstr ""
+msgstr "高级"
 
 msgid "Privacy"
-msgstr ""
+msgstr "隐私"
 
 msgid "Notifications"
-msgstr ""
+msgstr "通知"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "键盘"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "显示器"
 
 msgid "Sound"
-msgstr ""
+msgstr "声音"
 
 msgid "Network"
-msgstr ""
+msgstr "网络"
 
 msgid "Battery"
-msgstr ""
+msgstr "电池"
 
 msgid "Storage"
-msgstr ""
+msgstr "存储空间"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "内存"
 
 msgid "Help"
-msgstr ""
+msgstr "帮助"
 
 msgid "Learn More"
-msgstr ""
+msgstr "了解更多"
 
 msgid "Get Started"
-msgstr ""
+msgstr "开始使用"
 
 msgid "Sign In"
-msgstr ""
+msgstr "登录"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "登录…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "退出登录"
 
 msgid "Turn On"
-msgstr ""
+msgstr "打开"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "关闭"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "左"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "右"
 
 msgid "Center"
-msgstr ""
+msgstr "居中"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "顶部"
 
 msgid "Bottom"
-msgstr ""
+msgstr "底部"
 
 msgid "Small"
-msgstr ""
+msgstr "小"
 
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 msgid "Large"
-msgstr ""
+msgstr "大"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "浅色"
 
 msgid "Dark"
-msgstr ""
+msgstr "深色"
 
 msgid "Desktop"
-msgstr ""
+msgstr "桌面"
 
 msgid "Downloads"
-msgstr ""
+msgstr "下载"
 
 msgid "Documents"
-msgstr ""
+msgstr "文档"
 
 msgid "Pictures"
-msgstr ""
+msgstr "图片"
 
 msgid "Music"
-msgstr ""
+msgstr "音乐"
 
 msgid "Videos"
-msgstr ""
+msgstr "视频"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "回收站"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "快速查看"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "发送"
 
 msgid "Send…"
-msgstr ""
+msgstr "发送…"
 
 msgid "Receive"
-msgstr ""
+msgstr "接收"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "最近使用"
 
 msgid "Favorites"
-msgstr ""
+msgstr "个人收藏"
 
 msgid "Sort By"
-msgstr ""
+msgstr "排序方式"
 
 msgid "View As"
-msgstr ""
+msgstr "显示方式"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "列表"
 
 msgid "Grid"
-msgstr ""
+msgstr "网格"
 
 msgid "Error"
-msgstr ""
+msgstr "错误"
 
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "已复制"
 
 msgid "Move Up"
-msgstr ""
+msgstr "上移"
 
 msgid "Move Down"
-msgstr ""
+msgstr "下移"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "向左旋转"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "向右旋转"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "上一个标签页"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "下一个标签页"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "固定"
 
 msgid "Unpin"
-msgstr ""
+msgstr "取消固定"
 
 msgid "Preview"
-msgstr ""
+msgstr "预览"
 
 msgid "Options"
-msgstr ""
+msgstr "选项"
 
 msgid "Not Now"
-msgstr ""
+msgstr "以后再说"

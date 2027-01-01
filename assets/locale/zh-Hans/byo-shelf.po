@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "暂存架"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "隐藏暂存架"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "将项目拖到此处"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "移除“{name}”"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "拖动全部"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "图像"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "联系人"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "文本"
+
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "项目"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} 个项目"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 个文件"

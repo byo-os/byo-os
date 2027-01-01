@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/notes/src/draw.rs
+msgid "New Note"
+msgstr "Nova Nota"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Exportar como Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Exportar como Texto…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Desfazer Apagar"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Cabeçalho"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Subtítulo"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Corpo"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Citação"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Bloco de Código"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Lista com Marcadores"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Lista Numerada"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Negrito"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "Itálico"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Sublinhado"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Tachado"
+
+#: apps/notes/src/draw.rs
+msgid "Code"
+msgstr "Código"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Adicionar Link…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Nota"
+
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Fixados"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Mover Para"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Colocar de Volta"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Ordenar por Data de Edição"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Ordenar por Título"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Tela Cheia"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Apagar Definitivamente"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+msgid "Notes"
+msgstr "Notas"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Pastas"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Estilo"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Estilo de Texto"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Listas"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Adicionar Link"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Apagadas Recentemente"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Resultados"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Todas as Notas"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Apagar Tudo"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Não é possível exibir"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Nenhum texto adicional"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Nenhuma Nota Selecionada"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "Este arquivo não é de texto ou é grande demais para ser aberto"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Esta nota será apagada definitivamente 30 dias depois de ter sido movida para cá."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Comece a escrever"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Endereço do link"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Remover Link"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Não é possível desfazer esta ação."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "Não foi possível abrir a nota"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "Não foi possível salvar a nota"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Esta nota também foi alterada em outro lugar"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "As duas versões foram mantidas como notas separadas."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "Não foi possível criar a nota"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Não foi possível concluir a ação"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Apagar esta nota definitivamente?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Não foi possível apagar algumas notas"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Não foi possível colocar uma nota de volta"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "Não foi possível criar a pasta"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "Não foi possível renomear a pasta"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "Não foi possível apagar a pasta"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Não foi possível abrir “{name}”"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Isto não é um arquivo de texto."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Exportar Nota"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Exportar"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "Não foi possível exportar a nota"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Importar Notas"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Texto"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "Apagar definitivamente todas as notas em “Apagadas Recentemente”?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Data de edição"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Ordenar por"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Novas notas"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Pasta padrão"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Se nenhuma pasta estiver selecionada"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Começar com"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Isto não é uma nota."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Só notas apagadas podem ser apagadas definitivamente."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Esta pasta não pode ser apagada."
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Nenhuma nota"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} nota"
+msgstr[1] "{count} notas"

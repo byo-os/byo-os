@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "还有：{name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "昵称"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "公司"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "部门"
+
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "职务"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "生日：{date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "生日的格式必须为 1985-04-12 或 --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "此图像过大。"
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "此文件不是支持的图像。"
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "联系人"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "该联系人不存在。"
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "此联系人没有照片。"
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "无法读取照片。"
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "没有可更改的通讯录。"
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "选择至少两位联系人进行合并。"
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "该群组不存在。"
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "该文件不存在。"
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "该通讯录不存在。"

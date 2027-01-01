@@ -1,0 +1,557 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "该文件不存在。"
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "你没有权限。"
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "磁盘已满。"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "这不是普通文件。"
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "文件过大。"
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "该文件不是 UTF-8 文本。请先使用 msgconv 转换。"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "这不是翻译文件。"
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "从模板新建…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "打开最近使用"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "复原到已保存的版本"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "从模板更新…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "从源代码更新…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "语言和复数形式…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "选取术语表…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "复制原文"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "清除译文"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "需要完善"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "未翻译"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "有问题"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "按文件中的顺序排序"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "按未翻译优先排序"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "按字母顺序排序"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "批准并继续"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "下一个未完成项"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "上一个未完成项"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "翻译"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "使用第一个建议"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "使用第二个建议"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "使用第三个建议"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "建议译文"
+
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "校对"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "翻译未翻译的文本"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "停止翻译"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "交给智能体…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "写作工具设置…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "译文编辑器"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — 已编辑"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "清除菜单"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "未打开翻译"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "打开 PO 文件，或从模板开始翻译。"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number}/{count}"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "文件中的顺序"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "未翻译优先"
+
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "字母顺序"
+
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "排序"
+
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "已翻译"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "文本"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "正在翻译 {number}/{count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "已翻译 {number}/{count}"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "未选择文本"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "这是模板。从中创建翻译，即可翻译其文本。"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "新建翻译…"
+
+#: apps/translations/src/draw.rs
+msgid "Original"
+msgstr "原始"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "复数"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "之前的原文"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "上下文：{context}"
+
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "还有 {count} 个"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "插入译文"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "{numbers} 的译文"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "译文"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "术语表中“{term}”的译文为“{translation}”。"
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "正在翻译…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "建议"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "此文件"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "无法显示译文。"
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "尚未翻译"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "译者备注"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "给其他译者的备注"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "新建翻译"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "语言和复数形式"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "每个数字使用的复数形式，采用 Gettext 的写法"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "复数形式"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "模板"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "无法打开“{name}”"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "无法保存文件"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "要保存对“{name}”的更改吗？"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "如果不保存，更改将会丢失。"
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "你有未保存的更改，而另一个程序也更改了该文件。"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}”已更改"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "丢弃我的更改"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "保留我的更改"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "将“{name}”复原到已保存的版本？"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "此后的所有更改都将会丢失。"
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "复原"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "写作工具不可用"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "检查写作工具设置。"
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "打开“设置”"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "打开翻译"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "选取模板"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "保存翻译"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "选取程序的文件夹"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "选取术语表"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "术语表"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "无法读取术语表"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "术语表是包含术语列表的 TOML 文件。"
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "未找到文本"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "该文件夹必须属于在 tr! 中包含文本的 Rust 程序。"
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "无法读取文件夹"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} 条新文本"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} 条相似文本，需要完善"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "已移除 {count} 条文本"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "翻译已是最新"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "翻译已更新"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} 条文本未翻译"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "选择语言"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "复数形式无效"
+
+#: apps/translations/src/settings.rs
+msgid "Translator"
+msgstr "翻译工具"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "你的姓名和电子邮件地址会保存在包含“最后译者”字段的文件中"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "从其他文件中提供建议"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "在所打开文件附近的同语言文件中查找相似文本"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "正在翻译“{name}”"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count} 条文本无法翻译"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "返回的译文未保留程序插入文本中的内容。"
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "无法翻译该文本"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "将文件 {path} 翻译成{language}。"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "其中有 {count} 条文本尚未完成：没有译文的文本，以及标记为模糊的文本。"
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "大括号中的参数和所有其他文本保持原样。"
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "使用术语表 {path} 中的术语和风格。"
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "使用此命令检查结果：{command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "将你不确定的内容标记为模糊。"
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "无法打开“智能体”"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "请确认已安装“智能体”应用。"
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "复数形式的数量为 {found}，应为 {expected}。"
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "大括号不匹配。"
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "原文中没有 {name}。"
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "缺少 {name}。"
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "开头或结尾有多余的空格。"
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "原文开头或结尾有空格。"
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "结尾的“…”与原文不一致。"
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "请使用“…”，而不是三个句点。"
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "原文不以句号结尾。"
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "行数与原文不一致。"
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "包含不可见字符。"

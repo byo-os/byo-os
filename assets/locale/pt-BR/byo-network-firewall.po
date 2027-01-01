@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "Envio de e-mail"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "Hora"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "DNS criptografado"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "Porta {number} ({protocol})"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "Permitir que um programa desconhecido se conecte a {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "Permitir que “{name}” se conecte a {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "Uma vez"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "Até reiniciar"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "Só conexões com {to}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "Permitido se você não responder"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "Negado se você não responder"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "Mais {count} solicitação"
+msgstr[1] "Mais {count} solicitações"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "Negar"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "O firewalld não está respondendo."
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "É necessária uma senha de administrador."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "O firewalld não conhece este serviço."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "Esta porta não é válida."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "O firewalld não pode fazer isto."
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "Este sistema não usa o systemd."
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "Erro desconhecido"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "Use o Ajustes do Sistema para alterar o firewall."
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "O OpenSnitch não está instalado."
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "Não foi possível abrir o Ajustes do Sistema."
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "Esta zona não existe."
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "Esta regra não existe mais."
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "“{typed}” não é um serviço ou uma porta conhecida."
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "Outra instalação está em andamento."
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "O OpenSnitch não está em execução."
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "Esta conexão não está mais na lista."
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "A regra “{name}” bloqueia isto. Desative-a primeiro."
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "para {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "para a rede {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "na porta {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "com {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "para o comando “{data}”"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "para o usuário {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "via {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "para hosts que correspondem a {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "na lista {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "Encaminhado: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "O ufw não está instalado."
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "O ufw não pode fazer isto."
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "O sistema não tem como pedir uma senha aqui."

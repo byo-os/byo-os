@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "图像，{width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "图像"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name}和另外 {count} 个"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "还有 {count} 个"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "未知应用"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "带格式的文本"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "剪贴板历史记录"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "搜索剪贴板历史记录"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "在窗口中打开"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "粘贴为纯文本"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "文本"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "链接"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "颜色"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "图像"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "剪贴板历史记录（已暂停）"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "剪贴板"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "删除未固定的项目"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "剪贴板历史记录已暂停。如需继续，请从菜单栏的剪贴板菜单中选择“继续”。"
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "你复制的项目会显示在此处"

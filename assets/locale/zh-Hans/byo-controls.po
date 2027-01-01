@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Space"
+msgstr "空格"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Flexible Space"
+msgstr "弹性空格"
+
+#: services/controls/src/bars.rs
+msgctxt "toolbar"
+msgid "Separator"
+msgstr "分隔符"
+
+#: services/controls/src/bars.rs
+#: services/controls/src/bottom.rs
+msgid "More"
+msgstr "更多"
+
+#: services/controls/src/bars.rs
+msgid "Icon and Text"
+msgstr "图标和文本"
+
+#: services/controls/src/bars.rs
+msgid "Icon Only"
+msgstr "仅图标"
+
+#: services/controls/src/customize.rs
+msgid "Customize Toolbar"
+msgstr "自定义工具栏"
+
+#: services/controls/src/customize.rs
+msgid "Drag items into the toolbar to add them, or out of it to remove them."
+msgstr "将项目拖入工具栏即可添加，拖出即可移除。"
+
+#: services/controls/src/customize.rs
+msgid "Hidden because the toolbar is too narrow"
+msgstr "工具栏太窄，因此已隐藏"
+
+#: services/controls/src/letters.rs
+msgid "Section index"
+msgstr "分节索引"
+
+#: services/controls/src/reorder.rs
+msgid "Reorder {name}"
+msgstr "重新排列“{name}”"
+
+#: services/controls/src/tabs/drawing.rs
+msgid "Search tabs"
+msgstr "搜索标签页"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs Below"
+msgstr "关闭下方标签页"
+
+#: services/controls/src/tabs.rs
+msgid "Close Tabs to the Right"
+msgstr "关闭右侧标签页"
+
+#: services/controls/src/tabs.rs
+msgid "Unpin Tab"
+msgstr "取消固定标签页"
+
+#: services/controls/src/tabs.rs
+msgid "Pin Tab"
+msgstr "固定标签页"
+
+#: services/controls/src/tabs.rs
+msgid "Unmute Tab"
+msgstr "取消标签页静音"
+
+#: services/controls/src/tabs.rs
+msgid "Mute Tab"
+msgstr "将标签页静音"
+
+#: services/controls/src/tabs.rs
+msgid "Move Tab to New Window"
+msgstr "将标签页移到新窗口"
+
+#: services/controls/src/tabs.rs
+msgid "Show All Tabs"
+msgstr "显示所有标签页"
+
+#: services/controls/src/tabs.rs
+msgid "Close Other Tabs"
+msgstr "关闭其他标签页"

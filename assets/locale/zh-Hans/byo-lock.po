@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "登录"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "解锁"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "用户名"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "选择用户"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "切换用户"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "其他用户…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "隐藏键盘"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "显示键盘"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "睡眠"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "重新启动"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "关机"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "登录失败"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "无法启动会话"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "无法锁定屏幕"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "这台电脑无法验证密码。"
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "锁定"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "密码不正确"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "这台电脑无法验证密码"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "这台电脑无法验证密码（{result}）"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "尝试次数过多。请稍后再试。"
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "认证失败（{result}）"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "向上轻扫以解锁"

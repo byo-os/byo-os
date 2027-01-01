@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "未知设备"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "请确认设备显示代码 {code}。"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "配对"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "与“{name}”配对？"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "允许“{name}”连接？"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "在设备上键入 {code}，然后按下 Enter 键。"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "与“{name}”配对"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Wi-Fi 网络"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "系统设置"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "网页内容"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "以太网"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "系统"

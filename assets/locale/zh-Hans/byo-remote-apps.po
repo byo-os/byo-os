@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "添加电脑…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "运行命令…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "移除电脑…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "电脑"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "刷新应用"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "安装辅助程序…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "在终端中使用关联设备"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "远程应用"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "添加电脑"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "运行命令"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "无响应"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "连接已断开"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "无法连接"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "远程应用服务未运行"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "无电脑"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "添加电脑，以通过 SSH 使用其应用和文件。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "无应用"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "仅显示可与 BYO/OS 配合使用的应用。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "关联设备"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}，{number} 毫秒"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "正在安装辅助程序…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "此电脑上未安装辅助程序"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "此电脑上的辅助程序版本不同"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "更新…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "它会列出该电脑上的应用，并在连接断开时使其继续运行。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "辅助程序"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "已打开的应用"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "正在打开…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "连接已断开。应用仍在另一台电脑上运行。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "已不再运行"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "重新打开"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "另外 {count} 个应用无法与 BYO/OS 配合使用。"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "应用"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "从启动器中移除"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "添加到启动器"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "可选"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "端口"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "其他人的设备"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "正在安装辅助程序"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "未连接到此电脑。"
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "它已不存在。"
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "没有可以打开此项目的应用。"
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "远程应用服务无响应。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "无法更改启动器"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "无法在“{name}”上安装辅助程序"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "无法移除此电脑"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "无法运行命令"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "无法更改你的 SSH 配置"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "无法断开连接"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "无法刷新列表"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "无法显示文件"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "在“{name}”上运行命令"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "该命令必须是可与 BYO/OS 配合使用的应用。连接断开时它会退出。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "运行"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "移除“{name}”？"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "其应用也会从这台电脑的启动器和程序坞中移除。另一台电脑不会发生任何变化。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "在“{name}”上安装辅助程序？"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper 会复制到该电脑的 ~/.local/bin。它会列出该电脑上的应用，并在连接断开时使其继续运行。如果尚无适用于其系统的版本，则会先进行构建。"
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "会在 ~/.ssh/config 中添加一行，使“ssh laptop”等命令可以在任何终端中使用。你在此处连接过的设备会包含在内。"
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "在终端中使用关联设备？"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "无法停止"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "无法打开应用"

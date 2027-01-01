@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} 个文件"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "无内容"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "共享"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "无法读取文件"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "发生错误：{error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "未安装可以执行此操作的应用。"
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "无法打开应用：{error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "保存 {count} 个文件"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "保存到此处"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "正在保存“{name}”"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "正在保存 {count} 个文件"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "无法保存“{name}”"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} 个文件无法保存"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "无法更改壁纸"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "无法完成“{action}”"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "无法与“{name}”共享"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "附近"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend，未加密"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "编辑操作…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "拖动项目以重新排列"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "编辑操作"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "发送给"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "联系人…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "所有应用…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "打开方式"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "优先显示最近使用的项目"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "应用"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "操作"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "如需添加更多项目，请将文件放入 ~/.config/byo-os/share"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "姓名或电子邮件地址"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "复制链接"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "共享文件夹…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "通过链接发送…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "保存到文件…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "设为壁纸"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "文本过长。"

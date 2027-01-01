@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "新建提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "新建子任务"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "新建列表"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "已完成"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "已加旗标"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "显示详细信息"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "截止日期"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "优先级"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "移到"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "缩进提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "取消缩进提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "列表"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "图标"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "删除列表"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "手动排序"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "按截止日期排序"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "按优先级排序"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "按标题排序"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "显示已完成的项目"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "计划"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "今晚"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "一周后"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "无日期"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "蓝色"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "青绿色"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "绿色"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "金色"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "橙色"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "红色"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "粉色"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "紫色"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "个人文件夹"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "工作"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "学校"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "购物"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "食物"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "礼物"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "生日"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "旅行"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "图书"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "运动场所"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "健康状况"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "宠物"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "花园"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "维修"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "财务"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "星标"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "加旗标"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "结果"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "低优先级"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "中优先级"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "高优先级"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "保留为文本"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "使用日期"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "保留为文本"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "日历服务未运行"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "今天没有提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "无已完成的提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "无旗标提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "无计划的提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "无提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "提醒事项"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "备忘录"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "截止"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "重复"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "直到"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "日期或“{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "提醒"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "标签"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "家, 花园"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "链接"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "添加子任务"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "日历服务未运行，或“提醒事项”未获准使用该服务。"
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "你没有权限更改此列表。"
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "无法完成此操作"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "{date} 截止"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "{date} {time} 截止"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "日历"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "第一个列表"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "默认视图"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "显示已完成的提醒事项"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "新提醒事项"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "默认列表"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "未选择列表时"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "提醒我"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "适用于有日期但没有时间的提醒事项"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "已过期"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "日期未知"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "每 {count} 天"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "每个工作日"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "每 {count} 周"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "每 2 周"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "每 {count} 个月"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "每 {count} 年"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "当天 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "当天 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 天前 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 周前 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "截止时"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 分钟前"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 分钟前"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 分钟前"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 小时前"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 天前"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "低"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "高"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "重复"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "每{days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}的{days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every}的最后一天"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}的 {day} 日"

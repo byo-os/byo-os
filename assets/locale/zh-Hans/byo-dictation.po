@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "使用这台电脑上的服务器？"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "将你说的话发送给 {name}？"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "使用在线服务进行听写？"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "输入支持 OpenAI 转写 API 的服务器的地址。"
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "你说的话会发送到此服务器。它在这台电脑上运行，但可能会将录音转发给他人。"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "听写时，你的语音录音会通过加密连接发送给 {name}。录音受其条款约束，对方可能会向你收费。未听写时不会发送任何内容。"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "听写时，你的语音录音会未经加密发送给 {name}，因此网络中的其他人可以监听。录音受其条款约束，对方可能会向你收费。未听写时不会发送任何内容。"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "输入服务器地址，例如 api.openai.com。"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "输入模型名称。"
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "密钥只能包含字母、数字和符号，不能包含空格。"
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "在线听写"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "服务器"
+
+#: services/dictation/src/consent.rs
+msgid "Model"
+msgstr "型号"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "密钥"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "已储存密钥。将输入框留空可保留该密钥。"
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "密钥储存在这台电脑上只有你能读取的文件中。"
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "不再允许"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "听写"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "发送给 {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "无法启动语音识别器。"
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "语音识别器意外退出。"
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} 无响应。"
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} 未接受该密钥。请在“听写”设置中检查。"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} 没有模型“{model}”。"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} 目前不再接受你的请求。"
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} 的回复：{text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} 返回了状态 {status}。"
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "此功能需要 curl，但尚未安装。"
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "{name} 返回的内容不是录音的文本。"
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "你说的话会在这台电脑上转换为文本，不会录制，也不会发送到任何地方。"
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "你说的话会发送给 {who}，由其转换为文本。"
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "允许“听写”使用麦克风？"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "找不到语音识别器。"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "无法储存密钥：{error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "无法移除密钥：{error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "听写不可用"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "麦克风没有声音。请检查麦克风是否已连接且未静音。"
+
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "正在书写…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "选择一个文本输入框"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "正在启动…"
+
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "正在聆听"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "无法打开语音模型。"

@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "打开磁盘镜像…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "从所选项新建镜像…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "磁盘"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "挂载"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "解锁…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "推出"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "急救"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "分区"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "抹掉…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "从镜像恢复…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "磁盘工具"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "解锁"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "卸载"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "抹掉"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "恢复"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "此磁盘即将发生故障。请将文件复制到另一个磁盘，然后更换此磁盘。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "无法读取磁盘"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "无磁盘"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "位于 {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "系统正在使用，无法抹掉。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "使用者：{by, select, swap {系统（作为交换空间）} pool {ZFS 池} group {卷组} raid {RAID} btrfs {跨多个磁盘的 Btrfs 文件系统} other {另一台设备}}。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "已加密"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}，已加密"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "此磁盘上没有可用于分区的空间。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "此磁盘为空或格式未知。如需使用，请抹掉磁盘。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "可用空间"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "已使用"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "可用"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "固态硬盘"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "机械硬盘"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "不可用"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "已验证"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "即将发生故障"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "容量"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "分区表"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "分区"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "连接"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART 状态"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "序列号"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "未挂载"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "挂载点"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "格式"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "磁盘"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "选择分区或可用空间以进行更改。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "在你选择“应用”之前，不会进行任何更改。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "计划的更改"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "撤销上次更改"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "添加分区…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "调整大小…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "抹掉磁盘"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "抹掉卷"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "添加分区"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "抹掉“{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "最大 {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "解锁“{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "输入此卷的密码。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "重命名“{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "输入 {least} 到 {most} 之间的大小。"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "调整“{name}”的大小"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "调整大小"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "磁盘在此期间已断开连接或发生变化。未进行任何更改。请检查磁盘，然后重试。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "你的电脑正在从此磁盘运行。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "系统需要此卷。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "此磁盘为只读。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "先选择一个卷。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "此卷不支持该操作。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "无法推出此磁盘。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "此磁盘没有分区表。抹掉磁盘可创建分区表。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "先解锁此卷。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "此卷没有可以挂载的文件系统。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "此卷已挂载。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "此卷未挂载。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "此卷未锁定。"
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "先选择磁盘或分区。"
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "磁盘镜像不能位于“{disk}”自身。请选取另一个磁盘上的文件。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}”已不存在。"
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "你没有权限打开“{name}”。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "无法读取“{name}”：{error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}”不是文件。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}”为空。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}”是压缩文件。请先解压缩，然后恢复镜像。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}”是 {program} 的虚拟磁盘。只能恢复原始镜像，例如 .iso 和 .img 文件。"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}”是 Apple 磁盘镜像。只能恢复原始镜像，例如 .iso 和 .img 文件。"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "读取在 {done}/{total} 处结束。"
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "读取 {done} 后失败：{error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "可用空间不足，无法存放磁盘镜像。"
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "写入失败：{error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI 系统分区"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS 启动分区"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Microsoft 保留分区"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows 恢复分区"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "引导加载程序分区"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "交换空间"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD 卡"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "磁盘镜像"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "加密卷"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM 卷"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID 卷"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "坏扇区"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "温度"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} 小时"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "通电时间"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "磁盘服务未运行。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "未输入密码。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "你没有权限执行此操作。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "它正在使用中。请退出打开了其中文件的应用，然后重试。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "已挂载。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "未挂载。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "磁盘无响应。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "磁盘服务未打开磁盘：{error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "磁盘已断开连接。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "密码可能不正确。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "此磁盘没有分区表。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "文件系统存在无法修复的错误。未调整任何大小。"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "无法读取文件：{error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS 容器"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot 系统容器"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "恢复容器"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "启动分区"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "分区表"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "无法启动“{name}”：{error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}”意外退出。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "无法读取“{name}”的响应。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen”没有输出。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen”没有输入。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "此镜像中没有可以打开的内容。"
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS 未将所有内容写入磁盘。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "正在取消…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "先应用或取消计划的更改。"
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "磁盘已发生变化，因此计划的更改已丢弃。"
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "“急救”在“{name}”上发现错误。"
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "无法打开磁盘镜像。{error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "等待此磁盘上的当前操作完成。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "正在打开“{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "未安装用于创建文件系统的程序。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "输入大小，例如 20 GB。"
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "这不是有效的大小。"
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "无法使用此大小。"
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "磁盘镜像"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "打开磁盘镜像"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "从镜像恢复"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "创建磁盘镜像"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "新建镜像…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID 分区表"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "主引导记录"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "{format} 上的名称最多可包含 {count} 个字符。"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "{format} 上的名称不能包含“{character}”。"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "名称不能以“-”或“%”开头。"
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}”正在使用中。使用者：{by, select, swap {系统（作为交换空间）} pool {ZFS 池} group {卷组} raid {RAID} btrfs {跨多个磁盘的 Btrfs 文件系统} other {另一台设备}}。"
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "内置"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "外置"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "磁盘镜像"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "虚拟"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "此分区已不存在。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "删除此新分区，然后添加其他大小的分区。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "只有包含文件系统的分区可以调整大小。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "这台电脑不支持调整 {format} 分区的大小。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "先挂载此卷，以确定其最小大小。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "没有可用空间来调整此分区的大小。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "只能删除分区。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "大小必须介于 {least} 和 {most} 之间。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "使用主引导记录的磁盘最多可以有 4 个分区。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "可用空间不足，无法创建此分区。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "此磁盘包含扩展分区，尚不支持。"
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} 需要 GUID 分区表。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} 至少需要 {size}。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} 最大为 {size}。"
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "系统需要“{name}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "序列号 {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "已加密"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "已使用 {part}"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "以及另外 {count} 个卷"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "此操作无法撤销。"
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "位于 {disk}。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "会先卸载已挂载的卷。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "其中的所有内容都将被删除。"
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "以下内容及其中的所有文件都将被删除："
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "抹掉“{title}”？"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "使用“{image}”替换“{title}”上的所有内容？"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "已删除分区上的所有文件都将丢失。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "请先备份文件。在操作完成之前，请勿断开磁盘连接或关闭电脑。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "将更改应用到“{title}”？"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "“急救”会检查文件系统是否有错误。在完成之前，卷可能不可用。"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "“急救”会检查文件系统是否有错误。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "在“{title}”上运行“急救”？"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "运行"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "“急救”在文件系统中发现错误。修复时可能会删除已损坏的文件。如果你需要此卷上的文件，请先将其复制到另一个磁盘。"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "修复“{title}”？"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "修复"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "删除“{name}”（{size}）"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "添加分区（{format}，{size}）"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "添加“{name}”（{format}，{size}）"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "将“{name}”的大小从 {old} 调整为 {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "正在删除“{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "正在添加分区"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "正在添加“{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "正在调整“{name}”的大小"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "正在挂载“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "正在卸载“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "正在解锁“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "正在推出“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "正在检查“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "正在修复“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "正在重命名“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "正在抹掉“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "正在对“{title}”进行分区"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "正在创建“{title}”的镜像"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "正在恢复“{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "已取消恢复“{title}”。必须先抹掉该磁盘才能使用。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "“{title}”已修复。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}”似乎没有问题。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "无法修复“{title}”。请将文件复制到另一个磁盘，然后抹掉该卷。"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "已创建“{title}”的镜像。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "“{title}”已恢复。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "无法挂载“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "无法卸载“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "无法解锁“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "无法推出“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "无法检查“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "无法修复“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "无法重命名“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "无法抹掉“{title}”。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "无法对“{title}”进行分区。"
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "无法创建“{title}”的镜像。"
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "无法恢复“{title}”。"
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "未安装管理磁盘的服务。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "正在卸载“{name}”"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}”仍在使用中。请退出使用它的应用，然后重试。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "正在检查文件系统"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "正在修复文件系统"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "正在抹掉"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "正在读取"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "镜像大小为 {size}，大于“{name}”（{space}）。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "正在写入"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "正在完成"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "仅完成了 {done}/{count} 项更改。"
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "正在打开"

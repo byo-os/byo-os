@@ -1,0 +1,609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "退出…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "强制退出…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "应用"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "进程"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "性能"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "能耗"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "任务"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "以列表显示"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "以树状显示"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "每个核心的图表"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "清除最近的任务"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "用户"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "电源"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "平均"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "唤醒次数/秒"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "能耗影响"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "任务管理器"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "页面"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "显示"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "无响应"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "已选择 {count} 项"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} 个进程"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "内存 {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "强制退出“{name}”？"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "退出“{name}”？"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "强制退出 {count} 个进程？"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "退出 {count} 个进程？"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "可能会先询问你是否保存更改。"
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "未保存的更改将会丢失。"
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "这是 BYO/OS 的一部分。大部分组件会自动重新启动，但退出其中某些组件（例如合成器）会关闭所有应用。未保存的更改将会丢失。"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "强制退出"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "进程 ID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "父进程"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "启动时间"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "已运行时间"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "从磁盘读取"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "写入磁盘"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "可执行"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "命令"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "工作文件夹"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "插槽数"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "核心数"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "逻辑处理器"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level} 缓存"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "性能核心"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "能效核心"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name}核心"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "每个核心的 L1 缓存"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2 缓存"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3 缓存"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "已缓存"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "已提交"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "虚拟磁盘"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "硬盘"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "以太网"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "无法退出“{name}”"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "你没有权限退出此进程。"
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "找不到其进程。"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "磁盘"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "使用率"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "速度"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "线程数"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "运行时间"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "使用率 (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "每个核心的使用率 (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "使用中"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "交换空间"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "读取（实线）、写入（虚线）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "活动时间 (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "活动时间"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "已读"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "写入"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "容量"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "启动后读取"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "启动后写入"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "接收（实线）、发送（虚线）"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "接口"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "地址"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC 地址"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "总接收量"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "总发送量"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "已接收"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "已发送"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "电量 (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "电量"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "充电功率"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "总体"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "每个核心"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}：{power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}，{state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "正在阻止睡眠"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "系统功率"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "处理器功率"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "内存（与 CPU 共享）"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "温度"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "由 macOS 测量，仅限你自己的进程。"
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "根据处理器和图形使用情况以及唤醒次数估算。100 相当于一个核心满载运行。"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "总功率不可用。在这台电脑上只有管理员可以读取。"
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "总功率不可用。这台电脑目前未报告该数据。"
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "型号"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "电压"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "健康状况"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "循环计数"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "使用电池供电"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "已接通电源，未充电"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "正在充电"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "已充满"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}，还需{time}充满"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}，还剩 {time}"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "可用"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "可用"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "每秒"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "每 2 秒"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "每 5 秒"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "每 10 秒"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "打开方式"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "更新进程"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "退出应用和进程前询问"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "背景"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/秒"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done}/{total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "正在等待"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "失败"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "已取消"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "已结束"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "无任务"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "下载、复制和其他长时间任务运行时会显示在此处。"
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{time} {state}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/秒"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} 秒"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} 分钟"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} 小时 {minutes} 分钟"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} 天 {hours} 小时"

@@ -1,0 +1,726 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "O disco “{name}” está ausente."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "Não foi possível abrir o disco “{name}”: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "“{name}” não é uma imagem de disco no formato QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "O disco “{name}” depende de outro arquivo, o que não é compatível."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Formato de disco desconhecido"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Vários instantâneos têm este nome. Inicie a máquina para apagar um deles."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Esta imagem depende de arquivos em outras pastas, o que não é compatível."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "Imagens no formato “{format}” não são compatíveis."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Nenhum motivo foi informado."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Imagens de disco óptico"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Todos os arquivos"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Imagens de disco"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Nova Máquina…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Mover para o Lixo…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Máquina"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Iniciar"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Desligar"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Reiniciar…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Forçar Parada…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Escolher Imagem de Disco Óptico…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Ejetar Imagem de Disco Óptico"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Criar Instantâneo…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Enviar Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Mostrar Ajustes da Máquina"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Tela Cheia"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Máquinas Virtuais"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Mostrar Tela"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Ajustes da Máquina"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Nova Máquina"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Procurando máquinas…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Nenhuma Máquina Selecionada"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Nenhuma Máquina"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Crie uma máquina ou solte uma imagem de disco aqui."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Iniciando…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Não é possível abrir esta máquina"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Pressione {keys} para liberar o teclado"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Selecione a tela para usar a máquina"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "O processador desta máquina é de um tipo diferente do deste computador, por isso ela será lenta."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Esta máquina será lenta. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Instale o QEMU para {arch} para executar esta máquina."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "As alterações terão efeito na próxima inicialização."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Escolhe dispositivos para os quais o sistema tem drivers"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Sistema"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Hardware"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Arquitetura"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Processadores"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Sistemas instalados geralmente só iniciam com o mesmo com que foram instalados."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Mais nítida em monitores de alta resolução, porém mais lenta"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Resolução total"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} usados"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Disco"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Aumentar…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Imagem de disco óptico"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Ejetar"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Iniciar pela imagem de disco óptico"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Os instantâneos contêm o disco, mas não o que está aberto na memória."
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Instantâneos"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Restaurar…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "A porta neste computador e, depois, a da máquina. Só este computador pode usá-las."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Portas encaminhadas"
+
+#: apps/machines/src/draw.rs
+msgid "Sharing"
+msgstr "Compartilhamento"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Requer o “spice-vdagent” na máquina"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Esta versão do QEMU não oferece esse recurso."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Compartilhar área de transferência"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Pasta compartilhada"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Permitir alterações"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "Execute isto na máquina para abri-la em “/mnt”: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Comando"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Imagem de Disco Óptico"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Imagem de Disco"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Disco Vazio"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Instala um sistema de um arquivo ISO."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Copia um disco que já tem um sistema. O original permanece como está."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Cria uma máquina sem sistema."
+
+#: apps/machines/src/draw.rs
+msgid "Image"
+msgstr "Imagem"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Só ocupa espaço neste computador quando é usado"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Tamanho do disco"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "O Windows 11 requer um TPM, que estas máquinas não têm."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Nova Máquina Virtual"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "Criando “{name}”…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Criar Instantâneo"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Você pode restaurar o disco a este estado mais tarde. É melhor desligar a máquina primeiro."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "Restaurar “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "Tudo no disco de “{name}” ficará como era naquele momento. As alterações posteriores serão perdidas."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Restaurar"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "Apagar o instantâneo “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "A máquina “{name}” permanece como está. Não é possível desfazer esta ação."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Aumentar Disco"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Digite o novo tamanho em GB. Ele não pode ser reduzido depois. O próprio sistema da máquina precisa aumentar suas partições."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Tamanho em GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Aumentar"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "Forçar a parada de “{name}”?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "É como tirá-la da tomada. O trabalho não salvo será perdido."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Forçar Parada"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "Reiniciar “{name}” sem desligar o sistema?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "O trabalho não salvo será perdido."
+
+#: apps/machines/src/draw.rs
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "Mover “{name}” para o Lixo?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Isto inclui o disco e todos os instantâneos."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "Manter “{name}” em execução?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "Manter {count} máquina em execução?"
+msgstr[1] "Manter {count} máquinas em execução?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "As máquinas que continuarem em execução estarão aqui quando você abrir o Máquinas Virtuais novamente."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Não perguntar novamente"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Manter em Execução"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "Não foi possível mover “{name}” para o Lixo: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Não foi possível criar a pasta: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Já está em execução."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Não foi possível configurar o firmware: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "Não foi possível iniciar o QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "O QEMU não está respondendo."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "Não foi possível conectar ao QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "A porta {port} deste computador já está em uso."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "O disco está em uso por outro programa."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Não há memória livre suficiente."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Não foi possível criar o instantâneo: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Não foi possível restaurar o instantâneo: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Não foi possível apagar o instantâneo: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Não foi possível aumentar o disco: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel ou AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "“{key}” em “{file}” não é válido. Valores possíveis: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "“{key}” em “{file}” precisa ser o nome de um arquivo na mesma pasta."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "“{key}” em “{file}” precisa ser uma lista como {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "Não foi possível ler “{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "Não foi possível salvar “{file}”: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "“{key}” em “{file}” precisa ser um texto."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "“{key}” em “{file}” precisa ser true ou false."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "“{key}” em “{file}” precisa ser um número de {least} a {most}."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "“{key}” em “{file}” precisa ser um caminho completo."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "“{file}” não é válido: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Máquina"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Não é possível abrir"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Desligando…"
+
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Em execução"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "“{name}” não desligou. Se não estiver respondendo, escolha Máquina > Forçar Parada."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Algumas máquinas ainda não desligaram."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Não foi possível iniciar “{name}”: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "“{name}” parou inesperadamente: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "“{name}” não conseguiu alterar os instantâneos: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "“{name}” não conseguiu inserir a imagem de disco óptico: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "“{name}” não conseguiu ejetar a imagem de disco óptico: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "“{name}” não conseguiu pausar: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "“{name}” não conseguiu desligar: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Instale o QEMU para criar uma máquina."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Criando Máquina Virtual"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Não foi possível criar a máquina: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "“{name}” não é uma imagem de disco."
+
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Instantâneo"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "O novo tamanho precisa ser maior que o atual."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Escolher Imagem de Disco Óptico"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Escolher Pasta Compartilhada"
+
+#: apps/machines/src/main.rs
+msgid "Choose Image"
+msgstr "Escolher Imagem"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Cada porta deste computador só pode ser usada uma vez."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "“{text}” não é válido. Digite portas como em “2222:22” ou “5353:53/udp”."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Não foi possível mostrar a pasta: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Esta versão do QEMU não é compatível com virtualização por hardware."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "Não é possível usar “{path}” por causa do nome."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "O firmware UEFI para esta arquitetura não está instalado."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "A imagem de disco óptico “{name}” está ausente. Ejete-a ou escolha outra."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "A pasta compartilhada “{path}” está ausente."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Pasta das máquinas"
+
+#: apps/machines/src/settings.rs
+msgid "Usual folder"
+msgstr "Pasta padrão"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Fechar a janela com máquinas em execução"
+
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Solicitar"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Mantém as máquinas em execução"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Desliga as máquinas"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Enviar ⌘ às máquinas como"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Tecla Command ou Windows"
+
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "“{path}” pode ser aberto por outras pessoas"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Este Mac não é compatível com virtualização por hardware."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "Você não tem permissão para usar o KVM. Adicione sua conta ao grupo “kvm” e inicie a sessão novamente."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "O KVM não está disponível. A virtualização por hardware pode estar desativada nos ajustes de firmware deste computador."

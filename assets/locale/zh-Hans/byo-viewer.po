@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "要保存对“{name}”的更改吗？"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "如果不保存，批注将会丢失。"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "替换“{name}”？"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "裁剪区域以外的所有内容都将被删除。此操作无法撤销。"
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "保存副本…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "导航"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "第 {number, number} 页，共 {count, number} 页"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number}/{count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "缩放级别"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "缩放"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "标记"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "边栏"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "裁剪…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "图像和文档"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "删除批注"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "透明网格"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "填充形状"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "新建签名…"
+
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "第一个"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "最后一个"
+
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "查看器"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "打开图片或文档即可查看"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "保存副本"
+
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} 副本"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "副本的文件类型必须与“{name}”相同。"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "无法保存副本"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "标记服务未运行。"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "无法保存文件"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "裁剪"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "无法保存图像"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "缩放以适合"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "实际大小"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "默认缩放比例"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "在边栏中显示文档页面"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "在透明图像后显示网格"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "选择"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "笔"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "荧光笔"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "橡皮擦"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "直线"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "箭头"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "矩形"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "椭圆"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/viewer/src/tools.rs
+msgid "Note"
+msgstr "附注"
+
+#: apps/viewer/src/tools.rs
+msgid "Number"
+msgstr "数字"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "签名"
+
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "模糊"
+
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "像素化"
+
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "涂黑"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "极细"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "细"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "中"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "粗"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "很粗"
+
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "绘图"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "形状"
+
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "遮盖"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "线条宽度"

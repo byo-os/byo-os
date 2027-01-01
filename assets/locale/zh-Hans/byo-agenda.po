@@ -1,0 +1,282 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "新建日程"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "新建日历"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "删除日程"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "日"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "周"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "月"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "蓝色"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "青绿色"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "绿色"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "金色"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "橙色"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "红色"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "粉色"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "紫色"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "日历"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "导航"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "显示"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "日历"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "日程"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "仅此日程"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "将来的日程"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "位置"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "全天"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "开始"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "结束"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "重复"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "直到"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "日期或“{example}”"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "提醒"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "日程当天"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 天前"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 周前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "日程开始时"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 分钟前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 分钟前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 分钟前"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 小时前"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "链接"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "备忘录"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "无日程"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "还有 {count} 个"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "日历服务未运行，或“日历”未获准使用该服务。"
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "你没有权限更改此日历。"
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "无法完成此操作"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "星期一"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "星期六"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "星期日"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 分钟"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 分钟"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 分钟"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 小时"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1.5 小时"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 小时"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "默认视图"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "一周的第一天"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "新日程"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "时长"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "不适用于全天日程"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "每天"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "每个工作日"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "每周"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "每 2 周"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "每月"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "每年"

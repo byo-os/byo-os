@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Também: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Apelido"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Empresa"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Departamento"
+
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Cargo"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Aniversário: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "O aniversário deve ter o formato 1985-04-12 ou --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Esta imagem é grande demais."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Este arquivo não é uma imagem compatível."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Contatos"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "O contato não existe."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Este contato não tem foto."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Não foi possível ler a foto."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Não há nenhuma agenda que possa ser alterada."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Selecione pelo menos dois contatos para mesclar."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "O grupo não existe."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "O arquivo não existe."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "A agenda não existe."

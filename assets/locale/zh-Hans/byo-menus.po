@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "左半部分"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "右半部分"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "上半部分"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "下半部分"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "左上角"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "右上角"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "左下角"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "右下角"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "左侧三分之一"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "中间三分之一"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "右侧三分之一"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "左侧三分之二"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "右侧三分之二"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "关于 {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "控制台"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "隐藏 {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "退出 {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "最小化"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "缩放"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "填充"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "移动与调整大小"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "恢复之前的大小"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "粘贴并匹配样式"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "查找和替换…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "开始朗读"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "停止朗读"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "开始听写"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "显示上一个标签页"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "显示下一个标签页"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "显示所有标签页"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "将标签页移到新窗口"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "合并所有窗口"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "表情与符号"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} 帮助"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "移到工作区"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "新建工作区"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "移到 {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "全部移到最前面"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "窗口"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title}（已最小化）"

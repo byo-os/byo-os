@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "新建反馈"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "保存到文件…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "问题报告"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "反馈助手"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "相关项目"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "包含在报告中。你可以更改或删除此处的任何内容。"
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "问题发生时你正在进行的操作"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "你执行的操作、预期的结果以及实际发生的情况"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "你想要实现的功能，以及可以改进的地方"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "问题"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "建议"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "正在收集详细信息…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "服务“{name}”意外退出"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "“{app}”意外退出"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "描述发生的情况，以帮助修复此问题。"
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "仅在将报告保存到文件时包含"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "截图"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "移除截图"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "此报告对 GitHub 来说过长。请缩短约 {count} 个字符，或将其保存到文件。"
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "在你确认之前不会发送任何内容。"
+
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "重新打开"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "在 GitHub 上报告"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "丢弃此报告？"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "你的更改将会丢失。"
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "丢弃"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "无法打开应用。"
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "无法打开页面。请改为将报告保存到文件。"
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "已在浏览器中打开。请在其中提交报告。"
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "已保存为“{name}”。"
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "在浏览器中打开页面时，标题、描述和详细信息会发送给 GitHub。在其中提交后，报告会公开；提交需要 GitHub 账户。"
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "不包含截图。"
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "在 GitHub 上打开此报告？"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "没有可以打开网站的应用。请改为将报告保存到文件。"
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "保存报告"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "添加截图"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "图像"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "只能添加图像。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "该截图不是图像。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "该截图已不存在。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "截图过大。"
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "无法打开截图。"
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "你没有权限在此文件夹中保存。"
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "空间不足，无法保存报告。"
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "无法保存报告：{error}"

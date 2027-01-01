@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "安装已取消。"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "未安装此软件包，因为系统不信任其签名。"
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "此软件包要求接受许可证。请改为在终端中安装。"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit 报告了未知错误。"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "未安装此软件包，因为这会移除“{name}”。"
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "正在读取软件源"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "正在下载"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "正在安装"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "正在解析依赖项"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "正在检查签名"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "正在等待另一个安装完成"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "正在等待输入密码"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} 个软件包"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} 个软件包，{size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit 无响应：{error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit 意外退出。"
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+msgstr "系统的软件源中未找到“{name}”。请刷新软件源，然后重试。"
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "无法连接到系统 D-Bus：{error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "某个应用"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "密码"

@@ -1,0 +1,218 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "它不是文件。"
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "未知作者"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – 版本"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "版本"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "浏览版本"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "恢复为副本"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "恢复"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "仅显示最近 {count} 个版本。"
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "当前版本"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "未提交"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "无描述"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "已从“{name}”重命名"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state}，原名“{name}”"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "内容没有更改"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "无法显示此文件中的更改。"
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "该文件在此版本中已删除。"
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "此文件夹中的所有项目都是新的。"
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "上次提交后的更改"
+
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "更改"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "第 {number} 行"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "另外 {count} 行未显示"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "未选择项目"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "无更改"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "“{name}”中的所有更改均已提交。"
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "无版本"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "“{name}”尚未提交。"
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "版本不可用"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "文件在此期间已更改。请重试。"
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "你没有权限更改此文件夹。"
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "此磁盘为只读。"
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "磁盘空间不足。"
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "文件夹已不存在。"
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "无法保存文件：{error}"
+
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "修改时间"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "未跟踪"
+
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "已重命名"
+
+#: services/versions/src/state.rs
+msgid "Deleted"
+msgstr "已删除"
+
+#: services/versions/src/state.rs
+msgid "Added"
+msgstr "已添加"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "冲突"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "此项目不受版本控制。"
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "未安装 {app}。"
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "需要 {app} {version} 或更高版本。"
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "此文件夹属于其他用户，因此 Git 不信任它。"
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "载入版本历史记录的时间过长。"
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "此版本过大，无法显示。"
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "此版本的内容储存在服务器上，而不在这台电脑上。"
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "无法读取版本历史记录。"
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "将“{name}”替换为较早的版本？"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "当前版本将替换为 {author} 在{day}创建的版本，其中未提交的更改将会丢失。此操作无法撤销。"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "当前版本将替换为 {author} 在{day}创建的版本，但仍会保留在版本历史记录中。"
+
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "已恢复"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "已保存为“{name}”"

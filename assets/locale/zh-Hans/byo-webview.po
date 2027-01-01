@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "允许 {site} 使用相机？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "允许 {site} 使用麦克风？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "允许 {site} 使用你的位置？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "允许 {site} 显示通知？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "允许 {site} 使用受限功能？"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} 显示"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "登录 {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "离开此页面？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "允许 {site} 打开其他应用？"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "允许 {site} 读取剪贴板？"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "选取颜色"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "选取时间"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "选取月份"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "选取周"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "选取日期"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "此页面已崩溃"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "密码"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "你输入的内容未加密。网络上的其他人可以读取。"
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "所做的更改可能不会保存。"
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "其他页面不受影响。"
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "用户名"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "留下"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "离开"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "从 {site} 下载"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "来自 {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "支持的文件"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "网页引擎意外退出。"
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "无法显示此页面"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "此网站重定向到 {site}，无法在此处打开。"
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "在网上搜索“{words}”"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "网站"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "浏览器引擎多次崩溃。"
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "无法在此处打开该地址。"
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "在浏览器中打开链接"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "复制链接"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "将链接另存为…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "将图像另存为…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "复制图像"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "未找到拼写建议"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "学习拼写"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "忽略拼写"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "选择要使用写作工具处理的文本。"
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "未选择文本"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "复制新文本"

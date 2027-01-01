@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notes/src/draw.rs
+msgid "New Note"
+msgstr "新建备忘录"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "导出为 Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "导出为文本…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "撤销删除"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "标题"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "小标题"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "正文"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "引用"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "代码块"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "项目符号列表"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "编号列表"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "粗体"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "斜体"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "下划线"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "删除线"
+
+#: apps/notes/src/draw.rs
+msgid "Code"
+msgstr "代码"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "添加链接…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "备忘录"
+
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "已固定"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "移到"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "放回原处"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "按编辑日期排序"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "按标题排序"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "永久删除"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+msgid "Notes"
+msgstr "备忘录"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "文件夹"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "样式"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "文本样式"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "添加链接"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "最近删除"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "结果"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "所有备忘录"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "全部删除"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "无法显示"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "无其他文本"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "未选择备忘录"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "此文件不是文本，或太大而无法打开"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "此备忘录将在移到此处 30 天后永久删除。"
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "开始撰写"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "链接地址"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "移除链接"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "此操作无法撤销。"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "无法打开备忘录"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "无法保存备忘录"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "此备忘录也在其他地方进行了更改"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "两个版本都已保留为单独的备忘录。"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "无法创建备忘录"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "无法完成此操作"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "永久删除此备忘录？"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "部分备忘录无法删除"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "有备忘录无法放回原处"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "无法创建文件夹"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "无法重命名文件夹"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "无法删除文件夹"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "无法打开“{name}”"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "这不是文本文件。"
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "导出备忘录"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "导出"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "无法导出备忘录"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "导入备忘录"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "永久删除“最近删除”中的所有备忘录？"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "编辑日期"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "排序方式"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "新备忘录"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "默认文件夹"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "未选择文件夹时"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "开头使用"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "这不是备忘录。"
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "只有已删除的备忘录才能永久删除。"
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "此文件夹无法删除。"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "无备忘录"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} 个备忘录"

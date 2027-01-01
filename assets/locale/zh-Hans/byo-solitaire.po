@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "黄色"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "中浅色"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "中深色"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "城堡"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "菱形"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "鱼"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "树叶"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "夜晚"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "机器人"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "波浪"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "游戏"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "发牌"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "重新开始本局"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "牌背…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "从发牌堆翻牌"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "全部移到收牌区"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "提示"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "状态栏"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "拖动时显示轮廓"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "玩法"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "纸牌"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "撤销和重做"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "移到收牌区"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "牌背"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "得分：{score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "时间：{seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "牌背"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "肤色"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "时间奖励：{points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "时间：{count} 秒"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "你赢了"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "重新发牌"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "将所有牌移到右上方的四个收牌区，每种花色按从 A 到 K 的顺序排列。"
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "在七列牌中，可以将一张牌放在比它大一点且颜色相反的牌上。如果多张牌顺序正确，可以一起移动。只有 K 可以移到空列。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "按下发牌堆可翻牌。双击一张牌可将其移到收牌区，右键点击任意位置可移动所有符合条件的牌。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "标准计分：将牌移到收牌区得 10 分，将牌从发牌堆移到列中或翻开一张牌得 5 分。从收牌区取回一张牌扣 15 分，每 10 秒扣 2 分。每次翻一张牌时，第一轮之后每多过一遍发牌堆扣 100 分；每次翻三张牌时，第三轮之后每多过一遍扣 20 分。获胜后可获得时间奖励。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "维加斯计分：每局花费 $52，收牌区中的每张牌赢得 $5。发牌堆只能过一遍；如果每次翻三张牌，则可以过三遍。"
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "键盘：使用箭头键选择牌，按上箭头键可选择一列中的更多牌。按下空格键或 Enter 键可拿起或放下牌，D 键可翻牌，F 键可将牌移到收牌区，A 键可移动全部，H 键可获得提示。"
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "无牌可移。请重新发牌，或撤销一步。"
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "这些牌不能放在此处。"
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "从下一局开始生效"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "从发牌堆翻牌"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "一张牌"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "三张牌"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "计分"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "标准"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "维加斯"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "计时游戏"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "累计维加斯得分"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "在各局之间累计"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "自动翻开牌"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "当牌露出时"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "显示状态栏"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "拖动时显示轮廓"

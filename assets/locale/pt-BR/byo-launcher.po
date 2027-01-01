@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — De {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Do Celular"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Todos os Apps"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Internet"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Escritório"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "Gráficos"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Áudio e Vídeo"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Desenvolvimento"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Jogos"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Educação"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Utilitários"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "Fixados"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Pasta Pessoal"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Abrir em Arquivos"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Abrir janela de {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Desagrupar"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Remover do Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Adicionar ao Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Mostrar Todas as Janelas"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Mostrar Console"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Manter no Dock ou na Barra de Tarefas"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Manter no Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Manter na Barra de Tarefas"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Mostrar Área de Trabalho"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Posicionar à Esquerda"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Posicionar na Parte Inferior"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Posicionar à Direita"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Posicionar na Parte Superior"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Ocultar Automaticamente"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Mostrar Fundo"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Minimizar no Ícone do App"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Remover da Barra de Tarefas"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Mostrar Arquivos na Área de Trabalho"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Ícones"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Pastas"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Nenhum app fixado"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Minimizar"

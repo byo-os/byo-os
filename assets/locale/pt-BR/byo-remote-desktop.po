@@ -1,0 +1,427 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "Sessão separada"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "Tela compartilhada"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "A porta precisa ser um número de 1 a 65535"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "Usado como segundo monitor"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "Mostra esta tela"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "Dispositivo vinculado"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "Adicionar Computador…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Computador"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "Abrir Sessão Separada"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "Mostrar Minha Tela Lá"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "Usar como Segundo Monitor"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "Conexão"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "Reconectar"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "Solicitar Controle"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "Encerrar Sessão…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "Ajustar ao Tamanho da Janela"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "Só Visualizar"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "Área de Trabalho Remota"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "Nenhum Computador"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "Adicione um computador para ver e controlar a tela dele."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "Adicionar Computador"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "Editar Computador"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "Uma área de trabalho só sua em um computador com o BYO/OS. Os apps dela continuam em execução enquanto você está desconectado."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "A tela que as pessoas veem em um computador com o BYO/OS. Alguém lá precisa permitir."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "A tela de um Mac ou de outro computador com um servidor VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "Igual ao endereço"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "Porta VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "Porta SSH"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "Sem SSH, a tela e tudo o que você digita são enviados sem criptografia"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "Conectar via SSH"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "Só visualizar"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Remover “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "O computador será removido da lista. Uma sessão em execução nele não é encerrada."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "Tela"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "Tela {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "Aguardando a reconexão…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Reconectando…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "Reconectar Agora"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "“{name}” tem uma versão mais recente do BYO/OS, por isso a tela dele é enviada como imagens. Para uma tela mais nítida e mais rápida, atualize o BYO/OS neste computador."
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"Você nunca se conectou a este computador, por isso não é possível verificar a identidade dele. Compare a impressão digital com a que o computador mostra.\n"
+"{kind}: {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "Conectar a “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "Digite a senha de “{name}”"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "A chave é salva em {path}."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "Digite a frase secreta da sua chave SSH"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” requer mais informações"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "Continuar a conexão com “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "Encerrar a sessão em “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "Todos os apps da sessão serão encerrados, e as alterações não salvas serão perdidas. Para mantê-la em execução, desconecte."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "Encerrar Sessão"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "Não é possível ler a lista de computadores por causa de um erro em “{path}”."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "Não foi possível salvar a lista de computadores."
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "“{name}” não permite que você veja a tela."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "Não é possível acessar o dispositivo."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "Outro dispositivo"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "Há telas demais abertas. Feche uma para se conectar a outro computador."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "Parar de Mostrar Minha Tela Lá"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "Parar de Usar como Segundo Monitor"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "Não é possível mostrar esta tela em “{name}”."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "Digite o endereço do computador"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "O endereço não pode conter espaços nem caracteres especiais"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person} em {computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "Compartilhar a área de transferência"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "Textos e imagens que você copia podem ser colados no outro computador enquanto você usa a tela dele, e vice-versa"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "Mostrar a última tela na lista"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "Salva uma pequena imagem de cada tela neste computador"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "Este computador"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "Quando outro computador solicitar esta tela"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "Só pessoas que podem iniciar sessão neste computador via SSH podem enviar solicitações"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "Solicitar"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "Recusar"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "O OpenSSH não está instalado neste computador"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "O BYO/OS não está instalado em “{name}”. Para usar o compartilhamento de tela próprio dele, edite a conexão e escolha VNC."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "Não é possível encontrar “{name}”. Verifique o endereço."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "“{name}” recusou a conexão. Verifique se o compartilhamento de tela está ativado lá."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "“{name}” recusou a conexão. Verifique se há um servidor SSH em execução lá."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” não está respondendo"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "Não é possível acessar “{name}” desta rede"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "A chave do host de “{name}” mudou. Alguém pode estar interceptando a conexão, ou o computador foi configurado novamente. Se você esperava isto, remova a chave antiga dele de ~/.ssh/known_hosts."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "A identidade de “{name}” não foi confirmada"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” rejeitou o nome de usuário, a senha ou a chave"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Não é possível conectar a “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "Usa este dispositivo como monitor"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "Mostra a tela dele aqui"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "Solicitando controle…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "Não está respondendo"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "Só visualização · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "A conexão com “{name}” foi perdida"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "Iniciando uma sessão…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Aguardando aprovação em “{name}”…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "“{name}” recusou a solicitação"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "Ninguém iniciou sessão no BYO/OS em “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "Outra pessoa já está vendo a tela de “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "Esta sessão foi aberta em outro computador"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "A sessão terminou"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "Iniciar Nova Sessão"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "“{name}” parou de compartilhar a tela"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "Não foi possível iniciar a sessão em “{name}”. Para saber mais, consulte ~/.local/share/byo-os/remote/session.log lá."
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "O compartilhamento de tela está desativado em “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "Você só pode visualizar esta tela"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "A conexão foi cancelada"

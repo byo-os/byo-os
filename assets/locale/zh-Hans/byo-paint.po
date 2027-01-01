@@ -1,0 +1,447 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "画笔"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "书法笔"
+
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "马克笔"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "蜡笔"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "清除菜单"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "调整大小…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "缩放"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "裁剪到所选区域"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "移动全部内容"
+
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "不透明"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "忽略颜色 2"
+
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "透明"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "仅填充此颜色"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "同时填充相似颜色"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "字体…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} 像素"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "颜色 {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "互换颜色"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} 像素"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "保存对“{name}”的更改？"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "如果不保存，更改将会丢失。"
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}”已被另一个应用更改"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "如果载入新版本，你的更改将会丢失。"
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "你可以载入新版本，或保留自己的版本。"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "要用你的版本替换该文件吗？"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "要替换它吗？"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "将“{name}”复原到已保存的版本？"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "上次保存后所做的更改将会丢失。"
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "保留我的版本"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "载入新版本"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "复原"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "画布大小"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "调整图像大小"
+
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "更改"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "调整大小"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "宽度"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "高度"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "像素"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "百分比"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "保持比例"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "该文件已不存在。"
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "你没有权限访问此文件。"
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "磁盘已满。"
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "磁盘为只读。"
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "“画图”无法打开此类图像。"
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "图像过大：{width} × {height} 像素。"
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "图像已损坏。"
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "它不是文件。"
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "文件过大。"
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "无法将图像转换为 {format}：{error}。"
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "图像"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "所有文件"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "从剪贴板新建"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "打开最近使用"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "复原到已保存的版本"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "取消选择"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "图像"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "画布大小…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "旋转 180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "水平翻转"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "垂直翻转"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "反转颜色"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "透明背景"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "像素网格"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "剪贴板上没有图像。"
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "画图"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "未命名 {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "正在打开“{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "无法打开“{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "正在保存“{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "无法保存“{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "另存为"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "正在准备图像"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "无法共享图像"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "图像"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "正在复制图像"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "正在粘贴图像"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "无法粘贴图像"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "无法打开文件"
+
+#: apps/paint/src/settings.rs
+msgid "High"
+msgstr "高"
+
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "最高"
+
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "绘图"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "平滑边缘"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "关闭时，每个像素都与你选择的颜色完全一致"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "显示像素网格"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "在 600% 及以上时"
+
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "保存"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "JPEG 质量"
+
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "轮廓"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "填充并带轮廓"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "填充"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "任意形状选区"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "矩形选区"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "橡皮擦"
+
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "填充"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "吸取颜色"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "放大镜"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "铅笔"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "喷枪"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "直线"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "曲线"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "矩形"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "多边形"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "椭圆"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "圆角矩形"
+
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "精确"
+
+#: apps/paint/src/tools.rs
+msgid "Similar"
+msgstr "近义词"

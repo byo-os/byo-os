@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "输入名称"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "命令不完整或有未闭合的引号"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "“{line}”不是有效的变量。请使用 NAME=value 格式。"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "“{name}”不是有效的变量名称"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "“{name}”看起来像是机密信息，但变量会保存在未加密的文件中。请改为在智能体中直接登录。"
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "注册表中没有智能体"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "此功能需要 curl，但尚未安装"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "列表过大"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "永不：{choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "始终：{choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "运行 {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "读取 {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "更改 {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "始终允许"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "永不允许"
+
+#: libs/acp/src/asks.rs
+msgid "Input"
+msgstr "输入"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "“{title}”为必填项"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "“{title}”过短"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "“{title}”过长"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "“{title}”不是有效的数字"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "“{title}”不得小于 {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "“{title}”不得大于 {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "“{title}”至少选择 {least} 项"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "“{title}”最多选择 {most} 项"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "粘贴的图像"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "新建会话"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "智能体已中断，因为运行它的服务已结束。"
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} 已中断"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "无法保存智能体列表"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "智能体"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "此智能体已不在列表中。"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "未安装 {name}。"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "未安装 {name}。如需获取，请访问 {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "文件夹“{folder}”不存在。"
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "无法显示更早的消息"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "此智能体无法继续更早的会话。"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "此智能体不支持图像。"
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "无法列出更早的会话"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} 已停止工作"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "无法启动智能体：{error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "已退出登录"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "无法退出登录"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} 需要你登录"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "智能体使用协议版本 {version}，但此应用仅支持版本 {supported}。"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "智能体使用未知的协议版本，但此应用仅支持版本 {supported}。"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "智能体已达到输出上限"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "智能体已达到请求上限"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "智能体拒绝继续"
+
+#: libs/acp/src/link.rs
+msgid "Stopped"
+msgstr "已停止"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} 未能完成"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} 已完成"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "此智能体不支持该功能。"
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "无更早的会话"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "智能体已重新启动"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "登录失败或已取消"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} 正在等待你的回答"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "出现问题"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "智能体已退出。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "找不到智能体的程序。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "智能体已退出，状态码为 {code}。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "智能体因信号 {signal} 崩溃。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "智能体已崩溃。"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "智能体已退出：{error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "消息过长"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "无法读取智能体的响应：{error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "（音频，{kind}）"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "模式"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "图像"

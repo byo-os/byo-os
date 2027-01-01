@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "代码"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "字体和图像"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "数据"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "可选软件"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian 软件包"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine 软件包"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name}（标准文本）"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "用于{to}。"
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "文件不完整"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "文件过大"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "打开网站"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "复制许可证文本"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "概览"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "清除所有筛选条件"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} 个软件包"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "全部"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "这台电脑"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} 个软件包，正在载入…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "网站"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "显示 {count} 个软件包"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "全部清除"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "缺少 BYO/OS 组件列表。"
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "正在创建 BYO/OS 组件列表…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "无法创建列表：{error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "创建列表"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "如需创建，请在源代码文件夹中运行 byo-licenses-collect。"
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "许可证未知"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "可能是 {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "在这台电脑上未找到许可证信息。"
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "没有符合筛选条件的软件包。"
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "此软件包不包含许可证文本。"
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "无法读取许可证文件。"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} 个软件包使用此文本。"
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "文本很长，因此仅显示开头部分。"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "用于所有 BYO/OS 程序"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "用于 {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "用于 {programs} 和另外 {count} 个程序"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "版权"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "以及另外 {count} 个"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "来自 {count} 位版权所有者"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "主要版权所有者"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "关于"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "版本 {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "关于 {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "开源致谢"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "许可证"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "无法启动 {program}：{error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "未提供原因。"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "没有可以打开此网站的应用"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "无法显示文件"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "没有可以打开文件夹的应用。"
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "正在创建许可证列表"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "无法打开该项目"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "版权所有者"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "更多…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "用于"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "公有领域"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "宽松许可"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "弱 Copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "强 Copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "无条件"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "条件较少，例如保留声明"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "更改必须保持开源"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "包含它的作品必须保持开源"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "未知或自定义条款"

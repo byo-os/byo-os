@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "最小化"
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr "缩放"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "已最大化"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "左半部分"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "右半部分"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "上半部分"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "下半部分"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "移到上一个工作区"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "移到下一个工作区"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "移到新工作区"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "显示所有窗口"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "菜单栏"
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr "已编辑"
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr "远程"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "该应用仍在那台电脑上运行。"
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "与“{name}”的连接已断开"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "重新打开"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "该应用已不在“{name}”上运行"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "移到 {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "桌面 {number}"

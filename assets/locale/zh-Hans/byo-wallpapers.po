@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "未知作者"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "每日图片"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "风景"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "水"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "天空与太空"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "哺乳动物"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "鸟类"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "城市"
+
+#: services/wallpapers/src/commons.rs
+msgid "Architecture"
+msgstr "架构"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "夜晚"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "无法连接到{who}"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who}繁忙。请稍后重试。"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who}拒绝了请求。请明天重试。"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who}发送了无效的响应"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who}没有其他适合此屏幕的图像"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "未选择在线来源"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "该图像已不是壁纸"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "无法保存图像：{error}"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "图片"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}，作者：{artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "公有领域"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "未知艺术家"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "花卉"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "动物"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "印象派"

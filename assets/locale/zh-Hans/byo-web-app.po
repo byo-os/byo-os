@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "无法更新应用"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "无法删除应用的数据：{error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "无法在应用中打开"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "其中的文本过多。"
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "在浏览器中打开"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "移除应用…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgid "Home"
+msgstr "个人文件夹"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "重新载入页面"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "显示导航按钮"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "隐藏标题栏"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "在此处打开其他网站"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "全屏"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "返回和前进"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "在页面中查找"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "未找到"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} 不属于 {name}，因此已在浏览器中打开。"
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} 会在 {site} 继续，可能需要登录。"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "在此处打开"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} 会获得你使用此应用打开的内容的副本。"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "不再询问"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "将“{name}”重命名为“{new}”？"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "更改“{name}”的图标？"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} 想要更改此应用的名称和图标。"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} 想要更改此应用的名称。"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} 为此应用提供了新图标。"
+
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "更改"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "不更改"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "网站不受影响，你可以从浏览器重新安装该应用。其数据包括登录状态等信息。"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "移除“{name}”？"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "同时删除应用的数据"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "与网站的连接未加密。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "无法连接到网站。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "网站响应时间过长。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "网站未发送所请求的数据。"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "网站发送了无效的响应。"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "只有网站可以安装为应用。"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "只有加密网站 (https) 可以安装为应用。"
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "在“{app}”中打开“{file}”？"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "在“{app}”中打开 {count} 个项目？"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "无法打开“{file}”"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "无法打开 {count} 个项目"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "一次最多可以打开 {count} 个文件。"
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "无法读取“{name}”：{error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "网页应用一次最多可以打开 {most} MB。"
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "来自 {site}"

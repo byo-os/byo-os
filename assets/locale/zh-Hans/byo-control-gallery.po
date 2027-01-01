@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "提问…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "显示上一个操作"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "不可用"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "苹果"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "香蕉"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "樱桃"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "控件图库"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "前往"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "水果"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "开或关"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "复选框"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "混合"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "已停用"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "开关"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "初始状态为打开。"
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "另一个开关"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "多选一"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "弹出式菜单"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "分段"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "单选按钮"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "尚未选择"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "选择一种水果"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "数字"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "滑块"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "步进器"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "进度"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "时长未知"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "普通"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "最重要"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "无边框"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "带图标"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "种类"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "大小"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "特大"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "占满所在空间"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "气泡"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "输入框"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "文本"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "一些文本"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "空"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "你的名字"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "无法更改"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "多行"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"第一行\n"
+"还有一行"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "另一页"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "项目 {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "提醒与表单"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "出现问题"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "一个按钮"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "危险操作的询问"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "删除和取消"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "保存"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "三个按钮"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "询问名称"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "带输入框"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "表单"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "带有自己的输入框和按钮"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "显示…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "午餐"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "全天"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "控件"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "按钮"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "列表"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "对话框"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "无法打开文件。"
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "你没有权限读取。"
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "删除“计划”？"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "此操作无法撤销。"
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "保存对“计划”的更改？"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "否则更改将会丢失。"
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "新文件夹的名称"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "新建日程"

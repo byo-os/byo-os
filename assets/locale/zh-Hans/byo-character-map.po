@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "复制码位"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "复制为 HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "复制名称"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "收藏"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "在区块中显示"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "码位"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "区块"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "文字"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "类别"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "表情符号版本"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "转义序列"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "字符映射表"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "简介"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "表情符号"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "符号"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "文字"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "区块"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} 个字符"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "类别"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "从个人收藏中移除"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "添加到个人收藏"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "名称、代码或字符"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "选择字符以查看其详细信息"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "又称"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "关键词"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "相关"
