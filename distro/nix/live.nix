@@ -24,6 +24,11 @@ in
         {
           name = "installer";
           command = "byo-installer";
+          # It asks for the account for connected devices, which goes to the new system.
+          profile = [
+            "devices"
+            "people"
+          ];
         }
       ];
     };

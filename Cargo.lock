@@ -3057,6 +3057,7 @@ name = "byo-installer"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-devices-pages",
  "byo-kit",
  "serde",
  "serde_json",

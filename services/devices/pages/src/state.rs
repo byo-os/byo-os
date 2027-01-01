@@ -99,6 +99,9 @@ impl Pages {
         let old = (groups(self), managers(self), self.model.is_ready());
         let had_service = self.model.account.is_some();
         self.model = Model::read(&self.tree);
+        if let Some(name) = &self.name {
+            name.clone_into(&mut self.model.user);
+        }
         if had_service && self.model.account.is_none() {
             self.lose_service();
         }

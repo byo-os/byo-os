@@ -1,26 +1,26 @@
 use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::out::{flag, val};
-use byo_kit::page::{Page, Part};
+use byo_kit::page::{Page, Part, Parts};
 use byo_kit::{form, formats, live};
 
-use super::{APP, App, Step, Target};
+use super::look::{self, Look};
+use super::{APP, App, Step, Target, devices};
 use crate::places::LANGUAGES;
-use crate::plan::Place;
+use crate::plan::{Files, Place};
 
 const ROWS: &str = "w-full flex-1 min-h-0";
 
-pub fn window(page: &mut Page) {
+pub fn window(look: &Look, page: &mut Page) {
     page.put("app", "main", &[val("app-id", APP)]);
     let title = format!("Install {}", live::system_name());
     let window = [
         val("title", title),
         val("app-id", APP),
-        val("width", "660"),
+        val("width", "860"),
         val("height", "600"),
         val("resizable", "false"),
     ];
-    let class = "w-full h-full flex-col gap-3 p-dialog pb-safe-or-5 skin-window-content skin-dialog rounded-b-concentric \
-                 overflow-clip";
+    let class = "@container w-full h-full flex-row skin-window-content skin-dialog rounded-b-concentric overflow-clip";
     page.put_with("app-window", "w", &window, |page| {
         // Enter means the default button, wherever the focus is.
         let body = [
@@ -29,7 +29,14 @@ pub fn window(page: &mut Page) {
             flag("focusable"),
             flag("autofocus"),
         ];
-        page.put("view", "body", &body);
+        page.put_with("view", "body", &body, |page| {
+            look.side(page);
+            page.view(
+                "main",
+                "flex-1 min-w-0 h-full flex-col gap-3 p-dialog pb-safe-or-5",
+                |_| (),
+            );
+        });
     });
 }
 
@@ -41,6 +48,7 @@ fn title(step: Step) -> String {
         Step::Zone => "Time Zone".to_owned(),
         Step::Disk => "Disk".to_owned(),
         Step::Account => "Your Account".to_owned(),
+        Step::Devices => "Your Devices".to_owned(),
         Step::Summary => "Ready to Install".to_owned(),
         Step::Work => format!("Installing {system}"),
         Step::Done => format!("{system} Is Installed"),
@@ -66,10 +74,12 @@ fn actions(app: &App) -> Actions {
             .cancel("leave", "Close")
             .confirm("again", "Try Again"),
         _ => {
-            let label = if step == Step::Summary {
-                "Install…"
-            } else {
-                "Continue"
+            let has_account = devices::account(&app.pages).is_some();
+            let label = match step {
+                Step::Summary => "Install…",
+                // Nobody has to have one, and it can also be set up later.
+                Step::Devices if !has_account => "Skip",
+                _ => "Continue",
             };
             actions
                 .when(step == Step::Disk, |a| {
@@ -90,35 +100,60 @@ pub fn page(app: &mut App, page: &mut Page) {
     app.actions = actions(app);
     let title = title(app.step);
     let mut dialog = Dialog::new("dialog", &title, app.actions.clone()).question();
-    if matches!(app.step, Step::Keyboard | Step::Zone) {
+    if matches!(
+        app.step,
+        Step::Keyboard | Step::Zone | Step::Devices | Step::Work
+    ) {
         dialog = dialog.fills();
     }
     page.remove("dialog", "dialog");
-    page.patch_with("view", "body", |page| {
-        dialog.draw(page, |page| content(app, page));
+    let (names, at) = app.steps();
+    app.look.show_steps(&names, at, page);
+    page.patch_with("view", "main", |page| {
+        dialog.draw(page, |page| {
+            if app.step.is_asked() {
+                look::place(&names, at, page);
+            }
+            content(app, page);
+        });
     });
 }
 
-fn content(app: &App, page: &mut Page) {
+fn content(app: &mut App, page: &mut Page) {
     match app.step {
         Step::Welcome => welcome(app, page),
         Step::Keyboard | Step::Zone => list(app, page),
         Step::Disk => disk(app, page),
         Step::Account => account(app, page),
+        Step::Devices => {
+            app.devices = Parts::default();
+            page.view("devices", "w-full flex-1 min-h-0 flex-col gap-2", |_| ());
+        }
         Step::Summary => summary(app, page),
         Step::Work => {
-            page.view("middle", "w-full flex-col gap-4 py-16", |page| {
+            app.look.stage(page);
+            page.view("middle", "w-full shrink-0 flex-col gap-2", |page| {
                 page.put("progress-bar", "progress", &[val("class", "w-full")]);
                 let text = "Keep the computer on and connected to power. You can use other apps in the meantime.";
-                page.text("about", text, "text-sm text-fg-muted");
+                page.text("about", text, "text-xs text-fg-muted");
             });
         }
         Step::Done => {
+            look::mark(
+                "sf:checkmark.circle.fill fd:emblem-ok",
+                "text-success",
+                page,
+            );
             let text = "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark.\n\n\
                         You can also continue to try the system. Changes that you make are lost when you restart.";
             paragraphs(text, "text-sm text-fg w-full", page);
         }
         Step::Failed => {
+            look::mark(
+                "sf:exclamationmark.triangle.fill fd:dialog-warning",
+                "text-warning",
+                page,
+            );
             paragraphs(&app.error, "text-sm text-danger break-words w-full", page);
         }
     }
@@ -137,15 +172,7 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 }
 
 fn welcome(app: &App, page: &mut Page) {
-    let system = live::system_name();
-    page.view("hello", "w-full flex-col items-center gap-4 pt-4 pb-6", |page| {
-        page.any_icon("hello-icon", "fd:computer", 96.0, "");
-        let text = format!(
-            "You can try {system} without changing anything on this computer, or install it on a disk. \
-             Anything that you do while trying is lost when you restart."
-        );
-        page.text("hello-text", &text, "text-sm text-fg text-center max-w-md");
-    });
+    look::hints(page);
     form::card("language-card", "", page, |page| {
         let note = "How dates and numbers are written, and the language of apps that support it";
         form::row("language-row", "Language and region", note, page, |page| {
@@ -269,7 +296,7 @@ fn disk(app: &App, page: &mut Page) {
     );
     page.text("there", "", "text-sm text-fg-muted w-full px-1 break-words");
     let note = "Nobody can read the files without the password, even if the disk is moved to another computer.";
-    form::card("encryption-card", "Security", page, |page| {
+    form::card("encryption-card", "", page, |page| {
         form::row("encrypt-row", "Encrypt the disk", note, page, |page| {
             form::switch("encrypt", app.choices.is_encrypted, page);
         });
@@ -280,6 +307,17 @@ fn disk(app: &App, page: &mut Page) {
             let again = &choices.encryption_again;
             password("encryption-again", "Repeat password", "", again, page);
         }
+        let note = "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer.";
+        form::row("files-row", "File system", note, page, |page| {
+            let options = [Files::Btrfs, Files::Ext4].map(|f| format!("{0}={0}", f.name()));
+            form::select_as_wide(
+                "files",
+                &options.join("\n"),
+                app.choices.files.name(),
+                "w-32",
+                page,
+            );
+        });
     });
 }
 
@@ -380,7 +418,12 @@ pub fn update(app: &mut App, page: &mut Page) {
             let items = app.items();
             app.search.items.update_in("list-view", "list", items, page);
         }
+        Step::Devices => {
+            let parts = devices::parts(&app.pages);
+            app.devices.update("devices", parts, page);
+        }
         Step::Work => {
+            app.look.show_feature(page);
             let doing = match app.doing.as_str() {
                 "" => "Starting",
                 doing => doing,

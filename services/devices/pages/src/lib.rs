@@ -213,6 +213,8 @@ pub struct Pages {
     window: String,
     /// The path of the picture of whoever uses this computer, if the app knows it
     pub picture: Option<String>,
+    /// What the account is called at first, if it isn't after whoever uses this computer now
+    pub name: Option<String>,
     /// Seconds since 1970. The app keeps it right.
     pub now: i64,
     /// One of our pages is there.
@@ -306,6 +308,7 @@ impl Pages {
             home,
             window: window.to_owned(),
             picture: None,
+            name: None,
             now: now(),
             is_open: false,
             is_observing: false,

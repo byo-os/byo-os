@@ -1,5 +1,7 @@
 //! What someone wants, as the window tells it to the program that does it. Both check it, as the latter runs as root.
 
+use std::path::PathBuf;
+
 use serde::{Deserialize, Serialize};
 
 use crate::disks::{Disk, Gap};
@@ -14,12 +16,41 @@ pub enum Place {
     Free(Gap),
 }
 
+/// The file system for everything but what the computer starts with
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum Files {
+    /// With checksums, compression, and room for snapshots
+    #[default]
+    Btrfs,
+    Ext4,
+}
+
+impl Files {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Btrfs => "btrfs",
+            Self::Ext4 => "ext4",
+        }
+    }
+
+    /// The one with this name, or else the usual one
+    pub fn parse(name: &str) -> Self {
+        match name {
+            "ext4" => Self::Ext4,
+            _ => Self::Btrfs,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case", deny_unknown_fields)]
 pub struct Plan {
     /// As it was when someone agreed to it. If anything is different by then, nothing happens.
     pub disk: Disk,
     pub place: Place,
+    #[serde(default)]
+    pub files: Files,
     /// The password that the disk is encrypted with, or nothing
     pub encryption: String,
     /// Such as `pt_PT`
@@ -32,7 +63,22 @@ pub struct Plan {
     pub user: String,
     pub password: String,
     pub logs_in: bool,
+    /// What comes along from the live system
+    #[serde(default)]
+    pub taken: Vec<Taken>,
 }
+
+/// A file or folder of whoever installs, and where it is then, in their new home folder
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case", deny_unknown_fields)]
+pub struct Taken {
+    pub from: PathBuf,
+    pub to: String,
+}
+
+/// The keys and the account of `byo-devices`, and what other devices may do here. Nothing else comes along.
+pub const DEVICES: &str = ".local/state/byo-os/devices";
+pub const GRANTS: &str = ".config/byo-os/devices.toml";
 
 /// Names that a system has for itself, or that would be confusing
 const TAKEN: [&str; 14] = [
@@ -107,6 +153,10 @@ impl Plan {
         if self.password.is_empty() || is_odd(&self.password) || is_odd(&self.encryption) {
             return Err("Enter a password".to_owned());
         }
+        let is_known = |t: &Taken| [DEVICES, GRANTS].contains(&&*t.to) && t.from.is_absolute();
+        if !self.taken.iter().all(is_known) {
+            return Err("This can’t be taken to the new system".to_owned());
+        }
         Ok(())
     }
 
@@ -155,6 +205,7 @@ pub mod tests {
         Plan {
             disk: disks.into_iter().find(|d| d.model == "Fast SSD").unwrap(),
             place: Place::Whole,
+            files: Files::Btrfs,
             encryption: String::new(),
             language: "pt_PT".into(),
             keyboard: "pt(nodeadkeys)".into(),
@@ -164,13 +215,14 @@ pub mod tests {
             user: "ana".into(),
             password: "a'b\"$c".into(),
             logs_in: false,
+            taken: Vec::new(),
         }
     }
 
     #[test]
     fn what_makes_sense() {
         plan().check().unwrap();
-        let wrong: [fn(&mut Plan); 9] = [
+        let wrong: [fn(&mut Plan); 10] = [
             |p| p.user = "root".into(),
             |p| p.user = "Ana".into(),
             |p| p.user = "ana x".into(),
@@ -180,6 +232,10 @@ pub mod tests {
             |p| p.time_zone = "$(x)".into(),
             |p| p.full_name = "a:b".into(),
             |p| p.password = "a\nroot:x".into(),
+            |p| {
+                let (from, to) = ("/home/live".into(), "../../etc".into());
+                p.taken.push(Taken { from, to });
+            },
         ];
         for change in wrong {
             let mut plan = plan();

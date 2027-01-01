@@ -14,7 +14,8 @@ Nothing on the computer changes while you try the system. All that you do is los
 3. Choose your language, keyboard layout and time zone. If you choose another layout, the desktop starts again with it, so that you type your password with the right keys.
 4. Choose a disk. **Erasing deletes everything on it, and can’t be undone.**
 5. Enter your name and a password.
-6. Check the summary, and choose *Install…*. Until then, nothing has been written to the disk.
+6. Set up an account for your devices, or sign in to one that you have. You can also add other devices and your family. All of that can be skipped, and is in *Settings* later.
+7. Check the summary, and choose *Install…*. Until then, nothing has been written to the disk.
 
 ## Keep another system
 
@@ -25,6 +26,10 @@ If a disk has at least 26 GB that no partition uses, you can install into that s
 3. Go back to the installer, and choose the free space.
 
 If a partition of Windows can’t be made smaller, shut Windows down completely first, or shrink it there, in *Disk Management*.
+
+## The file system
+
+*btrfs* is a good choice for nearly everyone: it notices files that were damaged, needs less space, and can have snapshots. *ext4* is simpler, and may be faster with large databases.
 
 ## Encrypt the disk
 

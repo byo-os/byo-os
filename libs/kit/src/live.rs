@@ -1,5 +1,6 @@
 //! Whether this is a system that someone only tries, from a disc or stick, and what it is called. See `distro/LIVE.md`.
 
+use std::path::PathBuf;
 use std::sync::LazyLock;
 
 /// Nothing stays after a restart, and nobody has a password. `byo-session` says so.
@@ -12,20 +13,37 @@ pub fn is_live() -> bool {
 /// What the whole system is called, such as “BYO/OS”. Whoever makes one of their own can have another name for it.
 pub fn system_name() -> &'static str {
     static NAME: LazyLock<String> = LazyLock::new(|| {
-        let read = |path| std::fs::read_to_string(path).ok();
-        let about = read("/etc/os-release").or_else(|| read("/usr/lib/os-release"));
-        about
-            .and_then(|about| name_in(&about))
-            .unwrap_or_else(|| "BYO/OS".to_owned())
+        let name = about().and_then(|about| value(&about, "NAME"));
+        name.unwrap_or_else(|| "BYO/OS".to_owned())
     });
     &NAME
 }
 
-/// The `NAME` in `os-release`
-fn name_in(about: &str) -> Option<String> {
-    let line = about.lines().find_map(|l| l.strip_prefix("NAME="))?;
-    let name = line.trim().trim_matches(['"', '\'']);
-    (!name.is_empty()).then(|| crate::plain::line(name, 60))
+/// A picture of the logo of the whole system, if whoever made it has said which one that is
+pub fn system_logo() -> Option<PathBuf> {
+    let name = value(&about()?, "LOGO")?;
+    // It is a name, and not a path.
+    if name.contains('/') {
+        return None;
+    }
+    let folders = crate::folders::shared("XDG_DATA_DIRS", "/usr/local/share:/usr/share");
+    let mut files = folders
+        .into_iter()
+        .map(|f| f.join(format!("pixmaps/{name}.png")));
+    files.find(|f| f.is_file())
+}
+
+fn about() -> Option<String> {
+    let read = |path| std::fs::read_to_string(path).ok();
+    read("/etc/os-release").or_else(|| read("/usr/lib/os-release"))
+}
+
+/// What has this name in `os-release`
+fn value(about: &str, name: &str) -> Option<String> {
+    let value = |line: &str| Some(line.strip_prefix(name)?.strip_prefix('=')?.to_owned());
+    let value = about.lines().find_map(value)?;
+    let value = value.trim().trim_matches(['"', '\'']);
+    (!value.is_empty()).then(|| crate::plain::line(value, 60))
 }
 
 #[cfg(test)]
@@ -34,10 +52,11 @@ mod tests {
 
     #[test]
     fn names() {
-        let about = "PRETTY_NAME=\"BYO/OS 26.04\"\nNAME=\"BYO/OS\"\nID=byo-os\n";
-        assert_eq!(name_in(about).as_deref(), Some("BYO/OS"));
-        assert_eq!(name_in("NAME=Arch\n").as_deref(), Some("Arch"));
-        assert_eq!(name_in("NAME=\"\"\n"), None);
-        assert_eq!(name_in(""), None);
+        let about = "PRETTY_NAME=\"BYO/OS 26.04\"\nNAME=\"BYO/OS\"\nID=byo-os\nLOGO=byo-os-logo\n";
+        assert_eq!(value(about, "NAME").as_deref(), Some("BYO/OS"));
+        assert_eq!(value(about, "LOGO").as_deref(), Some("byo-os-logo"));
+        assert_eq!(value("NAME=Arch\n", "NAME").as_deref(), Some("Arch"));
+        assert_eq!(value("NAME=\"\"\n", "NAME"), None);
+        assert_eq!(value("", "NAME"), None);
     }
 }

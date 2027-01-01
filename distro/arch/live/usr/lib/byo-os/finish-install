@@ -23,6 +23,10 @@ export LC_ALL=C.UTF-8
     mkdir -p /etc/dracut.conf.d
     echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf
   fi
+  if [ "$FILES" = btrfs ]; then
+    mkdir -p /etc/dracut.conf.d
+    echo 'add_dracutmodules+=" btrfs "' >/etc/dracut.conf.d/90-btrfs.conf
+  fi
   sed -i "s|^GRUB_CMDLINE_LINUX=.*|GRUB_CMDLINE_LINUX=\"$arguments\"|" /etc/default/grub
 
   /usr/lib/byo-os/kernels

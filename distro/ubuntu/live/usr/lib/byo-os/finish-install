@@ -25,6 +25,10 @@ export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
     mkdir -p /etc/dracut.conf.d
     echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf
   fi
+  if [ "$FILES" = btrfs ]; then
+    mkdir -p /etc/dracut.conf.d
+    echo 'add_dracutmodules+=" btrfs "' >/etc/dracut.conf.d/90-btrfs.conf
+  fi
   for version in /lib/modules/*; do
     version=${version##*/}
     [ ! -e "/boot/vmlinuz-$version" ] || dracut --force "/boot/initrd.img-$version" "$version"

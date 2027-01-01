@@ -6,6 +6,7 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-devices-pages = { path = "../../services/devices/pages" }
 byo-kit.workspace = true
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
