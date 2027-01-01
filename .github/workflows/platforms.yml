@@ -280,9 +280,13 @@ jobs:
           }
           # Use them, too. Nobody checks what comes out of that but those who look at the pictures.
           hands() { powershell -ExecutionPolicy Bypass -File "$GITHUB_WORKSPACE\\hands.ps1" "$@" || true; }
-          # Windows keeps what was in memory when one of them crashes.
-          reg add 'HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps' //v DumpFolder //t REG_EXPAND_SZ //d "$(cygpath -w "$PWD/dumps")" //f
-          reg add 'HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps' //v DumpType //t REG_DWORD //d 2 //f
+          # Waits for a crash of what draws the windows, and writes down why.
+          watch() {
+            export _NT_SYMBOL_PATH='srv*C:\symbols*https://msdl.microsoft.com/download/symbols'
+            timeout 500 '/c/Program Files (x86)/Windows Kits/10/Debuggers/x64/cdb.exe' -pn byo-host-winui.exe -c 'sxd av; sxd eh; sxd clr; sxd 0x40080201; g; .exr -1; !analyze -v; ~*k 50; q' > shots/$1.txt 2>&1 < <(sleep 500) &
+            watcher=$!
+            sleep 8
+          }
           is_good=true
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
@@ -299,7 +303,9 @@ jobs:
               gallery/dialogs) hands 'press 823 189' 'picture dialogs-1' 'keys {ESC}' 'wait 500' 'press 823 238' 'picture dialogs-2' 'keys {ESC}' 'wait 500' 'press 823 389' 'picture dialogs-3' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dialogs-4' 'keys {ESC}' 'wait 500' 'press 823 238' 'wait 500' 'press 877 15' 'picture dialogs-5' 'keys %{F4}' 'picture dialogs-6' 'keys {ESC}' 'wait 500' 'keys ^w' 'wait 1000' 'picture dialogs-7' ;;
               notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'right 530 185' 'wait 1000' 'picture notes-7' 'keys {ESC}' 'wait 500' 'press 25 52' 'picture notes-2' 'keys {ESC}' 'press 78 52' 'picture notes-3' 'keys {UP}{RIGHT}' 'picture notes-4' 'keys {ESC}{ESC}{ESC}' 'right 600 200' 'picture notes-5' 'keys {ESC}' 'press 412 84' 'picture notes-6' 'keys {ESC}'
                 # Again and again, as some things only go wrong sometimes
-                all=(); for i in $(seq 12); do all+=('press 130 52' 'wait 300' 'keys {ESC}{ESC}' 'right 600 200' "picture again-$i" 'keys {ESC}'); done; hands "${all[@]}" ;;
+                watch crash
+                all=(); for i in $(seq 12); do all+=('press 130 52' 'wait 300' 'keys {ESC}{ESC}' 'right 600 200' "picture again-$i" 'keys {ESC}'); done; hands "${all[@]}"
+                sleep 5; grep -q "^ExceptionAddress" shots/crash.txt && wait $watcher || kill $watcher ;;
               gallery/buttons) hands 'keys {TAB}{TAB}{TAB}' 'picture buttons-1' 'press 840 15' 'picture buttons-2' ;;
               gallery/lists) hands 'press 400 300' 'keys {DOWN}{DOWN}' 'picture lists-1' 'down 400 15' 'move 380 30' 'move 360 60' 'up 340 80' 'picture lists-2' ;;
               calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
@@ -318,14 +324,6 @@ jobs:
           # They are started again right away, so nobody would notice.
           if grep "has crashed" shots/*.log; then is_good=false; fi
           $is_good
-      - name: Say why one has crashed
-        if: failure()
-        run: |
-          cdb='/c/Program Files (x86)/Windows Kits/10/Debuggers/x64/cdb.exe'
-          export _NT_SYMBOL_PATH='srv*C:\symbols*https://msdl.microsoft.com/download/symbols'
-          for dump in $(ls dumps/*.dmp | head -n 2); do
-            timeout 400 "$cdb" -z "$(cygpath -w "$dump")" -c '.exr -1; !analyze -v; k 60; q' > "shots/$(basename "$dump").txt" 2>&1 < /dev/null || true
-          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
