@@ -73,7 +73,10 @@ fn actions(app: &App) -> Actions {
                 tr!("Continue")
             };
             actions
-                .when(step == Step::Disk, |a| a.extra("look", tr!("Refresh")))
+                .when(step == Step::Disk, |a| {
+                    a.extra("look", tr!("Refresh"))
+                        .extra("utility", tr!("Open Disk Utility"))
+                })
                 .note("problem", app.problem().unwrap_or_default())
                 .cancel("back", tr!("Back"))
                 .confirm("next", label)

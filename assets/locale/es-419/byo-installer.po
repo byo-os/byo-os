@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Reiniciar ahora"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Abrir Utilidad de discos"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Mantén la computadora encendida y conectada a la corriente. Mientras tanto, puedes usar otras apps."
 
@@ -283,6 +287,10 @@ msgstr "Las contraseñas no coinciden"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "No se pudo cambiar la distribución del teclado."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "No se pudo abrir Utilidad de discos."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

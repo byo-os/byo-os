@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "अभी रीस्टार्ट करें"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "डिस्क यूटिलिटी खोलें"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "कंप्यूटर को चालू और पावर से कनेक्टेड रखें। इस बीच आप दूसरे ऐप का उपयोग कर सकते हैं।"
 
@@ -283,6 +287,10 @@ msgstr "पासवर्ड मेल नहीं खाते"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "कीबोर्ड लेआउट नहीं बदला जा सका।"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "डिस्क यूटिलिटी नहीं खोली जा सकी।"
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

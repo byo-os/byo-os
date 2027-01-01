@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "راه‌اندازی دوباره"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "باز کردن ابزار دیسک"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "رایانه را روشن و متصل به برق نگه دارید. در این مدت می‌توانید از برنامه‌های دیگر استفاده کنید."
 
@@ -283,6 +287,10 @@ msgstr "گذرواژه‌ها یکسان نیستند"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "چیدمان صفحه‌کلید تغییر نکرد."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "ابزار دیسک باز نشد."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

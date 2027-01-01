@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Jetzt neu starten"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Festplattendienstprogramm öffnen"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Lass den Computer eingeschaltet und am Stromnetz. Du kannst inzwischen andere Apps verwenden."
 
@@ -283,6 +287,10 @@ msgstr "Die Passwörter stimmen nicht überein"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "Die Tastaturbelegung konnte nicht geändert werden."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Das Festplattendienstprogramm konnte nicht geöffnet werden."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

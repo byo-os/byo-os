@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Mulai Ulang Sekarang"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Buka Utilitas Disk"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Biarkan komputer menyala dan tersambung ke listrik. Sementara itu, Anda dapat menggunakan aplikasi lain."
 
@@ -283,6 +287,10 @@ msgstr "Kata sandi tidak cocok"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "Tata letak papan ketik tidak dapat diubah."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Utilitas Disk tidak dapat dibuka."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

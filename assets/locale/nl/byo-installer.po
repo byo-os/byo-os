@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Herstart nu"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Open Schijfhulpprogramma"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Houd de computer aan en aangesloten op netstroom. Je kunt intussen andere apps gebruiken."
 
@@ -283,6 +287,10 @@ msgstr "De wachtwoorden komen niet overeen"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "De toetsenbordindeling kan niet worden gewijzigd."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Schijfhulpprogramma kon niet worden geopend."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

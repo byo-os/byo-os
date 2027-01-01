@@ -133,6 +133,18 @@ fn an_app_bundle_says_what_it_is() {
 }
 
 #[test]
+fn a_mac_knows_what_an_app_opens() {
+    let all = all();
+    let app = all.app("notes").unwrap();
+    let info = bundle::info(all.platform("macos").unwrap(), app, "start");
+    assert!(info.contains("<key>CFBundleTypeMIMETypes</key>\n<array>\n<string>text/markdown"));
+    assert!(info.contains("<key>CFBundleURLSchemes</key>\n<array>\n<string>byo-notes</string>"));
+    // Nobody would tell the app there.
+    let info = bundle::info(all.platform("ios").unwrap(), app, "byo-notes");
+    assert!(!info.contains("CFBundleDocumentTypes"));
+}
+
+#[test]
 fn a_star_is_the_same_name_in_both() {
     let found = data::matching(&root(), "apps/*/app.toml", "of/*.toml");
     let notes = found.iter().find(|(_, to)| to == "of/notes.toml");

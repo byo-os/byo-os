@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "지금 다시 시작"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "디스크 유틸리티 열기"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "컴퓨터를 켠 상태로 전원에 연결해 두세요. 그동안 다른 앱을 사용할 수 있습니다."
 
@@ -283,6 +287,10 @@ msgstr "암호가 일치하지 않습니다"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "키보드 배열을 변경할 수 없습니다."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "디스크 유틸리티를 열 수 없습니다."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

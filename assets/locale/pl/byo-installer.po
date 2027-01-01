@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Uruchom ponownie teraz"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Otwórz Narzędzie dyskowe"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Nie wyłączaj komputera i nie odłączaj go od zasilania. W tym czasie możesz używać innych aplikacji."
 
@@ -283,6 +287,10 @@ msgstr "Hasła nie są zgodne"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "Nie udało się zmienić układu klawiatury."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Nie udało się otworzyć Narzędzia dyskowego."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

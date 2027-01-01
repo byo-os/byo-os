@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Riavvia ora"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Apri Utility disco"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Lascia il computer acceso e collegato all’alimentazione. Nel frattempo puoi usare altre app."
 
@@ -283,6 +287,10 @@ msgstr "Le password non corrispondono"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "Impossibile cambiare il layout di tastiera."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Impossibile aprire Utility disco."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

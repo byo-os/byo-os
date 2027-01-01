@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "今すぐ再起動"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "ディスクユーティリティを開く"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "コンピューターの電源を切らず、電源に接続したままにしてください。その間もほかのアプリを使えます。"
 
@@ -283,6 +287,10 @@ msgstr "パスワードが一致しません"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "キーボード配列を変更できませんでした。"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "ディスクユーティリティを開けませんでした。"
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

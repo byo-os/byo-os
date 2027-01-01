@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "เริ่มระบบใหม่เดี๋ยวนี้"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "เปิดยูทิลิตี้ดิสก์"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "เปิดคอมพิวเตอร์และต่อไฟไว้ตลอด ระหว่างนี้คุณใช้แอปอื่นได้"
 
@@ -283,6 +287,10 @@ msgstr "รหัสผ่านไม่ตรงกัน"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "เปลี่ยนรูปแบบแป้นพิมพ์ไม่ได้"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "เปิดยูทิลิตี้ดิสก์ไม่ได้"
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

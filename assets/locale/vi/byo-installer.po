@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Khởi động lại ngay"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Mở Tiện ích ổ đĩa"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Giữ máy tính bật và cắm nguồn. Trong lúc đó, bạn có thể dùng ứng dụng khác."
 
@@ -283,6 +287,10 @@ msgstr "Mật khẩu không khớp"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "Không thể thay đổi bố cục bàn phím."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Không thể mở Tiện ích ổ đĩa."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

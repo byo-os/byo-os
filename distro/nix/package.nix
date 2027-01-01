@@ -51,6 +51,25 @@ let
         sh nudge/fetch.sh
         mv nudge $out/nudge
       '';
+  # Letters in whole pixels, which are separate because they change more often. Whoever changes the version in fetch-tuned.sh has to
+  # change this hash, too: put `lib.fakeHash` here, and `nix build` says the right one.
+  tuned =
+    runCommand "byo-os-tuned-letters"
+      {
+        nativeBuildInputs = [
+          curl
+          cacert
+        ];
+        impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+        SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+        outputHashMode = "recursive";
+        outputHash = "sha256-J7Ta2qyOR7fpOmQplvv3ufWuEfPCSAmsTRrxHB9aobw=";
+      }
+      ''
+        cp ${../../assets/fonts/fetch-tuned.sh} fetch-tuned.sh
+        sh fetch-tuned.sh
+        mv tuned $out
+      '';
   # What they open while they run, which is in no usual place here
   opened = lib.makeLibraryPath [
     alsa-lib
@@ -106,10 +125,10 @@ rustPlatform.buildRustPackage {
   dontUseCmakeConfigure = true;
   dontWrapQtApps = true;
 
-  # The channel that we use has another version than nixpkgs.
+  # Its cargo doesn't care about the version in rust-toolchain.toml, which byo-remote reads.
   postPatch = ''
-    rm -f rust-toolchain.toml
     cp -r ${assets}/noto assets/fonts/noto
+    cp -r ${tuned} assets/fonts/tuned
     chmod -R u+w assets
     cp -r --no-preserve=mode ${assets}/nudge/. assets/nudge/
   '';
@@ -124,9 +143,7 @@ rustPlatform.buildRustPackage {
     PREFIX=$out SYSCONFDIR=$out/etc UNITDIR=$out/lib/systemd/system QT_PLUGINS=${qt6.qtbase.qtPluginPrefix} \
       BUILD=no FETCH=no PROFILE=${stdenv.hostPlatform.rust.rustcTarget}/release REVISION=${revision} \
       system/boot/install.sh
-    install -Dm755 ${./install-nixos} $out/lib/byo-os/install-nixos
-    mkdir -p $out/share/byo-os/installer
-    substitute ${./flavor.toml} $out/share/byo-os/installer/flavor.toml --subst-var out
+    install -Dm644 ${./flavor.toml} $out/share/byo-os/installer/flavor.toml
     runHook postInstall
   '';
   postFixup = ''
@@ -139,6 +156,8 @@ rustPlatform.buildRustPackage {
   '';
 
   passthru = {
+    # `nix build .#byo-os.tuned` only gets these.
+    inherit tuned;
     inherit assets;
     providedSessions = [ "byo-os" ];
   };

@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "Перезапустити зараз"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Відкрити Дискову утиліту"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "Не вимикайте комп’ютер і не від’єднуйте його від живлення. Тим часом можна користуватися іншими програмами."
 
@@ -283,6 +287,10 @@ msgstr "Паролі не збігаються"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "Не вдалося змінити розкладку клавіатури."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Не вдалося відкрити Дискову утиліту."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

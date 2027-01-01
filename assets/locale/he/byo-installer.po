@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "הפעלה מחדש עכשיו"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "פתיחת כלי הדיסקים"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "השאירו את המחשב דלוק ומחובר לחשמל. בינתיים אפשר להשתמש ביישומים אחרים."
 
@@ -283,6 +287,10 @@ msgstr "הסיסמאות לא תואמות"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "לא ניתן היה לשנות את פריסת המקלדת."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "לא ניתן היה לפתוח את כלי הדיסקים."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

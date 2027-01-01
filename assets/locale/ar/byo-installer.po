@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "إعادة التشغيل الآن"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "فتح أداة القرص"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "أبقِ الكمبيوتر قيد التشغيل وموصولًا بالكهرباء. يمكنك استخدام تطبيقات أخرى في هذه الأثناء."
 
@@ -283,6 +287,10 @@ msgstr "كلمتا السر غير متطابقتين"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "تعذر تغيير تخطيط لوحة المفاتيح."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "تعذر فتح أداة القرص."
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

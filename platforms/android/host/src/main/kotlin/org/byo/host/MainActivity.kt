@@ -1,5 +1,7 @@
 package org.byo.host
 
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.KeyEvent
@@ -28,7 +30,16 @@ class MainActivity : ComponentActivity() {
         // The bar of the system with three buttons is as transparent as all others.
         window.isNavigationBarContrastEnforced = false
         host.connect(this)
-        host.start(intent.getStringArrayExtra("args").orEmpty().toList())
+        // Any other app can start this one, too, so only those that someone works on take arguments.
+        val isForTests = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+        host.start(if (isForTests) intent.getStringArrayExtra("args").orEmpty().toList() else emptyList())
+        // Otherwise, it is only the same activity again.
+        if (savedInstanceState == null) host.take(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        host.take(intent)
     }
 
     internal fun show(session: Session, screen: Screen) = setContent {

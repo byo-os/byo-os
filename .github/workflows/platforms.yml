@@ -121,6 +121,17 @@ jobs:
             [ -s shots/$name.png ] || { tail -n 40 shots/$name.log | cut -c1-1500; is_bad=1; }
           done
           [ -z "${is_bad:-}" ]
+      # Once the app has to start for it, and once it runs already
+      - name: Open files with one
+        run: |
+          app=$PWD/$(find target/native/macos/notes -name '*.app' -maxdepth 1 | head -1)
+          register=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+          $register -f "$app"; $register -dump | grep -A40 "path: *$app" > shots/open-types.txt || true
+          mkdir files; echo "# The first file" > files/first.md; echo "# The second file" > files/second.md
+          for name in first second; do
+            open -a "$app" files/$name.md; sleep 15; screencapture -x shots/open-$name.png || true
+          done
+          pkill byo-orchestrator || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -166,12 +177,16 @@ jobs:
       IMAGE: system-images;android-36;google_atd;x86_64
       # Nobody debugs here, and four apps with all that take too much space.
       CARGO_PROFILE_DEV_DEBUG: 0
+      # Its tools don't agree where phones are if nobody says so.
+      ANDROID_AVD_HOME: /home/runner/avd
     steps:
       - uses: actions/checkout@v4
       # Icons and symbols. Without them, there would be simpler ones.
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add x86_64-linux-android
       - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
       - uses: actions/cache@v4
         with:
           path: |
@@ -195,13 +210,14 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          mkdir shots
+          mkdir shots "$ANDROID_AVD_HOME"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           tools=$ANDROID_HOME/cmdline-tools/latest/bin
           # If one of these had a license that nobody has agreed to, this would fail, and that is right.
           "$tools/sdkmanager" --install emulator "$IMAGE" < /dev/null
           "$tools/avdmanager" create avd -n phone -k "$IMAGE" -d pixel_7 < /dev/null
-          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > shots/emulator.log 2>&1 &
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > shots/emulator.log 2>&1 & emulator=$!
+          sleep 10; kill -0 $emulator || { cat shots/emulator.log; exit 1; }
           timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 1; done'
       - name: Start them
         run: |

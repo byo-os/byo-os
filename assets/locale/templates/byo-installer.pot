@@ -134,6 +134,10 @@ msgid "Restart Now"
 msgstr ""
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr ""
 
@@ -280,6 +284,10 @@ msgstr ""
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
 msgstr ""
 
 #: apps/installer/src/window.rs

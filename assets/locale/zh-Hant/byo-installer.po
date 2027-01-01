@@ -136,6 +136,10 @@ msgid "Restart Now"
 msgstr "立即重新啟動"
 
 #: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "打開「磁碟工具程式」"
+
+#: apps/installer/src/window/draw.rs
 msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
 msgstr "請讓電腦保持開機並接上電源。在此期間，你可以使用其他 App。"
 
@@ -283,6 +287,10 @@ msgstr "密碼不相符"
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
 msgstr "無法更改鍵盤配置。"
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "無法打開「磁碟工具程式」。"
 
 #: apps/installer/src/window.rs
 msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."

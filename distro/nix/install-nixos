@@ -8,7 +8,9 @@ nixos-generate-config --root "$TARGET"
 folder=$TARGET/etc/nixos
 # As it is on this disc, so that nothing of it has to be built again. `nix flake update` gets a newer one, once its address is that
 # of the repository.
-cp -rL --no-preserve=mode /etc/byo-os-source "$folder/byo-os"
+# What can be executed has to stay so, as it would be another source otherwise.
+cp -r "$(readlink -f /etc/byo-os-source)" "$folder/byo-os"
+chmod -R u+w "$folder/byo-os"
 
 # A text for Nix, where quotes, backslashes and ${ mean something
 quoted() {
@@ -62,5 +64,7 @@ cat >"$folder/configuration.nix" <<END
 END
 
 export NIX_CONFIG='extra-experimental-features = nix-command flakes'
-nixos-install --root "$TARGET" --flake "$folder#$COMPUTER" --no-root-password
+# nixos-install would write it while the folder is already read, and then complain that it has changed.
+nix flake lock "path:$folder"
+nixos-install --root "$TARGET" --flake "path:$folder#$COMPUTER" --no-root-password --no-channel-copy
 printf '%s\n' "$login" | nixos-enter --root "$TARGET" -- chpasswd

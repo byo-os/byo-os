@@ -329,6 +329,37 @@ fn what_people_do_is_heard() {
 }
 
 #[test]
+fn files_wait_for_the_app() {
+    let mut host = Host::new();
+    host.engine.input(Input::Open {
+        paths: ["/a b.txt", "/c.txt", "/d\n/etc/e"]
+            .map(String::from)
+            .into(),
+        urls: vec!["https://example.org/".into()],
+    });
+    host.settle();
+    assert!(!host.said().contains("!open"));
+    host.send("+app notes:main app-id=byo-notes");
+    let said = host.said();
+    assert!(
+        said.contains(r#"!open 0 notes:main paths="/a b.txt\n/c.txt""#),
+        "{said}"
+    );
+    assert!(said.contains("!open 1 notes:main url="), "{said}");
+    host.engine.input(Input::Share {
+        text: Some("Look".into()),
+        url: None,
+        title: Some(String::new()),
+        paths: Vec::new(),
+    });
+    host.settle();
+    let said = host.said();
+    assert!(said.contains("!share 0 notes:main text=Look"), "{said}");
+    assert!(!said.contains("title="), "{said}");
+    assert!(!said.contains("!open"), "{said}");
+}
+
+#[test]
 fn what_the_platform_has_put_somewhere() {
     let mut host = Host::new();
     host.window(
