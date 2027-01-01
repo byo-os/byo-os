@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "새로운 녹음"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "다듬기"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "재생"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "재생 또는 일시 정지"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10초 뒤로 건너뛰기"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10초 앞으로 건너뛰기"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "처음으로 이동"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "오디오 녹음기"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "내보내기"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "녹음"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "기본 마이크"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "음성(모노, 16비트)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "음악(스테레오, 24비트)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "녹음 없음"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "시작하려면 빨간색 버튼을 누르세요. 녹음하는 동안 저장됩니다."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "시작하려면 녹음을 선택하세요. 녹음하는 동안 저장됩니다."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "선택한 녹음 없음"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "저장 중…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "마이크 대기 중…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "녹음 중"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "마이크에서 소리가 들리지 않습니다."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "마이크에서 소리가 들리지 않습니다. 음소거되었거나 다른 마이크가 선택되었을 수 있습니다."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "핸들을 드래그하여 남길 부분을 선택하세요."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "남는 길이: {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "다듬는 중…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "녹음 정지"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV(원본)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "‘.{kind}’ 포맷은 지원되지 않습니다."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "ffmpeg 없이도 WAV 파일로 내보낼 수 있습니다."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg를 시작할 수 없습니다: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg가 오류 메시지 없이 실패했습니다."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "이 녹음은 중단되었다가 복구되었습니다. 중단되기 전까지의 모든 내용이 포함되어 있습니다."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "녹음 이름을 변경할 수 없습니다: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "녹음을 휴지통으로 이동할 수 없습니다: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "녹음 내보내기"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "‘{name}’ 녹음을 내보낼 수 없습니다. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "녹음 {date} {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "녹음을 시작할 수 없습니다: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "파일 앱을 열 수 없습니다: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "녹음을 다듬을 수 없습니다: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "‘{name}’ 내보내는 중"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "음성"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "앱 폴더"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "마이크"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "품질"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "녹음 저장 위치"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "휴지통으로 이동 실행 취소"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "다듬기 실행 취소"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "휴지통으로 이동 다시 실행"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "다듬기 다시 실행"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "더 이상 휴지통에 없습니다."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "‘{name}’ 녹음을 복원할 수 없습니다. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "WAV 파일의 최대 길이에 도달했습니다"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "WAV 파일이 아닙니다"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "이 앱으로 녹음한 파일이 아닙니다"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "남는 부분이 없습니다"

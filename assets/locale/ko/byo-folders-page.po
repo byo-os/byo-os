@@ -1,0 +1,398 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "보기 가능"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "추가 가능"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "변경 가능"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "폴더를 열고 파일을 추가할 수 있습니다"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "폴더를 열고 변경할 수 있습니다"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "폴더를 열 수 있습니다"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "내 기기"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "공유 대상: {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "‘{device}’에 있음"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "충돌 {count}개"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "준비 중…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "연결 대기 중"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "실패"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "링크가 있는 모든 사람이 파일을 보낼 수 있음"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "링크가 있는 모든 사람이 다운로드할 수 있음"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "파일 {count}개 받음"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "중단…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "공유 폴더 서비스가 실행 중이 아닙니다"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "이 기기"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "사람, 그룹 및 다른 내 기기에서 폴더를 열거나 항상 최신 상태인 사본을 보관할 수 있습니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "폴더 공유"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "다른 기기"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "이 폴더의 내용은 읽을 수 없습니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "다른 사람을 위해 저장됨"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "연결된 기기가 없는 사람을 위한 링크입니다. 링크는 모든 브라우저에서 열립니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "링크"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "다른 사람에게서 파일 받기"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "파일 요청…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "근처"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "이 네트워크에서 LocalSend 앱이 있는 휴대전화와 컴퓨터가 파일을 보낼 수 있습니다. 항상 먼저 묻습니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "LocalSend에서 받기"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "연결된 모든 사람과 이미 이 폴더를 공유하고 있습니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "아직 공유되지 않음"
+
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "공유 대상"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "모든 공유 폴더"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "공유 대상"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "연결되어 있지 않아도 파일을 사용할 수 있으며 이 기기의 공간을 차지합니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "이 기기에 보관"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "이 기기에 보관"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "공유 중단…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "업데이트 중단…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "업데이트 일시 정지"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "두 기기가 동시에 저장소를 사용하면 저장소가 손상될 수 있습니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Git 저장소 포함"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "두 기기에서 동시에 변경된 파일입니다. 원하는 버전을 유지하고 다른 버전은 삭제하세요."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "두 가지 버전이 있는 파일 {count}개"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "사용 중인 저장소, 데이터베이스 및 가상 머신을 복사하면 손상될 수 있습니다."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "업데이트되지 않은 항목 {count}개"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "파일이 매우 많은 폴더는 업데이트가 느립니다."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "파일이 많음"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "두 가지 버전이 있는 파일"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "업데이트되지 않음"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "파일 없음"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "아는 사람이 본인만 읽을 수 있는 사본을 저장할 수 있습니다. 기기를 잃어버린 경우 복구 문서가 없으면 아무도 사본을 열 수 없으므로 복구 문서를 저장하세요."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "암호화된 사본(베타)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "복구 문서…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "저장 요청"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "폴더를 공유할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "폴더를 이 기기에 보관할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "파일을 표시할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "복구 문서를 표시할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "공유 폴더 서비스가 실행 중이 아닙니다."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "‘{name}’ 폴더의 복구 문서"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "폴더가 아직 공유되고 있습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "폴더가 아직 이 기기에 보관되어 있습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "암호화된 사본을 제거할 수 없습니다"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "{name} 복구 문서.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "복구 문서 저장"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "복구 문서를 저장할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "폴더를 일시 정지할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "변경할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "{name} 항목의 링크 공유를 중단하겠습니까?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "이미 링크를 받은 사람을 포함하여 더 이상 링크를 사용할 수 없습니다."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "공유 중단"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "폴더 공유"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "선택"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "암호화된 사본을 추가할 수 없습니다"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "‘{device}’에 있는 암호화된 사본을 제거하겠습니까?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "더 이상 해당 기기에서 이 폴더를 복구할 수 없습니다. 내 기기에 있는 파일은 유지됩니다."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "‘{name}’ 폴더의 공유를 중단하겠습니까?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "폴더는 이 기기에 유지됩니다. 다른 기기의 사본은 그대로 유지되지만 더 이상 업데이트되지 않습니다."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "이 기기에서 ‘{name}’ 폴더의 업데이트를 중단하겠습니까?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "파일은 이 기기에 유지되지만 더 이상 업데이트되지 않습니다."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "업데이트 중단"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "‘{name}’ 님의 암호화된 사본을 삭제하겠습니까?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "소유자에게 다른 사본이 없으면 파일이 손실됩니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "폴더를 열 수 없습니다"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "제거된 기기"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "내 기기"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "더 이상 연결되지 않음"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group}(어린이)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group}(성인)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group}(운영자)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group}(관리자)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group}(구성원)"

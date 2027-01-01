@@ -1,0 +1,902 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} libres"
+
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "lecture seule"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "Décompresser…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Vide"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} élément, {size}"
+msgstr[1] "{count} éléments, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "et {count} autre"
+msgstr[1] "et {count} autres"
+
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} autre"
+msgstr[1] "{count} autres"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Ouvrir un terminal"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "Afficher l’écran"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "Réglages de l’appareil…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "Le service d’envoi de fichiers n’est pas en cours d’exécution."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "Impossible d’envoyer les fichiers"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "Non connecté à « {name} »."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "Cet appareil n’est plus associé à celui-ci."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "cet appareil"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "Connexion à « {name} »…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "Les fichiers de « {name} » ne sont pas disponibles."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "En attente de la phrase secrète…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"En attente de « {name} »\n"
+"Autorisez l’accès sur « {name} » pour voir ses fichiers."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Impossible de se connecter à « {name} »."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "Choisir un dossier"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "Choisir"
+
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} sélectionné"
+msgstr[1] "{count} sélectionnés"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "« {name} » existe déjà. Le remplacer ?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "Nom du dossier"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "Ce nom ne peut pas être utilisé pour un dossier"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "« {name} » existe déjà"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "Vous n’avez pas l’autorisation de créer des dossiers ici"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "Impossible de créer le dossier : {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "Afficher le contenu"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "Décompresser ici"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "Décompresser vers…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "Copier comme chemin"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "Compresser"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "Compresser en tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "Envoyer à"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "Supprimer immédiatement"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "Parcourir les versions"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "Ajouter à la barre latérale"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "Déplacer l’élément ici"
+
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "Piles"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "Taille des icônes"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "Afficher les colonnes"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "Afficher les fichiers masqués"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "Afficher les modifications"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "Copier vers…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "Remettre à sa place"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Vider la corbeille"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "Date de modification"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "Cet emplacement est en lecture seule"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "Déverrouiller « {name} »"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "Cette action est irréversible."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "Supprimer « {name} » ?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "Supprimer {count} élément ?"
+msgstr[1] "Supprimer {count} éléments ?"
+
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "Manuel"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "Aucune app disponible"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "Ce dossier n’existe pas"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "Vous n’avez pas l’autorisation d’ouvrir ce dossier"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "Ce n’est pas un dossier"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "Impossible d’ouvrir ce dossier : {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "Texte brut"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "Document PDF"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "Fichier exécutable"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "Application"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "Document texte"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "Feuille de calcul"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "Présentation"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "Archive"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "Image {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "Vidéo {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "Audio {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "Police {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "Fichier texte {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "Fichier {format}"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "Image"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "Vidéo"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "Fichier texte"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "Aujourd’hui à {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "Hier à {time}"
+
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "Dossier personnel"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "Date de dernière ouverture"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "Date d’ajout"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "Date de création"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "Images"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "Polices"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "Archives"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "Jusqu’à 1 Ko"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "De 1 Ko à 1 Mo"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "De 1 à 100 Mo"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "De 100 Mo à 1 Go"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "Plus de 1 Go"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "Aucune date"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "7 derniers jours"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "30 derniers jours"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "Aucun tag"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "App inconnue"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "La recherche n’est possible que dans les dossiers de cet ordinateur"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "La recherche n’est pas disponible. Le service de recherche n’est pas en cours d’exécution."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "Dossier sans titre"
+
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "Rechercher dans « {name} »"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "« {text} » dans {name}"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "Impossible d’ouvrir « {name} »"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "Copie"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "Déplacement"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "Suppression"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "Décompression"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "Compression"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "Création d’un dossier"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "Dans « {folder} »"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "Vers le dossier personnel"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "Vers « {folder} »"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "Copie de « {name} »"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "Déplacement de « {name} »"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "Suppression de « {name} »"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "Décompression de « {name} »"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "Compression de « {name} »"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "Copie de {count} élément"
+msgstr[1] "Copie de {count} éléments"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "Déplacement de {count} élément"
+msgstr[1] "Déplacement de {count} éléments"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "Suppression de {count} élément"
+msgstr[1] "Suppression de {count} éléments"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "Décompression de {count} élément"
+msgstr[1] "Décompression de {count} éléments"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "Compression de {count} élément"
+msgstr[1] "Compression de {count} éléments"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, {size} jusqu’à présent…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "Impossible de déplacer « {name} » : {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "Impossible de renommer « {name} » : {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "Impossible de supprimer « {name} » : {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "Impossible de copier « {name} » : {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "vous n’avez pas l’autorisation nécessaire"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "l’élément n’existe plus"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "l’espace disque est insuffisant"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "le disque est en lecture seule"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "un élément portant ce nom existe déjà"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "ce nom n’est pas autorisé"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "son nom n’est pas valide"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "un dossier ne peut pas être placé dans lui-même"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "il a changé pendant la copie"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "ce n’est pas un fichier ordinaire"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "il a changé pendant la copie, l’original a donc été conservé"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "Très petit"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "Très grand"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "Énorme"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} fichier"
+msgstr[1] "{count} fichiers"
+
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Modified"
+msgstr "Modifié"
+
+#: services/files/src/panel.rs
+msgid "Created"
+msgstr "Créé"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "Emplacement"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgid "Original"
+msgstr "Original"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "Impossible de modifier ce fichier : {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "Retirer de la barre latérale"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "Rétablir les dossiers par défaut"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "Emplacements"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} fichier"
+msgstr[1] "{size}, {count} fichiers"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} fichier…"
+msgstr[1] "{size}, {count} fichiers…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "Un nom et un mot de passe sont requis"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "Un mot de passe est requis"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "Cette action peut présenter un risque"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "L’élément n’existe plus"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "Vous n’avez pas l’autorisation de faire cela"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "Aucune connexion"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "Un élément portant ce nom existe déjà"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "Espace disque insuffisant"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "Cet emplacement ne permet pas cette action"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Annulé"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "Le fichier est endommagé"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "Le service qui fournit ces fichiers a quitté"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "L’opération n’a pas pu être effectuée"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "Le service de cet emplacement n’est pas en cours d’exécution"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "Mot de passe incorrect"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "Le service de création d’archives n’est pas en cours d’exécution"
+
+#: services/files/src/system.rs
+msgid "Locked"
+msgstr "Verrouillé"
+
+#: services/files/src/system.rs
+msgid "Executable"
+msgstr "Exécutable"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows n’autorise la création de liens qu’en mode développeur"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "Collage"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "{count} élément ignoré : fichiers spéciaux ou dont la place est hors de ce dossier"
+msgstr[1] "{count} éléments ignorés : fichiers spéciaux ou dont la place est hors de ce dossier"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "Cet emplacement n’a pas de corbeille"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "Impossible de modifier « {name} »"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Un dossier ne peut pas être placé dans lui-même"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "Certains éléments n’ont pas pu être copiés, les originaux ont donc été conservés"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "Impossible de déplacer des éléments entre ces emplacements"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "Il contient des éléments qui ne peuvent pas être copiés"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "Ce type d’archive n’est pas pris en charge"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "Les archives ne peuvent être décompressées que dans un dossier de cet ordinateur"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "Cette archive est vide"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "Les archives ne peuvent être créées que sur cet ordinateur"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "Copiez d’abord ces éléments sur cet ordinateur"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "Retour et avancer"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "Dossier parent"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "Chemin"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Présentation"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "Icônes"
+
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "Arborescence"
+
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "Colonnes"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "Saisissez du texte à rechercher"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "Aucun élément correspondant"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "Ce dossier est vide"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "Ceci est une copie. Les modifications ne sont pas enregistrées dans « {root} »."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "Impossible de créer un dossier : {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "L’emplacement d’origine est inconnu. Copiez plutôt l’élément dans un dossier."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "Décompresser vers"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "Décompresser"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "Impossible de modifier la barre latérale : {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "Impossible de coller : {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "il est vide"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "il ne contient aucun fichier"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "Impossible de créer « {name} » : {error}"

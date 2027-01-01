@@ -1,0 +1,770 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "초안을 열 수 없습니다"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "이 메시지는 이미 전송되었습니다"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "메일 앱에서 보낸 편지함에 다시 추가하는 중입니다."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "초안을 저장할 수 없습니다"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "메일 서비스가 실행 중이 아닙니다. 서비스를 사용할 수 있게 되면 변경 사항이 저장됩니다."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "변경 사항을 저장할 수 없습니다. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "받는 사람을 한 명 이상 입력하세요."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "보내는 중…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "‘{subject}’ 보내는 중…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "메일"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "보내기 취소"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "메시지를 보낼 수 없습니다"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "첨부"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "새 메시지"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "새 메일 가져오기"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "첨부 파일 저장…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "계정 추가…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "계정"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "폴더 비우기"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "서버에서 검색"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "메시지"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "초안 편집"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "답장"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "전체 답장"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "읽음"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "깃발 표시됨"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "요약"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "보관"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "정크"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "정크 아님"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "다음으로 이동"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "대화별로 정리"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "읽지 않은 메시지만"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "이미지 로드"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "일반 텍스트로 보기"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "모든 받는 사람 보기"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "메시지 새로 고침"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "폴더"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "전달"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "깃발 표시"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "답장 및 전달"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "보관 및 삭제"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "모든 받은 편지함"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "받은 편지함"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "임시 보관함"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "보낼 편지함"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "오프라인"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "로그인 필요"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "암호…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "안전하지 않음"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "검토…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "잠김"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "서버의 결과"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "결과"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "모두 보기"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "메일 서비스가 실행 중이 아니거나 메일 앱에 사용 권한이 없습니다."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "계정 없음"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "읽지 않은 메시지 없음"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "메시지 없음"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "받는 사람 없음"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "받는 사람: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "읽지 않음"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "제목 없음"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "보내기 대기 중"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "선택한 메시지 없음"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "메시지 {count}개"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "읽지 않음으로 표시"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "읽음으로 표시"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "이 메시지를 보낼 수 없습니다. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "보내기 대기 중입니다. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "취소하고 편집"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "참조: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "간략히 보기"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "보낸 사람의 이름이 이메일 주소처럼 보이지만 이 메시지는 {address} 주소에서 전송되었습니다."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "{address} 주소에 비슷하게 생긴 다른 문자가 포함되어 있습니다. 보낸 사람이 생각하는 사람이 아닐 수 있습니다."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "답장이 보낸 사람과 다른 도메인으로 전송됩니다."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "이 메시지는 암호화되어 있어 표시할 수 없습니다."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "원격 이미지 {count}개를 로드하지 않았습니다. 이미지를 로드하면 메시지를 읽었다는 사실을 보낸 사람이 알 수 있습니다."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "모두 저장…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, 프로그램으로 실행될 수 있음"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "이 컴퓨터와 서버에서 메일이 삭제됩니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "이 링크를 열겠습니까?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "이 주소에는 특이한 문자가 포함되어 있습니다. 알고 있는 웹 사이트를 모방한 것일 수 있습니다."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "이 웹 사이트는 암호화되지 않습니다. 네트워크의 다른 사용자가 입력하는 내용을 읽을 수 있습니다."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "초안 저장"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "파일 첨부…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "초안 삭제"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "서식 있는 텍스트"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "굵게"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "기울임꼴"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "밑줄"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "글머리 기호 목록"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "번호 매기기 목록"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "인용"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "링크 추가…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "링크 제거"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "참조 및 숨은 참조 표시"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "파일 첨부"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "링크 추가"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "텍스트 스타일"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "목록"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "삽입"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "받는 사람"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "참조"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "숨은 참조"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "제목"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "참조, 숨은 참조"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "보낸 사람"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "첨부 중…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "링크 주소"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "메시지 {count}개를 삭제함"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "메시지 {count}개를 보관함"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "메시지 {count}개를 이동함"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "메시지 {count}개를 정크로 이동함"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "메시지 {count}개를 받은 편지함으로 이동함"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "메시지가 아직 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "이 기기의 메일 앱에서 아직 메시지를 받지 못했거나 해당 계정이 없을 수 있습니다."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "서버에서 검색할 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "이 항목을 열 수 있는 앱이 없거나 메일 앱에 다른 앱을 열 권한이 없습니다."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "이 항목을 열 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "너무 깁니다."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "설정에서 글쓰기 도구가 꺼져 있습니다."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "글쓰기 도구 서비스가 실행 중이 아니거나 메일 앱에 사용 권한이 없습니다."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "메시지를 요약할 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "첨부 파일을 열 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "첨부 파일을 저장할 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "파일을 첨부할 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "메시지 {count}개를 삭제하겠습니까?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "이 링크를 열 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "웹 사이트로 연결되지 않습니다."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "파일과 링크를 여는 서비스가 실행 중이 아닙니다."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "여기에 저장"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "서버에 연결할 수 없습니다"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "이 폴더에 있는 메시지 {count}개를 모두 삭제하겠습니까?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "1분마다"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "5분마다"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "15분마다"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30분마다"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "1시간마다"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5초"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10초"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30초"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "요청"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "새 메일 확인"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "새 메일을 알리지 않는 서버용"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "새 메일 알림"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "읽는 중"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "대화별로 정리"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "원격 이미지 로드"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "보낸 사람이 메시지를 읽은 시간을 알 수 있습니다"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "작성"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "보내기 취소 가능 시간"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "계정"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "변경 안 됨"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "암호화"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "계정 추가"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "서버 확인"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "서버의 신원을 확인할 수 없습니다"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "이 계정을 제거하겠습니까?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "{address} 계정의 암호를 입력하세요. 암호는 암호 앱에 저장됩니다."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "제거 중…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "그래도 신뢰"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "메일 앱은 주소에서 ‘@’ 뒷부분을 사용하여 서버를 찾습니다. 암호를 보내기 전에 서버를 확인할 수 있습니다."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "받는 사람에게 표시됩니다"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "이메일 주소"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "이 제공업체의 알려진 서버입니다."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "제공업체에서 안내하는 서버입니다."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "도메인에서 안내하는 서버입니다."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "이 주소에 대해 안내된 서버가 없습니다. 추측한 서버이므로 주의하여 확인하세요."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "입력할 서버를 제공업체에 문의하세요."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} 암호가 이 서버로 전송됩니다."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "{website} 열기"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "받는 메일"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "보내는 메일"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "사용자 이름"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "암호화하지 않으면 네트워크의 모든 사용자가 메일과 암호를 읽을 수 있습니다. 이 컴퓨터에 있는 서버에만 허용됩니다."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "이 컴퓨터에서 {server} 서버의 인증서를 신뢰하지 않습니다. 누군가 연결을 가로채서 암호를 알아낼 수 있습니다. 직접 운영하는 서버이고 지문(SHA-256)이 다음과 같은 경우에만 계속하세요."
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "이전에 다른 인증서를 신뢰했습니다. 인증서가 교체되었다는 사실을 알고 있는 경우가 아니면 계속하지 마세요."
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "서명"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "계정 이름"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "아직 서버에 전송되지 않은 변경 사항을 포함하여 {address} 계정의 메일이 이 컴퓨터에서 삭제됩니다. 서버의 메일은 유지됩니다."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "저장된 암호도 삭제"

@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "기호"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "아이콘 테마"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "파일 유형"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "앱"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "화살표"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "통신"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "편집"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "파일 및 폴더"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "성능 상태"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "홈"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "미디어"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "돈 및 쇼핑"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "자연"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "사람"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "교통"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "날씨"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "문자 및 숫자"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "도형"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "단색"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "인터페이스 요소"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "얼굴"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "이미지"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "글꼴"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D 모델"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "앱 문서"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "폴더 및 기기"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "특수 폴더"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "디스크 및 카드"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "모든 아이콘"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme}에 없음"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "폴더 열기…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "이미지 열기…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "이미지 저장…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "이름 복사"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "명령으로 복사"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "이미지 복사"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "아이콘 크게"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "아이콘 작게"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "아이콘"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "아이콘 {count}개"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "폴더 열기"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "아이콘 {count}개 보기"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "아이콘 서비스(byo-icons)를 사용할 수 없습니다."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "아이콘 없음"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "선택한 아이콘 없음"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "일반적인 크기"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "사용량"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "소스"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "해당하는 아이콘"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "내보내기"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "이미지 파일"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "‘{theme}’ 테마에 없어 ‘{other}’ 테마에서 표시됨"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "‘{theme}’ 테마에 없어 다른 테마에서 표시됨"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "강조 색상 배경에 강조 색상"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "강조 색상"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "경로"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "명령"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "모든 크기"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "앱에서 제공"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "어떤 테마에도 없어 시스템에서 그림"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "아이콘"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "크기(픽셀)"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "포함된 테마"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "없는 테마"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "다른 이름"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "사용할 수 없음"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "아이콘 브라우저"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "이미지 저장"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "이미지 열기"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "폴더를 열 수 없습니다"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "이미지를 찾을 수 없음"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "이 폴더는 매우 큽니다"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "이미지 {count}개만 표시됩니다."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "파일을 표시할 수 없습니다"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "폴더를 열 수 있는 앱이 없습니다."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "이미지를 저장할 수 없습니다"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "이미지를 공유할 수 없습니다"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "이미지를 생성할 수 없습니다"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "아이콘 서비스에서 이미지를 제공하지 않았습니다."

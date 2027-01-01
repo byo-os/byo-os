@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "컴퓨터 추가…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "명령 실행…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "컴퓨터 제거…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "컴퓨터"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "앱 새로 고침"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "도우미 설치…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "터미널에서 연동된 기기 사용"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "원격 앱"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "컴퓨터 추가"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "명령 실행"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "응답 없음"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "다시 연결 중…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "연결 끊어짐"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "연결할 수 없음"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "원격 앱 서비스가 실행 중이 아닙니다"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "컴퓨터 없음"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "SSH를 통해 앱과 파일을 사용하려면 컴퓨터를 추가하세요."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "앱 없음"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "BYO/OS와 호환되는 앱만 표시됩니다."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "연동된 기기"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} ms"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "다시 연결"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "도우미 설치 중…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "이 컴퓨터에 도우미가 설치되어 있지 않습니다"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "이 컴퓨터의 도우미 버전이 다릅니다"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "업데이트…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "해당 컴퓨터의 앱을 나열하고 연결이 끊어진 동안에도 앱을 계속 실행합니다."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "도우미"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "열린 앱"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "여는 중…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "연결이 끊어졌습니다. 다른 컴퓨터에서는 앱이 계속 실행 중입니다."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "더 이상 실행 중이 아님"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "다시 열기"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "BYO/OS와 호환되지 않는 다른 앱이 {count}개 있습니다."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "앱"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "실행기에서 제거"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "실행기에 추가"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "선택 사항"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "포트"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "다른 사람의 기기"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "도우미 설치 중"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "이 컴퓨터에 연결되어 있지 않습니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "더 이상 존재하지 않습니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "이 항목을 열 수 있는 앱이 없습니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "원격 앱 서비스가 응답하지 않습니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "실행기를 변경할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "‘{name}’ 컴퓨터에 도우미를 설치할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "이 컴퓨터를 제거할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "명령을 실행할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "SSH 구성을 변경할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "연결을 해제할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "목록을 새로 고칠 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "파일을 표시할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "‘{name}’에서 명령 실행"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "명령은 BYO/OS와 호환되는 앱이어야 합니다. 연결이 끊어지면 종료됩니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "실행"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ 항목을 제거하겠습니까?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "해당 컴퓨터의 앱도 이 컴퓨터의 실행기와 Dock에서 제거됩니다. 다른 컴퓨터에서는 아무것도 변경되지 않습니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "‘{name}’ 컴퓨터에 도우미를 설치하겠습니까?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper가 해당 컴퓨터의 ~/.local/bin에 복사됩니다. 도우미는 그곳의 앱을 나열하고 연결이 끊어진 동안에도 앱을 계속 실행합니다. 해당 시스템용 도우미가 아직 없으면 먼저 빌드합니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "‘ssh laptop’과 같은 명령이 모든 터미널에서 작동하도록 ~/.ssh/config에 한 줄이 추가됩니다. 기기는 여기에서 한 번 연결한 후부터 포함됩니다."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "터미널에서 연동된 기기를 사용하겠습니까?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "중단할 수 없습니다"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "앱을 열 수 없습니다"

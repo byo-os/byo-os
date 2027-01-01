@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "고정되지 않은 항목 삭제"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "기록 지우기…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "일반 텍스트로 복사"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "클립보드"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "모든 항목"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "클립보드 기록이 꺼져 있습니다. 설정에서 켤 수 있습니다."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "일시 정지되었습니다. 새 항목이 추가되지 않습니다."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "클립보드 기록을 사용할 수 없습니다"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard가 실행 중이 아닙니다."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "선택 항목 없음"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "복사한 항목이 여기에 표시됩니다. 붙여넣으려면 아무 앱에서나 {keys} 키를 누르세요."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "항목 없음"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "클립보드 기록을 지우겠습니까?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "고정된 항목을 포함하여 모든 항목이 삭제됩니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "방문 기록 지우기"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "클립보드 기록 보관"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "끄면 고정된 항목을 포함하여 기록이 삭제됩니다"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "선택한 항목을 즉시 붙여넣기"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "끄면 선택한 항목이 복사만 됩니다"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "키보드 단축키"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "예: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "제한"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "최대 개수"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "고정된 항목은 개수에 포함되지 않습니다"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "보관 기간"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1일"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7일"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30일"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1년"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "영구히"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "최대 전체 크기"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "최대 항목 크기"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "이미지 포함"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "기록을 디스크에 저장"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "파일이 암호화되지 않습니다. 끄면 로그아웃할 때 기록이 삭제됩니다."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "무시할 앱"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "공백으로 구분된 앱 ID입니다. 암호 관리자는 항상 무시됩니다."

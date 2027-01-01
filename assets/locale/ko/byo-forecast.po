@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "온라인으로 검색하겠습니까?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "온라인으로 예보를 가져오겠습니까?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "동의하면 검색어 ‘{text}’ 및 IP 주소를 OpenStreetMap Foundation의 서버인 {host}에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "동의하면 검색어 ‘{text}’ 및 IP 주소를 {host}에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "동의하면 약 1킬로미터 단위로 반올림한 {place}의 위치와 IP 주소를 노르웨이 기상청의 서버인 {host}에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "동의하면 약 1킬로미터 단위로 반올림한 {place}의 위치와 IP 주소를 {host}에 보냅니다. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "동의하면 이후의 검색어도 이 서버로 전송됩니다. 각 요청에는 사용하는 언어와 이 앱의 이름이 포함됩니다. 입력하는 동안에는 아무것도 전송되지 않습니다."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "동의하면 여기나 메뉴 막대에 장소가 표시되는 동안 최대 30분에 한 번씩 이 서버에 각 장소의 예보를 요청합니다. 요청에는 이 앱의 이름이 포함됩니다. 장소의 이름은 전송되지 않으며 사용자의 현재 위치는 조회하지 않습니다."
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "예보 가져오기"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "장소 추가"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "장소 제거"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "장소"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "메뉴 막대에 보기"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "날씨"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "날씨 서비스가 실행 중이 아닙니다"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "예보 없음"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "예보는 온라인 서버에서 가져옵니다. 먼저 허용해야 합니다."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "예보 가져오기…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "예보 로드 중…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "체감 온도 {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "최저 {low}, 최고 {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} {since}의 예보입니다."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "예보 업데이트가 꺼져 있습니다."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "허용…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "시간별 예보"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "지금"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "일별 예보"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "바람"
+
+#: apps/forecast/src/draw.rs
+msgid "Rain"
+msgstr "비"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "습도"
+
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "기압"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "맑은 하늘 자외선 지수"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "현재 날씨"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "{since} 기준입니다. 값은 반올림되어 일별로 요약됩니다."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "장소를 추가하여 날씨를 확인하세요"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "장소 추가"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "도시 이름을 입력하고 Enter 키를 누르세요. 입력하는 동안에는 아무것도 전송되지 않습니다."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "서울"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "장소"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "결과"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "날씨 서비스가 실행 중이 아니거나 날씨 앱에 사용 권한이 없습니다."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "설정에서 더 이상 허용되지 않습니다."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "다음 업데이트: {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "허용됨"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "최신 예보입니다. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "‘{text}’에 대한 결과 없음"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "구성된 서버가 없습니다."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "아무것도 전송되지 않았습니다."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "{place} 날씨"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "섭씨"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "화씨"
+
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "노트"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "먼저 묻기"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "단위"
+
+#: apps/forecast/src/settings.rs
+msgid "Temperature"
+msgstr "온도"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "메뉴 막대에 날씨 표시"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "장소를 추가한 후"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "예보 제공업체"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "온라인으로 예보 가져오기"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "장소의 대략적인 위치를 서버로 보냅니다"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "온라인으로 장소 검색"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "검색어를 서버로 보냅니다"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "어제 {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "서버에 연결할 수 없습니다."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "서버가 사용 중입니다."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "서버에서 요청을 거부했습니다."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "서버에서 잘못된 응답을 보냈습니다."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "새로운 예보가 없습니다."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "km/h"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "mph"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "m/s"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "kn"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "mm"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "in"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "북"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "북동"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "동"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "남동"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "남"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "남서"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "서"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "북서"
+
+#: apps/forecast/src/words.rs
+msgid "Calm"
+msgstr "고요"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{from}풍 {wind}, 돌풍 {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{from}풍 {wind}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, 돌풍 {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "없음"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "확률 {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, 확률 {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "일출"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "일몰"
+
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "태양"
+
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "하루 종일 해가 떠 있음"
+
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "하루 종일 해가 뜨지 않음"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "{place}의 시간대를 알 수 없어 이 컴퓨터의 시간대로 표시합니다."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "{place} 현지 시간입니다."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "오늘 {low}~{high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "내일 {low}~{high}, {text}"

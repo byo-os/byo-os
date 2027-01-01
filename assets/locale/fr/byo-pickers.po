@@ -1,0 +1,916 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Sélectionner"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Stylo"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Surligneur"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Gomme"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Ligne"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Flèche"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Rectangle"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Ovale"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Texte"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "Note"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "Nombre"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Signature"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Flouter"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Pixelliser"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Noircir"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Très fin"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Fin"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Moyen"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Épais"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Très épais"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Impossible d’ouvrir ce fichier : {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Les images ne peuvent être enregistrées qu’en PNG, JPEG ou WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Les images animées ne peuvent être enregistrées que sous forme de copie"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Impossible d’enregistrer le fichier : {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Dessin"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Formes"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Caviardage"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Épaisseur de ligne"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Formes remplies"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Nouvelle signature…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Signez ici"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Aucun fichier ouvert"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Le chemin doit être absolu"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Roue"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Curseurs"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Palettes"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Image"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Crayons"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "Gris"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Plus"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Teinte et saturation"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Spectre"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Ouvrir une image…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Ouverture impossible"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Choisissez un crayon"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Commencer une nouvelle boîte de crayons ?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Tous les crayons retrouveront leur longueur d’origine, dans toutes les apps."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Nouvelle boîte"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Ajouter la couleur à la palette"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Couleurs"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Aucune couleur"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Prélever une couleur à l’écran"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Couleur précédente"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Enregistrer la couleur"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Nouvelle palette"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Renommer la palette"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Supprimer la palette"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Nouvelle boîte de crayons…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Mes couleurs"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Choisir une image"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Choisir"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Choisir une couleur"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Afficher les couleurs…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Camion de pompiers"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Paprika"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Feu de camp"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Confiture d’abricot"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Souci"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Taxi"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Zeste de citron"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Peau de poire"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Pomme granny"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Court de tennis"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Églantine"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Framboise"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Flamant rose"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Saumon sauvage"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Peau de pêche"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Crème anglaise"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Diabolo citron vert"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Jeune pousse"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "Thé à la menthe"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Aiguille de pin"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Betterave"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Haie de fuchsias"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Chewing-gum"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Orchidée"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Glycine"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Champ de lavande"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Crépuscule violet"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Soda au raisin"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Aubergine"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Tarte aux prunes"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Train de nuit"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Uniforme scolaire"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Plan d’architecte"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Bleuet"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Piscine"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Ciel dégagé"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Glacier"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Brume du port"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Lagon"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Paon"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Caramel"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Terre cuite"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Bâton de cannelle"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Poudre de cacao"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Grain de café"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Biscuit"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Château de sable"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Chapeau de paille"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Tente kaki"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Bocal d’olives"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Tableau noir"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Cave à charbon"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Ardoise mouillée"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Mine de crayon"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Nuage de pluie"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Boîte de conserve"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Galet"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Porcelaine"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Neige fraîche"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Cire de bougie"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Libre"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Original"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Carré"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Dossiers"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Aucune image récente"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Retourner horizontalement"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Retourner verticalement"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Redresser"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Zoomer"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Ouverture…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Enregistrement…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "En choisir une autre…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "Impossible d’enregistrer l’image : {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Rien à imprimer"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Impossible d’ouvrir le fichier : {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Cette page n’existe pas"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Cette image n’existe pas"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Annulé"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "Images"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "Simple"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Pastel"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Enregistrées"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "Impossible de préparer la page : {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Impossible d’afficher cette page"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "L’affichage des PDF nécessite « pdftoppm », qui fait partie de Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Impossible d’ouvrir ce document"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Ce n’est pas un PDF valide"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Ce document est protégé par un mot de passe"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "Ce document n’a pas de page {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Mémoire insuffisante"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "Ce document utilise une fonctionnalité non prise en charge"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Ce document est endommagé"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Le fichier n’existe pas"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Ce fichier n’est pas une image, ou il est trop volumineux"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "Impossible d’ouvrir l’image : {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Ce format d’image n’est pas pris en charge"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Saisissez des numéros de page, par exemple 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "Feuille {number, number} sur {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Feuille précédente"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Feuille suivante"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Imprimante"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "Enregistrer en PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Aucune imprimante trouvée"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Préréglage"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Copies"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "Assembler les copies"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Pages"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "Page {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Plage"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Faces"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Recto"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Recto verso, bord long"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Recto verso, bord court"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Papier"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "Orientation"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Portrait"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Paysage"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "Par feuille"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} page"
+msgstr[1] "{count} pages"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Échelle"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "Ajuster au papier"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Noir et blanc"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Nom du préréglage"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Enregistrer comme préréglage…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Supprimer le préréglage"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "Enregistrer en PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Document"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "Impossible de préparer la tâche d’impression : {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "Impression de « {name} »"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "Enregistrement de « {name} »"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Impossible d’utiliser les imprimantes d’autres appareils pour le moment"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Envoyé à l’imprimante"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "Le service d’impression ne répond pas"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "Le service d’impression n’a pas accepté la tâche"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Aucune caméra trouvée."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Lecteur de codes"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Caméra suivante"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "Enveloppe nº 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "« {part} » n’est ni une page ni une plage de pages"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Il n’y a que {count} page"
+msgstr[1] "Il n’y a que {count} pages"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "La plage contient trop de pages"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "La plage ne contient aucune page"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Rouge"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Vert"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Bleu"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Teinte"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Saturation"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Cyan"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Jaune"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Noir"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Opacité"

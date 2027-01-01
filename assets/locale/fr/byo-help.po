@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "Copier la page"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "Rechercher dans tous les sujets"
+
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "Bienvenue"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "Sujets"
+
+#: apps/help/src/draw.rs
+msgid "Go"
+msgstr "Aller"
+
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "Sommaire"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "Pages de manuel"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "Introuvable"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} sur {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} résultat"
+msgstr[1] "{count} résultats"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "Rechercher sur cette page"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Aucun résultat pour « {text} »"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "Aucune page"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} résultat"
+msgstr[1] "{count} résultats"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "Résultats de la recherche"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} page"
+msgstr[1] "{count} pages"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "Notions de base"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/help/src/lib.rs
+msgid "Manual"
+msgstr "Manuel"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Impossible d’ouvrir « {name} »"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "La page est peut-être absente ou endommagée."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "Choisissez un sujet dans la barre latérale ou lancez une recherche."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "Aucune aide sur ce sujet"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "Commandes"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "Administration système"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "Formats de fichiers"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "Présentations et conventions"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "Jeux"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "Appels système"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "Fonctions de bibliothèque"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "Fonctions du noyau"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "Commandes Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "Pages locales"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "Cette page n’existe pas"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "Ce fichier n’existe pas"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "La page est absente ou vide"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "L’opération a pris trop de temps"

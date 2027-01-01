@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "노란색"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "약간 밝은색"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "약간 어두운색"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "성"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "다이아몬드"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "물고기"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "나뭇잎"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "밤"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "로봇"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "물결"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "게임"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "카드 돌리기"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "이 게임 다시 시작"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "카드 뒷면…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "뽑기 더미에서 뽑기"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "모두 완성 더미로 이동"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "힌트"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "상태 막대"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "윤곽선으로 드래그"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "게임 방법"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "솔리테어"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "실행 취소 및 다시 실행"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "완성 더미로 이동"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "카드 뒷면"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "점수: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "시간: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "카드 뒷면"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "피부색"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "시간 보너스: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "시간: {count}초"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "승리했습니다"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "다시 돌리기"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "모든 카드를 무늬별로 에이스부터 킹까지 순서대로 오른쪽 위의 완성 더미 네 개로 옮기세요."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "일곱 개의 열에서는 한 단계 높고 색이 반대인 카드 위에 카드를 놓을 수 있습니다. 순서대로 놓인 카드는 여러 장을 함께 옮길 수 있습니다. 빈 열에는 킹만 놓을 수 있습니다."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "카드를 뽑으려면 뽑기 더미를 누르세요. 카드를 이중 클릭하면 완성 더미로 이동하고, 아무 곳이나 오른쪽 클릭하면 놓을 수 있는 모든 카드가 이동합니다."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "표준 점수: 카드를 완성 더미로 옮기면 10점, 뽑기 더미에서 열로 옮기거나 카드를 뒤집으면 5점을 얻습니다. 완성 더미에서 카드를 다시 가져오면 15점, 10초마다 2점이 감점됩니다. 뽑기 더미를 추가로 넘길 때는 카드를 한 장씩 뽑으면 첫 번째 이후부터 100점, 세 장씩 뽑으면 세 번째 이후부터 20점이 감점됩니다. 이기면 시간 보너스를 받습니다."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Vegas 점수: 게임 한 판에 $52가 들고, 완성 더미에 놓은 카드마다 $5를 얻습니다. 뽑기 더미는 한 번만 넘길 수 있으며, 카드를 세 장씩 뽑으면 세 번까지 넘길 수 있습니다."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "키보드: 화살표 키로 카드를 선택하고, 위쪽 화살표 키로 열에서 더 많은 카드를 선택합니다. 스페이스 바나 Enter 키로 카드를 집거나 내려놓고, D 키로 뽑고, F 키로 카드를 완성 더미로 옮기고, A 키로 모두 옮기고, H 키로 힌트를 봅니다."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "더 이상 움직일 수 없습니다. 카드를 다시 돌리거나 이동을 실행 취소하세요."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "이 카드는 그곳에 놓을 수 없습니다."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "다음 게임부터 적용됩니다"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "뽑기 더미에서 뽑을 카드 수"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "한 장"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "세 장"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "점수 계산"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "표준"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "시간제 게임"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "누적 Vegas 점수"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "다음 게임으로 이어집니다"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "카드 자동으로 뒤집기"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "덮고 있던 카드가 없어질 때"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "상태 막대 표시"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "윤곽선으로 드래그"

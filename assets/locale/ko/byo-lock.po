@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "로그인"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "사용자 이름"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "사용자 선택"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "사용자 전환"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "다른 사용자…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "키보드 가리기"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "키보드 보기"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "잠자기"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "다시 시작"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "시스템 종료"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "로그인 실패"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "세션을 시작할 수 없습니다"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "화면을 잠글 수 없습니다"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "이 컴퓨터에서는 암호를 확인할 수 없습니다."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "잠금"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "암호가 올바르지 않음"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "이 컴퓨터에서는 암호를 확인할 수 없습니다"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "이 컴퓨터에서는 암호를 확인할 수 없습니다({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "시도 횟수가 너무 많습니다. 나중에 다시 시도하세요."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "인증 실패({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "위로 쓸어넘겨 잠금 해제"

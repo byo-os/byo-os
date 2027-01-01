@@ -1,0 +1,411 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "브라우저"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "{site}에 저장된 암호 없음"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "먼저 사용자 이름이나 암호 입력란을 선택하세요"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "웹 사이트 열기"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "{engine} 검색"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "브라우저 엔진이 여러 번 비정상 종료되었습니다."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "웹 페이지 및 이미지"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "‘{name}’ 앱이 설치되었습니다"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "제거하려면 앱을 열고 다음을 선택하세요: 파일 > 앱 제거…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "앱을 설치할 수 없습니다: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "암호 서비스를 사용할 수 없습니다"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "새 비공개 창"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "위치 열기…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "파일 열기…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "닫은 탭 다시 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "앱으로 설치…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "붙여넣고 스타일 일치시키기"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "암호 채우기…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "페이지 새로 고침"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "강제 새로 고침"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "로드 중단"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "사이드바에 탭 보기"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "탭 음소거"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "페이지 소스 보기"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "기록"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "전체 방문 기록 보기"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "지난번 탭 다시 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "방문 기록 지우기"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "책갈피"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "이 페이지를 책갈피에 추가"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "이전 탭 보기"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "다음 탭 보기"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "모든 탭 보기"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "탭 고정"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "뒤로 및 앞으로"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "책갈피 제거"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "책갈피"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "비공개: 검색어 또는 주소 입력"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "검색어 또는 주소 입력"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "페이지에서 찾기"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "찾을 수 없음"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{total}개 중 {number}번째"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "페이지를 표시할 수 없습니다"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "비공개"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "방문 기록과 쿠키가 보관되지 않습니다. 웹 사이트, 직장 및 인터넷 제공업체는 방문한 사이트를 여전히 볼 수 있습니다."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "책갈피와 자주 방문하는 웹 사이트가 여기에 표시됩니다"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "책갈피"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "자주 방문한 사이트"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "지난번 탭 {count}개 다시 열기"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "방문 기록"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "방문 기록을 찾을 수 없음"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "앱으로 설치"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "{site} 확인 중…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "이 앱은 이미 설치되어 있습니다. 이름, 아이콘 및 기타 세부사항이 업데이트됩니다."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "앱에 전용 창과 아이콘이 생깁니다."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "이 웹 사이트는 앱으로 설계되지 않았지만 전용 창과 아이콘을 가질 수 있습니다."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "앱은 브라우저와 데이터를 공유하지 않으므로 다시 로그인해야 할 수 있습니다."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "새 탭에서 링크 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "새 창에서 링크 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "비공개 창에서 링크 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "다른 이름으로 링크 저장…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "새 탭에서 이미지 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "다른 이름으로 이미지 저장…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "이미지 복사"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "음소거 해제"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "반복 중단"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "반복"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "컨트롤 가리기"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "컨트롤 보기"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "새 탭에서 열기"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "웹에서 ‘{words}’ 검색"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "선택 항목 찾아보기"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "말하기 시작"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "말하기 중단"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "받아쓰기 시작"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "새 탭"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "지난번 탭"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "홈페이지"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "바탕 화면과 동일하게"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "표준"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "페이지 이동"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "화살표 표시"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "시작할 때 열기"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "사이드바에 탭 표시"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "쓸어넘겨 뒤로 또는 앞으로 이동"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "다운로드 저장 위치"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "다운로드 폴더"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "검색 엔진"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "검색 제안 표시"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "입력하는 내용을 검색 엔진으로 보냅니다"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "웹 사이트"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "팝업 창 차단"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "JavaScript 활성화"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "사용하지 않으면 많은 웹 사이트가 작동하지 않습니다"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "버튼 및 텍스트 입력란"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "비공개 창을 제외하고 웹 사이트가 테마를 감지할 수 있습니다"

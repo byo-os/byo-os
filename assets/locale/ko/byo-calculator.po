@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "기본"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "공학용"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "프로그래머용"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "잘못된 식"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "0으로 나눌 수 없음"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "실수가 아님"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "정의되지 않음"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "너무 큼"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "0 이상의 정수만 가능"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "각도가 너무 큼"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "계산식 복사"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "선택한 결과 사용"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "선택한 결과 복사"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "방문 기록 지우기"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "메모리"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "불러오기"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "빼기"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "방문 기록"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "숫자"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "도"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "라디안"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "16진수"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "10진수"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "8진수"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "2진수"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "부호 있음"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "계산기"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "모드"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "여기에 붙여넣을 수 없습니다"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "사용"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "난수"

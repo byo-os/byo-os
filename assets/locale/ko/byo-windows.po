@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "최소화"
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "최대화됨"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "왼쪽 절반"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "오른쪽 절반"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "위쪽 절반"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "아래쪽 절반"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "이전 작업 공간으로 이동"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "다음 작업 공간으로 이동"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "새 작업 공간으로 이동"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "모든 창 보기"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "메뉴 막대"
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr "편집됨"
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr "원격"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "다시 연결 중…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "해당 컴퓨터에서는 앱이 계속 실행 중입니다."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "다시 연결"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "‘{name}’ 연결이 끊어졌습니다"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "다시 열기"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "‘{name}’에서 앱이 더 이상 실행되고 있지 않습니다"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "{screen} 화면으로 이동"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "바탕 화면 {number}"

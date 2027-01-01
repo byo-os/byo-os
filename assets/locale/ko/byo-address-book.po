@@ -1,0 +1,353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "이름 없음"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "도로명 주소"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "상세 주소"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "우편번호"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "시/군/구"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "국가"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "호칭(앞)"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "이름"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "중간 이름"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "성"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "호칭(뒤)"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "별명"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "회사"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "부서"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "직함"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "새 연락처"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "새 그룹"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "모두 내보내기…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "카드"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "이메일 보내기"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "그룹"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "선택 항목 병합"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "중복 항목 보기"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "그룹 이름 변경"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "그룹 삭제"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "성으로 정렬"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "이름으로 정렬"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "모두에게 이메일"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "연락처"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "모든 연락처"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "주소록"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "중복 항목"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "결과"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "모두 병합"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "카드 {count}장"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "병합"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "연락처 서비스가 실행 중이 아닙니다"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "선택한 연락처 없음"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "연락처 없음"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "연락처 {count}개"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "휴대전화"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "집"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "직장"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "직장 휴대전화"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "대표"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "팩스"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "집 팩스"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "직장 팩스"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "호출기"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "차량"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "전화"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "메일"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "지도"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "메시지"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count}세"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "생일"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "메모"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "새 연락처"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "연락처 편집"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "추가 입력란"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} 또는 {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "사진 선택…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "사진 제거"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "레이블"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "연락처 서비스가 실행 중이 아니거나 연락처 앱에 사용 권한이 없습니다."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "변경할 권한이 없습니다."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "주소록"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "정리"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "링크를 열 수 있는 앱이 없거나 연락처 앱에 다른 앱을 열 권한이 없습니다."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "이 항목을 열 수 없습니다"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "연락처를 저장할 수 없습니다"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "그룹의 이름을 변경할 수 없습니다"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "새 그룹 {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "파일과 링크를 여는 서비스가 실행 중이 아닙니다."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "이미지"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "첫 번째 주소록"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "정렬 기준"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "기본 주소록"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "주소록을 선택하지 않은 경우 새 연락처에 사용됩니다"

@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Image, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Image"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} et {count} autre"
+msgstr[1] "{name} et {count} autres"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} autre"
+msgstr[1] "{count} autres"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "App inconnue"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Texte mis en forme"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "Historique du presse-papiers"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Rechercher dans l’historique du presse-papiers"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "Ouvrir dans une fenêtre"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Coller en texte brut"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Texte"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Liens"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Couleurs"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Images"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "Historique du presse-papiers (en pause)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Supprimer les éléments non épinglés"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "L’historique du presse-papiers est en pause. Pour continuer, choisissez Reprendre dans le menu du presse-papiers de la barre des menus."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Les éléments que vous copiez apparaissent ici"

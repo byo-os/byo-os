@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Partager la sélection…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Saisie clavier sécurisée"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Agrandir"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Réduire"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Taille par défaut"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Afficher l’onglet précédent"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Afficher l’onglet suivant"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Afficher tous les onglets"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Saisie sécurisée"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Nouvelle fenêtre sur"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "Fermer alors que « {one} » est en cours ?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "La fermeture quittera ce programme."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "Fermer alors que {count} programme est en cours ?"
+msgstr[1] "Fermer alors que {count} programmes sont en cours ?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "La fermeture quittera ces programmes : {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Plantage : {reason}. Appuyez sur une touche pour fermer."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Aucune console disponible : {error}. Appuyez sur une touche pour fermer."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "En attente de la phrase secrète…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "En attente de « {name} ». Autorisez l’accès sur « {name} » pour ouvrir un terminal."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "Connexion à « {name} »…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Appuyez sur Retour pour vous reconnecter."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "Impossible de démarrer ssh : {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "Impossible de démarrer {name} : {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Appuyez sur une touche pour fermer"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "Connexion à « {name} » interrompue."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Processus terminé avec le code {code}. Appuyez sur une touche pour fermer."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Processus terminé. Appuyez sur une touche pour fermer."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "Dans Terminal"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Impossible de se connecter à « {name} »."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1 000 lignes"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5 000 lignes"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10 000 lignes"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Historique de défilement"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Sortie que vous pouvez faire défiler en arrière"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Ouvrir les nouvelles fenêtres dans"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Dossier personnel"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "S’applique aux nouveaux onglets"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Confirmer avant de fermer"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Quand un programme est encore en cours"

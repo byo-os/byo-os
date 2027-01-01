@@ -1,0 +1,681 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/video-editor/src/draw.rs
+msgid "New Project"
+msgstr "새 프로젝트"
+
+#: apps/video-editor/src/draw.rs
+msgid "Open Project…"
+msgstr "프로젝트 열기…"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Save Project"
+msgstr "프로젝트 저장"
+
+#: apps/video-editor/src/draw.rs
+msgid "Save Project As…"
+msgstr "다른 이름으로 프로젝트 저장…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos or Audio…"
+msgstr "동영상 또는 오디오 추가…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio Only…"
+msgstr "오디오만 내보내기…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Share Last Export…"
+msgstr "마지막 내보내기 공유…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Split at Playhead"
+msgstr "재생 헤드에서 나누기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim Start to Playhead"
+msgstr "시작을 재생 헤드까지 다듬기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Trim End to Playhead"
+msgstr "끝을 재생 헤드까지 다듬기"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Clip"
+msgstr "클립"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop"
+msgstr "자르기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Horizontally"
+msgstr "좌우 뒤집기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Flip Vertically"
+msgstr "상하 뒤집기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate Missing File…"
+msgstr "누락된 파일 찾기…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Audio…"
+msgstr "오디오 추가…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Remove Added Audio"
+msgstr "추가한 오디오 제거"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original Audio"
+msgstr "원본 오디오"
+
+#: apps/video-editor/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "재생"
+
+#: apps/video-editor/src/draw.rs
+msgid "Play or Pause"
+msgstr "재생 또는 일시 정지"
+
+#: apps/video-editor/src/draw.rs
+msgid "Rewind"
+msgstr "되감기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fast Forward"
+msgstr "빨리 감기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Frame"
+msgstr "이전 프레임"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Frame"
+msgstr "다음 프레임"
+
+#: apps/video-editor/src/draw.rs
+msgid "Previous Cut"
+msgstr "이전 컷"
+
+#: apps/video-editor/src/draw.rs
+msgid "Next Cut"
+msgstr "다음 컷"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to Start"
+msgstr "처음으로 이동"
+
+#: apps/video-editor/src/draw.rs
+msgid "Go to End"
+msgstr "끝으로 이동"
+
+#: apps/video-editor/src/draw.rs
+msgid "Show Details"
+msgstr "세부사항 보기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Free"
+msgstr "여유"
+
+#: apps/video-editor/src/draw.rs
+msgid "Original"
+msgstr "원본"
+
+#: apps/video-editor/src/draw.rs
+msgid "16:9 (widescreen)"
+msgstr "16:9(와이드스크린)"
+
+#: apps/video-editor/src/draw.rs
+msgid "9:16 (portrait)"
+msgstr "9:16(세로)"
+
+#: apps/video-editor/src/draw.rs
+msgid "1:1 (square)"
+msgstr "1:1(정사각형)"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Video Editor"
+msgstr "동영상 편집기"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Export"
+msgstr "내보내기"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Add Videos or Audio"
+msgstr "동영상 또는 오디오 추가"
+
+#: apps/video-editor/src/draw.rs
+msgid "Delete Clip"
+msgstr "클립 삭제"
+
+#: apps/video-editor/src/draw.rs
+msgid "The file may have been moved, renamed or deleted, or can’t be read."
+msgstr "파일이 이동되었거나, 이름이 변경되었거나, 삭제되었거나, 읽을 수 없을 수 있습니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "Preview unavailable"
+msgstr "미리보기를 사용할 수 없음"
+
+#: apps/video-editor/src/draw.rs
+msgid "You may still be able to export it."
+msgstr "내보내기는 가능할 수 있습니다."
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/export.rs
+msgid "Audio only"
+msgstr "오디오만"
+
+#: apps/video-editor/src/draw.rs
+msgid "The picture is black here."
+msgstr "이 부분에서는 화면이 검은색입니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "Locate…"
+msgstr "찾기…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Opening…"
+msgstr "여는 중…"
+
+#: apps/video-editor/src/draw.rs
+msgid "No Videos"
+msgstr "동영상 없음"
+
+#: apps/video-editor/src/draw.rs
+msgid "Drop videos here"
+msgstr "동영상을 여기에 놓으세요"
+
+#: apps/video-editor/src/draw.rs
+msgid "Cut, combine and crop videos, and convert them to other formats. The original files aren’t changed."
+msgstr "동영상을 나누고, 결합하고, 자르고, 다른 포맷으로 변환하세요. 원본 파일은 변경되지 않습니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "Add Videos…"
+msgstr "동영상 추가…"
+
+#: apps/video-editor/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height}픽셀"
+
+#: apps/video-editor/src/draw.rs
+msgid "Aspect ratio"
+msgstr "종횡비"
+
+#: apps/video-editor/src/draw.rs
+msgid "Apply to All Clips"
+msgstr "모든 클립에 적용"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/video-editor/src/draw.rs
+msgid "Change Crop…"
+msgstr "자르기 변경…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Crop…"
+msgstr "자르기…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Clip audio"
+msgstr "클립 오디오"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume"
+msgstr "음량"
+
+#: apps/video-editor/src/draw.rs
+msgid "Volume above 100% can only be heard in the exported file."
+msgstr "100%를 초과하는 음량은 내보낸 파일에서만 들을 수 있습니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio track"
+msgstr "오디오 트랙"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade in"
+msgstr "페이드 인"
+
+#: apps/video-editor/src/draw.rs
+msgid "Fade out"
+msgstr "페이드 아웃"
+
+#: apps/video-editor/src/draw.rs
+msgid "Normal"
+msgstr "보통"
+
+#: apps/video-editor/src/draw.rs
+msgid "Speed"
+msgstr "속도"
+
+#: apps/video-editor/src/draw.rs
+msgid "Project audio"
+msgstr "프로젝트 오디오"
+
+#: apps/video-editor/src/draw.rs
+msgid "Export Audio…"
+msgstr "오디오 내보내기…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Reading files…"
+msgstr "파일 읽는 중…"
+
+#: apps/video-editor/src/draw.rs
+msgid "Exported “{name}” ({size})"
+msgstr "‘{name}’ 내보냄({size})"
+
+#: apps/video-editor/src/draw.rs
+#: apps/video-editor/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "‘{name}’ 내보내는 중"
+
+#: apps/video-editor/src/draw.rs
+msgid "Do you want to save this project?"
+msgstr "이 프로젝트를 저장하겠습니까?"
+
+#: apps/video-editor/src/draw.rs
+msgid "Your edits will be lost if you don’t save them. The original videos aren’t changed."
+msgstr "저장하지 않으면 편집 내용이 손실됩니다. 원본 동영상은 변경되지 않습니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "About {size}"
+msgstr "약 {size}"
+
+#: apps/video-editor/src/draw.rs
+msgid "Some clips are HDR, which this version of ffmpeg can’t convert well (no zscale). Colors will look paler."
+msgstr "일부 클립이 HDR이며 이 버전의 ffmpeg는 HDR을 제대로 변환할 수 없습니다(zscale 없음). 색상이 더 옅게 보입니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "Fewer Options"
+msgstr "옵션 간략히 보기"
+
+#: apps/video-editor/src/draw.rs
+msgid "More Options"
+msgstr "옵션 더 보기"
+
+#: apps/video-editor/src/draw.rs
+msgid "{rate} kbit/s"
+msgstr "{rate} kbit/s"
+
+#: apps/video-editor/src/draw.rs
+msgid "Audio bit rate"
+msgstr "오디오 비트율"
+
+#: apps/video-editor/src/draw.rs
+msgid "Format"
+msgstr "형식"
+
+#: apps/video-editor/src/draw.rs
+msgid "Resolution"
+msgstr "해상도"
+
+#: apps/video-editor/src/draw.rs
+msgid "Frame rate"
+msgstr "프레임률"
+
+#: apps/video-editor/src/draw.rs
+msgid "Codec"
+msgstr "코덱"
+
+#: apps/video-editor/src/draw.rs
+msgid "Target"
+msgstr "목표"
+
+#: apps/video-editor/src/draw.rs
+msgid "Quality"
+msgstr "품질"
+
+#: apps/video-editor/src/draw.rs
+msgid "File size"
+msgstr "파일 크기"
+
+#: apps/video-editor/src/draw.rs
+msgid "Use hardware encoding if available"
+msgstr "가능한 경우 하드웨어 인코딩 사용"
+
+#: apps/video-editor/src/draw.rs
+msgid "Much faster, but the file is slightly larger."
+msgstr "훨씬 빠르지만 파일이 약간 더 큽니다."
+
+#: apps/video-editor/src/draw.rs
+msgid "WebM uses Opus audio."
+msgstr "WebM은 Opus 오디오를 사용합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "High quality, almost no visible loss"
+msgstr "고품질, 눈에 띄는 손실 거의 없음"
+
+#: apps/video-editor/src/export.rs
+msgid "Web, plays everywhere"
+msgstr "웹, 어디서나 재생 가능"
+
+#: apps/video-editor/src/export.rs
+msgid "Smallest file size"
+msgstr "가장 작은 파일 크기"
+
+#: apps/video-editor/src/export.rs
+msgid "Animated GIF, without sound"
+msgstr "움직이는 GIF, 소리 없음"
+
+#: apps/video-editor/src/export.rs
+msgid "Without encoding, fast and lossless"
+msgstr "인코딩 없음, 빠르고 무손실"
+
+#: apps/video-editor/src/export.rs
+msgid "H.264 (most compatible)"
+msgstr "H.264(호환성 가장 높음)"
+
+#: apps/video-editor/src/export.rs
+msgid "HEVC (about half the size)"
+msgstr "HEVC(약 절반 크기)"
+
+#: apps/video-editor/src/export.rs
+msgid "AV1 (even smaller, but slow)"
+msgstr "AV1(더 작지만 느림)"
+
+#: apps/video-editor/src/export.rs
+msgid "QuickTime (MOV)"
+msgstr "QuickTime(MOV)"
+
+#: apps/video-editor/src/export.rs
+msgid "Matroska (MKV)"
+msgstr "Matroska(MKV)"
+
+#: apps/video-editor/src/export.rs
+msgid "FLAC (lossless)"
+msgstr "FLAC(무손실)"
+
+#: apps/video-editor/src/export.rs
+msgid "WAV (lossless)"
+msgstr "WAV(무손실)"
+
+#: apps/video-editor/src/export.rs
+msgid "Same as original"
+msgstr "원본과 동일"
+
+#: apps/video-editor/src/export.rs
+msgid "There’s nothing to export."
+msgstr "내보낼 항목이 없습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips from different files requires encoding."
+msgstr "서로 다른 파일의 클립을 결합하려면 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "The clips use different audio tracks."
+msgstr "클립에서 서로 다른 오디오 트랙을 사용합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Cropping, rotation, fades, and speed or volume changes require encoding."
+msgstr "자르기, 회전, 페이드 및 속도나 음량 변경에는 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Added audio requires encoding."
+msgstr "추가한 오디오에는 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "This project has no picture. Choose “Audio only” instead."
+msgstr "이 프로젝트에는 화면이 없습니다. 대신 ‘오디오만’을 선택하세요."
+
+#: apps/video-editor/src/export.rs
+msgid "This format can’t be cut precisely without encoding."
+msgstr "이 포맷은 인코딩하지 않으면 정확하게 나눌 수 없습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining clips of a rotated video requires encoding."
+msgstr "회전된 동영상의 클립을 결합하려면 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Still checking where this video can be cut."
+msgstr "이 동영상을 나눌 수 있는 위치를 아직 확인하고 있습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "All cuts are exact."
+msgstr "모든 컷이 정확합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "The video will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "동영상이 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."
+
+#: apps/video-editor/src/export.rs
+msgid "One clip will start {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr "클립 하나가 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."
+
+#: apps/video-editor/src/export.rs
+msgid "{count} clip will start earlier than you cut it. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgid_plural "{count} clips will start earlier than you cut them. The first one starts {much} s {way, select, earlier {earlier} other {later}}, at {there} instead of {wanted}."
+msgstr[0] "클립 {count}개가 나눈 위치보다 일찍 시작됩니다. 첫 번째 클립은 {wanted} 대신 {there}에서 시작되며, 이는 {much}초 {way, select, earlier {빠릅니다} other {늦습니다}}."
+
+#: apps/video-editor/src/export.rs
+msgid "Exact cuts require encoding."
+msgstr "정확한 컷에는 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Combining several clips requires encoding."
+msgstr "여러 클립을 결합하려면 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "Fades and speed or volume changes require encoding."
+msgstr "페이드 및 속도나 음량 변경에는 인코딩이 필요합니다."
+
+#: apps/video-editor/src/export.rs
+msgid "The project’s audio differs from the file’s audio."
+msgstr "프로젝트의 오디오가 파일의 오디오와 다릅니다."
+
+#: apps/video-editor/src/export.rs
+msgid "This clip has no audio."
+msgstr "이 클립에는 오디오가 없습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "No audio format supports {codec}."
+msgstr "{codec} 코덱을 지원하는 오디오 포맷이 없습니다."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/job.rs
+#: apps/video-editor/src/main.rs
+msgid "“{name}” no longer exists."
+msgstr "‘{name}’ 항목이 더 이상 존재하지 않습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "You can export up to {most} clips at once. Export the project in parts, then combine them."
+msgstr "한 번에 클립을 {most}개까지 내보낼 수 있습니다. 프로젝트를 여러 부분으로 나누어 내보낸 다음 결합하세요."
+
+#: apps/video-editor/src/export.rs
+msgid "This folder’s name contains unsupported characters."
+msgstr "이 폴더의 이름에 지원되지 않는 문자가 있습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "No file format supports this audio."
+msgstr "이 오디오를 지원하는 파일 포맷이 없습니다."
+
+#: apps/video-editor/src/export.rs
+#: apps/video-editor/src/main.rs
+msgid "This project has no audio."
+msgstr "이 프로젝트에는 오디오가 없습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "This version of ffmpeg doesn’t include “{encoder}”."
+msgstr "이 버전의 ffmpeg에는 ‘{encoder}’ 인코더가 없습니다."
+
+#: apps/video-editor/src/export.rs
+msgid "{size} MB is too small for {length} of video."
+msgstr "{size} MB는 길이가 {length}인 동영상에는 너무 작습니다."
+
+#: apps/video-editor/src/job.rs
+msgid "This file is used in the project. Choose another name."
+msgstr "이 파일은 프로젝트에서 사용 중입니다. 다른 이름을 선택하세요."
+
+#: apps/video-editor/src/job.rs
+msgid "This version of ffmpeg can’t encode {codec} video."
+msgstr "이 버전의 ffmpeg는 {codec} 동영상을 인코딩할 수 없습니다."
+
+#: apps/video-editor/src/job.rs
+msgid "No suitable encoder is available."
+msgstr "사용할 수 있는 적합한 인코더가 없습니다."
+
+#: apps/video-editor/src/job.rs
+msgid "The file can’t be written: {error}"
+msgstr "파일을 쓸 수 없습니다: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t save the project: {error}"
+msgstr "프로젝트를 저장할 수 없습니다: {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open “{name}”. {error}"
+msgstr "‘{name}’ 파일을 열 수 없습니다. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t add “{name}”. {error}"
+msgstr "‘{name}’ 파일을 추가할 수 없습니다. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "{count} other file also failed."
+msgid_plural "{count} other files also failed."
+msgstr[0] "다른 파일 {count}개도 실패했습니다."
+
+#: apps/video-editor/src/main.rs
+msgid "Video"
+msgstr "동영상"
+
+#: apps/video-editor/src/main.rs
+msgid "Videos and audio"
+msgstr "동영상 및 오디오"
+
+#: apps/video-editor/src/main.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/video-editor/src/main.rs
+msgid "Open Project"
+msgstr "프로젝트 열기"
+
+#: apps/video-editor/src/main.rs
+msgid "Projects"
+msgstr "프로젝트"
+
+#: apps/video-editor/src/main.rs
+msgid "Add Audio"
+msgstr "오디오 추가"
+
+#: apps/video-editor/src/main.rs
+msgid "Audio"
+msgstr "오디오"
+
+#: apps/video-editor/src/main.rs
+msgid "{name} (edited)"
+msgstr "{name}(편집됨)"
+
+#: apps/video-editor/src/main.rs
+msgid "Locate “{name}”"
+msgstr "‘{name}’ 찾기"
+
+#: apps/video-editor/src/main.rs
+msgid "Checking ffmpeg…"
+msgstr "ffmpeg 확인 중…"
+
+#: apps/video-editor/src/main.rs
+msgid "Exported “{name}”"
+msgstr "‘{name}’ 내보냄"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "‘{name}’ 녹음을 내보낼 수 없습니다. {error}"
+
+#: apps/video-editor/src/main.rs
+msgid "Export failed"
+msgstr "내보내기 실패"
+
+#: apps/video-editor/src/main.rs
+msgid "Couldn’t open another app: {error}"
+msgstr "다른 앱을 열 수 없습니다: {error}"
+
+#: apps/video-editor/src/media.rs
+msgid "This file has no video or audio."
+msgstr "이 파일에는 동영상이나 오디오가 없습니다."
+
+#: apps/video-editor/src/media.rs
+msgid "Its duration is unknown. The file may be incomplete or still recording."
+msgstr "길이를 알 수 없습니다. 파일이 불완전하거나 아직 기록 중일 수 있습니다."
+
+#: apps/video-editor/src/media.rs
+msgid "Track {number}"
+msgstr "트랙 {number}"
+
+#: apps/video-editor/src/project.rs
+msgid "This project was created by a newer version of Video Editor."
+msgstr "이 프로젝트는 최신 버전의 동영상 편집기에서 생성되었습니다."
+
+#: apps/video-editor/src/project.rs
+#: apps/video-editor/src/store.rs
+msgid "This isn’t a Video Editor project."
+msgstr "동영상 편집기 프로젝트가 아닙니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg isn’t installed"
+msgstr "ffmpeg가 설치되어 있지 않습니다"
+
+#: apps/video-editor/src/tools.rs
+msgid "Install the Homebrew version: brew install ffmpeg"
+msgstr "Homebrew 버전을 설치하세요: brew install ffmpeg"
+
+#: apps/video-editor/src/tools.rs
+msgid "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman (openSUSE) include it."
+msgstr "일부 Linux 배포판에는 이 기능이 빠져 있습니다. RPM Fusion(Fedora) 및 Packman(openSUSE)의 버전에는 포함되어 있습니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg is installed but isn’t working. Try reinstalling it."
+msgstr "ffmpeg가 설치되어 있지만 작동하지 않습니다. 다시 설치해 보세요."
+
+#: apps/video-editor/src/tools.rs
+msgid "Couldn’t start ffmpeg: {error}"
+msgstr "ffmpeg를 시작할 수 없습니다: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "The file can’t be found."
+msgstr "파일을 찾을 수 없습니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "Reading the file took too long."
+msgstr "파일을 읽는 데 시간이 너무 오래 걸렸습니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "The disk is full."
+msgstr "디스크가 가득 찼습니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "You don’t have permission to read or write one of the files."
+msgstr "파일 중 하나를 읽거나 쓸 권한이 없습니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "This version of ffmpeg doesn’t support this."
+msgstr "이 버전의 ffmpeg에서는 지원되지 않습니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "One of the files is damaged or incomplete."
+msgstr "파일 중 하나가 손상되었거나 불완전합니다."
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg reported: {error}"
+msgstr "ffmpeg에서 보고한 오류: {error}"
+
+#: apps/video-editor/src/tools.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg가 오류 메시지 없이 실패했습니다."

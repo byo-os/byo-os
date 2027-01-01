@@ -1,0 +1,923 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "Impossible de lire la réponse de « container »."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, une machine virtuelle par conteneur"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "Ce conteneur n’existe plus."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "Ce moteur ne peut pas mettre de conteneurs en pause."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "Ce conteneur n’a pas de shell."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "Le moteur ne répond pas."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "La connexion au moteur a été perdue : {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "Le moteur n’est pas en cours d’exécution."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "Vous n’avez pas l’autorisation d’utiliser le moteur."
+
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "Arrêté"
+
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "Installez le paquet « docker-compose » pour utiliser des projets Compose."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "Terminé par manque de mémoire"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "Le moteur a renvoyé l’erreur {status}."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "Ce socket n’appartient pas à un moteur de conteneurs."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "Impossible de lire la réponse du moteur."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "Exécuter une image…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "Télécharger une image…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "Ouvrir un fichier Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "Nouveau volume…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "Nouveau réseau…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "Nettoyer…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "Copier le nom"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "Copier l’identifiant"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "Conteneur"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "Démarrer"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "Forcer l’arrêt"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "Afficher les journaux"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "Ouvrir un terminal"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "Ouvrir dans le navigateur"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "Conteneurs"
+
+#: apps/containers/src/draw.rs
+msgid "Images"
+msgstr "Images"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "Volumes"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "Réseaux"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "Rechercher des moteurs"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "Infos"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "Journaux"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "En cours"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "Arrêté"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "Non disponible"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "Non pris en charge"
+
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "Moteurs"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "Moteur"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "Exécuter une image"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "Exécuter"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "Télécharger une image"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "Nouveau volume"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "Nouveau réseau"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "Nettoyer"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "Démarrage de {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "Cela peut prendre quelques minutes."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "Démarrer {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "Recherche de moteurs de conteneurs…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "Aucun moteur de conteneurs n’est en cours d’exécution"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "Connexion à {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} n’est pas en cours d’exécution"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "Vous n’avez pas l’autorisation d’utiliser {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "Seuls les administrateurs et les membres du groupe « docker » peuvent l’utiliser. Les membres de ce groupe ont un accès complet à cet ordinateur. Après votre ajout, fermez la session puis rouvrez-la."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} n’est pas disponible"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "Date de création"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "Utilisé par"
+
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "État"
+
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "Processeur"
+
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "Pilote"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "Sous-réseau"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Image"
+msgstr "Image"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "Ports"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "Aucune image"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "Téléchargez une image pour commencer."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "Aucun volume"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "Les volumes conservent les données des conteneurs."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "Aucun réseau"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "Aucun conteneur"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "Exécutez une image pour en créer un."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Aucun résultat pour « {text} »"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "Sans nom ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, interne"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running} sur {total} en cours d’exécution"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "En cours…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "Processeur {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "Mémoire {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "Tout copier"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "Défiler jusqu’en bas"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "Le conteneur n’est pas en cours d’exécution."
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "Sauf s’il est arrêté"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "En cas d’échec"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, avec le code {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "Identifiant"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "Commande"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "Dossier de travail"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "Utilisateur"
+
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "Démarré"
+
+#: apps/containers/src/draw.rs
+msgid "Ended"
+msgstr "Terminée"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "Redémarrage"
+
+#: apps/containers/src/draw.rs
+msgid "Restarted"
+msgstr "Redémarré"
+
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} fois"
+msgstr[1] "{count} fois"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "Limite de mémoire"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "Limite du processeur"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} processeur"
+msgstr[1] "{count} processeurs"
+
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "Privilégié"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "Oui, le conteneur a un accès complet à l’hôte"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "Projet Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "Uniquement pour d’autres conteneurs"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "Uniquement sur cet ordinateur"
+
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "Montages"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "Volume sans nom ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "Volume « {name} »"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "En mémoire"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, lecture seule"
+
+#: apps/containers/src/draw.rs
+msgid "Empty"
+msgstr "Vide"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "Environnement"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "Masquer les valeurs"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "Afficher les valeurs"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "Système"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "Processeurs"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "Connexion"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "Données"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "Exécuter…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "L’adresse de cet ordinateur n’est pas valide."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "Les connexions avec TLS ne sont pas prises en charge. Utilisez plutôt ssh."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "Ce type de connexion n’est pas pris en charge."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "Rien à démarrer"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "Les noms comportent au moins 2 caractères : lettres, chiffres, « _ », « . » et « - ». Ils commencent par une lettre ou un chiffre."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "Saisissez le nom d’une image."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "« {image} » n’est pas un nom d’image valide."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "La variable {number} n’est pas valide. Saisissez-en une par ligne, par exemple NOM=valeur."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "Un guillemet de la commande n’est pas fermé."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "« {text} » n’est pas un port valide. Saisissez des ports tels que 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "« {text} » n’est pas un volume valide. Saisissez des volumes tels que data:/data ou ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "Impossible de créer un dossier pour la connexion : {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "Impossible de démarrer ssh : {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "La connexion a été fermée."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "Impossible de se connecter à « {host} » : {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "« {host} » ne répond pas."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Impossible de démarrer « {name} » : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "Impossible d’arrêter « {name} » : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "Impossible de redémarrer « {name} » : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "Impossible de mettre « {name} » en pause : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "Impossible de reprendre « {name} » : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "Impossible de supprimer « {name} » : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "Impossible de démarrer {name} : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "Téléchargement de « {name} »"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "« {name} » est en cours d’exécution."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "« {name} » a été téléchargé."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "Impossible de télécharger « {name} »"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "Démarrage du conteneur…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "Démarrage de « {name} »"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "Impossible de démarrer « {name} »"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "Impossible de créer « {name} » : {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "Ouvrir un fichier Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "Fichiers Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "Les fichiers Compose de « {project} » sont introuvables."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "Ce moteur ne peut pas ouvrir de fichiers Compose."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "Impossible d’ouvrir le navigateur : {error}"
+
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "Défaillant"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "Démarrage"
+
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "Redémarrage"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "Créé"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "Suppression…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "Échec"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "Terminé ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "Sans tag ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "Cache de compilation"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "Lignes à charger"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "Afficher l’horodatage"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "Taille de la police"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "Conteneurs arrêtés"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "Images inutilisées"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "Volumes inutilisés"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "Réseaux inutilisés"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} conteneur"
+msgstr[1] "{count} conteneurs"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} image"
+msgstr[1] "{count} images"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} volume"
+msgstr[1] "{count} volumes"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} réseau"
+msgstr[1] "{count} réseaux"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "le cache de compilation"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "Rien n’a été supprimé."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "Éléments supprimés : {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "Éléments supprimés : {items}, {size} au total."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "{count} élément n’a pas pu être supprimé. {error}"
+msgstr[1] "{count} éléments n’ont pas pu être supprimés. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "Ce n’est pas un nom d’image valide."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "Télécharger une image"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "Télécharger"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "Nouveau volume"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "Nouveau réseau"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "Cette action est irréversible."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "Le conteneur est en cours d’exécution et sera arrêté."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "Les modifications effectuées dans le conteneur seront perdues."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "Le volume {names} sera conservé."
+msgstr[1] "Les volumes {names} seront conservés."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "Supprimer aussi son volume sans nom et les données qu’il contient"
+msgstr[1] "Supprimer aussi ses {count} volumes sans nom et les données qu’ils contiennent"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "L’image sera aussi supprimée sous ces noms : {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "Toutes les données du volume seront supprimées."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "Supprimer « {name} » ?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "Les conteneurs suivants seront arrêtés et supprimés : {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "Les conteneurs {containers} seront arrêtés et supprimés, de même que le réseau {networks}."
+msgstr[1] "Les conteneurs {containers} seront arrêtés et supprimés, de même que les réseaux {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "Les modifications effectuées dans les conteneurs seront perdues. Les volumes seront conservés."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "Supprimer les conteneurs de « {project} » ?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose crée et démarre tout ce que contiennent ces fichiers, ce qui peut donner aux conteneurs l’accès à votre ordinateur :"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "Démarrer « {name} » ?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "Choisi par le moteur"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "Celle de l’image"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "Autoriser les connexions d’autres appareils"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "Un par ligne"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "Redémarrer automatiquement"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "Recherche d’éléments inutilisés…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "Il n’y a aucun élément inutilisé."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "et {count} autre"
+msgstr[1] "et {count} autres"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "Aucune entrée de journal"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "La session est terminée."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "Appuyez sur Entrée pour démarrer une nouvelle session."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "Erreur inconnue"

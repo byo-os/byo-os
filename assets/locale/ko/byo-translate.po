@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "방문 기록"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "문구"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "번역"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "번역"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "언어 맞바꾸기"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "번역 복사"
+
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "즐겨찾기"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "기록에서 삭제"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "기록 지우기…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "글쓰기 도구 설정…"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "번역 편집기"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language}(감지됨)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "언어 감지"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "원본 언어"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "번역 언어"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "텍스트 입력"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "번역"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "말하기 중단"
+
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "읽어주기"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "번역 중…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "번역하려면 글쓰기 도구의 제공업체를 선택하세요."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "번역하는 텍스트가 {who}에 전송됩니다."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "이 모델이 이 컴퓨터에 없습니다."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "설정 열기…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "번역을 사용할 수 없습니다."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "파일이 아닙니다."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "1 MB보다 큽니다."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "일반 텍스트가 아닙니다."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "‘{name}’ 파일을 열 수 없습니다: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "기록을 지우겠습니까?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "즐겨찾기는 유지됩니다."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "방문 기록 지우기"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/translate/src/words.rs
+msgid "Basics"
+msgstr "기본 사항"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "안녕하세요."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "안녕히 계세요."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "부탁합니다."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "대단히 감사합니다."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "실례합니다."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "죄송합니다."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "이해하지 못했습니다."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "한국어를 할 줄 아세요?"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "조금 더 천천히 다시 말씀해 주시겠어요?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "길 찾기 및 이동"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "기차역이 어디에 있나요?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "공항까지 어떻게 가나요?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "시내로 가는 표 한 장 주세요."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "다음 버스는 언제 출발하나요?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "이 주소로 가 주세요."
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "길을 잃었습니다. 도와주시겠어요?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "음식 및 음료"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "두 명 자리 부탁합니다."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "메뉴판을 볼 수 있을까요?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "견과류 알레르기가 있습니다."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "저는 고기를 먹지 않습니다."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "물 한 잔 주세요."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "계산서 부탁합니다."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "장보기"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "이거 얼마예요?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "카드로 결제할 수 있나요?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "더 큰 사이즈 있나요?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "그냥 구경하고 있어요. 감사합니다."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "숙박"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "예약했습니다."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "오늘 밤 묵을 방이 있나요?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "아침 식사는 몇 시인가요?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Wi-Fi 암호가 무엇인가요?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "응급 상황"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "도와주세요!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "구급차를 불러 주세요."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "의사가 필요합니다."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "가장 가까운 약국이 어디에 있나요?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "가방을 도난당했습니다."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "경찰을 불러 주세요."

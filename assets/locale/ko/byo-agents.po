@@ -1,0 +1,559 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "새 세션…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "같은 폴더에서 새 세션"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "이전 세션 보기"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "파일 첨부…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "목록에서 제거"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "마지막 답변 복사"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "대화 복사"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "이미지 또는 파일 붙여넣기"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "세션 찾기…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "세션"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "대기 중인 세션으로 이동"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "다음 세션"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "이전 세션"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "끝으로 스크롤"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "에이전트"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "에이전트 추가…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "레지스트리에서 추가…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "에이전트 관리"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "생각 과정 보기"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "에이전트"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "새 세션"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{folder}의 {agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "이전 세션"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "응답 대기 중"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "작업 중…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "시작하는 중…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "로그인 필요"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "종료됨"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "이전 항목 보기"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "세션 시작"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude Code 및 Codex와 같은 에이전트는 폴더에 있는 파일로 작업합니다."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "에이전트가 작업을 완료하면 메시지 {count}개를 보냅니다. 다음: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "{name}에 메시지 보내기. 파일을 추가하려면 @를 입력하세요"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "파일 첨부"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{total} 중 {used}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "대기열"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "에이전트 추가"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "레지스트리에서 추가"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "링크 열기"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} 에이전트를 다운로드합니다."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "또는 {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} 에이전트가 설치되어 있지 않습니다."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "에이전트를 선택하세요"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "에이전트는 이 폴더에 있는 파일을 읽고 변경하며 프로그램을 실행할 수 있습니다."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "간략한 정보"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "시작"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "에이전트"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} 대기 중입니다. 브라우저 창이 열렸으면 그곳에서 계속하세요."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} 에이전트가 직접 로그인을 처리하고 필요한 정보를 저장합니다. 이 앱은 암호나 키를 볼 수 없습니다."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "이 에이전트는 로그인 방법을 안내하지 않습니다. 터미널에서 한 번 실행하여 로그인하세요."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "인수 없음"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "터미널에서: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "터미널에서: {command}, 변수: {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "stdin 및 stdout을 통해 Agent Client Protocol을 지원하는 프로그램을 추가하세요. 명령은 해당 프로그램의 웹 사이트에서 확인할 수 있습니다."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "명령(예: my-agent --acp)"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "환경 변수(예: NAME=value), 한 줄에 하나씩"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "레지스트리에서…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agent Client Protocol 레지스트리의 에이전트입니다. 타사에서 제작했으며 BYO/OS에서 검토하지 않았습니다. 시작할 때 다운로드됩니다."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "목록 로드 중…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "목록을 로드할 수 없습니다: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "시작할 때 다운로드됨"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "설치됨"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "설치되지 않음"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "에이전트가 작성한 링크입니다. 연결되는 주소:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "에이전트가 작성한 링크입니다. 웹 사이트가 아니므로 복사만 할 수 있습니다:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "에이전트 서비스가 실행 중이 아닙니다"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "폴더를 선택하세요"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "이 폴더가 존재하지 않습니다"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "에이전트 서비스가 응답하지 않았습니다."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "에이전트용 폴더 선택"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "마지막으로 사용한 에이전트"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "새 세션"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "에이전트"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "에이전트의 생각 과정 표시"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "에이전트가 작업을 완료하거나 대기 중일 때 알림"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "해당 세션이 보이지 않을 때만"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count}행 더 있음"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "이 이미지를 표시할 수 없습니다({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "새로 만듦, {count}행"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "{number}행"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count}행이 더 있지만 여기에 표시되지 않습니다"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "터미널 출력을 더 이상 사용할 수 없습니다"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "완료됨"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "상태 {code}(으)로 종료됨"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "시그널 {signal}(으)로 종료됨"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "대기 중"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "실행 중"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "실패"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "중단됨"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "알 수 없는 작업"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "변수: {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "생각 과정"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds}초)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes}분)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "이 세션은 닫혔습니다"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "이 세션은 아직 시작되지 않았습니다"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "{name} 시작하는 중…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "설치되어 있지 않으면 먼저 다운로드하므로 시간이 걸릴 수 있습니다."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "{name} 중단하는 중…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} 에이전트가 응답을 기다리고 있습니다"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} 작업 중…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "계속하려면 {name} 에이전트에 로그인하세요"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "다시 시작"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "계획"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "계획, {total}개 중 {done}개 완료"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "{name} 에이전트가 명령을 실행하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "{name} 에이전트가 항목을 읽도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "{name} 에이전트가 변경하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "{name} 에이전트가 항목을 삭제하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "{name} 에이전트가 항목을 이동하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "{name} 에이전트가 항목을 검색하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "{name} 에이전트가 코드를 실행하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "{name} 에이전트가 네트워크에 접근하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "{name} 에이전트가 다른 모드로 전환하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "{name} 에이전트가 도구를 사용하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "{name} 에이전트가 폴더 밖의 파일을 읽도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "{name} 에이전트가 프로그램에 허용되는 작업을 제어하는 파일을 변경하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "{name} 에이전트가 폴더 밖의 파일을 변경하도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} 에이전트가 질문합니다"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "{name} 에이전트가 웹 사이트를 열도록 허용하겠습니까?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "명령"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "에이전트의 설명"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "링크"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{line}행부터 {number}행"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "행"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "변수"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name}(선택 사항)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "이 세션에서 ‘{folder}’ 허용"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "이 세션에서 파일 허용"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "이 세션에서 명령 허용"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "거절"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "브라우저에서 열기"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "열지 않음"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count}개 더 보기"

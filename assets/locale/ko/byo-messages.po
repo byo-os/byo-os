@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "이 기기에 메시지를 저장할 수 없습니다."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "이 기기는 아직 계정에 연결되어 있지 않습니다."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "아직 이 그룹에 다른 사람이 없습니다."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "더 이상 이 그룹에 속해 있지 않습니다."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "{person} 님을 차단했습니다."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} 님은 연락처에 없습니다."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "이 대화가 존재하지 않습니다."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "메시지가 비어 있습니다."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "메시지에는 파일을 최대 {count}개까지 첨부할 수 있습니다."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "본인이 보낸 메시지만 변경할 수 있습니다."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "이 메시지는 더 이상 존재하지 않습니다."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "반응으로 사용할 수 없습니다."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "이전 대화"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "차단된 사람입니다."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "더 이상 연락처에 없는 사람입니다."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "‘{device}’에서 수락하지 않았습니다."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "다른 기기에서 수락하지 않았습니다."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "30일 이내에 전달할 수 없었습니다."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "메시지가 너무 깁니다. 대신 파일로 보내세요."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "삭제된 메시지"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "파일 {count}개"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "대화를 변경할 수 없습니다: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "메시지를 검색할 수 없습니다."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "‘{device}’에서 더 이상 이 파일을 제공하지 않습니다."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "다른 기기에서 더 이상 이 파일을 제공하지 않습니다."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "이전 메시지 {count}개"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "채팅"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "답장"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "읽음으로 표시"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "‘{name}’ 항목을 읽을 수 없습니다."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "‘{name}’ 항목은 파일이 아닙니다. 폴더를 보내려면 압축하세요."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "이름 없는 기기"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "이름 없는 사람"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "이름 없는 그룹"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "이전 구성원"

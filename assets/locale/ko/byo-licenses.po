@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "코드"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "글꼴 및 이미지"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "데이터"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "선택적 소프트웨어"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian 패키지"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine 패키지"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name}(표준 텍스트)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "용도: {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "파일이 불완전합니다"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "파일이 너무 큽니다"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "웹 사이트 열기"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "라이선스 텍스트 복사"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "개요"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "모든 필터 지우기"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "패키지 {count}개"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "모두"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "이 컴퓨터"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "패키지 {count}개, 로드 중…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "패키지 {count}개 보기"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "모두 지우기"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "BYO/OS 구성요소 목록이 없습니다."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "BYO/OS 구성요소 목록 생성 중…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "목록을 생성할 수 없습니다: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "목록 생성"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "목록을 생성하려면 소스 폴더에서 byo-licenses-collect를 실행하세요."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "라이선스 알 수 없음"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "추정: {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "이 컴퓨터에서 라이선스 정보를 찾을 수 없습니다."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "필터와 일치하는 패키지가 없습니다."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "이 패키지에는 라이선스 텍스트가 포함되어 있지 않습니다."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "라이선스 파일을 읽을 수 없습니다."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "패키지 {count}개에서 이 텍스트를 사용합니다."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "텍스트가 매우 길어 처음 부분만 표시됩니다."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "모든 BYO/OS 프로그램에서 사용됨"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "사용하는 프로그램: {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "사용하는 프로그램: {programs} 외 {count}개"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "저작권"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "외 {count}개"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "저작권자 {count}명"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "주요 저작권자"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "정보"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "버전 {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "{name}에 관하여"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "오픈 소스 저작자 표시"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "라이선스"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "{program} 프로그램을 시작할 수 없습니다: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "이유가 제공되지 않았습니다."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "이 웹 사이트를 열 수 있는 앱이 없습니다"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "파일을 표시할 수 없습니다"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "폴더를 열 수 있는 앱이 없습니다."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "라이선스 목록 생성 중"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "항목을 열 수 없습니다"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "저작권자"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "더 보기…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "사용하는 프로그램"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "퍼블릭 도메인"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "허용적"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "약한 카피레프트"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "강한 카피레프트"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "조건 없음"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "고지 유지와 같은 몇 가지 조건"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "변경 사항은 오픈 소스로 유지해야 함"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "이를 포함하는 저작물은 오픈 소스로 유지해야 함"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "알 수 없거나 사용자 지정된 조건"

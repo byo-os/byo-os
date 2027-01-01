@@ -1,0 +1,325 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "웹 사이트 공유…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "새 암호"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "새 보관함…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "KeePass 파일 열기…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "암호 가져오기…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "보관함 암호 변경…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "잠금"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "사용자 이름 복사"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "암호 복사"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "코드 복사"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "웹 사이트 열기"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "암호"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "코드 있음"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "취약하거나 재사용됨"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "삭제됨"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "암호를 한곳에 보관하세요"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "암호는 이 컴퓨터에서 본인만 잠금 해제할 수 있는 암호화된 파일에 보관됩니다. KeePass 파일을 지원하는 다른 앱에서도 사용할 수 있습니다."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "보관함 생성"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "기존 파일 열기…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "‘{name}’ 보관함이 잠겨 있습니다"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "잠금 해제"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "암호 없음"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "선택한 암호 없음"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "이 암호는 추측하기 쉽습니다. 웹 사이트나 앱에서 변경한 다음 여기에서 업데이트하세요."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "이 암호를 다른 곳에서도 사용합니다. 누군가가 알아내면 이 모든 계정이 위험해집니다."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "사용자 이름"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "메모"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "30초 동안 붙여넣을 수 있습니다."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "변경일: {time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "코드"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count}초"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "암호 편집"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "생성"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "예: {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "예: 직장"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "웹 사이트 또는 앱"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "또는 이메일 주소"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "설정 키"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "웹 사이트에서 QR 코드와 함께 표시됩니다"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "그룹"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "비밀 정보"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "값"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "입력란 추가"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "비밀 입력란 추가"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "삭제 실행 취소"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "삭제 다시 실행"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "이 암호를 영구적으로 삭제하겠습니까?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "이 동작은 실행 취소할 수 없습니다."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "저장하지 않은 변경 사항이 있습니다"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "먼저 변경 사항을 저장하거나 취소하세요."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV 파일"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "암호 가져오기"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "KeePass 파일 열기"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "암호 {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "암호 서비스가 실행 중이 아니거나 암호 앱에 사용 권한이 없습니다."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "항목이 더 이상 존재하지 않습니다."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "항목에 이 정보가 없습니다."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "보관함이 더 이상 존재하지 않습니다."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "암호 {count}개를 가져왔습니다"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "원본 파일을 삭제하세요. 누구나 파일에 있는 암호를 읽을 수 있습니다."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1분"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5분"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10분"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30분"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1시간"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12자"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16자"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20자"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32자"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64자"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "자동으로 잠그기까지의 시간"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "새 암호"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "길이"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "기호 포함"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "비슷한 문자 피하기"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "예: 0과 O"

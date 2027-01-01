@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "새로운 미리 알림"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "새 하위 작업"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "새 목록"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "미리 알림"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "완료됨"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "깃발 표시됨"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "세부사항 보기"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "마감일"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "우선순위"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "다음으로 이동"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "미리 알림 들여쓰기"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "미리 알림 내어쓰기"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "목록"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "아이콘"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "목록 삭제"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "수동으로 정렬"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "마감일순으로 정렬"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "우선순위순으로 정렬"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "제목순으로 정렬"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "완료된 항목 보기"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "예정"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "오늘 저녁"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "일주일 후"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "날짜 없음"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "파란색"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "청록색"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "초록색"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "금색"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "주황색"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "빨간색"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "분홍색"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "보라색"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "홈"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "업무"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "학교"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "장보기"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "음식"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "선물"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "생일"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "여행"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "책"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "스포츠"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "성능 상태"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "반려동물"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "정원"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "수리"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "돈"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "별"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "미리 알림"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "깃발 표시"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "결과"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "낮은 우선순위"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "중간 우선순위"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "높은 우선순위"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "텍스트로 유지됨"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "날짜 사용"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "텍스트로 유지"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "캘린더 서비스가 실행 중이 아닙니다"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "오늘의 미리 알림 없음"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "완료된 미리 알림 없음"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "깃발 표시된 미리 알림 없음"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "예정된 미리 알림 없음"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "미리 알림 없음"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "미리 알림"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "메모"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "마감"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "반복"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "종료일"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "날짜 또는 ‘{example}’"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "알림"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "태그"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "집, 정원"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "링크"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "하위 작업 추가"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "캘린더 서비스가 실행 중이 아니거나 미리 알림 앱에 사용 권한이 없습니다."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "이 목록을 변경할 권한이 없습니다."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "작업을 완료할 수 없습니다"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "목록"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "{date} 마감"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "{date} {time} 마감"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "캘린더"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "첫 번째 목록"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "기본 보기"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "완료된 미리 알림 표시"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "새로운 미리 알림"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "기본 목록"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "목록을 선택하지 않은 경우"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "알림 시간"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "날짜는 있지만 시간이 없는 미리 알림용"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "기한 지남"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "알 수 없는 날짜"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "{count, plural, =1 {매일} other {#일마다}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "평일마다"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "{count, plural, =1 {매주} other {#주마다}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2주마다"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "{count, plural, =1 {매월} other {#개월마다}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "{count, plural, =1 {매년} other {#년마다}}"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "당일 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "당일 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1일 전 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1주 전 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "마감 시간"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5분 전"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15분 전"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30분 전"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1시간 전"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1일 전"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "낮음"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "높음"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "반복"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "매주 {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every} {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every} 마지막 날"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every} {day}일"

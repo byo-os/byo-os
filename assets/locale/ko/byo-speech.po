@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "시스템 음성"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "음성 엔진이 더 이상 설치되어 있지 않습니다."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "음성 엔진에서 오디오를 반환하지 않았습니다."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "음성 엔진이 예기치 않게 종료되었습니다."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "사운드 출력 기기를 찾을 수 없습니다."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "{other} 오디오 포맷은 지원되지 않습니다."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "음성"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "{language} 음성이 없습니다."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "텍스트를 읽어 줄 수 없습니다"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "읽는 중"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "더 느리게"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "더 빠르게"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "말하기 중단"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "음성 설치…"

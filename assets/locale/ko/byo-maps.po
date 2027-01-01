@@ -1,0 +1,922 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "허용됨"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "설정에서 이 기능에 사용할 서버가 지정되지 않았습니다"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "길찾기 중…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "아무것도 전송되지 않았습니다"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}(OpenStreetMap Foundation에서 운영하는 서버)"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}(독일 OpenStreetMap 협회인 FOSSGIS에서 운영하는 서버). 요청이 기록됩니다"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "온라인으로 검색하겠습니까?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "온라인으로 길찾기를 하겠습니까?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "동의하면 ‘{text}’ 검색어를 다음 서버로 보냅니다: {server}. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "동의하면 ‘{text}’ 검색어와 보고 있는 지도의 대략적인 위치를 다음 서버로 보냅니다: {server}. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "동의하면 이 정확한 위치를 다음 서버로 보냅니다: {server}. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "동의하면 정확한 출발지와 목적지를 다음 서버로 보냅니다: {server}. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "동의하면 장소 {count}곳의 정확한 위치를 다음 서버로 보냅니다: {server}. 동의할 때까지 아무것도 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "동의하면 이후의 검색어와 ‘이곳의 정보’에 사용되는 정확한 위치도 이 서버로 전송됩니다. 각 요청에는 사용자의 언어, 도 단위로 반올림한 지도 영역, 이 앱의 이름 및 컴퓨터의 IP 주소가 포함됩니다. 입력하는 동안에는 아무것도 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "동의하면 이후 길찾기의 장소도 이 서버로 전송됩니다. 각 요청에는 이동 수단, 이 앱의 이름 및 컴퓨터의 IP 주소가 포함됩니다. 장소의 이름은 전송되지 않습니다."
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "길찾기"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "최근 장소 지우기"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "좌표 복사"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "전 세계 보기"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "더 기울이기"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "덜 기울이기"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "회전 및 기울기 재설정"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "지도 스타일"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "관심 장소"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "어두운 지도"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "건물"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "레이블"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "경로 반대로"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "경유지 추가"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "안내 시작"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "다음 단계"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "이전 단계"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "현재 위치"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Standard"
+msgstr "표준"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Quiet"
+msgstr "차분하게"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "클래식"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "적게"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "자동"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "지도"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "사이드바"
+
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "즐겨찾기"
+
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "길찾기"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "장소 또는 주소 검색"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "즐겨찾는 장소가 여기에 표시됩니다"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "검색한 장소가 여기에 표시됩니다"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgid "From"
+msgstr "보낸 사람"
+
+#: apps/maps/src/draw.rs
+msgid "To"
+msgstr "받는 사람"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "경유지"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "{roads} 경유"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "길찾기 제공: OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "지도 문제 신고"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "시작"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "지금"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance} 앞"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance} 이동 후"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "다음: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "{count, number}단계 중 {number}단계"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "여기에서 경로 재탐색"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "안내 종료"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "나침반"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "이곳의 정보"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "여기에서 출발"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "여기에 경유지 추가"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "여기로 길찾기"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "위치를 사용할 수 없습니다. ‘다음’과 ‘뒤로’를 사용하여 단계를 이동하세요."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "위치가 대략적으로만 표시됩니다"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "경로를 벗어났습니다"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "서버에서 잘못된 응답을 보냈습니다"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "장소를 저장할 수 없습니다"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mi"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes}분"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours}시간"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}시간 {minutes}분"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "지도 서버에 연결할 수 없습니다"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "지도 서버가 사용 중입니다"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "지도 서버에서 이 앱의 접근을 거부했습니다"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "이 시스템에서는 이 앱이 위치를 사용할 수 없습니다"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "위치를 확인할 수 없습니다"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "이 앱에는 위치를 사용할 권한이 없습니다"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "위치를 찾으려면 GeoClue가 필요하지만 설치되어 있지 않거나 작동하지 않습니다"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "표준 지도를 사용할 수 없어 클래식 지도를 표시합니다"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "그다음 {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "위치 찾는 중…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "패널 크기 조절"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "요청을 보낼 수 없습니다"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "킬로미터"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "마일"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "지도 이동"
+
+#: apps/maps/src/settings.rs
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "먼저 묻기"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "지도"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "지도 스타일"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgstr "OpenFreeMap에서 사용자가 보는 장소를 알 수 있습니다. ‘클래식’을 사용하면 OpenStreetMap Foundation에서 알 수 있습니다"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "어두운 지도"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "관심 장소"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "‘적게’는 역, 병원 및 명소를 표시합니다"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "확대하면 표시됩니다"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "거리"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "스크롤 휠"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Ctrl 키를 누른 상태로 스크롤하면 항상 확대/축소됩니다"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "캐시 크기"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "이전에 본 장소를 더 빠르게 로드합니다"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "온라인 검색"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "검색어를 서버로 보냅니다"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "온라인 길찾기"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "정확한 위치를 서버로 보냅니다"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "공항"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "비행장"
+
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "역"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "버스 터미널"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "여객선"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "병원"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "박물관"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "성"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "기념물"
+
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "명소"
+
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "전망대"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "경기장"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "극장"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "산"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "버스 정류장"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "트램 정류장"
+
+#: apps/maps/src/style.rs
+msgid "Library"
+msgstr "도서관"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "관공서"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "종교 시설"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "학교"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "경찰서"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "소방서"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "약국"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "의원"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "영화관"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "미술관"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "호텔"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "음식점"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "카페"
+
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "바"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "식료품점"
+
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "상점"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "우체국"
+
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "은행"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "주유소"
+
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "주차장"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "스포츠"
+
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "수영장"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "놀이터"
+
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "자동차"
+
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "자전거"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "도보"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{places} 방면으로 {instruction}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "경유지 {stop} 도착"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "목적지 도착"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "왼쪽에 있는 목적지 도착"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "오른쪽에 있는 목적지 도착"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "여객선 탑승"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "‘{road}’ 여객선 탑승"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "여객선 하선"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "여객선에서 내려 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "자전거 끌고 걷기"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "{road}에서 자전거 끌고 걷기"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "유턴"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "유턴하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "직진"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "{road}에서 직진"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "왼쪽 방향으로 진행"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "왼쪽 방향으로 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "오른쪽 방향으로 진행"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "오른쪽 방향으로 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "급좌회전"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "급좌회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "급우회전"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "급우회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "좌회전"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "좌회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "우회전"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "우회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "{road}에서 출발"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "회전교차로 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "{name} 회전교차로 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "회전교차로에서 {exit}번째 출구로 나가기"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "회전교차로에서 {exit}번째 출구로 나가 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "{name} 회전교차로에서 {exit}번째 출구로 나가기"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "{name} 회전교차로에서 {exit}번째 출구로 나가 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "회전교차로에서 나가기"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "회전교차로에서 나가 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "회전교차로에서 좌회전"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "회전교차로에서 좌회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "회전교차로에서 우회전"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "회전교차로에서 우회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "회전교차로에서 유턴"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "회전교차로에서 유턴하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "회전교차로에서 직진"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "회전교차로에서 직진하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Merge"
+msgstr "병합"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "{road} 합류"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "진입로 이용"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "진입로로 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "출구로 나가기"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "출구로 나가 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "{number}번 출구로 나가기"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "{number}번 출구로 나가 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "왼쪽 차로 유지"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "왼쪽 차로를 유지하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "오른쪽 차로 유지"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "오른쪽 차로를 유지하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "계속 진행"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "{road} 따라 계속 진행"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "도로 끝에서 좌회전"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "도로 끝에서 좌회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "도로 끝에서 우회전"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "도로 끝에서 우회전하여 {road} 진입"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "경로를 찾을 수 없습니다"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "경로가 너무 길어 서버에서 처리할 수 없습니다"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "서버 주소가 암호화되지 않습니다"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "서버에 연결할 수 없습니다"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "서버가 더 이상 이 주소에 없습니다"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "서버에서 이 앱의 접근을 거부했습니다"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "서버가 사용 중입니다. 나중에 다시 시도하세요."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "서버에서 오류를 보고했습니다({status})"

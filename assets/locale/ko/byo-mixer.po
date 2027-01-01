@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "모니터"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "사운드"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "음량 높이기"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "음량 낮추기"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "믹서"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "배선반"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "채널 보기"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "오디오 믹서"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "모드"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "사운드 서비스가 응답하지 않습니다."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "오디오 믹서에는 PipeWire가 필요합니다."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "사운드를 사용할 수 없음"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "앱"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "마이크를 사용하는 앱"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "음소거 해제"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "음량"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "출력"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "입력"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "출력 기기 없음"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "입력 기기 없음"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "이 기기에는 음량 조절 기능이 없습니다"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "기본값({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "여러 기기"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "macOS에서는 아직 개별 앱의 음량과 기기를 변경할 수 없습니다."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "오디오를 재생 중인 앱 없음"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "스트림 {count}개"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "소스"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "대상"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "흑백"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "서브우퍼"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "뒤 왼쪽"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "뒤 오른쪽"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "옆 왼쪽"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "옆 오른쪽"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "채널 {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "레벨 표시"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "입력 레벨 표시"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "오디오 믹서가 열려 있는 동안 마이크를 켭니다"

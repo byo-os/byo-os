@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Ouvrir une session"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Nom d’utilisateur"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Choisissez un utilisateur"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Changer d’utilisateur"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Autre utilisateur…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Masquer le clavier"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Afficher le clavier"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Suspendre l’activité"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Éteindre"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Échec de l’ouverture de session"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Impossible de démarrer la session"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Impossible de verrouiller l’écran"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Les mots de passe ne peuvent pas être vérifiés sur cet ordinateur."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Verrouiller"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Mot de passe incorrect"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Les mots de passe ne peuvent pas être vérifiés sur cet ordinateur"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Les mots de passe ne peuvent pas être vérifiés sur cet ordinateur ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Trop de tentatives. Réessayez plus tard."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Échec de l’authentification ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Balayez vers le haut pour déverrouiller"

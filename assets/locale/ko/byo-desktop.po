@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "이 그림에 관하여"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "다음 그림"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "이 그림 유지"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "다시 표시 안 함"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "새 파일 창"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "압축"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "경로로 복사"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "여기로 항목 이동"
+
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "스택"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "아이콘 크기 늘리기"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "아이콘 크기 줄이기"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "기본 아이콘 크기"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "숨김 파일 보기"
+
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "수동"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "수정일"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "최근 사용일"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "추가일"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "생성일"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "태그"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "응용 프로그램"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "배경화면 변경…"
+
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "홈"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "웹 페이지 보기"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "라이선스 보기"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps가 실행 중이 아니어서 파일을 열 수 없습니다"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "온라인 이미지를 사용할 수 없습니다"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "이미지를 그림 폴더에 저장했습니다"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "이 파일을 열 수 있는 앱이 설치되어 있지 않습니다"

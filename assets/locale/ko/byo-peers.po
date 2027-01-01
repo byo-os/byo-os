@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "‘{device}’에서 허용하지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "다른 기기에서 허용하지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "‘{device}’에서 이 기기를 확인하지 않았습니다. ‘{device}’의 설정에서 확인한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "다른 기기에서 이 기기를 확인하지 않았습니다. 다른 기기의 설정에서 확인한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "‘{device}’에서 아무도 응답하지 않았습니다."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "다른 기기에서 아무도 응답하지 않았습니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "‘{device}’에서 지원되지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "다른 기기에서 지원되지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "‘{device}’ 기기가 잠겨 있습니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "다른 기기가 잠겨 있습니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "‘{device}’ 기기가 사용 중입니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "다른 기기가 사용 중입니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "‘{device}’ 기기가 오프라인 상태입니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "다른 기기가 오프라인 상태입니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "‘{device}’ 기기가 잠자기 상태입니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "다른 기기가 잠자기 상태입니다."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "‘{device}’ 기기와의 연결이 끊어졌습니다."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "다른 기기와의 연결이 끊어졌습니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "‘{device}’ 기기가 분실한 것으로 신고되어 아무것도 전송되지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "다른 기기가 분실한 것으로 신고되어 아무것도 전송되지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "이 앱에는 다른 기기를 사용할 권한이 없습니다."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "이 컴퓨터에 연결된 기기가 설정되어 있지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "‘{device}’ 기기에 연결할 수 없습니다: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "다른 기기에 연결할 수 없습니다: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "‘{device}’에서 아무도 응답하지 않았습니다. 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "다른 기기에서 아무도 응답하지 않았습니다. 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "‘{device}’ 기기가 잠겨 있습니다. 잠금을 해제한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "다른 기기가 잠겨 있습니다. 잠금 해제한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "‘{device}’ 기기가 사용 중입니다. 잠시 후 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "다른 기기가 사용 중입니다. 잠시 후 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "‘{device}’ 기기가 오프라인 상태입니다. 켜져 있고 네트워크에 연결되어 있는지 확인하세요."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "다른 기기가 오프라인 상태입니다. 켜져 있고 네트워크에 연결되어 있는지 확인하세요."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "‘{device}’ 기기와의 연결이 끊어졌습니다. 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "다른 기기와의 연결이 끊어졌습니다. 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "이 기능에 필요한 서비스가 실행 중이 아닙니다."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "이 기기는 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "더 이상 사용할 수 없습니다."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "가족 또는 그룹의 규칙에서 허용하지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "코드가 만료되었습니다. 다른 기기에서 새 코드를 생성하세요."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "이 코드는 이미 사용되었습니다. 다른 기기에서 새 코드를 생성하세요."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "코드가 올바르지 않습니다. 확인한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "코드를 여러 번 잘못 입력했습니다. 다른 기기에서 새 코드를 생성하세요."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "다른 용도의 코드입니다. 내 기기용 코드와 사람용 코드는 서로 다릅니다."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "숫자가 일치하지 않아 연결되지 않았습니다. 이 네트워크에 있는 누군가가 방해하고 있을 수 있습니다."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "다른 기기에서 취소되었습니다."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "이 기기와 이미 연결되어 있습니다."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "이 기기의 코드입니다. 다른 기기에서 입력하세요."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "두 기기가 모두 이미 설정되어 있습니다. 둘 중 하나에서 ‘이 기기 제거…’를 선택한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "두 기기가 모두 아직 설정되지 않았습니다. 둘 중 하나에서 ‘이 기기 설정…’을 선택한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "짧은 코드는 서버 없이 같은 네트워크에서만 작동합니다. QR 코드나 해당 텍스트를 사용하세요."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "너무 커서 보낼 수 없습니다."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "서버에 남은 공간이 없습니다."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "사용할 수 없는 이름입니다. 다른 이름을 선택하세요."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "다른 사람이 사용 중인 이름입니다. 다른 이름을 선택하세요."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "이 서버를 사용하려면 초대가 필요합니다. 서버를 운영하는 사람에게 문의하세요."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "이 주소를 사용하는 사람이 없습니다. 확인한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "이 주소가 이전과 다른 사람에게 연결됩니다. 상대방에게 맞는지 물어보세요."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "이 사람은 나를 신뢰하는 사람으로 선택하지 않았습니다."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "먼저 원격 접근용 암호 구문을 선택하세요."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "상대방은 해당 기기의 관리자가 아닙니다."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "이 기기는 관리를 허용하지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "먼저 성인이 허용해야 합니다. 요청을 보냈습니다."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "추측하기 너무 쉬운 암호입니다. 더 긴 암호를 선택하세요."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "주소 또는 암호가 올바르지 않습니다. 둘 다 확인한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "이 서버는 암호 로그인을 허용하지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "유일한 운영자입니다. 먼저 다른 사람을 운영자로 지정하세요."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "내 기기 중 하나에서 거부했습니다."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "열 수 있는 앱이 없습니다."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "다른 기기의 BYO/OS 버전이 다릅니다. 둘 다 업데이트한 다음 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "문제가 발생했습니다. 다시 시도하세요."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "다른 기기가 응답하지 않습니다."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "‘{device}’ 기기가 응답하지 않습니다."

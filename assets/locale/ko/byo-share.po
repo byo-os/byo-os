@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "파일 {count}개"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "내용 없음"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "공유됨"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "파일을 읽을 수 없습니다"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "오류가 발생했습니다: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "이 작업을 할 수 있는 앱이 설치되어 있지 않습니다."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "앱을 열 수 없습니다: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "파일 {count}개 저장"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "여기에 저장"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "‘{name}’ 저장 중"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "파일 {count}개 저장 중"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "‘{name}’ 파일을 저장할 수 없습니다"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "파일 {count}개를 저장할 수 없습니다"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "배경화면을 변경할 수 없습니다"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "‘{action}’ 동작을 완료할 수 없습니다"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "‘{name}’에 공유할 수 없습니다"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "근처"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, 암호화되지 않음"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "동작 편집…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "순서를 변경하려면 항목을 드래그하세요"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "동작 편집"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "보낼 대상"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "연락처…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "모든 앱…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "다음으로 열기"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "최근에 사용한 항목 먼저 표시"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "앱"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "동작"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "더 추가하려면 ~/.config/byo-os/share에 파일을 넣으세요"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "이름 또는 이메일 주소"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "폴더 공유…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "링크로 보내기…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "파일에 저장…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "배경화면으로 설정"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "텍스트가 너무 깁니다."

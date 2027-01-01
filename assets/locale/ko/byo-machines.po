@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "‘{name}’ 디스크가 없습니다."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "‘{name}’ 디스크를 열 수 없습니다: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "‘{name}’ 파일은 QCOW2 포맷의 디스크 이미지가 아닙니다."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "‘{name}’ 디스크가 다른 파일에 의존하며, 이는 지원되지 않습니다."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "알 수 없는 디스크 포맷"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "이 이름의 스냅샷이 여러 개 있습니다. 그중 하나를 삭제하려면 가상 머신을 시작하세요."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "이 이미지는 다른 폴더에 있는 파일에 의존하며, 이는 지원되지 않습니다."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "‘{format}’ 포맷의 이미지는 지원되지 않습니다."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "이유가 제공되지 않았습니다."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "광학 디스크 이미지"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "디스크 이미지"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "새 가상 머신…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "휴지통으로 이동…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "가상 머신"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "시작"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "시스템 종료"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "다시 시작…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "강제 정지…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "광학 디스크 이미지 선택…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "광학 디스크 이미지 추출"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "스냅샷 찍기…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Ctrl+Alt+Delete 보내기"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "가상 머신 설정 보기"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "가상 머신"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "화면 보기"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "가상 머신 설정"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "새 가상 머신"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "가상 머신 찾는 중…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "선택한 가상 머신 없음"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "가상 머신 없음"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "가상 머신을 생성하거나 광학 디스크 이미지 또는 디스크 이미지를 여기에 놓으세요."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "시작하는 중…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "이 가상 머신을 열 수 없습니다"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "키보드를 해제하려면 {keys} 키를 누르세요"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "가상 머신을 사용하려면 화면을 선택하세요"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "이 가상 머신의 프로세서 종류가 이 컴퓨터와 다르므로 느리게 실행됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "이 가상 머신은 느리게 실행됩니다. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "이 가상 머신을 실행하려면 {arch}용 QEMU를 설치하세요."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "변경 사항은 다음에 시작할 때 적용됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "시스템에 드라이버가 있는 기기를 선택합니다"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "시스템"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "하드웨어"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "아키텍처"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "프로세서"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "설치된 시스템은 일반적으로 설치할 때 사용한 하드웨어에서만 시작됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "펌웨어"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "고해상도 디스플레이에서 더 선명하지만 느립니다"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "전체 해상도"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} 사용됨"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "디스크"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "확장…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "광학 디스크 이미지"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "추출"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "광학 디스크 이미지에서 시작"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "스냅샷에는 디스크가 포함되지만 메모리에 열려 있는 내용은 포함되지 않습니다."
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "스냅샷"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "복원…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "이 컴퓨터의 포트와 가상 머신의 포트 순입니다. 이 컴퓨터에서만 사용할 수 있습니다."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "전달된 포트"
+
+#: apps/machines/src/draw.rs
+msgid "Sharing"
+msgstr "공유"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "가상 머신에 ‘spice-vdagent’가 필요합니다"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "이 버전의 QEMU에서는 지원되지 않습니다."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "클립보드 공유"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "공유 폴더"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "변경 허용"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "‘/mnt’에서 열려면 가상 머신에서 다음 명령을 실행하세요: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "명령"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "광학 디스크 이미지"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "디스크 이미지"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "빈 디스크"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "ISO 파일에서 시스템을 설치합니다."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "이미 시스템이 있는 디스크를 복사합니다. 원본은 그대로 유지됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "시스템이 없는 가상 머신을 생성합니다."
+
+#: apps/machines/src/draw.rs
+msgid "Image"
+msgstr "이미지"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "사용한 만큼만 이 컴퓨터의 공간을 차지합니다"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "디스크 크기"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11에는 TPM이 필요하지만 이 가상 머신에는 TPM이 없습니다."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "새 가상 머신"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "‘{name}’ 생성 중…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "스냅샷 찍기"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "나중에 디스크를 이 상태로 복원할 수 있습니다. 먼저 가상 머신을 종료하는 것이 가장 좋습니다."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "‘{name}’ 스냅샷을 복원하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "‘{name}’의 디스크에 있는 모든 내용이 당시 상태로 돌아갑니다. 이후의 변경 사항은 손실됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "복원"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "‘{name}’ 스냅샷을 삭제하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "‘{name}’ 가상 머신 자체는 그대로 유지됩니다. 이 동작은 실행 취소할 수 없습니다."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "디스크 확장"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "새 크기를 GB 단위로 입력하세요. 나중에 줄일 수 없습니다. 가상 머신의 시스템에서 직접 파티션을 확장해야 합니다."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "크기(GB)"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "확장"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "‘{name}’ 가상 머신을 강제로 정지하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "전원 플러그를 뽑는 것과 같습니다. 저장하지 않은 작업은 손실됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "강제 정지"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "시스템을 종료하지 않고 ‘{name}’ 가상 머신을 다시 시작하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "저장하지 않은 작업은 손실됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Restart"
+msgstr "다시 시작"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "‘{name}’ 가상 머신을 휴지통으로 이동하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "디스크와 모든 스냅샷이 포함됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "‘{name}’ 가상 머신을 계속 실행하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "가상 머신 {count}대를 계속 실행하겠습니까?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "계속 실행되는 가상 머신은 가상 머신 앱을 다시 열 때 여기에 표시됩니다."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "다시 묻지 않기"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "계속 실행"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "‘{name}’ 가상 머신을 휴지통으로 이동할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "폴더를 생성할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "이미 실행 중입니다."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "펌웨어를 설정할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "QEMU를 시작할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU가 응답하지 않습니다."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "QEMU에 연결할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "이 컴퓨터의 {port} 포트가 이미 사용 중입니다."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "다른 프로그램에서 해당 디스크를 사용 중입니다."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "여유 메모리가 부족합니다."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "스냅샷을 찍을 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "스냅샷을 복원할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "스냅샷을 삭제할 수 없습니다: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "디스크를 확장할 수 없습니다: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel 또는 AMD(x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM(aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "‘{file}’ 파일의 ‘{key}’ 값이 유효하지 않습니다. 사용 가능한 값: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "‘{file}’ 파일의 ‘{key}’ 값은 같은 폴더에 있는 파일의 이름이어야 합니다."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "‘{file}’ 파일의 ‘{key}’ 값은 다음과 같은 목록이어야 합니다: {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "‘{file}’ 파일을 읽을 수 없습니다: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "‘{file}’ 파일을 저장할 수 없습니다: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "‘{file}’ 파일의 ‘{key}’ 값은 텍스트여야 합니다."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "‘{file}’ 파일의 ‘{key}’ 값은 true 또는 false여야 합니다."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "‘{file}’ 파일의 ‘{key}’ 값은 {least}~{most} 범위의 숫자여야 합니다."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "‘{file}’ 파일의 ‘{key}’ 값은 전체 경로여야 합니다."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "‘{file}’ 파일이 유효하지 않습니다: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "가상 머신"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "열 수 없음"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "시스템 종료 중…"
+
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "실행 중"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "‘{name}’ 가상 머신이 종료되지 않았습니다. 응답하지 않으면 가상 머신 > 강제 정지를 선택하세요."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "일부 가상 머신이 아직 종료되지 않았습니다."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "‘{name}’ 컨테이너를 시작할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "‘{name}’ 가상 머신이 예기치 않게 정지되었습니다: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "‘{name}’ 가상 머신에서 스냅샷을 변경할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "‘{name}’ 가상 머신에서 광학 디스크 이미지를 삽입할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "‘{name}’ 가상 머신에서 광학 디스크 이미지를 추출할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "‘{name}’ 가상 머신을 일시 정지할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "‘{name}’ 가상 머신을 종료할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "가상 머신을 생성하려면 QEMU를 설치하세요."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "가상 머신 생성 중"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "가상 머신을 생성할 수 없습니다: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "‘{name}’ 파일은 광학 디스크 이미지나 디스크 이미지가 아닙니다."
+
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "스냅샷"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "새 크기는 현재 크기보다 커야 합니다."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "광학 디스크 이미지 선택"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "공유 폴더 선택"
+
+#: apps/machines/src/main.rs
+msgid "Choose Image"
+msgstr "이미지 선택"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "이 컴퓨터의 각 포트는 한 번만 사용할 수 있습니다."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "‘{text}’ 항목이 유효하지 않습니다. 포트를 ‘2222:22’ 또는 ‘5353:53/udp’와 같이 입력하세요."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "폴더를 표시할 수 없습니다: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "이 버전의 QEMU는 하드웨어 가상화를 지원하지 않습니다."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "‘{path}’ 경로는 이름 때문에 사용할 수 없습니다."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "이 아키텍처용 UEFI 펌웨어가 설치되어 있지 않습니다."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "‘{name}’ 광학 디스크 이미지가 없습니다. 추출하거나 다른 이미지를 선택하세요."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "‘{path}’ 공유 폴더가 없습니다."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "가상 머신 폴더"
+
+#: apps/machines/src/settings.rs
+msgid "Usual folder"
+msgstr "기본 폴더"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "가상 머신 실행 중에 창을 닫을 때"
+
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "요청"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "계속 실행"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "시스템 종료"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "가상 머신에 ⌘ 키를 다음으로 보내기"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command 또는 Windows 키"
+
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "다른 사용자가 ‘{path}’ 경로를 열 수 있습니다"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "이 Mac은 하드웨어 가상화를 지원하지 않습니다."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "KVM을 사용할 권한이 없습니다. 계정을 ‘kvm’ 그룹에 추가한 다음 다시 로그인하세요."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM을 사용할 수 없습니다. 이 컴퓨터의 펌웨어 설정에서 하드웨어 가상화가 꺼져 있을 수 있습니다."

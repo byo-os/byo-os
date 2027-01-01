@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "선택"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "펜"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "형광펜"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "지우개"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "선"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "화살표"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "사각형"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "타원"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "메모"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "숫자"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "서명"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "흐리게"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "픽셀화"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "검게 가리기"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "아주 가늘게"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "가늘게"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "중간"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "굵게"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "아주 굵게"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "이 파일을 열 수 없습니다: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "이미지는 PNG, JPEG 또는 WebP로만 저장할 수 있습니다"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "움직이는 이미지는 사본으로만 저장할 수 있습니다"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "파일을 저장할 수 없습니다: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "그리기"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "도형"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "가리기"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "선 두께"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "채워진 도형"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "새 서명…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "여기에 서명하세요"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "열린 파일 없음"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "경로는 절대 경로여야 합니다"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "색상환"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "슬라이더"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "팔레트"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "이미지"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "크레용"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "회색"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "더 보기"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "색조 및 채도"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "스펙트럼"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "이미지 열기…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "열 수 없음"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "크레용을 선택하세요"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "새 크레용 상자를 사용하겠습니까?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "모든 앱에서 모든 크레용이 다시 원래 길이가 됩니다."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "새 상자"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "팔레트에 색상 추가"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "색상"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "색상 없음"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "화면에서 색상 추출"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "이전 색상"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "색상 저장"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "새 팔레트"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "팔레트 이름 변경"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "팔레트 삭제"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "새 크레용 상자…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "내 색상"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "이미지 선택"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "선택"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "색상 선택"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "색상 보기…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "소방차"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "파프리카"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "모닥불"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "살구잼"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "금잔화"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "택시"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "레몬 껍질"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "배 껍질"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "할머니의 사과"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "테니스 코트"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "들장미 열매"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "라즈베리"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "플라밍고"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "연어 떼"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "복숭아 솜털"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "커스터드"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "라임 소다"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "봄 잎"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "민트 차"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "솔잎"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "비트"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "푸크시아 울타리"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "풍선껌"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "난초"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "등나무꽃"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "라벤더밭"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "보랏빛 시간"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "포도 소다"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "가지"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "자두 케이크"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "심야 열차"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "교복"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "청사진"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "수레국화"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "수영장"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "맑은 하늘"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "빙하"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "항구의 안개"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "석호"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "공작새"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "토피"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "테라코타"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "계피 스틱"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "코코아 가루"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "커피콩"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "비스킷"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "모래성"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "밀짚모자"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "카키색 텐트"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "올리브 병"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "칠판"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "석탄 창고"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "젖은 점판암"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "연필심"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "비구름"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "깡통"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "조약돌"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "도자기"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "갓 내린 눈"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "촛농"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "자유 비율"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "원본"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "정사각형"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "폴더"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "최근 이미지 없음"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "좌우 뒤집기"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "상하 뒤집기"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "수평 맞추기"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "여는 중…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "저장 중…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "다른 이미지 선택…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "이미지를 저장할 수 없습니다: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "인쇄할 항목 없음"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "파일을 열 수 없습니다: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "이 페이지는 존재하지 않습니다"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "이 이미지는 존재하지 않습니다"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "취소됨"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "이미지"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "기본"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "파스텔"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "저장됨"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "페이지를 준비할 수 없습니다: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "이 페이지를 표시할 수 없습니다"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "PDF를 표시하려면 Poppler에 포함된 ‘pdftoppm’이 필요합니다"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "이 문서를 열 수 없습니다"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "유효한 PDF가 아닙니다"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "이 문서는 암호로 보호되어 있습니다"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "이 문서에는 {number}페이지가 없습니다"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "메모리가 부족합니다"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "이 문서는 지원되지 않는 기능을 사용합니다"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "이 문서는 손상되었습니다"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "파일이 존재하지 않습니다"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "이 파일은 이미지가 아니거나 너무 큽니다"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "이미지를 열 수 없습니다: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "이 이미지 포맷은 지원되지 않습니다"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "페이지 번호를 입력하세요(예: 1-3, 5)"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "{count, number}장 중 {number, number}번째 장"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "이전 장"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "다음 장"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "프린터"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "PDF로 저장"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "프린터를 찾을 수 없음"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "프리셋"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "매수"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "한 부씩 인쇄"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "페이지"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "{number, number}페이지"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "범위"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "인쇄 면"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "단면"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "양면, 긴 쪽 기준"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "양면, 짧은 쪽 기준"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "용지"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "방향"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "세로 방향"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "가로 방향"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "장당 페이지 수"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count}페이지"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "배율"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "용지에 맞추기"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "흑백"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "프리셋 이름"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "프리셋으로 저장…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "프리셋 삭제"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "PDF로 저장…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "문서"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "인쇄 작업을 준비할 수 없습니다: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "‘{name}’ 인쇄 중"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "‘{name}’ 저장 중"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "지금은 다른 기기의 프린터를 사용할 수 없습니다"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "프린터로 전송됨"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "인쇄 서비스가 응답하지 않습니다"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "인쇄 서비스에서 작업을 수락하지 않았습니다"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "카메라를 찾을 수 없습니다."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "코드 스캐너"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "다음 카메라"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US 레터"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US 리걸"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "타블로이드"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "이그제큐티브"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "10호 봉투"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "‘{part}’ 항목은 페이지나 페이지 범위가 아닙니다"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "{count}페이지밖에 없습니다"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "범위에 페이지가 너무 많습니다"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "범위에 페이지가 없습니다"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "빨간색"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "초록색"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "파란색"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "색조"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "채도"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "밝기"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "사이안"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "마젠타"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "노란색"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "검은색"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "불투명도"

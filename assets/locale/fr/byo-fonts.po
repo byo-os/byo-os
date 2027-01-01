@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Le chemin doit être absolu"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "Aucune police indiquée"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Cette police n’est pas installée"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Sans empattement"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Avec empattement"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Chasse fixe"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Manuscrite"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Symboles"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Police du système"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Chasse fixe du système"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Toutes les polices"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Récemment utilisées"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} italique"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Normal"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Italique"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Gras"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Gras italique"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Aucune police"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Le fichier est incomplet"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Ce fichier n’est pas une police"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Le fichier ne contient aucune police, ou en contient trop"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Les polices web (WOFF) ne peuvent pas être installées. Utilisez la version TTF ou OTF de cette police"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Le fichier est trop volumineux"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "La police est endommagée ou n’est pas prise en charge"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "La police ne contient aucun caractère"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "La police ne contient aucun caractère pouvant être saisi"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "La police n’a pas de nom"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "L’une des polices de ce fichier est endommagée"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "Le fichier ne contient pas cette police"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Le nom du fichier contient des caractères non pris en charge"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "« {name} » existe déjà"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "« {name} » n’est plus dans la corbeille"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Le fichier n’a pas de nom"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Les fichiers dont le nom commence par un point ne peuvent pas être installés"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "« {font} » est une police du système et ne peut pas être modifiée"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "« {name} » n’a pas été placé dans la corbeille"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "« {file} » est un lien symbolique et ne peut pas être déplacé"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Les polices sont encore en cours de chargement"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Trop de demandes à la fois. Réessayez dans un instant"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "Aucun fichier indiqué"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "Les chemins doivent être absolus"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Seuls {count} fichiers peuvent être installés à la fois"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Installation de polices"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Polices"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Choisir"

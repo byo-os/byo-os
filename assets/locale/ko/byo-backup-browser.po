@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "위치 추가…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "저장 공간 제공…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "백업 키 저장…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "암호 선택…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "백업"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "지금 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "하루 동안 일시 정지"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "위치 제거…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "기록"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "파일 보기"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "이전"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "이후"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "복원"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "다음 위치에 복원…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "모든 파일 복원…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "백업"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "위치 추가"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "백업된 파일"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "다른 사람의 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "위치 제거"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "백업 중… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "백업 중…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "백업 실패"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "아직 백업 없음"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "백업 서비스가 실행 중이 아닙니다"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "그래도 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "백업"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "이전 상태의 파일을 보고 복원하세요."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "이전 버전"
+
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "아직 없음"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "마지막 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "{time}까지 일시 정지됨"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "직접 시작할 때만"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "가능한 한 빨리"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "다음 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "가장 오래된 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "내 파일"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{total} 중 {free}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "사용 가능"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "내 기기에서 백업을 열 수 있습니다. 키로도 열 수 있습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "이 컴퓨터에서만 백업을 열 수 있습니다. 컴퓨터를 잃어버리면 키가 필요합니다."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "백업 키"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "다른 사용자나 프로그램이 이 파일에 대한 접근을 허용하지 않습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "백업되지 않은 파일"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "이 컴퓨터가 아니라 백업이 저장된 곳에서 삭제되었습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "사라진 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "확인이 필요합니다"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "즉시 허용"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "1일 후 허용"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "3일 후 허용"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "7일 후 허용"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "14일 후 허용"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "계정 복구 후"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "모든 기기를 잃어버린 경우 계정을 복구한 새 기기에서 이 백업을 복원할 수 있습니다."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "‘{device}’에서 이 백업을 읽으려고 합니다"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "이 기기에서 계정이 복구되었습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "이 컴퓨터 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "파일의 암호화된 사본을 보관할 위치를 선택하세요. 그 후에는 자동으로 백업됩니다."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "설정 중…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "디스크"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{total} 중 {free} 사용 가능"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "사용"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "이 컴퓨터 안에 있지 않은 디스크가 더 안전합니다."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "다른 폴더"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "오프라인"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "여유 공간 부족"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} 사용 가능"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "확인 중…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "버전 0.17 이상을 설치하세요."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "기기에 백업하려면 최신 버전의 restic이 필요합니다"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "다른 컴퓨터에서 복원"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "디스크 또는 폴더"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "알 수 없는 컴퓨터"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "‘{device}’에 있음, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "해당 기기에 백업 복원을 요청할 수 있습니다."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "해당 기기에 백업 복원을 요청할 수 있습니다. {count}일이 걸립니다."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "{time}부터 사용 가능"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "내 기기 중 하나에서 거부했습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "먼저 해당 기기에서 이 컴퓨터를 확인해야 합니다."
+
+#: apps/backup/src/draw.rs
+msgid "Ask"
+msgstr "요청"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "파일 {count}개, {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "계산 중…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "백업됨"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "홈 폴더"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "다른 디스크에 있는 폴더 등"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "다른 폴더"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "추가로 백업할 항목"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "캐시, 휴지통 및 다시 다운로드하거나 빌드할 수 있는 항목은 백업되지 않습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "백업되지 않음"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "제외…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "다른 기기나 신뢰하는 사람이 이 컴퓨터에 백업을 보관할 수 있습니다. 백업은 암호화되어 있어 읽을 수 없습니다."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "다른 사람을 위한 저장 공간"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "‘{name}’에 연결되어 있지 않습니다."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} 사용됨"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "크기 변경…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "제공 중단…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "아직 백업 없음"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "알 수 없는 기기"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, 마지막 접속: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "삭제된 백업 복원…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "이전 버전 찾는 중…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "이 폴더의 다른 버전 없음"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{total}개 중 {number}번째"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "‘{name}’에 백업"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "백업"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "직접 입력"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "강력한 암호가 자동으로 생성됩니다."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "이 컴퓨터를 잃어버리면 이 암호로 백업을 열 수 있습니다. 다른 곳에 보관하고 아무에게도 보여 주지 마세요."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "QR 코드"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "백업 키"
+
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "대상"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "최대"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "이 컴퓨터"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name}({size} 사용 가능)"
+
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "제공"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "저장 공간 제공"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "암호:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "아래 코드에만 있음"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "컴퓨터를 잃어버린 경우 이 페이지로 컴퓨터의 백업을 열 수 있습니다."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "새 컴퓨터에서 백업 앱을 열고 ‘위치 추가’를 선택한 다음 백업이 있는 디스크나 기기를 선택하세요. 그런 다음 이 암호를 입력하거나 코드를 스캔하세요."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "이 페이지와 백업을 가진 사람은 누구나 파일을 읽을 수 있습니다. 안전한 곳에 보관하세요."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "내 기기"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "백업 서비스가 응답하지 않습니다."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "암호가 올바르지 않습니다"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "이 백업에는 암호가 있습니다"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "다른 컴퓨터의 백업 키에 있는 암호를 입력하세요."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "백업을 열 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "백업을 설정할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "파일을 복원할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "백업 키를 표시할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "지금부터 설정하는 모든 백업에 사용됩니다. 이 암호가 없으면 아무도 백업을 열 수 없으므로 안전한 곳에 보관하세요."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "암호가 설정되었습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "이 암호를 사용할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "기기가 오프라인 상태입니다."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "해당 기기에서만 변경할 수 있습니다."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "다른 기기의 BYO/OS 버전이 오래되었습니다."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "연결된 기기 서비스가 실행 중이 아닙니다."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "문제가 발생했습니다. 다시 시도하세요."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "파일 {count}개는 복원할 필요가 없었습니다."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "같은 이름의 다른 파일이 있어 파일 {count}개의 이름이 변경되었습니다."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "복원된 설정을 사용하려면 로그아웃한 다음 다시 로그인하세요."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "파일 {count}개를 복원할 수 없습니다."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "파일 {count}개 복원됨"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "크기를 변경할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "1 GB 이상의 정수를 입력하세요."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "백업용 폴더 선택"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "백업이 있는 디스크 또는 폴더 선택"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "폴더 제외"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "제외"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "폴더 추가"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "복원 위치"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "이 폴더를 사용할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "이 컴퓨터에 있는 폴더를 선택하세요."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "계정 복구 후의 동작을 변경할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "백업 키 저장"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "백업 키를 인쇄할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "백업 키를 저장할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} 사용 중입니다. 새 크기를 GB 단위로 입력하세요."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "‘{name}’의 크기 변경"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "크기(GB)"
+
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "변경"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "내 기기의 백업 저장을 중단하겠습니까?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "‘{name}’에 대한 저장 공간 제공을 중단하겠습니까?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "이 컴퓨터에 있는 해당 백업이 모두 영구적으로 삭제됩니다."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "백업 삭제"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "‘{name}’의 삭제된 백업을 복원하겠습니까?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{time} 이후에 삭제된 항목 {count}개가 복원됩니다. 공간을 더 사용하지만 다른 문제는 없습니다."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "‘{name}’의 백업을 삭제하겠습니까?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "백업이 영구적으로 삭제됩니다. 해당 기기는 새 백업을 다시 시작할 수 있습니다."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "일반적으로 강력한 암호가 자동으로 생성됩니다. 암호를 직접 선택하고 잊어버리면 아무도 백업을 열 수 없습니다. 암호는 12자 이상이어야 합니다."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "백업 암호 선택"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "선택"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "‘{name}’ 항목을 제거하겠습니까?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "아무것도 삭제되지 않습니다. 나중에 다시 추가할 수 있습니다."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "더 이상 이 위치에 백업되지 않습니다. 기존 백업은 삭제되지 않지만 열려면 해당 암호가 필요합니다."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "‘{name}’의 모든 파일을 복원하겠습니까?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "최신 백업이 홈 폴더로 복사됩니다. 기존 파일은 그대로 유지되지만 설정은 백업의 설정으로 바뀝니다."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "백업을 요청할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "거부할 수 없습니다"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "파일을 열 수 없습니다"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "자동으로 백업"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "배터리 전원 사용 시 백업"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "배터리가 50%를 초과하는 동안"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "비용이 발생할 수 있는 네트워크 사용"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "업로드 속도"
+
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "무제한"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/초"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/초"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/초"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/초"

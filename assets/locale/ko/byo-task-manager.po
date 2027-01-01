@@ -1,0 +1,609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "종료…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "강제 종료…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "앱"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "프로세스"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "성능"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "에너지"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "할 일"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "목록으로 보기"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "트리로 보기"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "코어별 그래프"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "최근 작업 지우기"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "사용자"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "전원"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "평균"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "깨우기/초"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "에너지 영향"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "작업 관리자"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "페이지"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "보기"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "응답 없음"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count}개 선택됨"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "프로세스 {count}개"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "메모리 {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "‘{name}’ 항목을 강제로 종료하겠습니까?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "‘{name}’ 항목을 종료하겠습니까?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "프로세스 {count}개를 강제로 종료하겠습니까?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "프로세스 {count}개를 종료하겠습니까?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "먼저 변경 사항을 저장할지 물을 수 있습니다."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "저장하지 않은 변경 사항은 손실됩니다."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "BYO/OS의 일부입니다. 대부분은 자동으로 다시 시작되지만 컴포지터와 같은 일부 항목을 종료하면 모든 앱이 닫힙니다. 저장하지 않은 변경 사항은 손실됩니다."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "강제 종료"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "프로세스 ID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "상위 프로세스"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "시작됨"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "실행 시간"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "디스크에서 읽음"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "디스크에 씀"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "실행 가능"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "명령"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "작업 폴더"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "소켓"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "코어"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "논리 프로세서"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level} 캐시"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "성능 코어"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "효율 코어"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "{name} 코어"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "코어당 L1 캐시"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2 캐시"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3 캐시"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "캐시됨"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "커밋됨"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "가상 디스크"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "하드 디스크"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "이더넷"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "‘{name}’ 항목을 종료할 수 없습니다"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "이 프로세스를 종료할 권한이 없습니다."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "해당 프로세스를 찾을 수 없습니다."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "디스크"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "사용률"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "속도"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "스레드"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "가동 시간"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "사용률(%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "코어별 사용률(%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "사용 중"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "스왑"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "읽기(실선), 쓰기(점선)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "활성 시간(%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "활성 시간"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "읽음"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "쓰기"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "용량"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "시동 후 읽은 양"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "시동 후 쓴 양"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "수신(실선), 송신(점선)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "인터페이스"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "주소"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC 주소"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "총 수신"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "총 송신"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "받음"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "보냄"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "충전량(%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "충전량"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "충전 전력"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "전체"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "각 코어"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "잠자기 방지 중"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "시스템 전력"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "프로세서 전력"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "메모리(CPU와 공유)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "온도"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "macOS에서 측정하며 본인의 프로세스만 해당됩니다."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "프로세서와 그래픽 사용량 및 깨우기 횟수로 추정합니다. 100은 코어 하나를 최대로 사용하는 것과 같습니다."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "전체 전력을 확인할 수 없습니다. 이 컴퓨터에서는 관리자만 읽을 수 있습니다."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "전체 전력을 확인할 수 없습니다. 현재 이 컴퓨터에서 보고하지 않습니다."
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "모델"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "전압"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "성능 상태"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "사이클 수"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "배터리 사용 중"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "전원 연결됨, 충전하지 않음"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "충전 중"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "완전히 충전됨"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, 완전 충전까지 {time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} 남음"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "사용 가능"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "여유"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "1초마다"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "2초마다"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "5초마다"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "10초마다"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "다음으로 열기"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "프로세스 업데이트"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "앱과 프로세스를 종료하기 전에 묻기"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "배경"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/초"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{total} 중 {done}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "대기 중"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "실패"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "취소됨"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "종료됨"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "작업 없음"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "다운로드, 복사 및 기타 오래 걸리는 작업이 실행되는 동안 여기에 표시됩니다."
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state}, {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/초"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds}초"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes}분"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours}시간 {minutes}분"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days}일 {hours}시간"

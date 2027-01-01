@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "원격"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "화면 {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "다른 기기"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "다른 컴퓨터"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "이 화면의 모든 내용이 다른 컴퓨터에 표시됩니다. 제어를 허용하면 모든 앱과 파일도 사용할 수 있습니다. 메뉴 막대에서 언제든지 공유를 중단할 수 있습니다."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "‘{name}’에서 이 화면을 제어하도록 허용하겠습니까?"
+
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "보기 전용"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "원격 데스크톱"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "관리자 접근이 시작되었습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "화면 공유가 시작되었습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "‘{name}’에 관리자 접근 권한이 있습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "‘{name}’에서 이 화면을 보고 제어할 수 있습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "‘{name}’에서 이 화면을 볼 수 있습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "‘{name}’ 연결 해제"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "화면 표시 중"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "‘{name}’에 연결 중…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "‘{name}’에서 승인하기를 기다리는 중…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "‘{name}’에서 이 컴퓨터의 화면을 표시하고 있습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "‘{name}’ 대기 중…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "‘{name}’에 표시 중단"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "공유 중단"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "기기 {count}대와 화면을 공유하고 있습니다"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "화면 공유"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "화면을 표시할 수 없습니다"

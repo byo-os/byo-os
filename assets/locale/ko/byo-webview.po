@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site}에서 카메라를 사용하도록 허용하겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site}에서 마이크를 사용하도록 허용하겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site}에서 위치를 사용하도록 허용하겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site}에서 알림을 표시하도록 허용하겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site}에서 제한된 기능을 사용하도록 허용하겠습니까?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site}의 메시지"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "{site}에 로그인"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "이 페이지에서 나가겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site}에서 다른 앱을 열도록 허용하겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site}에서 클립보드를 읽도록 허용하겠습니까?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "색상 선택"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "시간 선택"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "월 선택"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "주 선택"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "날짜 선택"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "이 페이지가 비정상 종료되었습니다"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "암호"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "입력하는 내용이 암호화되지 않습니다. 네트워크의 다른 사용자가 읽을 수 있습니다."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "변경 사항이 저장되지 않을 수 있습니다."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "다른 페이지에는 영향을 주지 않습니다."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "사용자 이름"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "머무르기"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "나가기"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "{site}에서 다운로드함"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "출처: {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "지원되는 파일"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "모든 파일"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "웹 엔진이 예기치 않게 종료되었습니다."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "이 페이지를 표시할 수 없습니다"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "이 웹 사이트는 여기에서 열 수 없는 {site} 사이트로 리디렉션됩니다."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "웹에서 ‘{words}’ 검색"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "웹 사이트"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "브라우저 엔진이 여러 번 비정상 종료되었습니다."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "이 주소는 여기에서 열 수 없습니다."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "브라우저에서 링크 열기"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "링크 복사"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "다른 이름으로 링크 저장…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "다른 이름으로 이미지 저장…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "이미지 복사"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "추천 단어 없음"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "맞춤법 학습"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "맞춤법 무시"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "글쓰기 도구를 사용할 텍스트를 선택하세요."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "선택한 텍스트가 없습니다"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "새 텍스트 복사"

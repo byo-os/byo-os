@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "게스트 패스 열기"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "설정에서 이 기기 추가"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "텍스트"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "텍스트 복사"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3초"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10초"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "마지막 그림 열기"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "카메라"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "사진 찍기"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "사진"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "동영상"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "다음 카메라"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "미리보기 좌우 반전"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "격자 보기"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "타이머"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "카메라"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "플래시"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "타이머"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "효과"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "저장 중…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "시작하는 중…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "카메라를 사용할 수 없음"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS에서는 아직 이 기기의 카메라를 사용할 수 없습니다."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "사진과 동영상을 촬영하려면 카메라를 연결하세요."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "카메라를 찾을 수 없음"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "녹음"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "타이머 취소"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "녹음 정지"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "동영상 녹화"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "녹화를 시작할 수 없습니다: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "링크를 열 수 없습니다: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "설정을 열 수 없습니다: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "파일을 열 수 없습니다: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "파일 앱을 열 수 없습니다: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "사진을 저장할 수 없습니다. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "중단된 동영상이 복구되었습니다."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "‘{folder}’에 쓸 수 없습니다: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "기본 마이크"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "저장 위치"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "해상도"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "마이크"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "미리보기 좌우 반전"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "후면 카메라는 반전되지 않습니다."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "미리보기와 동일하게 저장"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "사진과 동영상도 좌우가 반전됩니다."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "격자 표시"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "동영상을 저장할 수 없습니다: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "녹화가 일찍 종료되었습니다. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "소리가 더 이상 녹음되지 않습니다. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "동영상이 소리 없이 녹화되고 있습니다. {error}"

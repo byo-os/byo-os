@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "전체 화면"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "재생목록"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "미디어"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "이 버전의 libmpv는 지원되지 않습니다: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "libmpv를 시작할 수 없습니다."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "이 버전의 libmpv는 메모리에 그릴 수 없습니다."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "트랙 {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "파일이나 유효한 주소가 아닙니다."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "이 파일을 재생할 수 없습니다: {error}"

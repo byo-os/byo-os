@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "새 탭에서 열기"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "압축"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz로 압축"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "즉시 삭제"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "모든 창 닫기"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "닫은 탭 다시 열기"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "경로로 복사"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "여기로 항목 이동"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "아이콘"
+
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "트리"
+
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "열"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "아이콘 크기 늘리기"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "아이콘 크기 줄이기"
+
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "스택"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "숨김 파일 보기"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "위로"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "홈"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "폴더로 이동…"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "최근 사용일"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "추가일"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "수정일"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "생성일"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "태그"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "응용 프로그램"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "폴더가 아니라 파일입니다."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "열 권한이 없습니다."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "이 경로에 해당하는 폴더가 없습니다."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "폴더로 이동"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "이 파일을 열 수 있는 앱이 없습니다"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "파일을 열 수 없습니다"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} 또는 {other}"
+
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "이동"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps가 실행 중이 아니어서 파일을 열 수 없습니다"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "압축 풀기"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "내용 보기"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "새 창에서 열 폴더"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "홈 폴더"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "압축 파일을 열 때"

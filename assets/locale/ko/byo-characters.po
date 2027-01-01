@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ko\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "스마일리 및 감정"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "사람 및 신체"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "동물 및 자연"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "음식 및 음료"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "여행 및 장소"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "활동"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "사물"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "기호 및 표지"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "깃발"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "화살표"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "수학"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "통화"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "문장 부호"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "숫자"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "문자형 기호"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "도형"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "별 및 장식"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "기술"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "선 및 블록"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "게임"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "점자"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "음성 기호"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "결합 악센트"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "공백 및 보이지 않는 문자"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "최근에 사용함"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "자주 쓰는 기호"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "제어 문자"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "사용자 정의 영역"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "서로게이트(UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "비문자"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "할당되지 않음"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "대문자"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "소문자"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "타이틀 케이스 문자"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "수정 문자"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "문자"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "너비 없는 결합 부호"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "너비 있는 결합 부호"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "둘러싸는 부호"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "숫자"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "문자형 숫자"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "기타 숫자"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "연결 문장 부호"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "대시"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "여는 괄호"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "닫는 괄호"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "여는 따옴표"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "닫는 따옴표"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "수학 기호"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "수정 기호"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "기호"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "공백"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "줄 구분 기호"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "문단 구분 기호"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "서식 문자"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "이모티콘: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "문자"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "문자표에서 열기"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "노란색"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "약간 밝은색"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "약간 어두운색"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "즐겨찾기가 여기에 표시됩니다"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "사용한 문자가 여기에 표시됩니다"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "즐겨찾기에서 제거"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "즐겨찾기에 추가"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "피부색"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "블록에서 보기"
