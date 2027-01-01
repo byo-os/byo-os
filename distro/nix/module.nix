@@ -19,6 +19,7 @@ let
   );
 
   toml = pkgs.formats.toml { };
+  branding = pkgs.callPackage ./branding.nix { };
   keyboard = config.services.xserver.xkb;
   # Whoever shows our compositor only has the layout from these.
   start =
@@ -51,10 +52,16 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ cfg.package ] ++ components;
+    environment.systemPackages = [
+      cfg.package
+      # The layouts that there are, for the settings and the installer
+      pkgs.xkeyboard_config
+    ]
+    ++ components;
     environment.pathsToLink = [
       "/share/byo-os"
       "/share/symbols"
+      "/share/X11"
     ];
     environment.etc = lib.mapAttrs' (
       name: value: lib.nameValuePair "byo-os/system.d/${name}.toml" { source = toml.generate name value; }
@@ -79,13 +86,27 @@ in
     };
     systemd.tmpfiles.rules = [ "d /var/cache/byo-greeter 0750 greeter greeter -" ];
     security.pam.services.byo-lock = { };
-    boot.plymouth.enable = lib.mkDefault true;
+    boot.plymouth = {
+      enable = lib.mkDefault true;
+      theme = lib.mkDefault branding.brand.ID;
+      themePackages = [ branding ];
+      # Show it at once, before the driver of the graphics card is there.
+      extraConfig = "UseSimpledrm=1";
+    };
+    boot.kernelParams = [ "quiet" ];
+    boot.consoleLogLevel = lib.mkDefault 3;
+    boot.initrd.verbose = lib.mkDefault false;
+    system.nixos.distroName = lib.mkDefault branding.brand.NAME;
 
     fonts.packages = [ cfg.package ];
     hardware.graphics.enable = true;
     hardware.bluetooth.enable = lib.mkDefault true;
     networking.networkmanager.enable = lib.mkDefault true;
-    security.polkit.enable = true;
+    security.polkit = {
+      enable = true;
+      # For what needs the rights of root, such as the installer
+      enablePkexecWrapper = true;
+    };
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;

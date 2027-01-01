@@ -8,7 +8,8 @@
   ...
 }:
 let
-  name = "BYO/OS";
+  branding = pkgs.callPackage ./branding.nix { };
+  inherit (branding) brand;
   user = "live";
 in
 {
@@ -27,10 +28,14 @@ in
       ];
     };
   };
-  # If the session ends, it begins again.
-  services.greetd.settings.default_session = {
-    command = "byo-session";
-    inherit user;
+  # If the session ends, it begins again. byo-session then reads the layout of the keyboard from a file, which the installer
+  # changes.
+  services.greetd.settings = {
+    initial_session.command = lib.mkForce "byo-session";
+    default_session = {
+      command = "byo-session";
+      inherit user;
+    };
   };
 
   users.users.${user} = {
@@ -58,9 +63,10 @@ in
   # What the installer puts into the new system
   environment.etc."byo-os-source".source = source;
 
-  networking.hostName = "byo";
-  system.nixos.distroName = name;
+  networking.hostName = brand.COMPUTER;
   image.baseName = lib.mkForce "byo-os-nixos-${pkgs.stdenv.hostPlatform.linuxArch}";
-  isoImage.volumeID = lib.mkForce "BYO_OS";
+  isoImage.volumeID = lib.mkForce brand.LABEL;
+  isoImage.grubTheme = "${branding}/share/grub/themes/${brand.ID}";
+  isoImage.splashImage = "${branding}/menu.png";
   isoImage.squashfsCompression = "zstd -Xcompression-level 15";
 }
