@@ -10,7 +10,7 @@ Those of another language are in a folder of its name, and the website shows the
 They go to src/assets/shots. What is in them is made up, see home.py. Maps gets a real map from OpenFreeMap.
 """
 import re
-import os, subprocess, sys, tempfile, time
+import os, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 from desk import Desk, ROOT
 from home import make
@@ -66,10 +66,12 @@ def arrange(desk):
     desk.type("0.1+0.2\n")
 
 
-def desktop():
+def desktop(only=None):
     with Desk(size=(1280, 800), home=home(), settings=LIGHT) as d:
         arrange(d)
         save(d, "desktop-light", quality=92)
+        if only:  # `desktop:light`, for languages in which nothing else of the website is
+            return
         d.set("appearance.color-scheme", "dark")
         time.sleep(2.5)
         save(d, "desktop-dark", quality=92)
@@ -143,16 +145,6 @@ def apps(only=None):
             time.sleep(1)
 
 
-def language():
-    """One picture for the part about languages: windows of several apps"""
-    with Desk(size=(1120, 700), home=home(), settings=LIGHT) as d:
-        d.launch("byo-agenda", 3)
-        d.place("org.byo.Agenda", 40, 50, 800, 520)
-        d.launch("byo-notes", 3)
-        d.place("org.byo.Notes", 420, 210, 660, 390)
-        save(d, "languages", quality=88)
-
-
 def icons_of_apps():
     """Those next to the name of each app in the manual, out of our theme"""
     import tomllib
@@ -198,6 +190,7 @@ def phone():
 
 
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))  # so that the desktop is ended, too
     for name in sys.argv[1:] or ["desktop", "modes", "themes", "apps", "counter", "card", "scripts", "icons", "layers", "phone"]:
         name, _, only = name.replace("-", "_").partition(":") if ":" not in name else name.partition(":")
         globals()[name](*([only.split(",")] if only else []))

@@ -234,12 +234,14 @@ class Desk:
 
     def drag(self, x, y, to_x, to_y, steps=8):
         self.at(x, y)
+        time.sleep(0.5)
         self.x("mousedown", 1)
+        time.sleep(0.3)
         for i in range(1, steps + 1):
             self.at(x + (to_x - x) * i / steps, y + (to_y - y) * i / steps)
-        time.sleep(0.2)
+        time.sleep(0.6)
         self.x("mouseup", 1)
-        time.sleep(0.4)
+        time.sleep(0.9)
 
     def key(self, *keys, wait=0.4):
         self.x("key", *keys)

@@ -3,16 +3,16 @@ import Pic from "./Pic.astro";
 import { shots } from "../lib/shots";
 import Wipe from "./Wipe.astro";
 import { to } from "../lib/site";
-// Each is the same desktop, made by shots/take.py with --language.
+// Each is the same desktop, made by `shots/take.py --language … desktop:light`.
 const desks = [
-  ["ar", "العربية", "Arabic"], ["ja", "日本語", "Japanese"], ["pt-BR", "Português", "Brazilian Portuguese"], ["hi", "हिन्दी", "Hindi"], ["he", "עברית", "Hebrew"], ["ko", "한국어", "Korean"], ["de", "Deutsch", "German"], ["zh-Hans", "简体中文", "Simplified Chinese"],
-].filter(([id]) => shots[`${id}/languages`]).map(([id, name, english]) => ({ image: shots[`${id}/languages`], name, alt: `Calendar and Notes in ${english}` }));
+  ["", "English", "English"], ["ar", "العربية", "Arabic"], ["ja", "日本語", "Japanese"], ["pt-BR", "Português", "Brazilian Portuguese"], ["hi", "हिन्दी", "Hindi"], ["he", "עברית", "Hebrew"], ["ko", "한국어", "Korean"], ["de", "Deutsch", "German"], ["zh-Hans", "简体中文", "Simplified Chinese"],
+].filter(([id]) => shots[`${id && id + "/"}desktop-light`]).map(([id, name, english]) => ({ image: shots[`${id && id + "/"}desktop-light`], name, alt: `The same desktop in ${english}` }));
 ---
 <section class="part" id="languages">
   <div class="wide">
     <div class="head"><h2 class="title">In your language, in its direction</h2>
       <p class="lead">The interface comes in 25 languages and variants besides English. In Arabic, Hebrew and Persian, all of it runs from right to left: windows, menus, sidebars, and the way back.</p></div>
-    {desks.length > 1 && <div translate="no"><Wipe shots={desks} label="Language" width={1120} height={700} /></div>}
+    {desks.length > 1 && <div translate="no"><Wipe shots={desks} label="Language" width={1280} height={800} /></div>}
     <div class="two">
       <Pic name="scripts" alt="A window with the same sentence in many scripts, some from right to left" sizes="(min-width: 900px) 590px, 94vw" />
       <div>
