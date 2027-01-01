@@ -110,7 +110,7 @@ pub fn draw(id: &str, text: &str, size: f64, color: &str, page: &mut Page) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::names::{Brand, Button};
+    use crate::names::{Button, Lettering};
 
     #[test]
     fn symbols_are_in_the_middle() {
@@ -136,8 +136,8 @@ mod tests {
             Button::West,
             Button::DPadUp,
         ] {
-            assert!(is_symbol(Brand::PlayStation.label(button)));
+            assert!(is_symbol(Lettering::Tokyo.label(button)));
         }
-        assert!(!is_symbol(Brand::Xbox.label(Button::South)));
+        assert!(!is_symbol(Lettering::Redmond.label(Button::South)));
     }
 }

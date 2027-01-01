@@ -47,11 +47,11 @@ impl Test {
         (self.take)()
     }
 
-    fn connect(&mut self, key: &str, brand: Brand) -> String {
+    fn connect(&mut self, key: &str, lettering: Lettering) -> String {
         let info = Info {
             key: key.to_owned(),
             name: "A Pad".to_owned(),
-            brand,
+            lettering,
             buttons: Button::ALL.to_vec(),
             sticks: 2,
             can_rumble: true,
@@ -93,17 +93,17 @@ fn has_no(text: &str, part: &str) {
 fn a_game_hears_of_what_it_wants() {
     let mut t = Test::new();
     has(
-        &t.connect("a", Brand::Xbox),
-        "+game-controller controller-1 name=\"A Pad\" brand=xbox",
+        &t.connect("a", Lettering::Redmond),
+        "+game-controller controller-1 name=\"A Pad\" lettering=redmond",
     );
     let out = t.start_game("");
     has(
         &out,
-        "!game-layout 0 chess:pad brand=generic labels=\"south=A\"",
+        "!game-layout 0 chess:pad lettering=generic labels=\"south=A\"",
     );
     let out = t.hold("a", &[Button::South], [0.0, 0.0]);
     has(&out, "!game-input 0 chess:pad player=1 values=\"jump=1\"");
-    has(&out, "brand=xbox");
+    has(&out, "lettering=redmond");
     // Sticks wait for the answer, and buttons don't.
     has_no(&t.hold("a", &[Button::South], [0.5, 0.5]), "!game-input");
     let out = t.hold("a", &[], [1.0, 0.0]);
@@ -126,7 +126,7 @@ fn a_game_hears_of_what_it_wants() {
 #[test]
 fn what_was_held_before_doesnt_count() {
     let mut t = Test::new();
-    t.connect("a", Brand::Generic);
+    t.connect("a", Lettering::Generic);
     t.hold("a", &[Button::South], [0.0, 0.0]);
     has_no(&t.start_game(""), "!game-input");
     has_no(&t.hold("a", &[], [0.0, 0.0]), "!game-input");
@@ -139,8 +139,8 @@ fn what_was_held_before_doesnt_count() {
 #[test]
 fn several_players() {
     let mut t = Test::new();
-    t.connect("a", Brand::Generic);
-    t.connect("b", Brand::Generic);
+    t.connect("a", Lettering::Generic);
+    t.connect("b", Lettering::Generic);
     t.start_game("players=2");
     has(
         &t.hold("b", &[Button::South], [0.0, 0.0]),
@@ -154,14 +154,14 @@ fn several_players() {
     let out = t.input(Input::Real(News::Removed("a".to_owned())));
     has(&out, "-game-controller controller-1");
     has(&out, "player=1 values=\"jump=0\"");
-    has(&t.connect("c", Brand::Generic), "controller-1");
+    has(&t.connect("c", Lettering::Generic), "controller-1");
 }
 
 #[test]
 fn everything_else_is_gone_through() {
     let mut t = Test::new();
     t.send("+window-info w:1 window=notes:w active");
-    t.connect("a", Brand::Generic);
+    t.connect("a", Lettering::Generic);
     let out = t.hold("a", &[Button::DPadDown], [0.0, 0.0]);
     has(&out, ".keydown keys key=ArrowDown code=ArrowDown");
     has(
@@ -212,7 +212,7 @@ fn a_controller_on_a_phone() {
     let out = t.send("@game-control chess:jump label=Swim");
     has(&out, "Swim");
     // A real one is better.
-    has(&t.connect("a", Brand::Generic), "-screen-inset inset");
+    has(&t.connect("a", Lettering::Generic), "-screen-inset inset");
 }
 
 #[test]
@@ -220,7 +220,7 @@ fn a_game_for_fingers() {
     let mut t = Test::new();
     t.send(&format!("{SCREEN} +appearance s:a device=phone"));
     has_no(&t.start_game("optional"), "+view pane-0");
-    t.connect("a", Brand::Generic);
+    t.connect("a", Lettering::Generic);
     has(&t.hold("a", &[Button::South], [0.0, 0.0]), "jump=1");
 }
 
@@ -257,7 +257,7 @@ fn a_phone_that_is_a_controller() {
 #[test]
 fn only_the_game_that_is_played_rumbles() {
     let mut t = Test::new();
-    t.connect("a", Brand::Generic);
+    t.connect("a", Lettering::Generic);
     t.start_game("");
     t.send(".rumble other:pad strong=1 time=100 .rumble chess:pad strong=1 weak=0.5 time=100000");
     t.later(10);

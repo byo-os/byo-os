@@ -135,32 +135,35 @@ impl Input {
 }
 
 names! {
-    /// Who has made a controller, which is only about what is written on it
-    Brand {
+    /// What is written on the buttons of a controller, by the towns where that is from, like our themes
+    Lettering {
         Generic = "generic",
-        Xbox = "xbox",
-        PlayStation = "playstation",
-        Nintendo = "nintendo",
+        /// A is at the bottom, and B on the right.
+        Redmond = "redmond",
+        /// A is on the right, and B at the bottom.
+        Kyoto = "kyoto",
+        /// ✕, ○, △ and □
+        Tokyo = "tokyo",
     }
 }
 
-impl Brand {
+impl Lettering {
     /// From the number of the maker of a USB or Bluetooth device, or else from its name
     pub fn of(vendor: u16, name: &str) -> Self {
         match vendor {
-            0x045e => return Self::Xbox,
-            0x054c => return Self::PlayStation,
-            0x057e => return Self::Nintendo,
+            0x045e => return Self::Redmond,
+            0x054c => return Self::Tokyo,
+            0x057e => return Self::Kyoto,
             _ => {}
         }
         let name = name.to_lowercase();
         let has = |words: &[&str]| words.iter().any(|w| name.contains(w));
         if has(&["xbox", "x-box", "xinput"]) {
-            Self::Xbox
+            Self::Redmond
         } else if has(&["playstation", "dualshock", "dualsense", "ps3", "ps4", "ps5"]) {
-            Self::PlayStation
+            Self::Tokyo
         } else if has(&["nintendo", "joy-con", "switch pro", "snes"]) {
-            Self::Nintendo
+            Self::Kyoto
         } else {
             Self::Generic
         }
@@ -170,32 +173,32 @@ impl Brand {
     pub fn label(self, button: Button) -> &'static str {
         use Button as B;
         match (self, button) {
-            (Self::Nintendo, B::South) => "B",
-            (Self::Nintendo, B::East) => "A",
-            (Self::Nintendo, B::North) => "X",
-            (Self::Nintendo, B::West) => "Y",
-            (Self::Nintendo, B::LeftTrigger) => "L",
-            (Self::Nintendo, B::RightTrigger) => "R",
-            (Self::Nintendo, B::LeftTrigger2) => "ZL",
-            (Self::Nintendo, B::RightTrigger2) => "ZR",
-            (Self::Nintendo, B::Select) => "−",
-            (Self::Nintendo, B::Start) => "+",
-            (Self::PlayStation, B::South) => "✕",
-            (Self::PlayStation, B::East) => "○",
-            (Self::PlayStation, B::North) => "△",
-            (Self::PlayStation, B::West) => "□",
-            (Self::PlayStation | Self::Generic, B::LeftTrigger) => "L1",
-            (Self::PlayStation | Self::Generic, B::RightTrigger) => "R1",
-            (Self::PlayStation | Self::Generic, B::LeftTrigger2) => "L2",
-            (Self::PlayStation | Self::Generic, B::RightTrigger2) => "R2",
-            (Self::PlayStation, B::Start) => "Options",
-            (Self::PlayStation, B::Select) => "Create",
-            (Self::Xbox, B::LeftTrigger) => "LB",
-            (Self::Xbox, B::RightTrigger) => "RB",
-            (Self::Xbox, B::LeftTrigger2) => "LT",
-            (Self::Xbox, B::RightTrigger2) => "RT",
-            (Self::Xbox, B::Select) => "View",
-            (Self::Xbox, B::Start) => "Menu",
+            (Self::Kyoto, B::South) => "B",
+            (Self::Kyoto, B::East) => "A",
+            (Self::Kyoto, B::North) => "X",
+            (Self::Kyoto, B::West) => "Y",
+            (Self::Kyoto, B::LeftTrigger) => "L",
+            (Self::Kyoto, B::RightTrigger) => "R",
+            (Self::Kyoto, B::LeftTrigger2) => "ZL",
+            (Self::Kyoto, B::RightTrigger2) => "ZR",
+            (Self::Kyoto, B::Select) => "−",
+            (Self::Kyoto, B::Start) => "+",
+            (Self::Tokyo, B::South) => "✕",
+            (Self::Tokyo, B::East) => "○",
+            (Self::Tokyo, B::North) => "△",
+            (Self::Tokyo, B::West) => "□",
+            (Self::Tokyo | Self::Generic, B::LeftTrigger) => "L1",
+            (Self::Tokyo | Self::Generic, B::RightTrigger) => "R1",
+            (Self::Tokyo | Self::Generic, B::LeftTrigger2) => "L2",
+            (Self::Tokyo | Self::Generic, B::RightTrigger2) => "R2",
+            (Self::Tokyo, B::Start) => "Options",
+            (Self::Tokyo, B::Select) => "Create",
+            (Self::Redmond, B::LeftTrigger) => "LB",
+            (Self::Redmond, B::RightTrigger) => "RB",
+            (Self::Redmond, B::LeftTrigger2) => "LT",
+            (Self::Redmond, B::RightTrigger2) => "RT",
+            (Self::Redmond, B::Select) => "View",
+            (Self::Redmond, B::Start) => "Menu",
             (_, B::South) => "A",
             (_, B::East) => "B",
             (_, B::North) => "Y",
@@ -223,22 +226,22 @@ impl Brand {
     /// The color that people know the button by, as a class of its text
     pub fn color(self, button: Button) -> Option<&'static str> {
         Some(match (self, button) {
-            (Self::Xbox, Button::South) => "text-green-400",
-            (Self::Xbox, Button::East) => "text-red-400",
-            (Self::Xbox, Button::West) => "text-blue-400",
-            (Self::Xbox, Button::North) => "text-yellow-400",
-            (Self::PlayStation, Button::South) => "text-blue-300",
-            (Self::PlayStation, Button::East) => "text-red-400",
-            (Self::PlayStation, Button::West) => "text-pink-300",
-            (Self::PlayStation, Button::North) => "text-emerald-400",
+            (Self::Redmond, Button::South) => "text-green-400",
+            (Self::Redmond, Button::East) => "text-red-400",
+            (Self::Redmond, Button::West) => "text-blue-400",
+            (Self::Redmond, Button::North) => "text-yellow-400",
+            (Self::Tokyo, Button::South) => "text-blue-300",
+            (Self::Tokyo, Button::East) => "text-red-400",
+            (Self::Tokyo, Button::West) => "text-pink-300",
+            (Self::Tokyo, Button::North) => "text-emerald-400",
             _ => return None,
         })
     }
 
-    /// The button that means yes, and the one that means no or goes back. People who know Nintendo's expect them the other way round.
+    /// The button that means yes, and the one that means no or goes back. With A on the right, people expect them the other way round.
     pub fn yes_and_no(self) -> (Button, Button) {
         match self {
-            Self::Nintendo => (Button::East, Button::South),
+            Self::Kyoto => (Button::East, Button::South),
             _ => (Button::South, Button::East),
         }
     }

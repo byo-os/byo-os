@@ -56,8 +56,7 @@ All of it can be changed at any time, such as with `@game-control jump label=Swi
 | `hidden`, `disabled` | There is no use for it now: it isn't there, or can't be pressed |
 
 Buttons have the names that Bevy has for them: `south`, `east`, `north` and `west`, `c`, `z`, `left-trigger` and `right-trigger` (the upper ones), `left-trigger2` and `right-trigger2` (the
-lower ones), `select`, `start`, `left-thumb` and `right-thumb` (pressing a stick), and `dpad-up` and so on. What is written on them depends on the brand: `south` is A on an Xbox controller, ✕ on one for a PlayStation, and B
-on one from Nintendo. There are also `left-stick`, `right-stick`, `dpad`, `left-z`, `right-z`, `trackball`, `tilt` (holding the controller at an angle, as two numbers like
+lower ones), `select`, `start`, `left-thumb` and `right-thumb` (pressing a stick), and `dpad-up` and so on. What is written on them depends on the controller: `south` can be A, B or ✕. There are also `left-stick`, `right-stick`, `dpad`, `left-z`, `right-z`, `trackball`, `tilt` (holding the controller at an angle, as two numbers like
 a stick), `gyro` (radians per second) and `accelerometer` (m/s²).
 
 `mode`, the button with the logo, always belongs to the system.
@@ -73,10 +72,10 @@ rolled since the last time. Buttons come at once. Sticks wait for the `!ack`, so
 another window is active, it hears that everything was let go of. What was held before it began doesn't count.
 
 ```
-!game-layout 1 pad players=1 brand=nintendo labels="south=B\neast=A" on-screen place=overlay safe-area="0 180 0 180" shapes="jump circle 812 300 64 64\n…"
+!game-layout 1 pad players=1 lettering=kyoto labels="south=B\neast=A" on-screen place=overlay safe-area="0 180 0 180" shapes="jump circle 812 300 64 64\n…"
 ```
 
-This comes whenever it changes: the brand, and what is written on each button, for hints such as “Press B”. With `on-screen`, there is one on the screen. `safe-area` is how much of each edge of `for` it covers (top, right, bottom,
+This comes whenever it changes: the kind of `lettering`, and what is written on each button, for hints such as “Press B”. With `on-screen`, there is one on the screen. `safe-area` is how much of each edge of `for` it covers (top, right, bottom,
 left), and `shapes` is where each control is, from the corner of `for`: `<name> circle|pill|cross <x> <y> <width> <height>`.
 
 `.rumble pad strong=0.8 weak=0.3 time=200 player=1` has it vibrate, for at most 5 seconds.
@@ -104,7 +103,8 @@ There is a `game-controller` object for each:
 
 | Prop | |
 |---|---|
-| `name`, `brand` | `generic`, `xbox`, `playstation` or `nintendo` |
+| `name` | What it says it is called |
+| `lettering` | What is written on it: `redmond` (A is at the bottom), `kyoto` (A is on the right), `tokyo` (✕ ○ □ △) or `generic`. Like our themes, they have the names of towns, not of brands |
 | `kind` | The numbers of the maker and the product, as `045e-028e` |
 | `player` | From 1. Whoever comes back is the same player again |
 | `buttons`, `sticks` | What is on it |
@@ -120,7 +120,7 @@ It has a [`keyboard` with `directional`](../../system/compositor/INPUT.md#withou
 |---|---|
 | D-pad, left stick | Go there |
 | Right stick | Scroll |
-| South, east | Confirm, and go back. With `swap-confirm`, or on a controller from Nintendo, it is the other way around |
+| South, east | Confirm, and go back. With `swap-confirm`, or on a controller with `kyoto`, it is the other way around |
 | West | The context menu |
 | Upper triggers | The tab before or after this one |
 | Lower triggers | A page up or down |
@@ -129,7 +129,7 @@ It has a [`keyboard` with `directional`](../../system/compositor/INPUT.md#withou
 
 ## Apps that don't know this
 
-For a window of `byo-wayland`, with Wayland, X11 or Wine apps, we make an ordinary controller with `/dev/uinput`, which looks like one for an Xbox 360. Real controllers stay as
+For a window of `byo-wayland`, with Wayland, X11 or Wine apps, we make an ordinary controller with `/dev/uinput`, which looks like the one that most games know. Real controllers stay as
 they are for these apps, unless people have changed something about them for that app. The one on the screen comes if the app has opened ours.
 
 That needs permission for `/dev/uinput`, which nobody has by default: with it, every program that isn't in a sandbox could also make a keyboard, type into other apps, and agree to what
@@ -156,7 +156,7 @@ In the domain `controllers`:
 |---|---|
 | `show` | The one on the screen: `auto`, `always` or `never` |
 | `place`, `size`, `opacity` | `auto` is what the game wants |
-| `labels` | `auto`, or a brand |
+| `labels` | `auto`, or a `lettering` |
 | `rest` | How far a stick has to go until it counts, from 0 to 0.5 |
 | `navigate`, `swap-confirm`, `speed` | Without a game |
 | `rumble` | How much of it, from 0 to 1 |

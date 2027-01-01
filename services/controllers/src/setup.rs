@@ -2,7 +2,7 @@
 
 use byo_pads::changes::Changes;
 use byo_pads::layout::Place;
-use byo_pads::names::{Brand, names};
+use byo_pads::names::{Lettering, names};
 use byo_pads::state::{State, without_rest};
 
 names! {
@@ -53,7 +53,7 @@ pub struct Options {
     pub size: f64,
     pub opacity: f64,
     /// What is written on buttons. `None` is what the controller that someone has says.
-    pub labels: Option<Brand>,
+    pub labels: Option<Lettering>,
     /// How far a stick has to be moved before it counts
     pub rest: f32,
     /// The button that means yes is the other one.
@@ -104,7 +104,7 @@ impl Options {
             "place" => self.place = Place::parse(value),
             "size" => self.size = number(0.6, 1.6, 1.0),
             "opacity" => self.opacity = number(0.2, 1.0, 1.0),
-            "labels" => self.labels = Brand::parse(value),
+            "labels" => self.labels = Lettering::parse(value),
             "rest" => self.rest = number(0.0, 0.6, 0.12) as f32,
             "swap-confirm" => self.is_swapped = value == "true",
             "navigate" => self.navigates = value != "false",

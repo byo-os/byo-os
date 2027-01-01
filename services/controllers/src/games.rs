@@ -5,7 +5,7 @@ use byo::tree::ObjectTree;
 use byo_kit::objects::{is, text};
 use byo_kit::out::val;
 use byo_pads::layout::Place;
-use byo_pads::names::{Brand, Button, Input};
+use byo_pads::names::{Button, Input, Lettering};
 use byo_pads::state::State;
 use byo_pads::wants::{Shape, Value, Wants};
 
@@ -172,7 +172,7 @@ impl Heard {
 }
 
 /// What is written on the buttons that someone has, so a game can say “Press A”: `south="A"` and so on, for what it uses
-pub fn labels(wants: &Wants, brand: Brand) -> Vec<Prop> {
+pub fn labels(wants: &Wants, lettering: Lettering) -> Vec<Prop> {
     let mut all: Vec<Button> = Vec::new();
     for control in &wants.controls {
         for input in &control.on {
@@ -183,9 +183,12 @@ pub fn labels(wants: &Wants, brand: Brand) -> Vec<Prop> {
     }
     all.sort();
     all.dedup();
-    let all = all.iter().map(|b| format!("{b}={}", brand.label(*b)));
+    let all = all.iter().map(|b| format!("{b}={}", lettering.label(*b)));
     let all: Vec<String> = all.collect();
-    vec![val("brand", brand.name()), val("labels", all.join("\n"))]
+    vec![
+        val("lettering", lettering.name()),
+        val("labels", all.join("\n")),
+    ]
 }
 
 #[cfg(test)]
@@ -244,7 +247,7 @@ mod tests {
     #[test]
     fn what_to_press() {
         let game = game("+game-controls a:p { +game-control a:jump on=\"south east\" }");
-        let text = format!("{:?}", labels(&game.wants, Brand::Nintendo));
+        let text = format!("{:?}", labels(&game.wants, Lettering::Kyoto));
         assert!(
             text.contains("south=B") && text.contains("east=A"),
             "{text}"

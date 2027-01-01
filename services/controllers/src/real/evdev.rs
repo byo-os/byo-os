@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use byo_kit::watch::Watch;
-use byo_pads::names::{Brand, Button};
+use byo_pads::names::{Button, Lettering};
 use byo_pads::state::State;
 use tracing::{debug, info};
 
@@ -475,7 +475,7 @@ fn start(path: &Path, file: File, all: &Arc<Mutex<All>>, tell: &Tell) {
         }
         Kind::Controller => {
             let guid = database::guid(id.bus, id.vendor, id.product, id.version);
-            let brand = Brand::of(id.vendor, &name);
+            let lettering = Lettering::of(id.vendor, &name);
             let mapping = database::find(&guid);
             let meaning = match mapping {
                 Some(mapping) => Meaning::Listed(mapping),
@@ -492,7 +492,7 @@ fn start(path: &Path, file: File, all: &Arc<Mutex<All>>, tell: &Tell) {
             let info = Info {
                 key: key.clone(),
                 name: name.clone(),
-                brand,
+                lettering,
                 buttons: reading.buttons(),
                 sticks: reading.sticks(),
                 can_rumble: event::bits(fd, event::EV_FF).has(FF_RUMBLE),

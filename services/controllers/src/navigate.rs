@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use byo_pads::names::{Brand, Button};
+use byo_pads::names::{Button, Lettering};
 use byo_pads::state::{State, Stick, length};
 
 /// How long a direction is held before it goes on by itself, and how long it takes from then on, which becomes shorter
@@ -88,10 +88,16 @@ fn direction([x, y]: Stick, old: Option<&'static str>) -> Option<&'static str> {
 
 impl Navigation {
     /// What is done as a controller is held like this now
-    pub fn update(&mut self, new: &State, brand: Brand, is_swapped: bool, now: Instant) -> Vec<Do> {
+    pub fn update(
+        &mut self,
+        new: &State,
+        lettering: Lettering,
+        is_swapped: bool,
+        now: Instant,
+    ) -> Vec<Do> {
         let mut all = Vec::new();
         let old = std::mem::replace(&mut self.old, *new);
-        let (yes, no) = match (brand.yes_and_no(), is_swapped) {
+        let (yes, no) = match (lettering.yes_and_no(), is_swapped) {
             ((yes, no), false) => (yes, no),
             ((yes, no), true) => (no, yes),
         };
@@ -208,14 +214,14 @@ mod tests {
     #[test]
     fn a_direction_goes_on() {
         let (mut nav, now) = (Navigation::default(), Instant::now());
-        let brand = Brand::Generic;
-        let down = nav.update(&held(&[Button::DPadDown]), brand, false, now);
+        let lettering = Lettering::Generic;
+        let down = nav.update(&held(&[Button::DPadDown]), lettering, false, now);
         assert_eq!(down, [Do::Down(key("ArrowDown"), false)]);
         assert_eq!(nav.next(), Some(now + FIRST));
         assert!(nav.wait(1.0, now).is_empty());
         let more = nav.wait(1.0, now + FIRST);
         assert_eq!(more, [Do::Down(key("ArrowDown"), true)]);
-        let up = nav.update(&State::default(), brand, false, now + FIRST);
+        let up = nav.update(&State::default(), lettering, false, now + FIRST);
         assert_eq!(up, [Do::Up(key("ArrowDown"))]);
         assert_eq!(nav.next(), None);
     }
@@ -223,14 +229,14 @@ mod tests {
     #[test]
     fn yes_is_somewhere_else_on_some() {
         let now = Instant::now();
-        let press = |brand, is_swapped| {
+        let press = |lettering, is_swapped| {
             let mut nav = Navigation::default();
-            nav.update(&held(&[Button::South]), brand, is_swapped, now)
+            nav.update(&held(&[Button::South]), lettering, is_swapped, now)
         };
         let (yes, no) = (key("Enter"), key("Escape"));
-        assert_eq!(press(Brand::Xbox, false), [Do::Down(yes, false)]);
-        assert_eq!(press(Brand::Nintendo, false), [Do::Down(no, false)]);
-        assert_eq!(press(Brand::Nintendo, true), [Do::Down(yes, false)]);
+        assert_eq!(press(Lettering::Redmond, false), [Do::Down(yes, false)]);
+        assert_eq!(press(Lettering::Kyoto, false), [Do::Down(no, false)]);
+        assert_eq!(press(Lettering::Kyoto, true), [Do::Down(yes, false)]);
     }
 
     #[test]
@@ -254,7 +260,7 @@ mod tests {
             right: [0.0, -1.0],
             ..State::default()
         };
-        nav.update(&state, Brand::Generic, false, now);
+        nav.update(&state, Lettering::Generic, false, now);
         let all = nav.wait(1.0, now + Duration::from_millis(20));
         assert!(matches!(all[..], [Do::Scroll(x, y)] if x == 0.0 && (y - 32.0).abs() < 0.1));
     }
@@ -264,13 +270,13 @@ mod tests {
         let (mut nav, now) = (Navigation::default(), Instant::now());
         nav.update(
             &held(&[Button::South, Button::DPadUp]),
-            Brand::Xbox,
+            Lettering::Redmond,
             false,
             now,
         );
         assert_eq!(nav.leave(), [Do::Up(key("Enter")), Do::Up(key("ArrowUp"))]);
         nav.begin(&held(&[Button::South]));
-        let all = nav.update(&held(&[Button::South]), Brand::Xbox, false, now);
+        let all = nav.update(&held(&[Button::South]), Lettering::Redmond, false, now);
         assert!(all.is_empty());
     }
 }

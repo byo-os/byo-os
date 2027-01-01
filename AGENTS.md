@@ -1232,7 +1232,7 @@ It suggests and corrects words with `libs/words`. An app that knows what someone
 
 `byo-controllers` is for gamepads and joysticks: real ones, one on the screen (docked, split or on top of the game), and phones with the app Trackpad. A game says what suits it
 with `+game-controls pad for=<view> window=w kind=six-buttons { +game-control jump on=south label=Jump }`, can change labels and icons at any time, and gets `!game-input` with its own names, and
-`!game-layout` with the brand, safe area and shapes. Buttons are called `south`, `east` and so on, as in Bevy, whatever is written on them. In Rust, use `byo_kit::controllers`. What can also be played with
+`!game-layout` with what is written on the buttons, the safe area and shapes. Buttons are called `south`, `east` and so on, as in Bevy, whatever is written on them. In Rust, use `byo_kit::controllers`. What can also be played with
 fingers says `optional`. Without a game, a controller goes through everything like a console does, with a `keyboard` that is `directional`, so whatever can be clicked should be a
 button or have `events=click`. Wayland and X11 apps see an ordinary controller. How it is laid out and drawn is in `libs/pads`. See [`services/controllers/CONTROLLERS.md`](services/controllers/CONTROLLERS.md).
 

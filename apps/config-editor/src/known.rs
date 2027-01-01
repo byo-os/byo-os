@@ -408,7 +408,7 @@ static KEYS: [Known; 458] = [
         tr_later!("How large the on-screen controller is, from 0.6 to 1.6.")),
     key("controllers", "opacity", "1", &[],
         tr_later!("How opaque the on-screen controller is, from 0.2 to 1.")),
-    key("controllers", "labels", "'auto'", &["auto", "generic", "xbox", "playstation", "nintendo"],
+    key("controllers", "labels", "'auto'", &["auto", "generic", "redmond", "kyoto", "tokyo"],
         tr_later!("What is written on the buttons. “auto” is what is on your controller.")),
     key("controllers", "rest", "0.12", &[],
         tr_later!("How far you have to move a stick before it responds, from 0 to 0.5.")),

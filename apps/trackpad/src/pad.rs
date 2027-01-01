@@ -8,7 +8,7 @@ use byo_kit::props::{get, number};
 use byo_pads::draw::{self, Look};
 use byo_pads::hands::Hands;
 use byo_pads::layout::{Layout, Place, Space, lay_out};
-use byo_pads::names::Brand;
+use byo_pads::names::Lettering;
 use byo_pads::state::State;
 use byo_pads::wants::{Kind, Wants};
 
@@ -110,7 +110,7 @@ impl Pad {
 
     pub fn draw(&mut self, page: &mut Page) {
         let look = Look {
-            brand: Brand::Generic,
+            lettering: Lettering::Generic,
             is_over: false,
         };
         let parts = draw::controls(&self.layout, &self.wants, &self.hands, &look);

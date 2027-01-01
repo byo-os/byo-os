@@ -5,7 +5,7 @@ use byo_kit::page::{Page, Part};
 
 use crate::hands::Hands;
 use crate::layout::{Layout, Rect};
-use crate::names::{Brand, Input};
+use crate::names::{Input, Lettering};
 use crate::symbols;
 use crate::wants::{Control, Shape, Wants};
 
@@ -17,7 +17,7 @@ const EVENTS: &str = "pointerdown verbose, pointermove verbose, pointerup verbos
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Look {
-    pub brand: Brand,
+    pub lettering: Lettering,
     /// It is on top of a game, which one should still see.
     pub is_over: bool,
 }
@@ -60,7 +60,7 @@ pub fn panes(layout: &Layout) -> Vec<Part> {
 /// The text on a button, and how large that may be
 fn label(control: &Control, look: &Look) -> String {
     let written = match control.on.first() {
-        Some(Input::Button(button)) => look.brand.label(*button),
+        Some(Input::Button(button)) => look.lettering.label(*button),
         _ => "",
     };
     control.label.clone().unwrap_or_else(|| written.to_owned())
@@ -156,7 +156,7 @@ fn button(id: &str, control: &Control, at: Rect, is_on: bool, look: &Look, page:
         _ => None,
     };
     let own = control.label.is_none().then_some(of).flatten();
-    let color = own.and_then(|b| look.brand.color(b));
+    let color = own.and_then(|b| look.lettering.color(b));
     // On a light one, these colors can't be read.
     let color = match color {
         Some(color) if look.is_over => format!("{color} skin-controller-label-over"),

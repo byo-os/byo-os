@@ -11,7 +11,7 @@ use byo_kit::page::{Page, Part, Parts, Sheet};
 use byo_kit::props::{get, has, patch};
 use byo_kit::{formats, tr, tr_later, tr_now, trc};
 use byo_pads::changes::Changes;
-use byo_pads::names::{Brand, Button, Input};
+use byo_pads::names::{Button, Input, Lettering};
 
 use crate::parts::{button, card, card_with_note, row, select, slider, switch};
 use crate::settings::Settings;
@@ -57,14 +57,14 @@ fn name_of(pad: &[Prop]) -> &str {
     name.unwrap_or_else(|| tr!("Controller"))
 }
 
-fn brand_of(pad: &[Prop]) -> Brand {
-    get(pad, "brand")
-        .and_then(Brand::parse)
-        .unwrap_or(Brand::Generic)
+fn lettering_of(pad: &[Prop]) -> Lettering {
+    get(pad, "lettering")
+        .and_then(Lettering::parse)
+        .unwrap_or(Lettering::Generic)
 }
 
 /// What people call a button: where it is, and what is written on it
-fn title(button: Button, brand: Brand) -> String {
+fn title(button: Button, lettering: Lettering) -> String {
     let place = match button {
         Button::South => tr!("Bottom button"),
         Button::East => tr!("Right button"),
@@ -80,9 +80,9 @@ fn title(button: Button, brand: Brand) -> String {
         Button::DPadDown => return tr!("D-pad down").to_owned(),
         Button::DPadLeft => return tr!("D-pad left").to_owned(),
         Button::DPadRight => return tr!("D-pad right").to_owned(),
-        _ => return brand.label(button).to_owned(),
+        _ => return lettering.label(button).to_owned(),
     };
-    format!("{place} ({})", brand.label(button))
+    format!("{place} ({})", lettering.label(button))
 }
 
 /// The changes that are for one kind of controller in all apps. Those for an app are in `changes`, too, and stay as they are.
@@ -245,9 +245,10 @@ impl Controllers {
             let options = &choices(&[
                 ("auto", tr!("Same as Controller")),
                 ("generic", tr!("Generic")),
-                ("xbox", "Xbox"),
-                ("playstation", "PlayStation"),
-                ("nintendo", "Nintendo"),
+                // The buttons at the bottom, on the right, on the left and at the top
+                ("redmond", "Redmond (A B X Y)"),
+                ("kyoto", "Kyoto (B A Y X)"),
+                ("tokyo", "Tokyo (✕ ○ □ △)"),
             ]);
             choice("labels", tr!("Button labels"), "", options, settings, page);
         });
@@ -303,7 +304,7 @@ impl Controllers {
 
     fn rows(&self, id: &str, settings: &Settings) -> Vec<Part> {
         let pad = self.all.get(id).map_or(&[][..], Vec::as_slice);
-        let (brand, kind) = (brand_of(pad), get(pad, "kind").unwrap_or_default());
+        let (lettering, kind) = (lettering_of(pad), get(pad, "kind").unwrap_or_default());
         let changes = changes_of(settings, kind);
         let names = get(pad, "buttons").unwrap_or_default().split(' ');
         let buttons: Vec<Button> = names.filter_map(Button::parse).collect();
@@ -341,7 +342,9 @@ impl Controllers {
         let nothing = trc!("button", "Nothing");
         let of_sticks = STICKS.map(|(input, label)| format!("{}={}", input.name(), tr_now!(label)));
         let of_sticks = format!("{}\nnone={}", of_sticks.join("\n"), nothing);
-        let of_buttons = buttons.iter().map(|b| format!("{b}={}", title(*b, brand)));
+        let of_buttons = buttons
+            .iter()
+            .map(|b| format!("{b}={}", title(*b, lettering)));
         let of_buttons: Vec<String> = of_buttons.collect();
         let of_buttons = format!("{}\nnone={}", of_buttons.join("\n"), nothing);
         let sticks = Part::new("view", "pad-sticks", |id, page| {
@@ -365,7 +368,7 @@ impl Controllers {
                 card("pad-buttons-card", tr!("Buttons"), page, |page| {
                     for button in &buttons {
                         let input = Input::Button(*button);
-                        line(input, &title(*button, brand), &of_buttons, page);
+                        line(input, &title(*button, lettering), &of_buttons, page);
                     }
                 });
             });

@@ -5,7 +5,7 @@ Play games with a controller, your phone or the one on the screen, and use them 
 
 ## Connect a controller
 
-Connect it with a cable, or in [Bluetooth](byo-settings:bluetooth) settings. Controllers for Xbox, PlayStation and Nintendo consoles and most others work right away.
+Connect it with a cable, or in [Bluetooth](byo-settings:bluetooth) settings. Those of the usual consoles and most others work right away.
 
 With several controllers, each one is a player. To see who is which, open [Controllers](byo-settings:controllers) in Settings.
 
@@ -35,7 +35,7 @@ Open [Trackpad](help:trackpad) on your phone, and press the game controller butt
 | Start | Open the menu of the window |
 | The button with the logo | Show all windows, or go to the Home Screen |
 
-On controllers from Nintendo, the right button selects, and the bottom button goes back. To swap them, turn on “Swap confirm and back” in Settings. To only use controllers in games, turn off
+On controllers with A on the right, that button selects, and the bottom button goes back. To swap them, turn on “Swap confirm and back” in Settings. To only use controllers in games, turn off
 “Navigate with controllers”.
 
 ## Change what buttons do

@@ -5,7 +5,7 @@ use std::path::Path;
 use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
-use byo_pads::names::{Brand, Button};
+use byo_pads::names::{Button, Lettering};
 use byo_pads::state::State;
 use gilrs::ff::{BaseEffect, BaseEffectType, Effect, EffectBuilder, Replay, Ticks};
 use gilrs::{Axis, EventType, GamepadId, Gilrs};
@@ -96,7 +96,7 @@ fn info(all: &Gilrs, id: GamepadId) -> Info {
     Info {
         key: id.to_string(),
         name: pad.name().to_owned(),
-        brand: Brand::of(vendor, pad.name()),
+        lettering: Lettering::of(vendor, pad.name()),
         buttons: buttons.map(|(_, ours)| *ours).collect(),
         sticks: sticks.filter(|a| pad.axis_code(**a).is_some()).count(),
         can_rumble: pad.is_ff_supported(),

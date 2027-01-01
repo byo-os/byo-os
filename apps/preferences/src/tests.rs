@@ -2065,7 +2065,7 @@ fn a_page_before_anyone_has_said_something() {
 fn what_is_on_a_controller() {
     let mut t = Test::with_settings();
     t.send(
-        "+game-controller controllers:controller-1 name=Pad brand=playstation kind=054c-0ce6 player=2
+        "+game-controller controllers:controller-1 name=Pad lettering=tokyo kind=054c-0ce6 player=2
              buttons=\"south east start\" sticks=2",
     );
     let out = t.send("!activate 0 to-controllers");

@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use byo_pads::names::{Brand, Button};
+use byo_pads::names::{Button, Lettering};
 use byo_pads::state::State;
 
 #[cfg(target_os = "linux")]
@@ -21,7 +21,7 @@ pub struct Info {
     /// The same for as long as it is connected
     pub key: String,
     pub name: String,
-    pub brand: Brand,
+    pub lettering: Lettering,
     pub buttons: Vec<Button>,
     pub sticks: usize,
     pub can_rumble: bool,

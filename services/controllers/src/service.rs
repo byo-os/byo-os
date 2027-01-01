@@ -14,7 +14,7 @@ use byo_kit::plain;
 use byo_kit::props::{get, number};
 use byo_pads::draw::{self, Look};
 use byo_pads::layout::{Edges, Place};
-use byo_pads::names::{Brand, Button};
+use byo_pads::names::{Button, Lettering};
 use byo_pads::state::{State, length};
 use byo_pads::wants::{Kind, Wants};
 use tracing::{info, warn};
@@ -109,8 +109,8 @@ pub struct Service {
     game: Option<Game>,
     players: Vec<Player>,
     told: Told,
-    /// The brand of the controller that was used last
-    brand: Option<Brand>,
+    /// The lettering of the controller that was used last
+    lettering: Option<Lettering>,
     /// What others were told that the game wants
     wants: Option<String>,
     seq: u64,
@@ -149,7 +149,7 @@ impl Service {
             game: None,
             players: Vec::new(),
             told: Told::default(),
-            brand: None,
+            lettering: None,
             wants: None,
             seq: 0,
             layouts: 0,
@@ -237,9 +237,9 @@ impl Service {
                     return;
                 };
                 pad.state = *state;
-                let brand = pad.info.brand;
+                let lettering = pad.info.lettering;
                 if !state.is_at_rest() {
-                    self.brand = Some(brand);
+                    self.lettering = Some(lettering);
                 }
             }
             News::Moved(key, gyro, accelerometer) => {
@@ -291,7 +291,7 @@ impl Service {
             let buttons: Vec<&str> = info.buttons.iter().map(|b| b.name()).collect();
             let mut props = vec![
                 val("name", plain::line(&info.name, 80)),
-                val("brand", info.brand.name()),
+                val("lettering", info.lettering.name()),
                 val("kind", &*info.kind),
                 val("player", (pad.number + 1).to_string()),
                 val("buttons", buttons.join(" ")),
@@ -344,9 +344,9 @@ impl Service {
             let info = Info {
                 key: key.clone(),
                 name: get(props, "name").unwrap_or_default().to_owned(),
-                brand: get(props, "brand")
-                    .and_then(Brand::parse)
-                    .unwrap_or(Brand::Generic),
+                lettering: get(props, "lettering")
+                    .and_then(Lettering::parse)
+                    .unwrap_or(Lettering::Generic),
                 buttons: Button::ALL.to_vec(),
                 sticks: 2,
                 can_rumble: false,
@@ -648,9 +648,13 @@ impl Service {
             Target::Desktop => {
                 if self.options.navigates {
                     let state = self.players[0].state;
-                    let brand = self.options.labels.or(self.brand).unwrap_or(Brand::Generic);
+                    let lettering = self
+                        .options
+                        .labels
+                        .or(self.lettering)
+                        .unwrap_or(Lettering::Generic);
                     let swapped = self.options.is_swapped;
-                    let all = self.navigation.update(&state, brand, swapped, self.now);
+                    let all = self.navigation.update(&state, lettering, swapped, self.now);
                     self.act(all);
                 }
                 is_home = false;
@@ -894,14 +898,17 @@ impl Service {
             size: self.options.size,
             opacity: self.options.opacity,
             look: Look {
-                brand: self.shown_brand(),
+                lettering: self.shown_lettering(),
                 is_over: place == Place::Overlay,
             },
         })
     }
 
-    fn shown_brand(&self) -> Brand {
-        self.options.labels.or(self.brand).unwrap_or(Brand::Generic)
+    fn shown_lettering(&self) -> Lettering {
+        self.options
+            .labels
+            .or(self.lettering)
+            .unwrap_or(Lettering::Generic)
     }
 
     /// Ask where the game is, as what covers it is said from there.
@@ -925,8 +932,8 @@ impl Service {
         if self.told.asked.is_some() {
             return;
         }
-        let brand = self.shown_brand();
-        let mut props = games::labels(&game.wants, brand);
+        let lettering = self.shown_lettering();
+        let mut props = games::labels(&game.wants, lettering);
         if let Some(wants) = self.screen.wants() {
             let screen = self.screens.main().map(|s| s.whole());
             let size = screen.map_or((0.0, 0.0), |s| (s.width, s.height));
