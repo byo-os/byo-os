@@ -7,6 +7,7 @@
 set -eu
 
 dir=$(cd "$(dirname "$0")" && pwd)/tuned
+# If this changes, `tuned` in distro/nix/package.nix needs another hash, too.
 commit=5d52fd4725edbbb9a8c8d3db2c1d3d0a37131212
 # Of all files in there. The checkout that one works on has another one.
 known=4413355c0840047fa3ac839e7f83a2ac963b709623ad6cf49543d83c799f3405
