@@ -10,6 +10,7 @@ use std::fmt::Write;
 use byo::Command;
 use byo::Prop;
 use byo::screens::{Place, Screen, Screens, Wanted, settle};
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -53,6 +54,8 @@ pub struct Displays {
     spaces: String,
     /// The object of `byo-windows`, which can show the numbers
     manager: Option<String>,
+    /// What [`SETTING`] was before another resolution, until someone says that they can see it
+    before: Option<Vec<String>>,
 }
 
 struct Drag {
@@ -127,6 +130,11 @@ fn change(all: &mut Vec<Wanted>, key: &str, f: impl FnOnce(&mut Wanted)) {
     });
     f(&mut all[at]);
 }
+
+/// The question whether one sees anything, and when nobody has said so
+const KEEP: &str = "mode-keep";
+const KEEP_TIME: &str = "mode-time";
+const SECONDS: u32 = 15;
 
 /// `1024x768@60` for people
 fn mode_name(mode: &str) -> String {
@@ -581,6 +589,17 @@ impl Displays {
                 }
                 return true;
             }
+            ("press", KEEP) | ("fire", KEEP_TIME) => {
+                let before = self.before.take();
+                if let Some(before) = before.filter(|_| Answer::of(props).button != "keep") {
+                    settings.set_list(SETTING, &before, out);
+                }
+                out.batch(|em| {
+                    em.destroy("timer", KEEP_TIME)?;
+                    em.destroy("alert", KEEP)
+                });
+                return true;
+            }
             // Whoever keeps the settings changes it.
             ("change", id) if id.strip_prefix("opt-") == Some(SPACES) => {
                 value.clone_into(&mut self.spaces);
@@ -644,9 +663,25 @@ impl Displays {
         if let Some(key) = id.strip_prefix("screen-mode-") {
             if kind == "change" && (value == AUTO || byo::screens::is_mode(value)) {
                 let mut all = Wanted::parse_all(settings.get(SETTING));
+                let before = || settings.get(SETTING).lines().map(str::to_owned).collect();
+                self.before.get_or_insert_with(before);
                 let new = (value != AUTO).then(|| value.to_owned());
                 change(&mut all, key, |wanted| wanted.mode = new);
                 store(&all, settings, out);
+                // A monitor may not show what it has promised.
+                let mut page = Page::new(());
+                let text = format!(
+                    "The previous resolution will be restored in {SECONDS} seconds unless you keep the new one."
+                );
+                Alert::new("Keep This Resolution?")
+                    .text(&text)
+                    .button("keep", "Keep")
+                    .button("cancel", "Restore")
+                    .parent("settings")
+                    .put(KEEP, &mut page);
+                let delay = [val("delay", (SECONDS * 1000).to_string())];
+                page.put("timer", KEEP_TIME, &delay);
+                page.send(out);
             }
             return true;
         }
@@ -963,6 +998,25 @@ mod tests {
             format!("{wanted} depth=8")
         );
         assert_eq!(choose("screen-mode-dp-2", "auto"), "dp-2 depth=8");
+        // Nobody says that they see anything.
+        let mut answer = |displays: &mut Displays, kind: &str, id: &str, button: &str| {
+            let button = [val("button", button)];
+            assert!(displays.event(kind, id, &button, &mut settings, &out));
+            settings.get(SETTING).to_owned()
+        };
+        assert_eq!(answer(&mut displays, "fire", KEEP_TIME, ""), "");
+        assert_eq!(answer(&mut displays, "press", KEEP, "cancel"), "", "late");
+        let change = |displays: &mut Displays, settings: &mut Settings| {
+            let value = [val("value", "640x480@59.94")];
+            assert!(displays.event("change", "screen-mode-dp-2", &value, settings, &out));
+        };
+        change(&mut displays, &mut settings);
+        for (button, left) in [("cancel", ""), ("keep", "dp-2 mode=640x480@59.94")] {
+            change(&mut displays, &mut settings);
+            let value = [val("button", button)];
+            assert!(displays.event("press", KEEP, &value, &mut settings, &out));
+            assert_eq!(settings.get(SETTING), left);
+        }
     }
 
     #[test]

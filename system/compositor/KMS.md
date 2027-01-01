@@ -49,7 +49,8 @@ The first of the modes is the best one. An entry in the list `screens` of the do
 byo-settings write display screens "vga-1 mode=800x600 depth=16"
 ```
 
-If a screen can't show that, it stays as it is, and the log says why.
+If a screen can't show that, it stays as it is, and the log says why. A monitor can be wrong about it, too, so Settings asks whether one sees anything, and goes back
+after 15 seconds without an answer.
 
 ### How a picture gets there
 
@@ -127,7 +128,6 @@ Debian or Ubuntu.
 ## Open
 
 - All screens are drawn at the same time, so the slowest one is the clock for all.
-- With page flips, a mode that the monitor doesn't really show stays until someone changes it back.
 - Mice and touchpads have no settings yet. Touchpads scroll like fingers, and a tap is a click.
 - There is one layout for all keyboards, and it can't be changed while it runs. All keyboards and mice belong to the same [seat](INPUT.md#seats).
 - Touchscreens and tablets are always about the main screen.

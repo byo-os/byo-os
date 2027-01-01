@@ -29,7 +29,7 @@ OUT = ROOT / "target/kms-test"
 BIN = pathlib.Path(os.environ.get("BYO_BIN", ROOT / "target/debug"))
 # What a test needs for screens and input. Those that are missing are built into the kernel.
 MODULES = """bochs cirrus virtio-gpu virtio_input vkms radeon vga16fb psmouse hid-generic usbhid
- xhci-pci uhci-hcd hid-multitouch qxl vmwgfx""".split()
+ xhci-pci uhci-hcd hid-multitouch qxl vmwgfx cirrusfb aty128fb radeonfb uvesafb""".split()
 
 
 def kernel():
@@ -117,6 +117,9 @@ def build():
             to.write_bytes(gzip.decompress(path.read_bytes()))
         else:
             shutil.copy(path, to)
+        if name == "vga16fb.ko":
+            # Some kernels compare the kind of card with the wrong numbers, so it never takes one. This is `sub $0x21, %eax`.
+            to.write_bytes(to.read_bytes().replace(b"\x83\xe8\x21\x3c\x01\x0f\x87", b"\x83\xe8\x01\x3c\x01\x0f\x87"))
         names.append(name)
     (image / "modules.all").write_text("\n".join(names))
     for name in ["init.sh", "app.sh", "system.toml"]:
@@ -183,7 +186,7 @@ class Machine:
         shutil.rmtree(image)
         self.log = self.folder / "log"
         self.shell_log = self.folder / "shell"
-        append = f"console=ttyS0 quiet panic=1 mitigations=off byo.args={','.join(args)} {command}"
+        append = f"console=ttyS0 {"" if "loglevel" in command else "quiet"} panic=1 mitigations=off byo.args={','.join(args)} {command}"
         self.qemu = subprocess.Popen(
             ["qemu-system-x86_64", "-m", "1024", "-smp", "2", "-accel", "kvm", "-accel", "tcg,thread=multi",
              "-cpu", "max", "-nodefaults", "-no-reboot", "-display", "none",
@@ -458,6 +461,24 @@ def touch(machine):
     machine.wait_for(r"click .*client-x=6[34]\d.* client-y=(599|600|60[0-9])", 20, at)
 
 
+def colors(depths):
+    """Everything, and then other depths while it runs"""
+
+    def how(machine):
+        machine.wait_for("byo-test:")
+        # Patterns of dots make up for what is missing.
+        machine.until("app", lambda p: shows_app(p, 40), 60)
+        for key, bits in depths:
+            at = machine.length()
+            machine.keys(key)
+            machine.wait_for(rf"screen compositor.* depth={bits} ", 20, at)
+            machine.until(f"{bits}-bits", lambda p: shows_app(p, 40))
+        machine.keys("f9")
+        everything(machine, 40)
+
+    return how
+
+
 def seatd(machine):
     machine.wait_for("seatd started")
     everything(machine)
@@ -481,7 +502,15 @@ def libinput(machine):
 TESTS = {
     # name: device, arguments, modules, how
     "bochs": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything),
-    "cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrus psmouse", everything),
+    # 16 bits for each pixel
+    "cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrus psmouse", colors([("f11", 32)])),
+    # The picture of the firmware, which has no driver of its own
+    "simpledrm": (["-device", "VGA"], ["--kms"], "psmouse", colors([]), "vga=0x317"),
+    # Drivers from before KMS: 256 colors with a palette, and more
+    "fbdev-cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrusfb psmouse", colors([("f6", 16)])),
+    "fbdev-aty128": (["-device", "ati-vga,model=rage128p"], ["--kms"], "aty128fb psmouse", colors([("f6", 16)])),
+    # 16 colors, with each bit in a plane of its own
+    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([]), "vga=0x112"),
     "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
     "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
     "modes": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes),

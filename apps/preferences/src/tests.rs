@@ -796,6 +796,16 @@ fn several_displays() {
     has(&t.send("!press 0 screens-add"), ".add c:b");
     let out = t.send("!change 0 screens-main value=b");
     has(&out, ".set set-display-screens");
+    // Another resolution only stays if someone sees it.
+    t.send("@screen c:b mode=500x400@60 modes='500x400@60 320x200@60'");
+    let out = t.send("!change 0 screen-mode-b value=320x200@60");
+    has(&out, "mode=320x200@60");
+    has(&out, "+alert mode-keep");
+    has(&out, "+timer mode-time delay=15000");
+    let out = t.send("!fire 0 mode-time");
+    has(&out, ".set set-display-screens");
+    has(&out, "-alert mode-keep");
+    has_not(&out, "mode=320x200");
 }
 
 #[test]

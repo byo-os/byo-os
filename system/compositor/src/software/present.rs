@@ -10,6 +10,7 @@ use bevy::window::{PrimaryWindow, RawHandleWrapper, WindowRef};
 use byo_raster::{IRect, Paper, Pixmap, Region, Screen, reduce};
 
 use super::output::{Format, Memory, Output, Outputs};
+use super::store::{palette, store};
 use super::surface::Surface;
 use crate::pointer::Pointer;
 use crate::screens::{Shows, ShowsPart, to_content, turned_size};
@@ -38,6 +39,8 @@ struct Presented {
     news: VecDeque<Region>,
     /// The pointer that was drawn into the last frame
     pointer: Option<(Arc<Pointer>, IVec2)>,
+    /// What the last frame was in. The palette is the one for that.
+    format: Option<Format>,
 }
 
 impl Windows {
@@ -178,6 +181,7 @@ impl Presented {
             parts: Vec::new(),
             news: VecDeque::new(),
             pointer: None,
+            format: None,
         }
     }
 
@@ -283,6 +287,12 @@ impl Presented {
         self.news.push_front(new);
         self.news.truncate(MOST_AGE);
         let format = output.format();
+        if self.format != Some(format) || output.is_lost() {
+            self.format = Some(format);
+            if let Some(colors) = palette(format) {
+                output.set_palette(0, &colors)?;
+            }
+        }
         let (pixels, news, pointer) = (&self.pixels, &self.news, &self.pointer);
         let mut row = Vec::new();
         output.show(pixels.size(), &mut |memory: Memory| {
@@ -302,12 +312,8 @@ impl Presented {
                         pointer.draw_row(&mut row, IVec2::new(part.x0, y), *at);
                     }
                     let start = y as usize * stride;
-                    store(
-                        &row,
-                        part.x0 as usize,
-                        format,
-                        &mut bytes[start..start + stride],
-                    );
+                    let to = &mut bytes[start..start + stride];
+                    store(&row, part.x0 as usize, y as usize, format, to);
                 }
             }
             let mut damage = match is_all || age == 0 {
@@ -317,20 +323,6 @@ impl Presented {
             damage.simplify(MOST_RECTS);
             damage.rects().to_vec()
         })
-    }
-}
-
-/// Write pixels into a row in memory, from column `x` on.
-fn store(pixels: &[u32], x: usize, format: Format, to: &mut [u8]) {
-    match format {
-        Format::Xrgb8888 => {
-            let to = to[x * 4..].as_chunks_mut::<4>().0;
-            for (to, pixel) in to.iter_mut().zip(pixels) {
-                *to = (pixel & 0x00ff_ffff).to_le_bytes();
-            }
-        }
-        // The others come with the color modes.
-        _ => {}
     }
 }
 

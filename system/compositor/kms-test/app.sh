@@ -39,6 +39,7 @@ while read -r line; do
         F7) send "+screen-settings s name=$screen mode=800x600 depth=8" ;;
         F8) send "+screen-settings s name=$screen mode=1x1 depth=3" ;;
         F9) send "+screen-settings s name=$screen" ;;
+        F11) send "+screen-settings s name=$screen depth=32" ;;
         F10) send "+screen-settings s name=$screen orientation=portrait" ;;
         Enter) send '@view area class="flex-1 w-full bg-amber-200 rounded-lg p-4"' ;;
       esac
