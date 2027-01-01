@@ -18,8 +18,8 @@ pub const AGENT: &str = concat!(
 const BETWEEN: Duration = Duration::from_millis(1500);
 /// The same before a small picture
 const BETWEEN_SMALL: Duration = Duration::from_millis(400);
-/// If someone looks at a page with pictures, waiting a few seconds is better than having none.
-const TRIES: usize = 4;
+/// If someone looks at a page with pictures, and for lists, waiting a few seconds is better than having none.
+const TRIES: usize = 8;
 const WAIT: i64 = 15;
 /// How large a picture can be, in bytes, and how long it can take
 const LARGEST: u64 = 40_000_000;
@@ -93,9 +93,7 @@ fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
         }
         let mut reply = get(&question, &Program);
         for _ in 1..TRIES {
-            let wait = reply
-                .as_ref()
-                .filter(|r| question.is_small && r.status == 429);
+            let wait = reply.as_ref().filter(|r| r.status == 429);
             let wait = wait.and_then(|r| r.wait(jiff::Timestamp::now()));
             let Some(wait) = wait.filter(|w| *w <= WAIT) else {
                 break;

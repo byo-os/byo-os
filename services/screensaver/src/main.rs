@@ -272,6 +272,15 @@ impl<P: Power> Service<P> {
         }
     }
 
+    /// It was locked, perhaps because nobody is there. What is waited for already goes on, as it could be due right now.
+    fn wait_sooner(&mut self) {
+        let saver = self.stages().into_iter().find(|(s, _)| *s == Stage::Saver);
+        if let Some((stage, after)) = saver.filter(|_| self.heard >= SETTINGS.len()) {
+            let seq = self.ask("idle", &[val("after", after.as_millis().to_string())]);
+            self.idle.push((seq, stage));
+        }
+    }
+
     fn reached(&mut self, stage: Stage) {
         match stage {
             Stage::Saver if matches!(self.shown, Shown::Nothing) => self.begin(None),
@@ -738,7 +747,10 @@ impl<P: Power> Service<P> {
     fn lock_changed(&mut self) {
         // Someone has to see where to type, unless nobody is there.
         if matches!(self.shown, Shown::Nothing) {
-            return self.wait();
+            return match self.is_locked() {
+                true => self.wait_sooner(),
+                false => self.wait(),
+            };
         }
         match self.is_locked() {
             true => self.tell_view(),

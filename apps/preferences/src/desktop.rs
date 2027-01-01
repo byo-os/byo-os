@@ -155,7 +155,7 @@ fn draw_files(files: &[PathBuf], now: &str, gallery: &Gallery, page: &mut Page) 
     let is_open = gallery.is_open(name);
     let count = if is_open { files.len() } else { FEW };
     card("walls-files", "On This Computer", page, |page| {
-        gallery::grid("walls-files-g", page, |page| {
+        gallery::grid("walls-files-g", gallery::TILE, page, |page| {
             for (i, path) in files.iter().take(count).enumerate() {
                 let is_chosen = !now.is_empty() && expand(now) == *path;
                 let of = Of::File(path.clone());
@@ -306,7 +306,7 @@ fn draw_group(
     let is_open = gallery.is_open(name);
     let count = if is_open { all.len() } else { FEW };
     card(&format!("walls-{name}"), label, page, |page| {
-        gallery::grid(&format!("walls-{name}-g"), page, |page| {
+        gallery::grid(&format!("walls-{name}-g"), gallery::TILE, page, |page| {
             for wall in all.iter().take(count) {
                 let id = format!("wall-pick-{name}-{}", wall.id);
                 let is_chosen = chosen == Some(wall.id);

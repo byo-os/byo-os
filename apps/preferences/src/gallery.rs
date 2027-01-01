@@ -17,13 +17,19 @@ use byo_scenes::walls;
 
 use crate::parts::ring;
 
-/// How large a picture is, and with how many pixels
-const SIZE: &str = "w-full h-[85px] @lg:h-[99px]";
+/// How wide tiles can be. As many are next to each other as there is space for, and they share what is left.
+pub const TILE: &str = "flex-1 min-w-[132px] max-w-[200px]";
+
+/// How large a picture is in its tile, and with how many pixels
+const SIZE: &str = "w-full h-[90px]";
 const PIXELS: (u32, u32) = (316, 198);
 
 /// What one sees of a screen saver is how it is after a while.
 const LATER: usize = 130;
 const STEP: f32 = 0.07;
+
+/// More don't fit next to each other.
+const MOST_IN_ROW: usize = 7;
 
 /// How often new ones are shown while there are more to come
 const EVERY: Duration = Duration::from_millis(300);
@@ -185,7 +191,7 @@ impl Gallery {
         let props = [
             val(
                 "class",
-                "flex flex-col items-center gap-1 w-[136px] @lg:w-[158px] shrink-0",
+                format!("flex flex-col items-center gap-1 mb-3 {TILE}"),
             ),
             val("events", "pointerdown"),
             val("cursor", "pointer"),
@@ -209,10 +215,16 @@ pub fn name(id: &str, label: &str, is_chosen: bool, page: &mut Page) {
 }
 
 /// Where tiles are next to each other, in as many rows as they need
-pub fn grid(id: &str, page: &mut Page, tiles: impl FnOnce(&mut Page)) {
+pub fn grid(id: &str, tile: &str, page: &mut Page, tiles: impl FnOnce(&mut Page)) {
     byo_kit::form::plain_row(id, page, |page| {
-        let class = "w-full flex flex-row flex-wrap gap-x-3 gap-y-3 py-1";
-        page.view(&format!("{id}-grid"), class, tiles);
+        let class = "w-full flex flex-row flex-wrap gap-x-3 gap-y-0 pt-1";
+        page.view(&format!("{id}-grid"), class, |page| {
+            tiles(page);
+            // Without these, the last ones would be wider than those above them.
+            for i in 0..MOST_IN_ROW {
+                page.view(&format!("{id}-rest-{i}"), &format!("{tile} h-0"), |_| ());
+            }
+        });
     });
 }
 

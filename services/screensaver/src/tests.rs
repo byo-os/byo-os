@@ -151,6 +151,9 @@ fn the_lock_screen_shows_it_itself() {
     let mut t = Test::new("saver=starfield");
     let out = t.send("+lock lock:screen-1");
     assert!(out.contains("after=60000"), "{out}");
+    // What was asked before still counts, as both could have the same time.
+    let savers = t.service.idle.iter().filter(|(_, s)| *s == Stage::Saver);
+    assert_eq!(savers.count(), 2);
     t.reach(Stage::Saver);
     let out = t.ready();
     assert!(

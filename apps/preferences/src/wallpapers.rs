@@ -18,6 +18,9 @@ pub const OBSERVED: [&str; 3] = ["wallpapers", "wallpaper", "wallpaper-choice"];
 /// The page where one can look for them
 pub const NAME: &str = "online-wallpapers";
 
+/// How wide the pictures to choose from are
+const TILE: &str = "flex-1 min-w-[196px] max-w-[300px]";
+
 /// The source that is chosen there at first
 const FIRST: &str = "collection";
 
@@ -137,7 +140,7 @@ impl Wallpapers {
         let state = self.of("browse-state");
         card("web-all", "", page, |page| {
             if !all.is_empty() {
-                gallery::grid("web-all-g", page, |page| {
+                gallery::grid("web-all-g", TILE, page, |page| {
                     for (n, id, props) in &all {
                         self.draw_choice(*n, id, props, gallery, page);
                     }
@@ -179,7 +182,7 @@ impl Wallpapers {
         let tile = format!("web-pick-{n}");
         page.view(
             &format!("{tile}-all"),
-            "w-[204px] @lg:w-[246px] flex flex-col gap-1 shrink-0",
+            &format!("{TILE} flex flex-col gap-1 mb-3"),
             |page| {
                 let look = [
                     val("class", "w-full flex flex-col"),
@@ -189,7 +192,7 @@ impl Wallpapers {
                 ];
                 page.put_with("view", &tile, &look, |page| {
                     let file = Of::File(of("path").into());
-                    let size = "w-full h-[128px] @lg:h-[154px]";
+                    let size = "w-full h-[140px]";
                     gallery.picture(&format!("{tile}-screen"), &file, size, is_chosen, page);
                 });
                 let class = "w-full flex flex-row items-center gap-1";

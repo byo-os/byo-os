@@ -141,14 +141,14 @@ fn draw_group(
     }
     let chosen = settings.get("screensaver-saver");
     card(&format!("savers-{name}"), label, page, |page| {
-        gallery::grid(&format!("savers-{name}-g"), page, |page| {
+        gallery::grid(&format!("savers-{name}-g"), gallery::TILE, page, |page| {
             if name == "basic" {
                 // A picture of any would say that it is that one.
                 let id = "saver-pick-basic-random";
-                let class = "flex flex-col items-center gap-1 w-[136px] @lg:w-[158px] shrink-0";
-                page.press(id, class, |page| {
+                let class = format!("flex flex-col items-center gap-1 mb-3 {}", gallery::TILE);
+                page.press(id, &class, |page| {
                     let class = format!(
-                        "w-full h-[85px] @lg:h-[99px] shrink-0 {} bg-control/40 flex items-center \
+                        "w-full h-[90px] shrink-0 {} bg-control/40 flex items-center \
                          justify-center overflow-clip pointer-events-none",
                         crate::parts::ring(chosen == RANDOM)
                     );

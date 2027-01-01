@@ -38,7 +38,7 @@ Unsplash don't want apps that are about wallpapers, and those of Pixabay aren't 
 - One request at a time, and at least 1.5 seconds between two. At most 200 in a minute are allowed. There are about three for a new picture,
   and one if a list is there
 - `maxlag=5`: if it has too much to do, it says so, and we wait
-- After 429 and 503, `Retry-After` counts, and otherwise 10 minutes, and longer each time. Nobody can skip that, also not with “Next Picture”
+- After 429 with a `Retry-After` of up to 15 seconds, we wait that long and try again, eight times at most. Otherwise, after 429 and 503, `Retry-After` counts, and otherwise 10 minutes, and longer each time. Nobody can skip that, also not with “Next Picture”
 - A list has 50 pictures, and is kept for up to 14 days. The next 50 are only asked for once all were shown
 - Files are only asked for with addresses that the server has given to us, with a width of 1920 or 3840, or 500 for small pictures, which it has
   already. Between small ones there are at least 0.4 seconds
