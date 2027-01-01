@@ -9,7 +9,7 @@ It needs the Windows App Runtime 2, which isn't a part of Windows. If it is miss
 |---|---|
 | `start.rs` | Finds the runtime, and starts the application with the styles of WinUI |
 | `host.rs`, `deeds.rs`, `waker.rs` | When the engine is updated, and what is done then |
-| `window.rs`, `holder.rs` | A window, and what is around its content, such as a `MenuBar` |
+| `window.rs`, `holder.rs`, `title.rs` | A window, and what is around its content: a title and a `MenuBar` |
 | `plan.rs`, `order.rs`, `view.rs` | Which elements there are, in which order, and how to get there with few changes |
 | `sheet.rs`, `tiles.rs`, `ink.rs` | What we draw, as tiles of a composition surface between controls |
 | `widgets/`, `signs.rs` | The controls, one file for each kind, and their icons |
@@ -21,18 +21,18 @@ It needs the Windows App Runtime 2, which isn't a part of Windows. If it is miss
 
 - **XAML calls back** in the middle of calls. So what listens only puts something on a list, and a step takes it from there.
 - **Drawing**: controls are elements of XAML. All that we draw between two of them shares one element with tiles, so things are in the right order, and only tiles with something new are drawn again. The color of the window is left out, so one
-  sees Mica there.
+  sees Mica there, as also behind the title bar, of which Windows only draws the buttons.
 - **The focus** is the engine's. XAML gets it on the same control, or else on the content.
 - **Keys**: the engine gets all of them first. What nobody used opens a `select`, or is for Windows.
 - **Input methods**, the emoji panel and dictation of Windows only write into fields of XAML. So each window has a `TextBox` that nobody sees. It is where the caret is, and has the focus while something takes text that isn't a password.
   What is written there goes to the app, which shows it, and then the field is emptied.
-- **Menus** change in place, also while they are open. A mark is always as the app says. What destroys something is red. Icons are symbols of Windows or pictures of ours, but menus in a bar have none, as in other apps. A window with a menu bar has an ordinary title bar, also with
-  `decorations=overlay`, and the window makes space for the bar. In the full screen, there is none. Alt and the first letter of a menu that no other has open it.
+- **Menus** change in place, also while they are open. A mark is always as the app says. What destroys something is red. Icons are symbols of Windows or pictures of ours, but menus in a bar have none, as in other apps. A window with a menu bar has a title bar, also with
+  `decorations=overlay`, and the window makes space for both. In the full screen, there is none. Alt and the first letter of a menu that no other has open it.
 - **Questions** are a `ContentDialog`, with buttons in the order of Windows: the one for Enter first, and Cancel last. If there are more than it has places for, those are below the text. Buttons that destroy something are red. If a question is about no window,
   or the window is too small, it is that of the Win32 host instead. The same goes for colors, but not with `alpha`, which those of Windows don't have.
 - **Files and fonts** are the dialogs of Windows, each in a thread of its own.
 - **Screen readers** know controls, menus and dialogs from WinUI. What we draw is a group with all of its text as the name.
-- New windows are never larger than the free part of their screen.
+- New windows are never larger than the free part of their screen, and don't stick out of it.
 
 ## Bindings
 

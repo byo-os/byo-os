@@ -11,7 +11,7 @@ use crate::host::{Happened, host};
 use crate::widgets::colors::{Colors, recolor};
 use crate::widgets::resource;
 use crate::window::Window;
-use crate::xaml::{OrSay, Xaml, text};
+use crate::xaml::{OrSay, Xaml, brush, text};
 
 /// How someone has closed one
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -91,10 +91,24 @@ impl Panel {
                 return;
             };
             for (name, colors) in &buttons {
-                let color = || {
+                let color = || -> Result<()> {
                     control.ApplyTemplate()?;
                     let parts = control.cast::<IControlProtected>()?;
-                    recolor(&parts.GetTemplateChild(*name)?.cast()?, colors)
+                    let button = parts.GetTemplateChild(*name)?.cast::<UIElement>()?;
+                    recolor(&button, colors)?;
+                    // It has those of its style already. The others only count once the pointer is there.
+                    for (name, color) in colors {
+                        match name.strip_prefix("Accent").unwrap_or(name) {
+                            "ButtonForeground" => {
+                                button.control()?.SetForeground(&brush(*color)?)?
+                            }
+                            "ButtonBackground" => {
+                                button.control()?.SetBackground(&brush(*color)?)?
+                            }
+                            _ => {}
+                        }
+                    }
+                    Ok(())
                 };
                 color().or_say("color a button of a dialog");
             }
