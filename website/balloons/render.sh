@@ -12,7 +12,7 @@ python=${PYTHON:-python3} out=${OUT:-$(mktemp -d)} size=${SIZE:-800} samples=${S
 light=$(realpath "$1")
 mkdir -p "$out"
 for letter in B Y O; do
-  [ -f "$out/$letter.blend" ] || "$python" "$here/balloon.py" inflate $letter "$out/$letter.blend"
+  [ -f "$out/$letter.blend" ] || "$python" "$here/balloon.py" fill $letter "$out/$letter.blend"
   "$python" "$here/balloon.py" render "$out/$letter.blend" "$out" "$light" 0 24 "$size" "$samples"
 done
 pictures=$here/../public/balloons

@@ -1217,8 +1217,8 @@ msgid "Not released yet"
 msgstr "Ainda não lançada"
 
 #: releases
-msgid "0.1 Inflate"
-msgstr "0.1 Inflate"
+msgid "0.1 Liftoff"
+msgstr "0.1 Liftoff"
 
 #: releases
 #: releases/0.1
@@ -1663,8 +1663,8 @@ msgid "BYO/OS 0.1"
 msgstr "BYO/OS 0.1"
 
 #: releases/0.1
-msgid "Inflate"
-msgstr "Inflate"
+msgid "Liftoff"
+msgstr "Liftoff"
 
 #: releases/0.1
 msgid "The desktop of BYO/OS 0.1 with several windows"

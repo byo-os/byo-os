@@ -1216,7 +1216,7 @@ msgid "Not released yet"
 msgstr ""
 
 #: releases
-msgid "0.1 Inflate"
+msgid "0.1 Liftoff"
 msgstr ""
 
 #: releases
@@ -1662,7 +1662,7 @@ msgid "BYO/OS 0.1"
 msgstr ""
 
 #: releases/0.1
-msgid "Inflate"
+msgid "Liftoff"
 msgstr ""
 
 #: releases/0.1

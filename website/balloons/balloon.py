@@ -1,11 +1,11 @@
 """Foil balloons of the letters in our logo, for the website.
 
-Each letter is two flat sheets of foil that are welded at the edge, as real ones are. A cloth simulation blows them up, which
+Each letter is two flat sheets of foil that are welded at the edge, as real ones are. A cloth simulation fills them with air, which
 is where the creases along the seam come from. `render.sh` runs this, and says how.
 
 It needs the modules `bpy` and `shapely`.
 
-  python balloon.py inflate <B|Y|O> <file.blend>
+  python balloon.py fill <B|Y|O> <file.blend>
   python balloon.py render <file.blend> <folder> <environment.hdr> <first> <last> [size] [samples]
 """
 
@@ -148,7 +148,7 @@ def sheets(name):
     return verts, faces, rim
 
 
-def inflate(name, file):
+def with_air(name, file):
     scene = empty()
     verts, faces, rim = sheets(name)
     mesh = bpy.data.meshes.new(name)
@@ -174,7 +174,7 @@ def inflate(name, file):
     s.use_pressure, s.uniform_pressure_force = True, AIR[name]
     if HOLD[name]:
         seam = made.vertex_groups.new(name="Seam")
-        seam.add(sorted({i for f in rim for i in f}), 1, "REPLACE")
+        seam.add(sorted({i for f in rim for i in f}), 0.9, "REPLACE")  # 1 would be nailed down
         s.vertex_group_mass, s.pin_stiffness = "Seam", HOLD[name]
     s.effector_weights.gravity = 0
     cloth.collision_settings.use_collision = False
@@ -373,7 +373,7 @@ def render(file, folder, environment, first, last, size=640, samples=96):
 
 if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else sys.argv[1:]
-    if args[0] == "inflate":
-        inflate(args[1], args[2])
+    if args[0] == "fill":
+        with_air(args[1], args[2])
     else:
         render(*args[1:4], *(int(a) for a in args[4:]))
