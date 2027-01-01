@@ -275,7 +275,7 @@ pub fn name_of(target: &Target, is_choice: bool) -> String {
 }
 
 /// What is on the disk now, so that people recognize it
-fn what_is_there(target: &Target) -> String {
+pub(super) fn what_is_there(target: &Target) -> String {
     let parts = &target.disk.parts;
     let name = |p: &crate::disks::Part| {
         let name = match (p.label.as_str(), p.format.as_str()) {

@@ -762,8 +762,10 @@ impl App {
                 name,
                 system = live::system_name()
             ))
-            .text(tr!(
-                "All files and systems on this disk will be deleted. You can’t undo this action."
+            .text(format!(
+                "{}\n\n{}",
+                draw::what_is_there(&target),
+                tr!("You can’t undo this action.")
             ))
             .danger("install", tr!("Erase and Install")),
             Place::Free(_) => Alert::new(&tr!(
