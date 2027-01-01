@@ -47,7 +47,10 @@ struct FontFallback {
 #[derive(Debug, Clone, Deserialize)]
 struct HanFont {
     lang: String,
-    family: String,
+    /// What it is called here, and by others who have the same one. All that are there count, in this order.
+    families: Vec<String>,
+    /// The same for text in a font with serifs
+    serif: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -323,15 +326,34 @@ impl FontStore {
         (is_heading || (new - size).abs() <= size * 0.15).then_some(new)
     }
 
+    /// The language that a text is in, as far as that says what its characters look like: what its `lang` says, or what its
+    /// characters are only used in, or else what the user has chosen, or what the system has.
+    pub fn language_of(&self, text: &str, lang: Option<&str>) -> Option<String> {
+        if let Some(lang) = lang.filter(|l| !l.is_empty()) {
+            return Some(tag(lang));
+        }
+        let guessed = guess_lang(text).map(str::to_owned);
+        let chosen = || crate::style::theme::current().language.as_deref().map(tag);
+        let system = || Some(tag(&self.lang)).filter(|l| l.len() > 1);
+        guessed.or_else(chosen).or_else(system)
+    }
+
     /// Where characters of a text come from that its font doesn't have.
-    fn fallback(&self, text: &str, lang: Option<&str>) -> Vec<FontSource> {
-        let lang = lang.and_then(han_lang).or_else(|| guess_lang(text));
-        let chosen = || han_lang(crate::style::theme::current().language.as_deref()?);
-        let lang = lang.or_else(chosen).or_else(|| han_lang(&self.lang));
-        let lang = lang.unwrap_or_default();
-        let (first, rest): (Vec<_>, Vec<_>) =
-            self.fallback.han.iter().partition(|h| h.lang == lang);
-        let han = first.into_iter().chain(rest).map(|h| &h.family);
+    fn fallback(&self, language: Option<&str>, has_serifs: bool) -> Vec<FontSource> {
+        let lang = language.and_then(han_lang).unwrap_or_default();
+        // Hong Kong has its own forms of some characters. Without them, those of Taiwan are the closest.
+        let order = |h: &&HanFont| match &*h.lang {
+            of if of == lang => 0,
+            "zh-Hant" if lang == "zh-Hant-HK" => 1,
+            "zh-Hant-HK" if lang != "zh-Hant" => 3,
+            _ => 2,
+        };
+        let mut all: Vec<_> = self.fallback.han.iter().collect();
+        all.sort_by_key(order);
+        let han = all.into_iter().flat_map(|h| {
+            let serif = h.serif.iter().filter(move |_| has_serifs);
+            serif.chain(&h.families)
+        });
         let families = self.fallback.families.iter().chain(han);
         families.map(FontSource::family).collect()
     }
@@ -363,7 +385,9 @@ impl FontStore {
         }
         // All fonts have these.
         if !text.is_ascii() {
-            sources.extend(self.fallback(text, lang));
+            let language = self.language_of(text, lang);
+            let has_serifs = families.first().is_some_and(|f| has_serifs(f));
+            sources.extend(self.fallback(language.as_deref(), has_serifs));
         }
         FontSource::List(sources)
     }
@@ -380,7 +404,8 @@ impl FontStore {
             let font = self.resolve_font(&family, &FontQuery::default(), asset_server);
             sources.extend(font.map(FontSource::from));
         }
-        sources.extend(self.fallback("", None));
+        let language = self.language_of("", None);
+        sources.extend(self.fallback(language.as_deref(), false));
         FontSource::List(sources)
     }
 
@@ -601,6 +626,31 @@ pub fn parse_variations(css: &str, usual: (FontVariationTag, f32)) -> FontVariat
         .build()
 }
 
+/// `pt-BR` for `pt_BR.UTF-8`
+fn tag(locale: &str) -> String {
+    let plain = locale.split(['.', '@']).next().unwrap_or_default();
+    plain.replace('_', "-")
+}
+
+/// Whether the strokes of a family have small ends, so that characters of other scripts should have them, too
+fn has_serifs(family: &str) -> bool {
+    let family = family.to_lowercase();
+    let names = [
+        "serif",
+        "times",
+        "georgia",
+        "garamond",
+        "palatino",
+        "baskerville",
+        "didot",
+        "mincho",
+        "ming",
+        "song",
+        "batang",
+    ];
+    !family.contains("sans") && names.iter().any(|n| family.contains(n))
+}
+
 /// Which of the languages in `fallback.han` a BCP 47 tag or a POSIX locale means.
 fn han_lang(tag: &str) -> Option<&'static str> {
     let tag = tag.split(['.', '@']).next()?.to_lowercase();
@@ -608,10 +658,19 @@ fn han_lang(tag: &str) -> Option<&'static str> {
     match parts.next()? {
         "ja" => Some("ja"),
         "ko" => Some("ko"),
-        "yue" => Some("zh-Hant"),
+        "yue" => Some("zh-Hant-HK"),
         "zh" => {
-            let traditional = parts.any(|p| matches!(p, "hant" | "tw" | "hk" | "mo"));
-            Some(if traditional { "zh-Hant" } else { "zh-Hans" })
+            let parts: Vec<_> = parts.collect();
+            let has = |names: &[&str]| parts.iter().any(|p| names.contains(p));
+            Some(if has(&["hans"]) {
+                "zh-Hans"
+            } else if has(&["hk", "mo"]) {
+                "zh-Hant-HK"
+            } else if has(&["hant", "tw"]) {
+                "zh-Hant"
+            } else {
+                "zh-Hans"
+            })
         }
         _ => None,
     }
@@ -779,7 +838,13 @@ pub fn setup_font_store(
         .unwrap_or_default();
 
     add_ours(&mut font_cx.collection);
-    let han = store.fallback.han.iter().map(|h| &h.family);
+    // One of the same kind is enough, and Hong Kong can do with those of Taiwan.
+    let mut is_there = |f: &String| font_cx.collection.family_id(f).is_some();
+    let han = store.fallback.han.iter().filter(|h| h.lang != "zh-Hant-HK");
+    let han: Vec<_> = han
+        .filter(|h| !h.families.iter().any(&mut is_there))
+        .filter_map(|h| h.families.first())
+        .collect();
     let missing: Vec<_> = store
         .fallback
         .families
@@ -1179,9 +1244,8 @@ mod tests {
     fn languages_choose_between_han_fonts() {
         let mut store = test_store();
         let first = |store: &FontStore, text, lang| {
-            let all = store.fallback(text, lang);
-            assert_eq!(all.len(), 30);
-            all[26].clone()
+            let language = store.language_of(text, lang);
+            store.fallback(language.as_deref(), false)[26].clone()
         };
         assert_eq!(
             first(&store, "漢字", None),
@@ -1213,6 +1277,14 @@ mod tests {
             first(&store, "です", Some("zh")),
             FontSource::family("Noto Sans SC")
         );
+        assert_eq!(
+            first(&store, "漢字", Some("zh-Hant-HK")),
+            FontSource::family("Noto Sans HK")
+        );
+        // Text with serifs has them in all scripts, if there is such a font.
+        let all = store.fallback(Some("ja"), has_serifs("source serif 4"));
+        assert_eq!(all[26], FontSource::family("Noto Serif JP"));
+        assert!(all.contains(&FontSource::family("Noto Sans JP")) && !has_serifs("Noto Sans"));
         // The one that someone has chosen counts more than that of the system.
         let mut theme = crate::style::theme::current();
         theme.language = Some("zh-TW".into());

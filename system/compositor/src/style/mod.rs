@@ -1075,6 +1075,7 @@ fn text_style(
             FontStyleRequest::Italic => bevy::text::FontStyle::Italic,
             FontStyleRequest::Oblique(angle) => bevy::text::FontStyle::Oblique(Some(angle)),
         },
+        language: font_store.language_of(content, lang),
         ..default()
     };
     let color = resolved.color.as_ref();

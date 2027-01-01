@@ -55,7 +55,22 @@
                          builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
                          builder.push(
                              StyleProperty::Brush(TextBrush::new(
-@@ -282,6 +294,25 @@
+@@ -264,8 +276,13 @@
+                         );
+                         builder.push(
+                             StyleProperty::FontVariations((&text_font.font_variations).into()),
+-                            range,
++                            range.clone(),
+                         );
++                        // BYO/OS: see `TextFont::language`
++                        let language = text_font.language.as_deref();
++                        if let Some(Ok(language)) = language.map(parley::style::Language::parse) {
++                            builder.push(StyleProperty::Locale(Some(language)), range);
++                        }
+                     }
+                     TextElement::Box(inline_box) => {
+                         let size = inline_box.size * scale_factor;
+@@ -282,6 +299,25 @@
  
              builder.build_into(layout, text);
              layout_with_bounds(layout, bounds, justify);
@@ -81,7 +96,7 @@
              Ok(())
          };
  
-@@ -354,11 +385,17 @@
+@@ -354,11 +390,17 @@
          computed.needs_rerender = false;
          layout_info.clear();
  
@@ -101,7 +116,7 @@
              for item in line.items() {
                  match item {
                      PositionedLayoutItem::GlyphRun(glyph_run) => {
-@@ -368,6 +405,18 @@
+@@ -368,6 +410,18 @@
                          let font = run.font();
                          let font_size = run.font_size();
                          let coords = run.normalized_coords();
@@ -120,7 +135,7 @@
                          let variations_hash = FixedHasher.hash_one(coords);
                          let font_atlas_key = FontAtlasKey {
                              id: font.data.id() as u32,
-@@ -386,6 +435,17 @@
+@@ -386,6 +440,17 @@
  
                          let mut maybe_scaler = None;
  
@@ -138,7 +153,7 @@
                          for glyph in glyph_run.positioned_glyphs() {
                              let Ok(glyph_id) = u16::try_from(glyph.id) else {
                                  continue;
-@@ -413,17 +473,22 @@
+@@ -413,17 +478,22 @@
                                                  .build(),
                                          );
                                      }
@@ -164,7 +179,7 @@
                              let size = atlas_info.rect.size();
  
                              layout_info.glyphs.push(PositionedGlyph {
-@@ -437,6 +502,8 @@
+@@ -437,6 +507,8 @@
                                  atlas_info,
                                  section_index,
                                  line_index: line_index as u32,
@@ -173,7 +188,7 @@
                              });
                          }
  
-@@ -448,10 +515,10 @@
+@@ -448,10 +520,10 @@
                                  glyph_run.offset() + glyph_run.advance(),
                                  line.metrics().block_max_coord,
                              ),
@@ -186,7 +201,7 @@
                              underline_thickness: run.metrics().underline_size,
                          });
                      }
-@@ -476,6 +543,30 @@
+@@ -476,6 +548,30 @@
      }
  }
  
@@ -217,7 +232,7 @@
  /// Render information for a corresponding text block.
  ///
  /// Contains scaled glyphs and their size. Generated via [`TextPipeline::update_text_layout_info`] when an entity has
-@@ -487,6 +578,9 @@
+@@ -487,6 +583,9 @@
      pub scale_factor: f32,
      /// Scaled and positioned glyphs in screenspace
      pub glyphs: Vec<PositionedGlyph>,
@@ -227,7 +242,7 @@
      /// Geometry of each text run used to render text decorations like background colors, strikethrough, and underline.
      /// A run in `bevy_text` is a contiguous sequence of glyphs on a line that share the same text attributes like font,
      /// font size, and line height. A text entity that extends over multiple lines will have multiple corresponding runs.
-@@ -511,6 +605,7 @@
+@@ -511,6 +610,7 @@
      pub fn clear(&mut self) {
          self.scale_factor = 1.;
          self.glyphs.clear();
@@ -235,7 +250,7 @@
          self.inline_boxes.clear();
          self.run_geometry.clear();
          self.size = Vec2::ZERO;
-@@ -525,6 +620,7 @@
+@@ -525,6 +625,7 @@
          Self {
              scale_factor: 1.,
              glyphs: Default::default(),
@@ -319,3 +334,21 @@
              uses_viewport_sizes: false,
          }
      }
+@@ -702,6 +762,9 @@
+     pub font_features: FontFeatures,
+     /// OpenType variations for variable fonts that support them.
+     pub font_variations: FontVariations,
++    /// BYO/OS: The language that it is in, such as `ja` or `pt-BR`. Some fonts have other forms of characters for it, and
++    /// the fonts of the system are chosen by it.
++    pub language: Option<String>,
+ }
+ 
+ impl TextFont {
+@@ -762,6 +825,7 @@
+             font_size: FontSize::Rem(1.),
+             style: FontStyle::Normal,
+             weight: FontWeight::NORMAL,
++            language: None,
+             width: FontWidth::NORMAL,
+             font_features: FontFeatures::default(),
+             font_variations: FontVariations::default(),
