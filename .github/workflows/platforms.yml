@@ -1,4 +1,4 @@
-# Our apps on their own on each platform: builds one, starts it, and keeps a picture of it. See platforms/PLATFORMS.md.
+# Our apps on their own on each platform: builds some, starts them, and keeps pictures of them. See platforms/PLATFORMS.md.
 name: Platforms
 
 on:
@@ -14,9 +14,8 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
-  APP: calculator
-  BYO_HOST_SHOT: ${{ github.workspace }}/shot.png
-  BYO_HOST_SHOT_EXIT: 1
+  # One with nothing but buttons, and one with a toolbar, a sidebar, menus and fields
+  APPS: calculator reminders
 
 jobs:
   linux:
@@ -39,12 +38,18 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.platform }}
-      - run: cargo run -p byo-native -- build ${{ matrix.platform }} $APP
-      - run: timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$APP/$APP
+      - run: cargo run -p byo-native -- build ${{ matrix.platform }} $APPS
+      - name: Start them
+        run: |
+          mkdir shots
+          for app in $APPS; do
+            BYO_HOST_SHOT=$PWD/shots/$app.png BYO_HOST_SHOT_EXIT=1 \
+              timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$app/$app
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }}
-          path: shot.png
+          path: shots
           if-no-files-found: error
 
   macos:
@@ -55,19 +60,24 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build macos $APP
-      - run: ls -R target/native/macos/$APP | head -40
-      - name: Start it
+      - run: cargo run -p byo-native -- build macos $APPS
+      - name: Start them
         run: |
-          app=$(find target/native/macos/$APP -name '*.app' -maxdepth 1 | head -1)
-          program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
-          "$program" & pid=$!
-          for i in $(seq 60); do [ -s shot.png ] && break; kill -0 $pid || break; sleep 1; done
-          [ -s shot.png ]
+          mkdir shots
+          for name in $APPS; do
+            app=$(find target/native/macos/$name -name '*.app' -maxdepth 1 | head -1)
+            program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
+            BYO_HOST_SHOT=$PWD/shots/$name.png "$program" & pid=$!
+            for i in $(seq 60); do [ -s shots/$name.png ] && break; kill -0 $pid || break; sleep 1; done
+            # The whole screen also has the menu bar.
+            sleep 2; screencapture -x shots/$name-screen.png || true
+            kill $pid || true; wait $pid || true
+            [ -s shots/$name.png ]
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: shot.png
+          path: shots
 
   ios:
     runs-on: macos-15
@@ -77,7 +87,25 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add aarch64-apple-ios-sim
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build ios $APP
+      - run: cargo run -p byo-native -- build ios $APPS
+      - name: Start them
+        run: |
+          mkdir shots
+          phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone" -b
+          for name in $APPS; do
+            app=$(find target/native/ios/$name -name '*.app' -maxdepth 2 | head -1)
+            xcrun simctl install "$phone" "$app"
+            id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+            xcrun simctl launch --stderr=$PWD/shots/$name.log "$phone" "$id"
+            sleep 20
+            xcrun simctl io "$phone" screenshot shots/$name.png
+            xcrun simctl terminate "$phone" "$id" || echo "$name has ended by itself"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: shots
 
   windows:
     runs-on: windows-latest
@@ -90,16 +118,24 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build win32 $APP
-      - name: Start it
+      - run: cargo run -p byo-native -- build win32 $APPS
+      - name: Start them
         run: |
-          (cd target/native/win32/$APP && cmd //c $APP.cmd)
-          for i in $(seq 60); do [ -s shot.png ] && break; sleep 1; done
-          [ -s shot.png ]
+          mkdir shots
+          for name in $APPS; do
+            export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
+            (cd target/native/win32/$name && cmd //c $name.cmd)
+            for i in $(seq 60); do [ -s shots/$name.png ] && break; sleep 1; done
+            # The whole screen also has the frame of the window.
+            sleep 2
+            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$name-screen.png')" || true
+            taskkill //F //IM byo-orchestrator.exe || true
+            [ -s shots/$name.png ]
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: shot.png
+          path: shots
           if-no-files-found: error
 
   web:
@@ -113,7 +149,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lld
       - run: cargo install cargo-wasix --locked && cargo wasix download-toolchain
       - run: npm ci --prefix platforms/web && npm run check --prefix platforms/web
-      - run: cargo run -p byo-native -- build web $APP notes
+      - run: cargo run -p byo-native -- build web calculator notes
       - name: Test it
         run: |
           npm install --no-save --prefix platforms/web playwright
