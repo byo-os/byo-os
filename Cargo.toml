@@ -90,6 +90,7 @@ members = [
     "services/devices/server",
     "libs/pointers",
     "libs/rfb",
+    "libs/strings",
     "libs/remote-frames",
     "libs/remote-objects",
     "system/compositor",

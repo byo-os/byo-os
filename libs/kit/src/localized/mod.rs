@@ -1,0 +1,476 @@
+//! What apps say, in the language of whoever reads it.
+//!
+//! ```ignore
+//! use byo_kit::{tr, trc, trn};
+//! tr!("Save");
+//! tr!("Delete “{name}”?", name);                  // or name = file.name()
+//! trn!("{count} note", "{count} notes", number);   // the right form for the number
+//! trc!("verb", "Open");                            // if the same word can mean several things
+//! ```
+//!
+//! These are `String`s. The translations are in `assets/locale/<language>/<crate>.po`, which `byo-strings` keeps up to date with
+//! the source. Words in `common.po` don't have to be in others. See `LOCALIZATION.md`.
+//!
+//! A table with words as constants has [`tr_later!`](crate::tr_later) around each, which does nothing but to have them found, and
+//! [`tr_now!`](crate::tr_now) where they are shown.
+
+mod cldr;
+pub mod dates;
+pub mod message;
+pub mod numbers;
+pub mod plural;
+pub mod po;
+mod pseudo;
+
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::fmt::Display;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, LazyLock, RwLock};
+
+use crate::formats;
+use crate::language::{is_rtl, main_part};
+use message::{Filling, fill};
+use numbers::Numbers;
+use po::Po;
+
+pub use pseudo::{ACCENTS, MIRRORED};
+
+/// The name of the catalog with words that all programs use
+pub const COMMON: &str = "common";
+
+/// The largest file that is read, in bytes
+const LARGEST: u64 = 16 << 20;
+
+/// What there is for one language. The files are only read when something in them is needed.
+struct Language {
+    /// As people want it, such as `pt-BR`
+    code: String,
+    /// The folder with the files, unless it is the language of the source
+    folder: Option<PathBuf>,
+    read: RwLock<HashMap<String, Option<Arc<Po>>>>,
+}
+
+/// The one that is used
+static CURRENT: LazyLock<RwLock<Arc<Language>>> =
+    LazyLock::new(|| RwLock::new(Arc::new(Language::source("en"))));
+
+thread_local! {
+    static HERE: RefCell<Option<Arc<Language>>> = const { RefCell::new(None) };
+}
+
+/// Where our translations are
+pub fn folder() -> PathBuf {
+    let set = std::env::var_os("BYO_ASSETS").map(PathBuf::from);
+    let assets = set.filter(|a| a.is_absolute()).unwrap_or_else(|| {
+        // When it runs from the folder with the sources
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets").into()
+    });
+    assets.join("locale")
+}
+
+/// The languages that there are translations for, such as `pt-BR`, in the order of their codes
+pub fn languages() -> Vec<String> {
+    in_folder(&folder())
+}
+
+fn in_folder(folder: &Path) -> Vec<String> {
+    let all = std::fs::read_dir(folder).into_iter().flatten().flatten();
+    let has_common = |f: &std::fs::DirEntry| f.path().join("common.po").is_file();
+    let names = all
+        .filter(has_common)
+        .filter_map(|f| f.file_name().into_string().ok());
+    let mut all: Vec<String> = names.collect();
+    all.sort();
+    all
+}
+
+/// The best of these for someone who wants `wanted`: the same, one that is less specific, or else another kind of the
+/// same language
+pub fn closest<'a>(wanted: &str, all: impl Iterator<Item = &'a str> + Clone) -> Option<&'a str> {
+    let find = |code: &str| all.clone().find(|l| l.eq_ignore_ascii_case(code));
+    if let Some(found) = find(wanted) {
+        return Some(found);
+    }
+    let main = main_part(wanted);
+    let has = |parts: &[&str]| {
+        let mut all = wanted.split('-').skip(1);
+        all.any(|p| parts.iter().any(|o| o.eq_ignore_ascii_case(p)))
+    };
+    // Kinds of a language that are for several countries
+    let similar = match &*main {
+        "zh" if has(&["Hant"]) || (has(&["TW", "HK", "MO"]) && !has(&["Hans"])) => "zh-Hant",
+        "zh" => "zh-Hans",
+        "es" if wanted.contains('-') && !has(&["ES", "GQ"]) => "es-419",
+        "en" if has(&["AU", "NZ", "IE", "ZA", "IN", "SG", "HK", "MT"]) => "en-GB",
+        "pt" if has(&["AO", "MZ", "CV", "GW", "ST", "TL", "MO", "CH", "LU"]) => "pt-PT",
+        "pt" => "pt-BR",
+        _ => "",
+    };
+    if let Some(found) = find(similar) {
+        return Some(found);
+    }
+    let mut part = wanted;
+    while let Some((start, _)) = part.rsplit_once('-') {
+        if let Some(found) = find(start) {
+            return Some(found);
+        }
+        part = start;
+    }
+    // Someone who reads American English doesn't want British English instead of that.
+    if main == "en" {
+        return None;
+    }
+    all.clone().find(|l| main_part(l) == main)
+}
+
+/// A file with translations, if it is one that can be read
+pub fn read(path: &Path) -> Option<Po> {
+    let size = path.metadata().ok().filter(|m| m.is_file())?.len();
+    if size > LARGEST {
+        tracing::warn!("{} is too large", path.display());
+        return None;
+    }
+    let text = std::fs::read(path).ok()?;
+    Some(Po::read(&String::from_utf8_lossy(&text)))
+}
+
+/// Words that are the same in all programs, such as “Cancel”, for programs that bring their own translations
+pub fn common(language: &str) -> Option<Arc<Po>> {
+    static ALL: LazyLock<RwLock<HashMap<String, Option<Arc<Po>>>>> = LazyLock::new(RwLock::default);
+    if let Some(known) = ALL.read().ok()?.get(language) {
+        return known.clone();
+    }
+    let folder = folder();
+    let all = in_folder(&folder);
+    let found = closest(language, all.iter().map(String::as_str));
+    let po = found.and_then(|l| read(&folder.join(l).join("common.po")));
+    let po = po.map(Arc::new);
+    ALL.write().ok()?.insert(language.to_owned(), po.clone());
+    po
+}
+
+impl Language {
+    fn source(code: &str) -> Self {
+        Self {
+            code: code.to_owned(),
+            folder: None,
+            read: RwLock::default(),
+        }
+    }
+
+    /// The first of these that there is something for
+    fn choose(wanted: &[String], folder: &Path) -> Self {
+        let all = in_folder(folder);
+        for code in wanted {
+            if [ACCENTS, MIRRORED].contains(&&**code) {
+                return Self::source(code);
+            }
+            if let Some(found) = closest(code, all.iter().map(String::as_str)) {
+                return Self {
+                    code: code.clone(),
+                    folder: Some(folder.join(found)),
+                    read: RwLock::default(),
+                };
+            }
+            if main_part(code) == "en" {
+                return Self::source(code);
+            }
+        }
+        Self::source("en")
+    }
+
+    fn po(&self, domain: &str) -> Option<Arc<Po>> {
+        let folder = self.folder.as_ref()?;
+        if let Some(known) = self.read.read().ok()?.get(domain) {
+            return known.clone();
+        }
+        let po = read(&folder.join(format!("{domain}.po"))).map(Arc::new);
+        let mut all = self.read.write().ok()?;
+        all.insert(domain.to_owned(), po.clone());
+        po
+    }
+
+    fn find(
+        &self,
+        domain: &str,
+        context: Option<&str>,
+        id: &str,
+        count: Option<f64>,
+    ) -> Option<String> {
+        let of = |domain| Some(self.po(domain)?.find(context, id, count)?.to_owned());
+        of(domain).or_else(|| of(COMMON))
+    }
+}
+
+fn current() -> Arc<Language> {
+    if let Some(here) = HERE.with_borrow(Clone::clone) {
+        return here;
+    }
+    CURRENT
+        .read()
+        .map_or_else(|e| e.into_inner().clone(), |c| c.clone())
+}
+
+/// The language that things are said in, such as `pt-BR`. It is the one that someone wants, so it can be `pt` if that is
+/// what they have chosen.
+pub fn code() -> String {
+    current().code.clone()
+}
+
+/// Whether the language is written from right to left
+pub fn is_mirrored() -> bool {
+    is_rtl(&current().code)
+}
+
+/// Use the best of these languages from now on. Returns whether it is another one.
+pub fn set(wanted: &[String]) -> bool {
+    let new = Language::choose(wanted, &folder());
+    let Ok(mut current) = CURRENT.write() else {
+        return false;
+    };
+    if current.code == new.code {
+        return false;
+    }
+    *current = Arc::new(new);
+    true
+}
+
+/// Do something in another language, in this thread. That is for tests, which run at the same time.
+pub fn within<T>(language: &str, f: impl FnOnce() -> T) -> T {
+    let new = Language::choose(&[language.to_owned()], &folder());
+    let old = HERE.replace(Some(Arc::new(new)));
+    let result = f();
+    HERE.set(old);
+    result
+}
+
+/// What a message is filled with, by name
+pub type Arguments<'a> = &'a [(&'a str, &'a dyn Display)];
+
+/// The translations of one program, by the name of its crate. [`here!`](crate::here) is the one that one is in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Domain(pub &'static str);
+
+impl Domain {
+    /// A text that was marked with [`tr_later!`](crate::tr_later)
+    pub fn of(self, text: &str) -> String {
+        self.say(None, text, &[])
+    }
+
+    pub fn say(self, context: Option<&str>, text: &str, arguments: Arguments) -> String {
+        self.write(context, text, None, arguments)
+    }
+
+    /// The right form for a number, which is `{count}` in the text
+    pub fn count(
+        self,
+        context: Option<&str>,
+        (one, many): (&str, &str),
+        count: f64,
+        arguments: Arguments,
+    ) -> String {
+        self.write(context, one, Some((many, count)), arguments)
+    }
+
+    fn write(
+        self,
+        context: Option<&str>,
+        text: &str,
+        several: Option<(&str, f64)>,
+        arguments: Arguments,
+    ) -> String {
+        let language = current();
+        let count = several.map(|(_, n)| n);
+        let found = language.find(self.0, context, text, count);
+        let source = match several {
+            Some((many, n)) if n != 1.0 => many,
+            _ => text,
+        };
+        let numbers = numbers_of(&language.code);
+        let mut all: Vec<(&str, String)> = Vec::with_capacity(arguments.len() + 1);
+        all.extend(arguments.iter().map(|(n, v)| (*n, v.to_string())));
+        all.extend(count.map(|n| ("count", n.to_string())));
+        let argument = |name: &str| {
+            let found = all.iter().find(|(n, _)| *n == name);
+            debug_assert!(found.is_some(), "{text}: nothing says what {{{name}}} is");
+            found.map(|(_, v)| &**v)
+        };
+        let fill = |message: &str, code: &str| {
+            fill(
+                message,
+                &Filling {
+                    language: code,
+                    numbers,
+                    arguments: &argument,
+                },
+            )
+        };
+        if let Some(found) = found {
+            if let Some(said) = fill(&found, &language.code) {
+                return said;
+            }
+            let (code, domain) = (&language.code, self.0);
+            tracing::warn!("{domain}: there is a mistake in the translation for {code}: {found}");
+        }
+        if let Some(pretended) = pseudo::pretend(&language.code, source)
+            && let Some(said) = fill(&pretended, &language.code)
+        {
+            return said;
+        }
+        let said = fill(source, "en");
+        debug_assert!(said.is_some(), "there is a mistake in {source}");
+        said.unwrap_or_else(|| source.to_owned())
+    }
+}
+
+/// How numbers are written in a language, unless someone has chosen something else
+fn numbers_of(language: &str) -> Numbers {
+    let heard = formats::heard().filter(|_| HERE.with_borrow(Option::is_none));
+    heard.map_or_else(|| Numbers::of(language), |f| f.numbers)
+}
+
+/// The numbers of the language that things are said in, or as someone has chosen
+pub fn numbers() -> Numbers {
+    numbers_of(&current().code)
+}
+
+/// The catalog of the crate that this is in
+#[macro_export]
+macro_rules! here {
+    () => {
+        $crate::localized::Domain(env!("CARGO_PKG_NAME"))
+    };
+}
+
+/// A text in the language of whoever reads it: `tr!("Delete “{name}”?", name)`. See [`crate::localized`].
+#[macro_export]
+macro_rules! tr {
+    ($text:literal $(, $name:ident $(= $value:expr)?)* $(,)?) => {
+        $crate::here!().say(None, $text, &[$((stringify!($name), &$crate::tr!(@ $name $($value)?))),*])
+    };
+    (@ $name:ident) => { $name };
+    (@ $name:ident $value:expr) => { $value };
+}
+
+/// The same, with a word about what it means, if the same text can mean several things: `trc!("verb", "Open")`
+#[macro_export]
+macro_rules! trc {
+    ($context:literal, $text:literal $(, $name:ident $(= $value:expr)?)* $(,)?) => {
+        $crate::here!().say(Some($context), $text, &[$((stringify!($name), &$crate::tr!(@ $name $($value)?))),*])
+    };
+}
+
+/// The right form for a number: `trn!("{count} note in {folder}", "{count} notes in {folder}", number, folder)`
+#[macro_export]
+macro_rules! trn {
+    ($one:literal, $many:literal, $count:expr $(, $name:ident $(= $value:expr)?)* $(,)?) => {
+        $crate::here!().count(
+            None,
+            ($one, $many),
+            $count as f64,
+            &[$((stringify!($name), &$crate::tr!(@ $name $($value)?))),*],
+        )
+    };
+}
+
+/// A text that is translated later, with [`tr_now!`]. It stays as it is, and can be in a constant.
+#[macro_export]
+macro_rules! tr_later {
+    ($text:literal) => {
+        $text
+    };
+}
+
+/// The same as [`trc!`] for later, such as for the titles of menus: `trc_later!("menu", "Format")`
+#[macro_export]
+macro_rules! trc_later {
+    ($context:literal, $text:literal) => {
+        $text
+    };
+}
+
+/// A text from a constant that was marked with [`tr_later!`]
+#[macro_export]
+macro_rules! tr_now {
+    ($text:expr $(,)?) => {
+        $crate::here!().of($text)
+    };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn close_languages() {
+        let all = [
+            "pt-BR", "pt-PT", "zh-Hans", "zh-Hant", "de", "es", "es-419", "en-GB",
+        ];
+        let of = |wanted| closest(wanted, all.into_iter());
+        assert_eq!(of("pt"), Some("pt-BR"));
+        assert_eq!(of("pt-AO"), Some("pt-PT"));
+        assert_eq!(of("zh-TW"), Some("zh-Hant"));
+        assert_eq!(of("zh-Hant-HK"), Some("zh-Hant"));
+        assert_eq!(of("zh-CN"), Some("zh-Hans"));
+        assert_eq!(of("zh"), Some("zh-Hans"));
+        assert_eq!(of("de-AT"), Some("de"));
+        assert_eq!(of("es-MX"), Some("es-419"));
+        assert_eq!(of("es-ES"), Some("es"));
+        assert_eq!(of("en-AU"), Some("en-GB"));
+        assert_eq!(of("en-US"), None);
+        assert_eq!(of("fr"), None);
+        assert_eq!(closest("pt", ["pt-PT"].into_iter()), Some("pt-PT"));
+        assert_eq!(
+            closest("sr-Latn-RS", ["sr", "sr-Latn"].into_iter()),
+            Some("sr-Latn")
+        );
+    }
+
+    #[test]
+    fn the_source() {
+        let name = "a.txt";
+        assert_eq!(tr!("Delete “{name}”?", name), "Delete “a.txt”?");
+        assert_eq!(tr!("{a} of {b}", a = 1 + 1, b = "x"), "2 of x");
+        let of = |n: usize| trn!("{count} note in {name}", "{count} notes in {name}", n, name);
+        assert_eq!(of(1), "1 note in a.txt");
+        assert_eq!(of(1200), "1,200 notes in a.txt");
+        const WORDS: [&str; 1] = [tr_later!("Later")];
+        assert_eq!(tr_now!(WORDS[0]), "Later");
+        assert_eq!(trc!("verb", "Open"), "Open");
+    }
+
+    /// So that one sees what isn't translated, and what is too narrow
+    #[test]
+    fn languages_that_are_not_there() {
+        within(ACCENTS, || {
+            let text = tr!("Delete {name}", name = "Ana");
+            assert!(
+                text.starts_with('[') && text.contains("Ana") && !text.contains("Delete"),
+                "{text}"
+            );
+            assert!(!is_mirrored());
+        });
+        assert!(within(MIRRORED, is_mirrored));
+        assert_eq!(tr!("Delete"), "Delete");
+    }
+
+    #[test]
+    fn a_folder() {
+        let folder = crate::folders::temporary("byo-locale").unwrap();
+        let path = folder.join("de");
+        std::fs::create_dir(&path).unwrap();
+        let common = "msgid \"Cancel\"\nmsgstr \"Abbrechen\"\n";
+        std::fs::write(path.join("common.po"), common).unwrap();
+        let own = "msgid \"Hi {name}\"\nmsgstr \"Hallo {name}\"\n\nmsgid \"Bad\"\nmsgstr \"{\"\n";
+        std::fs::write(path.join("byo-kit.po"), own).unwrap();
+        let wanted = ["xx".to_owned(), "de-AT".to_owned()];
+        HERE.set(Some(Arc::new(Language::choose(&wanted, &folder))));
+        assert_eq!(tr!("Cancel"), "Abbrechen");
+        assert_eq!(tr!("Hi {name}", name = "Ana"), "Hallo Ana");
+        assert_eq!(tr!("Bad"), "Bad");
+        assert_eq!(tr!("Unknown"), "Unknown");
+        assert_eq!(code(), "de-AT");
+        HERE.set(None);
+    }
+}

@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_419\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/kit/src/dates.rs
+msgid "yesterday at {clock}"
+msgstr ""
+
+#: libs/kit/src/dates.rs
+msgid "today at {clock}"
+msgstr ""
+
+#: libs/kit/src/dates.rs
+msgid "tomorrow at {clock}"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "just now"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute ago"
+msgid_plural "{count} minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour ago"
+msgid_plural "{count} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} day ago"
+msgid_plural "{count} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} month ago"
+msgid_plural "{count} months ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} year ago"
+msgid_plural "{count} years ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#. After the names of people or things: “Ana, Ben and 3 more”
+#: libs/kit/src/formats.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Two of a list with more than two things
+#: libs/kit/src/formats.rs
+msgid "{start}, {next}"
+msgstr ""
+
+#. The end of a list of things
+#: libs/kit/src/formats.rs
+msgid "{start} and {last}"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. How much is done or used: “3.1 of 16.0 GB”
+#: libs/kit/src/formats.rs
+msgid "{done} of {total}"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "a few seconds remaining"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} second remaining"
+msgid_plural "{count} seconds remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} minute remaining"
+msgid_plural "{count} minutes remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} hour remaining"
+msgid_plural "{count} hours remaining"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Both are short, as in “2 h 15 min”.
+#: libs/kit/src/formats.rs
+msgid "{hours} h {minutes} min remaining"
+msgstr ""
+
+#: libs/kit/src/formats.rs
+msgid "{count} day remaining"
+msgid_plural "{count} days remaining"
+msgstr[0] ""
+msgstr[1] ""

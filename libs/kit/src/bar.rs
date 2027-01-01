@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo::tree::ObjectTree;
 
+use crate::localized::Domain;
 use crate::objects::{Object, is, text};
 use crate::out::val;
 
@@ -39,9 +40,10 @@ const TABS: [&str; 5] = [
 const APP: [&str; 3] = ["about", "settings", "quit"];
 
 /// The props of a title in the menu bar of an app. Edit, Window and Help are the standard ones, which the
-/// items of the app are added to.
-pub fn title(label: &str) -> Vec<Prop> {
-    let mut props = vec![val("label", label)];
+/// items of the app are added to. `label` is in English, and was marked with [`trc_later!("menu", …)`](crate::trc_later) by the
+/// program whose texts are in `texts`.
+pub fn title(texts: Domain, label: &str) -> Vec<Prop> {
+    let mut props = vec![val("label", texts.say(Some("menu"), label, &[]))];
     if let "Edit" | "Window" | "Help" = label {
         props.push(val("standard", label.to_lowercase()));
     }

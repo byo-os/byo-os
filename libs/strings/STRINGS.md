@@ -1,0 +1,68 @@
+# Translations of our programs
+
+What programs say is in their source in English, and the translations are in `assets/locale`:
+
+| | |
+|---|---|
+| `templates/<program>.pot` | all texts of a program, or of a library. Made by `byo-strings`, never by hand |
+| `templates/common.pot` | words for all programs, such as “Cancel”, written by hand. They aren't in other templates |
+| `templates/apps.pot` | names of apps and so on, from the `app.toml` files |
+| `<language>/<program>.po` | the translations |
+| `glossary/<language>.toml` | what things are called, and the style. Read it before translating. A language with a glossary is one that we have |
+
+## In the source
+
+```rust
+use byo_kit::{tr, trc, trn};
+
+tr!("Delete “{name}”?", name)                       // a String. Or name = file.name()
+trn!("{count} note in {folder}", "{count} notes in {folder}", notes.len(), folder)
+trc!("state", "Open")                               // if the same English word means something else elsewhere
+// Translators: {app} is the name of an app
+tr!("Quit {app}", app)
+```
+
+- **Whole sentences.** Never put them together from parts, and never put a word into another text: “Delete {kind}” with “file” or “folder” is wrong in
+  most languages. Use one text for each, or `{kind, select, folder {Delete the folder?} other {Delete the file?}}`.
+- **What people or other programs have written is an argument**, never a part of the text. It gets what it needs for text in the other direction.
+- **`trn!` for whatever has a number with it**, never `if n == 1`. Its number is `{count}`, and it has the separators of the language. Others need `{size, number}`.
+- **A constant** can't be translated when the program is built: put `tr_later!("…")` there, and `tr_now!(label)` or `here!().of(label)` where it is shown.
+- **Don't compare with a translation**, and make no IDs of it. Keep names for the program in English and lowercase, apart from what is shown.
+- **Dates, sizes and numbers** are written by `byo_kit::formats`: `time(&t, "%-d %B %Y at %H:%M")`, `short_date`, `bytes`, `number`, `percent`, `money`. Lists are `formats::list`, and never
+  `join(", ")`.
+- **Draw again** if `formats::is_new(&commands)`, which is also so for another language. Call `formats::observe(&out)` once at the start.
+- Words that someone might search for, in lists that aren't shown, stay in English, and the translated label is searched, too.
+- What only developers see stays as it is: logs, and errors that nobody shows. If `byo-strings unmarked` finds such a text, put `// Not translated` at the end of its
+  line or above it.
+
+Tests see English, whatever the language of the computer is. `byo_kit::localized::within("pt-BR", || …)` runs a part of one in another language.
+
+## Seeing what is missing
+
+`byo-settings write region language en-XA` makes up a language: `[Ðéļéţé··]`. What has no accents isn't translated, and what doesn't fit would not fit in German either.
+`ar-XB` is the same from right to left.
+
+## The tool
+
+```
+byo-strings update               find all texts, and bring templates and translations up to date
+byo-strings check [language…]    whether everything is there and without mistakes. CI runs this
+byo-strings stats                how much is translated
+byo-strings unmarked [program…]  what looks like text, but isn't translated
+byo-strings todo <language>      what isn't translated, as lines of JSON
+byo-strings take <language>      the same lines with "t" on stdin, to put them into the files
+```
+
+After changing texts, run `cargo run -p byo-strings update`. A translation for a text that was changed a bit stays, but is marked as fuzzy, so that
+someone looks at it, and isn't used until then. The same text in several programs is only translated once. Translations can also be changed with the app Translations, or any other editor for `.po`
+files.
+
+`todo` has `s` (the text), `p` (its plural), `c` (its context), `note` and `in` (the programs). An answer is the same with `t`, which is a list for those with `p`: one for
+each form of the language, in the order of `plural_forms` in its glossary.
+
+`check` finds missing translations, arguments that were lost or are wrong, mistakes in the braces, another number of forms or lines, missing “…”, and spaces at the ends.
+
+## Another language
+
+Write `glossary/<language>.toml`, with all of `glossary/terms.txt`, run `update`, translate `todo`, and add it to `LANGUAGES` in `libs/kit/src/localized/cldr.py`, which makes `cldr.rs`. The settings
+offer whatever has a `common.po`.

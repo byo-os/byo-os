@@ -3,9 +3,6 @@
 //! It draws each `t` as a `text`, which the orchestrator also puts wherever `$t(…)` refers to it.
 
 mod catalog;
-mod message;
-mod plural;
-mod po;
 
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -19,9 +16,13 @@ use byo_kit::objects::owner;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::get;
 
-use catalog::{Catalog, closest};
-use message::{Filling, fill};
-use po::Po;
+use byo_kit::formats;
+use byo_kit::localized::message::{Filling, fill};
+use byo_kit::localized::numbers::Numbers;
+use byo_kit::localized::po::Po;
+use byo_kit::localized::{self, closest};
+
+use catalog::Catalog;
 
 /// Only this one counts, as anyone can make objects.
 const REGION: &str = "settings:region";
@@ -75,7 +76,7 @@ fn choose(
             let language = closest(wanted, catalog.languages()).map(str::to_owned);
             found.extend(language.and_then(|l| catalog.po(&l)));
         }
-        if !found.is_empty() || (own.is_empty() && catalog::common(wanted).is_some()) {
+        if !found.is_empty() || (own.is_empty() && localized::common(wanted).is_some()) {
             return (wanted.clone(), found, true);
         }
     }
@@ -109,20 +110,23 @@ impl Localization {
 
         let has_plural = get(props, "plural").is_some();
         let amount = count.filter(|_| has_plural);
-        let common = has_common.then(|| catalog::common(&language)).flatten();
+        let common = has_common.then(|| localized::common(&language)).flatten();
         // What was added last is likely to be newer.
-        let mut all = own.iter().rev().map(|po| &**po).chain(common);
+        let mut all = own.iter().rev().map(|po| &**po).chain(common.as_deref());
         let translation = all.find_map(|po| po.find(context, message, amount));
         let source = match get(props, "plural") {
             Some(plural) if count != Some(1.0) => plural,
             _ => message,
         };
+        let heard = formats::heard();
         let fill = |message: &str, language: &str| {
             let arguments = &argument;
+            let numbers = heard.map_or_else(|| Numbers::of(language), |f| f.numbers);
             fill(
                 message,
                 &Filling {
                     language,
+                    numbers,
                     arguments,
                 },
             )
@@ -186,18 +190,17 @@ impl Localization {
     }
 
     pub fn input(&mut self, commands: Vec<Command>) {
+        let mut formats_changed = false;
         for command in commands {
             match command {
                 Command::Upsert { kind, id, props } | Command::Patch { kind, id, props }
                     if kind == "region" && id == REGION =>
                 {
+                    formats_changed = true;
                     let (set, _) = props_to_patch(&props);
                     if let Some(byo::tree::PropValue::Str(languages)) = set.get("language") {
                         let languages = language::wanted(languages);
-                        if languages != self.languages {
-                            self.languages = languages;
-                            self.say_again(None);
-                        }
+                        self.languages = languages;
                     }
                 }
                 Command::Destroy { kind, id } if kind == "t" => {
@@ -230,6 +233,10 @@ impl Localization {
                 }
                 _ => {}
             }
+        }
+        // The language, or how numbers are written
+        if formats_changed {
+            self.say_again(None);
         }
     }
 }

@@ -1,0 +1,1384 @@
+# Apple Support, macOS and iPhone user guides (support.apple.com/tr-tr): Apple menu, personalizing a Mac, passkeys, keyboard shortcuts (support.apple.com/tr-tr/102650)
+# Mozilla style guide: https://mozilla-l10n.github.io/styleguides/tr/
+# Microsoft, GNOME and KDE usage as known to the author of this file, not checked again
+
+language = "tr"
+name = "Türkçe"
+
+[style]
+plural_forms = "nplurals=2; plural=(n != 1);"
+address = "Formal “siz” in sentences (“Seçin”, “Emin misiniz?”), mostly without the pronoun. Buttons and menu commands are short imperatives in the singular: “Kaydet”, “Vazgeç”, “Sil”."
+capitals = "Title Case for menus, menu commands, buttons and window titles, as on macOS (“ve”, “ile”, “veya” and the question particle stay lowercase); sentence case elsewhere. Use Turkish casing: i → İ, ı → I."
+quotes = "“ ”, with ‘ ’ inside"
+punctuation = "… as one character. Curly apostrophe ’ between a proper noun, abbreviation or number and its suffix. Write “ve”, not “&”."
+numbers = "1.234,5; %50 (sign before, no space); 12 MB; 24-hour clock."
+plurals = "A noun after a number stays singular: “1 öge”, “5 öge”. Both forms are usually the same; use -ler/-lar only without a number: “Seçili ögeler”."
+gender = "Turkish has no grammatical gender; “o” covers he, she and they."
+inserted = "Never put a suffix on a placeholder: its vowel and consonant depend on the word (Ali’ye, Ayşe’ye, Ahmet’e; 3’ü, 6’sı). Add a noun that carries the suffix: ““{name}” dosyası açılamadı”, “{app} uygulamasından çık”, “{device} aygıtına gönder”, “{person} adlı kişi”. Or put the value after a colon: “Gönderen: {person}”. After a number, put the suffix on the counted noun: “{count} ögeyi sil”."
+mistakes = "English word order (the verb goes last), plural after numbers, “bir” for every “a”, “sizin” for every “your”, Title Case in sentences, “…mak istediğinizden emin misiniz?” where a short question is enough."
+
+[[term]]
+en = "File"
+to = "Dosya"
+
+[[term]]
+en = "Edit"
+to = "Düzen"
+note = "menu; the verb is “Düzenle”"
+
+[[term]]
+en = "View"
+to = "Görüntü"
+avoid = ["Görünüm"]
+
+[[term]]
+en = "Window"
+to = "Pencere"
+
+[[term]]
+en = "Help"
+to = "Yardım"
+
+[[term]]
+en = "Go"
+to = "Git"
+note = "menu"
+
+[[term]]
+en = "Folder"
+to = "Klasör"
+avoid = ["Dizin"]
+
+[[term]]
+en = "Document"
+to = "Belge"
+
+[[term]]
+en = "Desktop"
+to = "Masaüstü"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "proper noun: suffixes after an apostrophe, “Dock’a”"
+
+[[term]]
+en = "Taskbar"
+to = "Görev çubuğu"
+
+[[term]]
+en = "Menu"
+to = "Menü"
+
+[[term]]
+en = "Menu bar"
+to = "Menü çubuğu"
+
+[[term]]
+en = "Toolbar"
+to = "Araç çubuğu"
+
+[[term]]
+en = "Sidebar"
+to = "Kenar çubuğu"
+
+[[term]]
+en = "Tab"
+to = "Sekme"
+
+[[term]]
+en = "Button"
+to = "Düğme"
+avoid = ["Buton"]
+
+[[term]]
+en = "Checkbox"
+to = "Onay kutusu"
+
+[[term]]
+en = "Slider"
+to = "Sürgü"
+avoid = ["Kaydırıcı"]
+
+[[term]]
+en = "Field"
+to = "Alan"
+
+[[term]]
+en = "Dialog"
+to = "Sorgu kutusu"
+avoid = ["Diyalog"]
+
+[[term]]
+en = "Notification"
+to = "Bildirim"
+
+[[term]]
+en = "Alert"
+to = "Uyarı"
+
+[[term]]
+en = "Shortcut"
+to = "Kısayol"
+note = "in full: “Klavye kısayolu”"
+
+[[term]]
+en = "Setting"
+to = "Ayar"
+
+[[term]]
+en = "Settings"
+to = "Ayarlar"
+
+[[term]]
+en = "Defaults"
+to = "Varsayılanlar"
+avoid = ["Saptanmışlar"]
+note = "“Restore Defaults” is “Varsayılanları Geri Yükle”"
+
+[[term]]
+en = "Preferences"
+to = "Tercihler"
+
+[[term]]
+en = "Appearance"
+to = "Görünüş"
+note = "as on macOS; Windows and GNOME say “Görünüm”"
+
+[[term]]
+en = "Theme"
+to = "Tema"
+
+[[term]]
+en = "Accent color"
+to = "Vurgu rengi"
+
+[[term]]
+en = "Wallpaper"
+to = "Duvar kâğıdı"
+
+[[term]]
+en = "Icon"
+to = "Simge"
+avoid = ["İkon"]
+
+[[term]]
+en = "Font"
+to = "Font"
+note = "as on macOS; “Yazı tipi” on Windows"
+
+[[term]]
+en = "Typeface"
+to = "Yazı tipi"
+
+[[term]]
+en = "Bold"
+to = "Kalın"
+
+[[term]]
+en = "Italic"
+to = "İtalik"
+
+[[term]]
+en = "Underline"
+to = "Altı çizili"
+
+[[term]]
+en = "Clipboard"
+to = "Pano"
+
+[[term]]
+en = "Cut"
+to = "Kes"
+
+[[term]]
+en = "Copy"
+to = "Kopyala"
+
+[[term]]
+en = "Paste"
+to = "Yapıştır"
+
+[[term]]
+en = "Undo"
+to = "Geri Al"
+
+[[term]]
+en = "Redo"
+to = "Yinele"
+
+[[term]]
+en = "Select"
+to = "Seç"
+
+[[term]]
+en = "Select All"
+to = "Tümünü Seç"
+
+[[term]]
+en = "Find"
+to = "Bul"
+
+[[term]]
+en = "Replace"
+to = "Değiştir"
+note = "“Change” is also “Değiştir”"
+
+[[term]]
+en = "Search"
+to = "Ara"
+note = "verb and field; the noun is “Arama”"
+
+[[term]]
+en = "Filter"
+to = "Filtre"
+note = "verb: “Filtrele”"
+
+[[term]]
+en = "Sort"
+to = "Sırala"
+
+[[term]]
+en = "Delete"
+to = "Sil"
+
+[[term]]
+en = "Remove"
+to = "Çıkar"
+note = "“Kaldır” also works"
+
+[[term]]
+en = "Move to Trash"
+to = "Çöp Sepeti’ne Taşı"
+
+[[term]]
+en = "Trash"
+to = "Çöp Sepeti"
+
+[[term]]
+en = "Empty Trash"
+to = "Çöp Sepeti’ni Boşalt"
+
+[[term]]
+en = "Restore"
+to = "Geri Yükle"
+
+[[term]]
+en = "Rename"
+to = "Yeniden Adlandır"
+
+[[term]]
+en = "Duplicate"
+to = "Çoğalt"
+
+[[term]]
+en = "New"
+to = "Yeni"
+
+[[term]]
+en = "Open"
+to = "Aç"
+
+[[term]]
+en = "Open With"
+to = "Birlikte Aç"
+
+[[term]]
+en = "Close"
+to = "Kapat"
+
+[[term]]
+en = "Save"
+to = "Kaydet"
+
+[[term]]
+en = "Save As…"
+to = "Farklı Kaydet…"
+
+[[term]]
+en = "Don't Save"
+to = "Kaydetme"
+
+[[term]]
+en = "Cancel"
+to = "Vazgeç"
+avoid = ["İptal"]
+note = "as on macOS"
+
+[[term]]
+en = "OK"
+to = "Tamam"
+
+[[term]]
+en = "Done"
+to = "Bitti"
+
+[[term]]
+en = "Apply"
+to = "Uygula"
+
+[[term]]
+en = "Add"
+to = "Ekle"
+
+[[term]]
+en = "Create"
+to = "Oluştur"
+
+[[term]]
+en = "Continue"
+to = "Devam Et"
+
+[[term]]
+en = "Skip"
+to = "Atla"
+
+[[term]]
+en = "Back"
+to = "Geri"
+
+[[term]]
+en = "Next"
+to = "Sonraki"
+
+[[term]]
+en = "Previous"
+to = "Önceki"
+
+[[term]]
+en = "Quit"
+to = "Çık"
+note = "“Notlar’dan Çık”"
+
+[[term]]
+en = "Force Quit"
+to = "Çıkmaya Zorla"
+
+[[term]]
+en = "Restart"
+to = "Yeniden Başlat"
+
+[[term]]
+en = "Shut Down"
+to = "Sistemi Kapat"
+
+[[term]]
+en = "Sleep"
+to = "Uyu"
+note = "noun: “Uyku”"
+
+[[term]]
+en = "Lock Screen"
+to = "Ekranı Kilitle"
+note = "noun: “Kilit ekranı”"
+
+[[term]]
+en = "Log In"
+to = "Giriş Yap"
+note = "a session of the computer: “Oturum Aç”"
+
+[[term]]
+en = "Log Out"
+to = "Oturumu Kapat"
+
+[[term]]
+en = "User"
+to = "Kullanıcı"
+
+[[term]]
+en = "Account"
+to = "Hesap"
+
+[[term]]
+en = "Administrator"
+to = "Yönetici"
+
+[[term]]
+en = "Guest"
+to = "Konuk"
+avoid = ["Misafir"]
+
+[[term]]
+en = "Password"
+to = "Parola"
+avoid = ["Şifre"]
+note = "as on macOS and Windows"
+
+[[term]]
+en = "Passkey"
+to = "Geçiş anahtarı"
+
+[[term]]
+en = "Username"
+to = "Kullanıcı adı"
+
+[[term]]
+en = "Email"
+to = "E-posta"
+
+[[term]]
+en = "Email address"
+to = "E-posta adresi"
+
+[[term]]
+en = "Mailbox"
+to = "Posta kutusu"
+
+[[term]]
+en = "Inbox"
+to = "Gelen kutusu"
+
+[[term]]
+en = "Drafts"
+to = "Taslaklar"
+
+[[term]]
+en = "Sent"
+to = "Gönderilenler"
+
+[[term]]
+en = "Junk"
+to = "İstenmeyen"
+avoid = ["Spam"]
+
+[[term]]
+en = "Attachment"
+to = "Ek"
+avoid = ["İlişik"]
+note = "“İlişik” is rare"
+
+[[term]]
+en = "Reply"
+to = "Yanıtla"
+
+[[term]]
+en = "Forward"
+to = "İlet"
+note = "mail; not “İleri”"
+
+[[term]]
+en = "Message"
+to = "İleti"
+note = "as on macOS; in chats “Mesaj” is usual"
+
+[[term]]
+en = "Chat"
+to = "Sohbet"
+
+[[term]]
+en = "Contact"
+to = "Kişi"
+note = "plural of the app: “Kişiler”"
+
+[[term]]
+en = "Group"
+to = "Grup"
+
+[[term]]
+en = "Invite"
+to = "Davet Et"
+
+[[term]]
+en = "Share"
+to = "Paylaş"
+
+[[term]]
+en = "Shared"
+to = "Paylaşılan"
+
+[[term]]
+en = "Link"
+to = "Bağlantı"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Bağla"
+note = "verb: devices; “Connect” is “Bağlan”"
+
+[[term]]
+en = "Device"
+to = "Aygıt"
+note = "as on macOS; “Cihaz” on Windows and Android"
+
+[[term]]
+en = "Computer"
+to = "Bilgisayar"
+
+[[term]]
+en = "Phone"
+to = "Telefon"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+
+[[term]]
+en = "Display"
+to = "Ekran"
+note = "“Monitör” for a separate one"
+
+[[term]]
+en = "Screen"
+to = "Ekran"
+
+[[term]]
+en = "Resolution"
+to = "Çözünürlük"
+
+[[term]]
+en = "Brightness"
+to = "Parlaklık"
+
+[[term]]
+en = "Battery"
+to = "Pil"
+avoid = ["Batarya"]
+
+[[term]]
+en = "Charging"
+to = "Şarj oluyor"
+
+[[term]]
+en = "Power"
+to = "Güç"
+
+[[term]]
+en = "Network"
+to = "Ağ"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+note = "suffix after an apostrophe, by pronunciation"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Bağlan"
+note = "for a device that one connects: “Bağla”"
+
+[[term]]
+en = "Disconnect"
+to = "Bağlantıyı Kes"
+
+[[term]]
+en = "Connected"
+to = "Bağlı"
+
+[[term]]
+en = "Offline"
+to = "Çevrimdışı"
+
+[[term]]
+en = "Airplane mode"
+to = "Uçak modu"
+
+[[term]]
+en = "Hotspot"
+to = "Erişim noktası"
+
+[[term]]
+en = "Router"
+to = "Yönlendirici"
+avoid = ["Router"]
+
+[[term]]
+en = "Server"
+to = "Sunucu"
+
+[[term]]
+en = "Address"
+to = "Adres"
+
+[[term]]
+en = "Port"
+to = "Port"
+note = "macOS sometimes says “Kapı”, which is unusual elsewhere"
+
+[[term]]
+en = "Proxy"
+to = "Vekil sunucu"
+
+[[term]]
+en = "Firewall"
+to = "Güvenlik duvarı"
+
+[[term]]
+en = "Permission"
+to = "İzin"
+
+[[term]]
+en = "Allow"
+to = "İzin Ver"
+
+[[term]]
+en = "Don't Allow"
+to = "İzin Verme"
+
+[[term]]
+en = "Allow Once"
+to = "Bir Kez İzin Ver"
+
+[[term]]
+en = "Block"
+to = "Engelle"
+
+[[term]]
+en = "Privacy"
+to = "Gizlilik"
+
+[[term]]
+en = "Security"
+to = "Güvenlik"
+
+[[term]]
+en = "Encryption"
+to = "Şifreleme"
+
+[[term]]
+en = "Encrypted"
+to = "Şifreli"
+
+[[term]]
+en = "Certificate"
+to = "Sertifika"
+
+[[term]]
+en = "Key"
+to = "Anahtar"
+
+[[term]]
+en = "Fingerprint"
+to = "Parmak izi"
+
+[[term]]
+en = "Update"
+to = "Güncelleme"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Güncelle"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Yükle"
+avoid = ["İndir"]
+note = "as on macOS; installing, not loading"
+
+[[term]]
+en = "Uninstall"
+to = "Yüklemeyi Kaldır"
+
+[[term]]
+en = "Version"
+to = "Sürüm"
+avoid = ["Versiyon"]
+
+[[term]]
+en = "Download"
+to = "İndirme"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "İndir"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Karşıya Yükle"
+
+[[term]]
+en = "Downloads"
+to = "İndirilenler"
+
+[[term]]
+en = "Sync"
+to = "Eşzamanla"
+avoid = ["Senkronize et"]
+note = "noun: “Eşzamanlama”"
+
+[[term]]
+en = "Backup"
+to = "Yedek"
+
+[[term]]
+en = "Back Up"
+to = "Yedekle"
+
+[[term]]
+en = "Disk"
+to = "Disk"
+
+[[term]]
+en = "Drive"
+to = "Sürücü"
+
+[[term]]
+en = "Volume"
+to = "Disk bölümü"
+note = "on a disk; a volume on a disk, not sound"
+
+[[term]]
+en = "Volume"
+to = "Ses yüksekliği"
+note = "of sound; “Ses” where short"
+
+[[term]]
+en = "Partition"
+to = "Bölüntü"
+note = "as on macOS; “Bölüm” elsewhere"
+
+[[term]]
+en = "Format"
+to = "Biçimlendir"
+
+[[term]]
+en = "Erase"
+to = "Sil"
+
+[[term]]
+en = "Mount"
+to = "Bağla"
+
+[[term]]
+en = "Eject"
+to = "Çıkar"
+
+[[term]]
+en = "Storage"
+to = "Saklama alanı"
+avoid = ["Depolama"]
+
+[[term]]
+en = "Memory"
+to = "Bellek"
+avoid = ["Hafıza"]
+
+[[term]]
+en = "Processor"
+to = "İşlemci"
+
+[[term]]
+en = "Graphics"
+to = "Grafik"
+
+[[term]]
+en = "Process"
+to = "Süreç"
+avoid = ["Proses"]
+
+[[term]]
+en = "Task"
+to = "Görev"
+
+[[term]]
+en = "App"
+to = "Uygulama"
+
+[[term]]
+en = "Application"
+to = "Uygulama"
+
+[[term]]
+en = "Service"
+to = "Servis"
+note = "“Hizmet” for one that is offered to people"
+
+[[term]]
+en = "Component"
+to = "Bileşen"
+
+[[term]]
+en = "Extension"
+to = "Genişletme"
+note = "as on macOS; “Uzantı” in browsers and for file names"
+
+[[term]]
+en = "Browser"
+to = "Tarayıcı"
+
+[[term]]
+en = "Website"
+to = "Web sitesi"
+
+[[term]]
+en = "Web page"
+to = "Web sayfası"
+
+[[term]]
+en = "Bookmark"
+to = "Yer imi"
+
+[[term]]
+en = "History"
+to = "Geçmiş"
+
+[[term]]
+en = "Private window"
+to = "Gizli pencere"
+
+[[term]]
+en = "Cookie"
+to = "Çerez"
+
+[[term]]
+en = "Reload"
+to = "Yeniden Yükle"
+
+[[term]]
+en = "Home page"
+to = "Ana sayfa"
+
+[[term]]
+en = "Address bar"
+to = "Adres çubuğu"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+avoid = ["Uçbirim"]
+note = "“Uçbirim” is rare"
+
+[[term]]
+en = "Command"
+to = "Komut"
+
+[[term]]
+en = "Console"
+to = "Konsol"
+
+[[term]]
+en = "Log"
+to = "Günlük"
+
+[[term]]
+en = "Error"
+to = "Hata"
+
+[[term]]
+en = "Warning"
+to = "Uyarı"
+
+[[term]]
+en = "Crash"
+to = "Çökme"
+
+[[term]]
+en = "Report"
+to = "Rapor"
+
+[[term]]
+en = "Feedback"
+to = "Geri bildirim"
+
+[[term]]
+en = "License"
+to = "Lisans"
+
+[[term]]
+en = "Source code"
+to = "Kaynak kodu"
+
+[[term]]
+en = "Repository"
+to = "Depo"
+
+[[term]]
+en = "Branch"
+to = "Dal"
+
+[[term]]
+en = "Commit"
+to = "İşleme"
+note = "“commit” is also kept by developers; verb: “İşle”"
+
+[[term]]
+en = "Merge"
+to = "Birleştir"
+
+[[term]]
+en = "Conflict"
+to = "Çakışma"
+avoid = ["Çelişki"]
+
+[[term]]
+en = "Container"
+to = "Konteyner"
+note = "“Kapsayıcı” in Microsoft’s texts"
+
+[[term]]
+en = "Virtual machine"
+to = "Sanal makine"
+
+[[term]]
+en = "Image"
+to = "Kalıp"
+note = "of a container or disk; as for disk images on macOS; a container: “İmaj”"
+
+[[term]]
+en = "Snapshot"
+to = "Anlık görüntü"
+
+[[term]]
+en = "Photo"
+to = "Fotoğraf"
+
+[[term]]
+en = "Picture"
+to = "Resim"
+
+[[term]]
+en = "Image"
+to = "Görüntü"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Video"
+
+[[term]]
+en = "Album"
+to = "Albüm"
+
+[[term]]
+en = "Camera"
+to = "Kamera"
+
+[[term]]
+en = "Microphone"
+to = "Mikrofon"
+
+[[term]]
+en = "Screenshot"
+to = "Ekran resmi"
+note = "as on macOS; “Ekran görüntüsü” elsewhere"
+
+[[term]]
+en = "Screen recording"
+to = "Ekran kaydı"
+
+[[term]]
+en = "Record"
+to = "Kaydet"
+note = "also “Save”; say “Ses Kaydet” where it could be mistaken"
+
+[[term]]
+en = "Recording"
+to = "Kayıt"
+
+[[term]]
+en = "Crop"
+to = "Kırp"
+
+[[term]]
+en = "Rotate"
+to = "Döndür"
+
+[[term]]
+en = "Flip"
+to = "Çevir"
+
+[[term]]
+en = "Zoom In"
+to = "Büyüt"
+note = "“Yakınlaştır” also works"
+
+[[term]]
+en = "Zoom Out"
+to = "Küçült"
+note = "“Uzaklaştır” also works"
+
+[[term]]
+en = "Full Screen"
+to = "Tam ekran"
+
+[[term]]
+en = "Play"
+to = "Oynat"
+note = "sound only: “Çal”"
+
+[[term]]
+en = "Pause"
+to = "Duraklat"
+
+[[term]]
+en = "Stop"
+to = "Durdur"
+
+[[term]]
+en = "Mute"
+to = "Sesi Kapat"
+
+[[term]]
+en = "Playlist"
+to = "Liste"
+note = "“Çalma listesi” in full"
+
+[[term]]
+en = "Episode"
+to = "Bölüm"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+
+[[term]]
+en = "Audiobook"
+to = "Sesli kitap"
+
+[[term]]
+en = "Chapter"
+to = "Bölüm"
+note = "also “Episode”"
+
+[[term]]
+en = "Feed"
+to = "Akış"
+note = "“Besleme” also works"
+
+[[term]]
+en = "Article"
+to = "Makale"
+note = "a news item: “Yazı”"
+
+[[term]]
+en = "Book"
+to = "Kitap"
+
+[[term]]
+en = "Dictionary"
+to = "Sözlük"
+
+[[term]]
+en = "Translation"
+to = "Çeviri"
+
+[[term]]
+en = "Calendar"
+to = "Takvim"
+
+[[term]]
+en = "Event"
+to = "Etkinlik"
+note = "in a calendar; of a program: “Olay”"
+
+[[term]]
+en = "Reminder"
+to = "Anımsatıcı"
+note = "as on macOS; “Hatırlatıcı” elsewhere"
+
+[[term]]
+en = "Due date"
+to = "Son tarih"
+
+[[term]]
+en = "List"
+to = "Liste"
+
+[[term]]
+en = "Note"
+to = "Not"
+
+[[term]]
+en = "Spreadsheet"
+to = "Hesap tablosu"
+
+[[term]]
+en = "Table"
+to = "Tablo"
+
+[[term]]
+en = "Row"
+to = "Satır"
+
+[[term]]
+en = "Column"
+to = "Sütun"
+
+[[term]]
+en = "Cell"
+to = "Hücre"
+
+[[term]]
+en = "Page"
+to = "Sayfa"
+
+[[term]]
+en = "Print"
+to = "Yazdır"
+
+[[term]]
+en = "Printer"
+to = "Yazıcı"
+
+[[term]]
+en = "Scanner"
+to = "Tarayıcı"
+note = "also “Browser”; say “Belge tarayıcı” where both occur"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+note = "suffixes as read “pe-de-fe”: “PDF’ye”"
+
+[[term]]
+en = "Location"
+to = "Konum"
+
+[[term]]
+en = "Map"
+to = "Harita"
+
+[[term]]
+en = "Directions"
+to = "Yol tarifi"
+
+[[term]]
+en = "Weather"
+to = "Hava durumu"
+
+[[term]]
+en = "Forecast"
+to = "Tahmin"
+note = "“Hava tahmini” for weather"
+
+[[term]]
+en = "Temperature"
+to = "Sıcaklık"
+
+[[term]]
+en = "Language"
+to = "Dil"
+
+[[term]]
+en = "Region"
+to = "Bölge"
+
+[[term]]
+en = "Time zone"
+to = "Saat dilimi"
+
+[[term]]
+en = "Keyboard"
+to = "Klavye"
+
+[[term]]
+en = "Keyboard layout"
+to = "Klavye düzeni"
+
+[[term]]
+en = "Input method"
+to = "Giriş yöntemi"
+
+[[term]]
+en = "Mouse"
+to = "Fare"
+
+[[term]]
+en = "Trackpad"
+to = "İzleme dörtgeni"
+note = "as on macOS; “Dokunmatik yüzey” elsewhere"
+
+[[term]]
+en = "Pointer"
+to = "İmleç"
+
+[[term]]
+en = "Scroll"
+to = "Kaydırma"
+note = "verb: “Kaydır”"
+
+[[term]]
+en = "Scroll bar"
+to = "Kaydırma çubuğu"
+
+[[term]]
+en = "Click"
+to = "Tıklama"
+
+[[term]]
+en = "Double-click"
+to = "Çift tıklama"
+
+[[term]]
+en = "Drag"
+to = "Sürükle"
+
+[[term]]
+en = "Drop"
+to = "Bırak"
+
+[[term]]
+en = "Accessibility"
+to = "Erişilebilirlik"
+
+[[term]]
+en = "Contrast"
+to = "Kontrast"
+avoid = ["Karşıtlık"]
+
+[[term]]
+en = "Dark"
+to = "Koyu"
+
+[[term]]
+en = "Light"
+to = "Açık"
+note = "also “On” and “Open”"
+
+[[term]]
+en = "Automatic"
+to = "Otomatik"
+
+[[term]]
+en = "On"
+to = "Açık"
+
+[[term]]
+en = "Off"
+to = "Kapalı"
+
+[[term]]
+en = "Enabled"
+to = "Etkin"
+
+[[term]]
+en = "Disabled"
+to = "Etkin değil"
+avoid = ["Devre dışı"]
+
+[[term]]
+en = "None"
+to = "Yok"
+note = "as a choice; “Hiçbiri” for “none of these”"
+
+[[term]]
+en = "All"
+to = "Tümü"
+
+[[term]]
+en = "Other"
+to = "Diğer"
+
+[[term]]
+en = "Unknown"
+to = "Bilinmeyen"
+note = "alone as a state: “Bilinmiyor”"
+
+[[term]]
+en = "Untitled"
+to = "Adsız"
+
+[[term]]
+en = "Loading…"
+to = "Yükleniyor…"
+
+[[term]]
+en = "Waiting…"
+to = "Bekleniyor…"
+
+[[term]]
+en = "Progress"
+to = "İlerleme"
+
+[[term]]
+en = "Agent"
+to = "Aracı"
+note = "“Ajan” also works"
+
+[[term]]
+en = "Assistant"
+to = "Yardımcı"
+note = "“Asistan” for a product-like assistant"
+
+[[term]]
+en = "Model"
+to = "Model"
+
+[[term]]
+en = "Prompt"
+to = "İstem"
+avoid = ["Prompt"]
+
+[[term]]
+en = "Provider"
+to = "Sağlayıcı"
+
+[[term]]
+en = "API key"
+to = "API anahtarı"
+
+[[term]]
+en = "Plug-in"
+to = "Eklenti"
+
+[[term]]
+en = "Pin"
+to = "Sabitle"
+
+[[term]]
+en = "Archive"
+to = "Arşiv"
+
+[[term]]
+en = "Extract"
+to = "Arşivi Aç"
+note = "“Çıkar” for single files"
+
+[[term]]
+en = "Compress"
+to = "Sıkıştır"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "Gönder"
+note = "seeding: “Gönderim”; “Seed” is jargon"
+
+[[term]]
+en = "Peer"
+to = "Eş"
+
+[[term]]
+en = "Shelf"
+to = "Raf"
+
+[[term]]
+en = "Workspace"
+to = "Çalışma alanı"
+
+[[term]]
+en = "Gallery"
+to = "Galeri"
+
+[[term]]
+en = "Draft"
+to = "Taslak"
+
+[[term]]
+en = "Template"
+to = "Şablon"
+
+[[term]]
+en = "Glossary"
+to = "Terim sözlüğü"
+
+[[term]]
+en = "String"
+to = "Dizgi"
+note = "“metin” where clearer"
+
+[[term]]
+en = "Fuzzy"
+to = "Bulanık"
+note = "a translation that needs work"

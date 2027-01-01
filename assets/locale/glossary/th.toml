@@ -1,0 +1,1432 @@
+# Sources used:
+# - https://support.apple.com/th-th/guide/mac-help/mchlp2919/mac (Mac User Guide, contents)
+# - https://support.apple.com/th-th/102650 (Mac keyboard shortcuts)
+# - Microsoft Thai Style Guide, https://download.microsoft.com/download/3/f/2/3f236167-639e-46f2-8201-554c36bcbf31/tha-tha-StyleGuide.pdf
+# - https://gitlab.gnome.org/GNOME/{nautilus,gtk,gnome-control-center,gnome-text-editor,gnome-software} (po/th.po)
+
+language = "th"
+name = "ไทย"
+
+[style]
+address = "“คุณ” for the user, often left out. Neutral, not stiff; no ครับ/ค่ะ. Buttons are bare verbs: “บันทึก”, “ยกเลิก”"
+capitals = "Thai has no capitals; ignore English Title Case"
+quotes = "“ ”, only where a name would otherwise run into the sentence"
+punctuation = "No period at the end of sentences; a space separates sentences and clauses. No commas in Thai text. “…” without a space before it. No question mark needed after “…หรือไม่”"
+numbers = "Western digits 0–9, not Thai digits. “1,234.5”, “12 MB”, “50%”. The program writes years in the calendar of the region"
+latin = "Brand, product and protocol names stay in Latin letters (Dock, Wi-Fi, PDF), with a space before and after them, also around numbers and {name}"
+plurals = "One form. Count with a classifier after the number: “{n} รายการ”, “{n} ไฟล์”"
+gender = "No grammatical gender; avoid เขา/เธอ for unknown people"
+other = "No spaces between Thai words. Don’t overuse การ/ความ, ถูก passives, or “ของคุณ” for every “your”. Follow Royal Institute spelling for loanwords where common usage agrees (เซิร์ฟเวอร์, อัปเดต)"
+plural_forms = "nplurals=1; plural=0;"
+
+[[term]]
+en = "File"
+to = "ไฟล์"
+avoid = ["แฟ้ม"]
+
+[[term]]
+en = "Edit"
+to = "แก้ไข"
+
+[[term]]
+en = "View"
+to = "มุมมอง"
+avoid = ["ดู"]
+
+[[term]]
+en = "Window"
+to = "หน้าต่าง"
+
+[[term]]
+en = "Help"
+to = "ช่วยเหลือ"
+avoid = ["วิธีใช้"]
+note = "menu title as on macOS; “วิธีใช้” is Windows"
+
+[[term]]
+en = "Go"
+to = "ไป"
+
+[[term]]
+en = "Folder"
+to = "โฟลเดอร์"
+
+[[term]]
+en = "Document"
+to = "เอกสาร"
+
+[[term]]
+en = "Desktop"
+to = "เดสก์ท็อป"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+avoid = ["แท่นวาง"]
+note = "kept in Latin letters, as Apple does"
+
+[[term]]
+en = "Taskbar"
+to = "แถบงาน"
+avoid = ["ทาสก์บาร์"]
+
+[[term]]
+en = "Menu"
+to = "เมนู"
+
+[[term]]
+en = "Menu bar"
+to = "แถบเมนู"
+
+[[term]]
+en = "Toolbar"
+to = "แถบเครื่องมือ"
+
+[[term]]
+en = "Sidebar"
+to = "แถบด้านข้าง"
+
+[[term]]
+en = "Tab"
+to = "แท็บ"
+
+[[term]]
+en = "Button"
+to = "ปุ่ม"
+
+[[term]]
+en = "Checkbox"
+to = "ช่องทำเครื่องหมาย"
+avoid = ["กล่องกาเครื่องหมาย"]
+
+[[term]]
+en = "Slider"
+to = "แถบเลื่อนปรับค่า"
+avoid = ["ปุ่มรางเลื่อน"]
+note = "“แถบเลื่อน” alone is the scroll bar"
+
+[[term]]
+en = "Field"
+to = "ช่อง"
+avoid = ["ฟิลด์"]
+
+[[term]]
+en = "Dialog"
+to = "กล่องโต้ตอบ"
+avoid = ["ไดอะล็อก"]
+
+[[term]]
+en = "Notification"
+to = "การแจ้งเตือน"
+
+[[term]]
+en = "Alert"
+to = "คำเตือน"
+avoid = ["การแจ้งเตือน"]
+note = "“การแจ้งเตือน” is a notification"
+
+[[term]]
+en = "Shortcut"
+to = "ปุ่มลัด"
+avoid = ["ทางลัด"]
+note = "“คำสั่งลัด” is Apple’s Shortcuts app"
+
+[[term]]
+en = "Setting"
+to = "การตั้งค่า"
+note = "one setting or all"
+
+[[term]]
+en = "Settings"
+to = "การตั้งค่า"
+
+[[term]]
+en = "Defaults"
+to = "ค่าเริ่มต้น"
+avoid = ["ค่าปริยาย"]
+note = "Restore Defaults: “คืนค่าเริ่มต้น”"
+
+[[term]]
+en = "Preferences"
+to = "การตั้งค่า"
+avoid = ["ปรับแต่ง"]
+note = "Preferences: same word as Settings, as on macOS"
+
+[[term]]
+en = "Appearance"
+to = "รูปลักษณ์"
+avoid = ["รูปโฉม"]
+
+[[term]]
+en = "Theme"
+to = "ธีม"
+avoid = ["ชุดตกแต่ง"]
+
+[[term]]
+en = "Accent color"
+to = "สีเน้น"
+
+[[term]]
+en = "Wallpaper"
+to = "ภาพพื้นหลัง"
+avoid = ["วอลเปเปอร์"]
+
+[[term]]
+en = "Icon"
+to = "ไอคอน"
+
+[[term]]
+en = "Font"
+to = "ฟอนต์"
+avoid = ["แบบอักษร"]
+note = "Apple’s term"
+
+[[term]]
+en = "Typeface"
+to = "แบบอักษร"
+
+[[term]]
+en = "Bold"
+to = "ตัวหนา"
+
+[[term]]
+en = "Italic"
+to = "ตัวเอียง"
+
+[[term]]
+en = "Underline"
+to = "ขีดเส้นใต้"
+
+[[term]]
+en = "Clipboard"
+to = "คลิปบอร์ด"
+
+[[term]]
+en = "Cut"
+to = "ตัด"
+
+[[term]]
+en = "Copy"
+to = "คัดลอก"
+
+[[term]]
+en = "Paste"
+to = "วาง"
+avoid = ["แปะ"]
+
+[[term]]
+en = "Undo"
+to = "เลิกทำ"
+avoid = ["เรียกคืน"]
+
+[[term]]
+en = "Redo"
+to = "ทำกลับมาใหม่"
+avoid = ["ทำซ้ำ"]
+note = "“ทำซ้ำ” reads as Duplicate"
+
+[[term]]
+en = "Select"
+to = "เลือก"
+
+[[term]]
+en = "Select All"
+to = "เลือกทั้งหมด"
+
+[[term]]
+en = "Find"
+to = "ค้นหา"
+
+[[term]]
+en = "Replace"
+to = "แทนที่"
+
+[[term]]
+en = "Search"
+to = "ค้นหา"
+
+[[term]]
+en = "Filter"
+to = "กรอง"
+note = "noun: ตัวกรอง"
+
+[[term]]
+en = "Sort"
+to = "จัดเรียง"
+avoid = ["เรียงลำดับ"]
+
+[[term]]
+en = "Delete"
+to = "ลบ"
+
+[[term]]
+en = "Remove"
+to = "เอาออก"
+avoid = ["ลบ"]
+note = "from a list; the item stays"
+
+[[term]]
+en = "Move to Trash"
+to = "ย้ายไปที่ถังขยะ"
+
+[[term]]
+en = "Trash"
+to = "ถังขยะ"
+
+[[term]]
+en = "Empty Trash"
+to = "ล้างถังขยะ"
+avoid = ["เทขยะ"]
+
+[[term]]
+en = "Restore"
+to = "กู้คืน"
+avoid = ["คืนค่า"]
+
+[[term]]
+en = "Rename"
+to = "เปลี่ยนชื่อ"
+
+[[term]]
+en = "Duplicate"
+to = "ทำสำเนา"
+avoid = ["ทำซ้ำ"]
+
+[[term]]
+en = "New"
+to = "ใหม่"
+
+[[term]]
+en = "Open"
+to = "เปิด"
+
+[[term]]
+en = "Open With"
+to = "เปิดด้วย"
+
+[[term]]
+en = "Close"
+to = "ปิด"
+
+[[term]]
+en = "Save"
+to = "บันทึก"
+
+[[term]]
+en = "Save As…"
+to = "บันทึกเป็น…"
+
+[[term]]
+en = "Don't Save"
+to = "ไม่บันทึก"
+
+[[term]]
+en = "Cancel"
+to = "ยกเลิก"
+
+[[term]]
+en = "OK"
+to = "ตกลง"
+avoid = ["โอเค"]
+
+[[term]]
+en = "Done"
+to = "เสร็จสิ้น"
+
+[[term]]
+en = "Apply"
+to = "นำไปใช้"
+avoid = ["เริ่มใช้"]
+
+[[term]]
+en = "Add"
+to = "เพิ่ม"
+
+[[term]]
+en = "Create"
+to = "สร้าง"
+
+[[term]]
+en = "Continue"
+to = "ดำเนินการต่อ"
+avoid = ["ต่อไป"]
+
+[[term]]
+en = "Skip"
+to = "ข้าม"
+
+[[term]]
+en = "Back"
+to = "กลับ"
+avoid = ["ถอยกลับ"]
+
+[[term]]
+en = "Next"
+to = "ถัดไป"
+
+[[term]]
+en = "Previous"
+to = "ก่อนหน้า"
+
+[[term]]
+en = "Quit"
+to = "ออก"
+avoid = ["เลิก"]
+note = "quit an app: “ออกจาก…” before the name"
+
+[[term]]
+en = "Force Quit"
+to = "บังคับออก"
+
+[[term]]
+en = "Restart"
+to = "เริ่มระบบใหม่"
+avoid = ["รีสตาร์ท"]
+note = "“เริ่มการทำงานใหม่” for a service or app"
+
+[[term]]
+en = "Shut Down"
+to = "ปิดเครื่อง"
+
+[[term]]
+en = "Sleep"
+to = "พักเครื่อง"
+avoid = ["หลับ"]
+
+[[term]]
+en = "Lock Screen"
+to = "ล็อกหน้าจอ"
+avoid = ["ล็อคหน้าจอ"]
+
+[[term]]
+en = "Log In"
+to = "เข้าสู่ระบบ"
+
+[[term]]
+en = "Log Out"
+to = "ออกจากระบบ"
+
+[[term]]
+en = "User"
+to = "ผู้ใช้"
+
+[[term]]
+en = "Account"
+to = "บัญชี"
+
+[[term]]
+en = "Administrator"
+to = "ผู้ดูแลระบบ"
+
+[[term]]
+en = "Guest"
+to = "ผู้ใช้รับเชิญ"
+avoid = ["แขก"]
+
+[[term]]
+en = "Password"
+to = "รหัสผ่าน"
+
+[[term]]
+en = "Passkey"
+to = "พาสคีย์"
+avoid = ["กุญแจผ่าน"]
+
+[[term]]
+en = "Username"
+to = "ชื่อผู้ใช้"
+
+[[term]]
+en = "Email"
+to = "อีเมล"
+avoid = ["อีเมล์"]
+
+[[term]]
+en = "Email address"
+to = "ที่อยู่อีเมล"
+
+[[term]]
+en = "Mailbox"
+to = "กล่องเมล"
+
+[[term]]
+en = "Inbox"
+to = "กล่องขาเข้า"
+
+[[term]]
+en = "Drafts"
+to = "ฉบับร่าง"
+
+[[term]]
+en = "Sent"
+to = "ส่งแล้ว"
+
+[[term]]
+en = "Junk"
+to = "อีเมลขยะ"
+avoid = ["สแปม"]
+
+[[term]]
+en = "Attachment"
+to = "ไฟล์แนบ"
+avoid = ["สิ่งที่แนบมา"]
+
+[[term]]
+en = "Reply"
+to = "ตอบกลับ"
+
+[[term]]
+en = "Forward"
+to = "ส่งต่อ"
+
+[[term]]
+en = "Message"
+to = "ข้อความ"
+
+[[term]]
+en = "Chat"
+to = "แชท"
+avoid = ["สนทนา"]
+
+[[term]]
+en = "Contact"
+to = "รายชื่อติดต่อ"
+avoid = ["ผู้ติดต่อ"]
+note = "one contact: “ผู้ติดต่อ” is also fine in sentences"
+
+[[term]]
+en = "Group"
+to = "กลุ่ม"
+
+[[term]]
+en = "Invite"
+to = "เชิญ"
+
+[[term]]
+en = "Share"
+to = "แชร์"
+avoid = ["แบ่งปัน"]
+
+[[term]]
+en = "Shared"
+to = "ที่แชร์"
+
+[[term]]
+en = "Link"
+to = "ลิงก์"
+avoid = ["ลิ้งค์", "ลิงค์"]
+note = "address"
+
+[[term]]
+en = "Link"
+to = "เชื่อมโยง"
+note = "verb: devices. verb: to link devices"
+
+[[term]]
+en = "Device"
+to = "อุปกรณ์"
+
+[[term]]
+en = "Computer"
+to = "คอมพิวเตอร์"
+
+[[term]]
+en = "Phone"
+to = "โทรศัพท์"
+
+[[term]]
+en = "Tablet"
+to = "แท็บเล็ต"
+
+[[term]]
+en = "Display"
+to = "จอภาพ"
+avoid = ["ดิสเพลย์"]
+note = "the monitor"
+
+[[term]]
+en = "Screen"
+to = "หน้าจอ"
+
+[[term]]
+en = "Resolution"
+to = "ความละเอียด"
+
+[[term]]
+en = "Brightness"
+to = "ความสว่าง"
+
+[[term]]
+en = "Battery"
+to = "แบตเตอรี่"
+
+[[term]]
+en = "Charging"
+to = "กำลังชาร์จ"
+
+[[term]]
+en = "Power"
+to = "พลังงาน"
+
+[[term]]
+en = "Network"
+to = "เครือข่าย"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+avoid = ["ไวไฟ"]
+
+[[term]]
+en = "Bluetooth"
+to = "บลูทูธ"
+
+[[term]]
+en = "Connect"
+to = "เชื่อมต่อ"
+
+[[term]]
+en = "Disconnect"
+to = "เลิกเชื่อมต่อ"
+avoid = ["ตัดการเชื่อมต่อ"]
+
+[[term]]
+en = "Connected"
+to = "เชื่อมต่อแล้ว"
+
+[[term]]
+en = "Offline"
+to = "ออฟไลน์"
+
+[[term]]
+en = "Airplane mode"
+to = "โหมดเครื่องบิน"
+
+[[term]]
+en = "Hotspot"
+to = "ฮอตสปอต"
+
+[[term]]
+en = "Router"
+to = "เราเตอร์"
+
+[[term]]
+en = "Server"
+to = "เซิร์ฟเวอร์"
+avoid = ["แม่ข่าย"]
+
+[[term]]
+en = "Address"
+to = "ที่อยู่"
+
+[[term]]
+en = "Port"
+to = "พอร์ต"
+
+[[term]]
+en = "Proxy"
+to = "พร็อกซี"
+
+[[term]]
+en = "Firewall"
+to = "ไฟร์วอลล์"
+
+[[term]]
+en = "Permission"
+to = "สิทธิ์"
+avoid = ["การอนุญาต"]
+
+[[term]]
+en = "Allow"
+to = "อนุญาต"
+
+[[term]]
+en = "Don't Allow"
+to = "ไม่อนุญาต"
+
+[[term]]
+en = "Allow Once"
+to = "อนุญาตหนึ่งครั้ง"
+
+[[term]]
+en = "Block"
+to = "ปิดกั้น"
+avoid = ["บล็อก"]
+
+[[term]]
+en = "Privacy"
+to = "ความเป็นส่วนตัว"
+
+[[term]]
+en = "Security"
+to = "ความปลอดภัย"
+avoid = ["การรักษาความปลอดภัย"]
+
+[[term]]
+en = "Encryption"
+to = "การเข้ารหัส"
+
+[[term]]
+en = "Encrypted"
+to = "เข้ารหัสแล้ว"
+
+[[term]]
+en = "Certificate"
+to = "ใบรับรอง"
+
+[[term]]
+en = "Key"
+to = "กุญแจ"
+avoid = ["คีย์"]
+
+[[term]]
+en = "Fingerprint"
+to = "ลายนิ้วมือ"
+
+[[term]]
+en = "Update"
+to = "รายการอัปเดต"
+note = "noun. noun: “การอัปเดต” for the act"
+
+[[term]]
+en = "Update"
+to = "อัปเดต"
+avoid = ["อัพเดท", "ปรับรุ่น"]
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "ติดตั้ง"
+
+[[term]]
+en = "Uninstall"
+to = "ถอนการติดตั้ง"
+
+[[term]]
+en = "Version"
+to = "เวอร์ชัน"
+avoid = ["รุ่น", "เวอร์ชั่น"]
+
+[[term]]
+en = "Download"
+to = "รายการดาวน์โหลด"
+note = "noun. noun: “การดาวน์โหลด” for the act"
+
+[[term]]
+en = "Download"
+to = "ดาวน์โหลด"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "อัปโหลด"
+
+[[term]]
+en = "Downloads"
+to = "ดาวน์โหลด"
+note = "the folder, as on macOS: “รายการดาวน์โหลด”"
+
+[[term]]
+en = "Sync"
+to = "ซิงค์"
+avoid = ["ซิงก์"]
+
+[[term]]
+en = "Backup"
+to = "ข้อมูลสำรอง"
+
+[[term]]
+en = "Back Up"
+to = "สำรองข้อมูล"
+
+[[term]]
+en = "Disk"
+to = "ดิสก์"
+
+[[term]]
+en = "Drive"
+to = "ไดรฟ์"
+
+[[term]]
+en = "Volume"
+to = "โวลุ่ม"
+note = "on a disk. a volume on a disk"
+
+[[term]]
+en = "Volume"
+to = "ระดับเสียง"
+avoid = ["วอลุ่ม"]
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "พาร์ติชัน"
+
+[[term]]
+en = "Format"
+to = "ฟอร์แมต"
+avoid = ["รูปแบบ"]
+note = "“รูปแบบ” is a format (noun)"
+
+[[term]]
+en = "Erase"
+to = "ลบข้อมูล"
+
+[[term]]
+en = "Mount"
+to = "เมานท์"
+
+[[term]]
+en = "Eject"
+to = "เอาออก"
+note = "eject a disk"
+
+[[term]]
+en = "Storage"
+to = "พื้นที่จัดเก็บข้อมูล"
+avoid = ["หน่วยเก็บข้อมูล"]
+
+[[term]]
+en = "Memory"
+to = "หน่วยความจำ"
+
+[[term]]
+en = "Processor"
+to = "หน่วยประมวลผล"
+avoid = ["โปรเซสเซอร์"]
+
+[[term]]
+en = "Graphics"
+to = "กราฟิก"
+avoid = ["กราฟิกส์"]
+
+[[term]]
+en = "Process"
+to = "กระบวนการ"
+avoid = ["โปรเซส"]
+
+[[term]]
+en = "Task"
+to = "งาน"
+
+[[term]]
+en = "App"
+to = "แอป"
+avoid = ["แอพ"]
+
+[[term]]
+en = "Application"
+to = "แอปพลิเคชัน"
+
+[[term]]
+en = "Service"
+to = "บริการ"
+
+[[term]]
+en = "Component"
+to = "ส่วนประกอบ"
+avoid = ["คอมโพเนนต์"]
+
+[[term]]
+en = "Extension"
+to = "ส่วนขยาย"
+
+[[term]]
+en = "Browser"
+to = "เบราว์เซอร์"
+avoid = ["บราวเซอร์"]
+
+[[term]]
+en = "Website"
+to = "เว็บไซต์"
+
+[[term]]
+en = "Web page"
+to = "หน้าเว็บ"
+
+[[term]]
+en = "Bookmark"
+to = "ที่คั่นหน้า"
+avoid = ["บุ๊กมาร์ก"]
+
+[[term]]
+en = "History"
+to = "ประวัติ"
+avoid = ["ประวัติศาสตร์"]
+
+[[term]]
+en = "Private window"
+to = "หน้าต่างส่วนตัว"
+
+[[term]]
+en = "Cookie"
+to = "คุกกี้"
+
+[[term]]
+en = "Reload"
+to = "โหลดใหม่"
+avoid = ["อ่านใหม่"]
+
+[[term]]
+en = "Home page"
+to = "หน้าแรก"
+avoid = ["โฮมเพจ"]
+
+[[term]]
+en = "Address bar"
+to = "แถบที่อยู่"
+
+[[term]]
+en = "Terminal"
+to = "เทอร์มินัล"
+
+[[term]]
+en = "Command"
+to = "คำสั่ง"
+
+[[term]]
+en = "Console"
+to = "คอนโซล"
+
+[[term]]
+en = "Log"
+to = "บันทึกการทำงาน"
+avoid = ["ปูม"]
+note = "a log; “บันทึก” alone is Save"
+
+[[term]]
+en = "Error"
+to = "ข้อผิดพลาด"
+
+[[term]]
+en = "Warning"
+to = "คำเตือน"
+
+[[term]]
+en = "Crash"
+to = "การหยุดทำงาน"
+avoid = ["การแครช"]
+note = "a crash: “หยุดทำงานกะทันหัน” in sentences"
+
+[[term]]
+en = "Report"
+to = "รายงาน"
+
+[[term]]
+en = "Feedback"
+to = "ความคิดเห็น"
+avoid = ["ฟีดแบ็ก"]
+
+[[term]]
+en = "License"
+to = "ใบอนุญาต"
+avoid = ["สัญญาอนุญาต"]
+
+[[term]]
+en = "Source code"
+to = "ซอร์สโค้ด"
+avoid = ["รหัสต้นฉบับ"]
+
+[[term]]
+en = "Repository"
+to = "ที่เก็บโค้ด"
+note = "“repository” in version control"
+
+[[term]]
+en = "Branch"
+to = "กิ่ง"
+note = "version control; developers also say “บรานช์”"
+
+[[term]]
+en = "Commit"
+to = "คอมมิต"
+
+[[term]]
+en = "Merge"
+to = "ผสาน"
+avoid = ["รวม"]
+
+[[term]]
+en = "Conflict"
+to = "ข้อขัดแย้ง"
+
+[[term]]
+en = "Container"
+to = "คอนเทนเนอร์"
+
+[[term]]
+en = "Virtual machine"
+to = "เครื่องเสมือน"
+
+[[term]]
+en = "Image"
+to = "อิมเมจ"
+avoid = ["รูปภาพ"]
+note = "of a container or disk. image of a disk or container"
+
+[[term]]
+en = "Snapshot"
+to = "สแนปช็อต"
+
+[[term]]
+en = "Photo"
+to = "รูปถ่าย"
+note = "the Photos app is “รูปภาพ”"
+
+[[term]]
+en = "Picture"
+to = "รูปภาพ"
+
+[[term]]
+en = "Image"
+to = "รูปภาพ"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "วิดีโอ"
+avoid = ["วีดีโอ"]
+
+[[term]]
+en = "Album"
+to = "อัลบั้ม"
+
+[[term]]
+en = "Camera"
+to = "กล้อง"
+
+[[term]]
+en = "Microphone"
+to = "ไมโครโฟน"
+
+[[term]]
+en = "Screenshot"
+to = "ภาพหน้าจอ"
+avoid = ["สกรีนช็อต"]
+
+[[term]]
+en = "Screen recording"
+to = "การบันทึกหน้าจอ"
+
+[[term]]
+en = "Record"
+to = "บันทึก"
+avoid = ["อัด"]
+note = "record; the same word as Save: add “เสียง” or “วิดีโอ” where it could be mistaken"
+
+[[term]]
+en = "Recording"
+to = "การบันทึก"
+
+[[term]]
+en = "Crop"
+to = "ครอบตัด"
+
+[[term]]
+en = "Rotate"
+to = "หมุน"
+
+[[term]]
+en = "Flip"
+to = "พลิก"
+avoid = ["กลับด้าน"]
+
+[[term]]
+en = "Zoom In"
+to = "ขยาย"
+avoid = ["ซูมเข้า"]
+
+[[term]]
+en = "Zoom Out"
+to = "ย่อ"
+avoid = ["ซูมออก"]
+
+[[term]]
+en = "Full Screen"
+to = "เต็มหน้าจอ"
+avoid = ["เต็มจอ"]
+
+[[term]]
+en = "Play"
+to = "เล่น"
+
+[[term]]
+en = "Pause"
+to = "พัก"
+avoid = ["หยุดชั่วคราว"]
+
+[[term]]
+en = "Stop"
+to = "หยุด"
+
+[[term]]
+en = "Mute"
+to = "ปิดเสียง"
+
+[[term]]
+en = "Playlist"
+to = "เพลย์ลิสต์"
+avoid = ["รายการเล่น"]
+
+[[term]]
+en = "Episode"
+to = "ตอน"
+
+[[term]]
+en = "Podcast"
+to = "พ็อดคาสท์"
+
+[[term]]
+en = "Audiobook"
+to = "หนังสือเสียง"
+
+[[term]]
+en = "Chapter"
+to = "บท"
+
+[[term]]
+en = "Feed"
+to = "ฟีด"
+
+[[term]]
+en = "Article"
+to = "บทความ"
+
+[[term]]
+en = "Book"
+to = "หนังสือ"
+
+[[term]]
+en = "Dictionary"
+to = "พจนานุกรม"
+
+[[term]]
+en = "Translation"
+to = "คำแปล"
+note = "the act: การแปล"
+
+[[term]]
+en = "Calendar"
+to = "ปฏิทิน"
+
+[[term]]
+en = "Event"
+to = "กิจกรรม"
+avoid = ["เหตุการณ์"]
+note = "an event in a calendar"
+
+[[term]]
+en = "Reminder"
+to = "เตือนความจำ"
+
+[[term]]
+en = "Due date"
+to = "วันครบกำหนด"
+
+[[term]]
+en = "List"
+to = "รายการ"
+
+[[term]]
+en = "Note"
+to = "โน้ต"
+avoid = ["บันทึกย่อ"]
+
+[[term]]
+en = "Spreadsheet"
+to = "สเปรดชีต"
+
+[[term]]
+en = "Table"
+to = "ตาราง"
+
+[[term]]
+en = "Row"
+to = "แถว"
+
+[[term]]
+en = "Column"
+to = "คอลัมน์"
+avoid = ["สดมภ์"]
+
+[[term]]
+en = "Cell"
+to = "เซลล์"
+
+[[term]]
+en = "Page"
+to = "หน้า"
+
+[[term]]
+en = "Print"
+to = "พิมพ์"
+
+[[term]]
+en = "Printer"
+to = "เครื่องพิมพ์"
+
+[[term]]
+en = "Scanner"
+to = "เครื่องสแกน"
+avoid = ["สแกนเนอร์"]
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "ตำแหน่งที่ตั้ง"
+
+[[term]]
+en = "Map"
+to = "แผนที่"
+
+[[term]]
+en = "Directions"
+to = "เส้นทาง"
+
+[[term]]
+en = "Weather"
+to = "สภาพอากาศ"
+
+[[term]]
+en = "Forecast"
+to = "พยากรณ์อากาศ"
+
+[[term]]
+en = "Temperature"
+to = "อุณหภูมิ"
+
+[[term]]
+en = "Language"
+to = "ภาษา"
+
+[[term]]
+en = "Region"
+to = "ภูมิภาค"
+avoid = ["ขอบเขต"]
+
+[[term]]
+en = "Time zone"
+to = "เขตเวลา"
+
+[[term]]
+en = "Keyboard"
+to = "แป้นพิมพ์"
+avoid = ["คีย์บอร์ด"]
+
+[[term]]
+en = "Keyboard layout"
+to = "รูปแบบแป้นพิมพ์"
+
+[[term]]
+en = "Input method"
+to = "วิธีป้อนข้อมูล"
+
+[[term]]
+en = "Mouse"
+to = "เมาส์"
+
+[[term]]
+en = "Trackpad"
+to = "แทร็คแพด"
+
+[[term]]
+en = "Pointer"
+to = "ตัวชี้"
+avoid = ["เคอร์เซอร์"]
+
+[[term]]
+en = "Scroll"
+to = "เลื่อน"
+
+[[term]]
+en = "Scroll bar"
+to = "แถบเลื่อน"
+
+[[term]]
+en = "Click"
+to = "คลิก"
+
+[[term]]
+en = "Double-click"
+to = "คลิกสองครั้ง"
+avoid = ["ดับเบิลคลิก"]
+
+[[term]]
+en = "Drag"
+to = "ลาก"
+
+[[term]]
+en = "Drop"
+to = "ปล่อย"
+avoid = ["วาง"]
+note = "“วาง” is Paste"
+
+[[term]]
+en = "Accessibility"
+to = "การช่วยการเข้าถึง"
+avoid = ["สิ่งอำนวยความสะดวก"]
+
+[[term]]
+en = "Contrast"
+to = "ความคมชัด"
+avoid = ["คอนทราสต์"]
+
+[[term]]
+en = "Dark"
+to = "มืด"
+
+[[term]]
+en = "Light"
+to = "สว่าง"
+
+[[term]]
+en = "Automatic"
+to = "อัตโนมัติ"
+
+[[term]]
+en = "On"
+to = "เปิด"
+
+[[term]]
+en = "Off"
+to = "ปิด"
+
+[[term]]
+en = "Enabled"
+to = "เปิดใช้งานอยู่"
+
+[[term]]
+en = "Disabled"
+to = "ปิดใช้งานอยู่"
+
+[[term]]
+en = "None"
+to = "ไม่มี"
+
+[[term]]
+en = "All"
+to = "ทั้งหมด"
+
+[[term]]
+en = "Other"
+to = "อื่นๆ"
+avoid = ["อื่น"]
+
+[[term]]
+en = "Unknown"
+to = "ไม่ทราบ"
+
+[[term]]
+en = "Untitled"
+to = "ไม่มีชื่อ"
+
+[[term]]
+en = "Loading…"
+to = "กำลังโหลด…"
+
+[[term]]
+en = "Waiting…"
+to = "กำลังรอ…"
+
+[[term]]
+en = "Progress"
+to = "ความคืบหน้า"
+
+[[term]]
+en = "Agent"
+to = "เอเจนต์"
+avoid = ["ตัวแทน"]
+
+[[term]]
+en = "Assistant"
+to = "ผู้ช่วย"
+
+[[term]]
+en = "Model"
+to = "โมเดล"
+avoid = ["ตัวแบบ"]
+
+[[term]]
+en = "Prompt"
+to = "พรอมต์"
+
+[[term]]
+en = "Provider"
+to = "ผู้ให้บริการ"
+
+[[term]]
+en = "API key"
+to = "คีย์ API"
+
+[[term]]
+en = "Plug-in"
+to = "ปลั๊กอิน"
+
+[[term]]
+en = "Pin"
+to = "ปักหมุด"
+
+[[term]]
+en = "Archive"
+to = "ไฟล์เก็บถาวร"
+
+[[term]]
+en = "Extract"
+to = "แตกไฟล์"
+
+[[term]]
+en = "Compress"
+to = "บีบอัด"
+
+[[term]]
+en = "Torrent"
+to = "ทอร์เรนต์"
+
+[[term]]
+en = "Seed"
+to = "ปล่อยไฟล์ต่อ"
+avoid = ["เมล็ด"]
+note = "seed a torrent; “ซีด” is jargon"
+
+[[term]]
+en = "Peer"
+to = "เพียร์"
+
+[[term]]
+en = "Shelf"
+to = "ชั้นพัก"
+avoid = ["ชั้นหนังสือ"]
+
+[[term]]
+en = "Workspace"
+to = "พื้นที่ทำงาน"
+
+[[term]]
+en = "Gallery"
+to = "แกลเลอรี"
+
+[[term]]
+en = "Draft"
+to = "ฉบับร่าง"
+
+[[term]]
+en = "Template"
+to = "แม่แบบ"
+avoid = ["เทมเพลต"]
+
+[[term]]
+en = "Glossary"
+to = "อภิธานศัพท์"
+
+[[term]]
+en = "String"
+to = "สตริง"
+avoid = ["สาย"]
+
+[[term]]
+en = "Fuzzy"
+to = "ต้องตรวจสอบ"
+avoid = ["คลุมเครือ"]

@@ -1,0 +1,1547 @@
+# Glossary: Nederlands
+# Sources used:
+# - Apple user guides, nl-nl: support.apple.com/nl-nl/guide/mac-help/ (deleting files, appearance, Desktop & Dock,
+#   windows), support.apple.com/nl-nl/102650 (keyboard shortcuts), Passwords guide (passkeys)
+# - GNOME translations (gtk, nautilus, gnome-control-center, epiphany), gitlab.gnome.org/GNOME/*/-/raw/main/po/nl.po
+# Terms follow macOS; where its word is unusual for everyone else, the common one is used (see the notes).
+
+language = "nl"
+name = "Nederlands"
+
+[style]
+address = "“je/jouw”, never “u”. Avoid “je” where a short label works"
+buttons = "Imperative stem, as on macOS: “Bewaar”, “Annuleer”, “Verwijder”, not “Opslaan” or “Annuleren”. Same for menu items; object after or before as natural (“Verplaats naar prullenmand”, “Wis schijf”). Headings and titles may use nouns or infinitives"
+capitals = "Sentence case everywhere, never English Title Case: “Nieuw privévenster”. Names of products keep their capitals"
+quotes = "Single quotes ‘ ’ around names of files, items and settings, as on macOS; “ ” inside them"
+punctuation = "… without a space. No exclamation marks, no period after labels. Comma as in Dutch, none before “en” in lists"
+numbers = "1.234,5; 50%; 12 MB; 24-hour times; dates come from the system, months and days lowercase"
+gender = "Dutch nouns need no gendering; avoid “hij” for people (use plural or rephrase)"
+compounds = "One word (“schermopname”, “menubalk”); hyphen with abbreviations, names and vowel clashes: “API-sleutel”, “pdf-bestand”, “e-mailadres”"
+other = "Common mistakes: splitting compounds, English word order, “eventueel” for eventually (use “uiteindelijk”), translating “your” every time, “alsjeblieft” for please (leave out). Verbs split: “Zet uit”, “Sla over”"
+plural_forms = "nplurals=2; plural=(n != 1);"
+
+[[term]]
+en = "File"
+to = "Bestand"
+avoid = ["Archief"]
+note = "het-word"
+
+[[term]]
+en = "Edit"
+to = "Wijzig"
+avoid = ["Bewerk"]
+note = "as macOS; Windows and GNOME say “Bewerken”"
+
+[[term]]
+en = "View"
+to = "Weergave"
+avoid = ["Beeld"]
+
+[[term]]
+en = "Window"
+to = "Venster"
+note = "het-word"
+
+[[term]]
+en = "Help"
+to = "Help"
+
+[[term]]
+en = "Go"
+to = "Ga"
+
+[[term]]
+en = "Folder"
+to = "Map"
+note = "de-word"
+
+[[term]]
+en = "Document"
+to = "Document"
+note = "het-word"
+
+[[term]]
+en = "Desktop"
+to = "Bureaublad"
+note = "het-word"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+note = "het-word"
+
+[[term]]
+en = "Taskbar"
+to = "Taakbalk"
+note = "de-word"
+
+[[term]]
+en = "Menu"
+to = "Menu"
+note = "het-word"
+
+[[term]]
+en = "Menu bar"
+to = "Menubalk"
+note = "de-word"
+
+[[term]]
+en = "Toolbar"
+to = "Werkbalk"
+avoid = ["Knoppenbalk"]
+note = "de-word"
+
+[[term]]
+en = "Sidebar"
+to = "Zijbalk"
+avoid = ["Navigatiekolom"]
+note = "de-word"
+
+[[term]]
+en = "Tab"
+to = "Tabblad"
+note = "het-word"
+
+[[term]]
+en = "Button"
+to = "Knop"
+note = "de-word"
+
+[[term]]
+en = "Checkbox"
+to = "Aankruisvak"
+note = "het-word"
+
+[[term]]
+en = "Slider"
+to = "Schuifknop"
+note = "de-word"
+
+[[term]]
+en = "Field"
+to = "Veld"
+note = "het-word"
+
+[[term]]
+en = "Dialog"
+to = "Dialoogvenster"
+note = "het-word"
+
+[[term]]
+en = "Notification"
+to = "Melding"
+note = "de-word"
+
+[[term]]
+en = "Alert"
+to = "Waarschuwing"
+avoid = ["Alarm"]
+note = "de-word; the dialog or message"
+
+[[term]]
+en = "Shortcut"
+to = "Toetscombinatie"
+note = "de-word"
+
+[[term]]
+en = "Setting"
+to = "Instelling"
+note = "de-word"
+
+[[term]]
+en = "Settings"
+to = "Instellingen"
+
+[[term]]
+en = "Defaults"
+to = "Standaardinstellingen"
+
+[[term]]
+en = "Preferences"
+to = "Voorkeuren"
+
+[[term]]
+en = "Appearance"
+to = "Weergave"
+note = "de-word; as Apple; the same word as the View menu"
+
+[[term]]
+en = "Theme"
+to = "Thema"
+note = "het-word"
+
+[[term]]
+en = "Accent color"
+to = "Accentkleur"
+note = "de-word"
+
+[[term]]
+en = "Wallpaper"
+to = "Achtergrond"
+avoid = ["Wallpaper"]
+note = "de-word"
+
+[[term]]
+en = "Icon"
+to = "Pictogram"
+avoid = ["Icoon"]
+note = "het-word"
+
+[[term]]
+en = "Font"
+to = "Lettertype"
+note = "het-word"
+
+[[term]]
+en = "Typeface"
+to = "Letterstijl"
+note = "de-word"
+
+[[term]]
+en = "Bold"
+to = "Vet"
+
+[[term]]
+en = "Italic"
+to = "Cursief"
+
+[[term]]
+en = "Underline"
+to = "Onderstrepen"
+
+[[term]]
+en = "Clipboard"
+to = "Klembord"
+note = "het-word"
+
+[[term]]
+en = "Cut"
+to = "Knip"
+
+[[term]]
+en = "Copy"
+to = "Kopieer"
+
+[[term]]
+en = "Paste"
+to = "Plak"
+
+[[term]]
+en = "Undo"
+to = "Ongedaan maken"
+avoid = ["Herstel"]
+note = "Apple says “Herstel”, which reads as Restore elsewhere"
+
+[[term]]
+en = "Redo"
+to = "Opnieuw"
+
+[[term]]
+en = "Select"
+to = "Selecteer"
+
+[[term]]
+en = "Select All"
+to = "Selecteer alles"
+
+[[term]]
+en = "Find"
+to = "Zoek"
+
+[[term]]
+en = "Replace"
+to = "Vervang"
+
+[[term]]
+en = "Search"
+to = "Zoek"
+
+[[term]]
+en = "Filter"
+to = "Filter"
+note = "het-word"
+
+[[term]]
+en = "Sort"
+to = "Sorteer"
+
+[[term]]
+en = "Delete"
+to = "Verwijder"
+
+[[term]]
+en = "Remove"
+to = "Verwijder"
+
+[[term]]
+en = "Move to Trash"
+to = "Verplaats naar prullenmand"
+
+[[term]]
+en = "Trash"
+to = "Prullenmand"
+avoid = ["Prullenbak"]
+note = "de-word; Windows and GNOME say “prullenbak”"
+
+[[term]]
+en = "Empty Trash"
+to = "Leeg prullenmand"
+
+[[term]]
+en = "Restore"
+to = "Herstel"
+note = "“Zet terug” for putting a file back from the Trash"
+
+[[term]]
+en = "Rename"
+to = "Wijzig naam"
+
+[[term]]
+en = "Duplicate"
+to = "Dupliceer"
+
+[[term]]
+en = "New"
+to = "Nieuw"
+
+[[term]]
+en = "Open"
+to = "Open"
+
+[[term]]
+en = "Open With"
+to = "Open met"
+
+[[term]]
+en = "Close"
+to = "Sluit"
+
+[[term]]
+en = "Save"
+to = "Bewaar"
+
+[[term]]
+en = "Save As…"
+to = "Bewaar als…"
+
+[[term]]
+en = "Don't Save"
+to = "Bewaar niet"
+
+[[term]]
+en = "Cancel"
+to = "Annuleer"
+
+[[term]]
+en = "OK"
+to = "OK"
+avoid = ["Oké"]
+
+[[term]]
+en = "Done"
+to = "Gereed"
+
+[[term]]
+en = "Apply"
+to = "Pas toe"
+
+[[term]]
+en = "Add"
+to = "Voeg toe"
+
+[[term]]
+en = "Create"
+to = "Maak aan"
+
+[[term]]
+en = "Continue"
+to = "Ga door"
+
+[[term]]
+en = "Skip"
+to = "Sla over"
+
+[[term]]
+en = "Back"
+to = "Terug"
+note = "in a browser or assistant also “Vorige”"
+
+[[term]]
+en = "Next"
+to = "Volgende"
+
+[[term]]
+en = "Previous"
+to = "Vorige"
+
+[[term]]
+en = "Quit"
+to = "Stop"
+note = "as Apple: quit an app"
+
+[[term]]
+en = "Force Quit"
+to = "Stop geforceerd"
+
+[[term]]
+en = "Restart"
+to = "Herstart"
+
+[[term]]
+en = "Shut Down"
+to = "Zet uit"
+
+[[term]]
+en = "Sleep"
+to = "Sluimerstand"
+avoid = ["Slaapstand"]
+note = "de-word"
+
+[[term]]
+en = "Lock Screen"
+to = "Vergrendel scherm"
+
+[[term]]
+en = "Log In"
+to = "Log in"
+
+[[term]]
+en = "Log Out"
+to = "Log uit"
+
+[[term]]
+en = "User"
+to = "Gebruiker"
+note = "de-word"
+
+[[term]]
+en = "Account"
+to = "Account"
+note = "de or het"
+
+[[term]]
+en = "Administrator"
+to = "Beheerder"
+note = "de-word"
+
+[[term]]
+en = "Guest"
+to = "Gast"
+note = "de-word"
+
+[[term]]
+en = "Password"
+to = "Wachtwoord"
+note = "het-word"
+
+[[term]]
+en = "Passkey"
+to = "Passkey"
+avoid = ["Wachtwoordsleutel"]
+note = "de-word"
+
+[[term]]
+en = "Username"
+to = "Gebruikersnaam"
+note = "de-word"
+
+[[term]]
+en = "Email"
+to = "E-mail"
+note = "de-word"
+
+[[term]]
+en = "Email address"
+to = "E-mailadres"
+note = "het-word"
+
+[[term]]
+en = "Mailbox"
+to = "Postbus"
+note = "de-word"
+
+[[term]]
+en = "Inbox"
+to = "Inkomend"
+avoid = ["Postvak IN"]
+
+[[term]]
+en = "Drafts"
+to = "Concepten"
+
+[[term]]
+en = "Sent"
+to = "Verzonden"
+
+[[term]]
+en = "Junk"
+to = "Spam"
+avoid = ["Reclame"]
+
+[[term]]
+en = "Attachment"
+to = "Bijlage"
+note = "de-word"
+
+[[term]]
+en = "Reply"
+to = "Antwoord"
+
+[[term]]
+en = "Forward"
+to = "Stuur door"
+
+[[term]]
+en = "Message"
+to = "Bericht"
+note = "het-word"
+
+[[term]]
+en = "Chat"
+to = "Chat"
+note = "de-word"
+
+[[term]]
+en = "Contact"
+to = "Contact"
+note = "het-word"
+
+[[term]]
+en = "Group"
+to = "Groep"
+note = "de-word"
+
+[[term]]
+en = "Invite"
+to = "Nodig uit"
+
+[[term]]
+en = "Share"
+to = "Deel"
+
+[[term]]
+en = "Shared"
+to = "Gedeeld"
+
+[[term]]
+en = "Link"
+to = "Link"
+avoid = ["Koppeling"]
+note = "address; de-word"
+
+[[term]]
+en = "Link"
+to = "Koppel"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Apparaat"
+note = "het-word"
+
+[[term]]
+en = "Computer"
+to = "Computer"
+note = "de-word"
+
+[[term]]
+en = "Phone"
+to = "Telefoon"
+note = "de-word"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+note = "de-word"
+
+[[term]]
+en = "Display"
+to = "Beeldscherm"
+note = "het-word"
+
+[[term]]
+en = "Screen"
+to = "Scherm"
+note = "het-word"
+
+[[term]]
+en = "Resolution"
+to = "Resolutie"
+note = "de-word"
+
+[[term]]
+en = "Brightness"
+to = "Helderheid"
+note = "de-word"
+
+[[term]]
+en = "Battery"
+to = "Batterij"
+avoid = ["Accu"]
+note = "de-word; “Accu” is common too, but macOS says “Batterij”"
+
+[[term]]
+en = "Charging"
+to = "Opladen"
+
+[[term]]
+en = "Power"
+to = "Energie"
+note = "de-word"
+
+[[term]]
+en = "Network"
+to = "Netwerk"
+note = "het-word"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wifi"
+note = "de-word"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Verbind"
+
+[[term]]
+en = "Disconnect"
+to = "Verbreek verbinding"
+
+[[term]]
+en = "Connected"
+to = "Verbonden"
+
+[[term]]
+en = "Offline"
+to = "Offline"
+
+[[term]]
+en = "Airplane mode"
+to = "Vliegtuigmodus"
+avoid = ["Vliegtuigstand"]
+note = "de-word"
+
+[[term]]
+en = "Hotspot"
+to = "Hotspot"
+note = "de-word"
+
+[[term]]
+en = "Router"
+to = "Router"
+note = "de-word"
+
+[[term]]
+en = "Server"
+to = "Server"
+note = "de-word"
+
+[[term]]
+en = "Address"
+to = "Adres"
+note = "het-word"
+
+[[term]]
+en = "Port"
+to = "Poort"
+note = "de-word"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+note = "de-word"
+
+[[term]]
+en = "Firewall"
+to = "Firewall"
+note = "de-word"
+
+[[term]]
+en = "Permission"
+to = "Toestemming"
+note = "de-word"
+
+[[term]]
+en = "Allow"
+to = "Sta toe"
+
+[[term]]
+en = "Don't Allow"
+to = "Sta niet toe"
+
+[[term]]
+en = "Allow Once"
+to = "Sta eenmaal toe"
+
+[[term]]
+en = "Block"
+to = "Blokkeer"
+
+[[term]]
+en = "Privacy"
+to = "Privacy"
+note = "de-word"
+
+[[term]]
+en = "Security"
+to = "Beveiliging"
+note = "de-word"
+
+[[term]]
+en = "Encryption"
+to = "Versleuteling"
+avoid = ["Encryptie"]
+note = "de-word"
+
+[[term]]
+en = "Encrypted"
+to = "Versleuteld"
+
+[[term]]
+en = "Certificate"
+to = "Certificaat"
+note = "het-word"
+
+[[term]]
+en = "Key"
+to = "Sleutel"
+note = "de-word"
+
+[[term]]
+en = "Fingerprint"
+to = "Vingerafdruk"
+note = "de-word"
+
+[[term]]
+en = "Update"
+to = "Update"
+note = "noun; de-word"
+
+[[term]]
+en = "Update"
+to = "Werk bij"
+avoid = ["Update"]
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Installeer"
+
+[[term]]
+en = "Uninstall"
+to = "Verwijder"
+avoid = ["Deïnstalleer"]
+
+[[term]]
+en = "Version"
+to = "Versie"
+note = "de-word"
+
+[[term]]
+en = "Download"
+to = "Download"
+note = "noun; de-word"
+
+[[term]]
+en = "Download"
+to = "Download"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Upload"
+
+[[term]]
+en = "Downloads"
+to = "Downloads"
+
+[[term]]
+en = "Sync"
+to = "Synchroniseer"
+
+[[term]]
+en = "Backup"
+to = "Reservekopie"
+avoid = ["Backup"]
+note = "de-word"
+
+[[term]]
+en = "Back Up"
+to = "Maak reservekopie"
+
+[[term]]
+en = "Disk"
+to = "Schijf"
+note = "de-word"
+
+[[term]]
+en = "Drive"
+to = "Station"
+note = "de-word"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "on a disk; het-word"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "of sound; het-word"
+
+[[term]]
+en = "Partition"
+to = "Partitie"
+note = "de-word"
+
+[[term]]
+en = "Format"
+to = "Formatteer"
+
+[[term]]
+en = "Erase"
+to = "Wis"
+
+[[term]]
+en = "Mount"
+to = "Koppel aan"
+avoid = ["Mount"]
+
+[[term]]
+en = "Eject"
+to = "Verwijder"
+avoid = ["Uitwerp"]
+note = "as Apple; for discs and drives"
+
+[[term]]
+en = "Storage"
+to = "Opslag"
+note = "de-word"
+
+[[term]]
+en = "Memory"
+to = "Geheugen"
+note = "het-word"
+
+[[term]]
+en = "Processor"
+to = "Processor"
+note = "de-word"
+
+[[term]]
+en = "Graphics"
+to = "Grafische kaart"
+
+[[term]]
+en = "Process"
+to = "Proces"
+note = "het-word"
+
+[[term]]
+en = "Task"
+to = "Taak"
+note = "de-word"
+
+[[term]]
+en = "App"
+to = "App"
+note = "de-word"
+
+[[term]]
+en = "Application"
+to = "Programma"
+avoid = ["Applicatie", "Toepassing"]
+note = "het-word"
+
+[[term]]
+en = "Service"
+to = "Service"
+note = "de-word"
+
+[[term]]
+en = "Component"
+to = "Onderdeel"
+note = "het-word"
+
+[[term]]
+en = "Extension"
+to = "Extensie"
+note = "de-word"
+
+[[term]]
+en = "Browser"
+to = "Browser"
+note = "de-word"
+
+[[term]]
+en = "Website"
+to = "Website"
+note = "de-word"
+
+[[term]]
+en = "Web page"
+to = "Webpagina"
+note = "de-word"
+
+[[term]]
+en = "Bookmark"
+to = "Bladwijzer"
+note = "de-word"
+
+[[term]]
+en = "History"
+to = "Geschiedenis"
+note = "de-word"
+
+[[term]]
+en = "Private window"
+to = "Privévenster"
+note = "het-word"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+note = "de or het"
+
+[[term]]
+en = "Reload"
+to = "Laad opnieuw"
+
+[[term]]
+en = "Home page"
+to = "Startpagina"
+note = "de-word"
+
+[[term]]
+en = "Address bar"
+to = "Adresbalk"
+note = "de-word"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+note = "de-word"
+
+[[term]]
+en = "Command"
+to = "Commando"
+note = "het-word"
+
+[[term]]
+en = "Console"
+to = "Console"
+note = "de-word"
+
+[[term]]
+en = "Log"
+to = "Logbestand"
+note = "het-word"
+
+[[term]]
+en = "Error"
+to = "Fout"
+note = "de-word"
+
+[[term]]
+en = "Warning"
+to = "Waarschuwing"
+note = "de-word"
+
+[[term]]
+en = "Crash"
+to = "Crash"
+note = "de-word"
+
+[[term]]
+en = "Report"
+to = "Rapport"
+note = "het-word"
+
+[[term]]
+en = "Feedback"
+to = "Feedback"
+note = "de-word"
+
+[[term]]
+en = "License"
+to = "Licentie"
+note = "de-word"
+
+[[term]]
+en = "Source code"
+to = "Broncode"
+note = "de-word"
+
+[[term]]
+en = "Repository"
+to = "Repository"
+note = "de-word"
+
+[[term]]
+en = "Branch"
+to = "Branch"
+avoid = ["Vertakking"]
+note = "de-word"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+note = "de-word"
+
+[[term]]
+en = "Merge"
+to = "Voeg samen"
+avoid = ["Merge"]
+
+[[term]]
+en = "Conflict"
+to = "Conflict"
+note = "het-word"
+
+[[term]]
+en = "Container"
+to = "Container"
+note = "de-word"
+
+[[term]]
+en = "Virtual machine"
+to = "Virtuele machine"
+note = "de-word"
+
+[[term]]
+en = "Image"
+to = "Image"
+avoid = ["Schijfkopie"]
+note = "of a container or disk; het-word"
+
+[[term]]
+en = "Snapshot"
+to = "Momentopname"
+avoid = ["Snapshot"]
+note = "de-word"
+
+[[term]]
+en = "Photo"
+to = "Foto"
+note = "de-word"
+
+[[term]]
+en = "Picture"
+to = "Afbeelding"
+note = "de-word"
+
+[[term]]
+en = "Image"
+to = "Afbeelding"
+avoid = ["Image"]
+note = "picture; de-word"
+
+[[term]]
+en = "Video"
+to = "Video"
+note = "de-word"
+
+[[term]]
+en = "Album"
+to = "Album"
+note = "het-word"
+
+[[term]]
+en = "Camera"
+to = "Camera"
+note = "de-word"
+
+[[term]]
+en = "Microphone"
+to = "Microfoon"
+note = "de-word"
+
+[[term]]
+en = "Screenshot"
+to = "Schermafbeelding"
+avoid = ["Screenshot"]
+note = "de-word"
+
+[[term]]
+en = "Screen recording"
+to = "Schermopname"
+note = "de-word"
+
+[[term]]
+en = "Record"
+to = "Neem op"
+
+[[term]]
+en = "Recording"
+to = "Opname"
+note = "de-word"
+
+[[term]]
+en = "Crop"
+to = "Snij bij"
+
+[[term]]
+en = "Rotate"
+to = "Roteer"
+avoid = ["Draai"]
+
+[[term]]
+en = "Flip"
+to = "Spiegel"
+
+[[term]]
+en = "Zoom In"
+to = "Zoom in"
+
+[[term]]
+en = "Zoom Out"
+to = "Zoom uit"
+
+[[term]]
+en = "Full Screen"
+to = "Schermvullende weergave"
+avoid = ["Volledig scherm"]
+
+[[term]]
+en = "Play"
+to = "Speel af"
+
+[[term]]
+en = "Pause"
+to = "Pauzeer"
+
+[[term]]
+en = "Stop"
+to = "Stop"
+
+[[term]]
+en = "Mute"
+to = "Zet geluid uit"
+avoid = ["Demp"]
+
+[[term]]
+en = "Playlist"
+to = "Afspeellijst"
+note = "de-word"
+
+[[term]]
+en = "Episode"
+to = "Aflevering"
+note = "de-word"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+note = "de-word"
+
+[[term]]
+en = "Audiobook"
+to = "Luisterboek"
+note = "het-word"
+
+[[term]]
+en = "Chapter"
+to = "Hoofdstuk"
+note = "het-word"
+
+[[term]]
+en = "Feed"
+to = "Feed"
+note = "de-word"
+
+[[term]]
+en = "Article"
+to = "Artikel"
+note = "het-word"
+
+[[term]]
+en = "Book"
+to = "Boek"
+note = "het-word"
+
+[[term]]
+en = "Dictionary"
+to = "Woordenboek"
+note = "het-word"
+
+[[term]]
+en = "Translation"
+to = "Vertaling"
+note = "de-word"
+
+[[term]]
+en = "Calendar"
+to = "Agenda"
+avoid = ["Kalender"]
+note = "de-word"
+
+[[term]]
+en = "Event"
+to = "Activiteit"
+avoid = ["Gebeurtenis"]
+note = "de-word"
+
+[[term]]
+en = "Reminder"
+to = "Herinnering"
+note = "de-word"
+
+[[term]]
+en = "Due date"
+to = "Einddatum"
+avoid = ["Vervaldatum"]
+note = "de-word"
+
+[[term]]
+en = "List"
+to = "Lijst"
+note = "de-word"
+
+[[term]]
+en = "Note"
+to = "Notitie"
+note = "de-word"
+
+[[term]]
+en = "Spreadsheet"
+to = "Spreadsheet"
+avoid = ["Rekenblad"]
+note = "de or het"
+
+[[term]]
+en = "Table"
+to = "Tabel"
+note = "de-word"
+
+[[term]]
+en = "Row"
+to = "Rij"
+note = "de-word"
+
+[[term]]
+en = "Column"
+to = "Kolom"
+note = "de-word"
+
+[[term]]
+en = "Cell"
+to = "Cel"
+note = "de-word"
+
+[[term]]
+en = "Page"
+to = "Pagina"
+note = "de-word"
+
+[[term]]
+en = "Print"
+to = "Druk af"
+
+[[term]]
+en = "Printer"
+to = "Printer"
+note = "de-word"
+
+[[term]]
+en = "Scanner"
+to = "Scanner"
+note = "de-word"
+
+[[term]]
+en = "PDF"
+to = "Pdf"
+note = "de-word"
+
+[[term]]
+en = "Location"
+to = "Locatie"
+note = "de-word"
+
+[[term]]
+en = "Map"
+to = "Kaart"
+note = "de-word"
+
+[[term]]
+en = "Directions"
+to = "Routebeschrijving"
+avoid = ["Richtingen"]
+note = "de-word"
+
+[[term]]
+en = "Weather"
+to = "Weer"
+note = "het-word"
+
+[[term]]
+en = "Forecast"
+to = "Verwachting"
+avoid = ["Voorspelling"]
+note = "de-word"
+
+[[term]]
+en = "Temperature"
+to = "Temperatuur"
+note = "de-word"
+
+[[term]]
+en = "Language"
+to = "Taal"
+note = "de-word"
+
+[[term]]
+en = "Region"
+to = "Regio"
+note = "de-word"
+
+[[term]]
+en = "Time zone"
+to = "Tijdzone"
+note = "de-word"
+
+[[term]]
+en = "Keyboard"
+to = "Toetsenbord"
+note = "het-word"
+
+[[term]]
+en = "Keyboard layout"
+to = "Toetsenbordindeling"
+note = "de-word"
+
+[[term]]
+en = "Input method"
+to = "Invoermethode"
+note = "de-word"
+
+[[term]]
+en = "Mouse"
+to = "Muis"
+note = "de-word"
+
+[[term]]
+en = "Trackpad"
+to = "Trackpad"
+avoid = ["Touchpad"]
+note = "de-word"
+
+[[term]]
+en = "Pointer"
+to = "Aanwijzer"
+avoid = ["Cursor"]
+note = "de-word"
+
+[[term]]
+en = "Scroll"
+to = "Scrol"
+
+[[term]]
+en = "Scroll bar"
+to = "Schuifbalk"
+avoid = ["Scrollbalk"]
+note = "de-word"
+
+[[term]]
+en = "Click"
+to = "Klik"
+
+[[term]]
+en = "Double-click"
+to = "Klik dubbel"
+
+[[term]]
+en = "Drag"
+to = "Sleep"
+
+[[term]]
+en = "Drop"
+to = "Zet neer"
+avoid = ["Drop"]
+
+[[term]]
+en = "Accessibility"
+to = "Toegankelijkheid"
+note = "de-word"
+
+[[term]]
+en = "Contrast"
+to = "Contrast"
+note = "het-word"
+
+[[term]]
+en = "Dark"
+to = "Donker"
+
+[[term]]
+en = "Light"
+to = "Licht"
+
+[[term]]
+en = "Automatic"
+to = "Automatisch"
+
+[[term]]
+en = "On"
+to = "Aan"
+
+[[term]]
+en = "Off"
+to = "Uit"
+
+[[term]]
+en = "Enabled"
+to = "Ingeschakeld"
+
+[[term]]
+en = "Disabled"
+to = "Uitgeschakeld"
+
+[[term]]
+en = "None"
+to = "Geen"
+
+[[term]]
+en = "All"
+to = "Alle"
+
+[[term]]
+en = "Other"
+to = "Overige"
+avoid = ["Andere"]
+
+[[term]]
+en = "Unknown"
+to = "Onbekend"
+
+[[term]]
+en = "Untitled"
+to = "Naamloos"
+
+[[term]]
+en = "Loading…"
+to = "Laden…"
+
+[[term]]
+en = "Waiting…"
+to = "Wachten…"
+
+[[term]]
+en = "Progress"
+to = "Voortgang"
+note = "de-word"
+
+[[term]]
+en = "Agent"
+to = "Agent"
+note = "de-word"
+
+[[term]]
+en = "Assistant"
+to = "Assistent"
+note = "de-word"
+
+[[term]]
+en = "Model"
+to = "Model"
+note = "het-word"
+
+[[term]]
+en = "Prompt"
+to = "Prompt"
+note = "de-word"
+
+[[term]]
+en = "Provider"
+to = "Aanbieder"
+avoid = ["Provider"]
+note = "de-word"
+
+[[term]]
+en = "API key"
+to = "API-sleutel"
+note = "de-word"
+
+[[term]]
+en = "Plug-in"
+to = "Plug-in"
+note = "de-word"
+
+[[term]]
+en = "Pin"
+to = "Zet vast"
+avoid = ["Pin"]
+
+[[term]]
+en = "Archive"
+to = "Archief"
+note = "het-word"
+
+[[term]]
+en = "Extract"
+to = "Pak uit"
+
+[[term]]
+en = "Compress"
+to = "Comprimeer"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+note = "de-word"
+
+[[term]]
+en = "Seed"
+to = "Seed"
+
+[[term]]
+en = "Peer"
+to = "Peer"
+note = "de-word"
+
+[[term]]
+en = "Shelf"
+to = "Plank"
+note = "de-word"
+
+[[term]]
+en = "Workspace"
+to = "Werkruimte"
+avoid = ["Space"]
+note = "de-word"
+
+[[term]]
+en = "Gallery"
+to = "Galerij"
+note = "de-word"
+
+[[term]]
+en = "Draft"
+to = "Concept"
+avoid = ["Kladje"]
+note = "het-word"
+
+[[term]]
+en = "Template"
+to = "Sjabloon"
+avoid = ["Template"]
+note = "het-word"
+
+[[term]]
+en = "Glossary"
+to = "Woordenlijst"
+note = "de-word"
+
+[[term]]
+en = "String"
+to = "Tekenreeks"
+avoid = ["String", "Snaar"]
+note = "de-word"
+
+[[term]]
+en = "Fuzzy"
+to = "Onzeker"
+avoid = ["Fuzzy", "Vaag"]

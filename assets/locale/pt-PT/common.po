@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "File"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Edit"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "View"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Insert"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Format"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Go"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Window"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Help"
+msgstr ""
+
+#. The title of a menu in the menu bar
+msgctxt "menu"
+msgid "Tools"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save As…"
+msgstr ""
+
+msgid "Save…"
+msgstr ""
+
+msgid "Don’t Save"
+msgstr ""
+
+msgid "Don't Save"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete…"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove…"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Add…"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Continue"
+msgstr ""
+
+msgid "Skip"
+msgstr ""
+
+msgid "Try Again"
+msgstr ""
+
+msgid "Allow"
+msgstr ""
+
+msgid "Don’t Allow"
+msgstr ""
+
+msgid "Don't Allow"
+msgstr ""
+
+msgid "Allow Once"
+msgstr ""
+
+msgid "More Info"
+msgstr ""
+
+msgid "Restore Defaults"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings…"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Print…"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Share…"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Redo"
+msgstr ""
+
+msgid "Cut"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Paste"
+msgstr ""
+
+msgid "Select All"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Find"
+msgstr ""
+
+msgid "Find…"
+msgstr ""
+
+msgid "Find Next"
+msgstr ""
+
+msgid "Find Previous"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "Replace…"
+msgstr ""
+
+msgid "Replace All"
+msgstr ""
+
+#. The verb: a window or so
+msgid "Close"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+#. The verb, such as on a button
+msgid "Open"
+msgstr ""
+
+msgid "Open…"
+msgstr ""
+
+msgid "Open With"
+msgstr ""
+
+msgid "Open With…"
+msgstr ""
+
+#. To the page before
+msgid "Back"
+msgstr ""
+
+msgid "Forward"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+#. The verb, not the menu
+msgid "Edit"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+#. The verb: make a new one
+msgid "New"
+msgstr ""
+
+msgid "New Window"
+msgstr ""
+
+msgid "New Tab"
+msgstr ""
+
+msgid "New Folder"
+msgstr ""
+
+msgid "Close Tab"
+msgstr ""
+
+msgid "Choose…"
+msgstr ""
+
+msgid "Change…"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+#. The verb: what was entered or a list
+msgid "Clear"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Install…"
+msgstr ""
+
+msgid "Uninstall"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Export…"
+msgstr ""
+
+msgid "Import…"
+msgstr ""
+
+#. The verb
+msgid "Show"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Show in Files"
+msgstr ""
+
+msgid "Show Info"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Actual Size"
+msgstr ""
+
+msgid "Zoom to Fit"
+msgstr ""
+
+msgid "Enter Full Screen"
+msgstr ""
+
+msgid "Exit Full Screen"
+msgstr ""
+
+msgid "Customize Toolbar…"
+msgstr ""
+
+msgid "Hide Sidebar"
+msgstr ""
+
+msgid "Show Sidebar"
+msgstr ""
+
+msgid "Play"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Mute"
+msgstr ""
+
+msgid "Connect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connecting…"
+msgstr ""
+
+msgid "Connected"
+msgstr ""
+
+msgid "Not connected"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Waiting…"
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "No Results"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+#. No item is chosen
+msgid "None"
+msgstr ""
+
+#. Everything of a list
+msgid "All"
+msgstr ""
+
+#. The rest of a list of kinds
+msgid "Other"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+#. Something that people have chosen themselves
+msgid "Custom"
+msgstr ""
+
+msgid "Custom…"
+msgstr ""
+
+#. A state
+msgid "On"
+msgstr ""
+
+#. A state
+msgid "Off"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+#. What kind of file something is
+msgid "Kind"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Username"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+#. Such as of a server or a person
+msgid "Address"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+#. A file, not the menu
+msgid "File"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Devices"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Color"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Appearance"
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Privacy"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Keyboard"
+msgstr ""
+
+#. The hardware
+msgid "Display"
+msgstr ""
+
+msgid "Sound"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Battery"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+#. RAM
+msgid "Memory"
+msgstr ""
+
+msgid "Help"
+msgstr ""
+
+msgid "Learn More"
+msgstr ""
+
+msgid "Get Started"
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+msgid "Sign In…"
+msgstr ""
+
+msgid "Sign Out"
+msgstr ""
+
+msgid "Turn On"
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+#. The side
+msgid "Left"
+msgstr ""
+
+#. The side
+msgid "Right"
+msgstr ""
+
+msgid "Center"
+msgstr ""
+
+#. The edge
+msgid "Top"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+#. The appearance, as opposed to dark
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+#. The place
+msgid "Trash"
+msgstr ""
+
+msgid "Quick Look"
+msgstr ""
+
+#. The verb
+msgid "Send"
+msgstr ""
+
+msgid "Send…"
+msgstr ""
+
+msgid "Receive"
+msgstr ""
+
+#. Such as files that were opened lately
+msgid "Recent"
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Sort By"
+msgstr ""
+
+msgid "View As"
+msgstr ""
+
+#. A way to show items
+msgid "List"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+#. Shown for a moment after copying something
+msgid "Copied"
+msgstr ""
+
+msgid "Move Up"
+msgstr ""
+
+msgid "Move Down"
+msgstr ""
+
+msgid "Rotate Left"
+msgstr ""
+
+msgid "Rotate Right"
+msgstr ""
+
+msgid "Previous Tab"
+msgstr ""
+
+msgid "Next Tab"
+msgstr ""
+
+#. The verb: keep at the top
+msgid "Pin"
+msgstr ""
+
+msgid "Unpin"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Not Now"
+msgstr ""

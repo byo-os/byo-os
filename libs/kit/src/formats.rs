@@ -1,10 +1,10 @@
 //! How times, dates and temperatures are written where someone lives.
 //!
 //! `byo-settings` decides that, from the domain `region` and what the system says, and has it in the object `region`. Who
-//! wants to follow it calls [`observe`] once, and [`shown`] for each format, which is written in the usual form:
+//! wants to follow it calls [`observe`] once, and [`time`] for each date or time, which is written in the usual form:
 //!
 //! ```ignore
-//! time.strftime(&formats::shown("%-d %B %Y at %H:%M")) // “December 27, 2026 at 2:05 PM” in the US
+//! formats::time(&time, "%-d %B %Y at %H:%M") // “December 27, 2026 at 2:05 PM” in the US, “27. Dezember 2026 um 14:05” in Germany
 //! ```
 //!
 //! [`crate::input::read`] listens to the object, so nobody else has to. Whoever wants to draw again when it changes gets
@@ -14,10 +14,14 @@ use std::sync::{OnceLock, RwLock};
 
 use byo::{Command, Prop};
 use jiff::civil::Weekday;
+use jiff::fmt::strtime::BrokenDownTime;
 
 use crate::dates::first_day_in;
+use crate::localized::numbers::{self, Digits, Numbers};
+use crate::localized::{self, dates};
 use crate::out::{SharedOut, val};
 use crate::props::get;
+use crate::{tr, trn};
 
 pub const OBSERVED: &str = "region";
 
@@ -42,7 +46,35 @@ pub struct Formats {
     pub first_day: Weekday,
     pub is_fahrenheit: bool,
     pub units: Units,
+    /// Separators and digits
+    pub numbers: Numbers,
+    /// The form of dates with only numbers, if it isn't that of the language
+    pub short_date: Option<&'static str>,
+    /// The code of the one that is used there, such as `BRL`
+    pub currency: &'static str,
 }
+
+/// The forms of short dates that people can choose, by what the last day of 2026 looks like
+pub const SHORT_DATES: [(&str, &str); 7] = [
+    ("31/12/2026", "dd/MM/y"),
+    ("31.12.2026", "dd.MM.y"),
+    ("31-12-2026", "dd-MM-y"),
+    ("12/31/2026", "M/d/y"),
+    ("2026-12-31", "y-MM-dd"),
+    ("2026/12/31", "y/MM/dd"),
+    ("2026.12.31", "y.MM.dd"),
+];
+
+/// How numbers can look
+pub const NUMBERS: [&str; 7] = [
+    "1,234.5",
+    "1.234,5",
+    "1 234,5",
+    "1 234.5",
+    "1’234.5",
+    "1234.5",
+    "1234,5",
+];
 
 /// As it is as long as nobody has said anything else
 const PLAIN: Formats = Formats {
@@ -51,6 +83,15 @@ const PLAIN: Formats = Formats {
     first_day: Weekday::Monday,
     is_fahrenheit: false,
     units: Units::Metric,
+    numbers: Numbers {
+        point: ".",
+        thousands: ",",
+        least: 4,
+        has_lakhs: false,
+        zero: '0',
+    },
+    short_date: None,
+    currency: "USD",
 };
 
 /// The props of the object, and what they mean
@@ -86,6 +127,8 @@ impl Formats {
                 _ if is_fahrenheit => Units::Us,
                 _ => Units::Metric,
             },
+            currency: currency_of(country),
+            ..PLAIN
         }
     }
 
@@ -121,6 +164,15 @@ impl Formats {
             "uk" => formats.units = Units::Uk,
             _ => {}
         }
+        match of("first-day") {
+            "monday" => formats.first_day = Weekday::Monday,
+            "sunday" => formats.first_day = Weekday::Sunday,
+            "saturday" => formats.first_day = Weekday::Saturday,
+            _ => {}
+        }
+        if let Some(known) = known_currency(of("currency")) {
+            formats.currency = known;
+        }
         (country, formats)
     }
 
@@ -148,10 +200,30 @@ impl Formats {
             val("first-day", first),
             val("temperature", if self.is_fahrenheit { "f" } else { "c" }),
             val("units", units),
+            val("currency", self.currency),
         ]
     }
 
     pub fn read(props: &[Prop]) -> Self {
+        // Numbers are as in the language, and as in the country if it has its own way.
+        let language = get(props, "language").unwrap_or_default();
+        let language = language.split(' ').next().unwrap_or_default();
+        let country = get(props, "country").unwrap_or_default();
+        let mut place = language.to_owned();
+        if country_of(language).is_empty() && !country.is_empty() && !language.is_empty() {
+            place = format!("{language}-{country}");
+        }
+        let mut numbers = Numbers::of(&place);
+        if let Some(example) = get(props, "numbers") {
+            numbers = numbers.like(example);
+        }
+        match get(props, "digits") {
+            Some("native") => numbers = numbers.digits(Digits::Native, &place),
+            Some("latin") => numbers = numbers.digits(Digits::Latin, &place),
+            _ => {}
+        }
+        let short = get(props, "short-date");
+        let short = SHORT_DATES.iter().find(|(name, _)| Some(*name) == short);
         Self {
             has_12_hours: get(props, "clock") == Some("12"),
             is_month_first: get(props, "date") == Some("month-first"),
@@ -166,6 +238,11 @@ impl Formats {
                 Some("uk") => Units::Uk,
                 _ => Units::Metric,
             },
+            numbers,
+            short_date: short.map(|(_, pattern)| *pattern),
+            currency: get(props, "currency")
+                .and_then(known_currency)
+                .unwrap_or(PLAIN.currency),
         }
     }
 
@@ -239,8 +316,11 @@ fn of_system(locale: String) -> System {
     }
 }
 
-/// Follow what `byo-settings` says.
+/// Follow what `byo-settings` says, also about the language. Until it has said so, that of the system is used.
 pub fn observe(out: &SharedOut) {
+    if heard().is_none() {
+        localized::set(&crate::language::wanted(""));
+    }
     out.batch(|em| em.observe(OBSERVED));
 }
 
@@ -272,6 +352,9 @@ pub fn hear(commands: &[Command]) -> bool {
         }
         let new = Some(Formats::read(&heard.0));
         has_changed |= heard.1 != new;
+        if let Some(languages) = get(&heard.0, "language") {
+            has_changed |= localized::set(&crate::language::wanted(languages));
+        }
         heard.1 = new;
     }
     has_changed
@@ -294,12 +377,181 @@ pub fn now() -> Formats {
     heard().unwrap_or(PLAIN)
 }
 
-/// See [`Formats::apply`].
+/// A format for `strftime`, for times in English and for those of programs. What people read is written by [`time`].
 pub fn shown(usual: &str) -> String {
     now().apply(usual)
 }
 
-/// `1 item`, or `3 items`
+/// A date or time as people write it in their language. `usual` is the form for `strftime` in English, with days before months and
+/// 24 hours, such as `%A, %-d %B`, `%-d %b %Y at %H:%M` or `%B %Y`.
+pub fn time(time: impl Into<BrokenDownTime>, usual: &str) -> String {
+    let time = time.into();
+    let language = localized::code();
+    let chosen = now();
+    if crate::language::main_part(&language) == "en" {
+        let format = chosen.apply(usual);
+        let text = time.to_string(&format);
+        return text.unwrap_or_else(|_| format.clone());
+    }
+    let mut usual = usual.to_owned();
+    if chosen.has_12_hours {
+        usual = usual.replace("%H:%M:%S", "%-I:%M:%S %p");
+        usual = usual.replace("%H:%M", "%-I:%M %p");
+    }
+    let text = dates::language(&language).write(&usual, &time);
+    localized::numbers().shape(&text)
+}
+
+/// A date with only numbers, such as `31/12/2026`
+pub fn short_date(date: impl Into<BrokenDownTime>) -> String {
+    let code = localized::code();
+    let now = now();
+    let language = dates::language(&code);
+    let usual = match crate::language::main_part(&code) == "en" {
+        true if now.is_month_first => "M/d/y",
+        true => "dd/MM/y",
+        false => language.short_date,
+    };
+    let mut out = String::new();
+    let pattern = now.short_date.unwrap_or(usual);
+    language.fill(pattern, &date.into(), &mut out);
+    localized::numbers().shape(&out)
+}
+
+/// The names of months in the language of people, as they are alone, and the days of the week in one letter or so, from Monday
+pub fn month_names() -> &'static [&'static str] {
+    dates::language(&localized::code()).lone_months
+}
+
+pub fn day_names() -> &'static [&'static str] {
+    dates::language(&localized::code()).lone_days
+}
+
+pub fn short_day_names() -> &'static [&'static str] {
+    dates::language(&localized::code()).short_days
+}
+
+pub fn day_letters() -> &'static [&'static str] {
+    dates::language(&localized::code()).letters
+}
+
+/// A number with as many digits after the point as there are, up to `digits`: `1,234.5`
+pub fn number(value: f64, digits: usize) -> String {
+    let text = format!("{value:.digits$}");
+    let text = match text.contains('.') {
+        true => text.trim_end_matches('0').trim_end_matches('.'),
+        false => &text,
+    };
+    localized::numbers()
+        .write(text)
+        .unwrap_or_else(|| text.to_owned())
+}
+
+/// A number with exactly that many digits after the point: `1,234.50`
+pub fn fixed(value: f64, digits: usize) -> String {
+    let text = format!("{value:.digits$}");
+    localized::numbers().write(&text).unwrap_or(text)
+}
+
+/// A part of something, of which 1 is all: `50%`
+pub fn percent(part: f64) -> String {
+    percent_in(&localized::code(), &localized::numbers(), part, 0)
+}
+
+pub(crate) fn percent_in(language: &str, numbers: &Numbers, part: f64, digits: usize) -> String {
+    let pattern = dates::language(language).percent;
+    let number = format!("{:.digits$}", part * 100.0);
+    let number = numbers.write(&number).unwrap_or(number);
+    let start = pattern.find(['#', '0']).unwrap_or(0);
+    let end = pattern.rfind('0').map_or(0, |i| i + 1);
+    format!("{}{number}{}", &pattern[..start], &pattern[end..])
+}
+
+/// An amount of money in a currency such as `EUR`: `1.234,50 €`
+pub fn money(amount: f64, currency: &str) -> String {
+    let digits = numbers::cents(currency);
+    let (code, numbers) = (localized::code(), localized::numbers());
+    numbers::money(&code, &numbers, amount, currency, digits)
+}
+
+/// The same with another number of digits after the point, such as for prices of shares
+pub fn exact_money(amount: f64, currency: &str, digits: usize) -> String {
+    let (code, numbers) = (localized::code(), localized::numbers());
+    numbers::money(&code, &numbers, amount, currency, digits)
+}
+
+const CURRENCIES: &[(&str, &[&str])] = &[
+    (
+        "EUR",
+        &[
+            "AT", "BE", "BG", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT",
+            "LU", "LV", "MT", "NL", "PT", "SI", "SK",
+        ],
+    ),
+    ("USD", &["US", "PR", "EC", "SV"]),
+    ("GBP", &["GB"]),
+    ("JPY", &["JP"]),
+    ("CNY", &["CN"]),
+    ("BRL", &["BR"]),
+    ("INR", &["IN"]),
+    ("KRW", &["KR"]),
+    ("RUB", &["RU"]),
+    ("UAH", &["UA"]),
+    ("PLN", &["PL"]),
+    ("SEK", &["SE"]),
+    ("NOK", &["NO"]),
+    ("DKK", &["DK"]),
+    ("CZK", &["CZ"]),
+    ("HUF", &["HU"]),
+    ("RON", &["RO"]),
+    ("TRY", &["TR"]),
+    ("CHF", &["CH", "LI"]),
+    ("CAD", &["CA"]),
+    ("AUD", &["AU"]),
+    ("NZD", &["NZ"]),
+    ("MXN", &["MX"]),
+    ("ARS", &["AR"]),
+    ("CLP", &["CL"]),
+    ("COP", &["CO"]),
+    ("PEN", &["PE"]),
+    ("UYU", &["UY"]),
+    ("ILS", &["IL", "PS"]),
+    ("SAR", &["SA"]),
+    ("AED", &["AE"]),
+    ("EGP", &["EG"]),
+    ("MAD", &["MA"]),
+    ("IRR", &["IR"]),
+    ("PKR", &["PK"]),
+    ("THB", &["TH"]),
+    ("VND", &["VN"]),
+    ("IDR", &["ID"]),
+    ("MYR", &["MY"]),
+    ("PHP", &["PH"]),
+    ("SGD", &["SG"]),
+    ("HKD", &["HK"]),
+    ("TWD", &["TW"]),
+    ("ZAR", &["ZA"]),
+    ("NGN", &["NG"]),
+    ("KES", &["KE"]),
+    ("MNT", &["MN"]),
+];
+
+/// The codes of currencies that people can choose
+pub fn currencies() -> impl Iterator<Item = &'static str> {
+    CURRENCIES.iter().map(|(code, _)| *code)
+}
+
+fn known_currency(code: &str) -> Option<&'static str> {
+    currencies().find(|c| *c == code)
+}
+
+/// The one that is used in a country
+pub fn currency_of(country: &str) -> &'static str {
+    let found = CURRENCIES.iter().find(|(_, all)| all.contains(&country));
+    found.map_or(PLAIN.currency, |(code, _)| code)
+}
+
+/// `1 item`, or `3 items`, only in English. Use [`trn!`](crate::trn) for what people read.
 pub fn count(number: usize, one: &str) -> String {
     match number {
         1 => format!("1 {one}"),
@@ -310,15 +562,16 @@ pub fn count(number: usize, one: &str) -> String {
 /// How long ago something was, for the middle of a sentence: `just now`, `5 minutes ago` or `2 years ago`. Both are in seconds
 /// since 1970. The clocks of two devices are never quite the same, so what is still to come was just now, too.
 pub fn ago(now: i64, then: i64) -> String {
-    let (number, what) = match now.saturating_sub(then) {
-        ..60 => return "just now".to_owned(),
-        s @ 60..3600 => (s / 60, "minute"),
-        s @ 3600..86_400 => (s / 3600, "hour"),
-        s @ 86_400..2_592_000 => (s / 86_400, "day"),
-        s @ 2_592_000..31_536_000 => (s / 2_592_000, "month"),
-        s => (s / 31_536_000, "year"),
-    };
-    format!("{} ago", count(number as usize, what))
+    match now.saturating_sub(then) {
+        ..60 => tr!("just now"),
+        s @ 60..3600 => trn!("{count} minute ago", "{count} minutes ago", s / 60),
+        s @ 3600..86_400 => trn!("{count} hour ago", "{count} hours ago", s / 3600),
+        s @ 86_400..2_592_000 => trn!("{count} day ago", "{count} days ago", s / 86_400),
+        s @ 2_592_000..31_536_000 => {
+            trn!("{count} month ago", "{count} months ago", s / 2_592_000)
+        }
+        s => trn!("{count} year ago", "{count} years ago", s / 31_536_000),
+    }
 }
 
 /// The same text for the start of a line: `Just now`
@@ -337,13 +590,28 @@ pub fn names(all: &[impl AsRef<str>], most: usize) -> String {
     };
     let mut parts: Vec<String> = all[..shown].iter().map(|n| n.as_ref().to_owned()).collect();
     if shown < all.len() {
-        parts.push(format!("{} more", all.len() - shown));
+        // Translators: After the names of people or things: “Ana, Ben and 3 more”
+        parts.push(trn!("{count} more", "{count} more", all.len() - shown));
     }
-    match parts.split_last() {
-        None => String::new(),
-        Some((last, [])) => last.clone(),
-        Some((last, others)) => format!("{} and {last}", others.join(", ")),
+    list(&parts)
+}
+
+/// `a`, `a and b` or `a, b and c`
+pub fn list(parts: &[impl AsRef<str>]) -> String {
+    let Some((last, others)) = parts.split_last() else {
+        return String::new();
+    };
+    let last = last.as_ref();
+    let Some((first, others)) = others.split_first() else {
+        return last.to_owned();
+    };
+    let mut start = first.as_ref().to_owned();
+    for next in others {
+        // Translators: Two of a list with more than two things
+        start = tr!("{start}, {next}", start, next = next.as_ref());
     }
+    // Translators: The end of a list of things
+    tr!("{start} and {last}", start, last)
 }
 
 /// The first letters of the first and the last name, for those without a picture. `None` if there are no letters.
@@ -357,9 +625,13 @@ pub fn initials(name: &str) -> Option<String> {
 
 /// The size of a file and so on: `1 byte`, `1.5 KB` or `234 MB`. A KB is 1000 bytes, as disks are sold.
 pub fn bytes(number: u64) -> String {
+    bytes_in(&localized::code(), &localized::numbers(), number)
+}
+
+pub(crate) fn bytes_in(language: &str, numbers: &Numbers, number: u64) -> String {
     const UNITS: [&str; 5] = ["KB", "MB", "GB", "TB", "PB"];
     if number < 1000 {
-        return count(number as usize, "byte");
+        return trn!("{count} byte", "{count} bytes", number);
     }
     let mut value = number as f64 / 1000.0;
     let mut unit = 0;
@@ -369,7 +641,17 @@ pub fn bytes(number: u64) -> String {
         unit += 1;
     }
     let digits = usize::from(value < 99.95);
-    format!("{value:.digits$} {}", UNITS[unit])
+    let text = format!("{value:.digits$}");
+    let text = numbers.write(&text).unwrap_or(text);
+    // Only these write it with other letters.
+    let unit = match &*crate::language::main_part(language) {
+        "fr" => ["Ko", "Mo", "Go", "To", "Po"][unit],
+        "ru" => ["КБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
+        "uk" => ["КБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
+        "he" => ["ק״ב", "מ״ב", "ג״ב", "ט״ב", "פ״ב"][unit],
+        _ => UNITS[unit],
+    };
+    format!("{text} {unit}")
 }
 
 /// How much of something is there: `3.1 of 16.0 GB`, with the unit only once if it is the same
@@ -379,26 +661,48 @@ pub fn part(done: u64, total: u64) -> String {
         (Some((number, a)), Some((_, b))) if a == b => number,
         _ => &done,
     };
-    format!("{done} of {total}")
+    // Translators: How much is done or used: “3.1 of 16.0 GB”
+    tr!("{done} of {total}", done, total)
 }
 
 /// How long something still takes, as people say it. Nobody can know it exactly. `None` if it is too long to say
 /// anything.
 pub fn left(seconds: f64) -> Option<String> {
-    let several = |number: f64, what: &str| format!("{} remaining", count(number as usize, what));
+    let days = (seconds / 86400.0).round();
     Some(match seconds {
         s if !s.is_finite() || s > 60.0 * 86400.0 => return None,
-        ..5.5 => "a few seconds remaining".to_owned(),
-        ..55.0 => several((seconds / 5.0).ceil() * 5.0, "second"),
-        ..3300.0 => several((seconds / 60.0).round().max(1.0), "minute"),
+        ..5.5 => tr!("a few seconds remaining"),
+        ..55.0 => {
+            let seconds = (seconds / 5.0).ceil() * 5.0;
+            trn!(
+                "{count} second remaining",
+                "{count} seconds remaining",
+                seconds
+            )
+        }
+        ..3300.0 => {
+            let minutes = (seconds / 60.0).round().max(1.0);
+            trn!(
+                "{count} minute remaining",
+                "{count} minutes remaining",
+                minutes
+            )
+        }
         ..86400.0 => {
             let minutes = (seconds / 300.0).round() * 5.0;
             match (minutes / 60.0).floor() {
-                hours if minutes % 60.0 == 0.0 => several(hours, "hour"),
-                hours => format!("{hours} h {} min remaining", minutes % 60.0),
+                hours if minutes % 60.0 == 0.0 => {
+                    trn!("{count} hour remaining", "{count} hours remaining", hours)
+                }
+                // Translators: Both are short, as in “2 h 15 min”.
+                hours => tr!(
+                    "{hours} h {minutes} min remaining",
+                    hours,
+                    minutes = minutes % 60.0
+                ),
             }
         }
-        _ => several((seconds / 86400.0).round(), "day"),
+        _ => trn!("{count} day remaining", "{count} days remaining", days),
     })
 }
 
@@ -485,7 +789,7 @@ mod tests {
             (999_600, "1.0 MB"),
             (1_234_567, "1.2 MB"),
             (456_000_000_000, "456 GB"),
-            (2_000_000_000_000_000_000, "2000 PB"),
+            (2_000_000_000_000_000_000, "2,000 PB"),
         ];
         for (number, text) in all {
             assert_eq!(bytes(number), text);

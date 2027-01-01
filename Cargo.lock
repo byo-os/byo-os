@@ -4053,6 +4053,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-strings"
+version = "0.1.0"
+dependencies = [
+ "byo-kit",
+ "proc-macro2",
+ "serde_json",
+ "syn 2.0.115",
+ "toml 0.8.23",
+]
+
+[[package]]
 name = "byo-task-manager"
 version = "0.1.0"
 dependencies = [

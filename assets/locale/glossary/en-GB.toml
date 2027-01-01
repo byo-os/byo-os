@@ -1,0 +1,1312 @@
+# Glossary: British English
+# Sources used:
+# - Apple user guides, en-gb: support.apple.com/en-gb/guide/mac-help/ (deleting files, appearance, Desktop & Dock) and
+#   support.apple.com/en-gb/102650 (keyboard shortcuts)
+# - GNOME en_GB translations (gtk, nautilus, gnome-control-center, epiphany), gitlab.gnome.org/GNOME/*/-/raw/main/po/en_GB.po
+# Most terms are the same as in American English. What is the same still has to be checked for spelling in running text.
+
+language = "en-GB"
+name = "English (United Kingdom)"
+
+[style]
+address = "“you”, as in American English. Change only spelling and the words listed here; keep the wording otherwise"
+buttons = "Verbs, as in the source"
+capitals = "As in the source: Title Case for menus, buttons and sidebars, sentence case elsewhere"
+quotes = "“ ” with ‘ ’ inside, as in the source and on macOS; apostrophe ’"
+punctuation = "As in the source; no serial comma (“files, folders and apps”)"
+numbers = "1,234.5; 50%; 12 MB; dates “1 January 2027” and 01/01/2027 (day first); 24-hour times; week starts on Monday"
+trash = "The Trash is the “Bin”: “Move to Bin”, “Empty Bin”, “the Bin”"
+spelling = "-our, -re, -ise/-yse, doubled l. Replace: color→colour, favorite→favourite, behavior→behaviour, neighbor→neighbour, honor→honour, labor→labour, flavor→flavour, humor→humour, center→centre, meter→metre (unit of length), liter→litre, theater→theatre, fiber→fibre, organize→organise, customize→customise, personalize→personalise, synchronize→synchronise, recognize→recognise, authorize→authorise, initialize→initialise, optimize→optimise, minimize→minimise, maximize→maximise, summarize→summarise, prioritize→prioritise, visualize→visualise, analyze→analyse, paralyze→paralyse, canceled→cancelled, canceling→cancelling, labeled→labelled, modeling→modelling, traveling→travelling, signaled→signalled, fulfill→fulfil, enrollment→enrolment, catalog→catalogue, dialog→dialogue, analog→analogue, gray→grey, license (noun)→licence, defense→defence, offense→offence, practice (verb)→practise, aging→ageing, judgment (not in law)→judgement, check box→tickbox, trash→bin, vacation→holiday, fall (season)→autumn, cellular→mobile, zip code→postcode, math→maths, period (punctuation)→full stop"
+keep = "“program” (software), “disk” (computer), “license” as a verb, “practice” as a noun. Never change names of things in code, file names, commands, placeholders or protocol words such as “color” in a setting key"
+plural_forms = "nplurals=2; plural=(n != 1);"
+
+[[term]]
+en = "File"
+to = "File"
+
+[[term]]
+en = "Edit"
+to = "Edit"
+
+[[term]]
+en = "View"
+to = "View"
+
+[[term]]
+en = "Window"
+to = "Window"
+
+[[term]]
+en = "Help"
+to = "Help"
+
+[[term]]
+en = "Go"
+to = "Go"
+
+[[term]]
+en = "Folder"
+to = "Folder"
+
+[[term]]
+en = "Document"
+to = "Document"
+
+[[term]]
+en = "Desktop"
+to = "Desktop"
+
+[[term]]
+en = "Dock"
+to = "Dock"
+
+[[term]]
+en = "Taskbar"
+to = "Taskbar"
+
+[[term]]
+en = "Menu"
+to = "Menu"
+
+[[term]]
+en = "Menu bar"
+to = "Menu bar"
+
+[[term]]
+en = "Toolbar"
+to = "Toolbar"
+
+[[term]]
+en = "Sidebar"
+to = "Sidebar"
+
+[[term]]
+en = "Tab"
+to = "Tab"
+
+[[term]]
+en = "Button"
+to = "Button"
+
+[[term]]
+en = "Checkbox"
+to = "Tickbox"
+avoid = ["Checkbox"]
+
+[[term]]
+en = "Slider"
+to = "Slider"
+
+[[term]]
+en = "Field"
+to = "Field"
+
+[[term]]
+en = "Dialog"
+to = "Dialogue"
+avoid = ["Dialog"]
+
+[[term]]
+en = "Notification"
+to = "Notification"
+
+[[term]]
+en = "Alert"
+to = "Alert"
+
+[[term]]
+en = "Shortcut"
+to = "Shortcut"
+
+[[term]]
+en = "Setting"
+to = "Setting"
+
+[[term]]
+en = "Settings"
+to = "Settings"
+
+[[term]]
+en = "Defaults"
+to = "Defaults"
+
+[[term]]
+en = "Preferences"
+to = "Preferences"
+
+[[term]]
+en = "Appearance"
+to = "Appearance"
+
+[[term]]
+en = "Theme"
+to = "Theme"
+
+[[term]]
+en = "Accent color"
+to = "Accent colour"
+avoid = ["Accent color"]
+
+[[term]]
+en = "Wallpaper"
+to = "Wallpaper"
+
+[[term]]
+en = "Icon"
+to = "Icon"
+
+[[term]]
+en = "Font"
+to = "Font"
+
+[[term]]
+en = "Typeface"
+to = "Typeface"
+
+[[term]]
+en = "Bold"
+to = "Bold"
+
+[[term]]
+en = "Italic"
+to = "Italic"
+
+[[term]]
+en = "Underline"
+to = "Underline"
+
+[[term]]
+en = "Clipboard"
+to = "Clipboard"
+
+[[term]]
+en = "Cut"
+to = "Cut"
+
+[[term]]
+en = "Copy"
+to = "Copy"
+
+[[term]]
+en = "Paste"
+to = "Paste"
+
+[[term]]
+en = "Undo"
+to = "Undo"
+
+[[term]]
+en = "Redo"
+to = "Redo"
+
+[[term]]
+en = "Select"
+to = "Select"
+
+[[term]]
+en = "Select All"
+to = "Select All"
+
+[[term]]
+en = "Find"
+to = "Find"
+
+[[term]]
+en = "Replace"
+to = "Replace"
+
+[[term]]
+en = "Search"
+to = "Search"
+
+[[term]]
+en = "Filter"
+to = "Filter"
+
+[[term]]
+en = "Sort"
+to = "Sort"
+
+[[term]]
+en = "Delete"
+to = "Delete"
+
+[[term]]
+en = "Remove"
+to = "Remove"
+
+[[term]]
+en = "Move to Trash"
+to = "Move to Bin"
+avoid = ["Move to Trash"]
+
+[[term]]
+en = "Trash"
+to = "Bin"
+avoid = ["Trash"]
+
+[[term]]
+en = "Empty Trash"
+to = "Empty Bin"
+avoid = ["Empty Trash"]
+
+[[term]]
+en = "Restore"
+to = "Restore"
+
+[[term]]
+en = "Rename"
+to = "Rename"
+
+[[term]]
+en = "Duplicate"
+to = "Duplicate"
+
+[[term]]
+en = "New"
+to = "New"
+
+[[term]]
+en = "Open"
+to = "Open"
+
+[[term]]
+en = "Open With"
+to = "Open With"
+
+[[term]]
+en = "Close"
+to = "Close"
+
+[[term]]
+en = "Save"
+to = "Save"
+
+[[term]]
+en = "Save As…"
+to = "Save As…"
+
+[[term]]
+en = "Don't Save"
+to = "Don't Save"
+
+[[term]]
+en = "Cancel"
+to = "Cancel"
+
+[[term]]
+en = "OK"
+to = "OK"
+
+[[term]]
+en = "Done"
+to = "Done"
+
+[[term]]
+en = "Apply"
+to = "Apply"
+
+[[term]]
+en = "Add"
+to = "Add"
+
+[[term]]
+en = "Create"
+to = "Create"
+
+[[term]]
+en = "Continue"
+to = "Continue"
+
+[[term]]
+en = "Skip"
+to = "Skip"
+
+[[term]]
+en = "Back"
+to = "Back"
+
+[[term]]
+en = "Next"
+to = "Next"
+
+[[term]]
+en = "Previous"
+to = "Previous"
+
+[[term]]
+en = "Quit"
+to = "Quit"
+
+[[term]]
+en = "Force Quit"
+to = "Force Quit"
+
+[[term]]
+en = "Restart"
+to = "Restart"
+
+[[term]]
+en = "Shut Down"
+to = "Shut Down"
+
+[[term]]
+en = "Sleep"
+to = "Sleep"
+
+[[term]]
+en = "Lock Screen"
+to = "Lock Screen"
+
+[[term]]
+en = "Log In"
+to = "Log In"
+
+[[term]]
+en = "Log Out"
+to = "Log Out"
+
+[[term]]
+en = "User"
+to = "User"
+
+[[term]]
+en = "Account"
+to = "Account"
+
+[[term]]
+en = "Administrator"
+to = "Administrator"
+
+[[term]]
+en = "Guest"
+to = "Guest"
+
+[[term]]
+en = "Password"
+to = "Password"
+
+[[term]]
+en = "Passkey"
+to = "Passkey"
+
+[[term]]
+en = "Username"
+to = "Username"
+
+[[term]]
+en = "Email"
+to = "Email"
+
+[[term]]
+en = "Email address"
+to = "Email address"
+
+[[term]]
+en = "Mailbox"
+to = "Mailbox"
+
+[[term]]
+en = "Inbox"
+to = "Inbox"
+
+[[term]]
+en = "Drafts"
+to = "Drafts"
+
+[[term]]
+en = "Sent"
+to = "Sent"
+
+[[term]]
+en = "Junk"
+to = "Junk"
+
+[[term]]
+en = "Attachment"
+to = "Attachment"
+
+[[term]]
+en = "Reply"
+to = "Reply"
+
+[[term]]
+en = "Forward"
+to = "Forward"
+
+[[term]]
+en = "Message"
+to = "Message"
+
+[[term]]
+en = "Chat"
+to = "Chat"
+
+[[term]]
+en = "Contact"
+to = "Contact"
+
+[[term]]
+en = "Group"
+to = "Group"
+
+[[term]]
+en = "Invite"
+to = "Invite"
+
+[[term]]
+en = "Share"
+to = "Share"
+
+[[term]]
+en = "Shared"
+to = "Shared"
+
+[[term]]
+en = "Link"
+to = "Link"
+note = "address"
+
+[[term]]
+en = "Link"
+to = "Link"
+note = "verb: devices"
+
+[[term]]
+en = "Device"
+to = "Device"
+
+[[term]]
+en = "Computer"
+to = "Computer"
+
+[[term]]
+en = "Phone"
+to = "Phone"
+
+[[term]]
+en = "Tablet"
+to = "Tablet"
+
+[[term]]
+en = "Display"
+to = "Display"
+
+[[term]]
+en = "Screen"
+to = "Screen"
+
+[[term]]
+en = "Resolution"
+to = "Resolution"
+
+[[term]]
+en = "Brightness"
+to = "Brightness"
+
+[[term]]
+en = "Battery"
+to = "Battery"
+
+[[term]]
+en = "Charging"
+to = "Charging"
+
+[[term]]
+en = "Power"
+to = "Power"
+
+[[term]]
+en = "Network"
+to = "Network"
+
+[[term]]
+en = "Wi-Fi"
+to = "Wi-Fi"
+
+[[term]]
+en = "Bluetooth"
+to = "Bluetooth"
+
+[[term]]
+en = "Connect"
+to = "Connect"
+
+[[term]]
+en = "Disconnect"
+to = "Disconnect"
+
+[[term]]
+en = "Connected"
+to = "Connected"
+
+[[term]]
+en = "Offline"
+to = "Offline"
+
+[[term]]
+en = "Airplane mode"
+to = "Airplane mode"
+
+[[term]]
+en = "Hotspot"
+to = "Hotspot"
+
+[[term]]
+en = "Router"
+to = "Router"
+
+[[term]]
+en = "Server"
+to = "Server"
+
+[[term]]
+en = "Address"
+to = "Address"
+
+[[term]]
+en = "Port"
+to = "Port"
+
+[[term]]
+en = "Proxy"
+to = "Proxy"
+
+[[term]]
+en = "Firewall"
+to = "Firewall"
+
+[[term]]
+en = "Permission"
+to = "Permission"
+
+[[term]]
+en = "Allow"
+to = "Allow"
+
+[[term]]
+en = "Don't Allow"
+to = "Don't Allow"
+
+[[term]]
+en = "Allow Once"
+to = "Allow Once"
+
+[[term]]
+en = "Block"
+to = "Block"
+
+[[term]]
+en = "Privacy"
+to = "Privacy"
+
+[[term]]
+en = "Security"
+to = "Security"
+
+[[term]]
+en = "Encryption"
+to = "Encryption"
+
+[[term]]
+en = "Encrypted"
+to = "Encrypted"
+
+[[term]]
+en = "Certificate"
+to = "Certificate"
+
+[[term]]
+en = "Key"
+to = "Key"
+
+[[term]]
+en = "Fingerprint"
+to = "Fingerprint"
+
+[[term]]
+en = "Update"
+to = "Update"
+note = "noun"
+
+[[term]]
+en = "Update"
+to = "Update"
+note = "verb"
+
+[[term]]
+en = "Install"
+to = "Install"
+
+[[term]]
+en = "Uninstall"
+to = "Uninstall"
+
+[[term]]
+en = "Version"
+to = "Version"
+
+[[term]]
+en = "Download"
+to = "Download"
+note = "noun"
+
+[[term]]
+en = "Download"
+to = "Download"
+note = "verb"
+
+[[term]]
+en = "Upload"
+to = "Upload"
+
+[[term]]
+en = "Downloads"
+to = "Downloads"
+
+[[term]]
+en = "Sync"
+to = "Sync"
+
+[[term]]
+en = "Backup"
+to = "Backup"
+
+[[term]]
+en = "Back Up"
+to = "Back Up"
+
+[[term]]
+en = "Disk"
+to = "Disk"
+note = "“disc” only for CDs, DVDs and Blu-ray"
+
+[[term]]
+en = "Drive"
+to = "Drive"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "on a disk"
+
+[[term]]
+en = "Volume"
+to = "Volume"
+note = "of sound"
+
+[[term]]
+en = "Partition"
+to = "Partition"
+
+[[term]]
+en = "Format"
+to = "Format"
+
+[[term]]
+en = "Erase"
+to = "Erase"
+
+[[term]]
+en = "Mount"
+to = "Mount"
+
+[[term]]
+en = "Eject"
+to = "Eject"
+
+[[term]]
+en = "Storage"
+to = "Storage"
+
+[[term]]
+en = "Memory"
+to = "Memory"
+
+[[term]]
+en = "Processor"
+to = "Processor"
+
+[[term]]
+en = "Graphics"
+to = "Graphics"
+
+[[term]]
+en = "Process"
+to = "Process"
+
+[[term]]
+en = "Task"
+to = "Task"
+
+[[term]]
+en = "App"
+to = "App"
+
+[[term]]
+en = "Application"
+to = "Application"
+
+[[term]]
+en = "Service"
+to = "Service"
+
+[[term]]
+en = "Component"
+to = "Component"
+
+[[term]]
+en = "Extension"
+to = "Extension"
+
+[[term]]
+en = "Browser"
+to = "Browser"
+
+[[term]]
+en = "Website"
+to = "Website"
+
+[[term]]
+en = "Web page"
+to = "Web page"
+
+[[term]]
+en = "Bookmark"
+to = "Bookmark"
+
+[[term]]
+en = "History"
+to = "History"
+
+[[term]]
+en = "Private window"
+to = "Private window"
+
+[[term]]
+en = "Cookie"
+to = "Cookie"
+
+[[term]]
+en = "Reload"
+to = "Reload"
+
+[[term]]
+en = "Home page"
+to = "Home page"
+
+[[term]]
+en = "Address bar"
+to = "Address bar"
+
+[[term]]
+en = "Terminal"
+to = "Terminal"
+
+[[term]]
+en = "Command"
+to = "Command"
+
+[[term]]
+en = "Console"
+to = "Console"
+
+[[term]]
+en = "Log"
+to = "Log"
+
+[[term]]
+en = "Error"
+to = "Error"
+
+[[term]]
+en = "Warning"
+to = "Warning"
+
+[[term]]
+en = "Crash"
+to = "Crash"
+
+[[term]]
+en = "Report"
+to = "Report"
+
+[[term]]
+en = "Feedback"
+to = "Feedback"
+
+[[term]]
+en = "License"
+to = "Licence"
+avoid = ["License"]
+note = "noun; the verb is “license”"
+
+[[term]]
+en = "Source code"
+to = "Source code"
+
+[[term]]
+en = "Repository"
+to = "Repository"
+
+[[term]]
+en = "Branch"
+to = "Branch"
+
+[[term]]
+en = "Commit"
+to = "Commit"
+
+[[term]]
+en = "Merge"
+to = "Merge"
+
+[[term]]
+en = "Conflict"
+to = "Conflict"
+
+[[term]]
+en = "Container"
+to = "Container"
+
+[[term]]
+en = "Virtual machine"
+to = "Virtual machine"
+
+[[term]]
+en = "Image"
+to = "Image"
+note = "of a container or disk"
+
+[[term]]
+en = "Snapshot"
+to = "Snapshot"
+
+[[term]]
+en = "Photo"
+to = "Photo"
+
+[[term]]
+en = "Picture"
+to = "Picture"
+
+[[term]]
+en = "Image"
+to = "Image"
+note = "picture"
+
+[[term]]
+en = "Video"
+to = "Video"
+
+[[term]]
+en = "Album"
+to = "Album"
+
+[[term]]
+en = "Camera"
+to = "Camera"
+
+[[term]]
+en = "Microphone"
+to = "Microphone"
+
+[[term]]
+en = "Screenshot"
+to = "Screenshot"
+
+[[term]]
+en = "Screen recording"
+to = "Screen recording"
+
+[[term]]
+en = "Record"
+to = "Record"
+
+[[term]]
+en = "Recording"
+to = "Recording"
+
+[[term]]
+en = "Crop"
+to = "Crop"
+
+[[term]]
+en = "Rotate"
+to = "Rotate"
+
+[[term]]
+en = "Flip"
+to = "Flip"
+
+[[term]]
+en = "Zoom In"
+to = "Zoom In"
+
+[[term]]
+en = "Zoom Out"
+to = "Zoom Out"
+
+[[term]]
+en = "Full Screen"
+to = "Full Screen"
+
+[[term]]
+en = "Play"
+to = "Play"
+
+[[term]]
+en = "Pause"
+to = "Pause"
+
+[[term]]
+en = "Stop"
+to = "Stop"
+
+[[term]]
+en = "Mute"
+to = "Mute"
+
+[[term]]
+en = "Playlist"
+to = "Playlist"
+
+[[term]]
+en = "Episode"
+to = "Episode"
+
+[[term]]
+en = "Podcast"
+to = "Podcast"
+
+[[term]]
+en = "Audiobook"
+to = "Audiobook"
+
+[[term]]
+en = "Chapter"
+to = "Chapter"
+
+[[term]]
+en = "Feed"
+to = "Feed"
+
+[[term]]
+en = "Article"
+to = "Article"
+
+[[term]]
+en = "Book"
+to = "Book"
+
+[[term]]
+en = "Dictionary"
+to = "Dictionary"
+
+[[term]]
+en = "Translation"
+to = "Translation"
+
+[[term]]
+en = "Calendar"
+to = "Calendar"
+
+[[term]]
+en = "Event"
+to = "Event"
+
+[[term]]
+en = "Reminder"
+to = "Reminder"
+
+[[term]]
+en = "Due date"
+to = "Due date"
+
+[[term]]
+en = "List"
+to = "List"
+
+[[term]]
+en = "Note"
+to = "Note"
+
+[[term]]
+en = "Spreadsheet"
+to = "Spreadsheet"
+
+[[term]]
+en = "Table"
+to = "Table"
+
+[[term]]
+en = "Row"
+to = "Row"
+
+[[term]]
+en = "Column"
+to = "Column"
+
+[[term]]
+en = "Cell"
+to = "Cell"
+
+[[term]]
+en = "Page"
+to = "Page"
+
+[[term]]
+en = "Print"
+to = "Print"
+
+[[term]]
+en = "Printer"
+to = "Printer"
+
+[[term]]
+en = "Scanner"
+to = "Scanner"
+
+[[term]]
+en = "PDF"
+to = "PDF"
+
+[[term]]
+en = "Location"
+to = "Location"
+
+[[term]]
+en = "Map"
+to = "Map"
+
+[[term]]
+en = "Directions"
+to = "Directions"
+
+[[term]]
+en = "Weather"
+to = "Weather"
+
+[[term]]
+en = "Forecast"
+to = "Forecast"
+
+[[term]]
+en = "Temperature"
+to = "Temperature"
+
+[[term]]
+en = "Language"
+to = "Language"
+
+[[term]]
+en = "Region"
+to = "Region"
+
+[[term]]
+en = "Time zone"
+to = "Time zone"
+
+[[term]]
+en = "Keyboard"
+to = "Keyboard"
+
+[[term]]
+en = "Keyboard layout"
+to = "Keyboard layout"
+
+[[term]]
+en = "Input method"
+to = "Input method"
+
+[[term]]
+en = "Mouse"
+to = "Mouse"
+
+[[term]]
+en = "Trackpad"
+to = "Trackpad"
+
+[[term]]
+en = "Pointer"
+to = "Pointer"
+
+[[term]]
+en = "Scroll"
+to = "Scroll"
+
+[[term]]
+en = "Scroll bar"
+to = "Scroll bar"
+
+[[term]]
+en = "Click"
+to = "Click"
+
+[[term]]
+en = "Double-click"
+to = "Double-click"
+
+[[term]]
+en = "Drag"
+to = "Drag"
+
+[[term]]
+en = "Drop"
+to = "Drop"
+
+[[term]]
+en = "Accessibility"
+to = "Accessibility"
+
+[[term]]
+en = "Contrast"
+to = "Contrast"
+
+[[term]]
+en = "Dark"
+to = "Dark"
+
+[[term]]
+en = "Light"
+to = "Light"
+
+[[term]]
+en = "Automatic"
+to = "Automatic"
+
+[[term]]
+en = "On"
+to = "On"
+
+[[term]]
+en = "Off"
+to = "Off"
+
+[[term]]
+en = "Enabled"
+to = "Enabled"
+
+[[term]]
+en = "Disabled"
+to = "Disabled"
+
+[[term]]
+en = "None"
+to = "None"
+
+[[term]]
+en = "All"
+to = "All"
+
+[[term]]
+en = "Other"
+to = "Other"
+
+[[term]]
+en = "Unknown"
+to = "Unknown"
+
+[[term]]
+en = "Untitled"
+to = "Untitled"
+
+[[term]]
+en = "Loading…"
+to = "Loading…"
+
+[[term]]
+en = "Waiting…"
+to = "Waiting…"
+
+[[term]]
+en = "Progress"
+to = "Progress"
+
+[[term]]
+en = "Agent"
+to = "Agent"
+
+[[term]]
+en = "Assistant"
+to = "Assistant"
+
+[[term]]
+en = "Model"
+to = "Model"
+
+[[term]]
+en = "Prompt"
+to = "Prompt"
+
+[[term]]
+en = "Provider"
+to = "Provider"
+
+[[term]]
+en = "API key"
+to = "API key"
+
+[[term]]
+en = "Plug-in"
+to = "Plug-in"
+
+[[term]]
+en = "Pin"
+to = "Pin"
+
+[[term]]
+en = "Archive"
+to = "Archive"
+
+[[term]]
+en = "Extract"
+to = "Extract"
+
+[[term]]
+en = "Compress"
+to = "Compress"
+
+[[term]]
+en = "Torrent"
+to = "Torrent"
+
+[[term]]
+en = "Seed"
+to = "Seed"
+
+[[term]]
+en = "Peer"
+to = "Peer"
+
+[[term]]
+en = "Shelf"
+to = "Shelf"
+
+[[term]]
+en = "Workspace"
+to = "Workspace"
+
+[[term]]
+en = "Gallery"
+to = "Gallery"
+
+[[term]]
+en = "Draft"
+to = "Draft"
+
+[[term]]
+en = "Template"
+to = "Template"
+
+[[term]]
+en = "Glossary"
+to = "Glossary"
+
+[[term]]
+en = "String"
+to = "String"
+
+[[term]]
+en = "Fuzzy"
+to = "Fuzzy"

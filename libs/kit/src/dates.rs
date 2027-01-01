@@ -5,6 +5,7 @@ use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::{Timestamp, ToSpan, Zoned};
 
 use crate::props::get;
+use crate::{formats, tr};
 
 /// Something that happens, on the clock here
 #[derive(Debug, Clone, PartialEq)]
@@ -31,13 +32,13 @@ pub fn plus(date: Date, days: i32) -> Date {
 /// `Today`, `Yesterday`, `Tomorrow` or `24 Dec`, and with the year if it is another one
 pub fn day(date: Date, today: Date) -> String {
     let usual = match days_between(today, date) {
-        -1 => return "Yesterday".to_owned(),
-        0 => return "Today".to_owned(),
-        1 => return "Tomorrow".to_owned(),
+        -1 => return tr!("Yesterday"),
+        0 => return tr!("Today"),
+        1 => return tr!("Tomorrow"),
         _ if date.year() == today.year() => "%-d %b",
         _ => "%-d %b %Y",
     };
-    date.strftime(&crate::formats::shown(usual)).to_string()
+    formats::time(date, usual)
 }
 
 /// A moment in seconds since 1970, as `today at 14:05`, `yesterday at 14:05`, `3 Mar at 14:05` or `3 Mar 2025 at 14:05`.
@@ -45,14 +46,14 @@ pub fn day(date: Date, today: Date) -> String {
 pub fn moment(seconds: i64, now: &Zoned) -> String {
     let time = Timestamp::from_second(seconds).unwrap_or(Timestamp::UNIX_EPOCH);
     let time = time.to_zoned(now.time_zone().clone());
-    let format = match days_between(now.date(), time.date()) {
-        -1 => "yesterday at %H:%M",
-        0 => "today at %H:%M",
-        1 => "tomorrow at %H:%M",
-        _ if time.year() == now.year() => "%-d %b at %H:%M",
-        _ => "%-d %b %Y at %H:%M",
-    };
-    time.strftime(&crate::formats::shown(format)).to_string()
+    let clock = formats::time(&time, "%H:%M");
+    match days_between(now.date(), time.date()) {
+        -1 => tr!("yesterday at {clock}", clock),
+        0 => tr!("today at {clock}", clock),
+        1 => tr!("tomorrow at {clock}", clock),
+        _ if time.year() == now.year() => formats::time(&time, "%-d %b at %H:%M"),
+        _ => formats::time(&time, "%-d %b %Y at %H:%M"),
+    }
 }
 
 /// Minutes since the start of a day
