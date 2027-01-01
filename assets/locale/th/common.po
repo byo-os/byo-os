@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "ไฟล์"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "แก้ไข"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "มุมมอง"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "แทรก"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "รูปแบบ"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "ไป"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "หน้าต่าง"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "ช่วยเหลือ"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "เครื่องมือ"
 
 msgid "OK"
-msgstr ""
+msgstr "ตกลง"
 
 msgid "Cancel"
-msgstr ""
+msgstr "ยกเลิก"
 
 msgid "Done"
-msgstr ""
+msgstr "เสร็จสิ้น"
 
 msgid "Save"
-msgstr ""
+msgstr "บันทึก"
 
 msgid "Save As…"
-msgstr ""
+msgstr "บันทึกเป็น…"
 
 msgid "Save…"
-msgstr ""
+msgstr "บันทึก…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "ไม่บันทึก"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "ไม่บันทึก"
 
 msgid "Delete"
-msgstr ""
+msgstr "ลบ"
 
 msgid "Delete…"
-msgstr ""
+msgstr "ลบ…"
 
 msgid "Remove"
-msgstr ""
+msgstr "เอาออก"
 
 msgid "Remove…"
-msgstr ""
+msgstr "เอาออก…"
 
 msgid "Add"
-msgstr ""
+msgstr "เพิ่ม"
 
 msgid "Add…"
-msgstr ""
+msgstr "เพิ่ม…"
 
 msgid "Create"
-msgstr ""
+msgstr "สร้าง"
 
 msgid "Continue"
-msgstr ""
+msgstr "ดำเนินการต่อ"
 
 msgid "Skip"
-msgstr ""
+msgstr "ข้าม"
 
 msgid "Try Again"
-msgstr ""
+msgstr "ลองอีกครั้ง"
 
 msgid "Allow"
-msgstr ""
+msgstr "อนุญาต"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "ไม่อนุญาต"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "ไม่อนุญาต"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "อนุญาตหนึ่งครั้ง"
 
 msgid "More Info"
-msgstr ""
+msgstr "ข้อมูลเพิ่มเติม"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "คืนค่าเริ่มต้น"
 
 msgid "Settings"
-msgstr ""
+msgstr "การตั้งค่า"
 
 msgid "Settings…"
-msgstr ""
+msgstr "การตั้งค่า…"
 
 msgid "Search"
-msgstr ""
+msgstr "ค้นหา"
 
 msgid "Print"
-msgstr ""
+msgstr "พิมพ์"
 
 msgid "Print…"
-msgstr ""
+msgstr "พิมพ์…"
 
 msgid "Share"
-msgstr ""
+msgstr "แชร์"
 
 msgid "Share…"
-msgstr ""
+msgstr "แชร์…"
 
 msgid "Undo"
-msgstr ""
+msgstr "เลิกทำ"
 
 msgid "Redo"
-msgstr ""
+msgstr "ทำกลับมาใหม่"
 
 msgid "Cut"
-msgstr ""
+msgstr "ตัด"
 
 msgid "Copy"
-msgstr ""
+msgstr "คัดลอก"
 
 msgid "Paste"
-msgstr ""
+msgstr "วาง"
 
 msgid "Select All"
-msgstr ""
+msgstr "เลือกทั้งหมด"
 
 msgid "Quit"
-msgstr ""
+msgstr "ออก"
 
 msgid "Find"
-msgstr ""
+msgstr "ค้นหา"
 
 msgid "Find…"
-msgstr ""
+msgstr "ค้นหา…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "ค้นหาถัดไป"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "ค้นหาก่อนหน้า"
 
 msgid "Replace"
-msgstr ""
+msgstr "แทนที่"
 
 msgid "Replace…"
-msgstr ""
+msgstr "แทนที่…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "แทนที่ทั้งหมด"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "ปิด"
 
 msgid "Close Window"
-msgstr ""
+msgstr "ปิดหน้าต่าง"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "เปิด"
 
 msgid "Open…"
-msgstr ""
+msgstr "เปิด…"
 
 msgid "Open With"
-msgstr ""
+msgstr "เปิดด้วย"
 
 msgid "Open With…"
-msgstr ""
+msgstr "เปิดด้วย…"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "กลับ"
 
 msgid "Forward"
-msgstr ""
+msgstr "ไปข้างหน้า"
 
 msgid "Next"
-msgstr ""
+msgstr "ถัดไป"
 
 msgid "Previous"
-msgstr ""
+msgstr "ก่อนหน้า"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "แก้ไข"
 
 msgid "Edit…"
-msgstr ""
+msgstr "แก้ไข…"
 
 msgid "Rename"
-msgstr ""
+msgstr "เปลี่ยนชื่อ"
 
 msgid "Rename…"
-msgstr ""
+msgstr "เปลี่ยนชื่อ…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "ทำสำเนา"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "ใหม่"
 
 msgid "New Window"
-msgstr ""
+msgstr "หน้าต่างใหม่"
 
 msgid "New Tab"
-msgstr ""
+msgstr "แท็บใหม่"
 
 msgid "New Folder"
-msgstr ""
+msgstr "โฟลเดอร์ใหม่"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "ปิดแท็บ"
 
 msgid "Choose…"
-msgstr ""
+msgstr "เลือก…"
 
 msgid "Change…"
-msgstr ""
+msgstr "เปลี่ยน…"
 
 msgid "Apply"
-msgstr ""
+msgstr "นำไปใช้"
 
 msgid "Reset"
-msgstr ""
+msgstr "รีเซ็ต"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "ล้าง"
 
 msgid "Refresh"
-msgstr ""
+msgstr "รีเฟรช"
 
 msgid "Reload"
-msgstr ""
+msgstr "โหลดใหม่"
 
 msgid "Update"
-msgstr ""
+msgstr "อัปเดต"
 
 msgid "Install"
-msgstr ""
+msgstr "ติดตั้ง"
 
 msgid "Install…"
-msgstr ""
+msgstr "ติดตั้ง…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "ถอนการติดตั้ง"
 
 msgid "Download"
-msgstr ""
+msgstr "ดาวน์โหลด"
 
 msgid "Export…"
-msgstr ""
+msgstr "ส่งออก…"
 
 msgid "Import…"
-msgstr ""
+msgstr "นำเข้า…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "แสดง"
 
 msgid "Hide"
-msgstr ""
+msgstr "ซ่อน"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "แสดงในไฟล์"
 
 msgid "Show Info"
-msgstr ""
+msgstr "แสดงข้อมูล"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "ย้ายไปที่ถังขยะ"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "ขยาย"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "ย่อ"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "ขนาดจริง"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "ซูมให้พอดี"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "เข้าสู่โหมดเต็มหน้าจอ"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "ออกจากโหมดเต็มหน้าจอ"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "กำหนดแถบเครื่องมือเอง…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "ซ่อนแถบด้านข้าง"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "แสดงแถบด้านข้าง"
 
 msgid "Play"
-msgstr ""
+msgstr "เล่น"
 
 msgid "Pause"
-msgstr ""
+msgstr "พัก"
 
 msgid "Resume"
-msgstr ""
+msgstr "ทำต่อ"
 
 msgid "Stop"
-msgstr ""
+msgstr "หยุด"
 
 msgid "Mute"
-msgstr ""
+msgstr "ปิดเสียง"
 
 msgid "Connect"
-msgstr ""
+msgstr "เชื่อมต่อ"
 
 msgid "Connect…"
-msgstr ""
+msgstr "เชื่อมต่อ…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "เลิกเชื่อมต่อ"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "กำลังเชื่อมต่อ…"
 
 msgid "Connected"
-msgstr ""
+msgstr "เชื่อมต่อแล้ว"
 
 msgid "Not connected"
-msgstr ""
+msgstr "ไม่ได้เชื่อมต่อ"
 
 msgid "Loading…"
-msgstr ""
+msgstr "กำลังโหลด…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "กำลังรอ…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "กำลังค้นหา…"
 
 msgid "Paused"
-msgstr ""
+msgstr "พักอยู่"
 
 msgid "No Results"
-msgstr ""
+msgstr "ไม่มีผลลัพธ์"
 
 msgid "No results"
-msgstr ""
+msgstr "ไม่มีผลลัพธ์"
 
 msgid "Untitled"
-msgstr ""
+msgstr "ไม่มีชื่อ"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "ไม่มี"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "ทั้งหมด"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "อื่นๆ"
 
 msgid "Unknown"
-msgstr ""
+msgstr "ไม่ทราบ"
 
 msgid "Automatic"
-msgstr ""
+msgstr "อัตโนมัติ"
 
 msgid "Default"
-msgstr ""
+msgstr "ค่าเริ่มต้น"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "กำหนดเอง"
 
 msgid "Custom…"
-msgstr ""
+msgstr "กำหนดเอง…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "เปิด"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "ปิด"
 
 msgid "Yes"
-msgstr ""
+msgstr "ใช่"
 
 msgid "No"
-msgstr ""
+msgstr "ไม่ใช่"
 
 msgid "Never"
-msgstr ""
+msgstr "ไม่เลย"
 
 msgid "Always"
-msgstr ""
+msgstr "เสมอ"
 
 msgid "Today"
-msgstr ""
+msgstr "วันนี้"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "เมื่อวานนี้"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "พรุ่งนี้"
 
 msgid "Name"
-msgstr ""
+msgstr "ชื่อ"
 
 msgid "Title"
-msgstr ""
+msgstr "ชื่อเรื่อง"
 
 msgid "Size"
-msgstr ""
+msgstr "ขนาด"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "ชนิด"
 
 msgid "Type"
-msgstr ""
+msgstr "ประเภท"
 
 msgid "Status"
-msgstr ""
+msgstr "สถานะ"
 
 msgid "Date"
-msgstr ""
+msgstr "วันที่"
 
 msgid "Time"
-msgstr ""
+msgstr "เวลา"
 
 msgid "Description"
-msgstr ""
+msgstr "คำอธิบาย"
 
 msgid "Details"
-msgstr ""
+msgstr "รายละเอียด"
 
 msgid "Version"
-msgstr ""
+msgstr "เวอร์ชัน"
 
 msgid "Password"
-msgstr ""
+msgstr "รหัสผ่าน"
 
 msgid "Username"
-msgstr ""
+msgstr "ชื่อผู้ใช้"
 
 msgid "Email"
-msgstr ""
+msgstr "อีเมล"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "ที่อยู่"
 
 msgid "Folder"
-msgstr ""
+msgstr "โฟลเดอร์"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "ไฟล์"
 
 msgid "Files"
-msgstr ""
+msgstr "ไฟล์"
 
 msgid "Device"
-msgstr ""
+msgstr "อุปกรณ์"
 
 msgid "Devices"
-msgstr ""
+msgstr "อุปกรณ์"
 
 msgid "Computer"
-msgstr ""
+msgstr "คอมพิวเตอร์"
 
 msgid "Phone"
-msgstr ""
+msgstr "โทรศัพท์"
 
 msgid "Color"
-msgstr ""
+msgstr "สี"
 
 msgid "Font"
-msgstr ""
+msgstr "ฟอนต์"
 
 msgid "Language"
-msgstr ""
+msgstr "ภาษา"
 
 msgid "Region"
-msgstr ""
+msgstr "ภูมิภาค"
 
 msgid "General"
-msgstr ""
+msgstr "ทั่วไป"
 
 msgid "Appearance"
-msgstr ""
+msgstr "รูปลักษณ์"
 
 msgid "Advanced"
-msgstr ""
+msgstr "ขั้นสูง"
 
 msgid "Privacy"
-msgstr ""
+msgstr "ความเป็นส่วนตัว"
 
 msgid "Notifications"
-msgstr ""
+msgstr "การแจ้งเตือน"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "แป้นพิมพ์"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "จอภาพ"
 
 msgid "Sound"
-msgstr ""
+msgstr "เสียง"
 
 msgid "Network"
-msgstr ""
+msgstr "เครือข่าย"
 
 msgid "Battery"
-msgstr ""
+msgstr "แบตเตอรี่"
 
 msgid "Storage"
-msgstr ""
+msgstr "พื้นที่จัดเก็บข้อมูล"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "หน่วยความจำ"
 
 msgid "Help"
-msgstr ""
+msgstr "ช่วยเหลือ"
 
 msgid "Learn More"
-msgstr ""
+msgstr "เรียนรู้เพิ่มเติม"
 
 msgid "Get Started"
-msgstr ""
+msgstr "เริ่มต้นใช้งาน"
 
 msgid "Sign In"
-msgstr ""
+msgstr "ลงชื่อเข้า"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "ลงชื่อเข้า…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "ลงชื่อออก"
 
 msgid "Turn On"
-msgstr ""
+msgstr "เปิดใช้"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "ปิดใช้"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "ซ้าย"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "ขวา"
 
 msgid "Center"
-msgstr ""
+msgstr "กึ่งกลาง"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "บน"
 
 msgid "Bottom"
-msgstr ""
+msgstr "ล่าง"
 
 msgid "Small"
-msgstr ""
+msgstr "เล็ก"
 
 msgid "Medium"
-msgstr ""
+msgstr "กลาง"
 
 msgid "Large"
-msgstr ""
+msgstr "ใหญ่"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "สว่าง"
 
 msgid "Dark"
-msgstr ""
+msgstr "มืด"
 
 msgid "Desktop"
-msgstr ""
+msgstr "เดสก์ท็อป"
 
 msgid "Downloads"
-msgstr ""
+msgstr "ดาวน์โหลด"
 
 msgid "Documents"
-msgstr ""
+msgstr "เอกสาร"
 
 msgid "Pictures"
-msgstr ""
+msgstr "รูปภาพ"
 
 msgid "Music"
-msgstr ""
+msgstr "เพลง"
 
 msgid "Videos"
-msgstr ""
+msgstr "วิดีโอ"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "ถังขยะ"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "ดูอย่างรวดเร็ว"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "ส่ง"
 
 msgid "Send…"
-msgstr ""
+msgstr "ส่ง…"
 
 msgid "Receive"
-msgstr ""
+msgstr "รับ"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "ล่าสุด"
 
 msgid "Favorites"
-msgstr ""
+msgstr "รายการโปรด"
 
 msgid "Sort By"
-msgstr ""
+msgstr "จัดเรียงตาม"
 
 msgid "View As"
-msgstr ""
+msgstr "แสดงเป็น"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "รายการ"
 
 msgid "Grid"
-msgstr ""
+msgstr "ตารางไอคอน"
 
 msgid "Error"
-msgstr ""
+msgstr "ข้อผิดพลาด"
 
 msgid "Warning"
-msgstr ""
+msgstr "คำเตือน"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "คัดลอกแล้ว"
 
 msgid "Move Up"
-msgstr ""
+msgstr "เลื่อนขึ้น"
 
 msgid "Move Down"
-msgstr ""
+msgstr "เลื่อนลง"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "หมุนไปทางซ้าย"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "หมุนไปทางขวา"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "แท็บก่อนหน้า"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "แท็บถัดไป"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "ปักหมุด"
 
 msgid "Unpin"
-msgstr ""
+msgstr "เลิกปักหมุด"
 
 msgid "Preview"
-msgstr ""
+msgstr "แสดงตัวอย่าง"
 
 msgid "Options"
-msgstr ""
+msgstr "ตัวเลือก"
 
 msgid "Not Now"
-msgstr ""
+msgstr "ไว้ภายหลัง"

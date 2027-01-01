@@ -6,98 +6,526 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: libs/kit/src/component/list.rs
+msgid "Programs"
+msgstr "โปรแกรม"
+
+#: libs/kit/src/component/list.rs
+msgid "Dictionaries"
+msgstr "พจนานุกรม"
+
+#: libs/kit/src/component/list.rs
+msgid "Voices"
+msgstr "เสียงพูด"
+
+#: libs/kit/src/component/list.rs
+msgid "Speech Models"
+msgstr "โมเดลเสียงพูด"
+
+#: libs/kit/src/component/list.rs
+msgid "Fonts"
+msgstr "ฟอนต์"
+
+#: libs/kit/src/component/list.rs
+msgid "“{name}” needs an https URL, a SHA-256 and a name"
+msgstr "“{name}” ต้องมี URL แบบ https, SHA-256 และชื่อ"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}, by running {command} in a terminal."
+msgstr "ติดตั้ง {name} เพื่อ{to} โดยเรียกใช้ {command} ในเทอร์มินัล"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}. It’s available from {website}."
+msgstr "ติดตั้ง {name} เพื่อ{to} โดยดาวน์โหลดได้จาก {website}"
+
+#: libs/kit/src/component.rs
+msgid "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
+msgstr "คำสั่งนี้ต้องใช้ Homebrew ซึ่งยังไม่ได้ติดตั้ง ดาวน์โหลดได้จาก brew.sh"
+
+#: libs/kit/src/component.rs
+msgid "The change wasn’t authorized."
+msgstr "การเปลี่ยนแปลงไม่ได้รับอนุญาต"
+
+#: libs/kit/src/component.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "ระบบของคุณไม่มีวิธีถามรหัสผ่านที่นี่"
+
+#: libs/kit/src/component.rs
+msgid "Unknown error"
+msgstr "ข้อผิดพลาดที่ไม่รู้จัก"
+
+#: libs/kit/src/component.rs
+msgid "Your system may ask for a password first."
+msgstr "ระบบอาจถามรหัสผ่านก่อน"
+
+#: libs/kit/src/component.rs
+msgid "Stopping…"
+msgstr "กำลังหยุด…"
+
+#: libs/kit/src/component.rs
+msgid "The installation can’t be stopped anymore."
+msgstr "หยุดการติดตั้งไม่ได้แล้ว"
+
+#: libs/kit/src/component.rs
+msgid "Homebrew runs this command:"
+msgstr "Homebrew จะเรียกใช้คำสั่งนี้:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
+msgstr "ติดตั้งแพ็กเกจ “{name}” จาก Nixpkgs สำหรับบัญชีของคุณเท่านั้น คุณยังเรียกใช้คำสั่งนี้ในเทอร์มินัลแล้วลองอีกครั้งได้ด้วย:"
+
+#: libs/kit/src/component.rs
+msgid "Installs the package “{name}” and its dependencies from your system’s package sources."
+msgstr "ติดตั้งแพ็กเกจ “{name}” และแพ็กเกจที่ต้องใช้จากแหล่งแพ็กเกจของระบบ"
+
+#: libs/kit/src/component.rs
+msgid "You can also run this command in a terminal, then try again:"
+msgstr "คุณยังเรียกใช้คำสั่งนี้ในเทอร์มินัลแล้วลองอีกครั้งได้ด้วย:"
+
+#: libs/kit/src/component.rs
+msgid "Run this command in a terminal, then try again."
+msgstr "เรียกใช้คำสั่งนี้ในเทอร์มินัล แล้วลองอีกครั้ง"
+
+#: libs/kit/src/component.rs
+msgid "{from} doesn’t offer {name} for this computer."
+msgstr "{from} ไม่มี {name} สำหรับคอมพิวเตอร์เครื่องนี้"
+
+#: libs/kit/src/component.rs
+msgid "Install {name} with your system’s package manager, then try again."
+msgstr "ติดตั้ง {name} ด้วยตัวจัดการแพ็กเกจของระบบ แล้วลองอีกครั้ง"
+
+#: libs/kit/src/component.rs
+msgid "Downloading {name}…"
+msgstr "กำลังดาวน์โหลด {name}…"
+
+#: libs/kit/src/component.rs
+msgid "Installing {name}…"
+msgstr "กำลังติดตั้ง {name}…"
+
+#. {to} is such as “play videos”.
+#: libs/kit/src/component.rs
+msgid "Install {name} to {to}"
+msgstr "ติดตั้ง {name} เพื่อ{to}"
+
+#: libs/kit/src/component.rs
+msgid "Less Info"
+msgstr "ข้อมูลน้อยลง"
+
+#: libs/kit/src/component.rs
+msgid "Hide Instructions"
+msgstr "ซ่อนวิธีทำ"
+
+#: libs/kit/src/component.rs
+msgid "Show Instructions"
+msgstr "แสดงวิธีทำ"
+
+#: libs/kit/src/component.rs
+msgid "Manage Components…"
+msgstr "จัดการส่วนประกอบ…"
+
+#: libs/kit/src/component.rs
+msgid "Downloading…"
+msgstr "กำลังดาวน์โหลด…"
+
+#: libs/kit/src/component.rs
+msgid "Installing…"
+msgstr "กำลังติดตั้ง…"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t download {name}: {why}"
+msgstr "ดาวน์โหลด {name} ไม่ได้: {why}"
+
+#: libs/kit/src/component.rs
+msgid "Couldn’t install {name}: {why}"
+msgstr "ติดตั้ง {name} ไม่ได้: {why}"
+
+#: libs/kit/src/consent.rs
+msgid "You’re only asked once. You can change this in Settings."
+msgstr "ระบบจะถามเพียงครั้งเดียว คุณเปลี่ยนได้ในการตั้งค่า"
+
+#: libs/kit/src/consent.rs
+msgid "Hide Details"
+msgstr "ซ่อนรายละเอียด"
+
+#: libs/kit/src/consent.rs
+msgid "Show Details"
+msgstr "แสดงรายละเอียด"
+
+#: libs/kit/src/dates.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} ครั้ง"
+
 #: libs/kit/src/dates.rs
 msgid "yesterday at {clock}"
-msgstr ""
+msgstr "เมื่อวานนี้ เวลา {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "today at {clock}"
-msgstr ""
+msgstr "วันนี้ เวลา {clock}"
 
 #: libs/kit/src/dates.rs
 msgid "tomorrow at {clock}"
-msgstr ""
+msgstr "พรุ่งนี้ เวลา {clock}"
+
+#: libs/kit/src/dictionary.rs
+msgid "Synonyms"
+msgstr "คำพ้องความหมาย"
+
+#: libs/kit/src/dictionary.rs
+msgid "Antonyms"
+msgstr "คำตรงข้าม"
+
+#: libs/kit/src/dictionary.rs
+msgid "Similar"
+msgstr "คล้ายกัน"
+
+#: libs/kit/src/dictionary.rs
+msgid "More general"
+msgstr "ความหมายกว้างกว่า"
+
+#: libs/kit/src/dictionary.rs
+msgid "More specific"
+msgstr "ความหมายเจาะจงกว่า"
+
+#: libs/kit/src/dictionary.rs
+msgid "Related"
+msgstr "ที่เกี่ยวข้อง"
+
+#: libs/kit/src/dictionary.rs
+msgid "See also"
+msgstr "ดูเพิ่มเติม"
+
+#: libs/kit/src/dictionary.rs
+msgid "Did you mean"
+msgstr "คุณหมายถึง"
+
+#: libs/kit/src/files.rs
+msgid "it isn’t a file"
+msgstr "ไม่ใช่ไฟล์"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain < > : \" / \\ | ? *"
+msgstr "ชื่อต้องไม่มี < > : \" / \\ | ? *"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t end with a period or a space"
+msgstr "ชื่อต้องไม่ลงท้ายด้วยจุดหรือช่องว่าง"
+
+#: libs/kit/src/files.rs
+msgid "This name is reserved by Windows"
+msgstr "ชื่อนี้สงวนไว้สำหรับ Windows"
+
+#: libs/kit/src/files.rs
+msgid "Names can’t contain “/”"
+msgstr "ชื่อต้องไม่มี “/”"
+
+#: libs/kit/src/folders.rs
+msgid "Public"
+msgstr "สาธารณะ"
+
+#: libs/kit/src/form.rs
+msgid "Remove {what}"
+msgstr "เอา {what} ออก"
 
 #: libs/kit/src/formats.rs
 msgid "just now"
-msgstr ""
+msgstr "เมื่อสักครู่"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute ago"
 msgid_plural "{count} minutes ago"
-msgstr[0] ""
+msgstr[0] "{count} นาทีที่แล้ว"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
-msgstr[0] ""
+msgstr[0] "{count} ชั่วโมงที่แล้ว"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
-msgstr[0] ""
+msgstr[0] "{count} วันที่แล้ว"
 
 #: libs/kit/src/formats.rs
 msgid "{count} month ago"
 msgid_plural "{count} months ago"
-msgstr[0] ""
+msgstr[0] "{count} เดือนที่แล้ว"
 
 #: libs/kit/src/formats.rs
 msgid "{count} year ago"
 msgid_plural "{count} years ago"
-msgstr[0] ""
+msgstr[0] "{count} ปีที่แล้ว"
 
 #. After the names of people or things: “Ana, Ben and 3 more”
 #: libs/kit/src/formats.rs
 msgid "{count} more"
 msgid_plural "{count} more"
-msgstr[0] ""
+msgstr[0] "อีก {count} รายการ"
 
 #. Two of a list with more than two things
 #: libs/kit/src/formats.rs
 msgid "{start}, {next}"
-msgstr ""
+msgstr "{start}, {next}"
 
 #. The end of a list of things
 #: libs/kit/src/formats.rs
 msgid "{start} and {last}"
-msgstr ""
+msgstr "{start} และ {last}"
 
 #: libs/kit/src/formats.rs
 msgid "{count} byte"
 msgid_plural "{count} bytes"
-msgstr[0] ""
+msgstr[0] "{count} ไบต์"
 
 #. How much is done or used: “3.1 of 16.0 GB”
 #: libs/kit/src/formats.rs
 msgid "{done} of {total}"
-msgstr ""
+msgstr "{done} จาก {total}"
 
 #: libs/kit/src/formats.rs
 msgid "a few seconds remaining"
-msgstr ""
+msgstr "เหลืออีกไม่กี่วินาที"
 
 #: libs/kit/src/formats.rs
 msgid "{count} second remaining"
 msgid_plural "{count} seconds remaining"
-msgstr[0] ""
+msgstr[0] "เหลืออีก {count} วินาที"
 
 #: libs/kit/src/formats.rs
 msgid "{count} minute remaining"
 msgid_plural "{count} minutes remaining"
-msgstr[0] ""
+msgstr[0] "เหลืออีก {count} นาที"
 
 #: libs/kit/src/formats.rs
 msgid "{count} hour remaining"
 msgid_plural "{count} hours remaining"
-msgstr[0] ""
+msgstr[0] "เหลืออีก {count} ชั่วโมง"
 
 #. Both are short, as in “2 h 15 min”.
 #: libs/kit/src/formats.rs
 msgid "{hours} h {minutes} min remaining"
-msgstr ""
+msgstr "เหลืออีก {hours} ชม. {minutes} นาที"
 
 #: libs/kit/src/formats.rs
 msgid "{count} day remaining"
 msgid_plural "{count} days remaining"
-msgstr[0] ""
+msgstr[0] "เหลืออีก {count} วัน"
+
+#: libs/kit/src/found.rs
+msgid "Contacts"
+msgstr "รายชื่อติดต่อ"
+
+#: libs/kit/src/found.rs
+msgid "Events"
+msgstr "กิจกรรม"
+
+#: libs/kit/src/found.rs
+msgid "Reminders"
+msgstr "เตือนความจำ"
+
+#: libs/kit/src/found.rs
+msgid "Mail"
+msgstr "เมล"
+
+#: libs/kit/src/found.rs
+msgid "Messages"
+msgstr "ข้อความ"
+
+#: libs/kit/src/found.rs
+msgid "Bookmarks"
+msgstr "ที่คั่นหน้า"
+
+#: libs/kit/src/found.rs
+msgid "History"
+msgstr "ประวัติ"
+
+#: libs/kit/src/found.rs
+msgid "Other Devices"
+msgstr "อุปกรณ์อื่นๆ"
+
+#: libs/kit/src/linked.rs
+msgid "Asleep"
+msgstr "พักเครื่องอยู่"
+
+#: libs/kit/src/linked.rs
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+#: libs/kit/src/linked.rs
+msgid "Laptop"
+msgstr "แล็ปท็อป"
+
+#: libs/kit/src/linked.rs
+msgid "Desktop computer"
+msgstr "คอมพิวเตอร์ตั้งโต๊ะ"
+
+#: libs/kit/src/linked.rs
+msgid "Tablet"
+msgstr "แท็บเล็ต"
+
+#: libs/kit/src/linked.rs
+msgid "Server"
+msgstr "เซิร์ฟเวอร์"
+
+#: libs/kit/src/linked.rs
+msgid "Unnamed Device"
+msgstr "อุปกรณ์ไม่มีชื่อ"
+
+#: libs/kit/src/linked.rs
+msgid "The service for remote connections isn’t running."
+msgstr "บริการสำหรับการเชื่อมต่อระยะไกลไม่ได้ทำงานอยู่"
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” is no longer linked with this device."
+msgstr "“{name}” ไม่ได้เชื่อมโยงกับอุปกรณ์เครื่องนี้แล้ว"
+
+#: libs/kit/src/linked.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "เชื่อมต่อกับ “{name}” ไม่ได้"
+
+#: libs/kit/src/linked.rs
+msgid "“{name}” doesn’t allow remote access."
+msgstr "“{name}” ไม่อนุญาตการเข้าถึงระยะไกล"
+
+#: libs/kit/src/settings.rs
+msgid "{app} Settings"
+msgstr "การตั้งค่า {app}"
+
+#: libs/kit/src/settings.rs
+msgid "Choose a Folder"
+msgstr "เลือกโฟลเดอร์"
+
+#: libs/kit/src/split.rs
+msgid "Sidebar"
+msgstr "แถบด้านข้าง"
+
+#: libs/kit/src/text_tools.rs
+msgid "Proofread"
+msgstr "พิสูจน์อักษร"
+
+#: libs/kit/src/text_tools.rs
+msgid "Rewrite"
+msgstr "เขียนใหม่"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Concise"
+msgstr "ทำให้กระชับ"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Friendly"
+msgstr "ทำให้เป็นมิตร"
+
+#: libs/kit/src/text_tools.rs
+msgid "Make Professional"
+msgstr "ทำให้เป็นมืออาชีพ"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text has changed"
+msgstr "ข้อความเปลี่ยนไปแล้ว"
+
+#: libs/kit/src/text_tools.rs
+msgid "The original text has changed since, so it wasn’t replaced."
+msgstr "ข้อความต้นฉบับเปลี่ยนไปแล้ว จึงไม่ได้แทนที่"
+
+#: libs/kit/src/text_tools.rs
+msgid "The text is too long"
+msgstr "ข้อความยาวเกินไป"
+
+#: libs/kit/src/text_tools.rs
+msgid "Select a shorter part of it."
+msgstr "เลือกข้อความให้สั้นลง"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools aren’t available"
+msgstr "เครื่องมือการเขียนใช้งานไม่ได้"
+
+#: libs/kit/src/text_tools.rs
+msgid "Check the Writing Tools settings."
+msgstr "ตรวจสอบการตั้งค่าเครื่องมือการเขียน"
+
+#: libs/kit/src/text_tools.rs
+msgid "Look Up “{text}”"
+msgstr "ค้นหาความหมาย “{text}”"
+
+#: libs/kit/src/text_tools.rs
+msgid "Describe Your Change…"
+msgstr "อธิบายสิ่งที่ต้องการเปลี่ยน…"
+
+#: libs/kit/src/text_tools.rs
+msgid "Summarize"
+msgstr "สรุป"
+
+#: libs/kit/src/text_tools.rs
+msgid "Open in Translate"
+msgstr "เปิดในแปลภาษา"
+
+#: libs/kit/src/text_tools.rs
+msgid "Translate"
+msgstr "แปลภาษา"
+
+#: libs/kit/src/text_tools.rs
+msgid "Writing Tools"
+msgstr "เครื่องมือการเขียน"
+
+#: libs/kit/src/text_tools.rs
+msgid "Stop Speaking"
+msgstr "หยุดอ่านออกเสียง"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Selection"
+msgstr "อ่านออกเสียงส่วนที่เลือก"
+
+#: libs/kit/src/text_tools.rs
+msgid "Speak Text"
+msgstr "อ่านออกเสียงข้อความ"
+
+#: libs/kit/src/text_tools.rs
+msgid "Start Dictation"
+msgstr "เริ่มการป้อนตามคำบอก"
+
+#: libs/kit/src/trash.rs
+msgid "this volume can’t be moved to the Trash"
+msgstr "ย้ายโวลุ่มนี้ไปที่ถังขยะไม่ได้"
+
+#: libs/kit/src/trash.rs
+msgid "this volume has no Trash"
+msgstr "โวลุ่มนี้ไม่มีถังขยะ"
+
+#: libs/kit/src/trash.rs
+msgid "you don’t have permission to use the Trash of this volume"
+msgstr "คุณไม่มีสิทธิ์ใช้ถังขยะของโวลุ่มนี้"
+
+#: libs/kit/src/trash.rs
+msgid "You don’t have permission."
+msgstr "คุณไม่มีสิทธิ์"
+
+#: libs/kit/src/trash.rs
+msgid "The item no longer exists."
+msgstr "ไม่มีรายการนี้แล้ว"
+
+#: libs/kit/src/trash.rs
+msgid "The volume is read-only."
+msgstr "โวลุ่มนี้อ่านได้อย่างเดียว"
+
+#: libs/kit/src/trash.rs
+msgid "An item with this name already exists."
+msgstr "มีรายการชื่อนี้อยู่แล้ว"
+
+#: libs/kit/src/trash.rs
+msgid "The item is in use."
+msgstr "รายการนี้กำลังถูกใช้งานอยู่"
+
+#: libs/kit/src/trash.rs
+msgid "The Trash is on another volume."
+msgstr "ถังขยะอยู่บนโวลุ่มอื่น"
+
+#: libs/kit/src/undo.rs
+msgid "There’s nothing to undo."
+msgstr "ไม่มีอะไรให้เลิกทำ"
+
+#: libs/kit/src/undo.rs
+msgid "Another program has changed this since, so it can’t be undone."
+msgstr "โปรแกรมอื่นได้เปลี่ยนรายการนี้ไปแล้ว จึงเลิกทำไม่ได้"
