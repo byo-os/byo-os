@@ -110,15 +110,16 @@ def themes(only=None):
             time.sleep(2.5)
             for app, where in (("Photos", (30, 44)), ("Notes", (300, 150)), ("Calculator", (70, 190))):
                 d.place(f"org.byo.{app}", *where, grip=50 if name == "menlo-classic" else 165 if app == "Calculator" else None)  # Its title is only a tab
-            d.at(600, 30)  # Away from the dock, which has tooltips
-            save(d, f"themes/{name}", quality=90, wait=1.2)
+            save(d, f"themes/{name}", quality=90, wait=1.8, pointer=(600, 36))  # Away from the dock, which has tooltips
 
 
 # What an app shows needs something first: text to type, or a size that suits it.
 SIZES = {"byo-calculator": None, "byo-solitaire": (900, 610), "byo-minefield": None, "byo-color-meter": None, "byo-screenshot": None, "byo-trackpad": None, "byo-about": None}
+# What is open in them, in the home folder
+OPENED = {"editor": "Documents/counter/counter.py", "paint": "Pictures/Toucan.jpg", "viewer": "Pictures/Lençóis Maranhenses.jpg", "explorer": "Pictures"}
 # They only show something with accounts, devices, downloads, a camera and so on, which this desktop doesn't have.
-EMPTY = set("agents audio-recorder backup browser camera chat clipboard-history config-editor contacts containers devices keyring machines mail podcasts reader remote-apps remote-desktop stocks torrents trackpad translate forecast feedback".split())
-TYPED = {"byo-terminal": "ls -la Pictures | head -24\n", "byo-calculator": "0.1+0.2\n", "byo-lexicon": "balloon\n"}
+EMPTY = set("agents audio-recorder backup browser camera chat clipboard-history config-editor contacts containers devices keyring machines mail podcasts reader remote-apps remote-desktop stocks torrents trackpad translate forecast feedback device-info disk-usage disk-utility installer lexicon mixer rules task-manager player screenshot translations video-editor".split())
+TYPED = {"byo-terminal": "ls Documents Pictures", "byo-calculator": "0.1+0.2\n"}
 
 
 def apps(only=None):
@@ -128,7 +129,8 @@ def apps(only=None):
     with Desk(size=(1080, 720), home=home(), settings=LIGHT) as d:
         for name in only or found:
             app = found[name]
-            d.launch(app["program"], 7 if name in ("maps", "forecast") else 3.5)
+            file = {"paths": d.work / "home/ana" / OPENED[name]} if name in OPENED else {}
+            d.launch(app["program"], 12 if name == "maps" else 4, **file)
             window = d.windows().get(app["id"])
             if not window:
                 print("no window:", name, d.windows())
@@ -139,6 +141,8 @@ def apps(only=None):
             d.place(app["id"], round((1080 - wide) / 2), max(40, round((690 - high) / 2)), *(size or ()), grip=None if size else 165)
             if app["program"] in TYPED:
                 d.type(TYPED[app["program"]])
+                if name == "terminal":
+                    d.key("Return", wait=1)
                 time.sleep(1.5)
             save(d, f"apps/{name}", quality=86)
             d.set("appearance.color-scheme", "dark")

@@ -909,6 +909,16 @@ msgid "video;music;audio;movie;film;song;sound"
 msgstr "视频;音乐;音频;电影;影片;歌曲;声音;播放;bofangqi"
 
 #. The name of an app
+#: apps/playground/app.toml
+msgid "Playground"
+msgstr "Playground"
+
+#. What an app is for
+#: apps/playground/app.toml
+msgid "Try the protocol of BYO/OS"
+msgstr "试用 BYO/OS 的协议"
+
+#. The name of an app
 #: apps/podcasts/app.toml
 msgid "Podcasts"
 msgstr "播客"

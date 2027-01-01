@@ -909,6 +909,16 @@ msgid "video;music;audio;movie;film;song;sound"
 msgstr "vídeo;música;áudio;filme;canção;som;player;tocar"
 
 #. The name of an app
+#: apps/playground/app.toml
+msgid "Playground"
+msgstr "Playground"
+
+#. What an app is for
+#: apps/playground/app.toml
+msgid "Try the protocol of BYO/OS"
+msgstr "Experimente o protocolo do BYO/OS"
+
+#. The name of an app
 #: apps/podcasts/app.toml
 msgid "Podcasts"
 msgstr "Podcasts"

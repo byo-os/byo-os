@@ -18,14 +18,21 @@ const desks = [
       <div>
         <h3 class="sub">Any script, in one line</h3>
         <p class="lead">Arabic in an English sentence, Hebrew with a number in it, Thai without spaces: text goes where it should, and the cursor follows. Korean, Japanese and Chinese have input methods of their own.</p>
-        <h3 class="sub">What comes next</h3>
-        <p class="lead">An experiment: a whole interface that is laid out from top to bottom, for <strong>Mongolian in its own script</strong>.</p>
         <p class="links"><a href={to("/docs/languages/")}>Languages and input</a></p>
       </div>
+    </div>
+    <div class="two">
+      <div>
+        <h3 class="sub">From top to bottom <span class="beta">Beta</span></h3>
+        <p class="lead">The <strong>traditional Mongolian script</strong> is written in lines that go down. So the whole interface does, too: sidebars, switches and text fields. It is an experiment in a branch of its own, only partly translated, and not in any version yet. If you read this script, we would like to hear from you.</p>
+      </div>
+      <div class="labeled"><Pic name="mongolian" alt="Settings in the traditional Mongolian script, with all text from top to bottom" sizes="(min-width: 900px) 590px, 94vw" /><span class="beta">Beta</span></div>
     </div>
   </div>
 </section>
 <style>
+  .beta { font: 600 .8rem/1 var(--body); letter-spacing: 0; background: var(--ink); color: var(--page); border-radius: 6px; padding: 6px 9px; vertical-align: middle; }
+  .labeled { position: relative; } .labeled > .beta { position: absolute; top: 12px; inset-inline-end: 12px; }
   .two { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 68px); align-items: center; } .two > div { display: grid; gap: 16px; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 </style>

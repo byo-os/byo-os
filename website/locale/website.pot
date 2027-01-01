@@ -583,6 +583,70 @@ msgid "Mail, Calendar, Contacts, Files, Maps, Music and videos, Paint, a video e
 msgstr ""
 
 #: index
+msgid "Photos in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Photos</1> By time, by place and in albums. Changes never touch the original."
+msgstr ""
+
+#: index
+msgid "Notes in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Notes</1> Markdown files in folders, so they outlive the app."
+msgstr ""
+
+#: index
+msgid "Calendar in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Calendar</1> Reads the folders of .ics files that you may already have."
+msgstr ""
+
+#: index
+msgid "Settings in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Settings</1> Every switch in there is also one line in a text file."
+msgstr ""
+
+#: index
+msgid "Maps in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Maps</1> Drawn here from the data of OpenStreetMap, in the colors of your theme."
+msgstr ""
+
+#: index
+msgid "Terminal in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Terminal</1> With tabs, and a console for each app that you start."
+msgstr ""
+
+#: index
+msgid "Paint in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Paint</1> Draw and change pictures, with every pixel in sight."
+msgstr ""
+
+#: index
+msgid "Solitaire in BYO/OS"
+msgstr ""
+
+#: index
+msgid "<1>Solitaire</1> Of course."
+msgstr ""
+
+#: index
 msgid "What each of them does"
 msgstr ""
 
@@ -596,6 +660,10 @@ msgstr ""
 
 #: index
 msgid "Existing apps"
+msgstr ""
+
+#: index
+msgid "GIMP with a photo of the Iguaçu Falls, in a window of BYO/OS"
 msgstr ""
 
 #: index
@@ -691,15 +759,23 @@ msgid "Arabic in an English sentence, Hebrew with a number in it, Thai without s
 msgstr ""
 
 #: index
-msgid "What comes next"
-msgstr ""
-
-#: index
-msgid "An experiment: a whole interface that is laid out from top to bottom, for <1>Mongolian in its own script</1>."
-msgstr ""
-
-#: index
 msgid "Languages and input"
+msgstr ""
+
+#: index
+msgid "From top to bottom <1>Beta</1>"
+msgstr ""
+
+#: index
+msgid "The <1>traditional Mongolian script</1> is written in lines that go down. So the whole interface does, too: sidebars, switches and text fields. It is an experiment in a branch of its own, only partly translated, and not in any version yet. If you read this script, we would like to hear from you."
+msgstr ""
+
+#: index
+msgid "Settings in the traditional Mongolian script, with all text from top to bottom"
+msgstr ""
+
+#: index
+msgid "Beta"
 msgstr ""
 
 #: index
@@ -708,6 +784,24 @@ msgstr ""
 
 #: index
 msgid "With <1>BYO Native</1>, the same source is an app for Linux, macOS, Windows, iOS, Android and the web, with our look or with the real controls of the platform."
+msgstr ""
+
+#: index
+msgid "The Control Gallery with the controls of GNOME"
+msgstr ""
+
+#: index
+#: native
+msgid "GTK 4"
+msgstr ""
+
+#: index
+msgid "The Control Gallery with the controls of BYO/OS"
+msgstr ""
+
+#: index
+#: native
+msgid "Where the two pictures meet"
 msgstr ""
 
 #: index
@@ -1000,6 +1094,18 @@ msgstr ""
 
 #: native
 msgid "Build your first one"
+msgstr ""
+
+#: native
+msgid "The same page of the Control Gallery with the controls of GNOME"
+msgstr ""
+
+#: native
+msgid "A page of the Control Gallery with the controls of BYO/OS"
+msgstr ""
+
+#: native
+msgid "One program, built for two hosts on Linux. Not a line of the app knows which one it runs in."
 msgstr ""
 
 #: native
@@ -4870,6 +4976,10 @@ msgid "Plan events, repeat them, and get an alert before they start."
 msgstr ""
 
 #: docs/apps/agenda
+msgid "The app Calendar"
+msgstr ""
+
+#: docs/apps/agenda
 msgid "Add an event"
 msgstr ""
 
@@ -5339,6 +5449,10 @@ msgid "Calculate with the buttons or the keyboard."
 msgstr ""
 
 #: docs/apps/calculator
+msgid "The app Calculator"
+msgstr ""
+
+#: docs/apps/calculator
 msgid "Choose a calculator"
 msgstr ""
 
@@ -5485,6 +5599,10 @@ msgstr ""
 
 #: docs/apps/character-map
 msgid "Find emoji, symbols and letters, and copy them to other apps."
+msgstr ""
+
+#: docs/apps/character-map
+msgid "The app Character Map"
 msgstr ""
 
 #: docs/apps/character-map
@@ -5751,6 +5869,10 @@ msgstr ""
 
 #: docs/apps/color-meter
 msgid "See and copy the color of anything on the screen."
+msgstr ""
+
+#: docs/apps/color-meter
+msgid "The app Color Meter"
 msgstr ""
 
 #: docs/apps/color-meter
@@ -6356,6 +6478,10 @@ msgid "Open, change and save text files, plain or with styles."
 msgstr ""
 
 #: docs/apps/editor
+msgid "The app Text Editor"
+msgstr ""
+
+#: docs/apps/editor
 msgid "Plain or rich text"
 msgstr ""
 
@@ -6409,6 +6535,10 @@ msgstr ""
 
 #: docs/apps/explorer
 msgid "Browse folders, and copy, move, rename and compress files."
+msgstr ""
+
+#: docs/apps/explorer
+msgid "The app Files"
 msgstr ""
 
 #: docs/apps/explorer
@@ -6616,6 +6746,10 @@ msgid "See, compare and install fonts."
 msgstr ""
 
 #: docs/apps/font-book
+msgid "The app Font Book"
+msgstr ""
+
+#: docs/apps/font-book
 msgid "Install a font"
 msgstr ""
 
@@ -6718,6 +6852,10 @@ msgstr ""
 
 #: docs/apps/icon-browser
 msgid "Browse the icons and symbols that apps can use, and find their names. This is mostly useful if you make apps or themes."
+msgstr ""
+
+#: docs/apps/icon-browser
+msgid "The app Icon Browser"
 msgstr ""
 
 #: docs/apps/icon-browser
@@ -7065,6 +7203,10 @@ msgid "See who made the software, fonts and images in BYO/OS and on this compute
 msgstr ""
 
 #: docs/apps/licenses
+msgid "The app Licenses"
+msgstr ""
+
+#: docs/apps/licenses
 msgid "Find a package"
 msgstr ""
 
@@ -7328,6 +7470,10 @@ msgid "Find places, and get directions by car, by bicycle or on foot. The maps a
 msgstr ""
 
 #: docs/apps/maps
+msgid "The app Maps"
+msgstr ""
+
+#: docs/apps/maps
 msgid "Find places, and get directions by car, by bicycle or on foot. The maps are made by the community of <1>OpenStreetMap</1>."
 msgstr ""
 
@@ -7385,6 +7531,10 @@ msgstr ""
 
 #: docs/apps/minefield
 msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr ""
+
+#: docs/apps/minefield
+msgid "The app Minefield"
 msgstr ""
 
 #: docs/apps/minefield
@@ -7596,6 +7746,10 @@ msgid "Write down ideas and lists, and keep them in folders. Notes saves by itse
 msgstr ""
 
 #: docs/apps/notes
+msgid "The app Notes"
+msgstr ""
+
+#: docs/apps/notes
 msgid "Write a note"
 msgstr ""
 
@@ -7685,6 +7839,10 @@ msgstr ""
 
 #: docs/apps/paint
 msgid "Draw, and make quick changes to images."
+msgstr ""
+
+#: docs/apps/paint
+msgid "The app Paint"
 msgstr ""
 
 #: docs/apps/paint
@@ -7809,6 +7967,10 @@ msgstr ""
 
 #: docs/apps/photos
 msgid "See your photos and videos by date, place and album, and edit them. The original files stay where they are and are never changed."
+msgstr ""
+
+#: docs/apps/photos
+msgid "The app Photos"
 msgstr ""
 
 #: docs/apps/photos
@@ -8210,6 +8372,10 @@ msgstr ""
 
 #: docs/apps/preferences
 msgid "Change how the computer looks and works."
+msgstr ""
+
+#: docs/apps/preferences
+msgid "The app Settings"
 msgstr ""
 
 #: docs/apps/preferences
@@ -8793,6 +8959,10 @@ msgid "Keep lists of what you have to do, and get an alert when something is due
 msgstr ""
 
 #: docs/apps/reminders
+msgid "The app Reminders"
+msgstr ""
+
+#: docs/apps/reminders
 msgid "Add a reminder in one line"
 msgstr ""
 
@@ -9270,6 +9440,10 @@ msgid "Move all cards to the four foundations at the upper right, each suit in o
 msgstr ""
 
 #: docs/apps/solitaire
+msgid "The app Solitaire"
+msgstr ""
+
+#: docs/apps/solitaire
 msgid "In the columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order."
 msgstr ""
 
@@ -9563,6 +9737,10 @@ msgstr ""
 
 #: docs/apps/terminal
 msgid "Use the command line, in windows with tabs."
+msgstr ""
+
+#: docs/apps/terminal
+msgid "The app Terminal"
 msgstr ""
 
 #: docs/apps/terminal
@@ -10155,6 +10333,10 @@ msgstr ""
 
 #: docs/apps/viewer
 msgid "Look at pictures and PDFs, mark them up, sign and print them."
+msgstr ""
+
+#: docs/apps/viewer
+msgid "The app Viewer"
 msgstr ""
 
 #: docs/apps/viewer
