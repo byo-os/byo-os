@@ -424,3 +424,46 @@ fn scrolling_draws_little() {
     assert!(to.area() > 6000, "{}", to.area());
     assert!(change.damage.area() < 1500, "{}", change.damage.area());
 }
+
+#[test]
+fn corners_that_are_cut_off_show_what_is_behind() {
+    let size = vec2(100.0, 50.0);
+    let group = |clips_corners| Group {
+        tilt: None,
+        size,
+        content: Some((7, Vec2::ZERO, size)),
+        opaque: Opaque(vec![(Vec2::ZERO, size)]),
+        to_node: Affine2::from_translation(-size / 2.0),
+        node: RoundBox {
+            min: -size / 2.0,
+            max: size / 2.0,
+            corners: Corners::all(10.0),
+        },
+        opacity: 1.0,
+        clips_corners,
+        emerge: 1.0,
+        is_emerge_flat: false,
+        backdrop: None,
+        shadow: None,
+        outer: (Vec4::ZERO, 0.0),
+        inner: (Vec4::ZERO, 0.0),
+        is_light: true,
+        unit: 1.0,
+    };
+    let covered = |clips| {
+        let place = Affine2::from_translation(vec2(20.0, 30.0));
+        let look = Look::Group(Box::new(group(clips)));
+        let mut region = Region::default();
+        let all = Item::new((1, 0), place, Clip::all(), look).covers();
+        all.into_iter().for_each(|r| region.add(r));
+        region
+    };
+    let whole = IRect::new(20, 30, 120, 80);
+    assert_eq!(covered(false).area(), whole.area());
+    let cut = covered(true);
+    assert!(cut.area() > whole.area() * 9 / 10, "{}", cut.area());
+    for (x, y) in [(20, 30), (118, 30), (20, 78), (118, 78)] {
+        let corner = IRect::new(x, y, x + 2, y + 2);
+        assert!(cut.rects().iter().all(|r| r.intersect(&corner).is_empty()));
+    }
+}

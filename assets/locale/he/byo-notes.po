@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "תיקיות"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "אין הערות"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "סגנון"
 
@@ -318,10 +323,6 @@ msgstr "ניתן למחוק לצמיתות רק פתקים שנמחקו."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "לא ניתן למחוק את התיקייה הזו."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "אין הערות"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

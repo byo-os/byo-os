@@ -49,5 +49,8 @@ class MeasuringTest {
         assertEquals(60f, all.getValue("slider").least)
         assertEquals(120f, all.getValue("radio-group").height)
         assertEquals(Measured.NONE, measure("text-frame"))
+        // All are as wide as the widest one, or else that would be cut off.
+        val equal = measure("segmented", "options" to "a=Banana\nb=Banana\nc=Banana")
+        assertEquals(equal, measure("segmented", "options" to "a=Fig\nb=Banana\nc=Fig"))
     }
 }

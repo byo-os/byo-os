@@ -132,3 +132,20 @@ fn another_look_while_things_are_in_them() {
     has(&out, "#claim toolbar");
     has_not(&t.send(SOME), "#claim");
 }
+
+/// Nothing of ours is before the buttons then, so they have to go to the end by themselves.
+#[test]
+fn buttons_after_a_title_of_the_platform() {
+    let mut t = with(ALL);
+    t.send("?expand 0 app:bar kind=toolbar window=w device=phone");
+    t.send("?expand 1 app:x kind=button in=app:bar label=New icon=x device=phone");
+    let out = t.send(
+        "?expand 2 app:n kind=navigation-view toolbar=bar title=Lisbon showing=content device=phone
+         !resize 0 app_-n-root width=390 height=700",
+    );
+    has(&out, "title=Lisbon");
+    has(&out, "justify-end");
+    let out = t.send("!resize 1 app_-n-root width=900 height=700");
+    has(&out, "~title");
+    has_not(&out, "justify-end");
+}

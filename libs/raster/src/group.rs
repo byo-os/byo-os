@@ -1,7 +1,7 @@
 //! Puts something that was drawn on its own on top of what is behind it, with effects. The same as `group.wesl` of the
 //! compositor, so a change there belongs here, too.
 
-use glam::{Affine2, Mat3, Vec2, Vec3, Vec3Swizzles, Vec4, Vec4Swizzles, vec2};
+use glam::{Affine2, Mat2, Mat3, Vec2, Vec3, Vec3Swizzles, Vec4, Vec4Swizzles, vec2};
 
 use crate::paint::Surfaces;
 use crate::pixmap::Pixmap;
@@ -39,6 +39,29 @@ pub struct Group {
     pub is_light: bool,
     /// How many pixels of the node a logical one is
     pub unit: f32,
+}
+
+impl Group {
+    /// Where nobody sees what is behind it, as `min` and `max`
+    pub(crate) fn covers(&self) -> Vec<(Vec2, Vec2)> {
+        if !self.clips_corners || self.node.corners.is_zero() {
+            return self.opaque.0.clone();
+        }
+        // One does see that in the corners that are cut off. If it is turned, it isn't worth the effort.
+        if self.to_node.matrix2 != Mat2::IDENTITY {
+            return Vec::new();
+        }
+        let to_node = self.to_node.translation;
+        let inside: Vec<_> = self.node.inside().collect();
+        let cut = |&(min, max): &(Vec2, Vec2)| {
+            let parts = inside.iter();
+            let parts = parts.map(move |(a, b)| (min.max(*a - to_node), max.min(*b - to_node)));
+            parts
+                .filter(|(a, b)| a.x < b.x && a.y < b.y)
+                .collect::<Vec<_>>()
+        };
+        self.opaque.0.iter().flat_map(cut).collect()
+    }
 }
 
 /// Rectangles, as `min` and `max`. These don't make something look different, so they are always equal.

@@ -175,6 +175,12 @@ pub enum Input {
         #[serde(default)]
         size: [Option<f32>; 2],
     },
+    /// The platform has something of its own before this, such as the title in a toolbar, so there are `start` pixels before it. The
+    /// rest stays as our layout has it. 0 is as before.
+    Room {
+        node: NodeId,
+        start: f32,
+    },
     /// Someone has used a widget. `platforms/WIDGETS.md` has the events and their props.
     Widget {
         node: NodeId,
@@ -200,6 +206,7 @@ impl Input {
             | Self::Close { window }
             | Self::Menu { window, .. }
             | Self::Place { node: window, .. }
+            | Self::Room { node: window, .. }
             | Self::Widget { node: window, .. }
             | Self::TakeFocus { node: window } => *window,
             Self::Text { .. }
@@ -430,6 +437,7 @@ pub(crate) fn write(world: &mut World, window: Entity, input: Input) {
         // These aren't about a window, see `Engine::input`.
         Input::Widget { .. }
         | Input::Place { .. }
+        | Input::Room { .. }
         | Input::Menu { .. }
         | Input::TakeFocus { .. }
         | Input::Text { .. }

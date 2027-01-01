@@ -253,3 +253,26 @@ async fn messages_wait_for_their_handler() {
     assert_eq!(recv_byo_raw(&mut compositor_rx), "\n.scroll-to app:a y=5");
     assert_no_message(&mut compositor_rx);
 }
+
+/// Something in an object that can't have the focus yet doesn't get it instead, or else a keyboard would come up.
+#[tokio::test]
+async fn messages_are_not_for_what_is_in_an_object() {
+    let mut router = Router::new();
+    let (app, mut app_rx) = mock_process(1, "app");
+    let (text, mut text_rx) = mock_process(2, "text");
+    router.add_process(app);
+    router.add_process(text);
+    send_byo(&mut router, pid(2), "#handle text-field?focus").await;
+
+    send_byo(
+        &mut router,
+        pid(1),
+        "+view body { +text-field find } .focus body",
+    )
+    .await;
+    assert_no_message(&mut text_rx);
+    assert_no_message(&mut app_rx);
+
+    send_byo(&mut router, pid(1), ".focus find").await;
+    assert_eq!(recv_byo_raw(&mut text_rx), "\n.focus app:find");
+}
