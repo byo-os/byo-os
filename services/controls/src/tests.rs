@@ -1816,6 +1816,23 @@ fn names_in_a_toolbar() {
     has(&out, ".set bars_-look value=icons");
 }
 
+/// Otherwise, something would go because there is no space for it, and come back for the space that it has left, forever.
+#[test]
+fn a_button_for_more_of_another_size() {
+    let mut t = Test::new();
+    t.send(BAR);
+    t.send("!resize 0 app_-past-root width=80 !resize 1 app_-new-root width=60");
+    let out = t.send("!resize 2 app_-bar-row width=224");
+    assert!(out.contains("+button app_-bar-more"), "{out}");
+    // It is smaller than ours, so the row is wider.
+    let out = t.send("!resize 0 app_-bar-end width=22 !resize 3 app_-bar-row width=194");
+    assert!(!out.contains("-view app_-bar-end"), "{out}");
+    let out = t.send("!resize 4 app_-bar-row width=197");
+    assert!(!out.contains("-view app_-bar-end"), "{out}");
+    let out = t.send("!resize 5 app_-bar-row width=198");
+    assert!(out.contains("-view app_-bar-end"), "{out}");
+}
+
 #[test]
 fn narrow_toolbar() {
     let mut t = Test::new();

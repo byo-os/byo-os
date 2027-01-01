@@ -243,6 +243,10 @@ pub struct Bar {
     is_open: bool,
     /// There is a button for more.
     has_more: bool,
+    /// How wide that is, if it has been there, as a platform can have its own
+    more_width: Option<f64>,
+    /// How much of `width` is not in the row, but next to it for that button
+    beside: f64,
     menu: Option<&'static str>,
     head: Head,
     /// Something else in it takes the space that is left, so the title doesn't.
@@ -344,6 +348,12 @@ impl Bar {
         shown
     }
 
+    /// What the button for more takes, with the space before it
+    fn more(&self) -> f64 {
+        self.more_width
+            .map_or_else(|| more(self.is_on_phone()), |width| GAP + width)
+    }
+
     /// Those that have to go for the rest to fit, the least important first, and of those the last.
     fn too_much(&self, shown: &[String]) -> HashSet<String> {
         let mut over = HashSet::new();
@@ -374,7 +384,7 @@ impl Bar {
             .collect();
         items.sort_by(|a, b| a.0.total_cmp(&b.0).then(b.1.cmp(&a.1)));
         for (.., name) in items {
-            if sum(&over) <= self.width - more(is_phone) + 0.5 {
+            if sum(&over) <= self.width - self.more() + 0.5 {
                 break;
             }
             over.insert(name.to_owned());
@@ -591,6 +601,7 @@ impl Bar {
         let place = [
             Prop::val("class", "shrink-0"),
             Prop::val("order", "1000000"),
+            Prop::val("events", "resize"),
         ];
         em.upsert_with("view", &self.part("end"), &place, |em| {
             em.upsert("button", &self.part("more"), &props)
@@ -753,6 +764,8 @@ impl Bars {
             over: HashSet::new(),
             is_open: false,
             has_more: false,
+            more_width: None,
+            beside: 0.0,
             menu: None,
             head: Head::default(),
             has_flexible: false,
@@ -1204,9 +1217,21 @@ impl Bars {
         match (kind, part.as_str()) {
             ("resize", "row") => {
                 let width = get(props, "width").and_then(number).unwrap_or(0.0);
-                let more = more(bar.is_on_phone());
-                bar.width = width + if bar.has_more { more } else { 0.0 };
+                bar.beside = if bar.has_more { bar.more() } else { 0.0 };
+                bar.width = width + bar.beside;
                 self.arrange(out, daemon, id)?;
+            }
+            // While it goes away, it has no size.
+            ("resize", "end") => {
+                let width = get(props, "width").and_then(number).unwrap_or(0.0);
+                if width > 0.0 && bar.more_width != Some(width) {
+                    bar.more_width = Some(width);
+                    if bar.beside > 0.0 {
+                        bar.width += bar.more() - bar.beside;
+                        bar.beside = bar.more();
+                    }
+                    self.arrange(out, daemon, id)?;
+                }
             }
             ("resize", part) => {
                 let extra = part
