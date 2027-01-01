@@ -1,0 +1,413 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "דפדפן"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "אין סיסמאות שמורות עבור {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "בחרו קודם את השדה של שם המשתמש או הסיסמה"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "פתיחת האתר"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "חיפוש עם {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "מנוע הדפדפן קרס כמה פעמים."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "דפי אינטרנט ותמונות"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "״{name}״ מותקן כעת כיישום"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "כדי להסיר אותו, פתחו אותו ובחרו קובץ > הסרת היישום…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "לא ניתן להתקין את היישום: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "שירות הסיסמאות לא זמין"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "חלון פרטי חדש"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "פתיחת כתובת…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "פתיחת קובץ…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "פתיחה מחדש של הכרטיסייה שנסגרה"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "התקנה כיישום…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "הדבקה והתאמת הסגנון"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "מילוי סיסמה…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "טעינת הדף מחדש"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "טעינה מחדש ללא מטמון"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "עצירת הטעינה"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "הצגת הכרטיסיות בסרגל הצד"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "השתקת הכרטיסייה"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "הצגת קוד המקור של הדף"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "היסטוריה"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "הצגת כל ההיסטוריה"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "פתיחת הכרטיסיות מהפעם הקודמת"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "ניקוי ההיסטוריה"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "סימניות"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "הוספת סימנייה לדף"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "הצגת הכרטיסייה הקודמת"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "הצגת הכרטיסייה הבאה"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "הצגת כל הכרטיסיות"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "נעיצת הכרטיסייה"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "חזרה וקדימה"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "הסרת הסימנייה"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "סימנייה"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "פרטי: חיפוש או הזנת כתובת"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "חיפוש או הזנת כתובת"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "חיפוש בדף"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "לא נמצא"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} מתוך {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "לא ניתן להציג דפים"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "פרטי"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "ההיסטוריה והעוגיות שלכם לא נשמרות. אתרים, המעסיק וספק האינטרנט שלכם עדיין יכולים לראות באילו אתרים ביקרתם."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "הסימניות והאתרים שאתם מבקרים בהם לעיתים קרובות מופיעים כאן"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "סימניות"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "ביקורים תכופים"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "פתיחת הכרטיסייה מהפעם הקודמת"
+msgstr[1] "פתיחת שתי הכרטיסיות מהפעם הקודמת"
+msgstr[2] "פתיחת {count} הכרטיסיות מהפעם הקודמת"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "היסטוריה"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "לא נמצאה היסטוריה"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "התקנה כיישום"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "בבדיקה: {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "היישום הזה כבר מותקן. השם, הצלמית ופרטים אחרים שלו יעודכנו."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "היישום מקבל חלון וצלמית משלו."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "האתר הזה לא תוכנן כיישום, אבל הוא עדיין יכול לקבל חלון וצלמית משלו."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "ייתכן שתצטרכו להתחבר שוב, כי יישומים אינם חולקים נתונים עם הדפדפן."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "פתיחת הקישור בכרטיסייה חדשה"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "פתיחת הקישור בחלון חדש"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "פתיחת הקישור בחלון פרטי"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "העתקת הקישור"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "שמירת הקישור בשם…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "פתיחת התמונה בכרטיסייה חדשה"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "שמירת התמונה בשם…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "העתקת התמונה"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "ביטול ההשתקה"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "הפסקת החזרה"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "חזרה"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "הסתרת הפקדים"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "הצגת הפקדים"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "פתיחה בכרטיסייה חדשה"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "חיפוש ״{words}״ באינטרנט"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "חיפוש הבחירה במילון"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "התחלת ההקראה"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "עצירת ההקראה"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "התחלת הכתבה"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "כרטיסייה חדשה"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "כרטיסיות מהפעם הקודמת"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "דף הבית"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "התאמה לשולחן העבודה"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "רגיל"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "הזזת הדף"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "הצגת חץ"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "בהפעלה, לפתוח"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "הצגת הכרטיסיות בסרגל הצד"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "החלקה לחזרה או קדימה"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "מיקום לשמירת הורדות"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "תיקיית ההורדות"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "מנוע חיפוש"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "הצגת הצעות חיפוש"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "שולח למנוע החיפוש את מה שאתם מקלידים"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "אתרי אינטרנט"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "חסימת חלונות קופצים"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "הפעלת JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "אתרים רבים לא פועלים בלעדיו"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "כפתורים ושדות טקסט"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "מאפשר לאתרים לזהות את ערכת הנושא שלכם, למעט בחלונות פרטיים"

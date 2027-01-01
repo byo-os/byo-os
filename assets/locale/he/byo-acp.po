@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "הזינו שם"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "הפקודה אינה שלמה, או שיש בה מירכאות לא סגורות"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "״{line}״ אינו משתנה תקין. השתמשו בצורה NAME=value."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "״{name}״ אינו שם משתנה תקין"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "״{name}״ נראה כמו סוד, אבל משתנים נשמרים בקובץ שאינו מוצפן. התחברו באמצעות הסוכן עצמו במקום זאת."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "אין סוכנים במאגר הסוכנים"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "לשם כך נדרש curl, שאינו מותקן"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "הרשימה גדולה מדי"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "אף פעם: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "תמיד: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "הפעלת {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "קריאת {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "שינוי {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "לאפשר תמיד"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "לא לאפשר אף פעם"
+
+#: libs/acp/src/asks.rs
+msgid "Input"
+msgstr "קלט"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "נדרש ערך עבור ״{title}״"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "הערך של ״{title}״ קצר מדי"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "הערך של ״{title}״ ארוך מדי"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "הערך של ״{title}״ אינו מספר תקין"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "הערך של ״{title}״ חייב להיות לפחות {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "הערך של ״{title}״ חייב להיות לכל היותר {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "בחרו לפחות {least} עבור ״{title}״"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "בחרו לכל היותר {most} עבור ״{title}״"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "תמונה שהודבקה"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "הפעלה חדשה"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "פעולת הסוכן נקטעה כי השירות שבו הוא פעל הסתיים."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "הפעולה של {agent} נקטעה"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "לא ניתן לשמור את רשימת הסוכנים"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "סוכנים"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "הסוכן הזה כבר לא ברשימה."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} אינו מותקן."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} אינו מותקן. כדי להשיג אותו, בקרו באתר {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "התיקייה ״{folder}״ לא קיימת."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "לא ניתן להציג הודעות קודמות"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "הסוכן הזה לא יכול להמשיך הפעלות קודמות."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "הסוכן הזה לא תומך בתמונות."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "לא ניתן להציג את רשימת ההפעלות הקודמות"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} הפסיק לפעול"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "לא ניתן להפעיל את הסוכן: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "התנתקתם"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "לא ניתן היה להתנתק"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "עליכם להתחבר אל {agent}"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "הסוכן משתמש בגרסה {version} של הפרוטוקול, אבל היישום הזה תומך רק בגרסה {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "הסוכן משתמש בגרסה לא ידועה של הפרוטוקול, אבל היישום הזה תומך רק בגרסה {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "הסוכן הגיע למגבלת הפלט שלו"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "הסוכן הגיע למגבלת הבקשות שלו"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "הסוכן סירב להמשיך"
+
+#: libs/acp/src/link.rs
+msgid "Stopped"
+msgstr "נעצר"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} לא הצליח לסיים"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} סיים"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "הסוכן הזה לא תומך בכך."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "אין הפעלות קודמות"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "הסוכן הופעל מחדש"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "ההתחברות נכשלה או בוטלה"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} ממתין לתשובה שלכם"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "משהו השתבש"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "הסוכן נסגר."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "לא ניתן למצוא את התוכנית של הסוכן."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "הסוכן נסגר עם הקוד {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "הסוכן קרס עם האות {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "הסוכן קרס."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "הסוכן נסגר: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "הודעה ארוכה מדי"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "לא ניתן לקרוא את התגובה של הסוכן: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(שמע, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "מצב"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "תמונה"

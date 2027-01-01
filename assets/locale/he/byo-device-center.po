@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "הוספת מכשיר…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "הוספת אדם…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "מכשיר"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "פתיחת הקבצים"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "פתיחת מסוף"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "פתיחת היישומים"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "הצגת המסך"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "שימוש כמשטח מגע ומקלדת"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "השמעת צלצול"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "מכשיר שאבד…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "המכשיר הזה"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "לא אושר"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "אבד"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "המכשירים שלי"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "שותפו איתי"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "בקרבת מקום"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "חשבון…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "הוספת מכשיר"

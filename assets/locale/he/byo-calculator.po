@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "בסיסי"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "מדעי"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "תכנות"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "ביטוי לא תקין"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "לא ניתן לחלק באפס"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "לא מספר ממשי"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "לא מוגדר"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "גדול מדי"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "רק מספרים שלמים מ-0 ומעלה"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "הזווית גדולה מדי"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "העתקת החישוב"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "שימוש בתוצאה הנבחרת"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "העתקת התוצאה הנבחרת"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "ניקוי ההיסטוריה"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "זיכרון"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "אחזור"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "חיסור"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "היסטוריה"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "מספרים"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "מעלות"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "רדיאנים"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "הקסדצימלי"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "עשרוני"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "אוקטלי"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "בינארי"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "עם סימן"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "מחשבון"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "מצב"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "לא ניתן להדביק זאת כאן"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "שימוש"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "مشاركة التحديد…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "إدخال آمن بلوحة المفاتيح"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "أكبر"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "أصغر"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "الحجم الافتراضي"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "إظهار علامة التبويب السابقة"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "إظهار علامة التبويب التالية"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "إظهار جميع علامات التبويب"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "إدخال آمن"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "الطرفية"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "نافذة جديدة على"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "هل تريد الإغلاق أثناء تشغيل \"{one}\"؟"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "سيؤدي الإغلاق إلى إنهاء هذا البرنامج."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "هل تريد الإغلاق؟"
+msgstr[1] "هل تريد الإغلاق مع وجود برنامج قيد التشغيل؟"
+msgstr[2] "هل تريد الإغلاق مع وجود برنامجين قيد التشغيل؟"
+msgstr[3] "هل تريد الإغلاق مع وجود {count} برامج قيد التشغيل؟"
+msgstr[4] "هل تريد الإغلاق مع وجود {count} برنامجًا قيد التشغيل؟"
+msgstr[5] "هل تريد الإغلاق مع وجود {count} برنامج قيد التشغيل؟"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "سيؤدي الإغلاق إلى إنهاء هذه البرامج: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "حدث تعطل: {reason}. اضغط على أي مفتاح للإغلاق."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "لا تتوفر وحدة تحكم: {error}. اضغط على أي مفتاح للإغلاق."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "في انتظار عبارة السر…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "في انتظار \"{name}\". اسمح بالوصول على \"{name}\" لفتح طرفية."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "جارٍ الاتصال بالجهاز \"{name}\"…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "اضغط على مفتاح الإرجاع لإعادة الاتصال."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "تعذر بدء ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "تعذر بدء {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "اضغط على أي مفتاح للإغلاق"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "انقطع الاتصال بالجهاز \"{name}\"."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "انتهت العملية بالرمز {code}. اضغط على أي مفتاح للإغلاق."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "انتهت العملية. اضغط على أي مفتاح للإغلاق."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "في الطرفية"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "تعذر الاتصال بالجهاز \"{name}\"."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000 سطر"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000 سطر"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000 سطر"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "سجل التمرير"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "المخرجات التي يمكنك التمرير للرجوع إليها"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "تُفتح النوافذ الجديدة في"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "المجلد الرئيسي"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "ينطبق على علامات التبويب الجديدة"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "التأكيد قبل الإغلاق"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "عندما يكون هناك برنامج لا يزال قيد التشغيل"

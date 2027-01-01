@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Głos systemu"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Silnik mowy nie jest już zainstalowany."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Silnik mowy nie zwrócił dźwięku."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Silnik mowy nieoczekiwanie zakończył działanie."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Nie znaleziono urządzenia wyjściowego dźwięku."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Format dźwięku {other} nie jest obsługiwany."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "Mowa"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Nie ma głosu dla języka {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Nie można przeczytać tekstu na głos"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Czytanie na głos"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Wolniej"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Szybciej"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Przestań czytać"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Zainstaluj głos…"

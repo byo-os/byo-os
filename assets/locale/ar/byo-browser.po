@@ -1,0 +1,416 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "المتصفح"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "لا توجد كلمات سر محفوظة للموقع {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "حدد حقل اسم المستخدم أو كلمة السر أولاً"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "فتح موقع الويب"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "البحث باستخدام {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "تعطل محرك المتصفح عدة مرات."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "صفحات الويب والصور"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "\"{name}\" مثبت الآن كتطبيق"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "لإزالته، افتحه واختر ملف > إزالة التطبيق…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "تعذر تثبيت التطبيق: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "خدمة كلمات السر غير متوفرة"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "نافذة خاصة جديدة"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "فتح موقع…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "فتح ملف…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "إعادة فتح علامة التبويب المغلقة"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "تثبيت كتطبيق…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "لصق ومطابقة النمط"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "تعبئة كلمة السر…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "إعادة تحميل الصفحة"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "فرض إعادة التحميل"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "إيقاف التحميل"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "إظهار علامات التبويب في الشريط الجانبي"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "كتم علامة التبويب"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "إظهار مصدر الصفحة"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "المحفوظات"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "إظهار كل المحفوظات"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "إعادة فتح علامات التبويب من آخر مرة"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "مسح المحفوظات"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "العلامات المرجعية"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "وضع علامة مرجعية لهذه الصفحة"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "إظهار علامة التبويب السابقة"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "إظهار علامة التبويب التالية"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "إظهار جميع علامات التبويب"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "تثبيت علامة التبويب"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "رجوع وتقدم"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "إزالة العلامة المرجعية"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "علامة مرجعية"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "خاص: ابحث أو أدخل عنوانًا"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "ابحث أو أدخل عنوانًا"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "البحث في الصفحة"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "غير موجود"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} من {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "لا يمكن عرض الصفحات"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "خاص"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "لا يُحتفظ بالمحفوظات وملفات تعريف الارتباط. لا يزال بإمكان مواقع الويب وجهة عملك ومزود الإنترنت رؤية ما تزوره."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "تظهر هنا علاماتك المرجعية ومواقع الويب التي تزورها كثيرًا"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "العلامات المرجعية"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "الأكثر زيارة"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "لا توجد علامات تبويب من آخر مرة"
+msgstr[1] "إعادة فتح علامة التبويب من آخر مرة"
+msgstr[2] "إعادة فتح علامتي تبويب من آخر مرة"
+msgstr[3] "إعادة فتح {count} علامات تبويب من آخر مرة"
+msgstr[4] "إعادة فتح {count} علامة تبويب من آخر مرة"
+msgstr[5] "إعادة فتح {count} علامة تبويب من آخر مرة"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "المحفوظات"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "لم يُعثر على محفوظات"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "تثبيت كتطبيق"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "جارٍ التحقق من {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "هذا التطبيق مثبت بالفعل. سيُحدّث اسمه وأيقونته وتفاصيله الأخرى."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "يحصل التطبيق على نافذة وأيقونة خاصتين به."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "لم يُصمم موقع الويب هذا كتطبيق، لكن يمكنه مع ذلك الحصول على نافذة وأيقونة خاصتين به."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "قد تحتاج إلى تسجيل الدخول مرة أخرى، لأن التطبيقات لا تشارك البيانات مع المتصفح."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "فتح الرابط في علامة تبويب جديدة"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "فتح الرابط في نافذة جديدة"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "فتح الرابط في نافذة خاصة"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "نسخ الرابط"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "حفظ الرابط باسم…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "فتح الصورة في علامة تبويب جديدة"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "حفظ الصورة باسم…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "نسخ الصورة"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "إلغاء كتم الصوت"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "إيقاف التكرار"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "التكرار"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "إخفاء عناصر التحكم"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "إظهار عناصر التحكم"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "فتح في علامة تبويب جديدة"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "البحث في الويب عن \"{words}\""
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "البحث عن معنى التحديد"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "بدء النطق"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "إيقاف النطق"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "بدء الإملاء"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "علامة تبويب جديدة"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "علامات التبويب من آخر مرة"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "الصفحة الرئيسية"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "مطابقة سطح المكتب"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "قياسي"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "تحريك الصفحة"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "إظهار سهم"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "عند بدء التشغيل، فتح"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "إظهار علامات التبويب في الشريط الجانبي"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "السحب للرجوع أو التقدم"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "حفظ التنزيلات في"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "مجلد التنزيلات"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "محرك البحث"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "إظهار اقتراحات البحث"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "يرسل ما تكتبه إلى محرك البحث"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "مواقع الويب"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "حظر النوافذ المنبثقة"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "تفعيل JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "لا تعمل مواقع ويب كثيرة بدونه"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "الأزرار وحقول النص"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "يسمح لمواقع الويب باكتشاف السمة التي تستخدمها، إلا في النوافذ الخاصة"

@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/reach/src/service.rs
+msgid "Controlling “{name}”"
+msgstr "שליטה ב-״{name}״"
+
+#. {keys} is a keyboard shortcut
+#: services/reach/src/service.rs
+msgid "{keys} to stop"
+msgstr "{keys} לעצירה"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is controlling this device"
+msgstr "המכשיר ״{device}״ שולט במכשיר הזה"
+
+#: services/reach/src/service.rs
+msgid "Unknown Device"
+msgstr "מכשיר לא ידוע"
+
+#: services/reach/src/service.rs
+msgid "“{device}” is using the pointer and keyboard."
+msgstr "המכשיר ״{device}״ משתמש במצביע ובמקלדת."
+
+#: services/reach/src/service.rs
+msgid "{person} is using the pointer and keyboard with “{device}”."
+msgstr "המצביע והמקלדת בשימוש של {person} באמצעות המכשיר ״{device}״."
+
+#: services/reach/src/service.rs
+msgid "Trackpad"
+msgstr "משטח מגע"
+
+#: services/reach/src/service.rs
+msgid "This device is being controlled"
+msgstr "המכשיר הזה נשלט כעת"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is playing sound here"
+msgstr "המכשיר ״{device}״ משמיע כאן צליל"
+
+#: services/reach/src/sound/mod.rs
+msgid "“{device}” is using the microphone"
+msgstr "המכשיר ״{device}״ משתמש במיקרופון"
+
+#: services/reach/src/sound/mod.rs
+msgid "This device isn’t known."
+msgstr "המכשיר הזה אינו מוכר."
+
+#: services/reach/src/sound/mod.rs
+msgid "Too many devices are connected for sound."
+msgstr "יותר מדי מכשירים מחוברים לצורך שמע."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound may use a lot of data, and this network is metered."
+msgstr "השמע עלול לצרוך נתונים רבים, והרשת הזו היא בתשלום לפי שימוש."
+
+#: services/reach/src/sound/mod.rs
+msgid "Sound isn’t playing on “{name}”"
+msgstr "השמע לא מתנגן ב-״{name}״"
+
+#: services/reach/src/sound/mod.rs
+msgid "The microphone of “{name}” isn’t available"
+msgstr "המיקרופון של ״{name}״ לא זמין"
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire couldn’t be started."
+msgstr "לא ניתן היה להפעיל את PipeWire."
+
+#: services/reach/src/sound/mod.rs
+msgid "It was stopped there."
+msgstr "הוא נעצר שם."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire can’t send sound to other devices, here or there."
+msgstr "PipeWire לא יכול לשלוח שמע למכשירים אחרים, כאן או שם."
+
+#: services/reach/src/sound/mod.rs
+msgid "PipeWire has ended."
+msgstr "PipeWire הסתיים."
+
+#: services/reach/src/sound/mod.rs
+msgid "The connection was lost."
+msgstr "החיבור אבד."
+
+#: services/reach/src/sound/mod.rs
+msgid "Allow “{name}” to use the microphone?"
+msgstr "לאפשר ל-״{name}״ להשתמש במיקרופון?"
+
+#: services/reach/src/sound/mod.rs
+msgid "It hears everything around this device until you stop it in the menu bar."
+msgstr "המכשיר ישמע כל מה שקורה סביב המכשיר הזה עד שתעצרו זאת בשורת התפריטים."
+
+#: services/reach/src/sound/run.rs
+msgid "Sound can only be shared between computers with Linux."
+msgstr "ניתן לשתף שמע רק בין מחשבים עם Linux."
+
+#: services/reach/src/sound/run.rs
+msgid "Sharing sound needs PipeWire, which isn’t installed."
+msgstr "לשיתוף שמע נדרש PipeWire, שאינו מותקן."

@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "ההתחלה והסיום חייבים להיות שניהם תאריכים או שניהם שעות."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "הסיום חייב להיות אחרי ההתחלה."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "תאריך היעד אינו תקין."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "העדיפות חייבת להיות גבוהה, בינונית, נמוכה או ללא."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} ב-{time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "לוח שנה"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "תזכורות"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "התזכורת לא קיימת."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "האירוע לא קיים."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "אירוע"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "נודניק ל-5 דקות"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "תזכורת"
+
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "השלמה"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "נודניק לשעה"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "לאירוע אין שעת התחלה."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "אין לוח שנה שניתן לשנות."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "לא ניתן היה לקרוא את הקובץ."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "לוח השנה לא קיים."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "הקובץ לא קיים."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "לתזכורות חוזרות נדרש תאריך יעד."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "תזכורת לא יכולה להיות משימת משנה של עצמה."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "הרשימה הזו מכילה גם אירועים, ולכן לא ניתן למחוק אותה ב״תזכורות״."

@@ -1,0 +1,1047 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "שמירת דוח…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "שמירת דוח עם שמות, כתובות ומספרים סידוריים…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "העתקת החלק"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "החלק הקודם"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "החלק הבא"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "פרטי המכשיר"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "תוצאות חיפוש"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "תוצאה אחת"
+msgstr[1] "שתי תוצאות"
+msgstr[2] "{count} תוצאות"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "חלקים"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "באיסוף מידע…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "אין מידע זמין"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "המחשב הזה"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "תוכנות תומכות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "מכונה וירטואלית"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "מחשב נייד"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "טאבלט"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "מחשב הכול־באחד"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "שרת"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "מחשב לוח יחיד"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "דגם"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "מעבד"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "גרפיקה"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "לוח אם"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "קושחה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "מספר סידורי"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "מערכת"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "מערכת הפעלה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "ליבה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "זמן פעולה"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "משפחה {family}, דגם {model}, גרסת שבב {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "יצרן"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "ארכיטקטורה"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "מיקרוקוד"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "מעבדים"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "ליבות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "תהליכונים"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "תדר מרבי"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "תדר מזערי"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "מדיניות תדר"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "תכונות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "נתמך"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} נתונים"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} הוראות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "מטמונים"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "קבצים במטמון"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "בהמתנה לכתיבה"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "משותף"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "מותקן"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "רכיב זיכרון {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "מהירות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "מק״ט"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "מנהל התקן"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "גרסת מנהל ההתקן"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "בשימוש"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "זיכרון בשימוש"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "אפיק"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "מזהה"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "צג מובנה"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} אינץ׳ ({width} × {height} ס״מ)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "רזולוציה טבעית"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "מועד הייצור"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "מחובר אל"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "מערכת"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "תיקיות בית"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "אתחול"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "כרטיס זיכרון"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "כונן אופטי"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "דיסק וירטואלי"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "דיסק נשלף"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "דיסק קשיח"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "מחיצה {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "גשר"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN או מכונה וירטואלית"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "וירטואלית"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "כתובות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "נתב"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "אות"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "התקבלו"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "נשלחה"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "כתובת MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "שרתי DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "מתאם {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "ממשק"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "שבבים"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "מכשיר לא ידוע"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "חשמל"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "גרסת USB"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "פתחה"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "יצרן הכרטיס"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "קישור"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "משטח מגע"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "מסך מגע"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "בקר משחק"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "עכבר"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "כפתורים"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "מובנה"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "מובנה (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "מובנה (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "חיבור"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "ספק כוח ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "מחובר לחשמל, לא בטעינה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "בטעינה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "בפריקה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "מלאה"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "סוללה ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "רמה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "תקינות"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "קיבולת בטעינה מלאה"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "מספר מחזורים"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "מתח"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "טכנולוגיה"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "טמפרטורה {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} סל״ד"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "מאוורר {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "הספק {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "מתח {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "זרם {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "טמפרטורות"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "גרסת הליבה"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "חבילות"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "מעבד ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "גרפיקה ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "דיסק ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "לוח אם ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "בייט אחד"
+msgstr[1] "שני בייטים"
+msgstr[2] "{count} בייטים"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "פעילות"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "עומס ממוצע (1, 5, 15 דק׳)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "שימוש בליבות"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "ליבה {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "שימוש"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "זמין"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "זיכרון החלפה בשימוש"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "נשלף, לקריאה בלבד"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "נשלף"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "לקריאה בלבד"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "פורמט"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "נקודת עיגון"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "מזהה הדגם"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "מספר הדגם"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID של החומרה"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "ביצועים"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "חיסכון"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "רמה {number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "תדר"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "ליבות {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 הוראות"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 נתונים"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "מודול"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "פעיל, צג ראשי"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "רזולוציה"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "מותאם לגודל"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "דיסק"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "פנימי"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "חיצוני"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "מיקום"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "ערוץ"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "אות ורעש"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "אבטחה"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "מתאם"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "שבב"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "שמאל {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "ימין {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "נרתיק {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "פלט וקלט"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "פלט"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "קלט"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "ברירת מחדל עבור"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "ערוצי פלט"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "ערוצי קלט"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "קצב דגימה"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "חריץ"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "מהירות הקישור"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "רוחב הקישור"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "עכבר או משטח מגע"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "מגע או עט"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "מצב"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "אספקת חשמל"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "דיסק האתחול"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "הגנת תקינות המערכת"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "משתמש"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, נותרו {time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "איסוף מידע על המחשב הזה"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "שמירת דוח"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "לא ניתן היה לשמור את הדוח"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "סקירה"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "צגים"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "התקני קלט"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "חיישנים"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "תוכנה"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} מתוך {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "יום"
+msgstr[1] "יומיים"
+msgstr[2] "{count} ימים"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "שעה"
+msgstr[1] "שעתיים"
+msgstr[2] "{count} שעות"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "דקה"
+msgstr[1] "שתי דקות"
+msgstr[2] "{count} דקות"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "פחות מדקה"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "פרטי המכשיר, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "גרסה {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (מומלץ)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "קנה מידה"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "מושתק"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "עוצמת השמע"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "חיבור Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "חיבור Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "חיבור VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "חיבור {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "עוצמת האות"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "מוצפן"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "המצב הנוכחי"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "זמן עד לטעינה מלאה"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "הזמן שנותר"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "חיסכון בחשמל"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "מאוזן"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "ביצועים גבוהים"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "פרופיל צריכת חשמל"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "רכיבי שולחן העבודה"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "לא מגיב"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "פועל"

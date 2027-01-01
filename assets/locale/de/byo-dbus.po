@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "Die Installation wurde abgebrochen."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Das Paket wurde nicht installiert, da dein System seiner Signatur nicht vertraut."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Für dieses Paket musst du eine Lizenz akzeptieren. Installiere es stattdessen in einem Terminal."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit hat einen unbekannten Fehler gemeldet."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "Das Paket wurde nicht installiert, da es „{name}“ entfernen würde."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "Paketquellen werden gelesen"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Wird geladen"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Wird installiert"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Abhängigkeiten werden aufgelöst"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Signaturen werden überprüft"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Warten auf das Ende einer anderen Installation"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Warten auf dein Passwort"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} Paket"
+msgstr[1] "{count} Pakete"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} Paket, {size}"
+msgstr[1] "{count} Pakete, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit reagiert nicht: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit wurde unerwartet beendet."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+msgstr "„{name}“ wurde in den Paketquellen deines Systems nicht gefunden. Aktualisiere die Quellen und versuche es erneut."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Mit dem System-D-Bus kann keine Verbindung hergestellt werden: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "Eine App"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Passwörter"

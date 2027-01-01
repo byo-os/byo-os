@@ -1,0 +1,352 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "الرموز"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "سمة الأيقونات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "أنواع الملفات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "الأسهم"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "الاتصالات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "التحرير"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "الملفات والمجلدات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "الحالة الصحية"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "المجلد الرئيسي"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "الوسائط"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "المال والتسوق"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "الطبيعة"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "الأشخاص"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "النقل"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "الطقس"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "الحروف والأرقام"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "الأشكال"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "لون واحد"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "عناصر الواجهة"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "الوجوه"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "الصور"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "نماذج ثلاثية الأبعاد"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "مستندات التطبيقات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "المجلدات والأجهزة"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "المجلدات الخاصة"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "الأقراص والبطاقات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "جميع الأيقونات"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "غير موجودة في {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "فتح مجلد…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "فتح صورة…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "حفظ الصورة…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "نسخ الاسم"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "نسخ كأمر"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "نسخ الصورة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "أيقونات أكبر"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "أيقونات أصغر"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "أيقونات"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "لا توجد أيقونات"
+msgstr[1] "أيقونة واحدة"
+msgstr[2] "أيقونتان"
+msgstr[3] "{count} أيقونات"
+msgstr[4] "{count} أيقونة"
+msgstr[5] "{count} أيقونة"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "فتح مجلد"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "لا توجد أيقونات لإظهارها"
+msgstr[1] "إظهار أيقونة واحدة"
+msgstr[2] "إظهار أيقونتين"
+msgstr[3] "إظهار {count} أيقونات"
+msgstr[4] "إظهار {count} أيقونة"
+msgstr[5] "إظهار {count} أيقونة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "خدمة الأيقونات (byo-icons) غير متوفرة."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "لا توجد أيقونات"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "لم تُحدد أي أيقونة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "الأحجام الشائعة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "الاستخدام"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "المصدر"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "أيقونات مكافئة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "تصدير"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "ملف الصورة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "غير موجودة في \"{theme}\"، معروضة من \"{other}\""
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "غير موجودة في \"{theme}\"، معروضة من سمة أخرى"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "لون التمييز على خلفية بلون التمييز"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "لون التمييز"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "المسار"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "الأمر"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "أي حجم"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "يوفرها التطبيق"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "غير موجودة في أي سمة، يرسمها النظام"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "أيقونة"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "الأحجام بالبكسل"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "موجودة في"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "غير موجودة في"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "تُسمى أيضًا"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "غير متوفر"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} بكسل"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "متصفح الأيقونات"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "حفظ الصورة"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "فتح صورة"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "تعذر فتح المجلد"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "لم يُعثر على صور"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "هذا المجلد كبير جدًا"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "لا تظهر أي صورة."
+msgstr[1] "تظهر صورة واحدة فقط."
+msgstr[2] "تظهر صورتان فقط."
+msgstr[3] "تظهر {count} صور فقط."
+msgstr[4] "تظهر {count} صورة فقط."
+msgstr[5] "تظهر {count} صورة فقط."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "تعذر إظهار الملف"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "لا يوجد تطبيق يمكنه فتح المجلدات."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "تعذر حفظ الصورة"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "تعذرت مشاركة الصورة"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "تعذر إنشاء الصورة"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "لم توفر خدمة الأيقونات صورة."

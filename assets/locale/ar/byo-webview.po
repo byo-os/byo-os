@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "هل تريد السماح للموقع {site} باستخدام الكاميرا؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "هل تريد السماح للموقع {site} باستخدام الميكروفون؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "هل تريد السماح للموقع {site} باستخدام موقعك الجغرافي؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "هل تريد السماح للموقع {site} بإظهار الإشعارات؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "هل تريد السماح للموقع {site} باستخدام ميزة مقيدة؟"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "رسالة من {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "تسجيل الدخول إلى {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "هل تريد مغادرة هذه الصفحة؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "هل تريد السماح للموقع {site} بفتح تطبيق آخر؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "هل تريد السماح للموقع {site} بقراءة الحافظة؟"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "اختيار لون"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "اختيار وقت"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "اختيار شهر"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "اختيار أسبوع"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "اختيار تاريخ"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "تعطلت هذه الصفحة"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "كلمات السر"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "ما تدخله غير مشفر. يمكن للآخرين على الشبكة قراءته."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "قد لا تُحفظ التغييرات التي أجريتها."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "لا تتأثر الصفحات الأخرى."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "البقاء"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "مغادرة"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "نُزّل من {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "من {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "الملفات المدعومة"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "جميع الملفات"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "توقف محرك الويب بشكل غير متوقع."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "لا يمكن عرض هذه الصفحة"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "يعيد موقع الويب هذا التوجيه إلى {site}، ولا يمكن فتحه هنا."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "البحث في الويب عن \"{words}\""
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "موقع الويب"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "تعطل محرك المتصفح عدة مرات."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "لا يمكن فتح هذا العنوان هنا."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "فتح الرابط في المتصفح"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "نسخ الرابط"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "حفظ الرابط باسم…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "حفظ الصورة باسم…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "نسخ الصورة"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "لا توجد اقتراحات"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "تعلّم التهجئة"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "تجاهل التهجئة"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "حدد النص الذي تريد استخدام أدوات الكتابة له."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "لم يُحدد أي نص"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "نسخ النص الجديد"

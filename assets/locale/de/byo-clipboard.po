@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Bild, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Bild"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} und {count} weiteres"
+msgstr[1] "{name} und {count} weitere"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} weiterer"
+msgstr[1] "{count} weitere"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "Unbekannte App"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Formatierter Text"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "Zwischenablageverlauf"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Zwischenablageverlauf durchsuchen"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "In Fenster öffnen"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Als reinen Text einfügen"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Text"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Links"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Farben"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "Zwischenablageverlauf (pausiert)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Zwischenablage"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Nicht angeheftete Objekte löschen"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "Der Zwischenablageverlauf ist pausiert. Wähle im Menü der Zwischenablage in der Menüleiste „Fortsetzen“, um ihn fortzusetzen."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Hier erscheinen Objekte, die du kopierst"

@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "يجب أن يكون المسار مطلقًا"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "لم يُحدد أي خط"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "هذا الخط غير مثبت"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "بدون زوائد"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "بزوائد"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "ثابت العرض"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "خط يدوي"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "الرموز"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "الرموز التعبيرية"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "خط النظام"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "خط النظام ثابت العرض"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "جميع الخطوط"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "المستخدمة مؤخرًا"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} مائل"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "عادي"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "مائل"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "عريض"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "عريض مائل"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "لا توجد خطوط"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "الملف غير مكتمل"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "هذا الملف ليس خطًا"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "لا يحتوي الملف على خطوط، أو يحتوي على عدد كبير جدًا منها"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "لا يمكن تثبيت خطوط الويب (WOFF). استخدم إصدار TTF أو OTF من هذا الخط"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "الملف كبير جدًا"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "الخط تالف أو غير مدعوم"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "لا يحتوي الخط على حروف"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "لا يحتوي الخط على حروف يمكن كتابتها"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "ليس للخط اسم"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "أحد الخطوط في هذا الملف تالف"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "لا يحتوي الملف على هذا الخط"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "يحتوي اسم الملف على حروف غير مدعومة"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "يوجد عنصر باسم \"{name}\" بالفعل"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "لم يعد \"{name}\" موجودًا في سلة المهملات"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "ليس للملف اسم"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "لا يمكن تثبيت الملفات التي تبدأ أسماؤها بنقطة"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "\"{font}\" خط نظام ولا يمكن تغييره"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "لم يُنقل \"{name}\" إلى سلة المهملات"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "\"{file}\" رابط رمزي ولا يمكن نقله"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "لا يزال تحميل الخطوط جاريًا"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "طلبات كثيرة جدًا في وقت واحد. أعد المحاولة بعد قليل"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "لم تُحدد أي ملفات"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "يجب أن تكون المسارات مطلقة"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "لا يمكن تثبيت أكثر من {count} من الملفات دفعة واحدة"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "جارٍ تثبيت الخطوط"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "الخطوط"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "اختيار"

@@ -1,0 +1,447 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "Pędzel"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "Pióro do kaligrafii"
+
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "Marker"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "Kredka"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "Wyczyść menu"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "Zmień rozmiar…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "Powiększenie"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "Przytnij do zaznaczenia"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "Przesuń wszystko"
+
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "Nieprzezroczyste"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "Pomiń kolor 2"
+
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "Przezroczyste"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "Wypełniaj tylko ten kolor"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "Wypełniaj też podobne kolory"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "Czcionka…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} px"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "Kolor {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "Zamień kolory"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} pikseli"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Zachować zmiany w „{name}”?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Jeśli nie zachowasz zmian, zostaną utracone."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "Plik „{name}” został zmieniony przez inną aplikację"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Jeśli wczytasz nową wersję, Twoje zmiany zostaną utracone."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Możesz wczytać nową wersję lub zatrzymać swoją."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "Zastąpić plik Twoją wersją?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "Zastąpić go?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Przywrócić zachowaną wersję „{name}”?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Zmiany wprowadzone od ostatniego zachowania zostaną utracone."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "Zatrzymaj moją wersję"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "Wczytaj nową wersję"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "Przywróć"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "Rozmiar obszaru roboczego"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "Zmień rozmiar obrazu"
+
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "Zmień"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "Zmień rozmiar"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "Szerokość"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "Wysokość"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "Piksele"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "Procenty"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "Zachowaj proporcje"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "Plik już nie istnieje."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "Nie masz uprawnień dostępu do tego pliku."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "Dysk jest pełny."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "Dysk jest tylko do odczytu."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "To nie jest obraz, który Malowanie może otworzyć."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "Obraz jest za duży: {width} × {height} pikseli."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "Obraz jest uszkodzony."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "To nie jest plik."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "Plik jest za duży."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "Nie udało się przekonwertować obrazu na {format}: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "Obrazy"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "Wszystkie pliki"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "Nowy ze schowka"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "Otwórz ostatnie"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "Przywróć zachowaną wersję"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "Usuń zaznaczenie"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "Obraz"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "Rozmiar obszaru roboczego…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "Obróć o 180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "Odwróć w poziomie"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "Odwróć w pionie"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "Odwróć kolory"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "Przezroczyste tło"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "Siatka pikseli"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "Pełny ekran"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "W schowku nie ma obrazu."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "Malowanie"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "Bez tytułu {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Otwieranie „{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Nie udało się otworzyć „{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "Zachowywanie „{name}”"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Nie udało się zachować „{name}”"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "Zachowaj jako"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "Przygotowywanie obrazu"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "Nie udało się udostępnić obrazu"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "Obraz"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "Kopiowanie obrazu"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "Wklejanie obrazu"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "Nie udało się wkleić obrazu"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "Nie udało się otworzyć pliku"
+
+#: apps/paint/src/settings.rs
+msgid "High"
+msgstr "Wysoka"
+
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "Maksymalna"
+
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "Rysowanie"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "Gładkie krawędzie"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "Gdy wyłączone, każdy piksel ma dokładnie wybrany kolor"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "Pokazuj siatkę pikseli"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "Przy 600% i więcej"
+
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "Zachowywanie"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "Jakość JPEG"
+
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "Kontur"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "Wypełnienie z konturem"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "Wypełnienie"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "Zaznaczenie odręczne"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "Zaznaczenie prostokątne"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "Gumka"
+
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "Wypełnij"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "Pobierz kolor"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "Lupa"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "Ołówek"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "Aerograf"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "Linia"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "Krzywa"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "Prostokąt"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "Wielokąt"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "Elipsa"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "Zaokrąglony prostokąt"
+
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "Dokładny"
+
+#: apps/paint/src/tools.rs
+msgid "Similar"
+msgstr "Podobne"

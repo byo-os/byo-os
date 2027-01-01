@@ -1,0 +1,127 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "מתחילים"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "בינוני"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "מומחים"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "משחק"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "משחק חדש"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "סימני שאלה"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "הזמנים הטובים ביותר…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "איך משחקים"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "שדה מוקשים"
+
+#: apps/minefield/src/draw.rs
+msgid "Level"
+msgstr "רמה"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "הזמנים הטובים ביותר"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "שדה מותאם אישית"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: שנייה אחת. הזינו את השם שלכם."
+msgstr[1] "{level}: שתי שניות. הזינו את השם שלכם."
+msgstr[2] "{level}: {count} שניות. הזינו את השם שלכם."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "זמן שיא חדש"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "אלמוני"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "גובה"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "רוחב"
+
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "מוקשים"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "שנייה אחת"
+msgstr[1] "שתי שניות"
+msgstr[2] "{count} שניות"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "חשפו את כל התאים שאין בהם מוקש. מספר מציין כמה מוקשים נמצאים בשמונת התאים שסביבו. התא הראשון תמיד בטוח."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "לחצו על תא כדי לחשוף אותו. לחצו לחיצה ימנית כדי לסמן בדגל תא שלדעתכם יש בו מוקש, ושוב כדי לקבל סימן שאלה או לנקות. במשטח מגע, החזיקו את Ctrl או ⌘ ולחצו."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "אם סביב מספר יש בדיוק כמות כזו של דגלים, לחצו עליו בשני כפתורי העכבר, בכפתור האמצעי, עם Shift או לחיצה כפולה כדי לחשוף את כל שאר התאים שסביבו. אם דגל כלשהו שגוי, תפסידו."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "במסך מגע, לחצו על תא כדי לחשוף אותו, לחצו על מספר כדי לחשוף את התאים שסביבו, ולחצו לחיצה ארוכה על תא כדי לסמן אותו בדגל."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "המונה השמאלי מציג כמה מוקשים עדיין לא סומנו בדגל, והימני מציג את השניות שחלפו. לחצו על הפרצוף כדי להתחיל משחק חדש."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "מקלדת: השתמשו במקשי החצים כדי לנוע. לחצו על מקש הרווח או על Enter כדי לחשוף תא או את כל התאים שסביב מספר, על F כדי לסמן תא בדגל, ועל F2 כדי להתחיל משחק חדש."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "סימני שאלה"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "לתאים שאינכם בטוחים לגביהם"

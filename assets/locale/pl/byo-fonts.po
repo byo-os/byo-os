@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Ścieżka musi być bezwzględna"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "Nie podano czcionki"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Ta czcionka nie jest zainstalowana"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Bezszeryfowa"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Szeryfowe"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "O stałej szerokości"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Odręczne"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Symbole"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Czcionka systemowa"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Systemowa o stałej szerokości"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Wszystkie czcionki"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Ostatnio używane"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style}, kursywa"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Normalna"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Kursywa"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Pogrubienie"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Pogrubiona kursywa"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Brak czcionek"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Plik jest niekompletny"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Ten plik nie jest czcionką"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Plik nie zawiera czcionek lub zawiera ich zbyt wiele"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Nie można instalować czcionek internetowych (WOFF). Użyj wersji TTF lub OTF tej czcionki"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Plik jest za duży"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Czcionka jest uszkodzona lub nieobsługiwana"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Czcionka nie zawiera znaków"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Czcionka nie zawiera znaków, które można wpisać"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Czcionka nie ma nazwy"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Jedna z czcionek w tym pliku jest uszkodzona"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "W pliku nie ma tej czcionki"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Nazwa pliku zawiera nieobsługiwane znaki"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "„{name}” już istnieje"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "„{name}” nie ma już w Koszu"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Plik nie ma nazwy"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Nie można instalować plików, których nazwy zaczynają się od kropki"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "„{font}” jest czcionką systemową i nie można jej zmieniać"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "„{name}” nie przeniesiono do Kosza"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "„{file}” jest łączem symbolicznym i nie można go przenieść"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Czcionki są jeszcze wczytywane"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Zbyt wiele żądań naraz. Spróbuj ponownie za chwilę"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "Nie podano plików"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "Ścieżki muszą być bezwzględne"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Liczba plików, które można zainstalować naraz, jest ograniczona: {count}"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Instalowanie czcionek"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Czcionki"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Wybierz"

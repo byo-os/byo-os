@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "וגם: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "כינוי"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "חברה"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "מחלקה"
+
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "תפקיד"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "יום הולדת: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "יום ההולדת צריך להיראות כך: 1985-04-12 או --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "התמונה הזו גדולה מדי."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "הקובץ הזה אינו תמונה נתמכת."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "אנשי קשר"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "איש הקשר לא קיים."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "לאיש הקשר הזה אין תמונה."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "לא ניתן היה לקרוא את התמונה."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "אין ספר כתובות שניתן לשנות."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "בחרו לפחות שני אנשי קשר למיזוג."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "הקבוצה לא קיימת."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "הקובץ לא קיים."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "ספר הכתובות לא קיים."

@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "האזנה"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "צליל"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "הגברת עוצמת השמע"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "הנמכת עוצמת השמע"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "מיקסר"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "מרכזייה"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "הצגת הערוצים"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "מיקסר שמע"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "מצב"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "שירות השמע לא מגיב."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "ל״מיקסר שמע״ נדרש PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "השמע לא זמין"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "יישומים"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "יישומים שמשתמשים במיקרופון"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "ביטול ההשתקה"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "עוצמת השמע"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "פלט"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "קלט"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "אין התקני פלט"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "אין התקני קלט"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "להתקן הזה אין בקרת עוצמה"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "ברירת מחדל ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "כמה התקנים"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "שינוי העוצמה וההתקן של יישומים בודדים עדיין אינו נתמך ב-macOS."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "אין יישומים שמנגנים שמע"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "זרם אחד"
+msgstr[1] "שני זרמים"
+msgstr[2] "{count} זרמים"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "מקורות"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "יעדים"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "מונוכרום"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "סאבוופר"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "אחורי שמאלי"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "אחורי ימני"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "צדדי שמאלי"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "צדדי ימני"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "ערוץ {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "הצגת העוצמות"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "הצגת עוצמת הקלט"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "מפעיל את המיקרופון כל עוד ״מיקסר שמע״ פתוח"

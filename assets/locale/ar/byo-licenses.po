@@ -1,0 +1,318 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "الرمز"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "الخطوط والصور"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "بيانات"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "البرامج الاختيارية"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "حزم Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "حزم Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (النص القياسي)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "يُستخدم من أجل {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "الملف غير مكتمل"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "الملف كبير جدًا"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "فتح موقع الويب"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "نسخ نص الترخيص"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "مسح جميع عوامل التصفية"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "لا توجد حزم"
+msgstr[1] "حزمة واحدة"
+msgstr[2] "حزمتان"
+msgstr[3] "{count} حزم"
+msgstr[4] "{count} حزمة"
+msgstr[5] "{count} حزمة"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "كل شيء"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "هذا الكمبيوتر"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "لا توجد حزم، جارٍ التحميل…"
+msgstr[1] "حزمة واحدة، جارٍ التحميل…"
+msgstr[2] "حزمتان، جارٍ التحميل…"
+msgstr[3] "{count} حزم، جارٍ التحميل…"
+msgstr[4] "{count} حزمة، جارٍ التحميل…"
+msgstr[5] "{count} حزمة، جارٍ التحميل…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "موقع الويب"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "لا توجد حزم لإظهارها"
+msgstr[1] "إظهار حزمة واحدة"
+msgstr[2] "إظهار حزمتين"
+msgstr[3] "إظهار {count} حزم"
+msgstr[4] "إظهار {count} حزمة"
+msgstr[5] "إظهار {count} حزمة"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "مسح الكل"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "قائمة مكونات BYO/OS غير موجودة."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "جارٍ إنشاء قائمة مكونات BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "تعذر إنشاء القائمة: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "إنشاء القائمة"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "لإنشائها، شغّل byo-licenses-collect في مجلد الكود المصدري."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "الترخيص غير معروف"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "{license} على الأرجح"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "لم يُعثر على معلومات تراخيص على هذا الكمبيوتر."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "لا توجد حزم تطابق عوامل التصفية."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "لا تتضمن هذه الحزمة نص ترخيص."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "تعذرت قراءة ملف الترخيص."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "لا تستخدم أي حزمة هذا النص."
+msgstr[1] "تستخدم حزمة واحدة هذا النص."
+msgstr[2] "تستخدم حزمتان هذا النص."
+msgstr[3] "تستخدم {count} حزم هذا النص."
+msgstr[4] "تستخدم {count} حزمة هذا النص."
+msgstr[5] "تستخدم {count} حزمة هذا النص."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "تظهر البداية فقط لأن النص طويل جدًا."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "يُستخدم في جميع برامج BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "يُستخدم في {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "يُستخدم في {programs}"
+msgstr[1] "يُستخدم في {programs} وبرنامج آخر"
+msgstr[2] "يُستخدم في {programs} وبرنامجين آخرين"
+msgstr[3] "يُستخدم في {programs} و{count} برامج أخرى"
+msgstr[4] "يُستخدم في {programs} و{count} برنامجًا آخر"
+msgstr[5] "يُستخدم في {programs} و{count} برنامج آخر"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "حقوق النشر"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ولا شيء غير ذلك"
+msgstr[1] "وعنصر آخر"
+msgstr[2] "وعنصران آخران"
+msgstr[3] "و{count} عناصر أخرى"
+msgstr[4] "و{count} عنصرًا آخر"
+msgstr[5] "و{count} عنصر آخر"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "دون أصحاب حقوق نشر"
+msgstr[1] "من صاحب حقوق نشر واحد"
+msgstr[2] "من صاحبَي حقوق نشر"
+msgstr[3] "من {count} أصحاب حقوق نشر"
+msgstr[4] "من {count} صاحب حقوق نشر"
+msgstr[5] "من {count} صاحب حقوق نشر"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "أبرز أصحاب حقوق النشر"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "حول"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "الإصدار {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "حول {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "حقوق البرامج مفتوحة المصدر"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "التراخيص"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "تعذر بدء {program}: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "لم يُذكر سبب."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "لا يوجد تطبيق يمكنه فتح موقع الويب هذا"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "تعذر إظهار الملف"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "لا يوجد تطبيق يمكنه فتح المجلدات."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "جارٍ إنشاء قائمة التراخيص"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "تعذر فتح العنصر"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "أصحاب حقوق النشر"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "المزيد…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "يُستخدم في"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "الملكية العامة"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "متساهل"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "حقوق متروكة ضعيفة"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "حقوق متروكة قوية"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "بدون شروط"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "شروط قليلة، مثل الاحتفاظ بالإشعارات"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "يجب أن تبقى التغييرات مفتوحة المصدر"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "يجب أن تبقى الأعمال التي تتضمنه مفتوحة المصدر"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "شروط غير معروفة أو مخصصة"

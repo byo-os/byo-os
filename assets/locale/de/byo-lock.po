@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Anmelden"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Entsperren"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Benutzername"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Benutzer auswählen"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Benutzer wechseln"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Anderer Benutzer …"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Tastatur ausblenden"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Tastatur einblenden"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Ruhezustand"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Neustart"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Ausschalten"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Anmeldung fehlgeschlagen"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Die Sitzung konnte nicht gestartet werden"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Der Bildschirm kann nicht gesperrt werden"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Auf diesem Computer können keine Passwörter überprüft werden."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Sperren"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Falsches Passwort"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Auf diesem Computer können keine Passwörter überprüft werden"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Auf diesem Computer können keine Passwörter überprüft werden ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Zu viele Versuche. Versuche es später erneut."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Authentifizierung fehlgeschlagen ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Zum Entsperren nach oben wischen"

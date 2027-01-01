@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "אינכם מחוברים אל {name}. התחברו אל {name} ביישום ״סוכנים״."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} משתמש בגרסה אחרת של הפרוטוקול."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} סירב לעשות זאת."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "התשובה ארוכה מדי."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} נעצר לפני שסיים."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} אינו מותקן."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "הסוכן נסגר."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "הפעולה של {name} ארכה יותר מדי זמן."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "הוספה למטה"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "תארו את השינוי הרצוי"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "בעבודה…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "לא נמצאו שגיאות"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "התשובה ריקה"
+
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "הגהה"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "שכתוב"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "קיצור הניסוח"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "ניסוח ידידותי"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "ניסוח מקצועי"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "סיכום"
+
+#: services/assistant/src/prompts.rs
+msgid "Translate"
+msgstr "תרגום"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "תיאור השינוי הרצוי"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "המודל הזה פועל בשרתים של Ollama (ollama.com), לא במחשב הזה."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "הוא נשלח באמצעות {name}, דרך החשבון שלכם ב-{company} או אצל הספק שהגדרתם שם."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "הוא נשלח לספק שמוגדר עבור {name}."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} פועל במחשב הזה, אבל יכול לשלוח טקסט לחברות אחרות, בהתאם למודל ולהגדרות שלו."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "הוא נשלח בחיבור מוצפן."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "הוא נשלח ללא הצפנה, ולכן אחרים ברשת יכולים לקרוא אותו."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} לא מגיב."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} אינו פועל במחשב הזה, או שהשרת שלו כבוי."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "אין ל-{name} מודלים במחשב הזה. הורידו קודם מודל ב-{name}."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "המודל ״{wanted}״ לא זמין ב-{name}. בחרו מודל אחר בהגדרות."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "הוא יכול לשלוח טקסט לחברות אחרות, בהתאם להגדרות שלו."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "הוא פועל במחשב הזה."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "עדיין אין לו מודלים במחשב הזה."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "הטקסט נשלח לספק שמוגדר עבור {name}."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "הטקסט נשלח אל {name}."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "השרת דורש מפתח, ודבר זה עדיין אינו נתמך."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "השרת השיב עם הקוד {status}."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "לשם כך נדרש curl, שאינו מותקן."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "התשובה הייתה ריקה."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "כלי הכתיבה כבויים."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "הטקסט שאתם מתרגמים נשלח אל {name}."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "הדבר גם מאפשר לכלי הכתיבה לשלוח טקסט כשאתם בוחרים באחד מהם."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "כלי הכתיבה ישלחו אל {name} את הטקסט שתבחרו, או את כל הטקסט בשדה אם לא נבחר דבר."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "טקסט נשלח רק כשאתם בוחרים בכלי כתיבה או מתרגמים משהו."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "כדי להשאיר אותו במחשב הזה, בחרו מודל ביישום כמו Ollama או LM Studio."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "לשלוח טקסט אל {name}?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "שליחת הטקסט"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "שימוש ב-{name} במחשב הזה"

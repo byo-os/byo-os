@@ -1,0 +1,526 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "Nowe przypomnienie"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "Nowe podzadanie"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "Nowa lista"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "Przypomnienie"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Ukończone"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Oflagowane"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "Pokaż szczegóły"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "Termin"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "Priorytet"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "Przenieś do"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "Zwiększ wcięcie przypomnienia"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "Zmniejsz wcięcie przypomnienia"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Lista"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "Ikona"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "Usuń listę"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "Sortuj ręcznie"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "Sortuj wg terminu"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "Sortuj wg priorytetu"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "Sortuj wg tytułu"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "Pokaż ukończone"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "Pełny ekran"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "Zaplanowane"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "Dziś wieczorem"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "Za tydzień"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "Bez daty"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "Niebieski"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "Turkusowy"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "Zielony"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "Złoty"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "Pomarańczowy"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "Czerwony"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "Różowy"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "Fioletowy"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "Dom"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "Praca"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "Szkoła"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "Zakupy"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "Jedzenie"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "Prezenty"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "Urodziny"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "Podróże"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "Książki"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "Sport"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "Stan baterii"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "Zwierzęta"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "Ogród"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "Naprawy"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "Pieniądze"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "Gwiazdka"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "Przypomnienia"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "Oflaguj"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "Wyniki"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "Niski priorytet"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "Średni priorytet"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "Wysoki priorytet"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "Zachowano jako tekst"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "Użyj dat"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "Zostaw jako tekst"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "Usługa kalendarza nie jest uruchomiona"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "Brak przypomnień na dzisiaj"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "Brak ukończonych przypomnień"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "Brak oflagowanych przypomnień"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "Brak zaplanowanych przypomnień"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "Brak przypomnień"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "Przypomnienie"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "Notatki"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "Termin"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "Powtarzanie"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "Do"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Data lub „{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "Przypomnij"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "Tagi"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "dom, ogród"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "Łącze"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "Dodaj podzadanie"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "Usługa kalendarza nie jest uruchomiona lub aplikacja Przypomnienia nie ma pozwolenia na jej używanie."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "Nie masz uprawnień do zmiany tej listy."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Nie udało się wykonać czynności"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "Listy"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "Termin: {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "Termin: {date}, {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "Kalendarze"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "Pierwsza lista"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "O 7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "O 8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "O 9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "O 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "O 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "O 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "Domyślny widok"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "Pokazuj ukończone przypomnienia"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "Nowe przypomnienia"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "Domyślna lista"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "Jeśli nie wybrano listy"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "Przypominaj"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "Dla przypomnień z datą, ale bez godziny"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "Zaległe"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "Nieznana data"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "Codziennie"
+msgstr[1] "Co {count} dni"
+msgstr[2] "Co {count} dni"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "W dni robocze"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "Co tydzień"
+msgstr[1] "Co {count} tygodnie"
+msgstr[2] "Co {count} tygodni"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Co 2 tygodnie"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "Co miesiąc"
+msgstr[1] "Co {count} miesiące"
+msgstr[2] "Co {count} miesięcy"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "Co rok"
+msgstr[1] "Co {count} lata"
+msgstr[2] "Co {count} lat"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "W danym dniu o 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "W danym dniu o 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 dzień wcześniej o 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 tydzień wcześniej o 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "W terminie"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 minut wcześniej"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 minut wcześniej"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 minut wcześniej"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 godzinę wcześniej"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 dzień wcześniej"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "Niski"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "Wysoki"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} o {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "Powtarzanie"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "Co tydzień: {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}: {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every} ostatniego dnia"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}, dzień {day}"

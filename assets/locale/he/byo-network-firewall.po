@@ -1,0 +1,187 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "שליחת דואר"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "זמן"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "DNS מוצפן"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "פתחת {protocol} {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "לאפשר לתוכנית לא ידועה להתחבר אל {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "לאפשר ל-״{name}״ להתחבר אל {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "פעם אחת"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "עד ההפעלה מחדש"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "רק חיבורים אל {to}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "יתאפשר אם לא תענו"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "ייחסם אם לא תענו"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "עוד בקשה אחת"
+msgstr[1] "עוד שתי בקשות"
+msgstr[2] "עוד {count} בקשות"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "דחייה"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld לא מגיב."
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "נדרשת סיסמה של מנהל מערכת."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld לא מכיר את השירות הזה."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "הפתחה הזו אינה תקינה."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld לא יכול לעשות זאת."
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "המערכת הזו לא משתמשת ב-systemd."
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "שגיאה לא ידועה"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "השתמשו ב״הגדרות המערכת״ כדי לשנות את חומת האש."
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch אינו מותקן."
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "לא ניתן היה לפתוח את ״הגדרות המערכת״."
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "האזור הזה לא קיים."
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "הכלל הזה כבר לא קיים."
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "״{typed}״ אינו שירות או פתחה מוכרים."
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "מתבצעת התקנה אחרת."
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch אינו פועל."
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "החיבור הזה כבר לא ברשימה."
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "הכלל ״{name}״ חוסם זאת. כבו אותו קודם."
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "אל {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "אל הרשת {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "בפתחה {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "עם {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "עבור הפקודה ״{data}״"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "עבור המשתמש {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "דרך {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "אל מארחים שתואמים ל-{data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "ברשימה {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "הועבר: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw אינו מותקן."
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw לא יכול לעשות זאת."
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "אין במערכת שלכם אפשרות לבקש כאן סיסמה."

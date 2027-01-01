@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Gastpass öffnen"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Dieses Gerät in den Einstellungen hinzufügen"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Text kopieren"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 Sekunden"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 Sekunden"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Letztes Bild öffnen"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Foto aufnehmen"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Nächste Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Vorschau spiegeln"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Raster anzeigen"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Selbstauslöser"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Blitz"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Selbstauslöser"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Effekt"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Wird gespeichert …"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Startet …"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Kamera nicht verfügbar"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS kann die Kamera dieses Geräts noch nicht verwenden."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Schließe eine Kamera an, um Fotos und Videos aufzunehmen."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Keine Kamera gefunden"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Aufnehmen"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Selbstauslöser abbrechen"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Aufnahme stoppen"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Video aufnehmen"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Die Aufnahme konnte nicht gestartet werden: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Der Link konnte nicht geöffnet werden: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Die Einstellungen konnten nicht geöffnet werden: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Die Datei konnte nicht geöffnet werden: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "„Dateien“ konnte nicht geöffnet werden: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Das Foto konnte nicht gespeichert werden. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Ein Video wurde unterbrochen und wiederhergestellt."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "In „{folder}“ kann nicht geschrieben werden: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Standardmikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Speichern in"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Auflösung"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Vorschau spiegeln"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Kameras auf der Rückseite werden nie gespiegelt."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Wie in der Vorschau speichern"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Fotos und Videos werden ebenfalls gespiegelt."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Raster anzeigen"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Das Video konnte nicht gespeichert werden: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Die Aufnahme wurde vorzeitig beendet. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Der Ton wird nicht mehr aufgenommen. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Das Video wird ohne Ton aufgenommen. {error}"

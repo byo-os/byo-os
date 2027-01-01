@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "לאפשר לאתר {site} להשתמש במצלמה שלכם?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "לאפשר לאתר {site} להשתמש במיקרופון שלכם?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "לאפשר לאתר {site} להשתמש במיקום שלכם?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "לאפשר לאתר {site} להציג עדכונים?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "לאפשר לאתר {site} להשתמש בתכונה מוגבלת?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "הודעה מהאתר {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "התחברות לאתר {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "לעזוב את הדף הזה?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "לאפשר לאתר {site} לפתוח יישום אחר?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "לאפשר לאתר {site} לקרוא את לוח העריכה?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "בחירת צבע"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "בחירת שעה"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "בחירת חודש"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "בחירת שבוע"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "בחירת תאריך"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "הדף הזה קרס"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "סיסמאות"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "מה שתזינו אינו מוצפן. אחרים ברשת יכולים לקרוא אותו."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "ייתכן שהשינויים שביצעתם לא יישמרו."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "דפים אחרים לא הושפעו."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "שם משתמש"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "הישארות"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "עזיבה"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "ירד מ-{site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "מאת {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "קבצים נתמכים"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "מנוע האינטרנט נסגר באופן לא צפוי."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "לא ניתן להציג את הדף הזה"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "האתר הזה מפנה אל {site}, שלא ניתן לפתוח כאן."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "חיפוש ״{words}״ באינטרנט"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "מנוע הדפדפן קרס כמה פעמים."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "לא ניתן לפתוח כאן את הכתובת הזו."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "פתיחת הקישור בדפדפן"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "העתקת הקישור"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "שמירת הקישור בשם…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "שמירת התמונה בשם…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "העתקת התמונה"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "לא נמצאו הצעות"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "לימוד האיות"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "התעלמות מהאיות"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "בחרו את הטקסט שעבורו תרצו להשתמש בכלי הכתיבה."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "לא נבחר טקסט"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "העתקת הטקסט החדש"

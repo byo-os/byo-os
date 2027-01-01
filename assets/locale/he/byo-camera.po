@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "פתיחת כרטיס אורח"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "הוסיפו את המכשיר הזה בהגדרות"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "העתקת הטקסט"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 שניות"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 שניות"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "פתיחת התמונה האחרונה"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "מצלמה"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "צילום תמונה"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "תמונה"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "וידאו"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "המצלמה הבאה"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "שיקוף התצוגה המקדימה"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "הצגת רשת"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "טיימר"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "מצלמה"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "פלאש"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "טיימר"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "אפקט"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "בשמירה…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "בהתחלה…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "המצלמה לא זמינה"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS עדיין לא יכולה להשתמש במצלמה של המכשיר הזה."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "חברו מצלמה כדי לצלם תמונות וסרטונים."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "לא נמצאה מצלמה"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "הקלטה"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "ביטול הטיימר"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "עצירת ההקלטה"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "צילום סרטון"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "לא ניתן היה להתחיל את ההקלטה: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "לא ניתן היה לפתוח את הקישור: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "לא ניתן היה לפתוח את ההגדרות: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "לא ניתן היה לפתוח את הקובץ: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "לא ניתן היה לפתוח את ״קבצים״: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "לא ניתן היה לשמור את התמונה. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "סרטון אחד נקטע ושוחזר."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "לא ניתן לכתוב אל ״{folder}״: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "מיקרופון ברירת המחדל"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "שמירה אל"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "רזולוציה"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "מיקרופון"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "שיקוף התצוגה המקדימה"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "מצלמות אחוריות אף פעם לא משוקפות."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "שמירה כמו בתצוגה המקדימה"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "גם התמונות והסרטונים משוקפים."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "הצגת רשת"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "לא ניתן היה לשמור את הסרטון: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "ההקלטה הסתיימה מוקדם. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "השמע כבר לא מוקלט. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "הסרטון מוקלט ללא שמע. {error}"

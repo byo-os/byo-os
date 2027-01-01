@@ -1,0 +1,598 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "חופשי"
+
+#: apps/photos/src/crop.rs
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "מקור"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "ריבוע"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "הקובץ כבר לא קיים."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "לא ניתן לקרוא את הקובץ: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "הפריט אינו קובץ."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "הקובץ גדול מדי."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "אין לכם הרשאה לפתוח את הקובץ."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "לא ניתן להמיר את הקובץ."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "פורמט התמונה הזה אינו נתמך."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "התקינו את FFmpeg כדי לערוך תמונות בפורמט הזה."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "הוספה לאלבום"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "אלבום חדש"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "הוספת תיקייה…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "תמונה"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "חזרה למקור"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "הוספה למועדפים"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "הסרה מהאלבום"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "הצגה במפות"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "שנים"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "חודשים"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "ימים"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "כל התמונות"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "הצגת מצגת"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "מחיקת האלבום"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "תמונות"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "הסרה מהמועדפים"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "קיבוץ לפי"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "ייבוא הנבחרים"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "ייבוא כל הפריטים החדשים"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "ייבוא פריט חדש אחד"
+msgstr[1] "ייבוא שני פריטים חדשים"
+msgstr[2] "ייבוא {count} פריטים חדשים"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "מידע"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "אלבומים"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "וידאו"
+
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "יובאו"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "מידות"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "משך"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "מצלמה"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "עדשה"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "חשיפה"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "אזור דגימה"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "אורך מוקד"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} מ״מ"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "מיקום"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "תיקיות"
+
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "כוונון"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "מסננים"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "חיתוך"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "כלים"
+
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "שיפור"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "איפוס הכוונונים"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "יישור"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "יחס גובה־רוחב"
+
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "היפוך"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "איפוס החיתוך"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "אין מספיק מקום פנוי."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "לא ניתן להעתיק את ״{name}״. {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "ביטול הסימון כמועדף"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "ביטול השינוי באלבום"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "ביטול האלבום"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "ביטול שינוי השם"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "ביטול העריכה"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "ביטול ההעברה לפח"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "ביצוע שוב של הסימון כמועדף"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "ביצוע שוב של השינוי באלבום"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "ביצוע שוב של האלבום"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "ביצוע שוב של שינוי השם"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "ביצוע שוב של העריכה"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "ביצוע שוב של ההעברה לפח"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "אלבום ללא שם"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "אלבום ללא שם {n}"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "ניגודיות"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "אזורים בהירים"
+
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "צללים"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "רוויה"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "חמימות"
+
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "גוון"
+
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "עז"
+
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "חם"
+
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "קר"
+
+#: apps/photos/src/look.rs
+msgid "Fade"
+msgstr "דהייה"
+
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "דרמטי"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "מונוכרום"
+
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "פילם נואר"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "ספיה"
+
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "ספרייה"
+
+#: apps/photos/src/main.rs
+msgid "Edited"
+msgstr "נערכה"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "מקומות"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "הסתרת המידע"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "ייצוא פריט אחד…"
+msgstr[1] "ייצוא שני פריטים…"
+msgstr[2] "ייצוא {count} פריטים…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "בייבוא…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "טעינת תמונות: {done, number} מתוך {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "התיקייה ״{folder}״ לא זמינה."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "אין תמונות במכשיר הזה"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "בטעינת תמונות…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "הוסיפו תיקייה שמכילה תמונות, או ייבאו אותן ממצלמה."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "אין תמונות"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "אין מועדפים"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "בחרו תמונה ולחצו על הלב כדי להוסיף אותה לכאן."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "אין סרטונים"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "אין תמונות ערוכות"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "אין מקומות"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "תמונות שמכילות מיקום מופיעות כאן."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "גררו תמונות לכאן כדי להוסיף אותן לאלבום הזה."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "לא ניתן היה לייבא את התמונות"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "ייבוא פריט אחד"
+msgstr[1] "ייבוא שני פריטים"
+msgstr[2] "ייבוא {count} פריטים"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "לא ניתן היה לייבא חלק מהפריטים"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "״{name}״ עדיין שם. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "לא ניתן היה להעביר חלק מהפריטים לפח"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "״{name}״ עדיין בפח. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "לא ניתן היה להחזיר חלק מהפריטים למקומם"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "לא ניתן היה לערוך את התמונה"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "לשמור את השינויים שלכם בתמונה הזו?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "התמונה המקורית לא משתנה."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "נסו שוב בעוד רגע. אם זה לא עוזר, החזירו למקור את התמונות שלא ניתן היה לערוך."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "חלק מהעריכות עדיין לא הסתיימו"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "הוספת תיקייה ל״תמונות״"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "בחירת מקור לייבוא"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "בחירה"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "ייצוא אל"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "ייצוא"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "שינוי שם המקום הזה"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "לא ניתן היה לייצא חלק מהפריטים"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "אין מספיק זיכרון כדי לערוך את התמונה הזו."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "התמונה גדולה מדי."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "החדשות תחילה"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "הישנות תחילה"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "לפי יום"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "לפי חודש"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "ללא תיקיות משנה"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "מיון תמונות"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "משך ההצגה של כל שקופית"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "ארגון תמונות שיובאו"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "אין פריטים"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "תמונה אחת"
+msgstr[1] "שתי תמונות"
+msgstr[2] "{count} תמונות"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "סרטון אחד"
+msgstr[1] "שני סרטונים"
+msgstr[2] "{count} סרטונים"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, one {תמונה אחת} two {שתי תמונות} other {# תמונות}}, {videos, plural, one {סרטון אחד} two {שני סרטונים} other {# סרטונים}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "פריט אחד"
+msgstr[1] "שני פריטים"
+msgstr[2] "{count} פריטים"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} שנ׳"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} שנ׳"

@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "משוב חדש"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "שמירה לקובץ…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "דיווח על בעיה"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "מסייע המשוב"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "קשור אל"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "כלול בדוח. ניתן לשנות או למחוק כאן כל דבר."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "מה עשיתם כשזה קרה"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "מה עשיתם, למה ציפיתם ומה קרה במקום זאת"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "מה אתם רוצים לעשות, ומה יכול להיות טוב יותר"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "בעיה"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "הצעה"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "באיסוף הפרטים…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "השירות ״{name}״ נסגר באופן לא צפוי"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "״{app}״ נסגר באופן לא צפוי"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "תארו מה קרה כדי לעזור לתקן את הבעיה."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "נכלל רק אם תשמרו את הדוח לקובץ"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "צילום מסך"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "הסרת צילום המסך"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "הדוח הזה ארוך מדי עבור GitHub. קצרו אותו בתו אחד בערך, או שמרו אותו לקובץ."
+msgstr[1] "הדוח הזה ארוך מדי עבור GitHub. קצרו אותו בשני תווים בערך, או שמרו אותו לקובץ."
+msgstr[2] "הדוח הזה ארוך מדי עבור GitHub. קצרו אותו ב-{count} תווים בערך, או שמרו אותו לקובץ."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "דבר לא יישלח עד שתאשרו."
+
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "פתיחה מחדש"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "דיווח ב-GitHub"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "למחוק את הדוח הזה?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "השינויים שלכם יאבדו."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "מחיקה"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "לא ניתן היה לפתוח את היישום."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "לא ניתן היה לפתוח את העמוד. שמרו את הדוח לקובץ במקום זאת."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "נפתח בדפדפן שלכם. שלחו שם את הדוח."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "נשמר בשם ״{name}״."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "הכותרת, התיאור והפרטים נשלחים אל GitHub כשהעמוד נפתח בדפדפן שלכם. הדוח יהפוך לציבורי כשתשלחו אותו שם, ולשם כך נדרש חשבון GitHub."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "צילום המסך אינו נכלל."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "לפתוח את הדוח הזה ב-GitHub?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "אין יישום שיכול לפתוח אתרי אינטרנט. שמרו את הדוח לקובץ במקום זאת."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "שמירת דוח"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "הוספת צילום מסך"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "ניתן להוסיף רק תמונות."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "צילום המסך אינו תמונה."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "צילום המסך כבר לא קיים."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "צילום המסך גדול מדי."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "לא ניתן לפתוח את צילום המסך."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "אין לכם הרשאה לשמור בתיקייה הזו."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "אין מספיק מקום לשמירת הדוח."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "לא ניתן היה לשמור את הדוח: {error}"

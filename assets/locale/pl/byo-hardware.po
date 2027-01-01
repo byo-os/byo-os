@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "Nieznane urządzenie"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "Upewnij się, że urządzenie pokazuje kod {code}."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "Połącz w parę"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "Połączyć w parę z „{name}”?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "Pozwolić „{name}” na połączenie?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "Wpisz {code} na urządzeniu i naciśnij Enter."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "Połącz w parę z „{name}”"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Sieć Wi-Fi"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "Ustawienia systemowe"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "Zawartość internetowa"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "System"

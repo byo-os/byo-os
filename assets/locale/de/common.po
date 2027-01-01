@@ -9,717 +9,717 @@ msgstr ""
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "File"
-msgstr ""
+msgstr "Datei"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Edit"
-msgstr ""
+msgstr "Bearbeiten"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "View"
-msgstr ""
+msgstr "Darstellung"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "Einfügen"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "Gehe zu"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Window"
-msgstr ""
+msgstr "Fenster"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "Hilfe"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "Werkzeuge"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 msgid "Done"
-msgstr ""
+msgstr "Fertig"
 
 msgid "Save"
-msgstr ""
+msgstr "Speichern"
 
 msgid "Save As…"
-msgstr ""
+msgstr "Speichern unter …"
 
 msgid "Save…"
-msgstr ""
+msgstr "Speichern …"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "Nicht speichern"
 
 msgid "Don't Save"
-msgstr ""
+msgstr "Nicht speichern"
 
 msgid "Delete"
-msgstr ""
+msgstr "Löschen"
 
 msgid "Delete…"
-msgstr ""
+msgstr "Löschen …"
 
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 msgid "Remove…"
-msgstr ""
+msgstr "Entfernen …"
 
 msgid "Add"
-msgstr ""
+msgstr "Hinzufügen"
 
 msgid "Add…"
-msgstr ""
+msgstr "Hinzufügen …"
 
 msgid "Create"
-msgstr ""
+msgstr "Erstellen"
 
 msgid "Continue"
-msgstr ""
+msgstr "Fortfahren"
 
 msgid "Skip"
-msgstr ""
+msgstr "Überspringen"
 
 msgid "Try Again"
-msgstr ""
+msgstr "Erneut versuchen"
 
 msgid "Allow"
-msgstr ""
+msgstr "Erlauben"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "Nicht erlauben"
 
 msgid "Don't Allow"
-msgstr ""
+msgstr "Nicht erlauben"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "Einmal erlauben"
 
 msgid "More Info"
-msgstr ""
+msgstr "Weitere Infos"
 
 msgid "Restore Defaults"
-msgstr ""
+msgstr "Standardwerte wiederherstellen"
 
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 msgid "Settings…"
-msgstr ""
+msgstr "Einstellungen …"
 
 msgid "Search"
-msgstr ""
+msgstr "Suchen"
 
 msgid "Print"
-msgstr ""
+msgstr "Drucken"
 
 msgid "Print…"
-msgstr ""
+msgstr "Drucken …"
 
 msgid "Share"
-msgstr ""
+msgstr "Teilen"
 
 msgid "Share…"
-msgstr ""
+msgstr "Teilen …"
 
 msgid "Undo"
-msgstr ""
+msgstr "Rückgängig"
 
 msgid "Redo"
-msgstr ""
+msgstr "Wiederholen"
 
 msgid "Cut"
-msgstr ""
+msgstr "Ausschneiden"
 
 msgid "Copy"
-msgstr ""
+msgstr "Kopieren"
 
 msgid "Paste"
-msgstr ""
+msgstr "Einfügen"
 
 msgid "Select All"
-msgstr ""
+msgstr "Alles auswählen"
 
 msgid "Quit"
-msgstr ""
+msgstr "Beenden"
 
 msgid "Find"
-msgstr ""
+msgstr "Suchen"
 
 msgid "Find…"
-msgstr ""
+msgstr "Suchen …"
 
 msgid "Find Next"
-msgstr ""
+msgstr "Weitersuchen"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "Rückwärts suchen"
 
 msgid "Replace"
-msgstr ""
+msgstr "Ersetzen"
 
 msgid "Replace…"
-msgstr ""
+msgstr "Ersetzen …"
 
 msgid "Replace All"
-msgstr ""
+msgstr "Alle ersetzen"
 
 #. The verb: a window or so
 msgid "Close"
-msgstr ""
+msgstr "Schließen"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Fenster schließen"
 
 #. The verb, such as on a button
 msgid "Open"
-msgstr ""
+msgstr "Öffnen"
 
 msgid "Open…"
-msgstr ""
+msgstr "Öffnen …"
 
 msgid "Open With"
-msgstr ""
+msgstr "Öffnen mit"
 
 msgid "Open With…"
-msgstr ""
+msgstr "Öffnen mit …"
 
 #. To the page before
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 msgid "Forward"
-msgstr ""
+msgstr "Vorwärts"
 
 msgid "Next"
-msgstr ""
+msgstr "Weiter"
 
 msgid "Previous"
-msgstr ""
+msgstr "Vorherige"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "Bearbeiten"
 
 msgid "Edit…"
-msgstr ""
+msgstr "Bearbeiten …"
 
 msgid "Rename"
-msgstr ""
+msgstr "Umbenennen"
 
 msgid "Rename…"
-msgstr ""
+msgstr "Umbenennen …"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplizieren"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "Neu"
 
 msgid "New Window"
-msgstr ""
+msgstr "Neues Fenster"
 
 msgid "New Tab"
-msgstr ""
+msgstr "Neuer Tab"
 
 msgid "New Folder"
-msgstr ""
+msgstr "Neuer Ordner"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "Tab schließen"
 
 msgid "Choose…"
-msgstr ""
+msgstr "Auswählen …"
 
 msgid "Change…"
-msgstr ""
+msgstr "Ändern …"
 
 msgid "Apply"
-msgstr ""
+msgstr "Anwenden"
 
 msgid "Reset"
-msgstr ""
+msgstr "Zurücksetzen"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "Leeren"
 
 msgid "Refresh"
-msgstr ""
+msgstr "Aktualisieren"
 
 msgid "Reload"
-msgstr ""
+msgstr "Neu laden"
 
 msgid "Update"
-msgstr ""
+msgstr "Aktualisieren"
 
 msgid "Install"
-msgstr ""
+msgstr "Installieren"
 
 msgid "Install…"
-msgstr ""
+msgstr "Installieren …"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "Deinstallieren"
 
 msgid "Download"
-msgstr ""
+msgstr "Laden"
 
 msgid "Export…"
-msgstr ""
+msgstr "Exportieren …"
 
 msgid "Import…"
-msgstr ""
+msgstr "Importieren …"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "Anzeigen"
 
 msgid "Hide"
-msgstr ""
+msgstr "Ausblenden"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "In „Dateien“ zeigen"
 
 msgid "Show Info"
-msgstr ""
+msgstr "Informationen"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "In den Papierkorb legen"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Vergrößern"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Verkleinern"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "Originalgröße"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "An Fenster anpassen"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Vollbild ein"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "Vollbild aus"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "Symbolleiste anpassen …"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "Seitenleiste ausblenden"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "Seitenleiste einblenden"
 
 msgid "Play"
-msgstr ""
+msgstr "Wiedergeben"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pause"
 
 msgid "Resume"
-msgstr ""
+msgstr "Fortsetzen"
 
 msgid "Stop"
-msgstr ""
+msgstr "Stoppen"
 
 msgid "Mute"
-msgstr ""
+msgstr "Stummschalten"
 
 msgid "Connect"
-msgstr ""
+msgstr "Verbinden"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Verbinden …"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Trennen"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "Verbinden …"
 
 msgid "Connected"
-msgstr ""
+msgstr "Verbunden"
 
 msgid "Not connected"
-msgstr ""
+msgstr "Nicht verbunden"
 
 msgid "Loading…"
-msgstr ""
+msgstr "Laden …"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "Warten …"
 
 msgid "Searching…"
-msgstr ""
+msgstr "Suche läuft …"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pausiert"
 
 msgid "No Results"
-msgstr ""
+msgstr "Keine Ergebnisse"
 
 msgid "No results"
-msgstr ""
+msgstr "Keine Ergebnisse"
 
 msgid "Untitled"
-msgstr ""
+msgstr "Ohne Titel"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "Ohne"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "Andere"
 
 msgid "Unknown"
-msgstr ""
+msgstr "Unbekannt"
 
 msgid "Automatic"
-msgstr ""
+msgstr "Automatisch"
 
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "Benutzerdefiniert"
 
 msgid "Custom…"
-msgstr ""
+msgstr "Benutzerdefiniert …"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "Ein"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "Aus"
 
 msgid "Yes"
-msgstr ""
+msgstr "Ja"
 
 msgid "No"
-msgstr ""
+msgstr "Nein"
 
 msgid "Never"
-msgstr ""
+msgstr "Nie"
 
 msgid "Always"
-msgstr ""
+msgstr "Immer"
 
 msgid "Today"
-msgstr ""
+msgstr "Heute"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "Gestern"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "Morgen"
 
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 msgid "Title"
-msgstr ""
+msgstr "Titel"
 
 msgid "Size"
-msgstr ""
+msgstr "Größe"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "Art"
 
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 msgid "Time"
-msgstr ""
+msgstr "Uhrzeit"
 
 msgid "Description"
-msgstr ""
+msgstr "Beschreibung"
 
 msgid "Details"
-msgstr ""
+msgstr "Details"
 
 msgid "Version"
-msgstr ""
+msgstr "Version"
 
 msgid "Password"
-msgstr ""
+msgstr "Passwort"
 
 msgid "Username"
-msgstr ""
+msgstr "Benutzername"
 
 msgid "Email"
-msgstr ""
+msgstr "E-Mail"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "Adresse"
 
 msgid "Folder"
-msgstr ""
+msgstr "Ordner"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "Datei"
 
 msgid "Files"
-msgstr ""
+msgstr "Dateien"
 
 msgid "Device"
-msgstr ""
+msgstr "Gerät"
 
 msgid "Devices"
-msgstr ""
+msgstr "Geräte"
 
 msgid "Computer"
-msgstr ""
+msgstr "Computer"
 
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 msgid "Color"
-msgstr ""
+msgstr "Farbe"
 
 msgid "Font"
-msgstr ""
+msgstr "Schrift"
 
 msgid "Language"
-msgstr ""
+msgstr "Sprache"
 
 msgid "Region"
-msgstr ""
+msgstr "Region"
 
 msgid "General"
-msgstr ""
+msgstr "Allgemein"
 
 msgid "Appearance"
-msgstr ""
+msgstr "Erscheinungsbild"
 
 msgid "Advanced"
-msgstr ""
+msgstr "Erweitert"
 
 msgid "Privacy"
-msgstr ""
+msgstr "Datenschutz"
 
 msgid "Notifications"
-msgstr ""
+msgstr "Mitteilungen"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "Tastatur"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "Display"
 
 msgid "Sound"
-msgstr ""
+msgstr "Ton"
 
 msgid "Network"
-msgstr ""
+msgstr "Netzwerk"
 
 msgid "Battery"
-msgstr ""
+msgstr "Batterie"
 
 msgid "Storage"
-msgstr ""
+msgstr "Speicherplatz"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "Arbeitsspeicher"
 
 msgid "Help"
-msgstr ""
+msgstr "Hilfe"
 
 msgid "Learn More"
-msgstr ""
+msgstr "Mehr erfahren"
 
 msgid "Get Started"
-msgstr ""
+msgstr "Los geht’s"
 
 msgid "Sign In"
-msgstr ""
+msgstr "Anmelden"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "Anmelden …"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "Abmelden"
 
 msgid "Turn On"
-msgstr ""
+msgstr "Aktivieren"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Deaktivieren"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "Links"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "Rechts"
 
 msgid "Center"
-msgstr ""
+msgstr "Mitte"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "Oben"
 
 msgid "Bottom"
-msgstr ""
+msgstr "Unten"
 
 msgid "Small"
-msgstr ""
+msgstr "Klein"
 
 msgid "Medium"
-msgstr ""
+msgstr "Mittel"
 
 msgid "Large"
-msgstr ""
+msgstr "Groß"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "Hell"
 
 msgid "Dark"
-msgstr ""
+msgstr "Dunkel"
 
 msgid "Desktop"
-msgstr ""
+msgstr "Schreibtisch"
 
 msgid "Downloads"
-msgstr ""
+msgstr "Downloads"
 
 msgid "Documents"
-msgstr ""
+msgstr "Dokumente"
 
 msgid "Pictures"
-msgstr ""
+msgstr "Bilder"
 
 msgid "Music"
-msgstr ""
+msgstr "Musik"
 
 msgid "Videos"
-msgstr ""
+msgstr "Videos"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "Papierkorb"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "Schnellansicht"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "Senden"
 
 msgid "Send…"
-msgstr ""
+msgstr "Senden …"
 
 msgid "Receive"
-msgstr ""
+msgstr "Empfangen"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "Zuletzt benutzt"
 
 msgid "Favorites"
-msgstr ""
+msgstr "Favoriten"
 
 msgid "Sort By"
-msgstr ""
+msgstr "Sortieren nach"
 
 msgid "View As"
-msgstr ""
+msgstr "Darstellen als"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "Liste"
 
 msgid "Grid"
-msgstr ""
+msgstr "Raster"
 
 msgid "Error"
-msgstr ""
+msgstr "Fehler"
 
 msgid "Warning"
-msgstr ""
+msgstr "Warnung"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "Kopiert"
 
 msgid "Move Up"
-msgstr ""
+msgstr "Nach oben bewegen"
 
 msgid "Move Down"
-msgstr ""
+msgstr "Nach unten bewegen"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "Nach links drehen"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "Nach rechts drehen"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "Vorheriger Tab"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "Nächster Tab"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "Anheften"
 
 msgid "Unpin"
-msgstr ""
+msgstr "Nicht mehr anheften"
 
 msgid "Preview"
-msgstr ""
+msgstr "Vorschau"
 
 msgid "Options"
-msgstr ""
+msgstr "Optionen"
 
 msgid "Not Now"
-msgstr ""
+msgstr "Nicht jetzt"

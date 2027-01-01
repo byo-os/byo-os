@@ -1,0 +1,2291 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/config-editor/src/domain.rs
+msgid "Enter a name"
+msgstr "Gib einen Namen ein"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can’t contain line breaks"
+msgstr "Namen dürfen keine Zeilenumbrüche enthalten"
+
+#: apps/config-editor/src/domain.rs
+msgid "Names can only contain a–z, 0–9, -, _ and ."
+msgstr "Namen dürfen nur a–z, 0–9, -, _ und . enthalten"
+
+#: apps/config-editor/src/draw.rs
+msgid "Text…"
+msgstr "Text …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Number…"
+msgstr "Zahl …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Boolean…"
+msgstr "Wahrheitswert …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Date…"
+msgstr "Datum …"
+
+#: apps/config-editor/src/draw.rs
+msgid "List…"
+msgstr "Liste …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Table…"
+msgstr "Tabelle …"
+
+#: apps/config-editor/src/draw.rs
+msgid "New Domain…"
+msgstr "Neue Domain …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Open in Text Editor"
+msgstr "In „Texteditor“ öffnen"
+
+#: apps/config-editor/src/draw.rs
+msgid "Edit Value…"
+msgstr "Wert bearbeiten …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Remove or Reset"
+msgstr "Entfernen oder zurücksetzen"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Value"
+msgstr "Wert kopieren"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy Path"
+msgstr "Pfad kopieren"
+
+#: apps/config-editor/src/draw.rs
+msgid "Copy as Command"
+msgstr "Als Befehl kopieren"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Defaults for Domain"
+msgstr "Standardwerte der Domain wiederherstellen"
+
+#. A button that goes to the folder above
+#: apps/config-editor/src/draw.rs
+msgid "Up"
+msgstr "Nach oben"
+
+#: apps/config-editor/src/draw.rs
+msgid "Go to Address…"
+msgstr "Gehe zu Adresse …"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show Only Changed Settings"
+msgstr "Nur geänderte Einstellungen anzeigen"
+
+#: apps/config-editor/src/draw.rs
+msgid "Example: appearance.accent"
+msgstr "Beispiel: appearance.accent"
+
+#: apps/config-editor/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Rückgängig und Wiederholen"
+
+#: apps/config-editor/src/draw.rs
+#: apps/config-editor/src/sheet.rs
+msgid "New Key"
+msgstr "Neuer Schlüssel"
+
+#: apps/config-editor/src/draw.rs
+msgid "Show {count} Result"
+msgid_plural "Show {count} Results"
+msgstr[0] "{count} Ergebnis anzeigen"
+msgstr[1] "{count} Ergebnisse anzeigen"
+
+#: apps/config-editor/src/draw.rs
+msgid "This file contains an error. The previous settings are used until it’s corrected."
+msgstr "Diese Datei enthält einen Fehler. Bis er behoben ist, gelten die vorherigen Einstellungen."
+
+#: apps/config-editor/src/draw.rs
+msgid "Open File"
+msgstr "Datei öffnen"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings aren’t available because byo-settings isn’t running."
+msgstr "Einstellungen sind nicht verfügbar, da byo-settings nicht läuft."
+
+#: apps/config-editor/src/draw.rs
+msgid "No changed settings"
+msgstr "Keine geänderten Einstellungen"
+
+#: apps/config-editor/src/draw.rs
+msgid "No keys"
+msgstr "Keine Schlüssel"
+
+#: apps/config-editor/src/draw.rs
+msgid "Data"
+msgstr "Daten"
+
+#: apps/config-editor/src/draw.rs
+msgid "Restore Default"
+msgstr "Standardwert wiederherstellen"
+
+#: apps/config-editor/src/draw.rs
+msgid "Settings of another app"
+msgstr "Einstellungen einer anderen App"
+
+#: apps/config-editor/src/draw.rs
+msgid "No changes"
+msgstr "Keine Änderungen"
+
+#: apps/config-editor/src/draw.rs
+msgid "No default"
+msgstr "Kein Standardwert"
+
+#. A default value, as in “Default: empty”
+#: apps/config-editor/src/draw.rs
+msgctxt "value"
+msgid "empty"
+msgstr "leer"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}, from “global”"
+msgstr "Standardwert: {value}, aus „global“"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default: {value}"
+msgstr "Standardwert: {value}"
+
+#. “global” is the name of a domain and stays as it is
+#: apps/config-editor/src/draw.rs
+msgid "Default value, from “global”"
+msgstr "Standardwert, aus „global“"
+
+#: apps/config-editor/src/draw.rs
+msgid "Default value"
+msgstr "Standardwert"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} Ergebnis"
+msgstr[1] "{count} Ergebnisse"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} key, {changed, number} changed"
+msgid_plural "{count} keys, {changed, number} changed"
+msgstr[0] "{count} Schlüssel, {changed, number} geändert"
+msgstr[1] "{count} Schlüssel, {changed, number} geändert"
+
+#: apps/config-editor/src/draw.rs
+msgid "{count} folder, {changed, number} changed"
+msgid_plural "{count} folders, {changed, number} changed"
+msgstr[0] "{count} Ordner, {changed, number} geändert"
+msgstr[1] "{count} Ordner, {changed, number} geändert"
+
+#: apps/config-editor/src/draw.rs
+msgid "Only changed settings are shown"
+msgstr "Nur geänderte Einstellungen werden angezeigt"
+
+#: apps/config-editor/src/known.rs
+msgid "Agents"
+msgstr "Agenten"
+
+#: apps/config-editor/src/known.rs
+msgid "Colors, sizes and icons"
+msgstr "Farben, Größen und Symbole"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Recorder"
+msgstr "Audiorekorder"
+
+#: apps/config-editor/src/known.rs
+msgid "Backups"
+msgstr "Backups"
+
+#: apps/config-editor/src/known.rs
+msgid "Browser"
+msgstr "Browser"
+
+#: apps/config-editor/src/known.rs
+msgid "Calendars"
+msgstr "Kalender"
+
+#: apps/config-editor/src/known.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/config-editor/src/known.rs
+msgid "Screenshots and screen recordings"
+msgstr "Bildschirmfotos und Bildschirmaufnahmen"
+
+#: apps/config-editor/src/known.rs
+msgid "Clipboard history"
+msgstr "Zwischenablageverlauf"
+
+#: apps/config-editor/src/known.rs
+msgid "Color Meter"
+msgstr "Farbmesser"
+
+#: apps/config-editor/src/known.rs
+msgid "Command palette"
+msgstr "Befehlspalette"
+
+#: apps/config-editor/src/known.rs
+msgid "Contacts"
+msgstr "Kontakte"
+
+#: apps/config-editor/src/known.rs
+msgid "Containers"
+msgstr "Container"
+
+#: apps/config-editor/src/known.rs
+msgid "Wallpaper and files on the desktop"
+msgstr "Hintergrundbild und Dateien auf dem Schreibtisch"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard and pointer of other devices"
+msgstr "Tastatur und Zeiger anderer Geräte"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictation"
+msgstr "Diktieren"
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionary"
+msgstr "Wörterbuch"
+
+#: apps/config-editor/src/known.rs
+msgid "Disk Usage"
+msgstr "Festplattenbelegung"
+
+#: apps/config-editor/src/known.rs
+msgid "Display scale"
+msgstr "Skalierung der Displays"
+
+#: apps/config-editor/src/known.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/config-editor/src/known.rs
+msgid "Text files"
+msgstr "Textdateien"
+
+#: apps/config-editor/src/known.rs
+msgid "Fonts"
+msgstr "Schriften"
+
+#: apps/config-editor/src/known.rs
+msgid "Fallback for all domains"
+msgstr "Ersatzwerte für alle Domains"
+
+#: apps/config-editor/src/known.rs
+msgid "Home screen of a phone"
+msgstr "Home-Bildschirm eines Telefons"
+
+#: apps/config-editor/src/known.rs
+msgid "Input methods"
+msgstr "Eingabemethoden"
+
+#: apps/config-editor/src/known.rs
+msgid "On-screen keyboard"
+msgstr "Bildschirmtastatur"
+
+#: apps/config-editor/src/known.rs
+msgid "Keyboard shortcuts"
+msgstr "Tastaturkurzbefehle"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu with all apps"
+msgstr "Menü mit allen Apps"
+
+#: apps/config-editor/src/known.rs
+msgid "Lock screen"
+msgstr "Sperrbildschirm"
+
+#: apps/config-editor/src/known.rs
+msgid "Virtual Machines"
+msgstr "Virtuelle Maschinen"
+
+#: apps/config-editor/src/known.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: apps/config-editor/src/known.rs
+msgid "Maps"
+msgstr "Karten"
+
+#: apps/config-editor/src/known.rs
+msgid "Minefield"
+msgstr "Minenfeld"
+
+#: apps/config-editor/src/known.rs
+msgid "Audio Mixer"
+msgstr "Audiomixer"
+
+#: apps/config-editor/src/known.rs
+msgid "Notes"
+msgstr "Notizen"
+
+#: apps/config-editor/src/known.rs
+msgid "This app"
+msgstr "Diese App"
+
+#: apps/config-editor/src/known.rs
+msgid "Paint"
+msgstr "Malen"
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar"
+msgstr "Menüleiste"
+
+#: apps/config-editor/src/known.rs
+msgid "Passwords"
+msgstr "Passwörter"
+
+#: apps/config-editor/src/known.rs
+msgid "Photos"
+msgstr "Fotos"
+
+#: apps/config-editor/src/known.rs
+msgid "Videos and music"
+msgstr "Videos und Musik"
+
+#: apps/config-editor/src/known.rs
+msgid "Reader"
+msgstr "Reader"
+
+#: apps/config-editor/src/known.rs
+msgid "Formats of dates, times and units"
+msgstr "Formate von Datum, Uhrzeit und Einheiten"
+
+#: apps/config-editor/src/known.rs
+msgid "Reminders"
+msgstr "Erinnerungen"
+
+#: apps/config-editor/src/known.rs
+msgid "Remote Desktop"
+msgstr "Remote-Desktop"
+
+#: apps/config-editor/src/known.rs
+msgid "File search"
+msgstr "Dateisuche"
+
+#: apps/config-editor/src/known.rs
+msgid "Sharing"
+msgstr "Teilen"
+
+#: apps/config-editor/src/known.rs
+msgid "Shelf"
+msgstr "Ablage"
+
+#: apps/config-editor/src/known.rs
+msgid "Sidebars of apps"
+msgstr "Seitenleisten von Apps"
+
+#: apps/config-editor/src/known.rs
+msgid "Solitaire"
+msgstr "Solitär"
+
+#: apps/config-editor/src/known.rs
+msgid "Spoken text"
+msgstr "Vorlesen"
+
+#: apps/config-editor/src/known.rs
+msgid "Stocks"
+msgstr "Aktien"
+
+#: apps/config-editor/src/known.rs
+msgid "Task Manager"
+msgstr "Task-Manager"
+
+#: apps/config-editor/src/known.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/config-editor/src/known.rs
+msgid "Text fields"
+msgstr "Textfelder"
+
+#: apps/config-editor/src/known.rs
+msgid "Shared between my devices"
+msgstr "Zwischen meinen Geräten geteilt"
+
+#: apps/config-editor/src/known.rs
+msgid "Customized toolbars"
+msgstr "Angepasste Symbolleisten"
+
+#: apps/config-editor/src/known.rs
+msgid "Torrents"
+msgstr "Torrents"
+
+#: apps/config-editor/src/known.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/config-editor/src/known.rs
+msgid "Video Editor"
+msgstr "Videoeditor"
+
+#: apps/config-editor/src/known.rs
+msgid "Images and PDFs"
+msgstr "Bilder und PDFs"
+
+#: apps/config-editor/src/known.rs
+msgid "Online wallpapers"
+msgstr "Online-Hintergrundbilder"
+
+#: apps/config-editor/src/known.rs
+msgid "Weather"
+msgstr "Wetter"
+
+#: apps/config-editor/src/known.rs
+msgid "Window frames and buttons"
+msgstr "Fensterrahmen und Schaltflächen"
+
+#: apps/config-editor/src/known.rs
+msgid "Windows programs"
+msgstr "Windows-Programme"
+
+#: apps/config-editor/src/known.rs
+msgid "Writing Tools"
+msgstr "Schreibwerkzeuge"
+
+#: apps/config-editor/src/known.rs
+msgid "The agent for new sessions. If empty, the one from the last session."
+msgstr "Der Agent für neue Sitzungen. Wenn leer, der der letzten Sitzung."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new sessions. If empty, the one from the last session."
+msgstr "Der Ordner für neue Sitzungen. Wenn leer, der der letzten Sitzung."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the agent’s thoughts."
+msgstr "Die Gedanken des Agenten anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when an agent is done or needs a response and its session isn’t visible."
+msgstr "Eine Mitteilung anzeigen, wenn ein Agent fertig ist oder eine Antwort braucht und seine Sitzung nicht sichtbar ist."
+
+#: apps/config-editor/src/known.rs
+msgid "Dark or light appearance."
+msgstr "Dunkles oder helles Erscheinungsbild."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of selections and important controls, as #rrggbb. With “multicolor”, it’s blue, and apps and icons keep their own colors."
+msgstr "Die Farbe von Auswahlen und wichtigen Steuerelementen, als #rrggbb. Mit „multicolor“ ist sie Blau, und Apps und Symbole behalten ihre eigenen Farben."
+
+#: apps/config-editor/src/known.rs
+msgid "Let apps have their own accent colors. With “multicolor”, they do until you choose an accent color, and with “auto”, the theme decides about that."
+msgstr "Apps dürfen eigene Akzentfarben haben. Mit „multicolor“ gilt das, bis du eine Akzentfarbe wählst, und mit „auto“ entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether icons in toolbars have their own colors or the accent color. With “auto”, they have the accent color if you choose one."
+msgstr "Ob Symbole in Symbolleisten eigene Farben oder die Akzentfarbe haben. Mit „auto“ haben sie die Akzentfarbe, wenn du eine wählst."
+
+#: apps/config-editor/src/known.rs
+msgid "With “high”, lines and text stand out more."
+msgstr "Mit „high“ treten Linien und Text stärker hervor."
+
+#: apps/config-editor/src/known.rs
+msgid "Reduce animations to a minimum."
+msgstr "Animationen auf ein Minimum reduzieren."
+
+#: apps/config-editor/src/known.rs
+msgid "Show everything as on a desktop or on a phone. With “auto”, it depends on the size of the screen."
+msgstr "Alles wie auf einem Desktop oder wie auf einem Telefon anzeigen. Mit „auto“ hängt es von der Größe des Bildschirms ab."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of all text, such as 1.2."
+msgstr "Die Skalierung von allem Text, zum Beispiel 1.2."
+
+#: apps/config-editor/src/known.rs
+msgid "The icons of apps, files and folders: the name of a folder in “icons” in the data folders."
+msgstr "Die Symbole von Apps, Dateien und Ordnern: der Name eines Ordners in „icons“ in den Datenordnern."
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of the tiles behind icons of apps. With “none”, there are no tiles. If empty, the theme decides."
+msgstr "Die Form der Kacheln hinter App-Symbolen. Mit „none“ gibt es keine Kacheln. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of these tiles, as #rrggbb. With “auto”, it fits the icon."
+msgstr "Die Farbe dieser Kacheln, als #rrggbb. Mit „auto“ passt sie zum Symbol."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether these tiles have light, shadows and edges. If empty, the theme decides."
+msgstr "Ob diese Kacheln Licht, Schatten und Kanten haben. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The icons in toolbars, buttons and sidebars. With “NudgeMonochrome”, they have the color of the text."
+msgstr "Die Symbole in Symbolleisten, Schaltflächen und Seitenleisten. Mit „NudgeMonochrome“ haben sie die Farbe des Texts."
+
+#: apps/config-editor/src/known.rs
+msgid "The scale of the pointer, up to 4."
+msgstr "Die Skalierung des Zeigers, bis 4."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of the pointer, as #rrggbb. If empty, it’s black."
+msgstr "Die Farbe des Zeigers, als #rrggbb. Wenn leer, ist er schwarz."
+
+#: apps/config-editor/src/known.rs
+msgid "With “off”, shaking the pointer doesn’t make it larger."
+msgstr "Mit „off“ wird der Zeiger durch Schütteln nicht größer."
+
+#: apps/config-editor/src/known.rs
+msgid "With “system”, the pointers of the system’s theme are used."
+msgstr "Mit „system“ werden die Zeiger aus dem Thema des Systems verwendet."
+
+#: apps/config-editor/src/known.rs
+msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
+msgstr "Das Thema: der Name einer Datei in „byo-os/themes“ in den Datenordnern. Wenn leer, das Standardaussehen."
+
+#: apps/config-editor/src/known.rs
+msgid "The accent color of the theme, such as “lake”. If empty, its first one."
+msgstr "Die Akzentfarbe des Themas, zum Beispiel „lake“. Wenn leer, seine erste."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Classic, or its own colors, such as “face=#d5ccbb title=#008080”. If empty, its first one."
+msgstr "Das Farbschema des Themas Redmond Classic oder eigene Farben, zum Beispiel „face=#d5ccbb title=#008080“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "Das Farbschema des Themas Cupertino Classic oder eigene Farben, zum Beispiel „face=#e4dccc“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redmond Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "Das Farbschema des Themas Redmond Vintage oder eigene Farben, zum Beispiel „face=#e4dccc“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Cupertino Vintage, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "Das Farbschema des Themas Cupertino Vintage oder eigene Farben, zum Beispiel „face=#e4dccc“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "Das Farbschema des Themas Mountain View Classic oder eigene Farben, zum Beispiel „face=#e4dccc“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Mountain View Studio, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "Das Farbschema des Themas Mountain View Studio oder eigene Farben, zum Beispiel „face=#e4dccc“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Workstation Classic, or its own colors, such as “face=#e4dccc”. If empty, its first one."
+msgstr "Das Farbschema des Themas Workstation Classic oder eigene Farben, zum Beispiel „face=#e4dccc“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Redwood Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "Das Farbschema des Themas Redwood Classic oder eigene Farben, zum Beispiel „face=#c8c8c8“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Menlo Classic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "Das Farbschema des Themas Menlo Classic oder eigene Farben, zum Beispiel „face=#c8c8c8“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "The color scheme of the theme Ceramic, or its own colors, such as “face=#c8c8c8”. If empty, its first one."
+msgstr "Das Farbschema des Themas Ceramic oder eigene Farben, zum Beispiel „face=#c8c8c8“. Wenn leer, sein erstes."
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, every window has a title bar above its toolbar. If empty, the theme decides."
+msgstr "Mit „always“ hat jedes Fenster eine Titelleiste über der Symbolleiste. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "With “labels”, buttons in toolbars have their names below them. If empty, the theme decides."
+msgstr "Mit „labels“ haben Schaltflächen in Symbolleisten ihren Namen darunter. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window buttons. If empty, the theme decides."
+msgstr "Die Position der Fensterschaltflächen. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The shape of title bars, if the window buttons aren’t dots. With “wide”, they cover the window frame, and with “tab”, they’re only as wide as the title. If empty, the theme decides."
+msgstr "Die Form von Titelleisten, wenn die Fensterschaltflächen keine Punkte sind. Mit „wide“ bedecken sie den Fensterrahmen, und mit „tab“ sind sie nur so breit wie der Titel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "How far titles stick out of title bars with “bubble”, up to 10 pixels. If empty, the theme decides."
+msgstr "Wie weit Titel mit „bubble“ aus Titelleisten ragen, bis 10 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The position of app menus: at the top of the screen, in each window, or in a floating panel. If empty, the theme decides."
+msgstr "Die Position der App-Menüs: oben am Bildschirm, in jedem Fenster oder in einem schwebenden Bereich. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "With “button”, app menus are behind a button. If empty, the theme decides."
+msgstr "Mit „button“ sind App-Menüs hinter einer Schaltfläche. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The height of menu bars in windows, from 18 to 40 pixels. If empty, the theme decides."
+msgstr "Die Höhe von Menüleisten in Fenstern, von 18 bis 40 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the panel is as wide as the screen, only in its corners, or in the taskbar. If empty, the theme decides."
+msgstr "Ob die Systemleiste so breit wie der Bildschirm ist, nur in seinen Ecken oder in der Taskleiste. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu with all apps, unless “style” in “launcher” says something else. If empty, the theme decides."
+msgstr "Der Stil des Menüs mit allen Apps, außer „style“ in „launcher“ gibt etwas anderes vor. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The side of vertical scroll bars that are always visible. If empty, the theme decides."
+msgstr "Die Seite von senkrechten Scrollbalken, die immer sichtbar sind. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame below the content, from 1 to 12 pixels. If empty, the theme decides."
+msgstr "Die Höhe des Fensterrahmens unter dem Inhalt, von 1 bis 12 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the dock if it’s automatic. If empty, the theme decides."
+msgstr "Die Position des Docks, wenn sie automatisch ist. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the window title. If empty, the theme decides."
+msgstr "Die Position des Fenstertitels. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Where search fields have a magnifying glass. If empty, the theme decides."
+msgstr "Wo Suchfelder eine Lupe haben. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the logo in the panel is light or dark. If empty, the theme decides."
+msgstr "Ob das Logo in der Systemleiste hell oder dunkel ist. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the window buttons. If empty, the theme decides."
+msgstr "Der Stil der Fensterschaltflächen. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The corners of window frames. If empty, the theme decides."
+msgstr "Die Ecken von Fensterrahmen. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."
+msgstr "Wie Dialogfenster eines Fensters erscheinen: als Blätter unter seiner Symbolleiste, als separate Fenster davor oder als Kästen in der Bildschirmmitte. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
+msgstr "Wie Fenster geöffnet, geschlossen und minimiert werden. Mit „outlines“ fliegen Umrisse zwischen Symbolen und Fenstern, und mit „title“ fliegt eine Titelleiste zwischen Fenstern und der Taskleiste. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
+msgstr "Was die Schaltfläche für die Fenstergröße tut: Vollbild, Maximieren oder das Fenster an seinen Inhalt anpassen. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The height of title bars, from 16 to 48 pixels. If empty, the theme decides."
+msgstr "Die Höhe von Titelleisten, von 16 bis 48 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The width of window buttons that aren’t dots, from 11 to 48 pixels. If empty, the theme decides."
+msgstr "Die Breite von Fensterschaltflächen, die keine Punkte sind, von 11 bis 48 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The space between the buttons of windows, in pixels. Usually the theme says that."
+msgstr "Der Abstand zwischen den Schaltflächen von Fenstern, in Pixel. Normalerweise gibt ihn das Thema vor."
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the button that closes windows, from 11 to 64 pixels, if it differs from the others. If empty, the theme decides."
+msgstr "Die Breite der Schaltfläche zum Schließen von Fenstern, von 11 bis 64 Pixel, wenn sie von den anderen abweicht. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The height of window buttons that aren’t dots, from 11 to 24 pixels. If empty, the theme decides."
+msgstr "Die Höhe von Fensterschaltflächen, die keine Punkte sind, von 11 bis 24 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the window frame, from 1 to 8 pixels, if the window buttons aren’t dots. If empty, the theme decides."
+msgstr "Die Breite des Fensterrahmens, von 1 bis 8 Pixel, wenn die Fensterschaltflächen keine Punkte sind. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The height of the window frame above the title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "Die Höhe des Fensterrahmens über der Titelleiste, von 1 bis 8 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."
+msgstr "Die Breite des Rahmens um Dialogfenster ohne Titelleiste, von 1 bis 8 Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, scroll bars are always visible, next to the content. If empty, the theme decides."
+msgstr "Mit „always“ sind Scrollbalken immer sichtbar, neben dem Inhalt. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you scroll past the end: content bounces (“on”), stretches, glows at the edge, or stops (“off”). If empty, the theme decides."
+msgstr "Was passiert, wenn du über das Ende hinaus scrollst: Der Inhalt federt („on“), dehnt sich, leuchtet am Rand oder stoppt („off“). Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Arrows on scroll bars: one at each end, both at the same end, or both on the thumb. If empty, the theme decides."
+msgstr "Pfeile an Scrollbalken: einer an jedem Ende, beide am selben Ende oder beide am Schieber. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, themes with pixel fonts also use them on high-resolution displays, with larger pixels. If empty, the theme decides."
+msgstr "Mit „always“ verwenden Themen mit Pixelschriften diese auch auf hochauflösenden Displays, mit größeren Pixeln. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "With “plain”, menus are opaque. If empty, the theme decides."
+msgstr "Mit „plain“ sind Menüs undurchsichtig. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "With “always”, menus have space for check marks even if there are none. If empty, the theme decides."
+msgstr "Mit „always“ haben Menüs Platz für Häkchen, auch wenn es keine gibt. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides."
+msgstr "Der Stil von Einstellungsgruppen: Zeilen auf einer Karte oder eine kompaktere Gruppe mit Umriss. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of tabs in windows and dialogs. If empty, the theme decides."
+msgstr "Der Stil von Tabs in Fenstern und Dialogfenstern. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "What pop-up buttons open: a menu, or a list of the same width. If empty, the theme decides."
+msgstr "Was Auswahlschaltflächen öffnen: ein Menü oder eine Liste derselben Breite. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of Back and Forward in toolbars: buttons like all others, or two round ones. If empty, the theme decides."
+msgstr "Der Stil von „Zurück“ und „Vorwärts“ in Symbolleisten: Schaltflächen wie alle anderen oder zwei runde. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The position of the buttons of steppers. If empty, the theme decides."
+msgstr "Die Position der Schaltflächen von Steppern. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "What switches look like. With “radio”, they are the radio buttons On and Off, and with “button”, a button with a light. If empty, the theme decides."
+msgstr "Wie Schalter aussehen. Mit „radio“ sind es die Optionsfelder „Ein“ und „Aus“, und mit „button“ eine Schaltfläche mit einem Licht. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone. “default” is the input device of the system."
+msgstr "Die ID des Mikrofons. „default“ ist das Eingabegerät des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "The recording quality. “music” takes more space than “voice”."
+msgstr "Die Aufnahmequalität. „music“ benötigt mehr Platz als „voice“."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for recordings. If empty, they’re only available in the app."
+msgstr "Der Ordner für Aufnahmen. Wenn leer, sind sie nur in der App verfügbar."
+
+#: apps/config-editor/src/known.rs
+msgid "Back up by itself, as often as each location says."
+msgstr "Backups von selbst erstellen, so oft, wie es für jeden Ort festgelegt ist."
+
+#: apps/config-editor/src/known.rs
+msgid "Back up while the computer runs on battery."
+msgstr "Backups erstellen, während der Computer im Batteriebetrieb läuft."
+
+#: apps/config-editor/src/known.rs
+msgid "Back up over metered networks, such as those of a phone."
+msgstr "Backups über getaktete Netzwerke erstellen, zum Beispiel über die eines Telefons."
+
+#: apps/config-editor/src/known.rs
+msgid "The fastest upload to other devices, in kilobytes per second. 0 means no limit."
+msgstr "Die höchste Geschwindigkeit beim Hochladen auf andere Geräte, in Kilobyte pro Sekunde. 0 bedeutet unbegrenzt."
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are backed up. If empty, the home folder."
+msgstr "Die Ordner, von denen Backups erstellt werden. Wenn leer, der Benutzerordner."
+
+#: apps/config-editor/src/known.rs
+msgid "Files and folders in those that aren’t backed up."
+msgstr "Dateien und Ordner darin, die nicht ins Backup kommen."
+
+#: apps/config-editor/src/known.rs
+msgid "Other folders where backups can be kept."
+msgstr "Andere Ordner, in denen Backups aufbewahrt werden können."
+
+#: apps/config-editor/src/known.rs
+msgid "What new windows open with: a new tab, the tabs from the last time, or the start page."
+msgstr "Womit neue Fenster beginnen: mit einem neuen Tab, den Tabs vom letzten Mal oder der Startseite."
+
+#: apps/config-editor/src/known.rs
+msgid "The address of the start page."
+msgstr "Die Adresse der Startseite."
+
+#: apps/config-editor/src/known.rs
+msgid "The default folder for downloads."
+msgstr "Der Standardordner für Downloads."
+
+#: apps/config-editor/src/known.rs
+msgid "The search engine of the address field."
+msgstr "Die Suchmaschine des Adressfelds."
+
+#: apps/config-editor/src/known.rs
+msgid "Show search suggestions. What you type is sent to the search engine."
+msgstr "Suchvorschläge anzeigen. Was du tippst, wird an die Suchmaschine gesendet."
+
+#: apps/config-editor/src/known.rs
+msgid "Block pop-up windows."
+msgstr "Pop-up-Fenster blockieren."
+
+#: apps/config-editor/src/known.rs
+msgid "Allow JavaScript. Many websites don’t work without it."
+msgstr "JavaScript erlauben. Viele Websites funktionieren nicht ohne."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether controls in webpages look like those of the desktop. This lets websites detect your theme."
+msgstr "Ob Steuerelemente auf Webseiten wie die des Desktops aussehen. Websites können dadurch dein Thema erkennen."
+
+#: apps/config-editor/src/known.rs
+msgid "What going back or forward with two fingers looks like: the page moves, or an arrow comes from the edge."
+msgstr "Wie das Zurück- und Vorwärtsgehen mit zwei Fingern aussieht: Die Seite bewegt sich, oder ein Pfeil kommt vom Rand."
+
+#: apps/config-editor/src/known.rs
+msgid "Show tabs at the side of the window instead of at the top."
+msgstr "Tabs an der Seite des Fensters statt oben anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the system language."
+msgstr "Der erste Tag der Woche. „auto“ richtet sich nach der Systemsprache."
+
+#: apps/config-editor/src/known.rs
+msgid "The calendar for new events: the last one that was chosen."
+msgstr "Der Kalender für neue Termine: der zuletzt ausgewählte."
+
+#: apps/config-editor/src/known.rs
+msgid "The view when Calendar opens."
+msgstr "Die Darstellung beim Öffnen von „Kalender“."
+
+#: apps/config-editor/src/known.rs
+msgid "The default duration of new events, in minutes."
+msgstr "Die Standarddauer neuer Termine, in Minuten."
+
+#: apps/config-editor/src/known.rs
+msgid "The default reminder for new events, in minutes before they start. “none” turns it off."
+msgstr "Der Standardhinweis für neue Termine, in Minuten vor dem Beginn. „none“ deaktiviert ihn."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for photos and videos. If empty, it is “Camera” in Pictures."
+msgstr "Der Ordner für Fotos und Videos. Wenn leer, ist es „Camera“ in „Bilder“."
+
+#: apps/config-editor/src/known.rs
+msgid "The largest resolution, in rows of pixels."
+msgstr "Die höchste Auflösung, in Pixelzeilen."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the microphone for videos. “default” is the input device of the system, and “none” records no sound."
+msgstr "Die ID des Mikrofons für Videos. „default“ ist das Eingabegerät des Systems, und „none“ nimmt keinen Ton auf."
+
+#: apps/config-editor/src/known.rs
+msgid "Mirror the preview, except for cameras on the back."
+msgstr "Die Vorschau spiegeln, außer bei Kameras auf der Rückseite."
+
+#: apps/config-editor/src/known.rs
+msgid "Save photos and videos mirrored if the preview is."
+msgstr "Fotos und Videos gespiegelt speichern, wenn es die Vorschau ist."
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines that divide the picture into thirds."
+msgstr "Linien anzeigen, die das Bild in Drittel teilen."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the camera that was last used."
+msgstr "Die ID der zuletzt verwendeten Kamera."
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a photo or video, in seconds."
+msgstr "Die Verzögerung vor einem Foto oder Video, in Sekunden."
+
+#: apps/config-editor/src/known.rs
+msgid "The effect for photos and videos."
+msgstr "Der Effekt für Fotos und Videos."
+
+#: apps/config-editor/src/known.rs
+msgid "Turn on the light next to the camera for photos and videos."
+msgstr "Das Licht neben der Kamera für Fotos und Videos einschalten."
+
+#: apps/config-editor/src/known.rs
+msgid "Where screenshots are saved. Can also be the path of a folder."
+msgstr "Wo Bildschirmfotos gespeichert werden. Kann auch der Pfad eines Ordners sein."
+
+#: apps/config-editor/src/known.rs
+msgid "The delay before a screenshot is taken, in seconds."
+msgstr "Die Verzögerung vor einem Bildschirmfoto, in Sekunden."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pointer in screenshots and recordings."
+msgstr "Den Zeiger in Bildschirmfotos und Aufnahmen anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a floating thumbnail after each screenshot."
+msgstr "Nach jedem Bildschirmfoto eine schwebende Miniatur anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Include the shadow in screenshots of windows."
+msgstr "Den Schatten in Bildschirmfotos von Fenstern einbeziehen."
+
+#: apps/config-editor/src/known.rs
+msgid "The microphone for screen recordings. Can also be the ID of one."
+msgstr "Das Mikrofon für Bildschirmaufnahmen. Kann auch die ID eines Mikrofons sein."
+
+#: apps/config-editor/src/known.rs
+msgid "Include computer audio in screen recordings."
+msgstr "Den Computerton in Bildschirmaufnahmen einbeziehen."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum frame rate of screen recordings, up to 60."
+msgstr "Die maximale Bildrate von Bildschirmaufnahmen, bis 60."
+
+#: apps/config-editor/src/known.rs
+msgid "The last mode that was chosen in the capture bar."
+msgstr "Der zuletzt in der Aufnahmeleiste ausgewählte Modus."
+
+#: apps/config-editor/src/known.rs
+msgid "The last portion of the screen that was selected."
+msgstr "Der zuletzt ausgewählte Bereich des Bildschirms."
+
+#: apps/config-editor/src/known.rs
+msgid "Keep a history of copied items. Turning this off deletes the history."
+msgstr "Einen Verlauf kopierter Objekte aufbewahren. Beim Deaktivieren wird der Verlauf gelöscht."
+
+#: apps/config-editor/src/known.rs
+msgid "Pause the clipboard history. New items aren’t added."
+msgstr "Den Zwischenablageverlauf pausieren. Neue Objekte werden nicht hinzugefügt."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of items. Pinned items aren’t counted."
+msgstr "Die maximale Anzahl von Objekten. Angeheftete Objekte werden nicht mitgezählt."
+
+#: apps/config-editor/src/known.rs
+msgid "The number of days after which items are deleted. With 0, they’re kept forever."
+msgstr "Die Anzahl der Tage, nach denen Objekte gelöscht werden. Mit 0 werden sie für immer aufbewahrt."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of an item, in megabytes. Larger ones aren’t kept."
+msgstr "Die maximale Größe eines Objekts, in Megabyte. Größere werden nicht aufbewahrt."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the whole history, in megabytes."
+msgstr "Die maximale Größe des gesamten Verlaufs, in Megabyte."
+
+#: apps/config-editor/src/known.rs
+msgid "Include images."
+msgstr "Bilder einbeziehen."
+
+#: apps/config-editor/src/known.rs
+msgid "Save the history to disk, in files that aren’t encrypted. Otherwise, it’s deleted when you log out."
+msgstr "Den Verlauf auf der Festplatte speichern, in unverschlüsselten Dateien. Andernfalls wird er beim Abmelden gelöscht."
+
+#: apps/config-editor/src/known.rs
+msgid "Paste the chosen item immediately, instead of only copying it."
+msgstr "Das ausgewählte Objekt sofort einfügen, statt es nur zu kopieren."
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the system around it when BYO/OS runs in a window."
+msgstr "Die Zwischenablage mit dem umgebenden System teilen, wenn BYO/OS in einem Fenster läuft."
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that opens the history, such as Meta+Shift+V. If empty, the default one."
+msgstr "Der Tastaturkurzbefehl, der den Verlauf öffnet, zum Beispiel Meta+Shift+V. Wenn leer, der Standardwert."
+
+#: apps/config-editor/src/known.rs
+msgid "The app IDs of apps whose copied items aren’t kept, separated by spaces."
+msgstr "Die App-IDs von Apps, deren kopierte Objekte nicht aufbewahrt werden, durch Leerzeichen getrennt."
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcuts that open the command palette, separated by spaces."
+msgstr "Die Tastaturkurzbefehle, die die Befehlspalette öffnen, durch Leerzeichen getrennt."
+
+#: apps/config-editor/src/known.rs
+msgid "Sort contacts by last or first name."
+msgstr "Kontakte nach Nachname oder Vorname sortieren."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the address book for new contacts if no other one is open. If empty, the first one."
+msgstr "Die ID des Adressbuchs für neue Kontakte, wenn kein anderes geöffnet ist. Wenn leer, das erste."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the engine that Containers opens. If empty, the default engine."
+msgstr "Die ID der Engine, die „Container“ öffnet. Wenn leer, die Standard-Engine."
+
+#: apps/config-editor/src/known.rs
+msgid "The number of existing lines that are loaded when the logs of a container are opened."
+msgstr "Die Anzahl vorhandener Zeilen, die beim Öffnen der Protokolle eines Containers geladen werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Show when each line of a log was written."
+msgstr "Anzeigen, wann jede Zeile eines Protokolls geschrieben wurde."
+
+#: apps/config-editor/src/known.rs
+msgid "The size of the sampled area, in pixels. The color is its average."
+msgstr "Die Größe des gemessenen Bereichs, in Pixel. Die Farbe ist sein Durchschnitt."
+
+#: apps/config-editor/src/known.rs
+msgid "The format of color values."
+msgstr "Das Format der Farbwerte."
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image."
+msgstr "Der Pfad des Hintergrundbilds."
+
+#: apps/config-editor/src/known.rs
+msgid "The path of the wallpaper image in Dark Mode."
+msgstr "Der Pfad des Hintergrundbilds im Dunkelmodus."
+
+#: apps/config-editor/src/known.rs
+msgid "How the wallpaper is scaled if its shape differs from that of the screen."
+msgstr "Wie das Hintergrundbild skaliert wird, wenn seine Form von der des Bildschirms abweicht."
+
+#: apps/config-editor/src/known.rs
+msgid "The background color around the wallpaper, as #rrggbb."
+msgstr "Die Hintergrundfarbe um das Hintergrundbild, als #rrggbb."
+
+#: apps/config-editor/src/known.rs
+msgid "Show files on the desktop."
+msgstr "Dateien auf dem Schreibtisch anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Group files on the desktop into stacks."
+msgstr "Dateien auf dem Schreibtisch in Stapeln gruppieren."
+
+#: apps/config-editor/src/known.rs
+msgid "What stacks on the desktop are grouped by."
+msgstr "Wonach Stapel auf dem Schreibtisch gruppiert werden."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that the desktop shows. If empty, the default one."
+msgstr "Der Ordner, den der Schreibtisch zeigt. Wenn leer, der Standardordner."
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons on the desktop, in pixels. If empty, it is up to the theme."
+msgstr "Die Größe von Symbolen auf dem Schreibtisch, in Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "What files on the desktop are sorted by."
+msgstr "Wonach Dateien auf dem Schreibtisch sortiert werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files on the desktop in reverse order."
+msgstr "Dateien auf dem Schreibtisch umgekehrt sortieren."
+
+#: apps/config-editor/src/known.rs
+msgid "The devices next to your displays, such as 'ID side=right of=display offset=0'."
+msgstr "Die Geräte neben deinen Displays, zum Beispiel 'ID side=right of=display offset=0'."
+
+#: apps/config-editor/src/known.rs
+msgid "Use one keyboard and pointer for all devices next to your displays."
+msgstr "Eine Tastatur und einen Zeiger für alle Geräte neben deinen Displays verwenden."
+
+#: apps/config-editor/src/known.rs
+msgid "Allow dictation to use the microphone."
+msgstr "Dem Diktieren die Verwendung des Mikrofons erlauben."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys that start and stop dictation. “Control*2” is pressing Control twice, and “none” turns it off."
+msgstr "Die Tasten, die das Diktieren starten und stoppen. „Control*2“ bedeutet, Strg zweimal zu drücken, und „none“ deaktiviert es."
+
+#: apps/config-editor/src/known.rs
+msgid "The language that you speak, such as “de”. “auto” detects it for each sentence."
+msgstr "Die Sprache, in der du sprichst, zum Beispiel „de“. „auto“ erkennt sie bei jedem Satz."
+
+#: apps/config-editor/src/known.rs
+msgid "What turns speech into text: Whisper, a model that writes while you speak, or an online service that hears what you say."
+msgstr "Was Sprache in Text umwandelt: Whisper, ein Modell, das schreibt, während du sprichst, oder ein Online-Dienst, der hört, was du sagst."
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for Whisper. More accurate ones need a faster computer."
+msgstr "Das Sprachmodell für Whisper. Genauere benötigen einen schnelleren Computer."
+
+#: apps/config-editor/src/known.rs
+msgid "The speech model for “live”. There are fast ones for English, German and Spanish."
+msgstr "Das Sprachmodell für „live“. Für Englisch, Deutsch und Spanisch gibt es schnelle."
+
+#: apps/config-editor/src/known.rs
+msgid "The server for “online”. It has to support the OpenAI transcription API."
+msgstr "Der Server für „online“. Er muss die OpenAI-API zum Transkribieren unterstützen."
+
+#: apps/config-editor/src/known.rs
+msgid "The model that the server uses for “online”."
+msgstr "Das Modell, das der Server für „online“ verwendet."
+
+#: apps/config-editor/src/known.rs
+msgid "The servers you’ve allowed to hear what you say. You’re asked before others do."
+msgstr "Die Server, denen du erlaubt hast, zu hören, was du sagst. Bevor andere das tun, wirst du gefragt."
+
+#: apps/config-editor/src/known.rs
+msgid "The order of dictionaries, by the names of their folders. Others come last."
+msgstr "Die Reihenfolge der Wörterbücher, nach den Namen ihrer Ordner. Andere kommen zuletzt."
+
+#: apps/config-editor/src/known.rs
+msgid "Dictionaries that aren’t used, by the names of their folders."
+msgstr "Wörterbücher, die nicht verwendet werden, nach den Namen ihrer Ordner."
+
+#: apps/config-editor/src/known.rs
+msgid "Which sizes are shown: the space that files take on the disk, or their length."
+msgstr "Welche Größen angezeigt werden: der Platz, den Dateien auf der Festplatte belegen, oder ihre Länge."
+
+#: apps/config-editor/src/known.rs
+msgid "Include other volumes that are in a scanned folder."
+msgstr "Andere Volumes einbeziehen, die in einem gescannten Ordner liegen."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the list, the map or both are shown."
+msgstr "Ob die Liste, die Karte oder beides angezeigt wird."
+
+#: apps/config-editor/src/known.rs
+msgid "How much larger everything is than at the recommended scale of the display, from 0.5 to 3."
+msgstr "Wie viel größer alles ist als bei der empfohlenen Skalierung des Displays, von 0.5 bis 3."
+
+#: apps/config-editor/src/known.rs
+msgid "How fractional scales are drawn. With “mixed”, only apps that draw themselves are scaled down from a whole scale. With “composited”, everything is."
+msgstr "Wie gebrochene Skalierungen gezeichnet werden. Mit „mixed“ werden nur Apps, die selbst zeichnen, von einer ganzen Skalierung verkleinert. Mit „composited“ wird es alles."
+
+#: apps/config-editor/src/known.rs
+msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
+msgstr "Hoher Dynamikumfang: Videos und Bilder, die ihn haben, heller als Weiß anzeigen, wenn das Display es kann. Mit „auto“ wechselt das Display nur dazu, solange so etwas zu sehen ist."
+
+#: apps/config-editor/src/known.rs
+msgid "The position and scale of each display, and which one is the main display, such as “dp-1 x=0 y=0 scale=1.5 main”."
+msgstr "Die Position und Skalierung jedes Displays und welches das Hauptdisplay ist, zum Beispiel „dp-1 x=0 y=0 scale=1.5 main“."
+
+#: apps/config-editor/src/known.rs
+msgid "A dock, a taskbar with a button for each window, or minimized windows as icons on the desktop. With “auto”, the theme decides."
+msgstr "Ein Dock, eine Taskleiste mit einer Schaltfläche für jedes Fenster oder minimierte Fenster als Symbole auf dem Schreibtisch. Mit „auto“ entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "The edge of the screen that the dock is on. Only a taskbar can be at the top. With “auto”, the theme decides."
+msgstr "Der Bildschirmrand, an dem das Dock ist. Nur eine Taskleiste kann oben sein. Mit „auto“ entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Hide the dock until the pointer moves to its edge of the screen."
+msgstr "Das Dock ausblenden, bis der Zeiger an seinen Bildschirmrand bewegt wird."
+
+#: apps/config-editor/src/known.rs
+msgid "Minimize windows into the icon of their app."
+msgstr "Fenster in das Symbol ihrer App minimieren."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a background behind the icons in the dock."
+msgstr "Einen Hintergrund hinter den Symbolen im Dock anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show small pictures of an app’s windows while the pointer is over it."
+msgstr "Kleine Bilder der Fenster einer App anzeigen, solange der Zeiger darüber ist."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the apps that are kept in the dock in the taskbar, too."
+msgstr "Die im Dock behaltenen Apps auch in der Taskleiste anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "When windows of an app share a button in the taskbar. With “auto”, if there isn’t enough space for all."
+msgstr "Wann sich Fenster einer App eine Schaltfläche in der Taskleiste teilen. Mit „auto“, wenn der Platz nicht für alle reicht."
+
+#: apps/config-editor/src/known.rs
+msgid "The apps that are kept in the dock, in order. If not set, a default selection."
+msgstr "Die im Dock behaltenen Apps, in ihrer Reihenfolge. Wenn nicht festgelegt, eine Standardauswahl."
+
+#: apps/config-editor/src/known.rs
+msgid "Wrap long lines."
+msgstr "Lange Zeilen umbrechen."
+
+#: apps/config-editor/src/known.rs
+msgid "The font of plain text. If empty, the default font of the system."
+msgstr "Die Schrift von reinem Text. Wenn leer, die Standardschrift des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of plain text, from 8 to 48."
+msgstr "Die Schriftgröße von reinem Text, von 8 bis 48."
+
+#: apps/config-editor/src/known.rs
+msgid "Open files in tabs instead of new windows."
+msgstr "Dateien in Tabs statt in neuen Fenstern öffnen."
+
+#: apps/config-editor/src/known.rs
+msgid "Recently opened files."
+msgstr "Zuletzt geöffnete Dateien."
+
+#: apps/config-editor/src/known.rs
+msgid "The view of new windows."
+msgstr "Die Darstellung neuer Fenster."
+
+#: apps/config-editor/src/known.rs
+msgid "What files are sorted by."
+msgstr "Wonach Dateien sortiert werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Sort files in reverse order. Empty means no."
+msgstr "Dateien umgekehrt sortieren. Leer bedeutet Nein."
+
+#: apps/config-editor/src/known.rs
+msgid "The columns of lists in addition to the name, separated by spaces."
+msgstr "Die Spalten von Listen zusätzlich zum Namen, durch Leerzeichen getrennt."
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the list columns, in pixels."
+msgstr "Die Breiten der Listenspalten, in Pixel."
+
+#: apps/config-editor/src/known.rs
+msgid "The size of icons in the grid view, in pixels. If empty, it is up to the theme."
+msgstr "Die Größe von Symbolen in der Rasterdarstellung, in Pixel. Wenn leer, entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the info panel for the selected file. Empty means no."
+msgstr "Den Informationsbereich für die ausgewählte Datei anzeigen. Leer bedeutet Nein."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows show. If empty, the home folder."
+msgstr "Der Ordner, den neue Fenster zeigen. Wenn leer, der Benutzerordner."
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when you open an archive: it’s extracted, or its contents are shown."
+msgstr "Was passiert, wenn du ein Archiv öffnest: Es wird entpackt, oder sein Inhalt wird angezeigt."
+
+#: apps/config-editor/src/known.rs
+msgid "What files are stacked by, such as “kind”. If empty, there are no stacks."
+msgstr "Wonach Dateien gestapelt werden, zum Beispiel „kind“. Wenn leer, gibt es keine Stapel."
+
+#: apps/config-editor/src/known.rs
+msgid "How fonts are shown."
+msgstr "Wie Schriften angezeigt werden."
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the list."
+msgstr "Der Beispieltext in der Liste."
+
+#: apps/config-editor/src/known.rs
+msgid "The sample text in the grid."
+msgstr "Der Beispieltext im Raster."
+
+#: apps/config-editor/src/known.rs
+msgid "The size of samples in the grid, in pixels."
+msgstr "Die Größe der Beispiele im Raster, in Pixel."
+
+#: apps/config-editor/src/known.rs
+msgid "The apps on the home screen, one line for each page. If not set, a default selection."
+msgstr "Die Apps auf dem Home-Bildschirm, eine Zeile pro Seite. Wenn nicht festgelegt, eine Standardauswahl."
+
+#: apps/config-editor/src/known.rs
+msgid "How many of the apps kept in the dock are in the one of a phone."
+msgstr "Wie viele der im Dock behaltenen Apps im Dock eines Telefons sind."
+
+#: apps/config-editor/src/known.rs
+msgid "The input languages, such as “abc japanese”. The first one is the default."
+msgstr "Die Eingabesprachen, zum Beispiel „abc japanese“. Die erste ist der Standard."
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest Japanese words while typing."
+msgstr "Beim Tippen japanische Wörter vorschlagen."
+
+#: apps/config-editor/src/known.rs
+msgid "The space bar types a full-width space in Japanese."
+msgstr "Die Leertaste gibt auf Japanisch ein Leerzeichen in voller Breite ein."
+
+#: apps/config-editor/src/known.rs
+msgid "Press Shift alone to switch between Chinese and English."
+msgstr "Nur die Umschalttaste drücken, um zwischen Chinesisch und Englisch zu wechseln."
+
+#: apps/config-editor/src/known.rs
+msgid "Use full-width punctuation in Chinese."
+msgstr "Auf Chinesisch Satzzeichen in voller Breite verwenden."
+
+#: apps/config-editor/src/known.rs
+msgid "Fuzzy Pinyin: treat similar sounds as the same, such as z and zh."
+msgstr "Unscharfes Pinyin: ähnliche Laute als gleich behandeln, etwa z und zh."
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words that you chose before first."
+msgstr "Wörter, die du früher ausgewählt hast, zuerst vorschlagen."
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+msgstr "Wann die Bildschirmtastatur erscheint. „auto“ bedeutet auf Telefonen, und sonst, wenn du ein Textfeld berührst."
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts, such as “en de”. “auto” follows the keyboard and the language of the system."
+msgstr "Die Belegungen, zum Beispiel „en de“. „auto“ richtet sich nach Tastatur und Sprache des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "How high the keys are."
+msgstr "Wie hoch die Tasten sind."
+
+#: apps/config-editor/src/known.rs
+msgid "Start sentences with a capital letter."
+msgstr "Sätze mit einem Großbuchstaben beginnen."
+
+#: apps/config-editor/src/known.rs
+msgid "Insert a full stop when you press the space bar twice."
+msgstr "Einen Punkt einfügen, wenn du zweimal die Leertaste drückst."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the letter above your finger while you press a key."
+msgstr "Den Buchstaben über deinem Finger anzeigen, während du eine Taste drückst."
+
+#: apps/config-editor/src/known.rs
+msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
+msgstr "Mit der Tabulatortaste zwischen allen Steuerelementen wechseln. Standardmäßig ist das beim Stil „pc“ aktiviert und bei „mac“ deaktiviert."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts. With “mac”, Command does what Control does with “pc”."
+msgstr "Der Stil von Tastaturkurzbefehlen. Mit „mac“ tut die Befehlstaste, was bei „pc“ Strg tut."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of keyboard shortcuts in text fields."
+msgstr "Der Stil von Tastaturkurzbefehlen in Textfeldern."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the pinned apps on the desktop instead of files."
+msgstr "Die angehefteten Apps statt Dateien auf dem Schreibtisch anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The pinned apps, with a line for each page. Folders look like “Games:a,b”. By default, a selection of the installed apps."
+msgstr "Die angehefteten Apps, eine Zeile pro Seite. Ordner haben die Form „Spiele:a,b“. Standardmäßig eine Auswahl der installierten Apps."
+
+#: apps/config-editor/src/known.rs
+msgid "The style of the menu. With “auto”, the theme decides."
+msgstr "Der Stil des Menüs. Mit „auto“ entscheidet das Thema."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether all apps are shown as icons or as a list."
+msgstr "Ob alle Apps als Symbole oder als Liste angezeigt werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen after this many minutes of inactivity. With 0, it’s never locked automatically."
+msgstr "Den Bildschirm nach so vielen Minuten Inaktivität sperren. Mit 0 wird er nie automatisch gesperrt."
+
+#: apps/config-editor/src/known.rs
+msgid "The keys on the lock screen of a phone. It’s the last ones that you used."
+msgstr "Die Tasten auf dem Sperrbildschirm eines Telefons. Es sind die zuletzt verwendeten."
+
+#: apps/config-editor/src/known.rs
+msgid "Lock the screen before the computer goes to sleep."
+msgstr "Den Bildschirm sperren, bevor der Computer in den Ruhezustand wechselt."
+
+#: apps/config-editor/src/known.rs
+msgid "The warning about changing settings here has been shown."
+msgstr "Die Warnung zum Ändern von Einstellungen an dieser Stelle wurde angezeigt."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with the virtual machines. If empty, ~/.local/share/byo-os/machines."
+msgstr "Der Ordner mit den virtuellen Maschinen. Wenn leer, ~/.local/share/byo-os/machines."
+
+#: apps/config-editor/src/known.rs
+msgid "What happens to running virtual machines when the window is closed."
+msgstr "Was mit laufenden virtuellen Maschinen passiert, wenn das Fenster geschlossen wird."
+
+#: apps/config-editor/src/known.rs
+msgid "Which key virtual machines get for ⌘."
+msgstr "Welche Taste virtuelle Maschinen für ⌘ erhalten."
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new mail, in minutes, if a server doesn’t announce it."
+msgstr "Wie oft nach neuen Mails gesucht wird, in Minuten, wenn ein Server sie nicht meldet."
+
+#: apps/config-editor/src/known.rs
+msgid "How long sending a message can be undone, in seconds."
+msgstr "Wie lange das Senden einer Nachricht rückgängig gemacht werden kann, in Sekunden."
+
+#: apps/config-editor/src/known.rs
+msgid "Show notifications for new mail."
+msgstr "Mitteilungen für neue Mails anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Group messages by conversation."
+msgstr "Nachrichten nach Konversation gruppieren."
+
+#: apps/config-editor/src/known.rs
+msgid "Load remote images in messages. They let senders know that you’ve read a message."
+msgstr "Entfernte Bilder in Nachrichten laden. Absender erfahren dadurch, dass du eine Nachricht gelesen hast."
+
+#: apps/config-editor/src/known.rs
+msgid "Show distances in kilometers or miles."
+msgstr "Entfernungen in Kilometern oder Meilen anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "When the map is dark. “auto” follows the appearance of the system."
+msgstr "Wann die Karte dunkel ist. „auto“ richtet sich nach dem Erscheinungsbild des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "What the scroll wheel does on the map."
+msgstr "Was das Scrollrad auf der Karte tut."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum size of the map cache on disk, in megabytes."
+msgstr "Die maximale Größe des Karten-Caches auf der Festplatte, in Megabyte."
+
+#: apps/config-editor/src/known.rs
+msgid "The server for map tiles."
+msgstr "Der Server für Kartenkacheln."
+
+#: apps/config-editor/src/known.rs
+msgid "The attribution that has to be shown on the map."
+msgstr "Die Quellenangabe, die auf der Karte stehen muss."
+
+#: apps/config-editor/src/known.rs
+msgid "The highest zoom level of the map tiles."
+msgstr "Die höchste Zoomstufe der Kartenkacheln."
+
+#: apps/config-editor/src/known.rs
+msgid "The Nominatim server for searching places."
+msgstr "Der Nominatim-Server für die Suche nach Orten."
+
+#: apps/config-editor/src/known.rs
+msgid "The OSRM server for directions."
+msgstr "Der OSRM-Server für Wegbeschreibungen."
+
+#: apps/config-editor/src/known.rs
+msgid "Allow question marks after flags."
+msgstr "Fragezeichen nach Flaggen erlauben."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the game in color."
+msgstr "Das Spiel in Farbe anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The mode of Audio Mixer: a list of apps, or cables between them and devices."
+msgstr "Der Modus von „Audiomixer“: eine Liste von Apps oder Kabel zwischen ihnen und Geräten."
+
+#: apps/config-editor/src/known.rs
+msgid "Show each channel in the switchboard."
+msgstr "Jeden Kanal im Steckfeld anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud devices and apps are."
+msgstr "Anzeigen, wie laut Geräte und Apps sind."
+
+#: apps/config-editor/src/known.rs
+msgid "Show how loud the input device is. This turns on the microphone while Audio Mixer is open."
+msgstr "Anzeigen, wie laut das Eingabegerät ist. Dadurch wird das Mikrofon eingeschaltet, solange „Audiomixer“ geöffnet ist."
+
+#: apps/config-editor/src/known.rs
+msgid "What notes are sorted by."
+msgstr "Wonach Notizen sortiert werden."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for new notes if no other one is open."
+msgstr "Der Ordner für neue Notizen, wenn kein anderer geöffnet ist."
+
+#: apps/config-editor/src/known.rs
+msgid "The style that new notes start with: body text, a title or a heading."
+msgstr "Der Stil, mit dem neue Notizen beginnen: Fließtext, ein Titel oder eine Überschrift."
+
+#: apps/config-editor/src/known.rs
+msgid "Smooth the edges of lines, shapes and text."
+msgstr "Die Kanten von Linien, Formen und Text glätten."
+
+#: apps/config-editor/src/known.rs
+msgid "Show lines between pixels at 600% and above."
+msgstr "Ab 600 % Linien zwischen Pixeln anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The quality of JPEG files, from 1 to 100."
+msgstr "Die Qualität von JPEG-Dateien, von 1 bis 100."
+
+#: apps/config-editor/src/known.rs
+msgid "Files that were open last."
+msgstr "Zuletzt geöffnete Dateien."
+
+#: apps/config-editor/src/known.rs
+msgid "With “color”, the logo in the menu bar is shown in color."
+msgstr "Mit „color“ wird das Logo in der Menüleiste in Farbe angezeigt."
+
+#: apps/config-editor/src/known.rs
+msgid "When the menu bar is hidden until the pointer moves to the top of the screen."
+msgstr "Wann die Menüleiste ausgeblendet ist, bis der Zeiger an den oberen Bildschirmrand bewegt wird."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the day of the week in the menu bar."
+msgstr "Den Wochentag in der Menüleiste anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the date in the menu bar."
+msgstr "Das Datum in der Menüleiste anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show seconds in the menu bar."
+msgstr "Sekunden in der Menüleiste anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Don’t show notifications unless they’re urgent. All others go to the list."
+msgstr "Mitteilungen nur anzeigen, wenn sie dringend sind. Alle anderen kommen in die Liste."
+
+#: apps/config-editor/src/known.rs
+msgid "Menu bar icons that differ from the default: their names, followed by “=show”, “=needed” or “=hide”."
+msgstr "Symbole in der Menüleiste, die vom Standard abweichen: ihre Namen, gefolgt von „=show“, „=needed“ oder „=hide“."
+
+#: apps/config-editor/src/known.rs
+msgid "The names of the menu bar icons, from left to right. Icons that aren’t listed keep their default position."
+msgstr "Die Namen der Symbole in der Menüleiste, von links nach rechts. Nicht aufgeführte Symbole behalten ihre Standardposition."
+
+#: apps/config-editor/src/known.rs
+msgid "Lock vaults after this many minutes without use. With 0, they’re never locked automatically."
+msgstr "Tresore nach so vielen Minuten ohne Verwendung sperren. Mit 0 werden sie nie automatisch gesperrt."
+
+#: apps/config-editor/src/known.rs
+msgid "The length of new passwords."
+msgstr "Die Länge neuer Passwörter."
+
+#: apps/config-editor/src/known.rs
+msgid "Use symbols such as # in new passwords."
+msgstr "Symbole wie # in neuen Passwörtern verwenden."
+
+#: apps/config-editor/src/known.rs
+msgid "Avoid characters that look alike in new passwords, such as 0 and O."
+msgstr "Ähnlich aussehende Zeichen wie 0 und O in neuen Passwörtern vermeiden."
+
+#: apps/config-editor/src/known.rs
+msgid "The folders that are shown, one per line. If empty, the folder “Pictures”. New photos are imported into the first one."
+msgstr "Die Ordner, die angezeigt werden, einer pro Zeile. Wenn leer, der Ordner „Bilder“. Neue Fotos werden in den ersten importiert."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the newest or the oldest photos come first."
+msgstr "Ob die neuesten oder die ältesten Fotos zuerst kommen."
+
+#: apps/config-editor/src/known.rs
+msgid "How many seconds each photo of a slideshow is shown."
+msgstr "Wie viele Sekunden jedes Foto einer Diashow angezeigt wird."
+
+#: apps/config-editor/src/known.rs
+msgid "The subfolders for imported photos."
+msgstr "Die Unterordner für importierte Fotos."
+
+#: apps/config-editor/src/known.rs
+msgid "Play the next file when one ends."
+msgstr "Am Ende einer Datei die nächste wiedergeben."
+
+#: apps/config-editor/src/known.rs
+msgid "Fit the window to the size of the video."
+msgstr "Das Fenster an die Größe des Videos anpassen."
+
+#: apps/config-editor/src/known.rs
+msgid "The font of articles and books. If empty, it’s that of the system."
+msgstr "Die Schrift von Artikeln und Büchern. Wenn leer, die des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "The size of text, from 12 to 40."
+msgstr "Die Textgröße, von 12 bis 40."
+
+#: apps/config-editor/src/known.rs
+msgid "The space between lines."
+msgstr "Der Abstand zwischen Zeilen."
+
+#: apps/config-editor/src/known.rs
+msgid "The colors of articles and books."
+msgstr "Die Farben von Artikeln und Büchern."
+
+#: apps/config-editor/src/known.rs
+msgid "Make all lines equally wide."
+msgstr "Alle Zeilen gleich breit machen."
+
+#: apps/config-editor/src/known.rs
+msgid "How often to check for new articles, in minutes. With 0, only when you ask."
+msgstr "Wie oft nach neuen Artikeln gesucht wird, in Minuten. Mit 0 nur auf deinen Wunsch."
+
+#: apps/config-editor/src/known.rs
+msgid "The folders at the side whose feeds are hidden, one per line."
+msgstr "Die Ordner an der Seite, deren Feeds ausgeblendet sind, einer pro Zeile."
+
+#: apps/config-editor/src/known.rs
+msgid "Mark articles as read when they are scrolled past."
+msgstr "Artikel beim Vorbeiscrollen als gelesen markieren."
+
+#: apps/config-editor/src/known.rs
+msgid "Show images in articles."
+msgstr "Bilder in Artikeln anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether books have pages or scroll."
+msgstr "Ob Bücher Seiten haben oder gescrollt werden."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with your books. If empty, it’s Books in your Documents folder."
+msgstr "Der Ordner mit deinen Büchern. Wenn leer, ist es „Books“ in deinem Ordner „Dokumente“."
+
+#: apps/config-editor/src/known.rs
+msgid "The region that formats follow, such as “und_PT” or “de_DE”. “auto” follows the system’s language."
+msgstr "Die Region, nach der sich Formate richten, zum Beispiel „und_PT“ oder „de_DE“. „auto“ richtet sich nach der Systemsprache."
+
+#: apps/config-editor/src/known.rs
+msgid "Show 12 or 24 hours. “auto” follows the region."
+msgstr "12 oder 24 Stunden anzeigen. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the day or the month comes first in dates. “auto” follows the region."
+msgstr "Ob in Datumsangaben der Tag oder der Monat zuerst kommt. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "What dates with only numbers look like. “auto” follows the language."
+msgstr "Wie Datumsangaben nur mit Zahlen aussehen. „auto“ richtet sich nach der Sprache."
+
+#: apps/config-editor/src/known.rs
+msgid "The first day of the week. “auto” follows the region."
+msgstr "Der erste Tag der Woche. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "What large numbers and decimals look like. “auto” follows the language."
+msgstr "Wie große Zahlen und Dezimalzahlen aussehen. „auto“ richtet sich nach der Sprache."
+
+#: apps/config-editor/src/known.rs
+msgid "Which digits are used if the language has its own, such as Arabic or Hindi. “auto” follows the region."
+msgstr "Welche Ziffern verwendet werden, wenn die Sprache eigene hat, etwa Arabisch oder Hindi. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "The currency that is suggested, such as “EUR”. “auto” follows the region."
+msgstr "Die Währung, die vorgeschlagen wird, zum Beispiel „EUR“. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "The languages of apps, the best first, such as “pt-BR en”. Without one, it’s that of the system."
+msgstr "Die Sprachen von Apps, die beste zuerst, zum Beispiel „pt-BR en“. Ohne Angabe die des Systems."
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows the region."
+msgstr "Temperaturen in Celsius oder Fahrenheit anzeigen. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "Units for distances, speeds and so on. “auto” follows the region."
+msgstr "Einheiten für Entfernungen, Geschwindigkeiten und so weiter. „auto“ richtet sich nach der Region."
+
+#: apps/config-editor/src/known.rs
+msgid "The list that the app opens with."
+msgstr "Die Liste, mit der die App geöffnet wird."
+
+#: apps/config-editor/src/known.rs
+msgid "What reminders are sorted by."
+msgstr "Wonach Erinnerungen sortiert werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Show completed reminders."
+msgstr "Erledigte Erinnerungen anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the list for new reminders if no other one is open. If empty, the first one."
+msgstr "Die ID der Liste für neue Erinnerungen, wenn keine andere geöffnet ist. Wenn leer, die erste."
+
+#: apps/config-editor/src/known.rs
+msgid "When to notify you about reminders with a date but no time, in minutes before that day begins. -540 is 9:00. “none” turns it off."
+msgstr "Wann du an Erinnerungen mit Datum, aber ohne Uhrzeit erinnert wirst, in Minuten vor Beginn des Tags. -540 ist 9:00 Uhr. „none“ deaktiviert das."
+
+#: apps/config-editor/src/known.rs
+msgid "Share the clipboard with the other computer while you use its screen."
+msgstr "Die Zwischenablage mit dem anderen Computer teilen, während du seinen Bildschirm verwendest."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the last screen of each computer in the list."
+msgstr "Den letzten Bildschirminhalt jedes Computers in der Liste anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "What happens when another computer requests this screen: people are asked, or the request is declined."
+msgstr "Was passiert, wenn ein anderer Computer diesen Bildschirm anfordert: Anwesende werden gefragt, oder die Anfrage wird abgelehnt."
+
+#: apps/config-editor/src/known.rs
+msgid "Search the contents of files, not only their names."
+msgstr "Den Inhalt von Dateien durchsuchen, nicht nur ihre Namen."
+
+#: apps/config-editor/src/known.rs
+msgid "Also search files on your other devices while they’re online."
+msgstr "Auch Dateien auf deinen anderen Geräten suchen, solange sie online sind."
+
+#: apps/config-editor/src/known.rs
+msgid "Folders that aren’t searched, such as “~/Backups”."
+msgstr "Ordner, die nicht durchsucht werden, zum Beispiel „~/Backups“."
+
+#: apps/config-editor/src/known.rs
+msgid "Pause indexing. Searching still works with what is already indexed."
+msgstr "Die Indexierung pausieren. Die Suche funktioniert weiterhin mit dem, was bereits indexiert ist."
+
+#: apps/config-editor/src/known.rs
+msgid "Apps that aren’t searched, such as “mail:findable”."
+msgstr "Apps, die nicht durchsucht werden, zum Beispiel „mail:findable“."
+
+#: apps/config-editor/src/known.rs
+msgid "The order of the share targets."
+msgstr "Die Reihenfolge der Ziele zum Teilen."
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are hidden."
+msgstr "Ausgeblendete Ziele zum Teilen."
+
+#: apps/config-editor/src/known.rs
+msgid "Share targets that are only shown because they were turned on."
+msgstr "Ziele zum Teilen, die nur angezeigt werden, weil sie aktiviert wurden."
+
+#: apps/config-editor/src/known.rs
+msgid "Show recently used share targets first."
+msgstr "Zuletzt verwendete Ziele zum Teilen zuerst anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "When the shelf appears: when you drag something to the edge or shake it, whenever you drag, or never."
+msgstr "Wann die Ablage erscheint: wenn du etwas an den Rand ziehst oder schüttelst, bei jedem Ziehen oder nie."
+
+#: apps/config-editor/src/known.rs
+msgid "The side of the screen the shelf is on. With “auto”, it’s on the right unless the dock is there."
+msgstr "Die Seite des Bildschirms, an der die Ablage ist. Mit „auto“ ist sie rechts, außer das Dock ist dort."
+
+#: apps/config-editor/src/known.rs
+msgid "The keyboard shortcut that shows or hides the empty shelf. If empty, there is none."
+msgstr "Der Tastaturkurzbefehl, der die leere Ablage ein- oder ausblendet. Wenn leer, gibt es keinen."
+
+#: apps/config-editor/src/known.rs
+msgid "Where apps show their sidebar on a phone: “tabs” or “pages”, and “org.example.App=tabs” for single apps."
+msgstr "Wo Apps auf einem Telefon ihre Seitenleiste zeigen: „tabs“ oder „pages“, und „org.example.App=tabs“ für einzelne Apps."
+
+#: apps/config-editor/src/known.rs
+msgid "How many cards are dealt at once, 1 or 3."
+msgstr "Wie viele Karten auf einmal ausgeteilt werden, 1 oder 3."
+
+#: apps/config-editor/src/known.rs
+msgid "The scoring system."
+msgstr "Die Wertung."
+
+#: apps/config-editor/src/known.rs
+msgid "Time affects the score."
+msgstr "Die Zeit beeinflusst die Punktzahl."
+
+#: apps/config-editor/src/known.rs
+msgid "With “vegas” scoring, the score carries over to the next game."
+msgstr "Mit der Wertung „vegas“ wird die Punktzahl ins nächste Spiel übernommen."
+
+#: apps/config-editor/src/known.rs
+msgid "Turn over uncovered cards automatically."
+msgstr "Aufgedeckte Karten automatisch umdrehen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the score and time below the cards."
+msgstr "Punktzahl und Zeit unter den Karten anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show only an outline while dragging cards."
+msgstr "Beim Ziehen von Karten nur einen Umriss anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The design on the back of the cards."
+msgstr "Das Motiv auf der Rückseite der Karten."
+
+#: apps/config-editor/src/known.rs
+msgid "The voice that reads text aloud, such as “say:Anna” or “piper:en_US-kristin”."
+msgstr "Die Stimme, die Text vorliest, zum Beispiel „say:Anna“ oder „piper:en_US-kristin“."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast text is spoken, from 0.5 to 3."
+msgstr "Wie schnell Text vorgelesen wird, von 0.5 bis 3."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the current words and controls while speaking."
+msgstr "Beim Vorlesen die aktuellen Wörter und Steuerelemente anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The currency for crypto prices, and the one that other currencies are compared with."
+msgstr "Die Währung für Kryptokurse und die, mit der andere Währungen verglichen werden."
+
+#: apps/config-editor/src/known.rs
+msgid "The color of rising prices. Falling prices have the other color."
+msgstr "Die Farbe steigender Kurse. Fallende Kurse haben die andere Farbe."
+
+#: apps/config-editor/src/known.rs
+msgid "The time range of charts that was chosen last."
+msgstr "Der zuletzt ausgewählte Zeitraum von Diagrammen."
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for share prices. With “ask”, you’re asked for permission first."
+msgstr "Der Server, der nach Aktienkursen gefragt werden darf. Mit „ask“ wirst du zuerst um Erlaubnis gebeten."
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for exchange rates. With “ask”, you’re asked for permission first."
+msgstr "Der Server, der nach Wechselkursen gefragt werden darf. Mit „ask“ wirst du zuerst um Erlaubnis gebeten."
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for crypto prices. With “ask”, you’re asked for permission first."
+msgstr "Der Server, der nach Kryptokursen gefragt werden darf. Mit „ask“ wirst du zuerst um Erlaubnis gebeten."
+
+#: apps/config-editor/src/known.rs
+msgid "The tab that the app opens with."
+msgstr "Der Tab, mit dem die App geöffnet wird."
+
+#: apps/config-editor/src/known.rs
+msgid "The update interval, in seconds."
+msgstr "Der Abstand zwischen Aktualisierungen, in Sekunden."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before quitting an app or process."
+msgstr "Vor dem Beenden einer App oder eines Prozesses fragen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show processes below the process that started them."
+msgstr "Prozesse unter dem Prozess anzeigen, der sie gestartet hat."
+
+#: apps/config-editor/src/known.rs
+msgid "What lists are sorted by."
+msgstr "Wonach Listen sortiert werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Sort lists from highest to lowest."
+msgstr "Listen absteigend sortieren."
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns, in pixels."
+msgstr "Die Breiten der Spalten, in Pixel."
+
+#: apps/config-editor/src/known.rs
+msgid "What the energy list is sorted by."
+msgstr "Wonach die Energieliste sortiert wird."
+
+#: apps/config-editor/src/known.rs
+msgid "Sort the energy list from highest to lowest."
+msgstr "Die Energieliste absteigend sortieren."
+
+#: apps/config-editor/src/known.rs
+msgid "The widths of the columns in the energy list, in pixels."
+msgstr "Die Breiten der Spalten in der Energieliste, in Pixel."
+
+#: apps/config-editor/src/known.rs
+msgid "The font of terminals. If empty, the default one."
+msgstr "Die Schrift von Terminals. Wenn leer, die Standardschrift."
+
+#: apps/config-editor/src/known.rs
+msgid "The font size of terminals, from 6 to 48."
+msgstr "Die Schriftgröße von Terminals, von 6 bis 48."
+
+#: apps/config-editor/src/known.rs
+msgid "The number of lines to scroll back, up to 10,000."
+msgstr "Die Anzahl der Zeilen, die zurückgescrollt werden können, bis 10.000."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder that new windows start in. If empty, the home folder."
+msgstr "Der Ordner, in dem neue Fenster beginnen. Wenn leer, der Benutzerordner."
+
+#: apps/config-editor/src/known.rs
+msgid "The shell of new tabs, with arguments if needed. If empty, the default shell."
+msgstr "Die Shell neuer Tabs, bei Bedarf mit Argumenten. Wenn leer, die Standard-Shell."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask before closing a tab or window with a running program."
+msgstr "Vor dem Schließen eines Tabs oder Fensters mit einem laufenden Programm fragen."
+
+#: apps/config-editor/src/known.rs
+msgid "The languages for checking spelling, such as “en_US de_DE”. “auto” follows the system languages."
+msgstr "Die Sprachen für die Rechtschreibprüfung, zum Beispiel „en_US de_DE“. „auto“ richtet sich nach den Systemsprachen."
+
+#: apps/config-editor/src/known.rs
+msgid "Words that you’ve added to the dictionary."
+msgstr "Wörter, die du zum Wörterbuch hinzugefügt hast."
+
+#: apps/config-editor/src/known.rs
+msgid "Paste what was copied on your other devices, and the other way around."
+msgstr "Einfügen, was auf deinen anderen Geräten kopiert wurde, und umgekehrt."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the notifications of this device on your other devices."
+msgstr "Die Mitteilungen dieses Geräts auf deinen anderen Geräten anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose notifications stay on their own device, by name or ID, one per line."
+msgstr "Apps, deren Mitteilungen auf ihrem eigenen Gerät bleiben, nach Name oder ID, eine pro Zeile."
+
+#: apps/config-editor/src/known.rs
+msgid "Control what plays on your other devices."
+msgstr "Die Wiedergabe auf deinen anderen Geräten steuern."
+
+#: apps/config-editor/src/known.rs
+msgid "Offer what you’re doing to your other devices, and show what you’re doing there."
+msgstr "Was du tust, auf deinen anderen Geräten anbieten, und anzeigen, was du dort tust."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the same settings and themes on all of your devices."
+msgstr "Auf allen deinen Geräten dieselben Einstellungen und Themen verwenden."
+
+#: apps/config-editor/src/known.rs
+msgid "Print on printers of your other devices."
+msgstr "Auf Druckern deiner anderen Geräte drucken."
+
+#: apps/config-editor/src/known.rs
+msgid "The items of this toolbar, in order. Items with a - in front were removed. If not set, the default toolbar of the app."
+msgstr "Die Objekte dieser Symbolleiste, in ihrer Reihenfolge. Objekte mit vorangestelltem - wurden entfernt. Wenn nicht festgelegt, die Standardsymbolleiste der App."
+
+#: apps/config-editor/src/known.rs
+msgid "The folder for downloads. If empty, the default one."
+msgstr "Der Ordner für Downloads. Wenn leer, der Standardordner."
+
+#: apps/config-editor/src/known.rs
+msgid "The download speed limit, in KB/s. With 0, there’s no limit."
+msgstr "Das Downloadlimit, in KB/s. Mit 0 gibt es kein Limit."
+
+#: apps/config-editor/src/known.rs
+msgid "The upload speed limit, in KB/s. With 0, there’s no limit."
+msgstr "Das Uploadlimit, in KB/s. Mit 0 gibt es kein Limit."
+
+#: apps/config-editor/src/known.rs
+msgid "The share ratio at which seeding stops. With 0, it never stops."
+msgstr "Das Verhältnis, bei dem das Seeden stoppt. Mit 0 stoppt es nie."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of simultaneous downloads."
+msgstr "Die maximale Anzahl gleichzeitiger Downloads."
+
+#: apps/config-editor/src/known.rs
+msgid "The maximum number of torrents that are seeded at once."
+msgstr "Die maximale Anzahl von Torrents, die gleichzeitig geseedet werden."
+
+#: apps/config-editor/src/known.rs
+msgid "Ask the router to open a port for incoming connections."
+msgstr "Den Router bitten, einen Port für eingehende Verbindungen zu öffnen."
+
+#: apps/config-editor/src/known.rs
+msgid "Find peers without a tracker, too."
+msgstr "Peers auch ohne Tracker finden."
+
+#: apps/config-editor/src/known.rs
+msgid "Require encrypted connections."
+msgstr "Verschlüsselte Verbindungen verlangen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a notification when a download is complete."
+msgstr "Eine Mitteilung anzeigen, wenn ein Download abgeschlossen ist."
+
+#: apps/config-editor/src/known.rs
+msgid "The preset that was chosen for the last export."
+msgstr "Die Voreinstellung, die für den letzten Export ausgewählt wurde."
+
+#: apps/config-editor/src/known.rs
+msgid "Use hardware encoding, if the graphics card supports it."
+msgstr "Hardwarecodierung verwenden, wenn die Grafikkarte sie unterstützt."
+
+#: apps/config-editor/src/known.rs
+msgid "Show the inspector for the selected clip."
+msgstr "Den Informationsbereich für den ausgewählten Clip anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Open files fitted to the window, or at their actual size."
+msgstr "Dateien an das Fenster angepasst oder in Originalgröße öffnen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show page thumbnails in the sidebar."
+msgstr "Seitenminiaturen in der Seitenleiste anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a grid behind transparent images."
+msgstr "Ein Raster hinter transparenten Bildern anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The ID of the device that is controlled."
+msgstr "Die ID des Geräts, das gesteuert wird."
+
+#: apps/config-editor/src/known.rs
+msgid "The speed of the pointer."
+msgstr "Die Geschwindigkeit des Zeigers."
+
+#: apps/config-editor/src/known.rs
+msgid "Show keys below the trackpad."
+msgstr "Tasten unter dem Trackpad anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+msgstr "Woher Online-Hintergrundbilder kommen: Wikimedia Commons, das Art Institute of Chicago oder The Met. Die Quelle kann deine IP-Adresse sehen."
+
+#: apps/config-editor/src/known.rs
+msgid "What online wallpapers show, such as “landscapes”. If empty, the first topic of the source."
+msgstr "Was Online-Hintergrundbilder zeigen, zum Beispiel „landscapes“. Wenn leer, das erste Thema der Quelle."
+
+#: apps/config-editor/src/known.rs
+msgid "How often the online wallpaper changes."
+msgstr "Wie oft das Online-Hintergrundbild wechselt."
+
+#: apps/config-editor/src/known.rs
+msgid "Use dark images in Dark Mode."
+msgstr "Im Dunkelmodus dunkle Bilder verwenden."
+
+#: apps/config-editor/src/known.rs
+msgid "Show a different image on each display."
+msgstr "Auf jedem Display ein anderes Bild anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "Show temperatures in Celsius or Fahrenheit. “auto” follows your region."
+msgstr "Temperaturen in Celsius oder Fahrenheit anzeigen. „auto“ richtet sich nach deiner Region."
+
+#: apps/config-editor/src/known.rs
+msgid "The unit of wind speed: km/h, mph, m/s or knots. “auto” follows your region."
+msgstr "Die Einheit der Windgeschwindigkeit: km/h, mph, m/s oder Knoten. „auto“ richtet sich nach deiner Region."
+
+#: apps/config-editor/src/known.rs
+msgid "The source of forecasts."
+msgstr "Die Quelle der Vorhersagen."
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for forecasts. With “ask”, you’re asked for permission first."
+msgstr "Der Server, der nach Vorhersagen gefragt werden darf. Mit „ask“ wirst du zuerst um Erlaubnis gebeten."
+
+#: apps/config-editor/src/known.rs
+msgid "The server that may be asked for places. With “ask”, you’re asked for permission first."
+msgstr "Der Server, der nach Orten gefragt werden darf. Mit „ask“ wirst du zuerst um Erlaubnis gebeten."
+
+#: apps/config-editor/src/known.rs
+msgid "The side that window buttons are on, unless “window-buttons” in “appearance” or the theme overrides it."
+msgstr "Die Seite, auf der Fensterschaltflächen sind, außer „window-buttons“ in „appearance“ oder das Thema gibt etwas anderes vor."
+
+#: apps/config-editor/src/known.rs
+msgid "When windows in full screen have a gesture bar at the bottom: swipe up to show all windows, or sideways to switch workspaces. With “auto”, it appears once you use a touchscreen."
+msgstr "Wann Fenster im Vollbild unten eine Gestenleiste haben: Nach oben wischen zeigt alle Fenster, seitlich wischen wechselt den Arbeitsbereich. Mit „auto“ erscheint sie, sobald du einen Touchscreen verwendest."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether each display has its own workspaces, or all of them switch workspaces together."
+msgstr "Ob jedes Display eigene Arbeitsbereiche hat oder alle den Arbeitsbereich gemeinsam wechseln."
+
+#: apps/config-editor/src/known.rs
+msgid "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."
+msgstr "Apps, deren Menüs nebeneinander oder hinter einer Schaltfläche sind, wenn das Thema das offen lässt, zum Beispiel byo-notes=bar byo-paint=button."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+msgstr "Die aktive Ecke oben links: alle Fenster, die Fenster der App oder den Schreibtisch anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+msgstr "Die aktive Ecke oben rechts: alle Fenster, die Fenster der App oder den Schreibtisch anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+msgstr "Die aktive Ecke unten links: alle Fenster, die Fenster der App oder den Schreibtisch anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+msgstr "Die aktive Ecke unten rechts: alle Fenster, die Fenster der App oder den Schreibtisch anzeigen."
+
+#: apps/config-editor/src/known.rs
+msgid "The folders with Windows programs that should match the look of the desktop."
+msgstr "Die Ordner mit Windows-Programmen, die zum Aussehen des Desktops passen sollen."
+
+#: apps/config-editor/src/known.rs
+msgid "Use the system’s icons for folders, drives and other items in Windows programs, if they’re installed."
+msgstr "In Windows-Programmen die Symbole des Systems für Ordner, Laufwerke und andere Objekte verwenden, wenn sie installiert sind."
+
+#: apps/config-editor/src/known.rs
+msgid "Used in every domain where neither you nor the files of the system set this key."
+msgstr "Gilt in jeder Domain, in der weder du noch die Dateien des Systems diesen Schlüssel festlegen."
+
+#: apps/config-editor/src/known.rs
+msgid "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."
+msgstr "Was Text umschreibt und übersetzt: „off“, „server“ oder eine Engine oder ein Agent, zum Beispiel „engine:ollama“ oder „agent:claude“."
+
+#: apps/config-editor/src/known.rs
+msgid "The model for Writing Tools. If empty, one that is on this computer, or the default one of the agent."
+msgstr "Das Modell für Schreibwerkzeuge. Wenn leer, eines auf diesem Computer oder das Standardmodell des Agenten."
+
+#: apps/config-editor/src/known.rs
+msgid "How much the model thinks first, such as “low”. If empty, as little as possible."
+msgstr "Wie viel das Modell zuerst nachdenkt, zum Beispiel „low“. Wenn leer, so wenig wie möglich."
+
+#: apps/config-editor/src/known.rs
+msgid "The address for the provider “server”, such as http://localhost:8080."
+msgstr "Die Adresse für den Anbieter „server“, zum Beispiel http://localhost:8080."
+
+#: apps/config-editor/src/known.rs
+msgid "The providers you’ve allowed to receive text. You’re asked before others get any."
+msgstr "Die Anbieter, denen du erlaubt hast, Text zu erhalten. Bevor andere welchen erhalten, wirst du gefragt."
+
+#: apps/config-editor/src/known.rs
+msgid "The languages to translate text into."
+msgstr "Die Sprachen, in die Text übersetzt wird."
+
+#: apps/config-editor/src/main.rs
+msgid "Config Editor"
+msgstr "Konfigurationseditor"
+
+#: apps/config-editor/src/main.rs
+msgid "No app is installed that can open this type of file."
+msgstr "Es ist keine App installiert, die diesen Dateityp öffnen kann."
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "Die Datei konnte nicht geöffnet werden"
+
+#: apps/config-editor/src/main.rs
+msgid "A key with this name already exists"
+msgstr "Ein Schlüssel mit diesem Namen ist bereits vorhanden"
+
+#: apps/config-editor/src/main.rs
+msgid "The file is too large."
+msgstr "Die Datei ist zu groß."
+
+#: apps/config-editor/src/main.rs
+msgid "The file couldn’t be imported"
+msgstr "Die Datei konnte nicht importiert werden"
+
+#: apps/config-editor/src/main.rs
+msgid "Apps can’t be opened because byo-apps isn’t running."
+msgstr "Apps können nicht geöffnet werden, da byo-apps nicht läuft."
+
+#: apps/config-editor/src/main.rs
+msgid "All files"
+msgstr "Alle Dateien"
+
+#: apps/config-editor/src/main.rs
+msgid "Export “{domain}”"
+msgstr "„{domain}“ exportieren"
+
+#: apps/config-editor/src/main.rs
+msgid "Import Settings"
+msgstr "Einstellungen importieren"
+
+#: apps/config-editor/src/main.rs
+msgid "The settings couldn’t be exported"
+msgstr "Die Einstellungen konnten nicht exportiert werden"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Import"
+msgstr "Importieren"
+
+#: apps/config-editor/src/sheet.rs
+#: apps/config-editor/src/tree.rs
+msgid "Domain"
+msgstr "Domain"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Changing settings here can cause problems"
+msgstr "Einstellungen hier zu ändern, kann Probleme verursachen"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key."
+msgstr "„Konfigurationseditor“ zeigt alle Einstellungen aller Apps, auch solche, die nicht von Hand geändert werden sollen. Wenn eine App nicht mehr funktioniert, mache die Änderung rückgängig oder entferne den Schlüssel."
+
+#: apps/config-editor/src/sheet.rs
+msgid "New domain"
+msgstr "Neue Domain"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key."
+msgstr "Domains sind normalerweise nach der ID einer App benannt, zum Beispiel org.example.Notes. Die Domain wird gespeichert, wenn du ihren ersten Schlüssel hinzufügst."
+
+#: apps/config-editor/src/sheet.rs
+msgid "New text"
+msgstr "Neuer Text"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New number"
+msgstr "Neue Zahl"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New boolean"
+msgstr "Neuer Wahrheitswert"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New date"
+msgstr "Neues Datum"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New list"
+msgstr "Neue Liste"
+
+#: apps/config-editor/src/sheet.rs
+msgid "New table"
+msgstr "Neue Tabelle"
+
+#. {place} is a domain and the tables in it, such as “dock › edge”
+#: apps/config-editor/src/sheet.rs
+msgid "In {place}"
+msgstr "In {place}"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit text"
+msgstr "Text bearbeiten"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit number"
+msgstr "Zahl bearbeiten"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit boolean"
+msgstr "Wahrheitswert bearbeiten"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit date"
+msgstr "Datum bearbeiten"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit list"
+msgstr "Liste bearbeiten"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Edit table"
+msgstr "Tabelle bearbeiten"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Rename “{name}”"
+msgstr "„{name}“ umbenennen"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Import settings"
+msgstr "Einstellungen importieren"
+
+#: apps/config-editor/src/sheet.rs
+msgid "This domain already has settings. You can replace all of them, or add only the keys from the file."
+msgstr "Diese Domain hat bereits Einstellungen. Du kannst alle ersetzen oder nur die Schlüssel aus der Datei hinzufügen."
+
+#: apps/config-editor/src/sheet.rs
+msgid "Choose the domain that the settings are for."
+msgstr "Wähle die Domain, für die die Einstellungen sind."
+
+#: apps/config-editor/src/sheet.rs
+msgid "Decimal"
+msgstr "Dezimal"
+
+#: apps/config-editor/src/sheet.rs
+msgid "Hexadecimal"
+msgstr "Hexadezimal"
+
+#: apps/config-editor/src/sheet.rs
+msgid "To edit the contents of a table, open it in the list."
+msgstr "Öffne eine Tabelle in der Liste, um ihren Inhalt zu bearbeiten."
+
+#: apps/config-editor/src/sheet.rs
+msgid "12 or 1.5"
+msgstr "12 oder 1.5"
+
+#: apps/config-editor/src/sheet.rs
+msgid "2026-12-24, 2026-12-24 18:00 or 18:00"
+msgstr "2026-12-24, 2026-12-24 18:00 oder 18:00"
+
+#: apps/config-editor/src/sheet.rs
+msgid "One item per line"
+msgstr "Ein Objekt pro Zeile"
+
+#: apps/config-editor/src/sheet.rs
+msgid "[ … ], in TOML format"
+msgstr "[ … ], im TOML-Format"
+
+#: apps/config-editor/src/tree.rs
+msgid "{count} domain"
+msgid_plural "{count} domains"
+msgstr[0] "{count} Domain"
+msgstr[1] "{count} Domains"
+
+#: apps/config-editor/src/value.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/config-editor/src/value.rs
+msgid "Number"
+msgstr "Zahl"
+
+#: apps/config-editor/src/value.rs
+msgid "Boolean"
+msgstr "Wahrheitswert"
+
+#: apps/config-editor/src/value.rs
+msgid "Table"
+msgstr "Tabelle"
+
+#: apps/config-editor/src/value.rs
+msgid "Path"
+msgstr "Pfad"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t true or false"
+msgstr "„{text}“ ist weder true noch false"
+
+#: apps/config-editor/src/value.rs
+msgid "“{line}” isn’t a number, but the other items are"
+msgstr "„{line}“ ist keine Zahl, aber die anderen Objekte sind welche"
+
+#: apps/config-editor/src/value.rs
+msgid "Lists start with [ and end with ]"
+msgstr "Listen beginnen mit [ und enden mit ]"
+
+#: apps/config-editor/src/value.rs
+msgid "The value is incomplete"
+msgstr "Der Wert ist unvollständig"
+
+#: apps/config-editor/src/value.rs
+msgid "“{text}” isn’t a number"
+msgstr "„{text}“ ist keine Zahl"
+
+#: apps/config-editor/src/value.rs
+msgid "{count} key"
+msgid_plural "{count} keys"
+msgstr[0] "{count} Schlüssel"
+msgstr[1] "{count} Schlüssel"

@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "USA – International"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Hiragana"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Katakana"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Katakana in halber Breite"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Lateinisch in voller Breite"
+
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Lateinisch"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Hangul"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Chinesisch"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "Englisch"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Wörterbücher werden geladen"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Wörterbücher laden"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Tastatur ausblenden"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Tastatur einblenden"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "Wörterbuch „{name}“ wird geladen: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "Wörterbuch „{name}“ wird geladen"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "Das Wörterbuch „{name}“ kann nicht geladen werden: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "Das Wörterbuch „{name}“ ist nicht installiert"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Japanisch"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Koreanisch (2-Set)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Koreanisch (3-Set)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Chinesisch, vereinfacht (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Chinesisch, traditionell (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Chinesisch, traditionell (Zhuyin)"

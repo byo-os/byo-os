@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "عن بُعد"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "الشاشة {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "جهاز آخر"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "كمبيوتر آخر"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "سيكون كل ما على هذه الشاشة مرئيًا للكمبيوتر الآخر. مع التحكم، يمكنه أيضًا استخدام جميع تطبيقاتك وملفاتك. يمكنك إيقاف المشاركة من شريط القوائم في أي وقت."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "هل تريد السماح لـ \"{name}\" بالتحكم في هذه الشاشة؟"
+
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "العرض فقط"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "سطح المكتب البعيد"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "بدأ وصول المسؤول"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "بدأت مشاركة الشاشة"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "لدى \"{name}\" وصول المسؤول"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "يمكن لـ \"{name}\" عرض هذه الشاشة والتحكم فيها"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "يمكن لـ \"{name}\" عرض هذه الشاشة"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "قطع اتصال \"{name}\""
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "جارٍ إظهار الشاشة"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "جارٍ الاتصال بالجهاز \"{name}\"…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "في انتظار الموافقة على \"{name}\"…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "يعرض \"{name}\" شاشة من هذا الكمبيوتر"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "في انتظار \"{name}\"…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "إيقاف الإظهار على \"{name}\""
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "إيقاف المشاركة"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "لا تُشارك الشاشات مع أي جهاز"
+msgstr[1] "تُشارك الشاشات مع جهاز واحد"
+msgstr[2] "تُشارك الشاشات مع جهازين"
+msgstr[3] "تُشارك الشاشات مع {count} أجهزة"
+msgstr[4] "تُشارك الشاشات مع {count} جهازًا"
+msgstr[5] "تُشارك الشاشات مع {count} جهاز"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "مشاركة الشاشة"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "لا يمكن إظهار الشاشة"

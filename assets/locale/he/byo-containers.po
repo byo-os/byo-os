@@ -1,0 +1,934 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "לא ניתן היה לקרוא את התגובה של ״container״."
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS, מכונה וירטואלית אחת לכל מכולה"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "המכולה הזו כבר לא קיימת."
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "המנוע הזה לא יכול להשהות מכולות."
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "למכולה הזו אין מעטפת."
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "המנוע לא מגיב."
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "החיבור למנוע אבד: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "המנוע אינו פועל."
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "אין לכם הרשאה להשתמש במנוע."
+
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "נעצר"
+
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "התקינו את החבילה ״docker-compose״ כדי להשתמש בפרויקטים של Compose."
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "הסתיימה כי נגמר לה הזיכרון"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "המנוע החזיר את השגיאה {status}."
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "השקע הזה אינו שייך למנוע מכולות."
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "לא ניתן היה לקרוא את התגובה של המנוע."
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "הפעלת אימג׳…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "משיכת אימג׳…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "פתיחת קובץ Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "אמצעי אחסון חדש…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "רשת חדשה…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "ניקוי…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "העתקת השם"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "העתקת המזהה"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "מכולה"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "התחלה"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "עצירה מיידית"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "הצגת יומני הרישום"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "פתיחת מסוף"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "פתיחה בדפדפן"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "מכולות"
+
+#: apps/containers/src/draw.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "אמצעי אחסון"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "רשתות"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "חיפוש מנועים"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "מידע"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "יומני רישום"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "מסוף"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "פועל"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "לא פועל"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "לא זמין"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "לא נתמך"
+
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "מנועים"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "מנוע"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "הפעלת אימג׳"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "הפעלה"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "משיכת אימג׳"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "אמצעי אחסון חדש"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "רשת חדשה"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "ניקוי"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "בהתחלה: {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "הפעולה עשויה להימשך כמה דקות."
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "הפעלת {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "בחיפוש מנועי מכולות…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "אין מנוע מכולות פועל"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "בהתחברות אל {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} אינו פועל"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "אין לכם הרשאה להשתמש ב-{name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "רק מנהלי מערכת וחברים בקבוצה ״docker״ יכולים להשתמש בו. לחברים בקבוצה הזו יש גישה מלאה למחשב הזה. לאחר שיוסיפו אתכם, התנתקו והתחברו שוב."
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} לא זמין"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "תאריך יצירה"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "בשימוש של"
+
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "מצב"
+
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "מעבד"
+
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "מנהל התקן"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "תת־רשת"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Image"
+msgstr "תמונה"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "פתחות"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "אין אימג׳ים"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "משכו אימג׳ כדי להוריד אותו."
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "אין אמצעי אחסון"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "אמצעי אחסון שומרים את הנתונים של מכולות."
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "אין רשתות"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "אין מכולות"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "הפעילו אימג׳ כדי ליצור מכולה."
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "אין תוצאות עבור ״{text}״"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "ללא שם ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, פנימית"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "{running} מתוך {total} פועלות"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "בעבודה…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "מעבד {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "זיכרון {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "העתקת הכול"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "גלילה לתחתית"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "המכולה אינה פועלת."
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "אלא אם נעצרה"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "במקרה של כשל"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago}, עם הקוד {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "מזהה"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "פקודה"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "תיקיית עבודה"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "משתמש"
+
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "תחילת הפעולה"
+
+#: apps/containers/src/draw.rs
+msgid "Ended"
+msgstr "הסתיימה"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: apps/containers/src/draw.rs
+msgid "Restarted"
+msgstr "הפעלות מחדש"
+
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "פעם אחת"
+msgstr[1] "פעמיים"
+msgstr[2] "{count} פעמים"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "מגבלת זיכרון"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "מגבלת מעבד"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "מעבד אחד"
+msgstr[1] "שני מעבדים"
+msgstr[2] "{count} מעבדים"
+
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "הרשאות יתר"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "כן, למכולה יש גישה מלאה למחשב המארח"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "פרויקט Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "רק למכולות אחרות"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "רק במחשב הזה"
+
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "עיגונים"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "אמצעי אחסון ללא שם ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "אמצעי האחסון ״{name}״"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "בזיכרון"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, לקריאה בלבד"
+
+#: apps/containers/src/draw.rs
+msgid "Empty"
+msgstr "ריק"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "סביבה"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "הסתרת הערכים"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "הצגת הערכים"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "מערכת"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "מעבדים"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "חיבור"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "נתונים"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "הפעלה…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "הכתובת של המחשב הזה אינה תקינה."
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "חיבורים עם TLS אינם נתמכים. השתמשו ב-ssh במקום זאת."
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "סוג החיבור הזה אינו נתמך."
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "אין מה להפעיל"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "שמות מכילים לפחות 2 תווים: אותיות, ספרות, ״_״, ״.״ ו-״-״. הם מתחילים באות או בספרה."
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "הזינו שם של אימג׳."
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "״{image}״ אינו שם אימג׳ תקין."
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "משתנה {number} אינו תקין. הזינו אחד בכל שורה, למשל NAME=value."
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "יש בפקודה מירכאה שלא נסגרה."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "״{text}״ אינה פתחה תקינה. הזינו פתחות כמו 8080:80."
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "״{text}״ אינו אמצעי אחסון תקין. הזינו אמצעי אחסון כמו data:/data או ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "לא ניתן היה ליצור תיקייה עבור החיבור: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "לא ניתן היה להפעיל את ssh: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "החיבור נסגר."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "לא ניתן היה להתחבר אל ״{host}״: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "״{host}״ לא מגיב."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "לא ניתן היה להפעיל את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "לא ניתן היה לעצור את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "לא ניתן היה להפעיל מחדש את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "לא ניתן היה להשהות את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "לא ניתן היה להמשיך את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "לא ניתן היה למחוק את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "לא ניתן היה להפעיל את {name}: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "משיכת ״{name}״"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "״{name}״ פועלת."
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "״{name}״ נמשך."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "לא ניתן היה למשוך את ״{name}״"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "בהפעלת המכולה…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "הפעלת ״{name}״"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "לא ניתן היה להפעיל את ״{name}״"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "לא ניתן היה ליצור את ״{name}״: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "פתיחת קובץ Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "קובצי Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "קובצי ה-Compose של ״{project}״ לא נמצאו."
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "המנוע הזה לא יכול לפתוח קובצי Compose."
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "לא ניתן היה לפתוח את הדפדפן: {error}"
+
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "לא תקינה"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "בהפעלה"
+
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "בהפעלה מחדש"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "נוצרה"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "במחיקה…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "נכשל"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "הסתיימה ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "ללא תגית ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "מטמון בנייה"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "שורות לטעינה"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "הצגת מועדים"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "גודל הגופן"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "מכולות שנעצרו"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "אימג׳ים שאינם בשימוש"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "אמצעי אחסון שאינם בשימוש"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "רשתות שאינן בשימוש"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "מכולה אחת"
+msgstr[1] "שתי מכולות"
+msgstr[2] "{count} מכולות"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "אימג׳ אחד"
+msgstr[1] "שני אימג׳ים"
+msgstr[2] "{count} אימג׳ים"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "אמצעי אחסון אחד"
+msgstr[1] "שני אמצעי אחסון"
+msgstr[2] "{count} אמצעי אחסון"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "רשת אחת"
+msgstr[1] "שתי רשתות"
+msgstr[2] "{count} רשתות"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "מטמון הבנייה"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "דבר לא נמחק."
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "נמחקו: {items}."
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "נמחקו: {items}, {size} בסך הכול."
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "לא ניתן היה למחוק פריט אחד. {error}"
+msgstr[1] "לא ניתן היה למחוק שני פריטים. {error}"
+msgstr[2] "לא ניתן היה למחוק {count} פריטים. {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "זה אינו שם אימג׳ תקין."
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "משיכת אימג׳"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "משיכה"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "אמצעי אחסון חדש"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "רשת חדשה"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "המכולה פועלת ותיעצר."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "שינויים שבוצעו בתוך המכולה יאבדו."
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "אמצעי האחסון {names} יישמר."
+msgstr[1] "אמצעי האחסון {names} יישמרו."
+msgstr[2] "אמצעי האחסון {names} יישמרו."
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "מחיקה גם של אמצעי האחסון ללא השם שלה ושל הנתונים שבו"
+msgstr[1] "מחיקה גם של שני אמצעי האחסון ללא השם שלה ושל הנתונים שבהם"
+msgstr[2] "מחיקה גם של {count} אמצעי האחסון ללא השם שלה ושל הנתונים שבהם"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "האימג׳ יימחק גם בשמות האלה: {names}."
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "כל הנתונים שבאמצעי האחסון יימחקו."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "למחוק את ״{name}״?"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "הפעולה עוצרת ומוחקת את המכולות {containers}."
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "הפעולה עוצרת ומוחקת את המכולות {containers} ואת הרשת {networks}."
+msgstr[1] "הפעולה עוצרת ומוחקת את המכולות {containers} ואת הרשתות {networks}."
+msgstr[2] "הפעולה עוצרת ומוחקת את המכולות {containers} ואת הרשתות {networks}."
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "שינויים שבוצעו בתוך המכולות יאבדו. אמצעי האחסון יישמרו."
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "למחוק את המכולות של ״{project}״?"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose יוצר ומפעיל את כל מה שבקבצים האלה, ודבר זה יכול לתת למכולות גישה למחשב שלכם:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "להפעיל את ״{name}״?"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "לפי בחירת המנוע"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "לפי האימג׳"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "לאפשר חיבורים ממכשירים אחרים"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "אחד בכל שורה"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "הפעלה מחדש אוטומטית"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "בחיפוש פריטים שאינם בשימוש…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "אין פריטים שאינם בשימוש."
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ועוד אחד"
+msgstr[1] "ועוד שניים"
+msgstr[2] "ועוד {count}"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "אין רשומות ביומן"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "ההפעלה הסתיימה."
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "לחצו על Enter כדי להתחיל הפעלה חדשה."
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "שגיאה לא ידועה"

@@ -1,0 +1,805 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "הוספת מיקום…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "הצעת אחסון…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "שמירת מפתח הגיבוי…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "בחירת סיסמה…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "גיבוי"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "גיבוי עכשיו"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "השהיה ליום"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "הסרת המיקום…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "היסטוריה"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "הצגת הקבצים"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "מוקדם יותר"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "מאוחר יותר"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "שחזור"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "שחזור אל…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "שחזור כל הקבצים…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "גיבויים"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "הוספת מיקום"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "קבצים מגובים"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "גיבויים של אחרים"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "הסרת המיקום"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "בגיבוי… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "בגיבוי…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "הגיבוי נכשל"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "עדיין אין גיבוי"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "שירות הגיבוי אינו פועל"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "גיבוי בכל זאת"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "גיבוי"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "צפו בקבצים שלכם כפי שהיו, ושחזרו אותם."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "גרסאות קודמות"
+
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "עדיין אין"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "הגיבוי האחרון"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "מושהה עד {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "רק כשאתם מתחילים אותו"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "בהקדם האפשרי"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "הגיבוי הבא"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "הגיבוי הישן ביותר"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "הקבצים שלכם"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} מתוך {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "זמין"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "המכשירים שלכם יכולים לפתוח את הגיבויים. גם המפתח פותח אותם."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "רק המחשב הזה יכול לפתוח את הגיבויים. אם תאבדו אותו, תצטרכו את המפתח."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "מפתח הגיבוי"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "משתמשים אחרים או תוכניות אחרות לא מאפשרים גישה אליהם."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "קבצים שלא גובו"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "הם נמחקו שם, לא על ידי המחשב הזה."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "גיבויים שנעלמו"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "מישהו צריך לאשר"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "לאפשר מיד"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "לאפשר אחרי יום"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "לאפשר אחרי 3 ימים"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "לאפשר אחרי 7 ימים"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "לאפשר אחרי 14 ימים"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "לאחר שחזור החשבון"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "אם תאבדו את כל המכשירים שלכם, המכשיר החדש שבו תשחזרו את החשבון יוכל לשחזר את הגיבויים האלה."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "המכשיר ״{device}״ מבקש לקרוא את הגיבויים האלה"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "החשבון שלכם שוחזר בו."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "גיבוי המחשב הזה"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "בחרו היכן לשמור עותקים מוצפנים של הקבצים שלכם. לאחר מכן, הכול אוטומטי."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "בהגדרה…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "דיסקים"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free} מתוך {total} זמינים"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "שימוש"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "דיסק שאינו נמצא בתוך המחשב הזה בטוח יותר."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "תיקייה אחרת"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "לא מקוון"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "אין מספיק מקום פנוי"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} זמינים"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "בבדיקה…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "התקינו גרסה 0.17 ואילך."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "לגיבוי למכשירים נדרשת גרסה חדשה יותר של restic"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "שחזור ממחשב אחר"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "דיסק או תיקייה"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "מחשב לא ידוע"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "ב-״{device}״, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "אפשר לבקש שם לשחזר את הגיבויים."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "אפשר לבקש שם לשחזר את הגיבויים. זה לוקח יום."
+msgstr[1] "אפשר לבקש שם לשחזר את הגיבויים. זה לוקח יומיים."
+msgstr[2] "אפשר לבקש שם לשחזר את הגיבויים. זה לוקח {count} ימים."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "זמין החל מהמועד הזה: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "אחד מהמכשירים שלכם דחה זאת."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "מישהו צריך לאשר שם קודם את המחשב הזה."
+
+#: apps/backup/src/draw.rs
+msgid "Ask"
+msgstr "בקשה"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} בקובץ אחד"
+msgstr[1] "{size} בשני קבצים"
+msgstr[2] "{size} ב-{count} קבצים"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "בחישוב…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "מגובה"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "תיקיית הבית"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "למשל תיקייה בדיסק אחר"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "תיקיות אחרות"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "לגבות גם"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "מטמונים, הפח ומה שניתן להוריד או לבנות מחדש לעולם לא מגובים."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "לא מגובה"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "החרגה…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "המכשירים האחרים שלכם, או אנשים שאתם סומכים עליהם, יכולים לשמור את הגיבויים שלהם במחשב הזה. הם מוצפנים, ולכן לא תוכלו לקרוא אותם."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "אחסון לאחרים"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "״{name}״ אינו מחובר."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} בשימוש"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "שינוי הגודל…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "הפסקת ההצעה…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "עדיין אין גיבויים"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "מכשיר לא ידוע"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, נראה לאחרונה {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "שחזור פריטים שנמחקו…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "בחיפוש גרסאות קודמות…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "אין גרסאות אחרות של התיקייה הזו"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} מתוך {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "גיבוי אל ״{name}״"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "גיבוי"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "משלכם"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "סיסמה חזקה נוצרת עבורכם."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "הסיסמה הזו פותחת את הגיבויים שלכם אם תאבדו את המחשב הזה. שמרו אותה במקום אחר, ואל תראו אותה לאיש."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "קוד QR"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "מפתח הגיבוי"
+
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "עבור"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "עד"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "המחשב הזה"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} זמינים)"
+
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "הצעה"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "הצעת אחסון"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "סיסמה:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "רק בקוד שלמטה"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "הדף הזה פותח את הגיבויים של המחשב שלכם אם תאבדו אותו."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "במחשב חדש, פתחו את ״גיבויים״, בחרו ״הוספת מיקום״ ובחרו את הדיסק או המכשיר שבו הגיבוי. לאחר מכן הזינו את הסיסמה הזו, או סרקו את הקוד."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "כל מי שהדף הזה והגיבוי שלכם ברשותו יכול לקרוא את הקבצים שלכם. שמרו אותו במקום בטוח."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "המכשירים שלי"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "שירות הגיבוי לא מגיב."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "הסיסמה שגויה"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "לגיבוי הזה יש סיסמה"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "הזינו את הסיסמה ממפתח הגיבוי של המחשב האחר."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "לא ניתן לפתוח את הגיבוי"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "לא ניתן להגדיר גיבויים"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "לא ניתן לשחזר את הקבצים"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "לא ניתן להציג את מפתח הגיבוי"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "היא תשמש לכל הגיבויים שתגדירו מעתה. בלעדיה אף אחד לא יכול לפתוח אותם, לכן שמרו אותה במקום בטוח."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "הסיסמה שלכם הוגדרה"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "לא ניתן להשתמש בסיסמה הזו"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "המכשיר לא מקוון."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "ניתן לשנות זאת רק במכשיר עצמו."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "במכשיר האחר מותקנת גרסה ישנה יותר של BYO/OS."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "השירות למכשירים מחוברים אינו פועל."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "משהו השתבש. נסו שוב."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "לא היה צורך לשחזר קובץ אחד."
+msgstr[1] "לא היה צורך לשחזר שני קבצים."
+msgstr[2] "לא היה צורך לשחזר {count} קבצים."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "קובץ אחד קיבל שם אחר, כי יש קובץ שונה באותו השם."
+msgstr[1] "שני קבצים קיבלו שם אחר, כי יש קבצים שונים באותם השמות."
+msgstr[2] "{count} קבצים קיבלו שם אחר, כי יש קבצים שונים באותם השמות."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "כדי להשתמש בהגדרות ששוחזרו, התנתקו והתחברו שוב."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "לא ניתן היה לשחזר קובץ אחד."
+msgstr[1] "לא ניתן היה לשחזר שני קבצים."
+msgstr[2] "לא ניתן היה לשחזר {count} קבצים."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "שוחזר קובץ אחד"
+msgstr[1] "שוחזרו שני קבצים"
+msgstr[2] "שוחזרו {count} קבצים"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "לא ניתן לשנות את הגודל"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "הזינו מספר שלם של לפחות 1 GB."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "בחירת תיקייה לגיבויים"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "בחירת דיסק או תיקייה עם גיבוי"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "החרגת תיקייה"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "החרגה"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "הוספת תיקייה"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "שחזור אל"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "לא ניתן להשתמש בתיקייה הזו"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "בחרו תיקייה במחשב הזה."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "לא ניתן לשנות את מה שקורה לאחר שחזור החשבון"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "שמירת מפתח הגיבוי"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "לא ניתן להדפיס את מפתח הגיבוי"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "לא ניתן לשמור את מפתח הגיבוי"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} בשימוש. הזינו את הגודל החדש ב-GB."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "שינוי הגודל עבור ״{name}״"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "גודל ב-GB"
+
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "שינוי"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "להפסיק לאחסן גיבויים של המכשירים שלכם?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "להפסיק להציע אחסון ל-״{name}״?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "כל הגיבויים שלהם במחשב הזה יימחקו לצמיתות."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "מחיקת הגיבויים"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "לשחזר גיבויים שנמחקו של ״{name}״?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "פריט אחד שנמחק מאז {time} יחזור. הדבר תופס יותר מקום, אבל אינו מזיק."
+msgstr[1] "שני פריטים שנמחקו מאז {time} יחזרו. הדבר תופס יותר מקום, אבל אינו מזיק."
+msgstr[2] "כל {count} הפריטים שנמחקו מאז {time} יחזרו. הדבר תופס יותר מקום, אבל אינו מזיק."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "למחוק את הגיבויים של ״{name}״?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "הם יימחקו לצמיתות. המכשיר יוכל להתחיל מחדש עם גיבוי חדש."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "בדרך כלל נוצרת עבורכם סיסמה חזקה. אם תבחרו סיסמה משלכם ותשכחו אותה, אף אחד לא יוכל לפתוח את הגיבויים שלכם. היא חייבת להכיל לפחות 12 תווים."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "בחרו סיסמה לגיבויים שלכם"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "בחירה"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "להסיר את ״{name}״?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "דבר לא יימחק. תוכלו להוסיף אותו שוב מאוחר יותר."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "לא יישמרו בו עוד גיבויים. הגיבויים שכבר נמצאים בו לא יימחקו, אבל תצטרכו את הסיסמה שלהם כדי לפתוח אותם."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "לשחזר את כל הקבצים מ-״{name}״?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "הגיבוי החדש ביותר יועתק לתיקיית הבית שלכם. קבצים שנמצאים שם יישארו, אבל ההגדרות יוחלפו באלה שבגיבוי."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "לא ניתן לבקש את הגיבויים"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "לא ניתן לדחות זאת"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "לא ניתן לפתוח את הקובץ"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "גיבוי אוטומטי"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "גיבוי בזמן שימוש בסוללה"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "כל עוד היא מעל 50%"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "שימוש ברשתות שעשויות לעלות כסף"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "מהירות ההעלאה"
+
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "ללא הגבלה"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"

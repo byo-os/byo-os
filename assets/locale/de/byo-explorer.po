@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "In neuem Tab öffnen"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Komprimieren"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Als tar.gz komprimieren"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Sofort löschen"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Alle Fenster schließen"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Geschlossenen Tab wieder öffnen"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Als Pfad kopieren"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Objekt hierher bewegen"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Symbole"
+
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Baum"
+
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Spalten"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Symbole vergrößern"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Symbole verkleinern"
+
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Stapel"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Versteckte Dateien anzeigen"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Nach oben"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Benutzerordner"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Gehe zu Ordner …"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Zuletzt geöffnet"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Hinzugefügt am"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Änderungsdatum"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Erstellungsdatum"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Programm"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Das ist eine Datei, kein Ordner."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Du darfst diesen Ordner nicht öffnen."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Es gibt keinen Ordner mit diesem Pfad."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Gehe zu Ordner"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Keine App kann diese Datei öffnen"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Die Datei kann nicht geöffnet werden"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} oder {other}"
+
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Gehe zu"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "Die Datei kann nicht geöffnet werden, da byo-apps nicht läuft"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Entpacken"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Inhalt anzeigen"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Neue Fenster öffnen in"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Benutzerordner"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "Beim Öffnen von Archiven"

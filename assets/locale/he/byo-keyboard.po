@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "הסתרת המקלדת"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "הצגת המקלדת"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "מקלדת על המסך"
+
+#: services/keyboard/src/draw.rs
+msgid "Go"
+msgstr "קדימה"

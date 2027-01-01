@@ -1,0 +1,447 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/paint/src/brush.rs
+#: apps/paint/src/tools.rs
+msgid "Brush"
+msgstr "מכחול"
+
+#: apps/paint/src/brush.rs
+msgid "Calligraphy Pen"
+msgstr "עט קליגרפיה"
+
+#: apps/paint/src/brush.rs
+msgid "Marker"
+msgstr "טוש"
+
+#: apps/paint/src/brush.rs
+msgid "Crayon"
+msgstr "עיפרון צבע"
+
+#: apps/paint/src/draw.rs
+msgid "Clear Menu"
+msgstr "ניקוי התפריט"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Resize…"
+msgstr "שינוי הגודל…"
+
+#: apps/paint/src/draw.rs
+msgid "Zoom"
+msgstr "הגדלה והקטנה"
+
+#: apps/paint/src/draw.rs
+#: apps/paint/src/main.rs
+msgid "Crop to Selection"
+msgstr "חיתוך לפי הבחירה"
+
+#: apps/paint/src/draw.rs
+msgid "Move everything"
+msgstr "הזזת הכול"
+
+#: apps/paint/src/draw.rs
+msgid "Opaque"
+msgstr "אטום"
+
+#: apps/paint/src/draw.rs
+msgid "Leave out Color 2"
+msgstr "השמטת צבע 2"
+
+#: apps/paint/src/draw.rs
+msgid "Transparent"
+msgstr "שקוף"
+
+#: apps/paint/src/draw.rs
+msgid "Fill only this color"
+msgstr "מילוי הצבע הזה בלבד"
+
+#: apps/paint/src/draw.rs
+msgid "Fill similar colors, too"
+msgstr "מילוי גם של צבעים דומים"
+
+#: apps/paint/src/draw.rs
+msgid "Font…"
+msgstr "גופן…"
+
+#: apps/paint/src/draw.rs
+msgid "{size, number} px"
+msgstr "{size, number} פיקסלים"
+
+#: apps/paint/src/draw.rs
+msgid "Color {number}"
+msgstr "צבע {number}"
+
+#: apps/paint/src/draw.rs
+msgid "Swap Colors"
+msgstr "החלפה בין הצבעים"
+
+#: apps/paint/src/draw.rs
+msgid "{width} × {height} pixels"
+msgstr "{width} × {height} פיקסלים"
+
+#: apps/paint/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "לשמור את השינויים ב-״{name}״?"
+
+#: apps/paint/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "אם לא תשמרו את השינויים, הם יאבדו."
+
+#: apps/paint/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "״{name}״ שונה על ידי יישום אחר"
+
+#: apps/paint/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "אם תטענו את הגרסה החדשה, השינויים שלכם יאבדו."
+
+#: apps/paint/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "אפשר לטעון את הגרסה החדשה או להשאיר את שלכם."
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace the file with your version?"
+msgstr "להחליף את הקובץ בגרסה שלכם?"
+
+#: apps/paint/src/draw.rs
+msgid "Do you want to replace it?"
+msgstr "להחליף אותו?"
+
+#: apps/paint/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "להחזיר את ״{name}״ לגרסה השמורה?"
+
+#: apps/paint/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "שינויים שביצעתם מאז השמירה האחרונה יאבדו."
+
+#: apps/paint/src/draw.rs
+msgid "Keep My Version"
+msgstr "השארת הגרסה שלי"
+
+#: apps/paint/src/draw.rs
+msgid "Load New Version"
+msgstr "טעינת הגרסה החדשה"
+
+#: apps/paint/src/draw.rs
+msgid "Revert"
+msgstr "חזרה לגרסה השמורה"
+
+#: apps/paint/src/draw.rs
+msgid "Canvas Size"
+msgstr "גודל הקנבס"
+
+#: apps/paint/src/draw.rs
+msgid "Resize Image"
+msgstr "שינוי גודל התמונה"
+
+#: apps/paint/src/draw.rs
+msgid "Change"
+msgstr "שינוי"
+
+#: apps/paint/src/draw.rs
+msgid "Resize"
+msgstr "שינוי הגודל"
+
+#: apps/paint/src/draw.rs
+msgid "Width"
+msgstr "רוחב"
+
+#: apps/paint/src/draw.rs
+msgid "Height"
+msgstr "גובה"
+
+#: apps/paint/src/draw.rs
+msgid "Pixels"
+msgstr "פיקסלים"
+
+#: apps/paint/src/draw.rs
+msgid "Percent"
+msgstr "אחוזים"
+
+#: apps/paint/src/draw.rs
+msgid "Keep proportions"
+msgstr "שמירה על היחס"
+
+#: apps/paint/src/file.rs
+msgid "The file no longer exists."
+msgstr "הקובץ כבר לא קיים."
+
+#: apps/paint/src/file.rs
+msgid "You don’t have permission to access this file."
+msgstr "אין לכם הרשאת גישה לקובץ הזה."
+
+#: apps/paint/src/file.rs
+msgid "The disk is full."
+msgstr "הדיסק מלא."
+
+#: apps/paint/src/file.rs
+msgid "The disk is read-only."
+msgstr "הדיסק מיועד לקריאה בלבד."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t an image that Paint can open."
+msgstr "זו אינה תמונה ש״צייר״ יכול לפתוח."
+
+#: apps/paint/src/file.rs
+msgid "The image is too large: {width} × {height} pixels."
+msgstr "התמונה גדולה מדי: {width} × {height} פיקסלים."
+
+#: apps/paint/src/file.rs
+msgid "The image is damaged."
+msgstr "התמונה פגומה."
+
+#: apps/paint/src/file.rs
+msgid "It isn’t a file."
+msgstr "הפריט אינו קובץ."
+
+#: apps/paint/src/file.rs
+msgid "The file is too large."
+msgstr "הקובץ גדול מדי."
+
+#: apps/paint/src/file.rs
+msgid "The image couldn’t be converted to {format}: {error}."
+msgstr "לא ניתן היה להמיר את התמונה ל-{format}: {error}."
+
+#: apps/paint/src/main.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: apps/paint/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/paint/src/main.rs
+msgid "New from Clipboard"
+msgstr "חדש מלוח העריכה"
+
+#: apps/paint/src/main.rs
+msgid "Open Recent"
+msgstr "פתיחת אחרונים"
+
+#: apps/paint/src/main.rs
+msgid "Revert to Saved"
+msgstr "חזרה לגרסה השמורה"
+
+#: apps/paint/src/main.rs
+msgid "Deselect"
+msgstr "ביטול הבחירה"
+
+#: apps/paint/src/main.rs
+msgctxt "menu"
+msgid "Image"
+msgstr "תמונה"
+
+#: apps/paint/src/main.rs
+msgid "Canvas Size…"
+msgstr "גודל הקנבס…"
+
+#: apps/paint/src/main.rs
+msgid "Rotate 180°"
+msgstr "סיבוב ב-180°"
+
+#: apps/paint/src/main.rs
+msgid "Flip Horizontal"
+msgstr "היפוך אופקי"
+
+#: apps/paint/src/main.rs
+msgid "Flip Vertical"
+msgstr "היפוך אנכי"
+
+#: apps/paint/src/main.rs
+msgid "Invert Colors"
+msgstr "היפוך הצבעים"
+
+#: apps/paint/src/main.rs
+msgid "Transparent Background"
+msgstr "רקע שקוף"
+
+#: apps/paint/src/main.rs
+msgid "Pixel Grid"
+msgstr "רשת פיקסלים"
+
+#: apps/paint/src/main.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/paint/src/main.rs
+msgid "There is no image on the clipboard."
+msgstr "אין תמונה בלוח העריכה."
+
+#: apps/paint/src/main.rs
+msgid "Paint"
+msgstr "צייר"
+
+#: apps/paint/src/main.rs
+msgid "Untitled {count}"
+msgstr "ללא שם {count}"
+
+#: apps/paint/src/main.rs
+msgid "Opening “{name}”"
+msgstr "פתיחת ״{name}״"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את ״{name}״"
+
+#: apps/paint/src/main.rs
+msgid "Saving “{name}”"
+msgstr "שמירת ״{name}״"
+
+#: apps/paint/src/main.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "לא ניתן היה לשמור את ״{name}״"
+
+#: apps/paint/src/main.rs
+msgid "Save As"
+msgstr "שמירה בשם"
+
+#: apps/paint/src/main.rs
+msgid "Preparing Image"
+msgstr "הכנת התמונה"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be shared"
+msgstr "לא ניתן היה לשתף את התמונה"
+
+#: apps/paint/src/main.rs
+msgid "Image"
+msgstr "תמונה"
+
+#: apps/paint/src/main.rs
+msgid "Copying Image"
+msgstr "העתקת התמונה"
+
+#: apps/paint/src/main.rs
+msgid "Pasting Image"
+msgstr "הדבקת התמונה"
+
+#: apps/paint/src/main.rs
+msgid "The image couldn’t be pasted"
+msgstr "לא ניתן היה להדביק את התמונה"
+
+#: apps/paint/src/main.rs
+msgid "The file couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הקובץ"
+
+#: apps/paint/src/settings.rs
+msgid "High"
+msgstr "גבוהה"
+
+#: apps/paint/src/settings.rs
+msgid "Maximum"
+msgstr "מרבית"
+
+#: apps/paint/src/settings.rs
+msgid "Drawing"
+msgstr "ציור"
+
+#: apps/paint/src/settings.rs
+msgid "Smooth edges"
+msgstr "קצוות חלקים"
+
+#: apps/paint/src/settings.rs
+msgid "When off, each pixel has exactly the color you chose"
+msgstr "כשהאפשרות כבויה, לכל פיקסל יש בדיוק הצבע שבחרתם"
+
+#: apps/paint/src/settings.rs
+msgid "Show pixel grid"
+msgstr "הצגת רשת הפיקסלים"
+
+#: apps/paint/src/settings.rs
+msgid "At 600% and above"
+msgstr "ב-600% ומעלה"
+
+#: apps/paint/src/settings.rs
+msgid "Saving"
+msgstr "שמירה"
+
+#: apps/paint/src/settings.rs
+msgid "JPEG quality"
+msgstr "איכות JPEG"
+
+#: apps/paint/src/shapes.rs
+msgid "Outline"
+msgstr "קו מתאר"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled with Outline"
+msgstr "מלא עם קו מתאר"
+
+#: apps/paint/src/shapes.rs
+msgid "Filled"
+msgstr "מלא"
+
+#: apps/paint/src/tools.rs
+msgid "Freeform Selection"
+msgstr "בחירה חופשית"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangular Selection"
+msgstr "בחירה מלבנית"
+
+#: apps/paint/src/tools.rs
+msgid "Eraser"
+msgstr "מחק"
+
+#: apps/paint/src/tools.rs
+msgid "Fill"
+msgstr "מילוי"
+
+#: apps/paint/src/tools.rs
+msgid "Pick Color"
+msgstr "דגימת צבע"
+
+#: apps/paint/src/tools.rs
+msgid "Magnifier"
+msgstr "זכוכית מגדלת"
+
+#: apps/paint/src/tools.rs
+msgid "Pencil"
+msgstr "עיפרון"
+
+#: apps/paint/src/tools.rs
+msgid "Airbrush"
+msgstr "מרסס צבע"
+
+#: apps/paint/src/tools.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/paint/src/tools.rs
+msgid "Line"
+msgstr "קו"
+
+#: apps/paint/src/tools.rs
+msgid "Curve"
+msgstr "עקומה"
+
+#: apps/paint/src/tools.rs
+msgid "Rectangle"
+msgstr "מלבן"
+
+#: apps/paint/src/tools.rs
+msgid "Polygon"
+msgstr "מצולע"
+
+#: apps/paint/src/tools.rs
+msgid "Ellipse"
+msgstr "אליפסה"
+
+#: apps/paint/src/tools.rs
+msgid "Rounded Rectangle"
+msgstr "מלבן מעוגל"
+
+#: apps/paint/src/tools.rs
+msgid "Exact"
+msgstr "מדויק"
+
+#: apps/paint/src/tools.rs
+msgid "Similar"
+msgstr "דומים"

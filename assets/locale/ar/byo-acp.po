@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "أدخل اسمًا"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "الأمر غير مكتمل أو يحتوي على علامة اقتباس غير مغلقة"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "\"{line}\" ليس متغيرًا صالحًا. استخدم الشكل NAME=value."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "\"{name}\" ليس اسم متغير صالحًا"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "يبدو \"{name}\" سريًا، لكن المتغيرات تُحفظ في ملف غير مشفر. سجّل الدخول من خلال الوكيل نفسه بدلاً من ذلك."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "لا يحتوي السجل على وكلاء"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "يتطلب هذا curl، وهو غير مثبت"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "القائمة كبيرة جدًا"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "أبدًا: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "دائمًا: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "تشغيل {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "قراءة {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "تغيير {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "السماح دائمًا"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "عدم السماح أبدًا"
+
+#: libs/acp/src/asks.rs
+msgid "Input"
+msgstr "الإدخال"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "\"{title}\" مطلوب"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "\"{title}\" قصير جدًا"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "\"{title}\" طويل جدًا"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "\"{title}\" ليس رقمًا صالحًا"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "يجب ألا يقل \"{title}\" عن {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "يجب ألا يزيد \"{title}\" على {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "اختر ما لا يقل عن {least} لـ \"{title}\""
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "اختر ما لا يزيد على {most} لـ \"{title}\""
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "صورة ملصقة"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "جلسة جديدة"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "قوطع الوكيل لأن الخدمة التي كان يعمل فيها انتهت."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "قوطع {agent}"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "تعذر حفظ قائمة الوكلاء"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "الوكلاء"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "لم يعد هذا الوكيل في القائمة."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} غير مثبت."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} غير مثبت. للحصول عليه، انتقل إلى {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "المجلد \"{folder}\" غير موجود."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "لا يمكن إظهار الرسائل السابقة"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "لا يمكن لهذا الوكيل متابعة جلسات سابقة."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "لا يدعم هذا الوكيل الصور."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "لا يمكن عرض قائمة الجلسات السابقة"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "توقف {agent} عن العمل"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "تعذر بدء الوكيل: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "سُجّل الخروج"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "تعذر تسجيل الخروج"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "يطلب {agent} أن تسجّل الدخول"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "يستخدم الوكيل الإصدار {version} من البروتوكول، لكن هذا التطبيق لا يدعم إلا الإصدار {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "يستخدم الوكيل إصدارًا غير معروف من البروتوكول، لكن هذا التطبيق لا يدعم إلا الإصدار {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "بلغ الوكيل حد مخرجاته"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "بلغ الوكيل حد طلباته"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "رفض الوكيل المتابعة"
+
+#: libs/acp/src/link.rs
+msgid "Stopped"
+msgstr "متوقف"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "تعذر على {agent} الإكمال"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "انتهى {agent}"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "لا يدعم هذا الوكيل ذلك."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "لا توجد جلسات سابقة"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "أُعيد تشغيل الوكيل"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "فشل تسجيل الدخول أو أُلغي"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "ينتظر {agent} إجابتك"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "حدث خطأ ما"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "توقف الوكيل."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "تعذر العثور على برنامج الوكيل."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "توقف الوكيل بالحالة {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "تعطل الوكيل بالإشارة {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "تعطل الوكيل."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "توقف الوكيل: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "إحدى الرسائل طويلة جدًا"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "تعذرت قراءة استجابة الوكيل: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(صوت، {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "النمط"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "صورة"

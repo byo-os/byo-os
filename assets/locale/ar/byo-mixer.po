@@ -1,0 +1,169 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "إشارة المراقبة"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "الصوت"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "رفع مستوى الصوت"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "خفض مستوى الصوت"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "المازج"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "لوحة التوصيل"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "إظهار القنوات"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "مازج الصوت"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "النمط"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "خدمة الصوت لا تستجيب."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "يتطلب مازج الصوت PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "الصوت غير متوفر"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "التطبيقات التي تستخدم الميكروفون"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "إلغاء كتم الصوت"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "مستوى الصوت"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "الإخراج"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "الإدخال"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "لا توجد أجهزة إخراج"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "لا توجد أجهزة إدخال"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "لا يمكن التحكم في مستوى صوت هذا الجهاز"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "الافتراضي ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "أجهزة متعددة"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "تغيير مستوى الصوت والجهاز لكل تطبيق على حدة غير مدعوم على macOS بعد."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "لا توجد تطبيقات تشغّل الصوت"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "لا يوجد بث"
+msgstr[1] "بث واحد"
+msgstr[2] "بثّان"
+msgstr[3] "{count} عمليات بث"
+msgstr[4] "{count} عملية بث"
+msgstr[5] "{count} عملية بث"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "المصادر"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "الوجهات"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "أبيض وأسود"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "مضخم الصوت الفرعي"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "الخلفي الأيسر"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "الخلفي الأيمن"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "الجانبي الأيسر"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "الجانبي الأيمن"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "القناة {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "إظهار مستويات الصوت"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "إظهار مستوى الإدخال"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "يشغّل الميكروفون أثناء فتح مازج الصوت"

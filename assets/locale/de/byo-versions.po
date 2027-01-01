@@ -1,0 +1,220 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "Es ist keine Datei."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "Unbekannt"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – Versionen"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "Versionen"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "Versionen ansehen"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "Kopie wiederherstellen"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "Nur die letzte {count} Version wird angezeigt."
+msgstr[1] "Nur die letzten {count} Versionen werden angezeigt."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "Aktuelle Version"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "Nicht committet"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "Keine Beschreibung"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "Aus „{name}“ umbenannt"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state} aus „{name}“"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "Keine Änderungen am Inhalt"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "Die Änderungen in dieser Datei können nicht angezeigt werden."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "Die Datei wurde in dieser Version gelöscht."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "Alle Objekte in diesem Ordner sind neu."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "Änderungen seit dem letzten Commit"
+
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "Änderungen"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "Zeile {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "{count} weitere Zeile wird nicht angezeigt"
+msgstr[1] "{count} weitere Zeilen werden nicht angezeigt"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "Keine Auswahl"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "Keine Änderungen"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "Alle Änderungen in „{name}“ sind committet."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "Keine Versionen"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "„{name}“ wurde noch nicht committet."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "Versionen sind nicht verfügbar"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "Die Datei hat sich inzwischen geändert. Versuche es erneut."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Du darfst diesen Ordner nicht ändern."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "Diese Festplatte ist schreibgeschützt."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "Auf der Festplatte ist nicht genug Speicherplatz."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "Der Ordner ist nicht mehr vorhanden."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Die Datei kann nicht gespeichert werden: {error}"
+
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "Geändert"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "Nicht verfolgt"
+
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "Umbenannt"
+
+#: services/versions/src/state.rs
+msgid "Deleted"
+msgstr "Gelöscht"
+
+#: services/versions/src/state.rs
+msgid "Added"
+msgstr "Hinzugefügt"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "Konflikt"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "Dieses Objekt steht nicht unter Versionskontrolle."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} ist nicht installiert."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "{app} {version} oder neuer ist erforderlich."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "Dieser Ordner gehört einem anderen Benutzer, daher vertraut Git ihm nicht."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "Das Laden des Versionsverlaufs dauert zu lange."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "Diese Version ist zu groß, um angezeigt zu werden."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "Der Inhalt dieser Version ist auf einem Server gespeichert, nicht auf diesem Computer."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "Der Versionsverlauf kann nicht gelesen werden."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "„{name}“ durch eine frühere Version ersetzen?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "Die Version von {author} vom {day} ersetzt die aktuelle, deren nicht committete Änderungen verloren gehen. Das kann nicht rückgängig gemacht werden."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "Die Version von {author} vom {day} ersetzt die aktuelle, die im Versionsverlauf bleibt."
+
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "Wiederhergestellt"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "Als „{name}“ gespeichert"

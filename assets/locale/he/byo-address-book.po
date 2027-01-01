@@ -1,0 +1,359 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "ללא שם"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "רחוב"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "שורת כתובת 2"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "מיקוד"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "עיר"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "מדינה"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "תואר"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "שם פרטי"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "שם אמצעי"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "שם משפחה"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "סיומת"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "כינוי"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "חברה"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "מחלקה"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "תפקיד"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "איש קשר חדש"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "קבוצה חדשה"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "ייצוא הכול…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "כרטיס"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "שליחת דוא״ל"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "קבוצות"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "מיזוג הנבחרים"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "הצגת כפילויות"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "שינוי שם הקבוצה"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "מחיקת הקבוצה"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "מיון לפי שם משפחה"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "מיון לפי שם פרטי"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "דוא״ל לכולם"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "אנשי קשר"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "כל אנשי הקשר"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "ספר כתובות"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "כפילויות"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "תוצאות"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "מיזוג הכול"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "כרטיס אחד"
+msgstr[1] "שני כרטיסים"
+msgstr[2] "{count} כרטיסים"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "מיזוג"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "שירות אנשי הקשר אינו פועל"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "לא נבחר איש קשר"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "אין אנשי קשר"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "איש קשר אחד"
+msgstr[1] "שני אנשי קשר"
+msgstr[2] "{count} אנשי קשר"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "נייד"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "בית"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "עבודה"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "נייד בעבודה"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "ראשי"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "פקס"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "פקס בבית"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "פקס בעבודה"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "זימונית"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "רכב"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "שיחה"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "דואר"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "מפה"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "הודעה"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "גיל: שנה"
+msgstr[1] "גיל: שנתיים"
+msgstr[2] "גיל: {count}"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "יום הולדת"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "פתקים"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "איש קשר חדש"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "עריכת איש קשר"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "שדות נוספים"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} או {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "בחירת תמונה…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "הסרת התמונה"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "תווית"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "שירות אנשי הקשר אינו פועל, או שהיישום ״אנשי קשר״ אינו מורשה להשתמש בו."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "אין לכם הרשאה לבצע את השינוי הזה."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "ספרי כתובות"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "ניקוי"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "אין יישום שיכול לפתוח קישורים, או שהיישום ״אנשי קשר״ אינו מורשה לפתוח יישומים אחרים."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הפריט הזה"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "לא ניתן היה לשמור את איש הקשר"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "לא ניתן היה לשנות את שם הקבוצה"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "לא ניתן היה להשלים את הפעולה"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "קבוצה חדשה {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "השירות שפותח קבצים וקישורים אינו פועל."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "ספר הכתובות הראשון"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "מיון לפי"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "ספר הכתובות המוגדר כברירת מחדל"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "לאנשי קשר חדשים, אם לא נבחר ספר כתובות"

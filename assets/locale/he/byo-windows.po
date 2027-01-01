@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "מזעור"
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr "הגדלה והקטנה"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "בהגדלה מרבית"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "החצי השמאלי"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "החצי הימני"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "החצי העליון"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "החצי התחתון"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "העברה למרחב העבודה הקודם"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "העברה למרחב העבודה הבא"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "העברה למרחב עבודה חדש"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "הצגת כל החלונות"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "שורת התפריטים"
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr "נערכה"
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr "מרוחק"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "בהתחברות מחדש…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "היישום עדיין פועל במחשב ההוא."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "התחברות מחדש"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "החיבור אל ״{name}״ אבד"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "פתיחה מחדש"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "היישום כבר לא פועל ב-״{name}״"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "העברה אל {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "שולחן עבודה {number}"

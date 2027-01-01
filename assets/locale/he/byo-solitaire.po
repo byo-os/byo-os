@@ -1,0 +1,228 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "צהוב"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "בהיר בינוני"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "כהה בינוני"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "טירה"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "מעוינים"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "דגים"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "עלים"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "לילה"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "רובוט"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "גלים"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "משחק"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "חלוקה"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "התחלת המשחק הזה מחדש"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "גב הקלפים…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "שליפה מהקופה"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "העברת הכול לערימות היעד"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "רמז"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "שורת המצב"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "גרירה כקו מתאר"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "איך משחקים"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "סוליטר"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "ביטול פעולה וביצוע שוב"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "העברה לערימות היעד"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "גב הקלפים"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "ניקוד: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "זמן: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "גב הקלפים"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "גוון עור"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "בונוס זמן: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "זמן: שנייה אחת"
+msgstr[1] "זמן: שתי שניות"
+msgstr[2] "זמן: {count} שניות"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "ניצחתם"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "חלוקה חדשה"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "העבירו את כל הקלפים לארבע ערימות היעד למעלה מימין, כל צורה לפי הסדר מאס ועד מלך."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "בשבע העמודות, הניחו קלף על קלף שגבוה ממנו בדרגה אחת ובצבע ההפוך. ניתן להעביר כמה קלפים יחד אם הם מסודרים. רק מלך יכול לעבור לעמודה ריקה."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "לחצו על הקופה כדי לשלוף קלפים. לחצו לחיצה כפולה על קלף כדי להעביר אותו לערימת היעד שלו, או לחיצה ימנית בכל מקום כדי להעביר את כל הקלפים המתאימים."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "ניקוד רגיל: 10 נקודות על קלף שהועבר לערימת יעד, ו-5 על העברת קלף מהקופה לעמודה או על הפיכת קלף. החזרת קלף מערימת יעד עולה 15, וכל 10 שניות עולות 2. מעבר נוסף על הקופה עולה 100 אחרי הראשון אם שולפים קלף אחד, ו-20 אחרי השלישי אם שולפים שלושה. אם תנצחו, תקבלו בונוס זמן."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "ניקוד וגאס: משחק עולה $52, וכל קלף בערימת יעד מזכה ב-$5. ניתן לעבור על הקופה רק פעם אחת, או שלוש פעמים אם שולפים שלושה קלפים."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "מקלדת: השתמשו במקשי החצים כדי לבחור קלפים, ובחץ למעלה כדי לבחור יותר מתוך עמודה. לחצו על מקש הרווח או על Enter כדי להרים או להניח אותם, על D כדי לשלוף, על F כדי להעביר קלף לערימת היעד שלו, על A כדי להעביר את כולם, ועל H כדי לקבל רמז."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "לא נותרו מהלכים. חלקו מחדש, או בטלו מהלך."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "הקלפים האלה לא יכולים לעבור לשם."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "החל מהמשחק הבא"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "שליפה מהקופה"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "קלף אחד"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "שלושה קלפים"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "ניקוד"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "רגיל"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "וגאס"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "משחק עם מדידת זמן"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "ניקוד וגאס מצטבר"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "עובר ממשחק למשחק"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "הפיכה אוטומטית של קלפים"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "כשהם נחשפים"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "הצגת שורת המצב"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "גרירה כקו מתאר"

@@ -1,0 +1,284 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "אירוע חדש"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "לוח שנה חדש"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "מחיקת האירוע"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "יום"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "שבוע"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "חודש"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "כחול"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "טורקיז"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "ירוק"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "זהב"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "כתום"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "אדום"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "ורוד"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "סגול"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "לוח שנה"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "ניווט"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "תצוגה"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "לוחות שנה"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "אירוע"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "רק זה"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "עתידיים"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "מיקום"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "כל היום"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "התחלה"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "סיום"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "חזרה"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "עד"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "תאריך או ״{example}״"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "התראה"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "ביום האירוע"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "יום לפני"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "שבוע לפני"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "בזמן האירוע"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 דקות לפני"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 דקות לפני"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 דקות לפני"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "שעה לפני"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "קישור"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "פתקים"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "אין אירועים"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "עוד אחד"
+msgstr[1] "עוד שניים"
+msgstr[2] "עוד {count}"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "שירות לוח השנה אינו פועל, או שהיישום ״לוח שנה״ אינו מורשה להשתמש בו."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "אין לכם הרשאה לשנות את לוח השנה הזה."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "לא ניתן היה להשלים את הפעולה"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "יום שני"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "יום שבת"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "יום ראשון"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 דקות"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 דקות"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 דקות"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "שעה"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "שעה וחצי"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "שעתיים"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "תצוגת ברירת מחדל"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "היום הראשון בשבוע"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "אירועים חדשים"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "משך"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "לא לאירועים של יום שלם"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "כל יום"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "כל יום עבודה"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "כל שבוע"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "כל שבועיים"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "כל חודש"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "כל שנה"

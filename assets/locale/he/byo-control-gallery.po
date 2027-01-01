@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "הצגת שאלה…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "הצגת הפעולה האחרונה"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "לא זמין"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "תפוח"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "בננה"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "דובדבן"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "גלריית הפקדים"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "קדימה"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "פרי"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "פעיל או כבוי"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "תיבות סימון"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "מעורב"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "מושבת"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "מתג"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "הוא פעיל בהתחלה."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "מתג נוסף"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "אחת מתוך כמה"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "תפריט קופץ"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "מקטעים"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "כפתורי בחירה"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "עדיין לא נבחר דבר"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "בחרו פרי"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "מספרים"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "מחוון"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "שינוי ערך בצעדים"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "התקדמות"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "משך לא ידוע"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "רגיל"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "החשוב ביותר"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "ללא גבול"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "עם צלמית"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "סוגים"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "גדלים"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "גדול במיוחד"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "בגודל המקום שלהם"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "בועה"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "שדות"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "קצת טקסט"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "ריק"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "השם שלכם"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "אף אחד לא יכול לשנות זאת"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "כמה שורות"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"שורה אחת\n"
+"ועוד אחת"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "עמוד נוסף"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "פריט {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "התראות וגיליונות"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "משהו השתבש"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "כפתור אחד"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "שאלה מסוכנת"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "מחיקה וביטול"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "שמירה"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "שלושה כפתורים"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "שאלה על שם"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "עם שדה"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "גיליון"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "עם שדות וכפתורים משלו"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "הצגה…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "ארוחת צהריים"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "כל היום"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "פקדים"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "כפתורים"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "רשימות"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "תיבות דו־שיח"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "לא ניתן היה לפתוח את הקובץ."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "אין לכם הרשאה לקרוא אותו."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "למחוק את ״תוכנית״?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "לשמור את השינויים ב״תוכנית״?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "אחרת הם יאבדו."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "שם התיקייה החדשה"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "אירוע חדש"

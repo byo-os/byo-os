@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Systemstimme"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Die Sprachausgabe ist nicht mehr installiert."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Die Sprachausgabe hat keinen Ton geliefert."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Die Sprachausgabe wurde unerwartet beendet."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Kein Tonausgabegerät gefunden."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Das Audioformat {other} wird nicht unterstützt."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "Sprache"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Es gibt keine Stimme für {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Der Text kann nicht vorgelesen werden"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Wird vorgelesen"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Langsamer"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Schneller"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Vorlesen stoppen"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Stimme installieren …"

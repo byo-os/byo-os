@@ -1,0 +1,190 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "إرسال البريد"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "الوقت"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "DNS مشفر"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "منفذ {protocol} رقم {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "هل تريد السماح لبرنامج غير معروف بالاتصال بـ {to}؟"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "هل تريد السماح لـ \"{name}\" بالاتصال بـ {to}؟"
+
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "مرة واحدة"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "حتى إعادة التشغيل"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "الاتصالات بـ {to} فقط"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "يُسمح به إذا لم تُجب"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "يُرفض إذا لم تُجب"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "لا توجد طلبات أخرى"
+msgstr[1] "طلب آخر"
+msgstr[2] "طلبان آخران"
+msgstr[3] "{count} طلبات أخرى"
+msgstr[4] "{count} طلبًا آخر"
+msgstr[5] "{count} طلب آخر"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "رفض"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld لا يستجيب."
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "يلزم إدخال كلمة سر مسؤول."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "لا يعرف firewalld هذه الخدمة."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "هذا المنفذ غير صالح."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "لا يمكن لـ firewalld القيام بذلك."
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "لا يستخدم هذا النظام systemd."
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "خطأ غير معروف"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "استخدم إعدادات النظام لتغيير جدار الحماية."
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch غير مثبت."
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "تعذر فتح إعدادات النظام."
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "هذه المنطقة غير موجودة."
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "لم تعد هذه القاعدة موجودة."
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "\"{typed}\" ليس خدمة أو منفذًا معروفًا."
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "هناك تثبيت آخر قيد التقدم."
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch لا يعمل."
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "لم يعد هذا الاتصال في القائمة."
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "تحظر القاعدة \"{name}\" هذا. أوقفها أولاً."
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "إلى {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "إلى الشبكة {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "على المنفذ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "باستخدام {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "للأمر \"{data}\""
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "للمستخدم {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "عبر {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "إلى مضيفين يطابقون {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "في القائمة {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "إعادة توجيه: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw غير مثبت."
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "لا يمكن لـ ufw القيام بذلك."
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "لا توجد في نظامك وسيلة لطلب كلمة سر هنا."

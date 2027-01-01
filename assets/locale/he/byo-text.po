@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "לא נמצאו הצעות"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "לימוד האיות"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "רגיל"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "הוספה"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "החלפה"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "חזותי"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "שורה חזותית"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "העתקת הטקסט החדש"

@@ -1,0 +1,318 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/notes/src/draw.rs
+msgid "New Note"
+msgstr "פתק חדש"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "ייצוא כ-Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "ייצוא כטקסט…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "ביטול המחיקה"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "כותרת"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "כותרת משנה"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "גוף הטקסט"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "ציטוט"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "מקטע קוד"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "רשימת תבליטים"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "רשימה ממוספרת"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "מודגש"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "נטוי"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "קו תחתון"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "קו חוצה"
+
+#: apps/notes/src/draw.rs
+msgid "Code"
+msgstr "קוד"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "הוספת קישור…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "פתק"
+
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "נעוצים"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "העברה אל"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "החזרה למקום"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "מיון לפי תאריך עריכה"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "מיון לפי כותרת"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "מחיקה לצמיתות"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+msgid "Notes"
+msgstr "פתקים"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "תיקיות"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "סגנון"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "סגנון טקסט"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "רשימות"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "הוספת קישור"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "נמחקו לאחרונה"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "תוצאות"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "כל הפתקים"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "מחיקת הכול"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "לא ניתן להציג"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "אין טקסט נוסף"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "לא נבחר פתק"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "הקובץ הזה אינו טקסט, או שהוא גדול מדי לפתיחה"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "הפתק הזה יימחק לצמיתות 30 ימים לאחר שהועבר לכאן."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "התחילו לכתוב"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "כתובת הקישור"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "הסרת קישור"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את הפתק"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "לא ניתן היה לשמור את הפתק"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "הפתק הזה שונה גם במקום אחר"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "שתי הגרסאות נשמרו כפתקים נפרדים."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "לא ניתן היה ליצור את הפתק"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "לא ניתן היה להשלים את הפעולה"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "למחוק את הפתק הזה לצמיתות?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "לא ניתן היה למחוק חלק מהפתקים"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "לא ניתן היה להחזיר פתק למקומו"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "לא ניתן היה ליצור את התיקייה"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "לא ניתן היה לשנות את שם התיקייה"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "לא ניתן היה למחוק את התיקייה"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "לא ניתן היה לפתוח את ״{name}״"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "זה אינו קובץ טקסט."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "ייצוא פתק"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "ייצוא"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "לא ניתן היה לייצא את הפתק"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "ייבוא פתקים"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "למחוק לצמיתות את כל הפתקים שב-״נמחקו לאחרונה״?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "תאריך עריכה"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "מיון לפי"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "פתקים חדשים"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "תיקיית ברירת מחדל"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "אם לא נבחרה תיקייה"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "התחלה עם"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "זה אינו פתק."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "ניתן למחוק לצמיתות רק פתקים שנמחקו."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "לא ניתן למחוק את התיקייה הזו."
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "אין פתקים"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "פתק אחד"
+msgstr[1] "שני פתקים"
+msgstr[2] "{count} פתקים"

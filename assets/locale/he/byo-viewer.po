@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "לשמור את השינויים ב-״{name}״?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "אם לא תשמרו את ההערות, הן יאבדו."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "להחליף את ״{name}״?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "כל מה שמחוץ לאזור החיתוך יימחק. לא ניתן לבטל את הפעולה הזו."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "שמירת עותק…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "ניווט"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "עמוד {number, number} מתוך {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number} מתוך {count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "רמת הגדלה"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "הגדלה והקטנה"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "סימון"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "סרגל הצד"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "חיתוך…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "תמונות ומסמכים"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "מחיקת ההערה"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "רשת שקיפות"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "צורות מלאות"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "חתימה חדשה…"
+
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "הראשון"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "האחרון"
+
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "מציג"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "פתחו תמונות או מסמכים כדי לצפות בהם"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "שמירת עותק"
+
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "עותק של {name}"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "העותק חייב להיות מאותו סוג קובץ כמו ״{name}״."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "לא ניתן היה לשמור את העותק"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "שירות הסימון אינו פועל."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "לא ניתן היה לשמור את הקובץ"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "חיתוך"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "לא ניתן היה לשמור את התמונה"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "התאמה לחלון"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "גודל מקורי"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "רמת הגדלה רגילה"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "הצגת עמודי המסמך בסרגל הצד"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "הצגת רשת מאחורי תמונות שקופות"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "בחירה"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "עט"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "מדגיש"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "מחק"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "קו"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "חץ"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "מלבן"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "אליפסה"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/viewer/src/tools.rs
+msgid "Note"
+msgstr "פתק"
+
+#: apps/viewer/src/tools.rs
+msgid "Number"
+msgstr "מספר"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "חתימה"
+
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "טשטוש"
+
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "פיקסול"
+
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "השחרה"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "דק מאוד"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "דק"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "בינוני"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "עבה"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "עבה מאוד"
+
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "ציור"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "צורות"
+
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "הסתרת מידע"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "עובי הקו"

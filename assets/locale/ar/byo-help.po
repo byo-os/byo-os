@@ -1,0 +1,174 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "نسخ الصفحة"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "البحث في جميع المواضيع"
+
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "مرحبًا"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "المواضيع"
+
+#: apps/help/src/draw.rs
+msgid "Go"
+msgstr "انتقال"
+
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "المحتويات"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "صفحات الدليل"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "غير موجود"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} من {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "لم يُعثر على شيء"
+msgstr[1] "نتيجة واحدة"
+msgstr[2] "نتيجتان"
+msgstr[3] "{count} نتائج"
+msgstr[4] "{count} نتيجة"
+msgstr[5] "{count} نتيجة"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "البحث في هذه الصفحة"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "لا توجد نتائج للبحث عن \"{text}\""
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "لا توجد صفحات"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "لا توجد نتائج"
+msgstr[1] "نتيجة واحدة"
+msgstr[2] "نتيجتان"
+msgstr[3] "{count} نتائج"
+msgstr[4] "{count} نتيجة"
+msgstr[5] "{count} نتيجة"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "نتائج البحث"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "لا توجد صفحات"
+msgstr[1] "صفحة واحدة"
+msgstr[2] "صفحتان"
+msgstr[3] "{count} صفحات"
+msgstr[4] "{count} صفحة"
+msgstr[5] "{count} صفحة"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "الأساسيات"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: apps/help/src/lib.rs
+msgid "Manual"
+msgstr "يدوي"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "تعذر فتح \"{name}\""
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "قد تكون الصفحة مفقودة أو تالفة."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "اختر موضوعًا من الشريط الجانبي، أو ابحث عن موضوع."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "لا تتوفر مساعدة لهذا الموضوع"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "الأوامر"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "إدارة النظام"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "تنسيقات الملفات"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "نظرات عامة واصطلاحات"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "الألعاب"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "استدعاءات النظام"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "دوال المكتبات"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "دوال النواة"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "أوامر Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "صفحات محلية"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "لا توجد صفحة كهذه"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "لا يوجد ملف كهذا"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "الصفحة مفقودة أو فارغة"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "استغرق ذلك وقتًا طويلاً جدًا"

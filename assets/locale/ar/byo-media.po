@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "قائمة التشغيل"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "الوسائط"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "هذا الإصدار من libmpv غير مدعوم: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "تعذر بدء libmpv."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "لا يمكن لهذا الإصدار من libmpv الرسم في الذاكرة."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "المسار {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "هذا ليس ملفًا ولا عنوانًا صالحًا."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "لا يمكن تشغيل هذا الملف: {error}"

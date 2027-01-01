@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "החצי השמאלי"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "החצי הימני"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "החצי העליון"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "החצי התחתון"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "למעלה משמאל"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "למעלה מימין"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "למטה משמאל"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "למטה מימין"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "השליש השמאלי"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "השליש האמצעי"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "השליש הימני"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "שני השלישים השמאליים"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "שני השלישים הימניים"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "אודות {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "קונסולה"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "הסתרת {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "יציאה מ-{app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "מזעור"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "הגדלה והקטנה"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "מילוי"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "הזזה ושינוי גודל"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "חזרה לגודל הקודם"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "מסך מלא"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "הדבקה והתאמת הסגנון"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "חיפוש והחלפה…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "התחלת ההקראה"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "עצירת ההקראה"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "התחלת הכתבה"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "הצגת הכרטיסייה הקודמת"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "הצגת הכרטיסייה הבאה"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "הצגת כל הכרטיסיות"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "העברת הכרטיסייה לחלון חדש"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "מיזוג כל החלונות"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "אמוג׳י וסמלים"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "העזרה של {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "העברה למרחב עבודה"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "מרחב עבודה חדש"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "העברה אל {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "הצגת הכול בחזית"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "חלון"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (ממוזער)"

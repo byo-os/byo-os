@@ -1,0 +1,256 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Dysk"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic nie jest zainstalowany."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Zainstalowana wersja restic jest za stara. Wymagana jest wersja 0.17 lub nowsza."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "W tym miejscu nie ma kopii zapasowej."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Kopia zapasowa jest używana przez inny program."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Hasło nie pasuje do tej kopii zapasowej."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Za mało miejsca."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Zatrzymano."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Nie ma tego w kopii zapasowej."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic zakończył się niepowodzeniem."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic zakończył się niepowodzeniem: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "nie można odczytać hasła"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Kopie zapasowe"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Zatrzymywanie…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "Oczekiwanie na „{name}”…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Przygotowywanie…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Tworzenie kopii zapasowej (krok {number} z {total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Tworzenie kopii zapasowej…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Usuwanie starych kopii zapasowych…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Sprawdzanie kopii zapasowej…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "Oczekiwanie na „{name}”"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "„{name}” nie jest połączone."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Oczekiwanie na sieć"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Oczekiwanie na sieć, która nie jest taryfowa"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Oczekiwanie na zasilacz"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Automatyczne kopie zapasowe są wyłączone."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Tworzenie kopii zapasowych jest wstrzymane."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Inne elementy"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "Tworzenie kopii zapasowej: „{name}”"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Moje urządzenia"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Nie można odczytać hasła kopii zapasowych."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "Brak kopii zapasowej w „{name}” od {count} dnia"
+msgstr[1] "Brak kopii zapasowej w „{name}” od {count} dni"
+msgstr[2] "Brak kopii zapasowej w „{name}” od {count} dni"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "Nie można utworzyć kopii zapasowej w „{name}”"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "Zniknęła {count} wcześniejsza kopia zapasowa w „{name}”"
+msgstr[1] "Zniknęły {count} wcześniejsze kopie zapasowe w „{name}”"
+msgstr[2] "Zniknęło {count} wcześniejszych kopii zapasowych w „{name}”"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Zostały tam usunięte. Przez 30 dni można je przywrócić na urządzeniu, które je przechowuje."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "Usunęło je coś innego niż aplikacja Kopie zapasowe."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Urządzenie już nie istnieje."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Hasło można wybrać tylko przed skonfigurowaniem pierwszej kopii zapasowej."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Nie można zachować hasła: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Folder nie istnieje."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "Kopie zapasowe trafiają już do „{name}”."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Elementu nie ma w kopii zapasowej."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Przywracanie plików"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Przywracanie Twoich plików"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "Przywracanie „{name}”"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Ta osoba nie jest z Tobą połączona."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "Jest już miejsce na kopie dla „{name}”."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Miejsce na kopie musi mieć co najmniej 1 GB."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Kopia zapasowa"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Pamięci podręczne"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Pliki kompilacji i pakiety"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Pobrane składniki"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Gry ze Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Kontenery"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Maszyny wirtualne"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "„{name}” nie udostępnia miejsca na kopie temu urządzeniu."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "„{name}” zawiera inną kopię zapasową niż oczekiwana."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "Kopia zapasowa w „{name}” jest uszkodzona."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Minimalna długość hasła w znakach: {least}."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "magazyn odpowiedział: {status}"

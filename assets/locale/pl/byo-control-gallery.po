@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Zadaj pytanie…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Pokaż ostatnią czynność"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Niedostępne"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Jabłko"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Banan"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Wiśnia"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Galeria kontrolek"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "Idź"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Owoc"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Włączone lub wyłączone"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Pola wyboru"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Częściowo"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Nieaktywne"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Przełącznik"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Na początku jest włączony."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Inny przełącznik"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Jedna z kilku"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Menu podręczne"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Segmenty"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Przyciski opcji"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Jeszcze nic nie wybrano"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Wybierz owoc"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Liczby"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Suwak"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Kontrolka krokowa"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Postęp"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Nie wiadomo, jak długo"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Zwykły"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Najważniejszy"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Bez obramowania"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Z ikoną"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Rodzaje"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Rozmiary"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Bardzo duży"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Na całą dostępną szerokość"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Bąbel"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Pola"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Jakiś tekst"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "Puste"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Twoje imię i nazwisko"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Nie można tego zmienić"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Kilka wierszy"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Jeden wiersz\n"
+"I jeszcze jeden"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Inna strona"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Element {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Alerty i arkusze"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Coś poszło nie tak"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Jeden przycisk"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Niebezpieczne pytanie"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "„Usuń” i „Anuluj”"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Zachowywanie"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Trzy przyciski"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Pytanie o nazwę"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Z polem"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Arkusz"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Z własnymi polami i przyciskami"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Pokaż…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Obiad"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Cały dzień"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Kontrolki"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Przyciski"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Listy"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Okna dialogowe"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Nie udało się otworzyć pliku."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Nie masz uprawnień do jego odczytania."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "Usunąć „Plan”?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Tej czynności nie można cofnąć."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "Zachować zmiany w „Plan”?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Inaczej zostaną utracone."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Nazwa nowego folderu"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Nowe wydarzenie"

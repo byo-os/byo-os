@@ -1,0 +1,569 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "הפעלה חדשה…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "הפעלה חדשה באותה תיקייה"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "הצגת הפעלות קודמות"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "צירוף קבצים…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "הסרה מהרשימה"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "העתקת התשובה האחרונה"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "העתקת השיחה"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "הדבקת תמונה או קבצים"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "חיפוש הפעלה…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "הפעלה"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "מעבר להפעלה הממתינה"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "ההפעלה הבאה"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "ההפעלה הקודמת"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "גלילה לסוף"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "סוכן"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "הוספת סוכן…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "הוספה ממאגר הסוכנים…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "ניהול הסוכנים"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "הצגת המחשבות"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "סוכנים"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "הפעלה חדשה"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} בתיקייה {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "הפעלות קודמות"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "בהמתנה לכם"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "בעבודה…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "בהתחלה…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "נדרשת התחברות"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "הסתיימה"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "הצגת קודמות"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "התחלת הפעלה"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "סוכנים כמו Claude Code ו-Codex עובדים על הקבצים שבתיקייה."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "תישלח כשהסוכן יסיים: {first}"
+msgstr[1] "שתי הודעות יישלחו כשהסוכן יסיים. הבאה: {first}"
+msgstr[2] "{count} הודעות יישלחו כשהסוכן יסיים. הבאה: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "הודעה אל {name}. הקלידו @ כדי להוסיף קבצים"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "צירוף קבצים"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} מתוך {total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "הוספה לתור"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "הוספת סוכן"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "הוספה ממאגר הסוכנים"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "פתיחת הקישור"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} יורד למחשב."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "או {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} אינו מותקן."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "בחרו סוכן"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "הסוכן יכול לקרוא ולשנות קבצים בתיקייה הזו, ולהפעיל תוכניות."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "פחות מידע"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "התחלה"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "הסוכן"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} ממתין. אם נפתח חלון דפדפן, המשיכו שם."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} מטפל בהתחברות בעצמו, ושומר את מה שהוא צריך. היישום הזה לעולם לא רואה את הסיסמה או המפתח שלכם."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "הסוכן הזה לא מציין איך להתחבר. הפעילו אותו פעם אחת במסוף כדי להתחבר."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "ללא ארגומנטים"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "במסוף: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "במסוף: {command}, עם {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "הוסיפו כל תוכנית שתומכת ב-Agent Client Protocol דרך stdin ו-stdout. הפקודה אמורה להופיע באתר שלה."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "פקודה, למשל my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "משתני סביבה, למשל NAME=value, אחד בכל שורה"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "ממאגר הסוכנים…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "סוכנים מהמאגר של Agent Client Protocol. הם נוצרו על ידי צדדים שלישיים, ואף אחד ב-BYO/OS לא בדק אותם. הם יורדים למחשב כשמתחילים להשתמש בהם."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "בטעינת הרשימה…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "לא ניתן לטעון את הרשימה: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "יורד בהתחלה"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "מותקן"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "לא מותקן"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "הקישור הזה נכתב על ידי הסוכן. הוא מוביל אל:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "הקישור הזה נכתב על ידי הסוכן. הוא אינו אתר אינטרנט, ולכן ניתן רק להעתיק אותו:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "השירות לסוכנים אינו פועל"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "בחרו תיקייה"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "התיקייה הזו לא קיימת"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "לא ניתן היה לבצע זאת"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "השירות לסוכנים לא השיב."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "בחירת תיקייה לסוכן"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "האחרון שהיה בשימוש"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "הפעלות חדשות"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "סוכן"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "הצגת המחשבות של הסוכן"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "הודעה כשסוכן סיים או ממתין"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "רק אם ההפעלה שלו אינה גלויה"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "עוד שורה אחת"
+msgstr[1] "עוד שתי שורות"
+msgstr[2] "עוד {count} שורות"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "לא ניתן להציג את התמונה הזו ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "חדש, שורה אחת"
+msgstr[1] "חדש, שתי שורות"
+msgstr[2] "חדש, {count} שורות"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "שורה {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "עוד שורה אחת לא מוצגת כאן"
+msgstr[1] "עוד שתי שורות לא מוצגות כאן"
+msgstr[2] "עוד {count} שורות לא מוצגות כאן"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "הפלט של המסוף כבר לא זמין"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "הסתיים"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "הסתיים עם הקוד {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "הסתיים עם האות {signal}"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "ממתין"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "פועל"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "נכשל"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "נעצר"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "משהו"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "עם {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "מחשבות"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} שנ׳)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} דק׳)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "ההפעלה הזו סגורה"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "ההפעלה הזו עדיין לא התחילה"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "בהתחלה: {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "אם הוא אינו מותקן, הוא יורד קודם, וזה עשוי לקחת זמן."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "בעצירה: {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} ממתין לתשובה שלכם"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} עובד…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "התחברו אל {name} כדי להמשיך"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "תוכנית"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "תוכנית, {done} מתוך {total} בוצעו"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "לאפשר ל-{name} להפעיל פקודה?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "לאפשר ל-{name} לקרוא משהו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "לאפשר ל-{name} לבצע שינויים?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "לאפשר ל-{name} למחוק משהו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "לאפשר ל-{name} להעביר משהו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "לאפשר ל-{name} לחפש משהו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "לאפשר ל-{name} להפעיל קוד?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "לאפשר ל-{name} לגשת לרשת?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "לאפשר ל-{name} לעבור למצב אחר?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "לאפשר ל-{name} להשתמש בכלי?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "לאפשר ל-{name} לקרוא קובץ מחוץ לתיקייה שלו?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "לאפשר ל-{name} לשנות קובץ שקובע מה תוכניות רשאיות לעשות?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "לאפשר ל-{name} לשנות קובץ מחוץ לתיקייה שלו?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "שאלה מאת {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "לאפשר ל-{name} לפתוח אתר אינטרנט?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "פקודה"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "תיאור מאת הסוכן"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "קישור"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, משורה {line}"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "שורות"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "משתנה"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (אופציונלי)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "לאפשר ב-״{folder}״ בהפעלה הזו"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "לאפשר את הקובץ בהפעלה הזו"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "לאפשר את הפקודה בהפעלה הזו"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "דחייה"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "פתיחה בדפדפן"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "לא לפתוח"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "עוד אחד"
+msgstr[1] "עוד שניים"
+msgstr[2] "עוד {count}"

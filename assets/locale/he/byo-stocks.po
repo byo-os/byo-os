@@ -1,0 +1,647 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "הוספת סימול"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "רשימה חדשה…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "מפתח Alpha Vantage…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "הסרת הסימול"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "רשימה"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "שינוי שם הרשימה…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "מחיקת הרשימה"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "העברת הסימול למעלה"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "העברת הסימול למטה"
+
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "מניות"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "הוסיפו מפתח Alpha Vantage כדי לראות מחירי מניות"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "הזנת מפתח…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "אין מחירים"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "המחירים מגיעים משרת מקוון. צריך קודם לאפשר זאת."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "קבלת מחירים…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "שינוי המפתח…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "עדכוני המחירים כבויים."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "לאפשר…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "לעדכוני מחירים נדרש מפתח Alpha Vantage."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, ב-24 השעות האחרונות"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, בשבוע האחרון"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, בחודש האחרון"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, ב-3 החודשים האחרונים"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, בשנה האחרונה"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, ב-5 השנים האחרונות"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, מאז {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "טווח זמן"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "אין תרשים"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "התרשים הזה מותאם לפיצולים ולדיבידנדים."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "למידע בלבד, לא למסחר."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "הוסיפו סימול כדי לראות את המחיר שלו"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "הוספת סימול"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "הזינו מטבע, או צמד כמו USD/EUR."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "הזינו שם או סימול. דבר לא יישלח עד שתלחצו על Enter."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "שם או סימול"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "תוצאות"
+
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "נוסף"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "מניות וקרנות"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "מטבעות"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "קריפטו"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "יום"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "שבוע"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "חודש"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3 ח׳"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "שנה"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5 ש׳"
+
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "רשימת מעקב"
+
+#: apps/stocks/src/main.rs
+msgid "Allowed"
+msgstr "מותר"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "לא ניתן היה להשלים את הפעולה"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "לא ניתן היה לשמור בדיסק את השינויים שלכם."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "הניסיון הבא ב-{time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "המחירים מעודכנים."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "אין תוצאות עבור ״{text}״"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "הזינו את האותיות והספרות של המפתח שקיבלתם."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "דבר לא נשלח."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "למחוק את ״{name}״?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "ברשימה הזו יש סימול אחד."
+msgstr[1] "ברשימה הזו יש שני סימולים."
+msgstr[2] "ברשימה הזו יש {count} סימולים."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "רשימה חדשה"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "שינוי שם הרשימה"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "דולר אמריקאי"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "אירו"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "לירה שטרלינג"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "ין יפני"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "פרנק שווייצרי"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "דולר אוסטרלי"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "ריאל ברזילאי"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "דולר קנדי"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "יואן סיני"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "קורונה צ׳כית"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "כתר דני"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "רופי הודי"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "וון דרום־קוריאני"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "פסו מקסיקני"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "כתר נורווגי"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "זלוטי פולני"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "כתר שוודי"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "ירוק"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "אדום"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "לשאול קודם"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "מטבעות"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "לקריפטו ולשערי חליפין"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "הצבע לעליות"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "קבלת מחירי מניות מהאינטרנט"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "שולח את הסימולים שבמעקב שלכם אל Alpha Vantage"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "קבלת שערי חליפין מהאינטרנט"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "לא שולח אחרי אילו מטבעות אתם עוקבים"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "קבלת מחירי קריפטו מהאינטרנט"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "שולח את המטבעות שבמעקב שלכם אל CoinGecko"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "הזינו את מפתח ה-Alpha Vantage שלכם"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "ל-Alpha Vantage נדרש מפתח חינמי לשימוש אישי שאינו מסחרי. המפתח מאפשר 25 בקשות ביום."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "המפתח נשמר בקובץ במחשב הזה שרק אתם יכולים לקרוא."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "לקבל מחירי מניות מהאינטרנט?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "אם תסכימו, מחירים יתבקשו מהשרת הזה כל עוד ״מניות״ פתוח, לכל היותר פעם ביום לכל סימול. הבקשות כוללות את שם היישום הזה. מספר המניות שבבעלותכם לעולם לא נשאל ולא נשלח."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "קבלת מחירים"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "לקבל שערי חליפין מהאינטרנט?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "אם תסכימו, קובץ עם השערים של כל המטבעות יורד מהשרת הזה כל עוד ״מניות״ פתוח, בדרך כלל פעם ביום. הבקשות כוללות את שם היישום הזה."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "קבלת שערים"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "לקבל מחירי קריפטו מהאינטרנט?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "אם תסכימו, מחירים יתבקשו מהשרת הזה כשתפתחו את ״מניות״ או תשתמשו בו, לכל היותר פעם בכמה דקות. הבקשות כוללות את שם היישום הזה ואת המטבע שבחרתם."
+
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "מפתח"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "מפתח Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "הסרת המפתח"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "קבלת מפתח חינמי"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "הסימולים שאתם עוקבים אחריהם או מחפשים, המפתח שלכם וכתובת ה-IP שלכם נשלחים אל {host}, שרת של Alpha Vantage. דבר לא יישלח עד שתסכימו."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "הנתונים מאת Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "High"
+msgstr "גבוהה"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Low"
+msgstr "נמוכה"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "הסגירה הקודמת"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Volume"
+msgstr "עוצמת השמע"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "מאז {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "המטבעות שאתם עוקבים אחריהם או מחפשים וכתובת ה-IP שלכם נשלחים אל {host}, שרת של CoinGecko. דבר לא יישלח עד שתסכימו."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "הנתונים מאת CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "השיא ב-24 שעות"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "השפל ב-24 שעות"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "מחזור ב-24 שעות"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "שווי שוק"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "שיא כל הזמנים"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "אירו"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "דולר הונג־קונגי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "פורינט הונגרי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "רופיה אינדונזית"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "שקל ישראלי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "כתר איסלנדי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "רינגיט מלזי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "דולר ניו־זילנדי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "פסו פיליפיני"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "לאו רומני"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "דולר סינגפורי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "באט תאילנדי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "לירה טורקית"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "ראנד דרום־אפריקאי"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} אל {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "הבנק המרכזי האירופי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "כתובת ה-IP שלכם, אבל לא המטבעות שבמעקב שלכם, נשלחת אל {host}, שרת של הבנק המרכזי האירופי. דבר לא יישלח עד שתסכימו."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "מקור: הבנק המרכזי האירופי"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "שער הפוך"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "השיא ב-90 יום"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "השפל ב-90 יום"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "השער הקודם"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number}T"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number}B"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number}M"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "נכון ל-{time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "מחיר הסגירה של {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "השער היציג של {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "לא ניתן ליצור קשר עם {label}."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} מגביל כרגע את הבקשות."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "הגעתם למגבלת הבקשות של {label} להיום."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} לא קיבל את המפתח שלכם."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} דחה את הבקשה."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "ל-{label} אין מחירים לסימול הזה."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "לא ניתן לקרוא את התשובה ש-{label} שלח."

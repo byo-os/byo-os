@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/folders/src/afar/client.rs
+msgid "Shared folders"
+msgstr "תיקיות משותפות"
+
+#: services/folders/src/config.rs
+msgid "The list of folders can’t be saved: {error}."
+msgstr "לא ניתן לשמור את רשימת התיקיות: {error}."
+
+#: services/folders/src/config.rs
+msgid "This folder overlaps with “{folder}”."
+msgstr "התיקייה הזו חופפת לתיקייה ״{folder}״."
+
+#: services/folders/src/config.rs
+#: services/folders/src/places.rs
+msgid "Another service already synchronizes this folder."
+msgstr "שירות אחר כבר מסנכרן את התיקייה הזו."
+
+#: services/folders/src/config.rs
+msgid "Nobody is known by that name."
+msgstr "אין איש בשם הזה."
+
+#: services/folders/src/config.rs
+msgid "This is a copy of a folder of another device. Share the original."
+msgstr "זה עותק של תיקייה ממכשיר אחר. שתפו את המקור."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t installed."
+msgstr "Syncthing אינו מותקן."
+
+#: services/folders/src/manager.rs
+msgid "Folders with others need Syncthing 2.2 or later."
+msgstr "לתיקיות עם אחרים נדרש Syncthing מגרסה 2.2 ואילך."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing can’t be started."
+msgstr "לא ניתן להפעיל את Syncthing."
+
+#: services/folders/src/manager.rs
+msgid "The password of the encrypted copy can’t be read: {error}."
+msgstr "לא ניתן לקרוא את הסיסמה של העותק המוצפן: {error}."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t wanted there."
+msgstr "העותק המוצפן לא רצוי שם."
+
+#: services/folders/src/manager.rs
+msgid "There isn’t enough space for the encrypted copy there."
+msgstr "אין שם מספיק מקום לעותק המוצפן."
+
+#: services/folders/src/manager.rs
+msgid "The encrypted copy isn’t allowed there."
+msgstr "העותק המוצפן לא מותר שם."
+
+#: services/folders/src/manager.rs
+msgid "Syncthing isn’t running"
+msgstr "Syncthing אינו פועל"
+
+#: services/folders/src/manager.rs
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t there. Is its disk connected?"
+msgstr "התיקייה לא נמצאת שם. האם הדיסק שלה מחובר?"
+
+#: services/folders/src/manager.rs
+msgid "The space for this encrypted copy is used up."
+msgstr "המקום לעותק המוצפן הזה נוצל במלואו."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”"
+msgstr "בהמתנה למכשיר ״{device}״"
+
+#: services/folders/src/manager.rs
+msgid "“{device}” doesn’t share this folder any more. The files here stay."
+msgstr "המכשיר ״{device}״ כבר לא משתף את התיקייה הזו. הקבצים כאן יישארו."
+
+#: services/folders/src/manager.rs
+msgid "The device doesn’t share this folder any more. The files here stay."
+msgstr "המכשיר כבר לא משתף את התיקייה הזו. הקבצים כאן יישארו."
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device"
+msgstr "בהמתנה למכשיר"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "בהמתנה למכשיר ״{device}״, שאינו מקוון"
+
+#: services/folders/src/manager.rs
+msgid "Waiting for the device, which is offline"
+msgstr "בהמתנה למכשיר, שאינו מקוון"
+
+#: services/folders/src/places.rs
+msgid "This folder doesn’t exist."
+msgstr "התיקייה הזו לא קיימת."
+
+#: services/folders/src/places.rs
+msgid "This isn’t a folder."
+msgstr "זו אינה תיקייה."
+
+#: services/folders/src/places.rs
+msgid "Your home folder has private files of apps in it. Choose a folder in it."
+msgstr "תיקיית הבית שלכם מכילה קבצים פרטיים של יישומים. בחרו תיקייה בתוכה."
+
+#: services/folders/src/places.rs
+msgid "This folder has private files of apps in it."
+msgstr "התיקייה הזו מכילה קבצים פרטיים של יישומים."
+
+#: services/folders/src/places.rs
+msgid "This folder belongs to the system."
+msgstr "התיקייה הזו שייכת למערכת."
+
+#: services/folders/src/places.rs
+msgid "The path of this folder has characters in it that aren’t supported."
+msgstr "הנתיב של התיקייה הזו מכיל תווים שאינם נתמכים."
+
+#: services/folders/src/service.rs
+msgid "Files Restored"
+msgstr "הקבצים שוחזרו"
+
+#: services/folders/src/service.rs
+msgid "{count} file came back to “{folder}”."
+msgid_plural "{count} files came back to “{folder}”."
+msgstr[0] "קובץ אחד חזר אל ״{folder}״."
+msgstr[1] "שני קבצים חזרו אל ״{folder}״."
+msgstr[2] "{count} קבצים חזרו אל ״{folder}״."
+
+#: services/folders/src/service.rs
+msgid "The files couldn’t be restored"
+msgstr "לא ניתן היה לשחזר את הקבצים"
+
+#: services/folders/src/service.rs
+msgid "They are still in the folder “.stversions” in “{folder}”: {error}"
+msgstr "הם עדיין בתיקייה ״.stversions״ שבתוך ״{folder}״: {error}"
+
+#: services/folders/src/service.rs
+msgid "There is no such folder."
+msgstr "אין תיקייה כזו."
+
+#: services/folders/src/service.rs
+msgid "Encrypted copy for {name}"
+msgstr "עותק מוצפן עבור {name}"
+
+#: services/folders/src/service.rs
+msgid "Updating “{name}”"
+msgstr "עדכון ״{name}״"
+
+#: services/folders/src/service.rs
+msgid "This isn’t something that people may do."
+msgstr "הפעולה אינה מותרת לאנשים."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t on this computer."
+msgstr "התיקייה הזו לא נמצאת במחשב הזה."
+
+#: services/folders/src/service.rs
+msgid "This folder isn’t shared any more."
+msgstr "התיקייה הזו כבר לא משותפת."
+
+#: services/folders/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "המכשיר הזה כבר לא מקושר."
+
+#: services/folders/src/service.rs
+msgid "Your own devices can keep the folder itself."
+msgstr "המכשירים שלכם יכולים לשמור את התיקייה עצמה."
+
+#: services/folders/src/service.rs
+msgid "There is no encrypted copy on this device yet."
+msgstr "עדיין אין עותק מוצפן במכשיר הזה."
+
+#: services/folders/src/service.rs
+msgid "This isn’t possible with this folder."
+msgstr "הפעולה אינה אפשרית בתיקייה הזו."
+
+#: services/folders/src/service.rs
+msgid "This folder can only be opened from afar."
+msgstr "ניתן לפתוח את התיקייה הזו רק מרחוק."
+
+#: services/folders/src/service.rs
+msgid "This folder is on this device already."
+msgstr "התיקייה הזו כבר נמצאת במכשיר הזה."
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be made: {error}."
+msgstr "לא ניתן ליצור את התיקייה: {error}."
+
+#: services/folders/src/service.rs
+msgid "There is something in this folder already. Choose an empty one."
+msgstr "התיקייה הזו אינה ריקה. בחרו תיקייה ריקה."
+
+#: services/folders/src/service.rs
+msgid "{name} shared “{folder}” with you"
+msgstr "התיקייה ״{folder}״ שותפה איתכם מאת {name}"
+
+#: services/folders/src/service.rs
+msgid "You can open and change it."
+msgstr "תוכלו לפתוח ולשנות אותה."
+
+#: services/folders/src/service.rs
+msgid "You can open it and add files."
+msgstr "תוכלו לפתוח אותה ולהוסיף קבצים."
+
+#: services/folders/src/service.rs
+msgid "You can open it."
+msgstr "תוכלו לפתוח אותה."
+
+#: services/folders/src/service.rs
+msgid "Keep on This Device"
+msgstr "שמירה במכשיר הזה"
+
+#: services/folders/src/service.rs
+msgid "{name} shared {count} folder with you"
+msgid_plural "{name} shared {count} folders with you"
+msgstr[0] "תיקייה אחת שותפה איתכם מאת {name}"
+msgstr[1] "שתי תיקיות שותפו איתכם מאת {name}"
+msgstr[2] "{count} תיקיות שותפו איתכם מאת {name}"
+
+#: services/folders/src/service.rs
+msgid "{count} file was deleted from “{folder}”"
+msgid_plural "{count} files were deleted from “{folder}”"
+msgstr[0] "קובץ אחד נמחק מ-״{folder}״"
+msgstr[1] "שני קבצים נמחקו מ-״{folder}״"
+msgstr[2] "{count} קבצים נמחקו מ-״{folder}״"
+
+#: services/folders/src/service.rs
+msgid "Someone deleted them on another device. They can be restored for 30 days."
+msgstr "מישהו מחק אותם במכשיר אחר. ניתן לשחזר אותם במשך 30 יום."
+
+#: services/folders/src/service.rs
+msgid "Restore"
+msgstr "שחזור"
+
+#: services/folders/src/service.rs
+msgid "Shared Folders"
+msgstr "תיקיות משותפות"
+
+#: services/folders/src/service.rs
+msgid "The folder couldn’t be paused"
+msgstr "לא ניתן היה להשהות את התיקייה"
+
+#: services/folders/src/service.rs
+msgid "The folder can’t be kept here"
+msgstr "לא ניתן לשמור את התיקייה כאן"
+
+#. Keep the lines, and the command, which starts with FOLDER_PASSWORD and only has words in < > to translate.
+#: services/folders/src/store.rs
+msgid ""
+"Recovery sheet for “{folder}”\n"
+"\n"
+"An encrypted copy of this folder is on “{device}”. This sheet is the only way to read it if all of your devices are lost. Keep it where nobody else finds it, and not on the same device.\n"
+"\n"
+"Folder ID:  {id}\n"
+"Password:   {password}\n"
+"\n"
+"To get your files back, copy the encrypted folder to a computer with Syncthing, and run this in a terminal. It asks for nothing else. Write the password without spaces:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+msgstr ""
+"דף שחזור עבור ״{folder}״\n"
+"\n"
+"עותק מוצפן של התיקייה הזו נמצא במכשיר ״{device}״. הדף הזה הוא הדרך היחידה לקרוא אותו אם כל המכשירים שלכם יאבדו. שמרו אותו במקום שבו אף אחד אחר לא ימצא אותו, ולא באותו המכשיר.\n"
+"\n"
+"מזהה התיקייה:  {id}\n"
+"סיסמה:   {password}\n"
+"\n"
+"כדי לקבל את הקבצים שלכם בחזרה, העתיקו את התיקייה המוצפנת למחשב עם Syncthing, והפעילו את הפקודה הזו במסוף. היא לא תבקש דבר נוסף. כתבו את הסיסמה ללא רווחים:\n"
+"\n"
+"FOLDER_PASSWORD=<password> syncthing decrypt --folder-id={id} --to=<new folder> <encrypted folder>\n"
+
+#: services/folders/src/store.rs
+msgid "Keep an encrypted copy for {name}?"
+msgstr "לשמור עותק מוצפן עבור {name}?"
+
+#: services/folders/src/store.rs
+msgid "It needs {size} now, and gets at most {largest}. You can’t read it, and {name} can’t see anything of yours."
+msgstr "נדרשים לו כרגע {size}, ולכל היותר הוא יקבל {largest}. לא תוכלו לקרוא אותו, ומ-{name} יוסתר כל מה ששלכם."
+
+#: services/folders/src/sync/model.rs
+msgid "The folder isn’t the one that was there. Is its disk connected?"
+msgstr "התיקייה אינה זו שהייתה שם. האם הדיסק שלה מחובר?"
+
+#: services/folders/src/sync/model.rs
+msgid "There isn’t enough space on this disk."
+msgstr "אין מספיק מקום בדיסק הזה."
+
+#: services/folders/src/sync/model.rs
+msgid "You don’t have permission to change this folder."
+msgstr "אין לכם הרשאה לשנות את התיקייה הזו."
+
+#: services/folders/src/sync/model.rs
+msgid "Syncthing can’t go on: {error}"
+msgstr "Syncthing לא יכול להמשיך: {error}"
+
+#: services/folders/src/sync/model.rs
+msgid "Paused on mobile data"
+msgstr "מושהה בזמן שימוש בנתונים סלולריים"
+
+#: services/folders/src/sync/model.rs
+msgid "Starting…"
+msgstr "בהתחלה…"
+
+#: services/folders/src/sync/model.rs
+msgid "Looking for changes"
+msgstr "חיפוש שינויים"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} item couldn’t be updated"
+msgid_plural "{count} items couldn’t be updated"
+msgstr[0] "לא ניתן היה לעדכן פריט אחד"
+msgstr[1] "לא ניתן היה לעדכן שני פריטים"
+msgstr[2] "לא ניתן היה לעדכן {count} פריטים"
+
+#: services/folders/src/sync/model.rs
+msgid "Not on other devices yet"
+msgstr "עדיין לא במכשירים אחרים"
+
+#: services/folders/src/sync/model.rs
+msgid "“{name}”"
+msgstr "״{name}״"
+
+#: services/folders/src/sync/model.rs
+msgid "{names} is offline"
+msgid_plural "{names} are offline"
+msgstr[0] "{names} לא מקוון"
+msgstr[1] "{names} לא מקוונים"
+msgstr[2] "{names} לא מקוונים"
+
+#. {time} is such as “5 minutes ago”.
+#: services/folders/src/sync/model.rs
+msgid "Last updated {time}"
+msgstr "עודכן לאחרונה {time}"
+
+#: services/folders/src/sync/model.rs
+msgid "Downloading {count} item"
+msgid_plural "Downloading {count} items"
+msgstr[0] "הורדת פריט אחד"
+msgstr[1] "הורדת שני פריטים"
+msgstr[2] "הורדת {count} פריטים"
+
+#: services/folders/src/sync/model.rs
+msgid "{count} file has two versions"
+msgid_plural "{count} files have two versions"
+msgstr[0] "לקובץ אחד יש שתי גרסאות"
+msgstr[1] "לשני קבצים יש שתי גרסאות"
+msgstr[2] "ל-{count} קבצים יש שתי גרסאות"
+
+#: services/folders/src/sync/model.rs
+msgid "Up to date"
+msgstr "מעודכן"

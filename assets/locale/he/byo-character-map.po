@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "העתקת נקודת הקוד"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "העתקה עבור HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "העתקת השם"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "מועדף"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "הצגה בבלוק"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "נקודת קוד"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "בלוק"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "מערכת כתב"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "קטגוריה"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "גרסת אמוג׳י"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "רצף בריחה"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "מפת התווים"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "מידע"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "אמוג׳י"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "סמלים"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "מערכות כתב"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "בלוקים"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "תו אחד"
+msgstr[1] "שני תווים"
+msgstr[2] "{count} תווים"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "הסרה מהמועדפים"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "הוספה למועדפים"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "שם, קוד או תו"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "בחרו תו כדי לראות את הפרטים שלו"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "ידוע גם בשם"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "מילות מפתח"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "קשורים"

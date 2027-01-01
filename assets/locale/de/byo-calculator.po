@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Standard"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Wissenschaftlich"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Programmierer"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Ungültiger Ausdruck"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Division durch null nicht möglich"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Keine reelle Zahl"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Nicht definiert"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Zu groß"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Nur ganze Zahlen ab 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Winkel zu groß"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Berechnung kopieren"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Ausgewähltes Ergebnis verwenden"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Ausgewähltes Ergebnis kopieren"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Verlauf löschen"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Speicher"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Abrufen"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Subtrahieren"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Verlauf"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Zahlen"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Grad"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Bogenmaß"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Hexadezimal"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Dezimal"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Oktal"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Binär"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Mit Vorzeichen"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Rechner"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Modus"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Das kann hier nicht eingefügt werden"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Verwenden"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Deg"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

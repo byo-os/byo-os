@@ -25,17 +25,17 @@ msgstr "عرض"
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "إدراج"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "تنسيق"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "انتقال"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
@@ -45,12 +45,12 @@ msgstr "نافذة"
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "مساعدة"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "أدوات"
 
 msgid "OK"
 msgstr "موافق"
@@ -68,10 +68,10 @@ msgid "Save As…"
 msgstr "حفظ باسم…"
 
 msgid "Save…"
-msgstr ""
+msgstr "حفظ…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "عدم الحفظ"
 
 msgid "Don't Save"
 msgstr "عدم الحفظ"
@@ -80,43 +80,43 @@ msgid "Delete"
 msgstr "حذف"
 
 msgid "Delete…"
-msgstr ""
+msgstr "حذف…"
 
 msgid "Remove"
 msgstr "إزالة"
 
 msgid "Remove…"
-msgstr ""
+msgstr "إزالة…"
 
 msgid "Add"
 msgstr "إضافة"
 
 msgid "Add…"
-msgstr ""
+msgstr "إضافة…"
 
 msgid "Create"
-msgstr ""
+msgstr "إنشاء"
 
 msgid "Continue"
 msgstr "متابعة"
 
 msgid "Skip"
-msgstr ""
+msgstr "تخطي"
 
 msgid "Try Again"
 msgstr "إعادة المحاولة"
 
 msgid "Allow"
-msgstr "السماح"
+msgstr "سماح"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "عدم السماح"
 
 msgid "Don't Allow"
 msgstr "عدم السماح"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "السماح مرة واحدة"
 
 msgid "More Info"
 msgstr "مزيد من المعلومات"
@@ -134,13 +134,13 @@ msgid "Search"
 msgstr "بحث"
 
 msgid "Print"
-msgstr ""
+msgstr "طباعة"
 
 msgid "Print…"
 msgstr "طباعة…"
 
 msgid "Share"
-msgstr ""
+msgstr "مشاركة"
 
 msgid "Share…"
 msgstr "مشاركة…"
@@ -167,560 +167,560 @@ msgid "Quit"
 msgstr "إنهاء"
 
 msgid "Find"
-msgstr ""
+msgstr "بحث"
 
 msgid "Find…"
-msgstr ""
+msgstr "بحث…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "بحث عن التالي"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "بحث عن السابق"
 
 msgid "Replace"
-msgstr ""
+msgstr "استبدال"
 
 msgid "Replace…"
-msgstr ""
+msgstr "استبدال…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "استبدال الكل"
 
 #. The verb: a window or so
 msgid "Close"
 msgstr "إغلاق"
 
 msgid "Close Window"
-msgstr ""
+msgstr "إغلاق النافذة"
 
 #. The verb, such as on a button
 msgid "Open"
 msgstr "فتح"
 
 msgid "Open…"
-msgstr ""
+msgstr "فتح…"
 
 msgid "Open With"
-msgstr ""
+msgstr "فتح باستخدام"
 
 msgid "Open With…"
-msgstr ""
+msgstr "فتح باستخدام…"
 
 #. To the page before
 msgid "Back"
 msgstr "رجوع"
 
 msgid "Forward"
-msgstr ""
+msgstr "للأمام"
 
 msgid "Next"
-msgstr ""
+msgstr "التالي"
 
 msgid "Previous"
-msgstr ""
+msgstr "السابق"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "تحرير"
 
 msgid "Edit…"
-msgstr ""
+msgstr "تحرير…"
 
 msgid "Rename"
-msgstr ""
+msgstr "إعادة تسمية"
 
 msgid "Rename…"
-msgstr ""
+msgstr "إعادة تسمية…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "تكرار"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "جديد"
 
 msgid "New Window"
-msgstr ""
+msgstr "نافذة جديدة"
 
 msgid "New Tab"
-msgstr ""
+msgstr "علامة تبويب جديدة"
 
 msgid "New Folder"
-msgstr ""
+msgstr "مجلد جديد"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "إغلاق علامة التبويب"
 
 msgid "Choose…"
-msgstr ""
+msgstr "اختيار…"
 
 msgid "Change…"
-msgstr ""
+msgstr "تغيير…"
 
 msgid "Apply"
-msgstr ""
+msgstr "تطبيق"
 
 msgid "Reset"
-msgstr ""
+msgstr "إعادة تعيين"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "مسح"
 
 msgid "Refresh"
-msgstr ""
+msgstr "تحديث"
 
 msgid "Reload"
-msgstr ""
+msgstr "إعادة تحميل"
 
 msgid "Update"
-msgstr ""
+msgstr "تحديث"
 
 msgid "Install"
-msgstr ""
+msgstr "تثبيت"
 
 msgid "Install…"
-msgstr ""
+msgstr "تثبيت…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "إلغاء التثبيت"
 
 msgid "Download"
-msgstr ""
+msgstr "تنزيل"
 
 msgid "Export…"
-msgstr ""
+msgstr "تصدير…"
 
 msgid "Import…"
-msgstr ""
+msgstr "استيراد…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "إظهار"
 
 msgid "Hide"
-msgstr ""
+msgstr "إخفاء"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "إظهار في الملفات"
 
 msgid "Show Info"
-msgstr ""
+msgstr "إظهار المعلومات"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "نقل إلى سلة المهملات"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "تكبير"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "تصغير"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "الحجم الفعلي"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "ملاءمة الحجم"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "دخول ملء الشاشة"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "إنهاء ملء الشاشة"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "تخصيص شريط الأدوات…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "إخفاء الشريط الجانبي"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "إظهار الشريط الجانبي"
 
 msgid "Play"
-msgstr ""
+msgstr "تشغيل"
 
 msgid "Pause"
-msgstr ""
+msgstr "إيقاف مؤقت"
 
 msgid "Resume"
-msgstr ""
+msgstr "استئناف"
 
 msgid "Stop"
-msgstr ""
+msgstr "إيقاف"
 
 msgid "Mute"
-msgstr ""
+msgstr "كتم الصوت"
 
 msgid "Connect"
-msgstr ""
+msgstr "اتصال"
 
 msgid "Connect…"
-msgstr ""
+msgstr "اتصال…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "قطع الاتصال"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "جارٍ الاتصال…"
 
 msgid "Connected"
-msgstr ""
+msgstr "متصل"
 
 msgid "Not connected"
-msgstr ""
+msgstr "غير متصل"
 
 msgid "Loading…"
-msgstr ""
+msgstr "جارٍ التحميل…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "جارٍ الانتظار…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "جارٍ البحث…"
 
 msgid "Paused"
-msgstr ""
+msgstr "متوقف مؤقتًا"
 
 msgid "No Results"
-msgstr ""
+msgstr "لا توجد نتائج"
 
 msgid "No results"
-msgstr ""
+msgstr "لا توجد نتائج"
 
 msgid "Untitled"
-msgstr ""
+msgstr "بدون عنوان"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "بلا"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "الكل"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "أخرى"
 
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 msgid "Automatic"
-msgstr ""
+msgstr "تلقائي"
 
 msgid "Default"
-msgstr ""
+msgstr "افتراضي"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "مخصص"
 
 msgid "Custom…"
-msgstr ""
+msgstr "مخصص…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "مُشغَّل"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "متوقف"
 
 msgid "Yes"
-msgstr ""
+msgstr "نعم"
 
 msgid "No"
-msgstr ""
+msgstr "لا"
 
 msgid "Never"
-msgstr ""
+msgstr "أبدًا"
 
 msgid "Always"
-msgstr ""
+msgstr "دائمًا"
 
 msgid "Today"
-msgstr ""
+msgstr "اليوم"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "أمس"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "غدًا"
 
 msgid "Name"
-msgstr ""
+msgstr "الاسم"
 
 msgid "Title"
-msgstr ""
+msgstr "العنوان"
 
 msgid "Size"
-msgstr ""
+msgstr "الحجم"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "النوع"
 
 msgid "Type"
-msgstr ""
+msgstr "النوع"
 
 msgid "Status"
-msgstr ""
+msgstr "الحالة"
 
 msgid "Date"
-msgstr ""
+msgstr "التاريخ"
 
 msgid "Time"
-msgstr ""
+msgstr "الوقت"
 
 msgid "Description"
-msgstr ""
+msgstr "الوصف"
 
 msgid "Details"
-msgstr ""
+msgstr "التفاصيل"
 
 msgid "Version"
-msgstr ""
+msgstr "الإصدار"
 
 msgid "Password"
-msgstr ""
+msgstr "كلمة السر"
 
 msgid "Username"
-msgstr ""
+msgstr "اسم المستخدم"
 
 msgid "Email"
-msgstr ""
+msgstr "البريد الإلكتروني"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "العنوان"
 
 msgid "Folder"
-msgstr ""
+msgstr "مجلد"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "ملف"
 
 msgid "Files"
-msgstr ""
+msgstr "الملفات"
 
 msgid "Device"
-msgstr ""
+msgstr "الجهاز"
 
 msgid "Devices"
-msgstr ""
+msgstr "الأجهزة"
 
 msgid "Computer"
-msgstr ""
+msgstr "الكمبيوتر"
 
 msgid "Phone"
-msgstr ""
+msgstr "الهاتف"
 
 msgid "Color"
-msgstr ""
+msgstr "اللون"
 
 msgid "Font"
-msgstr ""
+msgstr "الخط"
 
 msgid "Language"
-msgstr ""
+msgstr "اللغة"
 
 msgid "Region"
-msgstr ""
+msgstr "المنطقة"
 
 msgid "General"
-msgstr ""
+msgstr "عام"
 
 msgid "Appearance"
-msgstr ""
+msgstr "المظهر"
 
 msgid "Advanced"
-msgstr ""
+msgstr "متقدم"
 
 msgid "Privacy"
-msgstr ""
+msgstr "الخصوصية"
 
 msgid "Notifications"
-msgstr ""
+msgstr "الإشعارات"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "لوحة المفاتيح"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "شاشة العرض"
 
 msgid "Sound"
-msgstr ""
+msgstr "الصوت"
 
 msgid "Network"
-msgstr ""
+msgstr "الشبكة"
 
 msgid "Battery"
-msgstr ""
+msgstr "البطارية"
 
 msgid "Storage"
-msgstr ""
+msgstr "التخزين"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "الذاكرة"
 
 msgid "Help"
 msgstr "مساعدة"
 
 msgid "Learn More"
-msgstr ""
+msgstr "معرفة المزيد"
 
 msgid "Get Started"
-msgstr ""
+msgstr "بدء الاستخدام"
 
 msgid "Sign In"
-msgstr ""
+msgstr "تسجيل الدخول"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "تسجيل الدخول…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "تسجيل الخروج"
 
 msgid "Turn On"
-msgstr ""
+msgstr "تشغيل"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "إيقاف"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "يسار"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "يمين"
 
 msgid "Center"
-msgstr ""
+msgstr "وسط"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "أعلى"
 
 msgid "Bottom"
-msgstr ""
+msgstr "أسفل"
 
 msgid "Small"
-msgstr ""
+msgstr "صغير"
 
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 msgid "Large"
-msgstr ""
+msgstr "كبير"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "فاتح"
 
 msgid "Dark"
-msgstr ""
+msgstr "داكن"
 
 msgid "Desktop"
-msgstr ""
+msgstr "سطح المكتب"
 
 msgid "Downloads"
-msgstr ""
+msgstr "التنزيلات"
 
 msgid "Documents"
-msgstr ""
+msgstr "المستندات"
 
 msgid "Pictures"
-msgstr ""
+msgstr "الصور"
 
 msgid "Music"
-msgstr ""
+msgstr "الموسيقى"
 
 msgid "Videos"
-msgstr ""
+msgstr "الفيديوهات"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "سلة المهملات"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "نظرة سريعة"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "إرسال"
 
 msgid "Send…"
-msgstr ""
+msgstr "إرسال…"
 
 msgid "Receive"
-msgstr ""
+msgstr "استلام"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "الأحدث"
 
 msgid "Favorites"
-msgstr ""
+msgstr "المفضلة"
 
 msgid "Sort By"
-msgstr ""
+msgstr "فرز حسب"
 
 msgid "View As"
-msgstr ""
+msgstr "عرض كـ"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "قائمة"
 
 msgid "Grid"
-msgstr ""
+msgstr "شبكة"
 
 msgid "Error"
-msgstr ""
+msgstr "خطأ"
 
 msgid "Warning"
-msgstr ""
+msgstr "تحذير"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "تم النسخ"
 
 msgid "Move Up"
-msgstr ""
+msgstr "نقل لأعلى"
 
 msgid "Move Down"
-msgstr ""
+msgstr "نقل لأسفل"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "تدوير لليسار"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "تدوير لليمين"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "علامة التبويب السابقة"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "علامة التبويب التالية"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "تثبيت في الأعلى"
 
 msgid "Unpin"
-msgstr ""
+msgstr "إلغاء التثبيت في الأعلى"
 
 msgid "Preview"
-msgstr ""
+msgstr "معاينة"
 
 msgid "Options"
-msgstr ""
+msgstr "خيارات"
 
 msgid "Not Now"
-msgstr ""
+msgstr "ليس الآن"

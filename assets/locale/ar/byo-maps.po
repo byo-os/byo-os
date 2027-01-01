@@ -1,0 +1,927 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "مسموح به"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "لم يُعيّن خادم لهذا في الإعدادات"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "جارٍ الحصول على الاتجاهات…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "لم يُرسل أي شيء"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}، وهو خادم تديره مؤسسة OpenStreetMap"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}، وهو خادم تديره FOSSGIS، وهي جمعية ألمانية لـ OpenStreetMap. يُسجّل الطلبات"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "هل تريد البحث عبر الإنترنت؟"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "هل تريد الحصول على الاتجاهات عبر الإنترنت؟"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "يُرسل \"{text}\" إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "يُرسل \"{text}\" والجزء التقريبي الذي تعرضه من الخريطة إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "يُرسل هذا الموقع الدقيق إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "يُرسل الموقعان الدقيقان للبداية والوجهة إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "لا تُرسل أي أماكن إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+msgstr[1] "يُرسل الموقع الدقيق لمكان واحد إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+msgstr[2] "يُرسل الموقعان الدقيقان للمكانين إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+msgstr[3] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+msgstr[4] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+msgstr[5] "تُرسل المواقع الدقيقة للأماكن كلها، وعددها {count}، إلى {server}. لا يُرسل أي شيء إلى أن توافق."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "إذا وافقت، تُرسل عمليات البحث اللاحقة أيضًا إلى هذا الخادم، وكذلك الموقع الدقيق عند استخدام \"ماذا يوجد هنا؟\". يتضمن كل طلب لغاتك، وجزء الخريطة بالدرجات الكاملة، واسم هذا التطبيق، وعنوان IP لجهازك. لا يُرسل أي شيء أثناء الكتابة."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "إذا وافقت، تُرسل أماكن الاتجاهات اللاحقة أيضًا إلى هذا الخادم. يتضمن كل طلب وسيلة تنقلك، واسم هذا التطبيق، وعنوان IP لجهازك. لا تُرسل أسماء الأماكن."
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "الحصول على الاتجاهات"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "إضافة إلى المفضلة"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "مسح الأماكن الأخيرة"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "نسخ الرابط"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "نسخ الإحداثيات"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "إظهار العالم كله"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "إمالة أكثر"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "إمالة أقل"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "إعادة تعيين التدوير والإمالة"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "نمط الخريطة"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "نقاط الاهتمام"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "خريطة داكنة"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "المباني"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "التسميات"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "عكس المسار"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "إضافة محطة توقف"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "بدء الملاحة"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "الخطوة التالية"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "الخطوة السابقة"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "الموقع الحالي"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Standard"
+msgstr "قياسي"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Quiet"
+msgstr "هادئ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "كلاسيكي"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "القليل"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "تلقائي"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "الخرائط"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "الشريط الجانبي"
+
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "مفضلة"
+
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "الاتجاهات"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "البحث عن مكان أو عنوان"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "تظهر هنا أماكنك المفضلة"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "تظهر هنا الأماكن التي بحثت عنها"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "إزالة من المفضلة"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgid "From"
+msgstr "من"
+
+#: apps/maps/src/draw.rs
+msgid "To"
+msgstr "إلى"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "محطة توقف"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "عبر {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "الاتجاهات من OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "الإبلاغ عن مشكلة في الخريطة"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "بدء"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "الآن"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "بعد {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "بعد {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "التالي: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "الخطوة {number} من {count, number}"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "إعادة حساب المسار من هنا"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "إنهاء الملاحة"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "البوصلة"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "ماذا يوجد هنا؟"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "الاتجاهات من هنا"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "إضافة محطة توقف هنا"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "الاتجاهات إلى هنا"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "موقعك غير متوفر. استخدم \"التالي\" و\"رجوع\" للتنقل بين الخطوات."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "موقعك تقريبي فقط"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "أنت خارج المسار"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "أرسل الخادم استجابة غير صالحة"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "تعذر حفظ أماكنك"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} قدم"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} م"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} ميل"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} كم"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} د"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} س"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} س {minutes} د"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "لا يمكن الوصول إلى خادم الخرائط"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "خادم الخرائط مشغول"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "رفض خادم الخرائط وصول هذا التطبيق"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "موقعك غير متوفر لهذا التطبيق على هذا النظام"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "تعذر تحديد موقعك"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "لا يُسمح لهذا التطبيق باستخدام موقعك"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "يتطلب تحديد موقعك GeoClue، وهو غير مثبت أو لا يعمل"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "الخريطة القياسية غير متوفرة، لذا تظهر الخريطة الكلاسيكية"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "ثم {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "جارٍ تحديد موقعك…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "تغيير حجم اللوحة"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "لا يمكن إرسال الطلب"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "كيلومترات"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "أميال"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "تحريك الخريطة"
+
+#: apps/maps/src/settings.rs
+msgid "Zoom"
+msgstr "التكبير"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "السؤال أولاً"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "خريطة"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "نمط الخريطة"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgstr "يمكن لـ OpenFreeMap رؤية الأماكن التي تعرضها. مع النمط الكلاسيكي، يمكن لمؤسسة OpenStreetMap ذلك"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "خريطة داكنة"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "نقاط الاهتمام"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "يُظهر الخيار \"القليل\" المحطات والمستشفيات والمعالم السياحية"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "تظهر عند التكبير"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "المسافات"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "عجلة التمرير"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "التمرير مع Ctrl يكبّر أو يصغّر دائمًا"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "حجم ذاكرة التخزين المؤقت"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "الأماكن التي عرضتها من قبل تُحمّل أسرع"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "البحث عبر الإنترنت"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "يرسل عمليات بحثك إلى خادم"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "الاتجاهات عبر الإنترنت"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "يرسل المواقع الدقيقة إلى خادم"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "مطار"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "مهبط طائرات"
+
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "محطة"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "محطة حافلات"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "عبّارة"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "مستشفى"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "متحف"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "قلعة"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "نصب تذكاري"
+
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "معلم سياحي"
+
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "نقطة مشاهدة"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "ملعب رياضي"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "مسرح"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "جبل"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "موقف حافلات"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "موقف ترام"
+
+#: apps/maps/src/style.rs
+msgid "Library"
+msgstr "مكتبة"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "مبنى حكومي"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "دار عبادة"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "مدرسة"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "شرطة"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "محطة إطفاء"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "صيدلية"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "طبيب"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "سينما"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "معرض فني"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "فندق"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "مطعم"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "مقهى"
+
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "حانة"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "بقالة"
+
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "متجر"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "مكتب بريد"
+
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "بنك"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "محطة وقود"
+
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "موقف سيارات"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "رياضة"
+
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "سباحة"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "ملعب أطفال"
+
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "بالسيارة"
+
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "بالدراجة"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "سيرًا"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} باتجاه {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "الوصول إلى محطة التوقف {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "الوصول إلى وجهتك"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "الوصول إلى وجهتك على اليسار"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "الوصول إلى وجهتك على اليمين"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "استقل العبّارة"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "استقل العبّارة \"{road}\""
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "غادر العبّارة"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "غادر العبّارة إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "ترجّل عن دراجتك وامشِ بها"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "ترجّل عن دراجتك وامشِ بها على {road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "استدر إلى الخلف"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "استدر إلى الخلف نحو {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "تابع السير مباشرةً"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "تابع السير مباشرةً على {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "انحرف يسارًا"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "انحرف يسارًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "انحرف يمينًا"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "انحرف يمينًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "انعطف بحدة إلى اليسار"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "انعطف بحدة إلى اليسار نحو {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "انعطف بحدة إلى اليمين"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "انعطف بحدة إلى اليمين نحو {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "انعطف يسارًا"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "انعطف يسارًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "انعطف يمينًا"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "انعطف يمينًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "انطلق على {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "عند الدوّار"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "عند الدوّار {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "عند الدوّار، اسلك المخرج {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "عند الدوّار، اسلك المخرج {exit} إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "عند الدوّار {name}، اسلك المخرج {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "عند الدوّار {name}، اسلك المخرج {exit} إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "اخرج من الدوّار"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "اخرج من الدوّار إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "عند الدوّار، انعطف يسارًا"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "عند الدوّار، انعطف يسارًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "عند الدوّار، انعطف يمينًا"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "عند الدوّار، انعطف يمينًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "عند الدوّار، استدر إلى الخلف"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "عند الدوّار، استدر إلى الخلف نحو {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "عند الدوّار، تابع السير مباشرةً"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "عند الدوّار، تابع السير مباشرةً إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Merge"
+msgstr "دمج"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "اندمج في {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "اسلك المنحدر"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "اسلك المنحدر إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "اسلك المخرج"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "اسلك المخرج إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "اسلك المخرج {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "اسلك المخرج {number} إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "الزم اليسار"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "الزم اليسار إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "الزم اليمين"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "الزم اليمين إلى {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "تابع السير"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "تابع السير على {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "في نهاية الطريق، انعطف يسارًا"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "في نهاية الطريق، انعطف يسارًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "في نهاية الطريق، انعطف يمينًا"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "في نهاية الطريق، انعطف يمينًا إلى {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "لم يُعثر على مسار"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "المسار أطول مما يقبله الخادم"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "عنوان الخادم غير مشفر"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "لا يمكن الوصول إلى الخادم"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "لم يعد الخادم موجودًا على هذا العنوان"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "رفض الخادم وصول هذا التطبيق"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "الخادم مشغول. أعد المحاولة لاحقًا."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "أبلغ الخادم عن خطأ ({status})"

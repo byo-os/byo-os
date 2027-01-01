@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "تعذر الوصول إلى الخادم."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "استغرق الخادم وقتًا طويلاً جدًا للرد."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "التغذية كبيرة جدًا."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "لن يكون الاتصال مشفرًا."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "أُلغي هذا."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "تعذرت قراءة إجابة الخادم."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "لم تعد هذه التغذية موجودة."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "الخادم مشغول. أعد المحاولة لاحقًا."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "لا يمنح الخادم إمكانية الوصول إلى هذا."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "لا يوجد شيء على هذا العنوان."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "واجه الخادم مشكلة."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "لا توجد تغذية على هذا العنوان."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "هذا ليس عنوان موقع ويب."

@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "Der Server hat sich geändert. Versuche es erneut."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "Der Server ist nicht erreichbar."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "Der Server hat eine ungültige Antwort gesendet."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "Der Server hat die Anfrage abgelehnt."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "Der Server ist ausgelastet. Versuche es später erneut."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "Der Server hat einen Fehler gemeldet."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "Es gibt keine Orte."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "Der Ort ist nicht vorhanden."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "Es gibt nichts zum Rückgängigmachen."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Die Koordinaten sind ungültig."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "Der Name fehlt."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "Der Suchtext fehlt."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "Wetterdaten von MET Norway"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "Überwiegend klar"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "Teilweise bewölkt"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "Bewölkt"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "Nebel"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "Regen"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "Regen und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "Regenschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "Regenschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "Leichter Regen"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "Leichter Regen und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "Leichte Regenschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "Leichte Regenschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "Starker Regen"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "Starker Regen und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "Starke Regenschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "Starke Regenschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "Schneeregen"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "Schneeregen und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "Schneeregenschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "Schneeregenschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "Leichter Schneeregen"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "Leichter Schneeregen und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "Leichte Schneeregenschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "Leichte Schneeregenschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "Starker Schneeregen"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "Starker Schneeregen und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "Starke Schneeregenschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "Starke Schneeregenschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "Schnee"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "Schnee und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "Schneeschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "Schneeschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "Leichter Schneefall"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "Leichter Schneefall und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "Leichte Schneeschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "Leichte Schneeschauer und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "Starker Schneefall"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "Starker Schneefall und Gewitter"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "Starke Schneeschauer"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "Starke Schneeschauer und Gewitter"

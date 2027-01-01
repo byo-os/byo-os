@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Zaloguj się"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Odblokuj"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Nazwa użytkownika"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Wybierz użytkownika"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Przełącz użytkownika"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Inny użytkownik…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Ukryj klawiaturę"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Pokaż klawiaturę"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Uśpij"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Uruchom ponownie"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Wyłącz"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Logowanie nie powiodło się"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Nie udało się rozpocząć sesji"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Nie można zablokować ekranu"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Na tym komputerze nie można sprawdzać haseł."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Zablokuj"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Nieprawidłowe hasło"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Na tym komputerze nie można sprawdzać haseł"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Na tym komputerze nie można sprawdzać haseł ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Za dużo prób. Spróbuj ponownie później."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Uwierzytelnianie nie powiodło się ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Przesuń w górę, aby odblokować"

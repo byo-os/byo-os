@@ -1,0 +1,540 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "هذا مجلد."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "هذا ليس ملفًا عاديًا."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "حجم الملف {size}. يمكن لمحرر النصوص فتح ملفات يصل حجمها إلى {largest}."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "يحتوي المستند على نص أطول من أن يُعرض بالأنماط."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "هذا ليس ملفًا نصيًا."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "لم يعد الملف موجودًا."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "ليس لديك إذن بالوصول إلى هذا الملف."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "القرص ممتلئ."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "القرص للقراءة فقط."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — للقراءة فقط"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — تم التحرير"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "تحويل إلى نص عادي"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "مسح القائمة"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "نص أساسي"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "عريض"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "مائل"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "تسطير"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "يتوسطه خط"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "قائمة نقطية"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "قائمة مرقمة"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "نمط النص"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "القوائم"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "إضافة رابط"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "غير موجود"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} من {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "لم يُعثر على شيء"
+msgstr[1] "نتيجة واحدة"
+msgstr[2] "نتيجتان"
+msgstr[3] "{count} نتائج"
+msgstr[4] "{count} نتيجة"
+msgstr[5] "{count} نتيجة"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "مطابقة حالة الأحرف"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "استبدال بـ"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "خط المستند"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "خط النص العادي"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "هذا الملف أكبر من أن يُحرر. تظهر الأسطر الأولى فقط، وعددها {count, number}."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "هذا الملف أكبر من أن يُحرر."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "السطر {line, number}، العمود {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "التحديد: {words, plural, zero {بدون كلمات} one {كلمة واحدة} two {كلمتان} few {# كلمات} many {# كلمة} other {# كلمة}}، {characters, plural, zero {بدون حروف} one {حرف واحد} two {حرفان} few {# أحرف} many {# حرفًا} other {# حرف}}"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "لا توجد أسطر"
+msgstr[1] "سطر واحد"
+msgstr[2] "سطران"
+msgstr[3] "{count} أسطر"
+msgstr[4] "{count} سطرًا"
+msgstr[5] "{count} سطر"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "لا توجد كلمات"
+msgstr[1] "كلمة واحدة"
+msgstr[2] "كلمتان"
+msgstr[3] "{count} كلمات"
+msgstr[4] "{count} كلمة"
+msgstr[5] "{count} كلمة"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "لا توجد حروف"
+msgstr[1] "حرف واحد"
+msgstr[2] "حرفان"
+msgstr[3] "{count} أحرف"
+msgstr[4] "{count} حرفًا"
+msgstr[5] "{count} حرف"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "لم يعد الملف موجودًا"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "الاحتفاظ بإصداري"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "تحميل الإصدار الجديد"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "حفظ على أي حال"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "حفظ بترميز UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "تحويل"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "استرجاع"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "تعيين الرابط"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "إزالة الرابط"
+
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "انتقال"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "هل تريد حفظ التغييرات في \"{name}\"؟"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "ستُفقد تغييراتك إذا لم تحفظها."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "غيّر تطبيق آخر \"{name}\""
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "إذا حمّلت الإصدار الجديد، فستُفقد تغييراتك."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "يمكنك تحميل الإصدار الجديد أو الاحتفاظ بإصدارك."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "تغيّر الملف منذ أن فتحته. هل تريد استبداله بإصدارك؟"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "يحتوي \"{name}\" على محتوى لا يمكن حفظه"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "لا يمكن لمحرر النصوص حفظ ما يلي: {things}. للاحتفاظ بالأصل، احفظ هذا كملف آخر."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "لا يمكن حفظ \"{c}\" في هذا الملف"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "يستخدم الملف الترميز {encoding}، الذي لا يتضمن هذا الحرف. يدعم UTF-8 جميع الحروف."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "هل تريد التحويل إلى نص عادي؟"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "ستُفقد الأنماط والروابط والقوائم وسجل التراجع."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "هل تريد استرجاع الإصدار المحفوظ من \"{name}\"؟"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "ستُفقد التغييرات التي أجريتها منذ آخر حفظ."
+
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "الرابط"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "أدخل عنوان ويب أو عنوان بريد إلكتروني."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "الانتقال إلى سطر"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "أدخل رقم سطر من 1 إلى {count, number}."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "نص"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "نص منسق"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "مستند نصي جديد"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "مستند نص منسق جديد"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "فتح الأحدث"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "استرجاع المحفوظ"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "بحث واستبدال…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "الانتقال إلى سطر…"
+
+#: apps/editor/src/lib.rs
+msgid "Code"
+msgstr "الرمز"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "إضافة رابط…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "عنوان 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "عنوان 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "عنوان 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "كتلة كود"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "الخط…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "تحويل إلى نص منسق"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "التفاف الأسطر"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "خط ثابت العرض"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "أكبر"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "أصغر"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "الحجم الافتراضي"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "فتح الملفات في علامات تبويب"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "محرر النصوص"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "بدون عنوان {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "جارٍ فتح \"{name}\""
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "نص مشترك"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "تعذر فتح \"{name}\""
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "جارٍ حفظ \"{name}\""
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "تعذر حفظ \"{name}\""
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "حفظ باسم"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "تعذر فتح الملف"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "نسخة من {name}"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "المجموعات المتداخلة بعمق"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "الرموز"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "حروف بترميز قديم"
+
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "الألوان"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "النص المرتفع والمنخفض"
+
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "الصور"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "الرؤوس والتذييلات"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "الحواشي السفلية"
+
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "التعليقات"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "النص المحذوف"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "فواصل الصفحات"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "الجداول"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "كل ما يتجاوز حد الحجم"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "مستويات القوائم"
+
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "المحاذاة"
+
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "المسافات البادئة"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "الخطوط والأحجام"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "نص عادي"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "التفاف الأسطر"
+
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "النوافذ"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "فتح الملفات في علامات تبويب"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "بدلاً من نوافذ منفصلة"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "حروف غير مقروءة"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "نهايات أسطر مختلطة"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "حروف تحكم"

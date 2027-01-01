@@ -1,0 +1,617 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "סיום…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "סיום מיידי…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "יישומים"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "תהליכים"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "ביצועים"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "אנרגיה"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "משימות"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "כרשימה"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "כעץ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "תרשים לכל ליבה"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "ניקוי המשימות האחרונות"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "מעבד"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "משתמש"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "חשמל"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "ממוצע"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "התעוררויות/שנ׳"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "השפעה על צריכת החשמל"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "מנהל המשימות"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "עמודים"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "תצוגה"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "לא מגיב"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "פריט אחד נבחר"
+msgstr[1] "שני פריטים נבחרו"
+msgstr[2] "{count} נבחרו"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "תהליך אחד"
+msgstr[1] "שני תהליכים"
+msgstr[2] "{count} תהליכים"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "מעבד {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "זיכרון {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "לסיים מיד את ״{name}״?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "לסיים את ״{name}״?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "לסיים מיד תהליך אחד?"
+msgstr[1] "לסיים מיד שני תהליכים?"
+msgstr[2] "לסיים מיד {count} תהליכים?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "לסיים תהליך אחד?"
+msgstr[1] "לסיים שני תהליכים?"
+msgstr[2] "לסיים {count} תהליכים?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "ייתכן שתתבקשו לשמור קודם את השינויים שלכם."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "שינויים שלא נשמרו יאבדו."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "זהו חלק מ-BYO/OS. רוב החלקים מופעלים מחדש אוטומטית, אבל סיום של חלק מהם, כמו המרכיב הגרפי (compositor), סוגר את כל היישומים. שינויים שלא נשמרו יאבדו."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "סיום מיידי"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "מזהה התהליך"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "תהליך האב"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "תחילת הפעולה"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "פועל כבר"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "נקרא מהדיסק"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "נכתב בדיסק"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "קובץ הפעלה"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "פקודה"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "תיקיית עבודה"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "שקעים"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "ליבות"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "מעבדים לוגיים"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "מטמון L{level}"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "ליבות ביצועים"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "ליבות חיסכון"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "ליבות {name}"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "מטמון L1 לכל ליבה"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "מטמון L2"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "מטמון L3"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "במטמון"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "מוקצה"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "דיסק וירטואלי"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "דיסק קשיח"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "לא ניתן היה לסיים את ״{name}״"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "אין לכם הרשאה לסיים את התהליך הזה."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "לא ניתן היה למצוא את התהליך שלו."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "דיסק"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "מעבד גרפי"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "ניצול"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "מהירות"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "תהליכונים"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "זמן פעולה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "ניצול (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "ניצול לכל ליבה (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "בשימוש"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "שטח החלפה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "קריאה (קו רציף), כתיבה (קו מקווקו)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "זמן פעילות (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "זמן פעילות"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "נקרא"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "נכתב"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "קיבולת"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "נקרא מאז ההפעלה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "נכתב מאז ההפעלה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "התקבל (קו רציף), נשלח (קו מקווקו)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "ממשק"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "כתובות"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "כתובת MAC"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "סך הכול התקבל"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "סך הכול נשלח"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "התקבלו"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "נשלחה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "טעינה (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "טעינה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "הספק הטעינה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "כללי"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "כל ליבה"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "מונע שינה"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "הספק המערכת"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "הספק המעבד"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "זיכרון (משותף עם המעבד)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "טמפרטורה"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "נמדד על ידי macOS, רק עבור התהליכים שלכם."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "הערכה לפי השימוש במעבד ובגרפיקה ולפי ההתעוררויות. 100 שווה לליבה אחת בעומס מלא."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "ההספק הכולל לא זמין. רק מנהלי מערכת יכולים לקרוא אותו במחשב הזה."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "ההספק הכולל לא זמין. המחשב הזה לא מדווח עליו כרגע."
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "דגם"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "מתח"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "תקינות"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "מספר מחזורים"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "פועל על סוללה"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "מחובר לחשמל, לא בטעינה"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "בטעינה"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "מלאה"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, {time} עד לטעינה מלאה"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, נותרו {time}"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "זמין"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "פנוי"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "כל שנייה"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "כל 2 שניות"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "כל 5 שניות"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "כל 10 שניות"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "פתיחה באמצעות"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "עדכון התהליכים"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "אישור לפני סיום יישומים ותהליכים"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "רקע"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/שנ׳"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} מתוך {total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "ממתין"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "נכשל"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "בוטל"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "הסתיימה"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "אין משימות"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "הורדות, העתקות ומשימות ארוכות אחרות מופיעות כאן כל עוד הן פועלות."
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state} ב-{time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size} לשנ׳"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} שנ׳"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} דק׳"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} שע׳ ו-{minutes} דק׳"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} י׳ {hours} שע׳"

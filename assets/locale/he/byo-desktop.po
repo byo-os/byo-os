@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "אודות התמונה"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "התמונה הבאה"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "השארת התמונה הזו"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "לא להציג שוב"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "חלון קבצים חדש"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "דחיסה"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "העתקה כנתיב"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "העברת הפריט לכאן"
+
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "ערימות"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "הגדלת הצלמיות"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "הקטנת הצלמיות"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "גודל צלמיות רגיל"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "הצגת קבצים מוסתרים"
+
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "ידני"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "תאריך שינוי"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "תאריך פתיחה אחרונה"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "תאריך הוספה"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "תאריך יצירה"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "תגיות"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "יישום"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "שינוי תמונת הרקע…"
+
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "תיקיית הבית"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "הצגת דף האינטרנט"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "הצגת הרישיון"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "לא ניתן לפתוח קבצים כי byo-apps אינו פועל"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "תמונות מהאינטרנט לא זמינות"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "התמונה נשמרה בתיקיית התמונות שלכם"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "לא מותקן יישום שיכול לפתוח את הקובץ הזה"

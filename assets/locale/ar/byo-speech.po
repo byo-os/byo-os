@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "صوت النظام"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "لم يعد محرك النطق مثبتًا."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "لم يُرجع محرك النطق أي صوت."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "توقف محرك النطق بشكل غير متوقع."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "لم يُعثر على جهاز لإخراج الصوت."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "تنسيق الصوت {other} غير مدعوم."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "الكلام"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "لا يوجد صوت للغة {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "لا يمكن قراءة النص بصوت عالٍ"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "جارٍ النطق"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "أبطأ"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "أسرع"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "إيقاف النطق"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "تثبيت صوت…"

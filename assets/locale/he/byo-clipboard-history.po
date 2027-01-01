@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "מחיקת הפריטים הלא נעוצים"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "ניקוי ההיסטוריה…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "העתקה כטקסט רגיל"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "לוח העריכה"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "כל הפריטים"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "היסטוריית לוח העריכה כבויה. ניתן להפעיל אותה בהגדרות."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "מושהית. פריטים חדשים לא נוספים."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "היסטוריית לוח העריכה לא זמינה"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard אינו פועל."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "אין בחירה"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "פריטים שתעתיקו יופיעו כאן. לחצו על {keys} בכל יישום כדי להדביק אותם."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "אין פריטים"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "לנקות את היסטוריית לוח העריכה?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "כל הפריטים יימחקו, כולל הנעוצים. לא ניתן לבטל את הפעולה הזו."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "ניקוי ההיסטוריה"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "שמירת היסטוריית לוח העריכה"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "כיבוי האפשרות מוחק את ההיסטוריה, כולל פריטים נעוצים"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "הדבקה מיידית של הפריט שנבחר"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "כשהאפשרות כבויה, הפריט שתבחרו רק מועתק"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "קיצור מקשים"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "לדוגמה: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "מגבלות"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "מספר מרבי"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "פריטים נעוצים לא נספרים"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "משך השמירה"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "יום אחד"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 ימים"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 יום"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "שנה"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "לתמיד"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "גודל כולל מרבי"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "גודל מרבי של פריט"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "הכללת תמונות"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "שמירת ההיסטוריה בדיסק"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "הקבצים אינם מוצפנים. כשהאפשרות כבויה, ההיסטוריה נמחקת כשאתם מתנתקים."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "יישומים שלא נכללים"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "מזהי יישומים, מופרדים ברווחים. מנהלי סיסמאות אף פעם לא נכללים."

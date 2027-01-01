@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "כל היום"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "אירוע"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "אין אירועים"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "פתיחת לוח השנה"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} דק׳"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} שע׳"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} שע׳ ו-{minutes} דק׳"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} עד לטעינה מלאה"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "בטעינה"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "הטעינה הושלמה"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "מחובר לחשמל, לא בטעינה"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "נותרו {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "פועל על סוללה"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "בהתחברות אל {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "נא לא להפריע"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "צריכת חשמל נמוכה"
+
+#: apps/panel/src/controls.rs
+msgid "Balanced"
+msgstr "מאוזן"
+
+#: apps/panel/src/controls.rs
+msgid "Performance"
+msgstr "ביצועים"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "מצלמה נמצאת בשימוש"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "״{name}״ בשימוש"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "אין עדכונים"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "לא מתנגן"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "יישום"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "תפריט"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "התפריטים של {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "מצב כהה"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "שקט"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "סיבוב"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "לרוחב"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "צילום מסך"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "הקלטה"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "שינה"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "הפעלה מחדש…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "כיבוי…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "התנתקות…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "אודות המחשב"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "סיום מיידי…"
+
+#: apps/panel/src/system.rs
+msgid "Lock Screen"
+msgstr "נעילת המסך"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "להפעיל מחדש את המחשב?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "כל היישומים ייסגרו. שינויים שלא נשמרו יאבדו."
+
+#: apps/panel/src/system.rs
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "לכבות את המחשב?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "כיבוי"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "להתנתק?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "התנתקות"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "סיום מיידי"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "אם יישום אינו מגיב, בחרו אותו ואז בחרו ״סיום מיידי״."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (לא מגיב)"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} מתוך {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} מתוך {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "מושהה"
+
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "בהמתנה"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size} לשנ׳"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "אין משימות"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "פתיחת מנהל המשימות"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "מתנגן כעת"
+
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "משימות"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "מרחבי עבודה"
+
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "חלונות"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "הגדרות מהירות"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "מזג האוויר"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "לוח העריכה"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "שיטת קלט"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "פתיחת מזג האוויר"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "מינימום {low}, מקסימום {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "עודכן: {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "הצגת כל החלונות"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "הצגת החלונות של היישום הזה"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "הצגת שולחן העבודה"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "מרחב עבודה חדש"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "מסך מלא"

@@ -1,0 +1,1046 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can't be checked on this computer"
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה"
+
+#: services/devices/src/main.rs
+msgid "there can't be any connections: {error}"
+msgstr "לא ניתן ליצור חיבורים: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "הפעילו זאת באמצעות sudo בתור האדם שהחשבון שייך לו"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "השירות למכשירים מחוברים לא מגיב: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "השירות למכשירים מחוברים הסתיים"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "אין מכשיר עם המזהה או השם הזה שממתין לכך, או שיש כמה כאלה. השתמשו במזהה שלו."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "הפעולה אינה מותרת. השתמשו במסוף במחשב הזה עצמו, לא דרך הרשת, ובדקו את הסיסמה."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "משהו השתבש."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "לא צוין מכשיר"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "הפעולה נכשלה במכשיר אחד"
+msgstr[1] "הפעולה נכשלה בשני מכשירים"
+msgstr[2] "הפעולה נכשלה ב-{count} מכשירים"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "הוא לא מאפשר לכם לעשות זאת, או שאין מכשיר עם המזהה או השם הזה, או שיש כמה כאלה."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "אין משימה כזו, או שנדרש לה מזהה של יישום."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "הוא לא מחובר."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "בחרו קודם בהגדרות משפט סיסמה לגישה מרחוק."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "הוא עסוק במשהו אחר."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "אף אחד לא הזין את משפט הסיסמה."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "החיבור אבד."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "דווח שהוא אבד."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "הפעולה אורכת יותר מדי זמן."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "הפעולה לא הצליחה."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices אינו פועל עבור האדם הזה."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "ניתן להקליד את הסיסמה רק במסוף."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "מכשיר אחר שלכם עשה זאת. ניתן להוסיף את המכשיר הזה שוב."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "המכשיר הזה נותק מהחשבון"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "היא הייתה שייכת למפתח השחזור הישן. בחרו סיסמה חדשה."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "השחזור באמצעות סיסמה כבוי"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "מישהו עם אחד המכשירים של החשבון דחה זאת."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "לא תוכלו לחזור לחשבון"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "המכשירים האחרים שלכם צריכים להצטרף מחדש אחד אחד. מישהו צריך להסכים לכך בכל אחד מהם."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "חזרתם לחשבון שלכם"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "״{name}״ צריך עזרה כדי לחזור לחשבון"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "התקשרו אליו. אם זה באמת האדם הזה, הזינו את הספרות שיאמר לכם."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "״{name}״ לא צריך עזרה"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "מישהו באחד מהמכשירים של האדם הזה דחה זאת, ולכן דבר לא נמסר למכשיר החדש."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "המכשיר ״{device}״ מנסה לחזור לחשבון שלכם"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "אם זה לא אתם, דחו זאת."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "התנתקו בו, והוסיפו אותו שוב כמו מכשיר חדש."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "המכשיר הזה לא יכול להצטרף מחדש לחשבון שלכם"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "המכשיר הזה הצטרף מחדש לחשבון שלכם"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "הוא לא מקבל דבר מהמכשיר הזה. בחרו סיסמה חדשה לחשבון שלכם, אם הייתה לו סיסמה, ובדקו את המכשירים שלכם."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "המכשיר האחר נדחה"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "אם תאבדו את כל המכשירים שלכם ותשחזרו את החשבון, המכשיר החדש יוכל לקרוא מיד את הגיבויים שלכם כאן."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "אם תאבדו את כל המכשירים שלכם ותשחזרו את החשבון, המכשיר החדש יוכל לקרוא את הגיבויים שלכם כאן אחרי יום."
+msgstr[1] "אם תאבדו את כל המכשירים שלכם ותשחזרו את החשבון, המכשיר החדש יוכל לקרוא את הגיבויים שלכם כאן אחרי יומיים."
+msgstr[2] "אם תאבדו את כל המכשירים שלכם ותשחזרו את החשבון, המכשיר החדש יוכל לקרוא את הגיבויים שלכם כאן אחרי {count} ימים."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "מישהו צריך לאשר כאן חשבון ששוחזר לפני שיוכל לקרוא את הגיבויים שלכם."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "שינוי במה שאפשרי לאחר שחזור החשבון, מאת ״{name}״"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "הוא שחזר את החשבון שלכם."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "הוא שחזר את החשבון שלכם. הוא יוכל לקרוא את הגיבויים שלכם כאן בעוד יום, אם אף מכשיר שלכם לא ידחה זאת."
+msgstr[1] "הוא שחזר את החשבון שלכם. הוא יוכל לקרוא את הגיבויים שלכם כאן בעוד יומיים, אם אף מכשיר שלכם לא ידחה זאת."
+msgstr[2] "הוא שחזר את החשבון שלכם. הוא יוכל לקרוא את הגיבויים שלכם כאן בעוד {count} ימים, אם אף מכשיר שלכם לא ידחה זאת."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "״{name}״ רוצה לקרוא את הגיבויים שלכם"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "החשבון ששוחזר לא יכול לקרוא את הגיבויים שלכם"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "מישהו דחה זאת ב-״{name}״."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "המכשיר הזה לא הוגדר עבור ילד"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "המשפחה לא השיבה. נסו שוב."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "אתם כבר לא בתפקיד ילד במשפחה שלכם"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "החשבון שייך עכשיו רק לכם."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "מישהו"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "״{by}״ רוצה לשנות את התפקיד שלכם ב-״{name}״"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "הזמנה מאת ״{by}״ אל ״{name}״"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "אשרו או דחו אותה."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "אתם כבר לא ב-״{name}״"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "ילד"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "״{child}״ רוצה להתחבר עם ״{about}״"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "״{child}״ רוצה להצטרף אל ״{about}״"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "״{child}״ רוצה לעזוב את ״{name}״"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "בקשה מאת ״{child}״"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "אפשרו או דחו אותה."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "מבוגר אישר את מה שביקשתם: ״{what}״"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "מבוגר לא אישר את מה שביקשתם: ״{what}״"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "נסו שוב עכשיו."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "לשנות את המגבלות של ״{child}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "הן חלות בכל המשפחות שבהן שניכם נמצאים."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "שינוי"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "להצטרף אל ״{group}״ בתפקיד ילד?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "המבוגרים בה יחליטו אז עם מי תוכלו להתחבר, ולאילו קבוצות תוכלו להצטרף או אילו תוכלו לעזוב. הם גם יוכלו לעזור לכם לחזור לחשבון שלכם."
+
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "הצטרפות"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "להסיר את ״{person}״ מ-״{group}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "האדם הזה יאבד את מה שהקבוצה יכולה להשתמש בו במכשירים של חבריה."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "להפוך את ״{person}״ למארגן ב-״{group}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "מארגנים יכולים להזמין ולהסיר את כולם, ולשנות את התפקידים שלהם."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "להפוך את ״{person}״ למנהל מערכת ב-״{group}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "מנהלי מערכת יכולים לקבל גישה לניהול המכשירים של חברים שמאפשרים זאת."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "להפוך את ״{person}״ למבוגר ב-״{group}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "מבוגרים מחליטים מה ילדים יכולים לעשות."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "להפוך את ״{person}״ לילד ב-״{group}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "מבוגרים מחליטים עם מי ילדים יכולים להתחבר. נדרשת קודם הסכמה של האדם הזה."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "להפוך את ״{person}״ לחבר ב-״{group}״?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "חברים לא יכולים לשנות את הקבוצה."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "מכשיר ללא שם"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "״{name}״ לא יכול לעזור עכשיו"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "תוכלו לבקש ממישהו אחר."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "״{name}״ רוצה להתחבר איתכם"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "אשרו או דחו את הבקשה."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "אתם מחוברים עכשיו עם ״{name}״"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "קיבל גישת מנהל מערכת"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "לא קיבל גישת מנהל מערכת"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "צפה במצב"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "צפה ביומני הרישום"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "התקין עדכונים"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "התקין את ״{about}״"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "נעל את המסך"
+
+#: services/devices/src/service/manage.rs
+msgid "Restarted"
+msgstr "הפעלות מחדש"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "הפעיל את ״{text}״"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "לחץ על ״{text}״"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "המכשירים האחרים שלכם"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "מנהלי המערכת של ״{team}״"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {להפסיק את הניהול של המכשיר הזה על ידי המכשירים האחרים שלכם?} team {להפסיק את הניהול של המכשיר הזה על ידי מנהלי המערכת של ״{name}״?} other {להפסיק את הניהול של המכשיר הזה על ידי ״{name}״?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "להפסיק את הניהול של המכשיר הזה על ידי מישהו שאתם כבר לא מכירים?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "לא תהיה עוד אפשרות לבצע כאן דבר שדורש מנהל מערכת."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "גם כשאף אחד לא נמצא כאן, ניתן יהיה לשלוט במכשיר, להתקין יישומים, לקרוא את יומני הרישום שלו ולהפעיל אותו מחדש. סקריפטים יכולים לצפות במצב שלו ולהתקין עדכונים בכל עת."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "גם כשאף אחד לא נמצא כאן, ניתן יהיה לשלוט במכשיר, להתקין יישומים ועדכונים, לקרוא את יומני הרישום שלו ולהפעיל אותו מחדש."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {לאפשר למכשירים האחרים שלכם לנהל את המכשיר הזה?} team {לאפשר למנהלי המערכת של ״{name}״ לנהל את המכשיר הזה?} other {לאפשר ל-״{name}״ לנהל את המכשיר הזה?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "המכשיר הזה מנוהל כעת"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "על ידי ״{name}״. ניתן לסיים זאת בהגדרות > עזרה וניהול."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "עבור מי שמנהל את המכשיר הזה"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "לנהל את ״{device}״?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "לנהל מכשיר אחד?"
+msgstr[1] "לנהל שני מכשירים?"
+msgstr[2] "לנהל {count} מכשירים?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "משפט הסיסמה שגוי, או שהוזן באופן שגוי יותר מדי פעמים."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "יומן הרישום של ״{name}״ השתנה"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "הוא מפרט מי ניהל את המכשיר ההוא. ייתכן שמישהו שם הסיר משהו."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "יומן הרישום של מי שניהל את המכשיר הזה השתנה"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "ייתכן שמישהו הסיר משהו. נפתח יומן רישום חדש, והישן נשמר."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "לאפשר ל-״{name}״ להשתמש בלוח העריכה שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "לאפשר ל-״{name}״ לשלוח לכם משהו?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "לאפשר ל-״{name}״ להמשיך את מה שאתם עושים?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "לאפשר ל-״{name}״ לראות את העדכונים שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "לאפשר ל-״{name}״ להשתמש באותן ההגדרות?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "לאפשר ל-״{name}״ להדפיס כאן?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "לאפשר ל-״{name}״ להשתמש בתיקיות המשותפות שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "לאפשר ל-״{name}״ לסנכרן תיקייה עם המכשיר הזה?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "לאפשר ל-״{name}״ לשלוט במה שמתנגן?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "לאפשר ל-״{name}״ לנגן כאן משהו?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "לאפשר ל-״{name}״ לראות את המסך שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "לאפשר ל-״{name}״ לשלוט במכשיר הזה?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "לאפשר ל-״{name}״ להשתמש יחד איתכם ביישום?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "לאפשר ל-״{name}״ להשתמש בקבצים, ביישומים ובמסוף שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "לאפשר ל-״{name}״ להשתמש בסוכנים שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "לאפשר ל-״{name}״ לחפש בקבצים שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "לאפשר ל-״{name}״ לאחסן כאן גיבויים?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "לאפשר ל-״{name}״ לשלוח לכם הודעות?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "לאפשר ל-״{name}״ לראות מתי אתם מחוברים?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "לאפשר ל-״{name}״ להשתמש במכשיר הזה?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "שיתוף המסך נעצר לצורך השאלה הזו."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "זה אחד מהמכשירים שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "מהמכשיר ״{device}״."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "ייתכן שהרשת הזו גובה תשלום על נתונים."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "הקוד שלכם הוזן שם. אפשרו זאת רק אם אתם מכירים את האדם הזה."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "אפשרו זאת רק אם שני המכשירים מציגים את אותו המספר."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "הזינו את משפט הסיסמה שלכם לגישה מרחוק. הוא לא נשלח למכשיר האחר. אפשר גם לאשר זאת במכשיר ההוא."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "להשתמש ב-״{name}״ מכאן?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "משפט סיסמה"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "לשאול במכשיר האחר"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "תתבקשו להזין אותו כשאחד המכשירים שלכם רוצה לשלוט במכשיר אחר מרחוק. אל תשתמשו בסיסמה של החשבון שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "בחירת משפט סיסמה לגישה מרחוק"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "הזינו שוב את משפט הסיסמה"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "הגדרת משפט הסיסמה"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "להגדיר את ״{device}״ עבור ״{name}״?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "הגדרה"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "להגדיר את המכשיר הזה עבור ילד של ״{name}״?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "להתחבר עם ״{name}״?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "להוסיף את ״{device}״ למכשירים שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "הוספת מכשיר"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "שני המכשירים צריכים להציג את אותו המספר."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "הוא צריך להציג את אותו המספר. אם אינכם מוסיפים מכשיר, ייתכן שמישהו אחר יודע את הסיסמה שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "המספרים תואמים"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "המספרים לא תואמים"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "הזינו את משפט הסיסמה שלכם לגישה מרחוק. מה שתעשו יירשם ביומן הרישום שם."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "תוכלו לראות את המסך של המכשיר עד שאחד מכם יסיים זאת. אם תצטרכו גם לשלוט בו, האדם שם יישאל קודם."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "לעזור ל-״{name}״?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "לאפשר ל-״{name}״ לבצע שינויים של מנהל מערכת?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "לאחר מכן ניתן יהיה ללחוץ משם על כל מה שמיועד בדרך כלל רק לאנשים שנמצאים ליד המכשיר הזה, מלבד הקביעה מי יכול להיכנס אליו."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} הזינו את הסיסמה של המחשב הזה כדי להמשיך."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "רק הפעם"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "להפעלה הזו"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "לאפשר ל-״{name}״ לנהל את המכשיר הזה?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "גם כשאף אחד לא נמצא כאן, מנהלי המערכת של הקבוצה יוכלו להתקין יישומים ועדכונים, לקרוא את יומני הרישום ולהפעיל מחדש את המכשיר הזה."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "גם כשאף אחד לא נמצא כאן, ניתן יהיה לשלוט במכשיר, להתקין יישומים ועדכונים, לקרוא את יומני הרישום שלו ולהפעיל אותו מחדש. האפשרות מומלצת למכשיר של ילד."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "האם ״{device}״ שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "לאחר מכן הוא יוכל להשתמש כאן בכל מה שמותר למכשירים שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "אישור"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "ליצור ערכת שחזור?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "כל מי שהיא ברשותו יכול להיכנס לחשבון שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "להצטרף מחדש לחשבון שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "המכשיר הזה והמכשיר שבו שוחזר החשבון יוכלו שוב להשתמש זה בזה."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "הצטרפות מחדש"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "החשבון של {name} שוחזר ב-״{device}״"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "עד שהמכשיר הזה יצטרף מחדש, הוא לא ייתן דבר למכשיר האחר. אם לא עשיתם זאת, ייתכן שמישהו אחר נכנס לחשבון שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "הצטרפות מחדש…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "זה לא הייתי אני"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "לאפשר ל-״{name}״ להצטרף מחדש לחשבון שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "הוא היה בחשבון לפני ששחזרתם אותו. אל תאפשרו זאת אם המכשיר הזה אבד לכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "החשבון שלכם שוחזר ב-״{name}״. המכשיר הזה יכול לקרוא עכשיו את הגיבויים שלכם, אבל לא לשנות אותם. אם זה לא הייתם אתם, אל תאפשרו זאת."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "החשבון שלכם שוחזר ב-״{name}״. המכשיר הזה יוכל לקרוא את הגיבויים שלכם בעוד יום, אבל לא לשנות אותם. אם זה לא הייתם אתם, אל תאפשרו זאת."
+msgstr[1] "החשבון שלכם שוחזר ב-״{name}״. המכשיר הזה יוכל לקרוא את הגיבויים שלכם בעוד יומיים, אבל לא לשנות אותם. אם זה לא הייתם אתם, אל תאפשרו זאת."
+msgstr[2] "החשבון שלכם שוחזר ב-״{name}״. המכשיר הזה יוכל לקרוא את הגיבויים שלכם בעוד {count} ימים, אבל לא לשנות אותם. אם זה לא הייתם אתם, אל תאפשרו זאת."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "״{name}״ רוצה לקרוא את הגיבויים שלכם ב-״{there}״"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "לנעול את ״{device}״ כמכשיר שאבד?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "הוא יינעל ברגע שיהיה מחובר, והמכשירים האחרים שלכם לא ייתנו לו דבר עד שתציינו שמצאתם אותו."
+
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "נעילה"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "מצאתם את ״{device}״?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "הוא יוכל שוב להשתמש במכשירים האחרים שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "סימון כנמצא"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "למחוק את החשבון שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "כל המכשירים שלכם ינותקו מהחשבון, ומה שסונכרן אליהם מהמכשירים האחרים שלכם יימחק שם. לא ניתן לבטל זאת."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "מחיקת החשבון"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "להסיר את ״{device}״ מהחשבון שלכם?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "הוא לא יקבל עוד דבר מהמכשירים האחרים שלכם, ומה שסונכרן שם יימחק."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "לאפשר ל-״{name}״ לעזור לכם לחזור לחשבון?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "יחד עם השרת שלכם או עם אדם נוסף שאתם סומכים עליו, הדבר מאפשר להיכנס לחשבון שלכם."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "להגדיר סיסמה לחזרה לחשבון?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "כל מי שיודע אותה ויכול לקרוא את הדוא״ל שלכם יכול להיכנס לחשבון שלכם, אם אף מכשיר שלכם לא ידחה זאת."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "הגדרת הסיסמה"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "לאפשר קריאת גיבויים לאחר שחזור החשבון?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "אם תאבדו את כל המכשירים שלכם, מי שייכנס לחשבון שלכם יוכל לקרוא את הגיבויים האלה כשהזמן יסתיים, אם אף מכשיר שלכם לא ידחה זאת."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "לשנות את משך הזמן של שחזור החשבון?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "עד אז, המכשירים שלכם יכולים לדחות זאת. זמן קצר יותר ייכנס לתוקף רק אחרי הזמן הנוכחי, והמכשירים האחרים שלכם יקבלו על כך הודעה."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "לבחור משפט סיסמה לגישה מרחוק?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "באמצעותו, המכשירים האחרים שלכם יכולים לשלוט במכשיר הזה מרחוק."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "משפטי הסיסמה לא היו זהים."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "הסיסמה שגויה."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "מישהו מחפש את המכשיר הזה"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "מאת ״{from}״"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "זה המכשיר שאתם מחפשים. המקור: {from}"
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "דווח שהמכשיר הזה אבד"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "משפטי סיסמה שגויים עבור ״{device}״"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "הם הגיעו מהמכשיר ״{device}״. אם זה לא הייתם אתם, הסירו אותו."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "המכשיר ״{name}״ נוסף לחשבון שלכם"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "אם זה לא הייתם אתם, הסירו אותו."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "מישהו מציין שלא הוא שחזר את החשבון שלכם"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "מכשיר אחר שלכם לא רוצה להצטרף מחדש. בדקו את המכשירים שלכם לפני שתעשו זאת."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "המכשיר ״{device}״ השתמש במפתח שחזור ישן"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "המפתח הזה הוחלף, ולכן ייתכן שהוא בידי מישהו אחר. המכשיר לא מקבל דבר מהמכשיר הזה."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "החשבון של {name} שוחזר"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "ודאו עם {name} שהשחזור נעשה בידיעה, והשוו שוב את המספרים."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "יום"
+msgstr[1] "יומיים"
+msgstr[2] "{count} ימים"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "הזמן ישתנה מ-{old} ל-{new} בעוד {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "הזמן הוא עכשיו יום."
+msgstr[1] "הזמן הוא עכשיו יומיים."
+msgstr[2] "הזמן הוא עכשיו {count} ימים."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} אם זה לא הייתם אתם, שנו זאת בחזרה בהגדרות, ובדקו את המכשירים שלכם."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "מכשיר אחר"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "המכשיר ״{name}״ שינה את משך הזמן של שחזור החשבון שלכם"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "התקנת עדכונים"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "התקנת ״{app}״"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "אין יומן רישום."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "אין תוכנית לעדכונים."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "אין תוכנית ליישומים."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "לא ניתן לנעול את המסך."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} לא פועל: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "פועל כבר {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "{free} מתוך {total} זמינים"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "שעה"
+msgstr[1] "שעתיים"
+msgstr[2] "{count} שעות"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "דקה"
+msgstr[1] "שתי דקות"
+msgstr[2] "{count} דקות"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "פחות מדקה"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "המערכת לא מאפשרת זאת: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "המערכת לא מגיבה."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "לא ניתן להפעיל מחדש את המחשב הזה ממקום אחר."

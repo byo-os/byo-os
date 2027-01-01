@@ -1,0 +1,460 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "يجب أن يكون المنفذ رقمًا."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "البريد"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "الحساب غير موجود."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "هذا ليس عنوان بريد إلكتروني صالحًا."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "لم يُعثر على خوادم لهذا العنوان."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "أُضيف هذا الحساب بالفعل."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "أدخل كلمة السر."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "تعذرت الكتابة على القرص: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "تعذر حذف بعض بيانات الحساب: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "رسالة معاد توجيهها"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "من"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "الموضوع"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "إلى"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "نسخة إلى"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "كتب {who}:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "في {date}، كتب {who}:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "قبل أن تتمكن التطبيقات الأخرى من الاتصال، عليك تشغيل IMAP في الإعدادات على موقع ويب المزود."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "يتطلب Google كلمة سر للتطبيق بدلاً من كلمة سرك المعتادة. لإنشائها، تحتاج إلى التحقق بخطوتين."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "يتطلب Apple كلمة سر خاصة بالتطبيق بدلاً من كلمة سرك المعتادة."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "لا يقبل Microsoft إلا التطبيقات المسجلة لديه، ولا يقبل كلمات السر من غيرها. تطبيق البريد غير مسجل."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "يتطلب Yahoo كلمة سر للتطبيق بدلاً من كلمة سرك المعتادة. أنشئها في إعدادات حسابك."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "يتطلب AOL كلمة سر للتطبيق بدلاً من كلمة سرك المعتادة. أنشئها في إعدادات حسابك."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "يتطلب Fastmail كلمة سر للتطبيق بدلاً من كلمة سرك المعتادة. أنشئها في إعداداته."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "يتطلب T-Online كلمة السر المنفصلة الخاصة بتطبيقات البريد الإلكتروني، ويمكنك تعيينها في مركز العملاء."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "لا يمكن للتطبيقات الأخرى الاتصال إلا عبر Proton Mail Bridge. إذا كان يعمل على هذا الكمبيوتر، فأدخل الخوادم وكلمة السر التي يُظهرها."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "قد لا يسمح هذا المزود بتسجيل الدخول بكلمة سر."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "\"{address}\" ليس عنوان بريد إلكتروني صالحًا."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "أدخل مستلمًا واحدًا على الأقل."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "لا يمكن أن يتجاوز إجمالي حجم المرفقات 50 MB."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "المسودة غير موجودة."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "تعذرت قراءة \"{file}\": {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "انقطع الاتصال قبل أن يؤكد الخادم هذه الرسالة، لذا ربما تكون قد أُرسلت. تحقق من مجلد \"المرسل\" أو اسأل المستلم قبل إرسالها مرة أخرى."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "لا يمكن إرفاق إلا الملفات."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "لا يوفر {server} التشفير على المنفذ {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "أغلق الخادم الاتصال."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "لا يسمح بتسجيل الدخول بكلمة سر"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "المجلد غير موجود."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "لم تعد هذه الرسالة موجودة."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "لم يُحدد أي ملف."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "الملف غير موجود."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "يجب أن يبدأ المسار بشرطة مائلة."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "يمكن تشغيل هذا الملف كبرنامج، لذا يمكن حفظه فقط، لا فتحه."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "تعذر حفظ الملف: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "تمييز كمقروءة"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "تمييز كغير مقروءة"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "تمييز بعلم"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "إزالة العلم"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "يجب أن تكون العلامة \"seen\" أو \"flagged\"."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "أرشفة"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "نقل إلى البريد غير الهام"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "نقل"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "لا يمكن نقل الرسائل بين الحسابات."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "هذه الرسالة موجودة بالفعل في سلة المهملات."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "لا يمكن تفريغ سوى سلة المهملات والبريد غير الهام."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "لا يوجد ما يمكن التراجع عنه."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "لم يُحدد نص للبحث."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "لا توجد حسابات."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "هذه الرسالة أكبر من أن تُعرض."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "لا يمكن الوصول إلى الخادم حاليًا."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "اسم المستخدم أو كلمة السر غير صحيح."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "شهادة الخادم غير موثوقة."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "كلمات سرك مقفلة."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "لا توجد كلمة سر محفوظة لهذا الحساب."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "يجري نقل هذه الرسالة."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "لم تعد هذه الرسالة موجودة على الخادم."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "تعذر إنشاء المجلد \"{name}\" على الخادم: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(بدون موضوع)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "جارٍ تنزيل \"{subject}\""
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "تعذر إجراء أحد التغييرات على الخادم"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "لا توجد رسائل جديدة"
+msgstr[1] "رسالة جديدة واحدة"
+msgstr[2] "رسالتان جديدتان"
+msgstr[3] "{count} رسائل جديدة"
+msgstr[4] "{count} رسالة جديدة"
+msgstr[5] "{count} رسالة جديدة"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "رد"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "تعذرت أرشفة الرسالة"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "جارٍ إرسال \"{subject}\""
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "اسم الخادم غير صالح."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "المنفذ غير صالح."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "بدون تشفير، لا يمكن استخدام إلا الخوادم الموجودة على هذا الكمبيوتر."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "رفض الخادم اسم المستخدم أو كلمة السر: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "شهادة {server} غير موثوقة: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "رد الخادم: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "أرسل الخادم استجابة غير متوقعة: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "الخادم لا يستجيب."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "رفض الخادم الاتصال."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "انتهت صلاحيتها، أو ساعة هذا الكمبيوتر غير صحيحة"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "لم تصبح صالحة بعد، أو ساعة هذا الكمبيوتر غير صحيحة"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "إنها لخادم آخر"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "أُبطلت"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "ليست موقعة من جهة يثق بها هذا الكمبيوتر. قد يكون هناك من يعترض الاتصال"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "غير صالحة"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "تعذر العثور على {server}."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "لا يوفر {server} اتصالاً مشفرًا على المنفذ {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "هذه الرسالة كبيرة جدًا. يقبل الخادم رسائل يصل حجمها إلى {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "لا يدعم الخادم الحروف الخاصة في العناوين."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "أحد العناوين غير صالح."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "الوارد"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "المسودات"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "أُرسلت"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "البريد غير الهام"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "كل البريد"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "تغيّر المجلد على الخادم."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "لم تعد هذه المسودة موجودة."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "لا يوجد حساب للإرسال منه."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "يجري إرسال هذه الرسالة بالفعل."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "يجري إرسال هذه الرسالة."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "تعذر إرفاق \"{name}\": {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "سبق إرسال هذه الرسالة."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "تعذر إرسال \"{subject}\""
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "لم يعد الحساب الذي كُتبت به موجودًا."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "أُرسلت الرسالة، لكن تعذرت إضافتها إلى مجلد \"المرسل\": {reason}"

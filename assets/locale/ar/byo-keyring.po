@@ -1,0 +1,330 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "مشاركة موقع الويب…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "كلمة سر جديدة"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "خزنة جديدة…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "فتح ملف KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "استيراد كلمات السر…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "تغيير كلمة سر الخزنة…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "قفل"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "نسخ اسم المستخدم"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "نسخ كلمة السر"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "نسخ الرمز"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "فتح موقع الويب"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "كلمات السر"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "مع رموز"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "ضعيفة أو معاد استخدامها"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "المحذوفة"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "احتفظ بكلمات سرك في مكان واحد"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "تُحفظ كلمات سرك في ملف مشفر على هذا الكمبيوتر لا يمكن لأحد غيرك فتح قفله. يمكن للتطبيقات الأخرى التي تدعم ملفات KeePass استخدامه أيضًا."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "إنشاء خزنة"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "فتح ملف موجود…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "\"{name}\" مقفلة"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "فتح القفل"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "لا توجد كلمات سر"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "لم تُحدد أي كلمة سر"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "كلمة السر هذه سهلة التخمين. غيّرها على موقع الويب أو في التطبيق، ثم حدّثها هنا."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "تستخدم كلمة السر هذه في مكان آخر أيضًا. إذا اكتشفها شخص ما، تصبح جميع هذه الحسابات معرضة للخطر."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "موقع الويب"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "الملاحظات"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "يمكنك لصقها خلال 30 ثانية."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "تغيّرت في {time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "الرمز"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} ث"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "تحرير كلمة السر"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "إنشاء"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "مثل: {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "مثل: العمل"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "موقع ويب أو تطبيق"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "أو عنوان البريد الإلكتروني"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "مفتاح الإعداد"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "يعرضه موقع الويب مع رمز QR الخاص به"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "مجموعة"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "قيمة سرية"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "القيمة"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "إضافة حقل"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "إضافة حقل سري"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "تراجع عن الحذف"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "إعادة الحذف"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "هل تريد حذف كلمة السر هذه نهائيًا؟"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "لا يمكنك التراجع عن هذا الإجراء."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "لديك تغييرات غير محفوظة"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "احفظ تغييراتك أو ألغها أولاً."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "ملفات CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "استيراد كلمات السر"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "فتح ملف KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "كلمات السر {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "خدمة كلمات السر لا تعمل، أو لا يُسمح لتطبيق كلمات السر باستخدامها."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "لم يعد العنصر موجودًا."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "لا يحتوي العنصر على هذه المعلومات."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "لم تعد الخزنة موجودة."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "تعذر إكمال الإجراء"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "لم تُستورد أي كلمة سر"
+msgstr[1] "استُوردت كلمة سر واحدة"
+msgstr[2] "استُوردت كلمتا سر"
+msgstr[3] "استُوردت {count} كلمات سر"
+msgstr[4] "استُوردت {count} كلمة سر"
+msgstr[5] "استُوردت {count} كلمة سر"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "احذف الملف الأصلي. يمكن لأي شخص قراءة كلمات السر الموجودة فيه."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "دقيقة واحدة"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 دقائق"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 دقائق"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 دقيقة"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "ساعة واحدة"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 حرفًا"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 حرفًا"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 حرفًا"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 حرفًا"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 حرفًا"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "القفل تلقائيًا بعد"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "كلمات السر الجديدة"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "الطول"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "تضمين الرموز"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "تجنب الحروف المتشابهة"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "مثل 0 وO"

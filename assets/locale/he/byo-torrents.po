@@ -1,0 +1,515 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "פתיחת טורנט…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "הוספת קישור…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "השהיית הכול"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "המשך הכול"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "טורנט"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "התחלה עכשיו"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "העתקת הקישור"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "אימות הקבצים"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "בקשת עמיתים נוספים מהטראקרים"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "תור"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "העברה לראש התור"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "העברה לסוף התור"
+
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "עמיתים"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "טראקרים"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "טורנטים"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "פתיחת טורנט"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "הוספת קישור"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "הורדה {down} · העלאה {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "פתחו קובץ טורנט או קישור."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "פתחו קובץ טורנט או קישור, או שחררו קבצים כאן."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "אין טורנטים"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission אינו פועל"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "בהפעלת Transmission…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "לא נבחר טורנט"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "רשימת הקבצים תופיע לאחר שעמית ישלח אותה."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{number} מתוך קובץ אחד, {size}"
+msgstr[1] "{number} מתוך שני קבצים, {size}"
+msgstr[2] "{number} מתוך {count} קבצים, {size}"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "ירדו למכשיר"
+
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "הועלה"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, יחס {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "מהירות"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "הורדה {down}, העלאה {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "{connected} מחוברים, {sending} שולחים, {receiving} מקבלים"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} מתוך {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "כן, עמיתים נמצאים רק דרך הטראקרים שלו"
+
+#: apps/torrents/src/draw.rs
+msgid "Private"
+msgstr "פרטי"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "הערה"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "חלק אחד של {size}"
+msgstr[1] "שני חלקים של {size}"
+msgstr[2] "{count} חלקים של {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "תוכנה"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "הושלם"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "הורדה"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "העלאה"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "לטורנט הזה אין טראקרים. עמיתים נמצאים דרך עמיתים אחרים במקום זאת."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "עדיין אין מידע"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "מלאים: {seeds} · מורידים: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} מתוך {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "הוספת טורנט"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "שמירה אל"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "טראקרים: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "הגודל ורשימת הקבצים זמינים רק לאחר שעמיתים אחרים ישלחו אותם. לאחר מכן תוכלו לבחור קבצים. אחרים יכולים לראות את כתובת ה-IP שלכם בזמן שאתם מורידים או משתפים."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "אחרים יכולים לראות את כתובת ה-IP שלכם בזמן שאתם מורידים או משתפים."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "התחלה מיידית"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission עדיין אינו פועל. הטורנט יתווסף לאחר ההפעלה שלו."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "להוריד את הטורנט הזה?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "זה אינו קישור מגנט. קישורי מגנט מתחילים ב-״magnet:״."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "הזינו קישור שמתחיל ב-״magnet:״. כדי להוסיף קובץ טורנט, הורידו אותו קודם, ולאחר מכן פתחו אותו כאן."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "להסיר את ״{name}״?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "הטורנט יוסר מהרשימה."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "העברת הקבצים שהורדו לפח"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "לא צוינה סיבה."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "לא ניתן היה להפעיל את Transmission: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission נסגר באופן לא צפוי."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "״{name}״ נעצר כי הוא מכיל שמות קבצים שמצביעים אל מחוץ לתיקייה שלו."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "לא ניתן היה להעביר את ״{path}״ לפח: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "״{name}״ כבר נמצא ברשימה."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "שגיאה בטורנט"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "מעמית אחד"
+msgstr[1] "משני עמיתים"
+msgstr[2] "מ-{count} עמיתים"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "יותר מדי טורנטים נוספים בבת אחת."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "זה אינו קישור מגנט."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "פתיחת טורנטים"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "בחירת תיקייה"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "לא ניתן היה לפתוח את הקובץ: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "באימות, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "הושלם, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "מושהה, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "בהמתנה לשיתוף המשך"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "בהמתנה בתור"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "בשיתוף המשך, יחס {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "בשיתוף המשך, {speed} לעמית אחד"
+msgstr[1] "בשיתוף המשך, {speed} לשני עמיתים"
+msgstr[2] "בשיתוף המשך, {speed} ל-{count} עמיתים"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "קבלת רשימת הקבצים מעמית אחד"
+msgstr[1] "קבלת רשימת הקבצים משני עמיתים"
+msgstr[2] "קבלת רשימת הקבצים מ-{count} עמיתים"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "אין עמיתים זמינים"
+
+#: apps/torrents/src/model.rs
+msgid "Downloading"
+msgstr "הורדה"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "בשיתוף המשך"
+
+#: apps/torrents/src/model.rs
+msgid "Completed"
+msgstr "הושלמו"
+
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "שגיאות"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size} לשנ׳"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission לא מגיב: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission החזיר את השגיאה {number}."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "ללא הגבלה"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 MB/s"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "חצי מהגודל"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "אותו הגודל"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "פי שניים מהגודל"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "פי 5 מהגודל"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "תיקיית ההורדות"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "הודעה כשהורדה מסתיימת"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "מגבלות"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "מהירות הורדה מרבית"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "מהירות העלאה מרבית"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "הפסקת שיתוף ההמשך לאחר העלאה של"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "ביחס לגודל ההורדה"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "הורדות בו־זמניות"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "העלאות בו־זמניות"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "פתיחה אוטומטית של פתחה"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "מבקש מהנתב שלכם לאפשר חיבורים נכנסים להעברות מהירות יותר"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "מציאת עמיתים ללא טראקרים"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "משתמש ב-DHT ובשיטות דומות. הדבר נדרש לרוב קישורי המגנט."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "דרישת הצפנה"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "עוזר אם הספק שלכם מאט את BitTorrent. אינו מסתיר דבר מעמיתים אחרים."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "לא ניתן היה לפתוח את ״{name}״: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "״{name}״ אינו טורנט."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "״{name}״ אינו טורנט או שהוא פגום."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "״{name}״ מכיל שמות קבצים שמצביעים אל מחוץ לתיקייה שלו, ולכן לא ניתן להשתמש בו."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "״{name}״ משתמש רק ב-BitTorrent v2, ש-Transmission לא תומך בו."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "טורנט {number}"

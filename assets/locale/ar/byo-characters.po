@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "الوجوه والمشاعر"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "الأشخاص والجسم"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "الحيوانات والطبيعة"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "الطعام والشراب"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "السفر والأماكن"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "الأنشطة"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "الأشياء"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "الرموز والعلامات"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "الأعلام"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "الأسهم"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "الرياضيات"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "العملات"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "علامات الترقيم"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "الأرقام"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "رموز شبيهة بالحروف"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "الأشكال"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "النجوم والزخارف"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "رموز تقنية"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "الخطوط والكتل"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "الألعاب"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "برايل"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "الصوتيات"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "علامات تشكيل مركبة"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "المسافات والحروف غير المرئية"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "المستخدمة مؤخرًا"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "الرموز الشائعة"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "حرف تحكم"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "استخدام خاص"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "حرف بديل (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "ليس حرفًا"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "غير معيّن"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "حرف كبير"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "حرف صغير"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "حرف استهلالي"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "حرف مُعدِّل"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "حرف"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "علامة بدون مسافة"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "علامة بمسافة"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "علامة محيطة"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "رقم"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "رقم حرفي"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "رقم آخر"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "علامة ترقيم رابطة"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "شرطة"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "قوس فتح"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "قوس إغلاق"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "علامة اقتباس افتتاحية"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "علامة اقتباس ختامية"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "رمز رياضي"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "رمز مُعدِّل"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "رمز"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "مسافة"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "فاصل أسطر"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "فاصل فقرات"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "حرف تنسيق"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "رموز تعبيرية: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "الحروف"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "فتح في خريطة الحروف"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "أصفر"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "فاتح متوسط"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "داكن متوسط"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "تظهر هنا حروفك المفضلة"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "تظهر هنا الحروف التي تستخدمها"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "إزالة من المفضلة"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "إضافة إلى المفضلة"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "لون البشرة"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "إظهار في الكتلة"

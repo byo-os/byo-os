@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "שיתוף הבחירה…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "מעטפת"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "הקלדה מאובטחת"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "גדול יותר"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "קטן יותר"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "גודל ברירת המחדל"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "הצגת הכרטיסייה הקודמת"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "הצגת הכרטיסייה הבאה"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "הצגת כל הכרטיסיות"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "הקלדה מאובטחת"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "מסוף"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "חלון חדש ב"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "לסגור בזמן שהתוכנית ״{one}״ פועלת?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "הסגירה תגרום ליציאה מהתוכנית."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "לסגור בזמן שתוכנית אחת פועלת?"
+msgstr[1] "לסגור בזמן ששתי תוכניות פועלות?"
+msgstr[2] "לסגור בזמן ש-{count} תוכניות פועלות?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "הסגירה תגרום ליציאה מהתוכניות האלה: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "קריסה: {reason}. לחצו על מקש כלשהו כדי לסגור."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "אין קונסולה זמינה: {error}. לחצו על מקש כלשהו כדי לסגור."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "בהמתנה למשפט הסיסמה…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "בהמתנה אל ״{name}״. אפשרו גישה ב-״{name}״ כדי לפתוח מסוף."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "בהתחברות אל ״{name}״…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "לחצו על Return כדי להתחבר מחדש."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "לא ניתן להפעיל את ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "לא ניתן להפעיל את {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "לחצו על מקש כלשהו כדי לסגור"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "החיבור אל ״{name}״ אבד."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "התהליך הסתיים עם הקוד {code}. לחצו על מקש כלשהו כדי לסגור."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "התהליך הסתיים. לחצו על מקש כלשהו כדי לסגור."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "במסוף"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "לא ניתן היה להתחבר אל ״{name}״."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000 שורות"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000 שורות"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000 שורות"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "היסטוריית הפלט"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "פלט שאפשר לגלול אליו בחזרה"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "חלונות חדשים נפתחים ב"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "תיקיית הבית"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "מעטפת"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "חל על כרטיסיות חדשות"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "אישור לפני סגירה"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "כשתוכנית עדיין פועלת"

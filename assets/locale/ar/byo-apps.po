@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "أُعيد تشغيل الخدمة \"{name}\"."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "لم تعد الخدمة \"{name}\" تعمل."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "توقف جزء من سطح المكتب بشكل غير متوقع"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "إبلاغ…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "توقف التطبيق \"{name}\" بشكل غير متوقع"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "تعذر فتح \"{name}\""
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "إظهار التفاصيل"

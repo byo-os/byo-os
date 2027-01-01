@@ -1,0 +1,327 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "שיתוף האתר…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "סיסמה חדשה"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "כספת חדשה…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "פתיחת קובץ KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "ייבוא סיסמאות…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "שינוי הסיסמה של הכספת…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "נעילה"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "העתקת שם המשתמש"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "העתקת הסיסמה"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "העתקת הקוד"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "פתיחת האתר"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "סיסמאות"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "עם קודים"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "חלשות או בשימוש חוזר"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "נמחקו"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "שמרו את הסיסמאות שלכם במקום אחד"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "הסיסמאות שלכם נשמרות במחשב הזה בקובץ מוצפן שרק אתם יכולים לפתוח. גם יישומים אחרים שתומכים בקובצי KeePass יכולים להשתמש בו."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "יצירת כספת"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "פתיחת קובץ קיים…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "״{name}״ נעולה"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "ביטול הנעילה"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "אין סיסמאות"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "לא נבחרה סיסמה"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "קל לנחש את הסיסמה הזו. שנו אותה באתר או ביישום, ולאחר מכן עדכנו אותה כאן."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "אתם משתמשים בסיסמה הזו גם במקומות אחרים. אם מישהו יגלה אותה, כל החשבונות האלה יהיו בסכנה."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "שם משתמש"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "פתקים"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "ניתן להדביק אותה במשך 30 שניות."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "השתנתה ב-{time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "קוד"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} שנ׳"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "עריכת סיסמה"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "יצירה"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "לדוגמה, {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "לדוגמה, עבודה"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "אתר או יישום"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "או כתובת דוא״ל"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "מפתח הגדרה"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "מוצג באתר יחד עם קוד ה-QR שלו"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "קבוצה"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "סוד"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "ערך"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "הוספת שדה"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "הוספת שדה סודי"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "ביטול המחיקה"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "ביצוע שוב של המחיקה"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "למחוק את הסיסמה הזו לצמיתות?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "לא ניתן לבטל את הפעולה הזו."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "יש לכם שינויים שלא נשמרו"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "שמרו או בטלו קודם את השינויים שלכם."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "קובצי CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "ייבוא סיסמאות"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "פתיחת קובץ KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "סיסמאות {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "שירות הסיסמאות אינו פועל, או שהיישום ״סיסמאות״ אינו מורשה להשתמש בו."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "הפריט כבר לא קיים."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "הפריט לא מכיל את המידע הזה."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "הכספת כבר לא קיימת."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "לא ניתן היה להשלים את הפעולה"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "יובאה סיסמה אחת"
+msgstr[1] "יובאו שתי סיסמאות"
+msgstr[2] "יובאו {count} סיסמאות"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "מחקו את הקובץ המקורי. כל אחד יכול לקרוא את הסיסמאות שבו."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "דקה"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 דקות"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 דקות"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 דקות"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "שעה"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 תווים"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 תווים"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 תווים"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 תווים"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 תווים"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "נעילה אוטומטית אחרי"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "סיסמאות חדשות"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "אורך"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "הכללת סמלים"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "הימנעות מתווים דומים"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "כמו 0 ו-O"

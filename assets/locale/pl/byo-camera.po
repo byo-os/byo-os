@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Otwórz przepustkę dla gościa"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Dodaj to urządzenie w Ustawieniach"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Kopiuj tekst"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 sekundy"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 sekund"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Otwórz ostatni obrazek"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Aparat"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Zrób zdjęcie"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Zdjęcie"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Wideo"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Następny aparat"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Odbicie lustrzane podglądu"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Pokaż siatkę"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Samowyzwalacz"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Aparat"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Lampa błyskowa"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Samowyzwalacz"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Efekt"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Zachowywanie…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Uruchamianie…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Aparat niedostępny"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS nie może jeszcze używać aparatu tego urządzenia."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Podłącz aparat, aby robić zdjęcia i nagrywać wideo."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Nie znaleziono aparatu"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Nagraj"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Anuluj samowyzwalacz"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Zatrzymaj nagrywanie"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Nagraj film"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Nie udało się rozpocząć nagrywania: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Nie udało się otworzyć łącza: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Nie udało się otworzyć Ustawień: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Nie udało się otworzyć pliku: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Nie udało się otworzyć Plików: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Nie udało się zachować zdjęcia. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Nagrywanie wideo zostało przerwane, a plik odzyskano."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Nie można zapisywać w „{folder}”: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Domyślny mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Zachowuj w"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Rozdzielczość"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Odbijaj podgląd"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Obraz z tylnych aparatów nigdy nie jest odbijany."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Zachowuj jak na podglądzie"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Zdjęcia i wideo też są odbijane."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Pokazuj siatkę"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Nie udało się zachować wideo: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Nagrywanie skończyło się przed czasem. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Dźwięk nie jest już nagrywany. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Wideo jest nagrywane bez dźwięku. {error}"

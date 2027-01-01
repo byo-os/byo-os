@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Available"
+msgstr "متاح"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "إظهار أقل"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "إظهار الكل"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "تنزيلات أخرى"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "إدارة المكونات…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "لغات أخرى"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "القواميس"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "القاموس"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "رجوع وتقدم"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "خدمة القواميس لا تعمل"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "اكتب كلمة للبحث عن معناها"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "لا توجد نتائج للبحث عن \"{text}\""
+
+#: apps/lexicon/src/draw.rs
+msgid "Installed"
+msgstr "مثبت"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "هل تريد إزالة \"{name}\"؟"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "ستُحذف ملفاته."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "تعذرت إزالة \"{name}\": {error}"

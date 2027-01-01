@@ -1,0 +1,297 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "קוד"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "גופנים ותמונות"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "נתונים"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "תוכנות אופציונליות"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "חבילות Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "חבילות Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (נוסח סטנדרטי)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "משמש כדי {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "הקובץ אינו שלם"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "הקובץ גדול מדי"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "פתיחת האתר"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "העתקת נוסח הרישיון"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "סקירה"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "ניקוי כל המסננים"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "חבילה אחת"
+msgstr[1] "שתי חבילות"
+msgstr[2] "{count} חבילות"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "הכול"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "המחשב הזה"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "חבילה אחת, בטעינה…"
+msgstr[1] "שתי חבילות, בטעינה…"
+msgstr[2] "{count} חבילות, בטעינה…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "אתר אינטרנט"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "הצגת חבילה אחת"
+msgstr[1] "הצגת שתי חבילות"
+msgstr[2] "הצגת {count} חבילות"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "ניקוי הכול"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "הרשימה של רכיבי BYO/OS חסרה."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "ביצירת הרשימה של רכיבי BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "לא ניתן היה ליצור את הרשימה: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "יצירת הרשימה"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "כדי ליצור אותה, הפעילו את byo-licenses-collect בתיקיית המקור."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "הרישיון לא ידוע"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "כנראה {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "לא נמצא מידע על רישיון במחשב הזה."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "אין חבילות שתואמות למסננים."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "החבילה הזו לא כוללת את נוסח הרישיון."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "לא ניתן לקרוא את קובץ הרישיון."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "חבילה אחת משתמשת בנוסח הזה."
+msgstr[1] "שתי חבילות משתמשות בנוסח הזה."
+msgstr[2] "{count} חבילות משתמשות בנוסח הזה."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "מוצגת רק ההתחלה כי הטקסט ארוך מאוד."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "בשימוש בכל התוכניות של BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "בשימוש של {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "בשימוש של {programs} ועוד אחת"
+msgstr[1] "בשימוש של {programs} ועוד שתיים"
+msgstr[2] "בשימוש של {programs} ועוד {count}"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "זכויות יוצרים"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ועוד אחד"
+msgstr[1] "ועוד שניים"
+msgstr[2] "ועוד {count}"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "מאת בעל זכויות יוצרים אחד"
+msgstr[1] "מאת שני בעלי זכויות יוצרים"
+msgstr[2] "מאת {count} בעלי זכויות יוצרים"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "בעלי זכויות היוצרים המובילים"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "אודות"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "גרסה {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "אודות {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "קרדיטים לקוד פתוח"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "רישיונות"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "לא ניתן היה להפעיל את {program}: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "לא צוינה סיבה."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "אין יישום שיכול לפתוח את האתר הזה"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "לא ניתן היה להציג את הקובץ"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "אין יישום שיכול לפתוח תיקיות."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "יצירת רשימת הרישיונות"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "לא ניתן היה לפתוח את הפריט"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "בעלי זכויות היוצרים"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "עוד…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "בשימוש של"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "נחלת הכלל"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "מתירני"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "קופילפט חלש"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "קופילפט חזק"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "ללא תנאים"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "תנאים מעטים, כמו שמירת הודעות"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "שינויים חייבים להישאר בקוד פתוח"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "יצירות שכוללות אותו חייבות להישאר בקוד פתוח"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "תנאים לא ידועים או ייחודיים"

@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "تسجيل الدخول"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "فتح القفل"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "اختر مستخدمًا"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "تبديل المستخدم"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "مستخدم آخر…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "إخفاء لوحة المفاتيح"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "إظهار لوحة المفاتيح"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "إسبات"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "إيقاف التشغيل"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "فشل تسجيل الدخول"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "تعذر بدء الجلسة"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "تعذر قفل الشاشة"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "قفل"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "كلمة السر غير صحيحة"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "لا يمكن التحقق من كلمات السر على هذا الكمبيوتر ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "محاولات كثيرة جدًا. أعد المحاولة لاحقًا."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "فشلت المصادقة ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "اسحب لأعلى لفتح القفل"

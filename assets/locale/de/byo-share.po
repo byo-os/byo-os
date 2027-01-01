@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} Datei"
+msgstr[1] "{count} Dateien"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "Kein Inhalt"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "Gemeinsam genutzt"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "Die Datei konnte nicht gelesen werden"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "Ein Fehler ist aufgetreten: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "Es ist keine App installiert, die das kann."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "Die App konnte nicht geöffnet werden: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "{count} Datei speichern"
+msgstr[1] "{count} Dateien speichern"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "Hier speichern"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "„{name}“ wird gespeichert"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "{count} Datei wird gespeichert"
+msgstr[1] "{count} Dateien werden gespeichert"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "„{name}“ konnte nicht gespeichert werden"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} Datei konnte nicht gespeichert werden"
+msgstr[1] "{count} Dateien konnten nicht gespeichert werden"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "Das Hintergrundbild konnte nicht geändert werden"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "„{action}“ konnte nicht ausgeführt werden"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "Teilen mit „{name}“ nicht möglich"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "In der Nähe"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, nicht verschlüsselt"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "Aktionen bearbeiten …"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "Ziehe Objekte, um sie neu anzuordnen"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "Aktionen bearbeiten"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "Senden an"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "Kontakte …"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "Alle Apps …"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "Öffnen mit"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "Zuletzt verwendete zuerst anzeigen"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "Aktionen"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "Lege Dateien in ~/.config/byo-os/share, um weitere hinzuzufügen"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "Name oder E-Mail-Adresse"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "Link kopieren"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "Ordner teilen …"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "Mit einem Link senden …"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "In „Dateien“ speichern …"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "Als Hintergrundbild verwenden"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "Der Text ist zu lang."

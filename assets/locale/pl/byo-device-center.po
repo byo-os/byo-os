@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Dodaj urządzenie…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Dodaj osobę…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Urządzenie"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Otwórz pliki"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Otwórz Terminal"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Otwórz aplikacje"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Pokaż ekran"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Użyj jako gładzika i klawiatury"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Włącz dzwonek"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Zgubione urządzenie…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Pełny ekran"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "To urządzenie"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Niepotwierdzone"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Zgubione"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Moje urządzenia"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Udostępnione mi"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "W pobliżu"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Konto…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Dodaj urządzenie"

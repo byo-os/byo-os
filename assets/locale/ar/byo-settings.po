@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/settings/src/store.rs
+msgid "there is no key"
+msgstr "لا يوجد مفتاح"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a table"
+msgstr "\"{name}\" ليس جدولاً"
+
+#: services/settings/src/store.rs
+msgid "there is a “{new}” already"
+msgstr "يوجد \"{new}\" بالفعل"
+
+#: services/settings/src/store.rs
+msgid "“{domain}” isn’t a valid name for a domain"
+msgstr "\"{domain}\" ليس اسمًا صالحًا لنطاق"
+
+#: services/settings/src/store.rs
+msgid "there is no folder for settings"
+msgstr "لا يوجد مجلد للإعدادات"
+
+#: services/settings/src/store.rs
+msgid "the file has a mistake in it: {mistake}"
+msgstr "يوجد خطأ في الملف: {mistake}"
+
+#: services/settings/src/store.rs
+msgid "“{name}” isn’t a valid name for a key in “{domain}”"
+msgstr "\"{name}\" ليس اسمًا صالحًا لمفتاح في \"{domain}\""
+
+#: services/settings/src/store.rs
+msgid "“{key}” isn’t a valid name for a key in “{domain}”"
+msgstr "\"{key}\" ليس اسمًا صالحًا لمفتاح في \"{domain}\""

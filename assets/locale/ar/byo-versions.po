@@ -1,0 +1,228 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "ليس ملفًا."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "مؤلف غير معروف"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – الإصدارات"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "الإصدارات"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "تصفح الإصدارات"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "استعادة نسخة"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "استعادة"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "لا يظهر أي إصدار."
+msgstr[1] "يظهر آخر إصدار فقط."
+msgstr[2] "يظهر آخر إصدارين فقط."
+msgstr[3] "تظهر آخر {count} إصدارات فقط."
+msgstr[4] "يظهر آخر {count} إصدارًا فقط."
+msgstr[5] "يظهر آخر {count} إصدار فقط."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "الإصدار الحالي"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "غير مودع"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "لا يوجد وصف"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "أُعيدت تسميته، الاسم السابق \"{name}\""
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state}، الاسم السابق \"{name}\""
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "لا توجد تغييرات في المحتوى"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "لا يمكن إظهار التغييرات في هذا الملف."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "حُذف الملف في هذا الإصدار."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "جميع العناصر في هذا المجلد جديدة."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "التغييرات منذ آخر إيداع"
+
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "التغييرات"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "السطر {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "جميع الأسطر ظاهرة"
+msgstr[1] "هناك سطر آخر غير ظاهر"
+msgstr[2] "هناك سطران آخران غير ظاهرين"
+msgstr[3] "هناك {count} أسطر أخرى غير ظاهرة"
+msgstr[4] "هناك {count} سطرًا آخر غير ظاهر"
+msgstr[5] "هناك {count} سطر آخر غير ظاهر"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "لا يوجد تحديد"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "لا توجد تغييرات"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "جميع التغييرات في \"{name}\" مودعة."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "لا توجد إصدارات"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "لم يُودع \"{name}\" بعد."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "الإصدارات غير متوفرة"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "تغيّر الملف في هذه الأثناء. أعد المحاولة."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "ليس لديك إذن بتغيير هذا المجلد."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "هذا القرص للقراءة فقط."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "لا توجد مساحة كافية على القرص."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "لم يعد المجلد موجودًا."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "تعذر حفظ الملف: {error}"
+
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "التعديل"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "غير متتبَّع"
+
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "أُعيدت تسميته"
+
+#: services/versions/src/state.rs
+msgid "Deleted"
+msgstr "المحذوفة"
+
+#: services/versions/src/state.rs
+msgid "Added"
+msgstr "مُضاف"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "تعارض"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "لا يخضع هذا العنصر للتحكم في الإصدارات."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} غير مثبت."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "يلزم {app} {version} أو إصدار أحدث."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "ينتمي هذا المجلد إلى مستخدم آخر، لذا لا يثق به Git."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "يستغرق تحميل محفوظات الإصدارات وقتًا طويلاً جدًا."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "هذا الإصدار كبير جدًا بحيث لا يمكن إظهاره."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "محتوى هذا الإصدار مخزن على خادم، لا على هذا الكمبيوتر."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "لا يمكن قراءة محفوظات الإصدارات."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "هل تريد استبدال \"{name}\" بإصدار سابق؟"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "سيحل الإصدار الذي أنشأه {author} بتاريخ {day} محل الإصدار الحالي، الذي ستُفقد تغييراته غير المودعة. لا يمكنك التراجع عن هذا الإجراء."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "سيحل الإصدار الذي أنشأه {author} بتاريخ {day} محل الإصدار الحالي، الذي يبقى في محفوظات الإصدارات."
+
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "استُعيد"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "حُفظ باسم \"{name}\""

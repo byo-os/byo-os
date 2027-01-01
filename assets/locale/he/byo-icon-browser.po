@@ -1,0 +1,343 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "סמלים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "ערכת צלמיות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "סוגי קבצים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "יישומים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "חצים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "תקשורת"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "עריכה"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "קבצים ותיקיות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "תקינות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "תיקיית הבית"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "מדיה"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "כסף וקניות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "טבע"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "אנשים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "תחבורה"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "מזג האוויר"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "אותיות ומספרים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "צורות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "צבע יחיד"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "רכיבי ממשק"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "פרצופים"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "גופנים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "מודלים בתלת־ממד"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "מסמכים של יישומים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "תיקיות ומכשירים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "תיקיות מיוחדות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "דיסקים וכרטיסים"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "כל הצלמיות"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "לא נכללות ב-{theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "פתיחת תיקייה…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "פתיחת תמונה…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "שמירת התמונה…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "העתקת השם"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "העתקה כפקודה"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "העתקת התמונה"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "צלמיות גדולות יותר"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "צלמיות קטנות יותר"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "צלמיות"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "צלמית אחת"
+msgstr[1] "שתי צלמיות"
+msgstr[2] "{count} צלמיות"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "פתיחת תיקייה"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "הצגת צלמית אחת"
+msgstr[1] "הצגת שתי צלמיות"
+msgstr[2] "הצגת {count} צלמיות"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "שירות הצלמיות (byo-icons) לא זמין."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "אין צלמיות"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "לא נבחרה צלמית"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "גדלים נפוצים"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "שימוש"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "מקור"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "צלמיות מקבילות"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "ייצוא"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "קובץ תמונה"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "לא נכללת ב-״{theme}״, מוצגת מתוך ״{other}״"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "לא נכללת ב-״{theme}״, מוצגת מתוך ערכה אחרת"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "צבע הדגשה על רקע הדגשה"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "צבע הדגשה"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "נתיב"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "פקודה"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "כל גודל"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "מסופקת על ידי היישום"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "לא נכללת באף ערכה, מצוירת על ידי המערכת"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "צלמית"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "גדלים בפיקסלים"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "נכללת ב"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "חסרה ב"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "שמות נוספים"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "לא זמין"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} פיקסלים"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "דפדפן הצלמיות"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "שמירת תמונה"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "פתיחת תמונה"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "לא ניתן היה לפתוח את התיקייה"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "לא נמצאו תמונות"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "התיקייה הזו גדולה מאוד"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "מוצגת רק תמונה אחת."
+msgstr[1] "מוצגות רק שתי תמונות."
+msgstr[2] "מוצגות רק {count} תמונות."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "לא ניתן היה להציג את הקובץ"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "אין יישום שיכול לפתוח תיקיות."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "לא ניתן היה לשמור את התמונה"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "לא ניתן היה לשתף את התמונה"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "לא ניתן היה ליצור את התמונה"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "שירות הצלמיות לא סיפק תמונה."

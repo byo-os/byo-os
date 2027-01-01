@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "להשתמש בשרת במחשב הזה?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "לשלוח אל {name} את מה שאתם אומרים?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "להשתמש בשירות מקוון להכתבה?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "הזינו את הכתובת של שרת שתומך בממשק ה-API של OpenAI לתמלול."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "מה שאתם אומרים נשלח לשרת הזה. הוא פועל במחשב הזה, אבל עשוי לשלוח הקלטות הלאה לאחרים."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "בזמן ההכתבה, הקלטות של הקול שלכם נשלחות אל {name} בחיבור מוצפן. חלים עליהן התנאים של השירות, וייתכן שתחויבו בתשלום. דבר לא נשלח כשאינכם מכתיבים."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "בזמן ההכתבה, הקלטות של הקול שלכם נשלחות אל {name} ללא הצפנה, ולכן אחרים ברשת יכולים להאזין. חלים עליהן התנאים של השירות, וייתכן שתחויבו בתשלום. דבר לא נשלח כשאינכם מכתיבים."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "הזינו כתובת של שרת, למשל api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "הזינו שם של מודל."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "המפתח יכול להכיל רק אותיות, ספרות וסמלים, ללא רווחים."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "הכתבה מקוונת"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "שרת"
+
+#: services/dictation/src/consent.rs
+msgid "Model"
+msgstr "דגם"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "מפתח"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "כבר שמור מפתח. השאירו את השדה ריק כדי לשמור עליו."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "המפתח נשמר בקובץ במחשב הזה שרק אתם יכולים לקרוא."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "לא לאפשר עוד"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "הכתבה"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "נשלח אל {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "לא ניתן להפעיל את מזהה הדיבור."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "מזהה הדיבור נסגר באופן לא צפוי."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} לא מגיב."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} לא קיבל את המפתח. בדקו אותו בהגדרות ״הכתבה״."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "ל-{name} אין את המודל ״{model}״."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} לא מקבל מכם בקשות נוספות כרגע."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "הודעה מאת {name}: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} השיב עם הקוד {status}."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "לשם כך נדרש curl, שאינו מותקן."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "התשובה של {name} אינה הטקסט של הקלטה."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "מה שאתם אומרים הופך לטקסט במחשב הזה. הוא לא מוקלט ולא נשלח לשום מקום."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "מה שאתם אומרים נשלח אל {who}, שם הוא הופך לטקסט."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "לאפשר להכתבה להשתמש במיקרופון?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "לא ניתן למצוא את מזהה הדיבור."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "לא ניתן לשמור את המפתח: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "לא ניתן להסיר את המפתח: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "ההכתבה לא זמינה"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "המיקרופון שקט. ודאו שהוא מחובר ואינו מושתק."
+
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "בכתיבה…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "בחרו שדה טקסט"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "בהתחלה…"
+
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "בהאזנה"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "לא ניתן לפתוח את מודל הדיבור."

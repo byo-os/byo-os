@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "התחברות"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "ביטול הנעילה"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "שם משתמש"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "בחרו משתמש"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "החלפת משתמש"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "משתמש אחר…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "הסתרת המקלדת"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "הצגת המקלדת"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "שינה"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "כיבוי"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "ההתחברות נכשלה"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "לא ניתן היה להפעיל את סביבת העבודה"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "לא ניתן לנעול את המסך"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "נעילה"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "סיסמה שגויה"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "לא ניתן לבדוק סיסמאות במחשב הזה ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "יותר מדי ניסיונות. נסו שוב מאוחר יותר."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "האימות נכשל ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "החליקו למעלה כדי לבטל את הנעילה"

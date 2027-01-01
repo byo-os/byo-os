@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "النصف الأيسر"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "النصف الأيمن"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "النصف العلوي"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "النصف السفلي"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "أعلى اليسار"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "أعلى اليمين"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "أسفل اليسار"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "أسفل اليمين"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "الثلث الأيسر"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "الثلث الأوسط"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "الثلث الأيمن"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "الثلثان الأيسران"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "الثلثان الأيمنان"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "حول {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "وحدة التحكم"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "إخفاء {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "إنهاء {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "تصغير"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "التكبير"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "ملء"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "النقل وتغيير الحجم"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "العودة إلى الحجم السابق"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "لصق ومطابقة النمط"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "بحث واستبدال…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "بدء النطق"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "إيقاف النطق"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "بدء الإملاء"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "إظهار علامة التبويب السابقة"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "إظهار علامة التبويب التالية"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "إظهار جميع علامات التبويب"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "نقل علامة التبويب إلى نافذة جديدة"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "دمج جميع النوافذ"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "الرموز التعبيرية والرموز"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "مساعدة {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "نقل إلى مساحة عمل"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "مساحة عمل جديدة"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "نقل إلى {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "إحضار الكل إلى المقدمة"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "نافذة"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (مصغرة)"

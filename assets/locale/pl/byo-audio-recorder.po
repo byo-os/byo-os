@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pl\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Nowe nagranie"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Przytnij"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Odtwarzanie"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Odtwarzaj lub wstrzymaj"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Cofnij o 10 sekund"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Przewiń o 10 sekund do przodu"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Idź na początek"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Dyktafon"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Eksportuj"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "Nagraj"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Domyślny mikrofon"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Mowa (mono, 16 bitów)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Muzyka (stereo, 24 bity)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Brak nagrań"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Naciśnij czerwony przycisk, aby rozpocząć. Nagranie jest zachowywane na bieżąco."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Wybierz „Nagraj”, aby rozpocząć. Nagranie jest zachowywane na bieżąco."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Nie wybrano nagrania"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Zachowywanie…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Oczekiwanie na mikrofon…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "Nagrywanie"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Brak dźwięku z mikrofonu."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Brak dźwięku z mikrofonu. Może być wyciszony lub wybrano inny."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Przeciągnij uchwyty, aby zaznaczyć część do zatrzymania."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "Pozostanie {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Przycinanie…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "Zatrzymaj nagrywanie"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (oryginał)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "„.{kind}” nie jest obsługiwanym formatem."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "Pliki WAV możesz eksportować bez niego."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Nie udało się uruchomić ffmpeg: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg zakończył się niepowodzeniem bez komunikatu o błędzie."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "To nagranie zostało przerwane i odzyskane. Zawiera wszystko do chwili przerwania."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Nie udało się zmienić nazwy nagrania: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Nie udało się przenieść nagrania do kosza: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Eksportuj nagranie"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Nie udało się wyeksportować „{name}”. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Nagranie {date} o {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Nie udało się rozpocząć nagrywania: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Nie udało się otworzyć Plików: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Nie udało się przyciąć nagrania: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Eksportowanie „{name}”"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Mowa"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Folder aplikacji"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Jakość"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Zachowuj nagrania w"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Cofnij przeniesienie do Kosza"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Cofnij przycięcie"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Ponów przeniesienie do Kosza"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Ponów przycięcie"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Nie ma go już w koszu."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "Nie udało się przywrócić „{name}”. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "osiągnięto maksymalną długość pliku WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "to nie jest plik WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "nie nagrano w tej aplikacji"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "nic by nie zostało"

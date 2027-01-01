@@ -1,0 +1,918 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: he\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==2 ? 1 : 2);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "בחירה"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "עט"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "מדגיש"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "מחק"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "קו"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "חץ"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "מלבן"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "אליפסה"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "טקסט"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "פתק"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "מספר"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "חתימה"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "טשטוש"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "פיקסול"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "השחרה"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "דק מאוד"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "דק"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "בינוני"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "עבה"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "עבה מאוד"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "לא ניתן לפתוח את הקובץ הזה: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "ניתן לשמור תמונות רק כ-PNG, כ-JPEG או כ-WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "ניתן לשמור תמונות מונפשות רק כעותק"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "לא ניתן לשמור את הקובץ: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "ציור"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "צורות"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "הסתרת מידע"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "עובי הקו"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "צורות מלאות"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "חתימה חדשה…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "חתמו כאן"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "לא פתוח קובץ"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "הנתיב חייב להיות מוחלט"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "גלגל"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "מחוונים"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "לוחות צבעים"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "תמונה"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "עפרונות צבע"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "אפור"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "עוד"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "גוון ורוויה"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "ספקטרום"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "פתיחת תמונה…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "לא ניתן לפתוח"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "בחרו עיפרון צבע"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "להתחיל קופסה חדשה של עפרונות צבע?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "כל עפרונות הצבע יחזרו לאורכם המלא, בכל היישומים."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "קופסה חדשה"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "הוספת הצבע ללוח הצבעים"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "צבעים"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "אין צבעים"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "דגימת צבע מהמסך"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "הצבע הקודם"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "שמירת הצבע"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "לוח צבעים חדש"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "שינוי שם לוח הצבעים"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "מחיקת לוח הצבעים"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "קופסה חדשה של עפרונות צבע…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "הצבעים שלי"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "בחירת אימג׳"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "בחירה"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "בחירת צבע"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "הצגת הצבעים…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "כבאית"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "פפריקה"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "מדורה"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "ריבת משמש"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "ציפורני חתול"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "מונית"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "קליפת לימון"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "קליפת אגס"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "תפוח ירוק"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "מגרש טניס"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "פרי הוורד"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "פטל"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "פלמינגו"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "נדידת סלמון"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "פלומת אפרסק"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "רפרפת"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "סודה ליים"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "עלה אביבי"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "תה נענע"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "מחט אורן"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "סלק"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "שיח פוקסיה"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "מסטיק"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "סחלב"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "ויסטריה"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "שדה לבנדר"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "שעת בין ערביים"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "סודה ענבים"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "חציל"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "עוגת שזיפים"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "רכבת חצות"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "תלבושת אחידה"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "שרטוט"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "דרדר כחול"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "בריכת שחייה"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "שמיים בהירים"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "קרחון"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "ערפל בנמל"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "לגונה"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "טווס"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "טופי"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "טרקוטה"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "מקל קינמון"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "אבקת קקאו"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "פולי קפה"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "ביסקוויט"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "ארמון בחול"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "כובע קש"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "אוהל חאקי"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "צנצנת זיתים"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "לוח וגיר"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "מרתף פחם"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "צפחה רטובה"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "עופרת של עיפרון"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "ענן גשם"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "פחית"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "חלוק נחל"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "חרסינה"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "שלג טרי"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "שעוות נרות"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "חופשי"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "מקורי"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "ריבוע"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "תיקיות"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "אין תמונות אחרונות"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "היפוך אופקי"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "היפוך אנכי"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "יישור"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "הגדלה והקטנה"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "בפתיחה…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "בשמירה…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "בחירת תמונה אחרת…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "לא ניתן לשמור את התמונה: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "אין מה להדפיס"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "לא ניתן לפתוח את הקובץ: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "העמוד הזה לא קיים"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "התמונה הזו לא קיימת"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "בוטל"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "תמונות"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "בסיסי"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "פסטל"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "שמורים"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "לא ניתן להכין את העמוד: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "לא ניתן להציג את העמוד הזה"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "להצגת קובצי PDF נדרש ״pdftoppm״, שהוא חלק מ-Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "לא ניתן לפתוח את המסמך הזה"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "זה אינו קובץ PDF תקין"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "המסמך הזה מוגן בסיסמה"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "אין במסמך הזה עמוד {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "אין מספיק זיכרון"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "המסמך הזה משתמש בתכונה שאינה נתמכת"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "המסמך הזה פגום"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "הקובץ לא קיים"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "הקובץ הזה אינו תמונה, או שהוא גדול מדי"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "לא ניתן לפתוח את התמונה: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "פורמט התמונה הזה אינו נתמך"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "הזינו מספרי עמודים, למשל 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "גיליון {number, number} מתוך {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "הגיליון הקודם"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "הגיליון הבא"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "מדפסת"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "שמירה כ-PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "לא נמצאו מדפסות"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "הגדרה מוכנה"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "עותקים"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "סידור העותקים ברצף"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "עמודים"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "עמוד {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "טווח"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "צדדים"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "צד אחד"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "דו־צדדי, קצה ארוך"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "דו־צדדי, קצה קצר"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "נייר"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "כיוון"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "לאורך"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "לרוחב"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "לכל גיליון"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "עמוד אחד"
+msgstr[1] "שני עמודים"
+msgstr[2] "{count} עמודים"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "קנה מידה"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "התאמה לנייר"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "שחור־לבן"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "שם ההגדרה המוכנה"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "שמירה כהגדרה מוכנה…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "מחיקת ההגדרה המוכנה"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "שמירה כ-PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "מסמך"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "לא ניתן להכין את עבודת ההדפסה: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "הדפסת ״{name}״"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "שמירת ״{name}״"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "לא ניתן להשתמש כעת במדפסות של מכשירים אחרים"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "נשלח למדפסת"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "שירות ההדפסה לא מגיב"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "שירות ההדפסה לא קיבל את העבודה"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "לא נמצאה מצלמה."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "סורק קודים"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "המצלמה הבאה"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "מעטפה מס׳ 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "״{part}״ אינו עמוד או טווח של עמודים"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "יש רק עמוד אחד"
+msgstr[1] "יש רק שני עמודים"
+msgstr[2] "יש רק {count} עמודים"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "יש בטווח יותר מדי עמודים"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "אין בטווח עמודים"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "אדום"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "ירוק"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "כחול"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "גוון"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "רוויה"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "בהירות"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "ציאן"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "מג׳נטה"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "צהוב"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "שחור"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "אטימות"

@@ -25,17 +25,17 @@ msgstr "תצוגה"
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Insert"
-msgstr ""
+msgstr "הוספה"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Format"
-msgstr ""
+msgstr "עיצוב"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Go"
-msgstr ""
+msgstr "מעבר"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
@@ -45,12 +45,12 @@ msgstr "חלון"
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Help"
-msgstr ""
+msgstr "עזרה"
 
 #. The title of a menu in the menu bar
 msgctxt "menu"
 msgid "Tools"
-msgstr ""
+msgstr "כלים"
 
 msgid "OK"
 msgstr "אישור"
@@ -68,10 +68,10 @@ msgid "Save As…"
 msgstr "שמירה בשם…"
 
 msgid "Save…"
-msgstr ""
+msgstr "שמירה…"
 
 msgid "Don’t Save"
-msgstr ""
+msgstr "לא לשמור"
 
 msgid "Don't Save"
 msgstr "לא לשמור"
@@ -80,43 +80,43 @@ msgid "Delete"
 msgstr "מחיקה"
 
 msgid "Delete…"
-msgstr ""
+msgstr "מחיקה…"
 
 msgid "Remove"
 msgstr "הסרה"
 
 msgid "Remove…"
-msgstr ""
+msgstr "הסרה…"
 
 msgid "Add"
 msgstr "הוספה"
 
 msgid "Add…"
-msgstr ""
+msgstr "הוספה…"
 
 msgid "Create"
-msgstr ""
+msgstr "יצירה"
 
 msgid "Continue"
 msgstr "המשך"
 
 msgid "Skip"
-msgstr ""
+msgstr "דילוג"
 
 msgid "Try Again"
 msgstr "ניסיון חוזר"
 
 msgid "Allow"
-msgstr "אישור גישה"
+msgstr "לאפשר"
 
 msgid "Don’t Allow"
-msgstr ""
+msgstr "לא לאפשר"
 
 msgid "Don't Allow"
-msgstr "לא לאשר"
+msgstr "לא לאפשר"
 
 msgid "Allow Once"
-msgstr ""
+msgstr "לאפשר פעם אחת"
 
 msgid "More Info"
 msgstr "מידע נוסף"
@@ -134,22 +134,22 @@ msgid "Search"
 msgstr "חיפוש"
 
 msgid "Print"
-msgstr ""
+msgstr "הדפסה"
 
 msgid "Print…"
 msgstr "הדפסה…"
 
 msgid "Share"
-msgstr ""
+msgstr "שיתוף"
 
 msgid "Share…"
 msgstr "שיתוף…"
 
 msgid "Undo"
-msgstr "ביטול הפעולה"
+msgstr "ביטול פעולה"
 
 msgid "Redo"
-msgstr "ביצוע מחדש"
+msgstr "ביצוע שוב"
 
 msgid "Cut"
 msgstr "גזירה"
@@ -167,560 +167,560 @@ msgid "Quit"
 msgstr "יציאה"
 
 msgid "Find"
-msgstr ""
+msgstr "חיפוש"
 
 msgid "Find…"
-msgstr ""
+msgstr "חיפוש…"
 
 msgid "Find Next"
-msgstr ""
+msgstr "חיפוש הבא"
 
 msgid "Find Previous"
-msgstr ""
+msgstr "חיפוש הקודם"
 
 msgid "Replace"
-msgstr ""
+msgstr "החלפה"
 
 msgid "Replace…"
-msgstr ""
+msgstr "החלפה…"
 
 msgid "Replace All"
-msgstr ""
+msgstr "החלפת הכול"
 
 #. The verb: a window or so
 msgid "Close"
 msgstr "סגירה"
 
 msgid "Close Window"
-msgstr ""
+msgstr "סגירת החלון"
 
 #. The verb, such as on a button
 msgid "Open"
 msgstr "פתיחה"
 
 msgid "Open…"
-msgstr ""
+msgstr "פתיחה…"
 
 msgid "Open With"
-msgstr ""
+msgstr "פתיחה באמצעות"
 
 msgid "Open With…"
-msgstr ""
+msgstr "פתיחה באמצעות…"
 
 #. To the page before
 msgid "Back"
 msgstr "חזרה"
 
 msgid "Forward"
-msgstr ""
+msgstr "קדימה"
 
 msgid "Next"
-msgstr ""
+msgstr "הבא"
 
 msgid "Previous"
-msgstr ""
+msgstr "הקודם"
 
 #. The verb, not the menu
 msgid "Edit"
-msgstr ""
+msgstr "עריכה"
 
 msgid "Edit…"
-msgstr ""
+msgstr "עריכה…"
 
 msgid "Rename"
-msgstr ""
+msgstr "שינוי שם"
 
 msgid "Rename…"
-msgstr ""
+msgstr "שינוי שם…"
 
 msgid "Duplicate"
-msgstr ""
+msgstr "שכפול"
 
 #. The verb: make a new one
 msgid "New"
-msgstr ""
+msgstr "חדש"
 
 msgid "New Window"
-msgstr ""
+msgstr "חלון חדש"
 
 msgid "New Tab"
-msgstr ""
+msgstr "כרטיסייה חדשה"
 
 msgid "New Folder"
-msgstr ""
+msgstr "תיקייה חדשה"
 
 msgid "Close Tab"
-msgstr ""
+msgstr "סגירת הכרטיסייה"
 
 msgid "Choose…"
-msgstr ""
+msgstr "בחירה…"
 
 msgid "Change…"
-msgstr ""
+msgstr "שינוי…"
 
 msgid "Apply"
-msgstr ""
+msgstr "החלה"
 
 msgid "Reset"
-msgstr ""
+msgstr "איפוס"
 
 #. The verb: what was entered or a list
 msgid "Clear"
-msgstr ""
+msgstr "ניקוי"
 
 msgid "Refresh"
-msgstr ""
+msgstr "רענון"
 
 msgid "Reload"
-msgstr ""
+msgstr "טעינה מחדש"
 
 msgid "Update"
-msgstr ""
+msgstr "עדכון"
 
 msgid "Install"
-msgstr ""
+msgstr "התקנה"
 
 msgid "Install…"
-msgstr ""
+msgstr "התקנה…"
 
 msgid "Uninstall"
-msgstr ""
+msgstr "הסרת התקנה"
 
 msgid "Download"
-msgstr ""
+msgstr "הורדה"
 
 msgid "Export…"
-msgstr ""
+msgstr "ייצוא…"
 
 msgid "Import…"
-msgstr ""
+msgstr "ייבוא…"
 
 #. The verb
 msgid "Show"
-msgstr ""
+msgstr "הצגה"
 
 msgid "Hide"
-msgstr ""
+msgstr "הסתרה"
 
 msgid "Show in Files"
-msgstr ""
+msgstr "הצגה בקבצים"
 
 msgid "Show Info"
-msgstr ""
+msgstr "הצגת מידע"
 
 msgid "Move to Trash"
-msgstr ""
+msgstr "העברה לפח"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "הגדלה"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "הקטנה"
 
 msgid "Actual Size"
-msgstr ""
+msgstr "גודל מקורי"
 
 msgid "Zoom to Fit"
-msgstr ""
+msgstr "התאמה לחלון"
 
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "כניסה למסך מלא"
 
 msgid "Exit Full Screen"
-msgstr ""
+msgstr "יציאה ממסך מלא"
 
 msgid "Customize Toolbar…"
-msgstr ""
+msgstr "התאמת סרגל הכלים…"
 
 msgid "Hide Sidebar"
-msgstr ""
+msgstr "הסתרת סרגל הצד"
 
 msgid "Show Sidebar"
-msgstr ""
+msgstr "הצגת סרגל הצד"
 
 msgid "Play"
-msgstr ""
+msgstr "ניגון"
 
 msgid "Pause"
-msgstr ""
+msgstr "השהיה"
 
 msgid "Resume"
-msgstr ""
+msgstr "המשך"
 
 msgid "Stop"
-msgstr ""
+msgstr "עצירה"
 
 msgid "Mute"
-msgstr ""
+msgstr "השתקה"
 
 msgid "Connect"
-msgstr ""
+msgstr "התחברות"
 
 msgid "Connect…"
-msgstr ""
+msgstr "התחברות…"
 
 msgid "Disconnect"
-msgstr ""
+msgstr "ניתוק"
 
 msgid "Connecting…"
-msgstr ""
+msgstr "בהתחברות…"
 
 msgid "Connected"
-msgstr ""
+msgstr "מחובר"
 
 msgid "Not connected"
-msgstr ""
+msgstr "לא מחובר"
 
 msgid "Loading…"
-msgstr ""
+msgstr "בטעינה…"
 
 msgid "Waiting…"
-msgstr ""
+msgstr "בהמתנה…"
 
 msgid "Searching…"
-msgstr ""
+msgstr "בחיפוש…"
 
 msgid "Paused"
-msgstr ""
+msgstr "מושהה"
 
 msgid "No Results"
-msgstr ""
+msgstr "אין תוצאות"
 
 msgid "No results"
-msgstr ""
+msgstr "אין תוצאות"
 
 msgid "Untitled"
-msgstr ""
+msgstr "ללא שם"
 
 #. No item is chosen
 msgid "None"
-msgstr ""
+msgstr "ללא"
 
 #. Everything of a list
 msgid "All"
-msgstr ""
+msgstr "הכול"
 
 #. The rest of a list of kinds
 msgid "Other"
-msgstr ""
+msgstr "אחר"
 
 msgid "Unknown"
-msgstr ""
+msgstr "לא ידוע"
 
 msgid "Automatic"
-msgstr ""
+msgstr "אוטומטי"
 
 msgid "Default"
-msgstr ""
+msgstr "ברירת מחדל"
 
 #. Something that people have chosen themselves
 msgid "Custom"
-msgstr ""
+msgstr "מותאם אישית"
 
 msgid "Custom…"
-msgstr ""
+msgstr "התאמה אישית…"
 
 #. A state
 msgid "On"
-msgstr ""
+msgstr "פעיל"
 
 #. A state
 msgid "Off"
-msgstr ""
+msgstr "כבוי"
 
 msgid "Yes"
-msgstr ""
+msgstr "כן"
 
 msgid "No"
-msgstr ""
+msgstr "לא"
 
 msgid "Never"
-msgstr ""
+msgstr "אף פעם"
 
 msgid "Always"
-msgstr ""
+msgstr "תמיד"
 
 msgid "Today"
-msgstr ""
+msgstr "היום"
 
 msgid "Yesterday"
-msgstr ""
+msgstr "אתמול"
 
 msgid "Tomorrow"
-msgstr ""
+msgstr "מחר"
 
 msgid "Name"
-msgstr ""
+msgstr "שם"
 
 msgid "Title"
-msgstr ""
+msgstr "כותרת"
 
 msgid "Size"
-msgstr ""
+msgstr "גודל"
 
 #. What kind of file something is
 msgid "Kind"
-msgstr ""
+msgstr "סוג"
 
 msgid "Type"
-msgstr ""
+msgstr "סוג"
 
 msgid "Status"
-msgstr ""
+msgstr "מצב"
 
 msgid "Date"
-msgstr ""
+msgstr "תאריך"
 
 msgid "Time"
-msgstr ""
+msgstr "שעה"
 
 msgid "Description"
-msgstr ""
+msgstr "תיאור"
 
 msgid "Details"
-msgstr ""
+msgstr "פרטים"
 
 msgid "Version"
-msgstr ""
+msgstr "גרסה"
 
 msgid "Password"
-msgstr ""
+msgstr "סיסמה"
 
 msgid "Username"
-msgstr ""
+msgstr "שם משתמש"
 
 msgid "Email"
-msgstr ""
+msgstr "דוא״ל"
 
 #. Such as of a server or a person
 msgid "Address"
-msgstr ""
+msgstr "כתובת"
 
 msgid "Folder"
-msgstr ""
+msgstr "תיקייה"
 
 #. A file, not the menu
 msgid "File"
-msgstr ""
+msgstr "קובץ"
 
 msgid "Files"
-msgstr ""
+msgstr "קבצים"
 
 msgid "Device"
-msgstr ""
+msgstr "מכשיר"
 
 msgid "Devices"
-msgstr ""
+msgstr "מכשירים"
 
 msgid "Computer"
-msgstr ""
+msgstr "מחשב"
 
 msgid "Phone"
-msgstr ""
+msgstr "טלפון"
 
 msgid "Color"
-msgstr ""
+msgstr "צבע"
 
 msgid "Font"
-msgstr ""
+msgstr "גופן"
 
 msgid "Language"
-msgstr ""
+msgstr "שפה"
 
 msgid "Region"
-msgstr ""
+msgstr "אזור"
 
 msgid "General"
-msgstr ""
+msgstr "כללי"
 
 msgid "Appearance"
-msgstr ""
+msgstr "מראה"
 
 msgid "Advanced"
-msgstr ""
+msgstr "מתקדם"
 
 msgid "Privacy"
-msgstr ""
+msgstr "פרטיות"
 
 msgid "Notifications"
-msgstr ""
+msgstr "עדכונים"
 
 msgid "Keyboard"
-msgstr ""
+msgstr "מקלדת"
 
 #. The hardware
 msgid "Display"
-msgstr ""
+msgstr "צג"
 
 msgid "Sound"
-msgstr ""
+msgstr "צליל"
 
 msgid "Network"
-msgstr ""
+msgstr "רשת"
 
 msgid "Battery"
-msgstr ""
+msgstr "סוללה"
 
 msgid "Storage"
-msgstr ""
+msgstr "אחסון"
 
 #. RAM
 msgid "Memory"
-msgstr ""
+msgstr "זיכרון"
 
 msgid "Help"
 msgstr "עזרה"
 
 msgid "Learn More"
-msgstr ""
+msgstr "מידע נוסף"
 
 msgid "Get Started"
-msgstr ""
+msgstr "תחילת העבודה"
 
 msgid "Sign In"
-msgstr ""
+msgstr "התחברות"
 
 msgid "Sign In…"
-msgstr ""
+msgstr "התחברות…"
 
 msgid "Sign Out"
-msgstr ""
+msgstr "התנתקות"
 
 msgid "Turn On"
-msgstr ""
+msgstr "הפעלה"
 
 msgid "Turn Off"
-msgstr ""
+msgstr "כיבוי"
 
 #. The side
 msgid "Left"
-msgstr ""
+msgstr "שמאל"
 
 #. The side
 msgid "Right"
-msgstr ""
+msgstr "ימין"
 
 msgid "Center"
-msgstr ""
+msgstr "מרכז"
 
 #. The edge
 msgid "Top"
-msgstr ""
+msgstr "למעלה"
 
 msgid "Bottom"
-msgstr ""
+msgstr "למטה"
 
 msgid "Small"
-msgstr ""
+msgstr "קטן"
 
 msgid "Medium"
-msgstr ""
+msgstr "בינוני"
 
 msgid "Large"
-msgstr ""
+msgstr "גדול"
 
 #. The appearance, as opposed to dark
 msgid "Light"
-msgstr ""
+msgstr "בהיר"
 
 msgid "Dark"
-msgstr ""
+msgstr "כהה"
 
 msgid "Desktop"
-msgstr ""
+msgstr "שולחן העבודה"
 
 msgid "Downloads"
-msgstr ""
+msgstr "הורדות"
 
 msgid "Documents"
-msgstr ""
+msgstr "מסמכים"
 
 msgid "Pictures"
-msgstr ""
+msgstr "תמונות"
 
 msgid "Music"
-msgstr ""
+msgstr "מוזיקה"
 
 msgid "Videos"
-msgstr ""
+msgstr "סרטונים"
 
 #. The place
 msgid "Trash"
-msgstr ""
+msgstr "פח"
 
 msgid "Quick Look"
-msgstr ""
+msgstr "מבט מהיר"
 
 #. The verb
 msgid "Send"
-msgstr ""
+msgstr "שליחה"
 
 msgid "Send…"
-msgstr ""
+msgstr "שליחה…"
 
 msgid "Receive"
-msgstr ""
+msgstr "קבלה"
 
 #. Such as files that were opened lately
 msgid "Recent"
-msgstr ""
+msgstr "אחרונים"
 
 msgid "Favorites"
-msgstr ""
+msgstr "מועדפים"
 
 msgid "Sort By"
-msgstr ""
+msgstr "מיון לפי"
 
 msgid "View As"
-msgstr ""
+msgstr "הצגה בתור"
 
 #. A way to show items
 msgid "List"
-msgstr ""
+msgstr "רשימה"
 
 msgid "Grid"
-msgstr ""
+msgstr "רשת"
 
 msgid "Error"
-msgstr ""
+msgstr "שגיאה"
 
 msgid "Warning"
-msgstr ""
+msgstr "אזהרה"
 
 #. Shown for a moment after copying something
 msgid "Copied"
-msgstr ""
+msgstr "הועתק"
 
 msgid "Move Up"
-msgstr ""
+msgstr "העברה למעלה"
 
 msgid "Move Down"
-msgstr ""
+msgstr "העברה למטה"
 
 msgid "Rotate Left"
-msgstr ""
+msgstr "סיבוב שמאלה"
 
 msgid "Rotate Right"
-msgstr ""
+msgstr "סיבוב ימינה"
 
 msgid "Previous Tab"
-msgstr ""
+msgstr "הכרטיסייה הקודמת"
 
 msgid "Next Tab"
-msgstr ""
+msgstr "הכרטיסייה הבאה"
 
 #. The verb: keep at the top
 msgid "Pin"
-msgstr ""
+msgstr "נעיצה"
 
 msgid "Unpin"
-msgstr ""
+msgstr "ביטול נעיצה"
 
 msgid "Preview"
-msgstr ""
+msgstr "תצוגה מקדימה"
 
 msgid "Options"
-msgstr ""
+msgstr "אפשרויות"
 
 msgid "Not Now"
-msgstr ""
+msgstr "לא עכשיו"

@@ -1,0 +1,99 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "أُلغي التثبيت."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "لم تُثبت الحزمة لأن نظامك لا يثق بتوقيعها."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "تتطلب هذه الحزمة قبول ترخيص. ثبّتها في طرفية بدلاً من ذلك."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "أبلغ PackageKit عن خطأ غير معروف."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "لم تُثبت الحزمة لأنها كانت ستزيل \"{name}\"."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "جارٍ قراءة مصادر الحزم"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "جارٍ التنزيل"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "جارٍ التثبيت"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "جارٍ تحديد الاعتماديات"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "جارٍ التحقق من التوقيعات"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "في انتظار انتهاء تثبيت آخر"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "في انتظار كلمة سرك"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "لا توجد حزم"
+msgstr[1] "حزمة واحدة"
+msgstr[2] "حزمتان"
+msgstr[3] "{count} حزم"
+msgstr[4] "{count} حزمة"
+msgstr[5] "{count} حزمة"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "لا توجد حزم، {size}"
+msgstr[1] "حزمة واحدة، {size}"
+msgstr[2] "حزمتان، {size}"
+msgstr[3] "{count} حزم، {size}"
+msgstr[4] "{count} حزمة، {size}"
+msgstr[5] "{count} حزمة، {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit لا يستجيب: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "توقف PackageKit بشكل غير متوقع."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+msgstr "لم يُعثر على \"{name}\" في مصادر حزم نظامك. حدّث المصادر، ثم أعد المحاولة."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "لا يمكن الاتصال بـ D-Bus الخاص بالنظام: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "تطبيق"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "كلمات السر"
