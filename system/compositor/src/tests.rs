@@ -4199,6 +4199,38 @@ fn safe_areas() {
     }
 }
 
+/// What a keyboard pushes up goes back down together with it.
+#[test]
+fn safe_areas_with_a_transition() {
+    let mut app = app();
+    let bottom = |app: &App| get::<ComputedNode>(app, "foot").padding.max_inset.y;
+    send(
+        &mut app,
+        "+view w class='absolute w-[400px] h-[300px] transition-all' safe-area='0 0 200' {
+           +view foot class='w-full pb-safe' }",
+    );
+    // Only with a transition of its own
+    send(&mut app, "@view w safe-area='0 0 100' transition=none");
+    assert_eq!(bottom(&app), 100.0);
+    send(
+        &mut app,
+        "@view w safe-area='0 0 20' transition='safe-area 60ms linear'",
+    );
+    assert!(bottom(&app) > 20.0, "{}", bottom(&app));
+    let mut steps = vec![bottom(&app)];
+    for _ in 0..100 {
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        app.update();
+        steps.push(bottom(&app));
+        if bottom(&app) == 20.0 {
+            break;
+        }
+    }
+    assert!(steps.is_sorted_by(|a, b| a >= b), "{steps:?}");
+    assert!(steps.iter().any(|s| (25.0..95.0).contains(s)), "{steps:?}");
+    assert_eq!(steps.last(), Some(&20.0));
+}
+
 /// Corners with the center of those of the closest rounded thing around them
 #[test]
 fn concentric_corners() {

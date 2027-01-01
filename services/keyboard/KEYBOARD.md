@@ -34,6 +34,7 @@ pixels of the keyboard have no keys, for the bar with which one goes home.
 
 A finger that scrolls what is above, and gets to the keys, pulls them down with it. The compositor tells the `ime` so with `!pull`, see
 [`INPUT.md`](../../system/compositor/INPUT.md#input-methods). Halfway down, or if the finger is fast, they stay away as after the hide key.
+The `reserve` gets lower with them, with the flag `pulled`, so what they push up, such as the address bar of the browser, comes along.
 
 It is as wide as the screen, but not wider than 760 pixels, in the middle, unless there is space for the keys of a computer.
 

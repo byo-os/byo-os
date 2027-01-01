@@ -123,8 +123,8 @@ People and programs with the profile `hardware` turn it with a message to the se
 When it changes, the last picture stays until nobody has anything more to say, for 350 ms at most. Then it turns within the display, gets the shape of the new one on the way, and
 fades into it. Without motion, it only fades. `screens/turn.rs` has the steps.
 
-In a window on a computer, the display lies there like a phone on a table, so what is in it is on its side. ⌃⇧F7 turns a phone to the left. With `--turn-window`
-(`./run.sh --phone --turn-window`), the window gets the other shape instead, and everything stays upright, without the motion. `--size 844x390` is one that was built wide.
+In a window on a computer, the display lies there like a phone on a table, so what is in it is on its side. ⌃⇧F7 turns a phone to the left. With `--turn-window`,
+as `./run.sh --phone` has it, the window gets the other shape instead, and everything stays upright, without the motion. `./run.sh --phone --turn-inside` is for looking at that. `--size 844x390` is one that was built wide.
 
 ## In a window
 

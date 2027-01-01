@@ -445,6 +445,9 @@ keyboard on the screen the flag `keyboard`:
 +reserve space bottom=273 keyboard
 ```
 
+What is above a keyboard moves as fast as that when it comes, leaves or has another height (`FIRM` of `byo_kit::motion`). While a finger
+pulls it down, it says `pulled` and how high it still is, and all is right above it at once.
+
 The flag `dock` is for the one that minimized windows go to. If it doesn't take any space, as it is
 hidden, `side` says where it is: `left`, `top`, `right` or `bottom`. With the flag `always`, windows
 don't cover the panel in the full screen either.

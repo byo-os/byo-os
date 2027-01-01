@@ -1035,11 +1035,18 @@ fn pulling_it_down() {
     let top = t.service.board_top();
     let pull = |down: f64, more: &str| format!("!pull 0 screen-ime client-y={} {more}", top + down);
     has(&t.send(&pull(10.0, "type=start")), "translate-y=10");
-    has(&t.send(&pull(60.0, "type=move")), "translate-y=60");
+    let out = t.send(&pull(60.0, "type=move"));
+    has(&out, "translate-y=60");
+    // What is above it comes along.
+    has(&out, "+reserve space bottom=213 keyboard pulled");
     // Not far enough, and then quickly
-    has(&t.send(&pull(60.0, "type=end speed=0")), "translate-y=0");
+    let out = t.send(&pull(60.0, "type=end speed=0"));
+    has(&out, "translate-y=0");
+    has(&out, "+reserve space bottom=273 keyboard");
+    lacks(&out, "pulled");
     t.send(&pull(20.0, "type=start"));
     let out = t.send(&pull(40.0, "type=end speed=900"));
     lacks(&out, "translate-y=0");
     has(&out, "translate-y=");
+    has(&out, "-reserve space");
 }

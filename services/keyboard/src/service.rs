@@ -1424,10 +1424,13 @@ impl Service {
         let new = self.is_shown.then(|| {
             // Windows keep their size, and have that much less of it that isn't covered.
             let takes = self.board.takes;
+            // What is above it goes down with it.
+            let pulled = self.pull.unwrap_or(0.0);
             let mut props = vec![
-                val("bottom", format!("{:.0}", takes.bottom)),
+                val("bottom", format!("{:.0}", (takes.bottom - pulled).max(0.0))),
                 flag("keyboard"),
             ];
+            flag_if(&mut props, "pulled", self.pull.is_some());
             for (name, size) in [("left", takes.left), ("right", takes.right)] {
                 if size > 0.0 {
                     props.push(val(name, format!("{size:.0}")));
@@ -1443,7 +1446,7 @@ impl Service {
                     .panes
                     .first()
                     .map_or(self.board.width, |p| p.at.w);
-                let (x, y) = (self.board.x, self.board.y);
+                let (x, y) = (self.board.x, self.board.y + pulled);
                 let at = format!("{x:.0} {y:.0} {width:.0}");
                 props.push(val("candidates-at", at));
             }

@@ -178,6 +178,8 @@ struct Reserve {
     is_safe: bool,
     /// It is a keyboard on the screen, which comes and goes.
     is_keyboard: bool,
+    /// A finger has hold of it.
+    is_pulled: bool,
 }
 
 struct Daemon {
