@@ -326,7 +326,9 @@ impl FontStore {
     /// Where characters of a text come from that its font doesn't have.
     fn fallback(&self, text: &str, lang: Option<&str>) -> Vec<FontSource> {
         let lang = lang.and_then(han_lang).or_else(|| guess_lang(text));
-        let lang = lang.or_else(|| han_lang(&self.lang)).unwrap_or_default();
+        let chosen = || han_lang(crate::style::theme::current().language.as_deref()?);
+        let lang = lang.or_else(chosen).or_else(|| han_lang(&self.lang));
+        let lang = lang.unwrap_or_default();
         let (first, rest): (Vec<_>, Vec<_>) =
             self.fallback.han.iter().partition(|h| h.lang == lang);
         let han = first.into_iter().chain(rest).map(|h| &h.family);
@@ -1210,6 +1212,14 @@ mod tests {
         assert_eq!(
             first(&store, "です", Some("zh")),
             FontSource::family("Noto Sans SC")
+        );
+        // The one that someone has chosen counts more than that of the system.
+        let mut theme = crate::style::theme::current();
+        theme.language = Some("zh-TW".into());
+        crate::style::theme::set(theme);
+        assert_eq!(
+            first(&store, "漢字", None),
+            FontSource::family("Noto Sans TC")
         );
     }
 

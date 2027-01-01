@@ -21,7 +21,7 @@ use bevy::camera::RenderTarget;
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
 use bevy::text::LineHeight;
-use bevy::ui::ScrollPosition;
+use bevy::ui::{InlineDirection, ScrollPosition};
 use byo::protocol::EventKind;
 
 use crate::buffer::Picture;
@@ -630,6 +630,11 @@ fn style_node(
     let d = Node::default();
     let mut node = Node::clone(&style.node);
     node.display = r.display.as_ref().map_or(d.display, |v| v.to_bevy());
+    node.direction = if r.around.is_rtl() {
+        InlineDirection::Rtl
+    } else {
+        InlineDirection::Ltr
+    };
     node.flex_direction = r
         .flex_direction
         .as_ref()
@@ -1202,7 +1207,15 @@ pub fn reconcile_text(
         let justify = resolved
             .text_align
             .as_ref()
-            .map_or(Justify::default(), |a| a.to_bevy());
+            // Without this, a time or an untranslated word would be at the other side than the rest.
+            .map_or(
+                if props.around.is_rtl() {
+                    Justify::Right
+                } else {
+                    Justify::default()
+                },
+                |a| a.to_bevy(),
+            );
         let linebreak = resolved
             .white_space
             .as_ref()

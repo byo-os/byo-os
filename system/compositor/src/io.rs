@@ -227,7 +227,7 @@ impl Overtaking {
             byo::Command::Message { .. } | byo::Command::Destroy { .. } => true,
             byo::Command::Upsert { props, .. } => props.iter().any(|p| match p {
                 byo::Prop::Boolean { key } | byo::Prop::Value { key, .. } => key == "autofocus",
-                byo::Prop::Remove { .. } => false,
+                byo::Prop::Remove { .. } | byo::Prop::Refer { .. } => false,
             }),
             _ => false,
         })

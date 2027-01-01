@@ -4,6 +4,8 @@
 //! class by setting the corresponding field on [`ViewProps`]. Unknown classes
 //! are silently ignored.
 
+use std::borrow::Cow;
+
 use crate::props::types::parse_f32;
 use bevy::prelude::*;
 
@@ -35,14 +37,14 @@ pub fn applicable(class_str: &str, around: Around, mut apply: impl FnMut(&str)) 
             continue;
         };
         let Some(name) = class.strip_prefix("skin-") else {
-            apply(class);
+            apply(&sided(class, around));
             continue;
         };
         for class in theme.skin(name).split_whitespace() {
             // One can't have others in it, so that this has an end.
             let class = without_variants(class, &theme, around);
             if let Some(class) = class.filter(|c| !c.starts_with("skin-")) {
-                apply(class);
+                apply(&sided(class, around));
             }
         }
         // Nobody else can write this, as it would be a skin of that name.
@@ -50,6 +52,41 @@ pub fn applicable(class_str: &str, around: Around, mut apply: impl FnMut(&str)) 
             apply(&format!("{SKIN_IMAGE}{name}"));
         }
     }
+}
+
+/// `pl-4` for `ps-4`, or `pr-4` if rows begin at the right, and the same for all others that are about the start and the end
+fn sided(class: &str, around: Around) -> Cow<'_, str> {
+    const SIDES: [(&str, &str, &str); 14] = [
+        ("ps", "pl", "pr"),
+        ("pe", "pr", "pl"),
+        ("ms", "ml", "mr"),
+        ("me", "mr", "ml"),
+        ("start", "left", "right"),
+        ("end", "right", "left"),
+        ("border-s", "border-l", "border-r"),
+        ("border-e", "border-r", "border-l"),
+        ("rounded-s", "rounded-l", "rounded-r"),
+        ("rounded-e", "rounded-r", "rounded-l"),
+        ("rounded-ss", "rounded-tl", "rounded-tr"),
+        ("rounded-se", "rounded-tr", "rounded-tl"),
+        ("rounded-es", "rounded-bl", "rounded-br"),
+        ("rounded-ee", "rounded-br", "rounded-bl"),
+    ];
+    if class == "text-start" || class == "text-end" {
+        let is_left = (class == "text-start") != around.is_rtl();
+        return if is_left { "text-left" } else { "text-right" }.into();
+    }
+    let plain = class.strip_prefix('-').unwrap_or(class);
+    let sign = &class[..class.len() - plain.len()];
+    for (name, ltr, rtl) in SIDES {
+        if let Some(rest) = plain.strip_prefix(name)
+            && (rest.is_empty() || rest.starts_with('-'))
+        {
+            let side = if around.is_rtl() { rtl } else { ltr };
+            return format!("{sign}{side}{rest}").into();
+        }
+    }
+    class.into()
 }
 
 /// What is left of a class like `dark:bg-black`, if it counts
@@ -65,6 +102,8 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
             "motion-safe" => !theme.has_reduced_motion,
             "phone" => theme.is_phone,
             "desktop" => !theme.is_phone,
+            "rtl" => around.is_rtl(),
+            "ltr" => !around.is_rtl(),
             _ => match around.applies(variant) {
                 Some(applies) => applies,
                 None => break,
@@ -2234,6 +2273,21 @@ mod tests {
         let mut props = ViewProps::default();
         apply_classes(&mut props, classes);
         props
+    }
+
+    /// The start is the right side if it is written from there.
+    #[test]
+    fn starts_and_ends() {
+        let of = |classes: &str, around| {
+            let mut all = Vec::new();
+            applicable(classes, around, |class| all.push(class.to_owned()));
+            all.join(" ")
+        };
+        let classes = "ps-4 -ms-2 end-0 border-s rounded-e-lg rounded-ss-md text-start rtl:p-1 pl-2 rounded-sm border-slate-500 me-auto start";
+        let ltr = "pl-4 -ml-2 right-0 border-l rounded-r-lg rounded-tl-md text-left pl-2 rounded-sm border-slate-500 mr-auto left";
+        let rtl = "pr-4 -mr-2 left-0 border-r rounded-l-lg rounded-tr-md text-right p-1 pl-2 rounded-sm border-slate-500 ml-auto right";
+        assert_eq!(of(classes, Around::NOTHING), ltr);
+        assert_eq!(of(classes, crate::style::breakpoint::RTL), rtl);
     }
 
     fn assert_color_approx(actual: Color, expected: Color) {

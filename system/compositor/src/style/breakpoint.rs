@@ -57,6 +57,30 @@ pub struct Around {
     pub is_phone: Option<bool>,
     /// The accent color of those that have one of their own
     pub accent: Option<[u8; 3]>,
+    direction: Direction,
+}
+
+/// Where lines and rows begin. Only what has `dir-auto` is turned around with the language, as whoever draws it has to
+/// be ready for that. See `services/localization/LOCALIZATION.md`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+enum Direction {
+    #[default]
+    Ltr,
+    Rtl,
+    /// That of the language
+    Auto,
+}
+
+/// What the classes of a view say about it
+fn direction(props: &ViewProps) -> Option<Direction> {
+    let classes = props.class.as_deref()?.split_whitespace();
+    let found = classes.filter_map(|class| match class {
+        "dir-ltr" => Some(Direction::Ltr),
+        "dir-rtl" => Some(Direction::Rtl),
+        "dir-auto" => Some(Direction::Auto),
+        _ => None,
+    });
+    found.last()
 }
 
 fn reached(steps: &[(&str, f32)], width: f32) -> u8 {
@@ -70,6 +94,7 @@ impl Around {
         container: 0,
         is_phone: None,
         accent: None,
+        direction: Direction::Ltr,
     };
 
     fn of(width: f32) -> Self {
@@ -78,6 +103,16 @@ impl Around {
             container: reached(&CONTAINER, width),
             is_phone: None,
             accent: None,
+            direction: Direction::Ltr,
+        }
+    }
+
+    /// Whether rows begin at the right
+    pub fn is_rtl(self) -> bool {
+        match self.direction {
+            Direction::Ltr => false,
+            Direction::Rtl => true,
+            Direction::Auto => super::theme::current().is_rtl,
         }
     }
 
@@ -178,6 +213,7 @@ impl Breakpoints {
                 [color[0], color[1], color[2]]
             });
         }
+        around.direction = direction(props).unwrap_or(around.direction);
         let Some(device) = props.device.as_deref().filter(|d| screens::is_device(d)) else {
             return around;
         };
@@ -197,6 +233,7 @@ impl Breakpoints {
             inside = own.unwrap_or(around);
             inside.is_phone = around.is_phone;
             inside.accent = around.accent;
+            inside.direction = around.direction;
         } else if kind.is_container {
             inside.container = own.unwrap_or(around).container;
         }
@@ -304,6 +341,7 @@ pub fn inherit(
                         .unwrap_or_else(|| breakpoints.on_screen(nodes.get(root_of(layer)).ok()));
                     around.is_phone = found.is_phone;
                     around.accent = found.accent;
+                    around.direction = found.direction;
                 }
                 around
             })
@@ -346,6 +384,12 @@ fn children_of<'a>(
 ) -> impl Iterator<Item = Entity> + 'a {
     children.get(entity).into_iter().flat_map(|c| c.iter())
 }
+
+#[cfg(test)]
+pub const RTL: Around = Around {
+    direction: Direction::Rtl,
+    ..Around::NOTHING
+};
 
 #[cfg(test)]
 mod tests {

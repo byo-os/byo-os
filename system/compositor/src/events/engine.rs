@@ -386,7 +386,7 @@ impl Ack {
             props.iter().any(|p| match p {
                 Prop::Value { key, value } => key == name && value == "true",
                 Prop::Boolean { key } => key == name,
-                Prop::Remove { .. } => false,
+                Prop::Remove { .. } | Prop::Refer { .. } => false,
             })
         };
         Self {

@@ -47,7 +47,7 @@ impl FromProps for PaletteProps {
                 Prop::Value { key, value } => {
                     self.0.insert(key.to_string(), value.to_string());
                 }
-                Prop::Remove { key } => {
+                Prop::Remove { key } | Prop::Refer { key, .. } => {
                     self.0.remove(&**key);
                 }
                 Prop::Boolean { .. } => {}

@@ -30,7 +30,7 @@ impl FromProps for NativeProps {
                 Prop::Boolean { key } => {
                     self.0.insert(key.to_string(), "true".to_owned());
                 }
-                Prop::Remove { key } => {
+                Prop::Remove { key } | Prop::Refer { key, .. } => {
                     self.0.remove(&**key);
                 }
             }
@@ -89,7 +89,7 @@ pub fn keep_aria(world: &mut World, entity: Entity, props: &[Prop], is_all: bool
         match prop {
             Prop::Value { value, .. } => new.0.insert(key.to_owned(), value.to_string()),
             Prop::Boolean { .. } => new.0.insert(key.to_owned(), "true".to_owned()),
-            Prop::Remove { .. } => new.0.remove(key),
+            Prop::Remove { .. } | Prop::Refer { .. } => new.0.remove(key),
         };
     }
     let old = world.get::<Aria>(entity);
