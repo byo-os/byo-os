@@ -7,6 +7,7 @@ use std::sync::mpsc::{self, Sender};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::apps::Badge;
 use byo_kit::objects::text;
 use byo_kit::opening;
 use byo_kit::out::{SharedOut, flag, val};
@@ -92,6 +93,7 @@ pub struct Desk {
     settings: Settings,
     /// What others know about conversations
     told: BTreeMap<String, Vec<Prop>>,
+    badge: Badge,
     versions: HashMap<String, i64>,
     version: i64,
     unread: i64,
@@ -162,6 +164,7 @@ impl Desk {
                 downloads: true,
             },
             told: BTreeMap::new(),
+            badge: Badge::new("byo-chat"),
             versions: HashMap::new(),
             version: 0,
             unread: 0,
@@ -311,6 +314,7 @@ impl Desk {
             val("unread", self.unread.to_string()),
         ];
         self.out.batch(|em| em.patch("messages", ALL, &props));
+        self.badge.tell(self.unread.max(0) as usize, &self.out);
         self.forget_old_news(now);
     }
 

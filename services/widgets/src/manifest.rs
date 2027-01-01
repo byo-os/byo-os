@@ -28,6 +28,8 @@ pub struct Manifest {
     pub widget: Vec<Widget>,
     #[serde(default)]
     pub icon: Vec<Icon>,
+    #[serde(default)]
+    pub badge: Vec<Badge>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Deserialize)]
@@ -67,6 +69,16 @@ pub struct Icon {
     pub live: bool,
 }
 
+/// The badge of an app that a provider knows, so that it is also right while the app is closed
+#[derive(Debug, Clone, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "kebab-case", deny_unknown_fields)]
+pub struct Badge {
+    /// As in the name of its `.desktop` file
+    pub app: String,
+    /// What the provider calls it
+    pub widget: String,
+}
+
 impl Widget {
     pub fn sizes(&self) -> Vec<Size> {
         let sizes: Vec<Size> = self.sizes.iter().filter_map(|s| Size::of(s)).collect();
@@ -100,6 +112,7 @@ impl Manifest {
         manifest.name = name.into_owned();
         let mut names = manifest.widget.iter().map(|w| &w.id).collect::<Vec<_>>();
         names.extend(manifest.icon.iter().flat_map(|i| [&i.app, &i.widget]));
+        names.extend(manifest.badge.iter().flat_map(|b| [&b.app, &b.widget]));
         names.push(&manifest.name);
         match names.into_iter().find(|n| !is_name(n)) {
             Some(name) => Err(format!(
@@ -184,6 +197,11 @@ impl Manifests {
 
     pub fn icon(&self, app: &str) -> Option<(&Manifest, &Icon)> {
         self.icons().find(|(_, icon)| icon.app == app)
+    }
+
+    pub fn badge(&self, app: &str) -> Option<(&Manifest, &Badge)> {
+        let mut all = self.0.values();
+        all.find_map(|m| Some((m, m.badge.iter().find(|b| b.app == app)?)))
     }
 
     pub fn icons(&self) -> impl Iterator<Item = (&Manifest, &Icon)> {

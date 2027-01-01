@@ -461,14 +461,15 @@ impl WebApp {
         }
     }
 
-    /// The number at the icon, which only the pages of the app itself have
+    /// The number at the icon, which only the pages of the app itself have. It stays until they say something else, also while
+    /// the app is closed.
     fn badge(&self, props: &[Prop]) {
         let badge = match get(props, "count") {
             Some(count) => val("badge", count),
             None if has(props, "dot") => flag("badge"),
             None => Prop::remove("badge"),
         };
-        self.page(|page| page.patch("app", "main", &[badge]));
+        self.page(|page| page.patch("app", "main", &[badge, flag("badge-stays")]));
     }
 
     // Closing

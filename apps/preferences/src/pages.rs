@@ -309,7 +309,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 180] = [
+pub static SETTINGS: [Setting; 182] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -366,6 +366,8 @@ pub static SETTINGS: [Setting; 180] = [
     ("windows", "shelf-show-r", tr_later!("Show the shelf"), trc_later!("search", "drag and drop hold dragging staging edge shake")),
     ("windows", "shelf-side-r", tr_later!("Shelf position"), trc_later!("search", "drag and drop side left right edge of the screen")),
     ("notifications", "quiet-r", tr_later!("Do Not Disturb"), trc_later!("search", "notifications quiet silent focus")),
+    ("programs", "background-r", tr_later!("Refresh apps in the background"), trc_later!("search", "background refresh update fetch news battery data closed")),
+    ("notifications", "badge-r", tr_later!("Show badges on app icons"), trc_later!("search", "badge count number unread dock taskbar red dot")),
     ("keys", "keys", tr_later!("Keyboard shortcuts"), trc_later!("search", "keys mac pc command control")),
     ("keys", "key-navigation-r", tr_later!("Keyboard navigation"), trc_later!("search", "tab focus buttons controls accessibility")),
     ("keys", "text-editing-r", tr_later!("Text editing"), trc_later!("search", "editing emacs vim keys")),

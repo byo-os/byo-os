@@ -56,6 +56,8 @@ pub struct App {
     pub entry: bool,
     /// It belongs to something else, such as our desktop, and isn't offered without that.
     pub part_of: Option<String>,
+    /// After how many minutes it wants to be started in the background again
+    pub background: Option<u32>,
     /// Those that not every app has
     pub services: Vec<String>,
     pub needs: Vec<String>,
@@ -141,6 +143,10 @@ impl App {
             ("MimeType", list(&types)),
             ("StartupWMClass", self.id.clone()),
             ("X-BYO-Protocol", "true".to_owned()),
+            (
+                "X-BYO-Background",
+                self.background.map(|m| m.to_string()).unwrap_or_default(),
+            ),
             ("X-BYO-Continue", list(&self.continues)),
             ("X-BYO-Share", list(&self.shares)),
             ("OnlyShowIn", "BYO;".to_owned()),

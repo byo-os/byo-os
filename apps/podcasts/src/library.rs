@@ -302,6 +302,10 @@ impl Library {
         items.filter(|i| self.is_new(show, i)).count()
     }
 
+    pub fn all_new(&self) -> usize {
+        self.kept.shows.iter().map(|s| self.count_new(s)).sum()
+    }
+
     /// How long an episode is, in seconds, or 0 if nobody knows
     pub fn duration(&self, id: &str) -> f64 {
         let known = self.mark(id).duration;

@@ -2774,6 +2774,26 @@ msgid "notifications quiet silent focus"
 msgstr "сповіщення тиша тихо фокус не турбувати"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Refresh apps in the background"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background refresh update fetch news battery data closed"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/programs.rs
+msgid "Show badges on app icons"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "badge count number unread dock taskbar red dot"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "keys mac pc command control"
 msgstr "клавіші mac pc command control"
@@ -3922,6 +3942,24 @@ msgstr "Вкладки внизу"
 #: apps/preferences/src/programs.rs
 msgid "Separate page"
 msgstr "Окрема сторінка"
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Badges"
+msgstr ""
+
+#: apps/preferences/src/programs.rs
+msgid "Such as the number of unread messages, also when the app is closed"
+msgstr ""
+
+#: apps/preferences/src/programs.rs
+#: apps/preferences/src/undo.rs
+msgid "Background Refresh"
+msgstr ""
+
+#: apps/preferences/src/programs.rs
+msgid "Apps check for new content while they’re closed, but not when the battery is low or the network is metered"
+msgstr ""
 
 #: apps/preferences/src/programs.rs
 msgid "Search apps"

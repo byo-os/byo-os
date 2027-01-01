@@ -251,19 +251,11 @@ msgid "is today"
 msgstr ""
 
 #: services/widgets/standard/src/clock.rs
-msgid "day until"
+msgid "{count, plural, one {day since} other {days since}}"
 msgstr ""
 
 #: services/widgets/standard/src/clock.rs
-msgid "day since"
-msgstr ""
-
-#: services/widgets/standard/src/clock.rs
-msgid "days since"
-msgstr ""
-
-#: services/widgets/standard/src/clock.rs
-msgid "days until"
+msgid "{count, plural, one {day until} other {days until}}"
 msgstr ""
 
 #: services/widgets/standard/src/clock.rs

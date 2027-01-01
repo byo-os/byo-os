@@ -8,6 +8,7 @@ use crate::devices;
 use crate::finding::Index;
 use crate::parts::{button, card, row, select, switch, with_own};
 use crate::privacy::Privacy;
+use crate::programs::Programs;
 use crate::settings::Settings;
 
 /// “Files and Search”: `byo-files` and `byo-search`. `has_others`: there are other devices of one’s own.
@@ -178,7 +179,12 @@ pub fn draw_lock(settings: &Settings, page: &mut Page) {
 }
 
 /// “Notifications”: `byo-panel` shows them, and the orchestrator knows who may have some.
-pub fn draw_notifications(settings: &Settings, privacy: &Privacy, page: &mut Page) {
+pub fn draw_notifications(
+    settings: &Settings,
+    privacy: &Privacy,
+    programs: &Programs,
+    page: &mut Page,
+) {
     card("quiet", "", page, |page| {
         let note = tr!("Only urgent notifications pop up. All others go to the list.");
         row("quiet-r", tr!("Do Not Disturb"), note, page, |page| {
@@ -186,6 +192,7 @@ pub fn draw_notifications(settings: &Settings, privacy: &Privacy, page: &mut Pag
             switch("opt-panel-do-not-disturb", is_on, page);
         });
     });
+    programs.draw_badges(settings, page);
     privacy.draw_one("notifications", true, page);
 }
 

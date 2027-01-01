@@ -292,13 +292,21 @@ fn views_hear_how_large_they_should_be() {
 fn views_with_longer_text_should_be_higher() {
     let (mut app, out) = app_with_output();
     let app = &mut app;
-    let short = fits(
+    let mut short = fits(
         app,
         &out,
         "+view a:w class=\"flex flex-col w-[200px] h-[100px]\" events=fit {
            +view a:all class=\"flex-1 min-h-0 flex-col overflow-y-scroll\" {
              +text a:t class=\"w-full shrink-0\" content=mm } }",
     );
+    // Text has no height before its font is there, which is read in the background.
+    for _ in 0..1000 {
+        if short.last().is_some_and(|height| *height > 0.0) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+        short.extend(fits(app, &out, ""));
+    }
     let words = "mmm ".repeat(60);
     let long = fits(app, &out, &format!("@text a:t content=\"{words}\""));
     assert!(long.last() > short.last(), "{short:?} {long:?}");

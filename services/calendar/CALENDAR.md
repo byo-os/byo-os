@@ -81,6 +81,9 @@ At the time of `remind`, there is a notification with "Complete" and "Snooze 1 H
 Those that nobody has answered, and those from up to a week ago while the computer was off, are shown after a restart. Which
 ones that are is in `~/.local/share/byo-os/calendar/reminded`.
 
+How many are due, or were due before, is the [badge](../apps/APPS.md#badges) of `byo-reminders`, also while it is closed. Those for a whole
+day count from its beginning.
+
 The profile `calendar` is for this, too.
 
 ## Settings

@@ -37,6 +37,8 @@ use ui::{Does, Element, Lower, Timeline};
 const VIEW: &str = "widget-view";
 const BOARD: &str = "widget-board";
 const LIVE_ICON: &str = "live-icon";
+/// For `byo-apps`, see `badges.rs` there
+const BADGE: &str = "app-badge";
 
 const OBSERVED: [&str; 12] = [
     "widget-provider",
@@ -95,6 +97,8 @@ enum Key {
     Placed(String),
     /// The icon of this app
     Icon(String),
+    /// How much is new in this app
+    Badge(String),
 }
 
 impl Key {
@@ -102,6 +106,7 @@ impl Key {
         match self {
             Self::Placed(id) => format!("widget:{id}"),
             Self::Icon(app) => format!("icon:{app}"),
+            Self::Badge(app) => format!("badge:{app}"),
         }
     }
 }
@@ -192,6 +197,8 @@ struct Widgets {
     /// What people see now, so that providers hear of what is new
     seen: HashSet<Key>,
     icons: HashSet<String>,
+    /// What was said about these apps
+    badges: HashMap<String, String>,
     has_live_icons: bool,
     requests: u64,
     events: u64,
@@ -250,6 +257,7 @@ impl Widgets {
             images: HashMap::new(),
             seen: HashSet::new(),
             icons: HashSet::new(),
+            badges: HashMap::new(),
             has_live_icons: true,
             requests: 0,
             events: 0,
@@ -311,6 +319,10 @@ impl Widgets {
                 let (manifest, icon) = self.manifests.icon(app)?;
                 Some((manifest.name.clone(), icon.widget.clone()))
             }
+            Key::Badge(app) => {
+                let (manifest, badge) = self.manifests.badge(app)?;
+                Some((manifest.name.clone(), badge.widget.clone()))
+            }
         }
     }
 
@@ -321,6 +333,7 @@ impl Widgets {
                 widget.is_some_and(|(_, w)| w.live)
             }
             Key::Icon(app) => self.manifests.icon(app).is_some_and(|(_, i)| i.live),
+            Key::Badge(_) => false,
         }
     }
 
@@ -410,7 +423,7 @@ impl Widgets {
                     let all: Vec<Key> = self.known.keys().cloned().collect();
                     for key in all {
                         if self.kind_of(&key).is_some_and(|(m, _)| m == name) {
-                            match self.seen.contains(&key) {
+                            match self.seen.contains(&key) || matches!(key, Key::Badge(_)) {
                                 true => self.want(&key),
                                 false => self.known.entry(key).or_default().reload = Some(now),
                             }
@@ -440,7 +453,10 @@ impl Widgets {
             }
             "widget-content" => self.pushed(id),
             "task" | "notification" | "tray-item" => self.object_changed(id),
-            "application" | "app" | "process" => self.follow_icons(),
+            "application" | "app" | "process" => {
+                self.follow_icons();
+                self.follow_badges();
+            }
             "region" => self.changed.extend(self.roots.keys().cloned()),
             _ => {}
         }
@@ -480,7 +496,10 @@ impl Widgets {
             }
             "widget-content" => self.follow_icons(),
             "task" | "notification" | "tray-item" => self.object_changed(id),
-            "application" | "app" | "process" => self.follow_icons(),
+            "application" | "app" | "process" => {
+                self.follow_icons();
+                self.follow_badges();
+            }
             _ => {}
         }
     }
@@ -588,6 +607,56 @@ impl Widgets {
                 self.show_icon(&key);
             }
         }
+    }
+
+    /// Which badges are asked for here: those of all apps that are there, as nobody would have to see them first
+    fn follow_badges(&mut self) {
+        let apps = self.tree.objects_of_type("application").into_iter();
+        let wanted: HashSet<String> = apps
+            .map(|a| local(&a.id).to_owned())
+            .filter(|app| self.manifests.badge(app).is_some())
+            .collect();
+        let gone = self.known.keys().filter_map(|key| match key {
+            Key::Badge(app) if !wanted.contains(app) => Some(app.clone()),
+            _ => None,
+        });
+        for app in gone.collect::<Vec<_>>() {
+            self.known.remove(&Key::Badge(app.clone()));
+            if self.badges.remove(&app).is_some() {
+                let id = format!("badge-{app}");
+                self.out.page(|page| page.remove(BADGE, &id));
+            }
+        }
+        for app in wanted {
+            let key = Key::Badge(app);
+            if !self.known.contains_key(&key) {
+                self.remember(key);
+            }
+        }
+    }
+
+    /// Say what badges are now, as far as that is known. Returns when one of them is another.
+    fn show_badges(&mut self) -> Option<i64> {
+        let mut next: Option<i64> = None;
+        for (key, known) in &self.known {
+            let Key::Badge(app) = key else { continue };
+            next = next.into_iter().chain(known.timeline.next(self.now)).min();
+            if known.got == 0 {
+                continue;
+            }
+            let entry = known.timeline.now(self.now).filter(|e| e.at <= self.now);
+            let count = entry.map(|e| e.badge.as_str());
+            // Without a number, it would be a dot.
+            let count = count.filter(|c| !c.is_empty()).unwrap_or("0");
+            if self.badges.get(app).is_some_and(|old| old == count) {
+                continue;
+            }
+            self.badges.insert(app.clone(), count.to_owned());
+            let props = [val("for", &**app), val("count", count)];
+            let id = format!("badge-{app}");
+            self.out.page(|page| page.put(BADGE, &id, &props));
+        }
+        next
     }
 
     /// Say that there is an icon while there is something to see. Otherwise, the app has the one that it always has.
@@ -758,6 +827,9 @@ impl Widgets {
     /// The props that say which widget it is
     fn about(&self, key: &Key) -> Vec<Prop> {
         let Key::Placed(id) = key else {
+            if matches!(key, Key::Badge(_)) {
+                return vec![val("size", "badge")];
+            }
             return vec![
                 val("size", "icon"),
                 val("width", "128"),
@@ -994,7 +1066,7 @@ impl Widgets {
     fn redraw(&mut self, key: &Key) {
         let place = match key {
             Key::Placed(id) => self.placed(id).map(|p| p.place.clone()),
-            Key::Icon(_) => None,
+            Key::Icon(_) | Key::Badge(_) => None,
         };
         for (id, root) in &self.roots {
             let has_it = match &root.shows {
@@ -1748,6 +1820,7 @@ impl Widgets {
         let due: Vec<String> = due.map(|(id, _)| id.clone()).collect();
         self.changed.extend(due);
         self.flush();
+        next = next.min(self.show_badges().unwrap_or(next));
         let shown = self
             .roots
             .values()
@@ -1770,6 +1843,7 @@ impl Widgets {
     fn reread(&mut self, manifests: Manifests) {
         self.manifests = manifests;
         self.follow_icons();
+        self.follow_badges();
         self.changed.extend(self.roots.keys().cloned());
     }
 }

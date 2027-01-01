@@ -247,6 +247,13 @@ impl Timeline {
         all
     }
 
+    /// For the badge of an app: so much is new in it from then on, which can be said ahead of time.
+    pub fn badge(mut self, time: i64, count: usize) -> Self {
+        let props = vec![val("at", time.to_string()), val("badge", count.to_string())];
+        self.entries.push((time, props, Vec::new()));
+        self
+    }
+
     /// Ask again then, in seconds since 1970. If nothing is said, that is up to the daemon.
     pub fn reload(mut self, time: i64) -> Self {
         self.reload = Some(time);

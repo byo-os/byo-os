@@ -459,6 +459,10 @@ impl Store {
             .map_or(0, |l| l.iter().filter(|a| !a.is_read).count())
     }
 
+    pub fn all_unread(&self) -> usize {
+        self.subs.iter().map(|s| self.unread(&s.id)).sum()
+    }
+
     /// How many are unread in what one can choose. `today` is from its first second to that of tomorrow.
     pub fn count(&self, choice: &Choice, today: &Range<i64>) -> usize {
         let all = self.chosen(choice, today);

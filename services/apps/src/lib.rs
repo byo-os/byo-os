@@ -1,11 +1,13 @@
 //! Knows which apps are installed, and starts them. Each is an `application` object, for
 //! launchers and anyone else who shows them. See `APPS.md`.
 
+mod badges;
 mod crashes;
 mod defaults;
 mod desktop;
 mod exe;
 mod running;
+mod wake;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::{self, Read};
@@ -22,6 +24,7 @@ use byo_kit::props::get;
 use byo_kit::types::{self, FOLDER};
 use byo_kit::watch::Watch;
 
+use badges::Badges;
 use defaults::Defaults;
 use desktop::App;
 use running::{Handover, Leaving, Started, Told, Wish, text};
@@ -98,6 +101,8 @@ struct Apps {
     events: HashMap<&'static str, u64>,
     /// What `byo-dbus` is asked to do
     on_bus: HashMap<u64, Handover>,
+    badges: Badges,
+    wakes: Vec<wake::Wake>,
 }
 
 /// An ID for an app. Theirs have dots in them.
@@ -153,6 +158,7 @@ fn props_of(id: &str, app: &App) -> Vec<Prop> {
     if app.is_web {
         props.push(flag("web"));
     }
+    props.extend(app.background.map(|m| val("background", m.to_string())));
     props
 }
 
@@ -200,6 +206,8 @@ impl Apps {
             asked: HashMap::new(),
             events: HashMap::new(),
             on_bus: HashMap::new(),
+            badges: Badges::default(),
+            wakes: Vec::new(),
         }
     }
 
@@ -328,7 +336,11 @@ impl Apps {
                 kind, seq, props, ..
             } => match kind.as_str() {
                 // From the orchestrator, when something runs
-                "start" => self.is_there(seq, &props, now),
+                "start" => {
+                    if !self.is_awake(seq, &props) {
+                        self.is_there(seq, &props, now);
+                    }
+                }
                 "tell-app" => self.told_bus(seq, get(&props, "error").is_some(), now),
                 _ => {}
             },
@@ -344,7 +356,9 @@ impl Apps {
             } => {
                 let kind = kind.as_str();
                 let target = id.rsplit(':').next().unwrap_or_default();
-                let is_handled = self.notice_event(kind, target, &props, now).to_string();
+                let is_handled = self.badges.event(kind, target, &props)
+                    || self.notice_event(kind, target, &props, now);
+                let is_handled = is_handled.to_string();
                 self.out
                     .batch(|em| byo::byo_write!(em, !ack {kind} {seq} handled={is_handled}));
             }
@@ -403,6 +417,10 @@ impl Apps {
                     return Err("invalid".into());
                 }
                 self.wish(wish, now)?;
+                Ok(None)
+            }
+            "wake" => {
+                self.wake(seq, target, props, now)?;
                 Ok(None)
             }
             "quit" => {
@@ -695,9 +713,13 @@ pub fn run(io: Io, _args: Vec<String>) -> i32 {
             "crash",
             "app",
             "app-bus",
+            "task",
         ])?;
         em.upsert("opener", "opener", &[])
     });
+    Badges::start(&apps.out);
+    let state = byo_kit::folders::state();
+    apps.badges.remember(state.join("byo-os/badges"));
     apps.read();
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.

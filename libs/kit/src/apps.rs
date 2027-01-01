@@ -1,6 +1,30 @@
-//! Which windows belong to which apps.
+//! Which windows belong to which apps, and how much is new in them.
 
 use byo::tree::{ObjectState, PropValue};
+
+use crate::out::{SharedOut, val};
+
+/// How much is new in an app, from a service that knows it while the app is closed, too. `byo-apps` puts it at the icon, if
+/// people want that.
+pub struct Badge {
+    app: &'static str,
+    told: Option<usize>,
+}
+
+impl Badge {
+    /// `app` is the name of its `.desktop` file, such as `byo-mailbox`.
+    pub const fn new(app: &'static str) -> Self {
+        Self { app, told: None }
+    }
+
+    /// Nothing is sent if it is as before. Say it also if it is 0, so that people can choose about it ahead of time.
+    pub fn tell(&mut self, count: usize, out: &SharedOut) {
+        if self.told.replace(count) != Some(count) {
+            let props = [val("for", self.app), val("count", count.to_string())];
+            out.batch(|em| em.upsert("app-badge", "app-badge", &props));
+        }
+    }
+}
 
 /// How well what a window says as its `app-id` fits an app: the less, the better. Some spell their
 /// name differently. `object` is the ID of the `application` object.

@@ -42,6 +42,8 @@ pub struct Entry {
     pub name: String,
     /// What is behind that if apps are on tiles
     pub background: String,
+    /// How much is new in an app, for its badge
+    pub badge: String,
     pub nodes: Vec<Node>,
 }
 
@@ -72,7 +74,7 @@ pub struct Element {
 }
 
 /// What an `entry` can have
-const ENTRY: [&str; 5] = ["at", "class", "open", "name", "background"];
+const ENTRY: [&str; 6] = ["at", "class", "open", "name", "background", "badge"];
 
 /// The types that there are, and the props that each of them can have
 const TYPES: [(&str, &[&str]); 14] = [
@@ -278,6 +280,7 @@ impl Timeline {
                         open: text("open"),
                         name: text("name"),
                         background: text("background"),
+                        badge: text("badge"),
                         nodes: n.children,
                     }
                 });

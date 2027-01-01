@@ -32,6 +32,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::{Command, Prop};
+use byo_kit::apps::Badge;
 use byo_kit::findable::{Findable, Item};
 use byo_kit::objects::local;
 use byo_kit::opening;
@@ -126,6 +127,7 @@ struct Mailer {
     settings: Settings,
     /// What others know about accounts and folders
     told: BTreeMap<(&'static str, String), Vec<Prop>>,
+    badge: Badge,
     version: u64,
     is_changed: bool,
     /// For `byo-search`, when it was told, and whether something has changed since then
@@ -203,6 +205,7 @@ impl Mailer {
                 every: Duration::from_secs(5 * 60),
             },
             told: BTreeMap::new(),
+            badge: Badge::new("byo-mailbox"),
             version: 0,
             is_changed: false,
             undo: Vec::new(),
@@ -347,6 +350,7 @@ impl Mailer {
             }
             em.patch("mail", ALL, &props)
         });
+        self.badge.tell(unread, &self.out);
         self.told = new;
         self.forget_old_news();
     }

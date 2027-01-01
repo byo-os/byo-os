@@ -1,7 +1,7 @@
 use super::*;
 use byo::parser::parse;
 use byo_kit::out::test_out;
-use manifest::{Icon, Manifest, Widget};
+use manifest::{Badge, Icon, Manifest, Widget};
 
 struct Test {
     widgets: Widgets,
@@ -33,6 +33,10 @@ impl Test {
                 app: "org_clocks".into(),
                 widget: "icon".into(),
                 ..Icon::default()
+            }],
+            badge: vec![Badge {
+                app: "org_alarms".into(),
+                widget: "ringing".into(),
             }],
             ..Manifest::default()
         };
@@ -372,6 +376,34 @@ fn icons_of_apps() {
     has_all(&out, &["+live-icon live-org_clocks for=org_clocks"]);
     let out = t.send("!change 0 live-icons value=false");
     has_all(&out, &["-live-icon live-org_clocks"]);
+}
+
+#[test]
+fn badges_of_apps() {
+    let mut t = Test::new();
+    t.send("+application apps:org_alarms");
+    t.send(".start 1 process=orchestrator:app-byo-widget-clock");
+    let out = t.send("+widget-provider app-byo-widget-clock:p name=clock version=0");
+    has_all(&out, &["kind=ringing size=badge"]);
+    // What comes later is known ahead of time, without the provider.
+    let out = t.send(&answer(
+        &out,
+        "+entry a at=900 badge=1 +entry b at=1005 badge=2",
+    ));
+    has_all(
+        &out,
+        &["+app-badge badge-org_alarms for=org_alarms count=1"],
+    );
+    has_all(&t.at(1006), &["for=org_alarms count=2"]);
+    assert!(!t.at(1010).contains("app-badge"));
+    // Something has changed.
+    let out = t.send("@widget-provider app-byo-widget-clock:p version=1");
+    has_all(&out, &["kind=ringing size=badge"]);
+    let out = t.send(&answer(&out, "+entry a at=1005 badge=3 +entry b at=1200"));
+    has_all(&out, &["for=org_alarms count=3"]);
+    has_all(&t.at(1200), &["for=org_alarms count=0"]);
+    let out = t.send("-application apps:org_alarms");
+    has_all(&out, &["-app-badge badge-org_alarms"]);
 }
 
 #[test]

@@ -39,6 +39,8 @@ You can turn off read receipts and “is writing” in Settings. Then you don’
 
 *Conversation › Mute* turns off notifications for one conversation, and *Pin* keeps it at the top. Both only count on this device. Enter something in the search field to find conversations and messages.
 
+The number at the icon of Chat is how many messages are unread, without those of muted conversations. To turn that off, open [Notifications](byo-settings:notifications) in Settings.
+
 ## Groups
 
 The members of a conversation are always those of the group in Settings. Whoever joins sees only what is written after that.
