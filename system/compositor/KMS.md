@@ -74,9 +74,13 @@ outside, such as those of QEMU, don't have the other one.
 | 32, 24, 16 and 15 bits | yes | yes |
 | 256 colors with a palette | `C8`, with the colors in the gamma table | `FBIOPUTCMAP` |
 | 256 grays | `R8` | yes |
-| 1, 2 and 4 bits | no driver here has them | yes, also with each bit in a plane of its own, as on a VGA card (`vga16fb`, only on PCs and as root) |
+| 1, 2 and 4 bits | no, as we don't ask for these formats, which hardly any driver has | yes, also with each bit in a plane of its own, as on a VGA card (`vga16fb`, only on PCs and as root) |
 
-`depths` has those that the screen can really do. Most drivers of today only have 32 and 16. How pictures are made of few colors is in [`SOFTWARE.md`](SOFTWARE.md).
+`depths` has those that the screen can really do. Most drivers of today only have 32 and 16. `software/store.rs` writes the pixels: a palette that is always the same, and a
+small pattern of dots for what is in between.
+
+`C8`, `R8`, `XRGB1555` and grays or 1, 2 and 4 packed bits are only tested without a device, as no card in QEMU has them that works with our kernel. The others, also
+palettes and planes through `/dev/fb0`, are tested with one.
 
 ## The console
 
@@ -143,3 +147,5 @@ Debian or Ubuntu.
 - Mice and touchpads have no settings yet. Touchpads scroll like fingers, and a tap is a click.
 - There is one layout for all keyboards, and it can't be changed while it runs. All keyboards and mice belong to the same [seat](INPUT.md#seats).
 - Touchscreens and tablets are always about the main screen.
+- The last picture can't stay for the next compositor, such as after a boot screen. Each of them sets the mode, and the console is put back in between.
+- All of this was tried in virtual machines, and not with a real graphics card, touchpad or laptop yet.

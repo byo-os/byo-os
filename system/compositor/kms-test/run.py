@@ -553,7 +553,7 @@ TESTS = {
 }
 
 
-def run(name, modules):
+def run(name, modules, is_again=False):
     device, args, wanted, how = TESTS[name][:4]
     more = TESTS[name][4] if len(TESTS[name]) > 4 else ""
     wanted = [w.replace("-", "_") for w in wanted.split()]
@@ -569,7 +569,12 @@ def run(name, modules):
     try:
         how(machine)
         return f"ok      {name} ({time.time() - started:.0f} s)"
-    except AssertionError as e:
+    except (AssertionError, OSError) as e:
+        if (machine.qemu.poll() or 0) < 0 and not is_again:
+            print(f"        {name}: QEMU itself has crashed, so once more", flush=True)
+            return run(name, modules, True)
+        if machine.qemu.poll() is not None:
+            return f"FAILED  {name}: the machine has ended, see {machine.log}"
         machine.picture("failed")
         return f"FAILED  {name}: {e}"
     finally:
