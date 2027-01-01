@@ -252,7 +252,8 @@ fn show(
     phone: Option<(String, String)>,
 ) {
     let file = wanted.path.as_ref().and_then(|path| {
-        let picture = wallpaper::of_file(path, wanted.size, wanted.fit, wanted.back());
+        let (size, back) = (wanted.size, wanted.back());
+        let picture = wallpaper::of(path, size, wanted.fit, back, wanted.is_light);
         if picture.is_none() {
             tracing::warn!("can't show {}", path.display());
         }

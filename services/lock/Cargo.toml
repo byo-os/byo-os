@@ -10,7 +10,7 @@ argon2 = { version = "0.6", default-features = false, features = ["alloc", "zero
 byo.workspace = true
 byo-cameras.workspace = true
 byo-faces.workspace = true
-byo-kit.workspace = true
+byo-kit = { workspace = true, features = ["scenes"] }
 futures-util = { version = "0.3", default-features = false }
 jiff = "0.2"
 libc = "0.2"

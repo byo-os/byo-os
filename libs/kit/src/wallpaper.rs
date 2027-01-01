@@ -99,6 +99,26 @@ pub fn of_file(path: &Path, size: (u32, u32), fit: Fit, back: [u8; 3]) -> Option
     Some(image::DynamicImage::from(all).into())
 }
 
+/// What a setting says: a file, or one of those that are drawn by code, such as `drawn:bloom`
+#[cfg(feature = "scenes")]
+pub fn of(
+    path: &Path,
+    size: (u32, u32),
+    fit: Fit,
+    back: [u8; 3],
+    is_light: bool,
+) -> Option<Picture> {
+    let drawn = path.to_str().and_then(byo_scenes::walls::of_path);
+    match drawn {
+        Some(wall) => Some(Picture {
+            width: size.0,
+            height: size.1,
+            rgba: wall.draw(size, is_light),
+        }),
+        None => of_file(path, size, fit, back),
+    }
+}
+
 /// How much of the screen a painting with a border has at most in each direction
 const FRAMED: f64 = 0.8;
 /// How much larger it gets than it is. With more, one would see its pixels.

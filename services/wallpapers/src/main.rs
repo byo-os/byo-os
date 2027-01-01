@@ -1,6 +1,8 @@
 //! Gets pictures for the desktop from the web, and another one every hour, day or week. It is off until someone chooses a
 //! source, and is the only one that asks others about that. See `WALLPAPERS.md`.
 
+mod browse;
+mod collection;
 mod commons;
 mod memory;
 mod museums;
@@ -19,10 +21,11 @@ use byo::tree::ObjectTree;
 use byo::{Command, Prop};
 use byo_kit::objects;
 use byo_kit::out::{SharedOut, val};
-use byo_kit::props::get;
+use byo_kit::props::{get, has};
 use jiff::Timestamp;
 use jiff::tz::TimeZone;
 
+use browse::Browse;
 use memory::{List, Lists, Memory, Slot, Wait};
 use source::{Picture, Source, Trouble};
 use web::{Answer, Checked, Curl, Question, Web};
@@ -53,6 +56,8 @@ const FAILURES: u32 = 3;
 const BRIGHT: usize = 3;
 /// What is darker than this on average is dark.
 const DARK: u8 = 85;
+/// How many bytes of small pictures are kept
+const SMALL: u64 = 30_000_000;
 /// How long a list is used, in seconds
 const OLD: i64 = 14 * DAY;
 const MINUTE: i64 = 60;
@@ -92,6 +97,16 @@ struct Job {
     bright: Vec<(Picture, Checked)>,
 }
 
+/// A picture that someone has chosen
+struct Pick {
+    /// Of the question, and of the request that waits for it
+    number: u64,
+    seq: u64,
+    picture: Picture,
+    source: &'static dyn Source,
+    topic: &'static str,
+}
+
 struct Wallpapers<W: Web> {
     out: SharedOut,
     web: W,
@@ -114,6 +129,9 @@ struct Wallpapers<W: Web> {
     memory: Memory,
     lists: Lists,
     job: Option<Job>,
+    /// What someone is looking at to choose from, and has chosen there
+    browse: Option<Browse>,
+    pick: Option<Pick>,
     number: u64,
     /// The slots for which someone wants another picture now, and those who wait for it
     forced: BTreeSet<String>,
@@ -168,6 +186,8 @@ impl<W: Web> Wallpapers<W> {
             is_light: None,
             others: ObjectTree::new(),
             job: None,
+            browse: None,
+            pick: None,
             number: 0,
             forced: BTreeSet::new(),
             waiting: Vec::new(),
@@ -373,6 +393,7 @@ impl<W: Web> Wallpapers<W> {
             url,
             family: source.family(),
             header: source.header(),
+            is_small: false,
             file,
         });
     }
@@ -412,6 +433,16 @@ impl<W: Web> Wallpapers<W> {
     }
 
     fn answer(&mut self, answer: Answer, now: Timestamp) {
+        if let Some(browse) = &mut self.browse
+            && browse.answer(&answer, now)
+        {
+            self.go_on_browsing();
+            return self.tell();
+        }
+        if let Some(pick) = self.pick.take_if(|p| p.number == answer.number) {
+            self.picked(pick, answer, now);
+            return self.tell();
+        }
         let Some(source) = self.source() else { return };
         let Some(mut job) = self.job.take_if(|j| j.number == answer.number) else {
             return;
@@ -607,6 +638,16 @@ impl<W: Web> Wallpapers<W> {
                 new.insert(("wallpaper", id), show(shown, screen));
             }
         }
+        let mut browsed = Vec::new();
+        if let Some(browse) = &self.browse {
+            browsed = browse.props(|trouble| explain(trouble, browse.source));
+            for (i, choice) in browse.choices.iter().enumerate() {
+                new.insert(
+                    ("wallpaper-choice", choice.picture.id.clone()),
+                    offer(choice, browse, i),
+                );
+            }
+        }
         let trouble = source.and_then(|s| self.memory.waits.get(s.name()));
         let state = match (source, &self.job, trouble) {
             (None, ..) => OFF,
@@ -629,6 +670,7 @@ impl<W: Web> Wallpapers<W> {
                     .map(|t| val("trouble", &*t.text)),
             );
         }
+        props.extend(browsed);
         new.insert(("wallpapers", ALL.to_owned()), props);
         if new == self.told {
             return;
@@ -702,8 +744,128 @@ impl<W: Web> Wallpapers<W> {
                 });
                 None
             }
+            "browse" => Some(self.look_at(props, now)),
+            "choose" => self.choose(picture, seq).err().map(Err),
             _ => Some(Err("unhandled".into())),
         }
+    }
+
+    // -- Choosing one -----------------------------------------------------------
+
+    /// Someone wants to see what a source has, or more of that. Without one, they have seen enough.
+    fn look_at(&mut self, props: &[Prop], now: Timestamp) -> Result<(), String> {
+        let small = self.folder.join("small");
+        let Some(name) = get(props, "source") else {
+            if has(props, "more") {
+                if let Some(browse) = &mut self.browse {
+                    browse.more();
+                }
+                self.go_on_browsing();
+            } else {
+                self.browse = None;
+                memory::tidy(&small, &[], if self.source().is_some() { SMALL } else { 0 });
+            }
+            self.tell();
+            return Ok(());
+        };
+        let source = source::find(name).ok_or("The source isn’t known")?;
+        let topic = source::topic(source, get(props, "topic").unwrap_or_default());
+        memory::tidy(&small, &[], SMALL);
+        let today = now.to_zoned(self.zone.clone()).date();
+        // The largest screen counts, as the picture could be on any.
+        let size = match self.size("") {
+            (0, _) | (_, 0) => (1920, 1080),
+            size => size,
+        };
+        self.browse = Some(Browse::new(source, topic, size, small, today));
+        self.go_on_browsing();
+        self.tell();
+        Ok(())
+    }
+
+    fn go_on_browsing(&mut self) {
+        let Some(browse) = &mut self.browse else {
+            return;
+        };
+        self.number += 1;
+        if let Some(question) = browse.ask(self.number) {
+            self.web.ask(question);
+        }
+    }
+
+    /// Get the picture that someone has chosen, and keep it until they want another.
+    fn choose(&mut self, id: &str, seq: u64) -> Result<(), String> {
+        let browse = self
+            .browse
+            .as_ref()
+            .ok_or("The image isn’t there anymore")?;
+        let choice = browse.choices.iter().find(|c| c.picture.id == id);
+        let choice = choice.ok_or("The image isn’t there anymore")?;
+        self.number += 1;
+        let pick = Pick {
+            number: self.number,
+            seq,
+            picture: choice.picture.clone(),
+            source: browse.source,
+            topic: browse.topic,
+        };
+        self.web.ask(Question {
+            number: pick.number,
+            url: pick.picture.url.clone(),
+            family: pick.source.family(),
+            header: pick.source.header(),
+            is_small: false,
+            file: Some(self.folder.join(&pick.picture.id)),
+        });
+        // Only the last one counts.
+        if let Some(old) = self.pick.replace(pick) {
+            self.picked_error(old.seq, "Another image was chosen");
+        }
+        Ok(())
+    }
+
+    fn picked_error(&self, seq: u64, error: &str) {
+        self.out
+            .batch(|em| em.response("choose", seq, &[val("error", error)]));
+    }
+
+    fn picked(&mut self, pick: Pick, answer: Answer, now: Timestamp) {
+        let Some(checked) = answer.checked else {
+            let trouble = match answer.reply.map(|r| r.status) {
+                None => Trouble::Offline,
+                Some(429 | 503) => Trouble::Busy(None),
+                Some(401 | 403) => Trouble::Refused,
+                Some(_) => Trouble::Broken,
+            };
+            return self.picked_error(pick.seq, &explain(trouble, pick.source));
+        };
+        // What was going on was for something else.
+        self.job = None;
+        self.forced.clear();
+        self.reply(None);
+        let new = [
+            ("source", pick.source.name()),
+            ("topic", pick.topic),
+            ("change", "manual"),
+            ("dark", "false"),
+            ("per-screen", "false"),
+        ];
+        for (key, value) in new {
+            self.heard.insert(key);
+            let old = self.settings.insert(key, value.to_owned());
+            if old.as_deref() == Some(value) {
+                continue;
+            }
+            let kind = if value == "false" { "bool" } else { "string" };
+            let props = [val("value", value), val("type", kind)];
+            let id = format!("set-{key}");
+            self.out.batch(|em| em.message("set", &id, &props));
+        }
+        self.memory.hidden.retain(|h| *h != pick.picture.id);
+        self.memory.see(&pick.picture.id);
+        self.finish("", pick.picture, checked, pick.source, now);
+        self.out
+            .batch(|em| em.response("choose", pick.seq, &[] as &[Prop]));
     }
 
     /// Someone wants other pictures now.
@@ -854,6 +1016,27 @@ fn options(all: &[(&str, &str)]) -> String {
 fn darkest(job: &mut Job) -> Option<(Picture, Checked)> {
     let all = std::mem::take(&mut job.bright);
     all.into_iter().min_by_key(|(_, checked)| checked.light)
+}
+
+/// The `wallpaper-choice` object
+fn offer(choice: &browse::Choice, browse: &Browse, i: usize) -> Vec<Prop> {
+    let p = &choice.picture;
+    let all = [
+        ("source", browse.source.name()),
+        ("title", &*p.title),
+        ("by", &*p.by),
+        ("date", &*p.date),
+        ("license", &*p.license),
+        ("license-url", &*p.license_url),
+        ("url", &*p.page),
+    ];
+    let mut props = vec![
+        val("n", i.to_string()),
+        val("path", choice.file.to_string_lossy()),
+    ];
+    let all = all.into_iter().filter(|(_, value)| !value.is_empty());
+    props.extend(all.map(|(name, value)| val(name, value)));
+    props
 }
 
 /// The `wallpaper` object

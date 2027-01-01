@@ -3334,6 +3334,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "byo",
+ "byo-scenes",
  "encoding_rs",
  "getrandom 0.4.1",
  "image",
@@ -3790,6 +3791,7 @@ dependencies = [
  "byo-about",
  "byo-devices-pages",
  "byo-kit",
+ "byo-scenes",
  "jiff",
  "tracing-subscriber",
 ]
@@ -3962,6 +3964,27 @@ dependencies = [
  "byo-orchestrator",
  "jiff",
  "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-scenes"
+version = "0.1.0"
+dependencies = [
+ "tiny-skia 0.12.0",
+ "ttf-parser",
+]
+
+[[package]]
+name = "byo-screensaver"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "byo-scenes",
+ "jiff",
+ "memmap2",
  "tracing",
  "tracing-subscriber",
 ]

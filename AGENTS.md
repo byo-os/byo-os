@@ -886,6 +886,17 @@ someone has allowed it, and only while a `weather-viewer` shows it. The app is `
 of them, and another one every hour, day or week. They are `wallpaper` objects, with who made them, which has to be shown. See
 [`services/wallpapers/WALLPAPERS.md`](services/wallpapers/WALLPAPERS.md).
 
+They can also be looked at and chosen one by one (`?browse`, `?choose`). `collection` is our own selection of photos.
+
+### Wallpapers and screen savers that are drawn
+
+`libs/scenes` (`byo-scenes`) draws them in software, for any size. A wallpaper is `drawn:<id>` in the setting, which `byo_kit::wallpaper::of` (feature `scenes`)
+takes like a path. Never add pictures to the repository for that. Scenes for Blender are in `assets/wallpapers`. See [`SCENES.md`](libs/scenes/SCENES.md) and
+[`assets/wallpapers/WALLPAPERS.md`](assets/wallpapers/WALLPAPERS.md).
+
+`byo-screensaver` shows a saver, turns displays off and lets the computer sleep while nobody uses it. `byo-lock` shows the same picture while the screen is
+locked. `.start screensaver:all` starts it, and a `screensaver-view` is a small one. See [`SCREENSAVER.md`](services/screensaver/SCREENSAVER.md).
+
 ### Stocks
 
 `byo-stocks` shows prices of shares, funds, currencies and crypto. Each kind has a source in `sources/`, which is one file and can be

@@ -59,25 +59,20 @@ pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
         val("events", events),
     ];
     page.put_with(kind, &id, &props, |page| {
-        let image = screen.image.as_ref().filter(|_| !screen.is_dark);
-        let Some(image) = image else {
+        let area = (other.place.width, other.place.height);
+        if screen.is_dark {
+            return dark(screen, &format!("{id}-wall"), area, page);
+        }
+        let Some(image) = screen.image.as_ref() else {
             let class = "absolute left-0 top-0 w-full h-full bg-black";
             return page.view(&format!("{id}-wall"), class, |_| ());
         };
         // The picture has the proportions of the screen that it was made for.
-        let (width, height) = (other.place.width, other.place.height);
-        let (w, h) = covers(screen.proportions(), (width, height));
-        let numbers = [
-            ("left", (width - w) / 2.0),
-            ("top", (height - h) / 2.0),
-            ("width", w),
-            ("height", h),
-        ];
         let mut props = vec![
             val("class", "absolute pointer-events-none"),
             image.prop("background-image"),
         ];
-        props.extend(numbers.map(|(name, v)| val(name, format!("{v:.1}"))));
+        props.extend(place(screen.proportions(), area));
         page.put("view", &format!("{id}-wall"), &props);
         if is_phone {
             crate::phone::side(screen, &id, page);
@@ -87,6 +82,33 @@ pub fn side(screen: &Screen, other: &byo::screens::Screen, page: &mut Page) {
 
 pub fn side_id(key: &str) -> String {
     format!("side-{key}")
+}
+
+/// Nothing but black, or the screen saver if there is one
+fn dark(screen: &Screen, id: &str, area: (f64, f64), page: &mut Page) {
+    let class = "absolute left-0 top-0 w-full h-full bg-black cursor-none overflow-clip";
+    page.view(id, class, |page| {
+        if let Some((buffer, width, height)) = &screen.saver {
+            let mut props = vec![
+                val("class", "absolute pointer-events-none cursor-none"),
+                val("background-image", buffer.clone()),
+            ];
+            props.extend(place(width / height, area));
+            page.put("view", &format!("{id}-saver"), &props);
+        }
+    });
+}
+
+/// Where a picture is so that it fills an area, and how large
+fn place(proportions: f64, (width, height): (f64, f64)) -> [Prop; 4] {
+    let (w, h) = covers(proportions, (width, height));
+    [
+        ("left", (width - w) / 2.0),
+        ("top", (height - h) / 2.0),
+        ("width", w),
+        ("height", h),
+    ]
+    .map(|(name, v)| val(name, format!("{v:.1}")))
 }
 
 /// How large something with these proportions is if it fills all of an area
@@ -123,11 +145,7 @@ pub fn all(screen: &Screen) -> Vec<Part> {
     let n = screen.number;
     if screen.is_dark {
         return vec![Part::new("view", format!("dark-{n}"), |id, page| {
-            page.view(
-                id,
-                "absolute left-0 top-0 w-full h-full bg-black cursor-none",
-                |_| (),
-            );
+            dark(screen, id, screen.area, page);
         })];
     }
     if screen.is_phone() {

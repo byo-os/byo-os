@@ -362,11 +362,17 @@ command = "cargo run -p byo-panel"
 rules = ["allow start *", "allow end *", "allow ask status-area?*", "allow ask window-manager?opens", "allow observe device-use"]
 profile = ["hardware", "calendar", "weather", "widgets"]
 
+# Screen savers, and turning off the display and sleep when nobody is there
+[[process]]
+name = "screensaver"
+command = "cargo run -p byo-screensaver"
+rules = ["allow claim screensaver-view", "allow make screensaver,screensavers", "allow ask seat?idle,active"]
+
 # Pictures from the web for the desktop. It asks nobody before someone has chosen a source.
 [[process]]
 name = "wallpapers"
 command = "cargo run -p byo-wallpapers"
-rules = ["allow make wallpaper,wallpapers", "allow observe network"]
+rules = ["allow make wallpaper,wallpapers,wallpaper-choice", "allow observe network"]
 
 # The wallpaper, and the files in the folder Desktop
 [[process]]

@@ -158,6 +158,8 @@ pub struct Screen {
     pub number: u64,
     pub is_shown: bool,
     pub is_dark: bool,
+    /// What `byo-screensaver` has for that: the buffer, and how large it is
+    pub saver: Option<(String, f64, f64)>,
     pub person: Option<Person>,
     /// Someone who isn't in the list types who they are.
     pub is_other: bool,
@@ -223,6 +225,7 @@ impl Screen {
                 "appearance",
                 "key-bindings",
                 "screen",
+                "screensaver",
                 "wallpaper",
                 "window-manager",
             ])?;
@@ -273,6 +276,7 @@ impl Screen {
             number: 0,
             is_shown: false,
             is_dark: false,
+            saver: None,
             person: None,
             is_other: false,
             talk: None,
@@ -467,15 +471,22 @@ impl Screen {
             return;
         }
         if self.is_shown {
-            self.is_dark = true;
-            self.stop_readers();
-            self.lower();
-            self.draw();
-            self.is_waiting_for_use = true;
-            self.idle = self.request("active", SEAT, &[]);
+            self.go_dark();
         } else if !self.lock() {
             self.wait_for_nobody();
+        } else if self.saver.is_some() {
+            // It goes on, as nobody is there who would want to see something else.
+            self.go_dark();
         }
+    }
+
+    fn go_dark(&mut self) {
+        self.is_dark = true;
+        self.stop_readers();
+        self.lower();
+        self.draw();
+        self.is_waiting_for_use = true;
+        self.idle = self.request("active", SEAT, &[]);
     }
 
     // Locking
@@ -1201,6 +1212,12 @@ impl Screen {
         Duration::from_secs(60 - second.clamp(0, 59) as u64)
     }
 
+    fn saver_changed(&mut self) {
+        if self.is_shown && self.is_dark {
+            self.draw();
+        }
+    }
+
     fn draw_wall(&mut self) {
         let set = |name: &str| Some(&*self.settings[name]).filter(|v| !v.is_empty());
         let path = set("wallpaper-dark")
@@ -1314,6 +1331,18 @@ impl Screen {
         }
         let is_whole = matches!(command, Command::Upsert { .. });
         match command {
+            Command::Upsert { kind, id, props } if kind == "screensaver" => {
+                let side = |name| number(&props, name).unwrap_or(0.0).max(1.0);
+                let of = id.rsplit_once(':').map(|(of, _)| of);
+                let buffer = get(&props, "buffer").zip(of);
+                let buffer = buffer.map(|(name, of)| format!("$buf({of}:{name})"));
+                self.saver = buffer.map(|b| (b, side("width"), side("height")));
+                self.saver_changed();
+            }
+            Command::Destroy { kind, .. } if kind == "screensaver" => {
+                self.saver = None;
+                self.saver_changed();
+            }
             Command::Upsert { kind, id, props } if kind == "wallpaper" => {
                 self.from_web.insert(id.to_string(), props);
                 self.draw_wall();
@@ -1576,7 +1605,7 @@ fn paint(wall: &Wall) -> Picture {
     let file = wall
         .path
         .as_ref()
-        .and_then(|p| wallpaper::of_file(p, wall.size, Fit::parse(&wall.fit), back));
+        .and_then(|p| wallpaper::of(p, wall.size, Fit::parse(&wall.fit), back, wall.is_light));
     match (file, wall.color) {
         (Some(picture), _) => picture,
         (None, Some([r, g, b])) if wall.path.is_none() => Picture {
