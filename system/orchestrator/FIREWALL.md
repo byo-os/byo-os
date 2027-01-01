@@ -208,6 +208,7 @@ that is dragged, wherever it is, and a `hold` keeps it from ending.
 | `file-source`| Shows files of other places in Files, such as what is in archives                |
 | `hardware`   | Changes the volume, brightness and so on, and knows and joins networks           |
 | `lock`       | Locks the screen, and opens it again                                             |
+| `lock-settings` | Has `byo-lock` set up or forget a PIN, a fingerprint and so on. Only for `byo-preferences` |
 | `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
 | `feedback`   | Reads what programs have written, for [reports](../../apps/feedback/FEEDBACK.md) about crashes. Only for `byo-feedback` |
 | `computers`  | Shows the other computers of `byo-remote`, connects to them and opens their apps |

@@ -39,6 +39,7 @@ mod themes;
 mod tray;
 mod typing;
 mod undo;
+mod unlock;
 mod wallpapers;
 mod windows;
 mod writing;
@@ -76,6 +77,7 @@ use speech::Speech;
 use spelling::Spelling;
 use themes::Themes;
 use typing::Typing;
+use unlock::Unlock;
 use wallpapers::Wallpapers;
 use writing::Writing;
 
@@ -151,6 +153,7 @@ struct App {
     typing: Typing,
     writing: Writing,
     speech: Speech,
+    unlock: Unlock,
     spelling: Spelling,
     defaults: Defaults,
     privacy: Privacy,
@@ -203,6 +206,7 @@ impl App {
             em.observe(components::OBSERVED)?;
             em.observe_many(&wallpapers::OBSERVED)?;
             em.observe_many(&speech::OBSERVED)?;
+            em.observe(unlock::OBSERVED)?;
             em.observe(themes::OBSERVED)?;
             em.observe(finding::OBSERVED)?;
             em.observe(display::OBSERVED)?;
@@ -241,6 +245,7 @@ impl App {
             typing,
             writing,
             speech: Speech::default(),
+            unlock: Unlock::default(),
             spelling: Spelling::new(dictionaries()),
             defaults: Defaults::default(),
             privacy: Privacy::default(),
@@ -450,6 +455,9 @@ impl App {
             }
             if place.page == speech::NAME {
                 self.speech.enter(&self.out);
+            }
+            if place.page == "lock" {
+                self.unlock.enter(&self.out);
             }
             if self.shows_components(&place) {
                 self.components.enter(&self.out);
@@ -713,7 +721,10 @@ impl App {
                 others::draw_files(&self.settings, &self.index, has_others, page);
             }
             "capture" => others::draw_capture(&self.settings, page),
-            "lock" => others::draw_lock(&self.settings, page),
+            "lock" => {
+                self.unlock.draw(page);
+                others::draw_lock(&self.settings, page);
+            }
             writing::NAME => self.writing.draw(page),
             speech::NAME => {
                 self.speech.draw(&self.settings, page);
@@ -996,6 +1007,7 @@ impl App {
             || self.typing.event(kind, id, props, out)
             || self.writing.event(kind, id, props, out)
             || self.speech.event(kind, id, props, &self.settings, out)
+            || self.unlock.event(kind, id, props, out)
             || self.components.event(kind, id, out)
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
@@ -1362,6 +1374,14 @@ impl App {
                     if speech::OBSERVED.contains(&kind.as_ref()) =>
                 {
                     self.speech.update(command);
+                    has_changed = true;
+                }
+                Command::Upsert { ref kind, .. }
+                | Command::Patch { ref kind, .. }
+                | Command::Destroy { ref kind, .. }
+                    if kind == unlock::OBSERVED =>
+                {
+                    self.unlock.update(command);
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }

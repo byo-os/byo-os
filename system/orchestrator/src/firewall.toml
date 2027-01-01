@@ -66,6 +66,8 @@ rules = [
   "allow ask     *?*",
   # A text on the lock screen, where people trust what they read
   "deny  ask     locker?note",
+  # What opens the lock screen. Only where people look for it, a question for their password is what they expect.
+  "deny  ask     locker?set-up,forget",
   # Only once someone has chosen the app
   "deny  ask     application?share",
   "deny  ask     reach,remote-control,sound-link?*",
@@ -412,6 +414,10 @@ rules = ["allow ask font-library?*"]
 # Locks the screen
 [profile.lock]
 rules = ["allow make lock", "allow ask seat?idle,active"]
+
+# Opens the sheets of `byo-lock` for a PIN, a fingerprint and so on, which ask for the password
+[profile.lock-settings]
+rules = ["allow ask locker?set-up,forget"]
 
 # Shows consoles of apps
 [profile.console]
@@ -883,7 +889,7 @@ profile = "remote"
 
 [[match]]
 process = "app-byo-preferences*"
-profile = ["permissions", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings", "devices", "people", "shared-folders"]
+profile = ["permissions", "lock-settings", "screen-count", "writing-tools", "dictation-settings", "components", "wallpapers", "reach-settings", "shared-settings", "devices", "people", "shared-folders"]
 
 # What other devices make here. Without a profile for its feature, one of them can do nothing at all.
 [[match]]

@@ -1054,7 +1054,8 @@ those itself. Only programs with the profile `passwords` get what is in them, wi
 ### Locking the screen, and logging in
 
 `byo-lock` makes a `lock`, which hides everything else and gets all input, and asks PAM. With `--greeter`, it is the login screen
-for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
+for greetd. A screen that is locked also opens with a PIN, a pattern, a fingerprint (fprintd), a security key (libfido2) or a face (`libs/faces`, which runs
+models with `rten`), if someone has set that up. Signals from the system bus have to be checked with `bus::is_from`, as anyone can forge them. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 
 ### The browser
 

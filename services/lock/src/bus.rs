@@ -22,6 +22,22 @@ pub enum Event {
     Wake,
 }
 
+/// Whether a signal is really from whoever has this name. zbus doesn't look, and anyone on the computer can send something to us that only
+/// says so.
+pub async fn is_from(connection: &Connection, signal: &zbus::Message, name: &str) -> bool {
+    const BUS: &str = "org.freedesktop.DBus";
+    let header = signal.header();
+    let Some(sender) = header.sender() else {
+        return false;
+    };
+    let path = "/org/freedesktop/DBus";
+    let owner = connection
+        .call_method(Some(BUS), path, Some(BUS), "GetNameOwner", &(name,))
+        .await;
+    let owner = owner.and_then(|a| a.body().deserialize::<String>());
+    owner.is_ok_and(|owner| owner == sender.as_str())
+}
+
 pub enum Tell {
     IsLocked(bool),
     /// The computer may sleep now.
@@ -37,7 +53,7 @@ pub fn start(tell: impl Fn(Event) + Send + 'static) -> UnboundedSender<Tell> {
             .build();
         let result = runtime
             .map_err(zbus::Error::from)
-            .and_then(|r| r.block_on(run(tell, told)));
+            .and_then(|r| r.block_on(async { run(Connection::system().await?, tell, told).await }));
         if let Err(e) = result {
             tracing::info!("nobody says when the computer sleeps: {e}");
         }
@@ -72,8 +88,11 @@ async fn session(connection: &Connection) -> zbus::Result<OwnedObjectPath> {
     answer.body().deserialize()
 }
 
-async fn run(tell: impl Fn(Event), mut told: UnboundedReceiver<Tell>) -> zbus::Result<()> {
-    let connection = Connection::system().await?;
+async fn run(
+    connection: Connection,
+    tell: impl Fn(Event),
+    mut told: UnboundedReceiver<Tell>,
+) -> zbus::Result<()> {
     let rule = |interface: &'static str| {
         let rule = MatchRule::builder()
             .msg_type(Type::Signal)
@@ -95,9 +114,13 @@ async fn run(tell: impl Fn(Event), mut told: UnboundedReceiver<Tell>) -> zbus::R
                 if signal.header().member().is_none_or(|m| m.as_str() != "PrepareForSleep") {
                     continue;
                 }
-                match signal.body().deserialize::<bool>()? {
-                    true => tell(Event::Sleep),
-                    false => {
+                if !is_from(&connection, &signal, LOGIND).await {
+                    continue;
+                }
+                match signal.body().deserialize::<bool>() {
+                    Ok(true) => tell(Event::Sleep),
+                    Err(_) => {}
+                    Ok(false) => {
                         held = hold(&connection).await.ok();
                         tell(Event::Wake);
                     }
@@ -106,6 +129,10 @@ async fn run(tell: impl Fn(Event), mut told: UnboundedReceiver<Tell>) -> zbus::R
             Some(Ok(signal)) = sessions.next() => {
                 let header = signal.header();
                 if header.path().map(|p| p.as_str()) != session.as_ref().map(|s| s.as_str()) {
+                    continue;
+                }
+                if !is_from(&connection, &signal, LOGIND).await {
+                    tracing::warn!("someone says that they are logind");
                     continue;
                 }
                 match header.member().map(|m| m.as_str()) {
@@ -132,3 +159,6 @@ async fn run(tell: impl Fn(Event), mut told: UnboundedReceiver<Tell>) -> zbus::R
         let _ = &held;
     }
 }
+
+#[cfg(test)]
+pub mod tests;

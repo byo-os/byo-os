@@ -151,7 +151,7 @@ pub static PAGES: [Info; 45] = [
         "permissions apps sandbox contacts calendars notifications recording"),
     inside(privacy::NAME, privacy::SANDBOXES, "Sandboxes", "sf:shippingbox.fill fd:security-high",
         "sandbox restrict files network access apps"),
-    inside(privacy::NAME, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking passwords security privacy"),
+    inside(privacy::NAME, "lock", "Lock Screen", "sf:lock.fill fd:system-lock-screen", "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"),
     page(SYSTEM, ACCESSIBILITY, "Accessibility", "sf:accessibility fd:preferences-desktop-accessibility",
         "text size contrast motion zoom pointer larger keyboard dictation"),
     inside(ACCESSIBILITY, speech::NAME, "Spoken Text", "sf:waveform fd:preferences-desktop-accessibility",
@@ -299,7 +299,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 147] = [
+pub static SETTINGS: [Setting; 152] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -441,6 +441,11 @@ pub static SETTINGS: [Setting; 147] = [
     ("writing", "writing-provider-r", "Writing Tools provider", "ai language model who local ollama agent claude codex"),
     ("writing", "writing-languages-r", "Languages in Translate menu", "translate add language"),
     (privacy::NAME, "dp-receive", "Receive from anyone nearby", "files send strangers localsend unknown"),
+    ("lock", "unlock-pin-r", "Unlock with a PIN", "passcode digits code"),
+    ("lock", "unlock-pattern-r", "Unlock with a pattern", "dots draw gesture"),
+    ("lock", "unlock-fingerprint-r", "Unlock with a fingerprint", "finger reader touch biometric"),
+    ("lock", "unlock-key-r", "Unlock with a security key", "yubikey fido u2f usb passkey nitrokey"),
+    ("lock", "unlock-face-r", "Unlock with your face", "face recognition camera biometric"),
     ("lock", "lock-after-r", "Lock the screen automatically", "by itself minutes idle time"),
     ("lock", "lock-sleep-r", "Lock the screen before sleep", "sleeping suspend"),
     ("lock", "passwords-r", "Lock passwords automatically", "by themselves minutes keyring time"),
