@@ -170,6 +170,8 @@ pub struct Router {
     claims_epoch: u64,
     /// Types that a daemon has just claimed, whose objects aren't expanded yet
     claimed: Vec<String>,
+    /// Types that a daemon has released, whose objects still are as it has drawn them
+    unclaimed: HashMap<String, ProcessId>,
     /// Process name → ProcessId for lookup.
     name_to_id: HashMap<String, ProcessId>,
     /// Per (destination, event_type): next outbound seq.
@@ -226,6 +228,7 @@ impl Default for Router {
             latest_expand: HashMap::new(),
             claims_epoch: 0,
             claimed: Vec::new(),
+            unclaimed: HashMap::new(),
             name_to_id: HashMap::new(),
             event_seqs: HashMap::new(),
             pending_acks: HashMap::new(),
@@ -1493,11 +1496,11 @@ impl Router {
         // Types claimed while the batch was waiting.
         if batch.claims_epoch != self.claims_epoch {
             let created: Vec<QualifiedId> = changes.created.clone();
-            self.expand_existing(created.iter(), false);
+            self.expand_existing(created.iter(), |_| false);
             // Whoever has claimed them has seen the old props.
             let mut changed: Vec<QualifiedId> = changes.touched.keys().cloned().collect();
             changed.retain(|id| !applied.contains(id) && !created.contains(id));
-            self.expand_existing(changed.iter(), true);
+            self.expand_existing(changed.iter(), |_| true);
         }
 
         self.publish(changes, batch.from);
@@ -1766,7 +1769,11 @@ impl Router {
 
     /// Ask for expansions of objects that are already in the tree, without
     /// holding anyone up. With `again`, also if their daemons were asked before.
-    fn expand_existing<'a>(&mut self, ids: impl Iterator<Item = &'a QualifiedId>, again: bool) {
+    fn expand_existing<'a>(
+        &mut self,
+        ids: impl Iterator<Item = &'a QualifiedId>,
+        again: impl Fn(&str) -> bool,
+    ) {
         let mut batch = PendingBatch {
             claims_epoch: self.claims_epoch,
             ..Default::default()
@@ -1784,7 +1791,9 @@ impl Router {
             // A daemon's own controls are expanded only within its expansions.
             let is_asked = self.latest_expand.get(id).map(|(pid, _)| *pid) == Some(daemon);
             let is_drawn = obj.expansion.as_ref().is_some_and(|e| e.daemon == daemon);
-            if (obj.owner == daemon && obj.scope.is_none()) || (!again && (is_drawn || is_asked)) {
+            if (obj.owner == daemon && obj.scope.is_none())
+                || (!again(kind) && (is_drawn || is_asked))
+            {
                 continue;
             }
             let planned = Planned {
@@ -2004,7 +2013,15 @@ impl Router {
             .map(|(id, _)| (self.state.depth(id), id.clone()))
             .collect();
         ids.sort();
-        self.expand_existing(ids.iter().map(|(_, id)| id), false);
+        // It has released them in between, so it wants to draw them anew.
+        let mut again = HashSet::new();
+        for kind in &types {
+            let before = self.unclaimed.remove(kind);
+            if before.is_some() && before == self.claims.get(kind).copied() {
+                again.insert(kind.as_str());
+            }
+        }
+        self.expand_existing(ids.iter().map(|(_, id)| id), |kind| again.contains(kind));
     }
 
     /// Handle a `#unclaim` pragma — release claim on a type (fire-and-forget).
@@ -2012,6 +2029,7 @@ impl Router {
         tracing::info!("{client} unclaims type '{target_type}'");
         if self.claims.get(target_type) == Some(&from) {
             self.claims.remove(target_type);
+            self.unclaimed.insert(target_type.to_owned(), from);
             self.claims_epoch += 1;
             self.abandon_expansions(|e| e.daemon == from && e.kind == target_type);
         }

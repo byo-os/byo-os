@@ -224,6 +224,7 @@ A claim means the daemon receives:
 - All `?expand` requests when any app creates/updates that type
 - All input events targeted at objects of that type
 - Also for those that the daemon itself makes, such as a button in a window of its own
+- All of them again if it has released the type with `#unclaim` in between, such as in the same batch
 
 **Observe** is plural — multiple processes can observe the same type.
 Observers receive the final expanded output. Use cases:

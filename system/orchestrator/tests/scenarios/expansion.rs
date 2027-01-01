@@ -401,6 +401,43 @@ async fn unclaim_stops_expansion() {
     );
 }
 
+/// A daemon that releases a type and claims it again is asked for all of them, although it has drawn them before.
+#[tokio::test]
+async fn claiming_again_draws_all_anew() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (app, _app_rx) = mock_process(3, "app");
+    router.add_process(compositor);
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view,native").await;
+    send_byo(&mut router, pid(2), "#claim button,bar").await;
+    send_byo(&mut router, pid(3), "+bar b { +button x }").await;
+    recv_byo_raw(&mut controls_rx);
+    recv_byo_raw(&mut controls_rx);
+    send_byo(&mut router, pid(2), ".expand 0 { +view b { ::_ {} } }").await;
+    send_byo(&mut router, pid(2), ".expand 1 { +view x }").await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    byo_assert_eq!(out, +view controls:b { +view controls:x });
+
+    // Claiming what it has already changes nothing.
+    send_byo(&mut router, pid(2), "#claim button,bar").await;
+    assert_no_message(&mut controls_rx);
+
+    send_byo(&mut router, pid(2), "#unclaim button,bar #claim button,bar").await;
+    let out = recv_byo_raw(&mut controls_rx);
+    byo_assert_eq!(out, ?expand 2 app:b kind=bar);
+    let out = recv_byo_raw(&mut controls_rx);
+    byo_assert_eq!(out, ?expand 3 app:x kind=button in=app:b);
+    send_byo(&mut router, pid(2), ".expand 2 { +native b { ::_ {} } }").await;
+    assert_no_message(&mut compositor_rx);
+    send_byo(&mut router, pid(2), ".expand 3 { +native x }").await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    assert!(out.contains("+native controls:b"), "{out}");
+    assert!(out.contains("+native controls:x"), "{out}");
+}
+
 /// A daemon learns which of its own controls another one is in.
 #[tokio::test]
 async fn items_know_their_list() {
