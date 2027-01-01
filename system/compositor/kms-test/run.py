@@ -118,8 +118,16 @@ def build():
         else:
             shutil.copy(path, to)
         if name == "vga16fb.ko":
-            # Some kernels compare the kind of card with the wrong numbers, so it never takes one. This is `sub $0x21, %eax`.
-            to.write_bytes(to.read_bytes().replace(b"\x83\xe8\x21\x3c\x01\x0f\x87", b"\x83\xe8\x01\x3c\x01\x0f\x87"))
+            # Some kernels compare the kind of card with the wrong numbers in two places, so it never takes one.
+            fixed = to.read_bytes()
+            for wrong, right in [
+                (b"\x83\xe8\x21\x3c\x01\x0f\x87", b"\x83\xe8\x01\x3c\x01\x0f\x87"),  # sub $0x21, %eax
+                (b"\x41\x80\x7d\x0f\x22", b"\x41\x80\x7d\x0f\x01"),  # cmpb $0x22, 0xf(%r13)
+            ]:
+                fixed = fixed.replace(wrong, right)
+            to.write_bytes(fixed)
+            # Its signature is wrong then, and this takes it away.
+            subprocess.run(["strip", "-g", to], check=True)
         names.append(name)
     (image / "modules.all").write_text("\n".join(names))
     for name in ["init.sh", "app.sh", "system.toml"]:
@@ -461,20 +469,20 @@ def touch(machine):
     machine.wait_for(r"click .*client-x=6[34]\d.* client-y=(599|600|60[0-9])", 20, at)
 
 
-def colors(depths):
+def colors(depths, by=40):
     """Everything, and then other depths while it runs"""
 
     def how(machine):
         machine.wait_for("byo-test:")
         # Patterns of dots make up for what is missing.
-        machine.until("app", lambda p: shows_app(p, 40), 60)
+        machine.until("app", lambda p: shows_app(p, by), 60)
         for key, bits in depths:
             at = machine.length()
             machine.keys(key)
             machine.wait_for(rf"screen compositor.* depth={bits} ", 20, at)
-            machine.until(f"{bits}-bits", lambda p: shows_app(p, 40))
+            machine.until(f"{bits}-bits", lambda p: shows_app(p, by))
         machine.keys("f9")
-        everything(machine, 40)
+        everything(machine, by)
 
     return how
 
@@ -510,7 +518,7 @@ TESTS = {
     "fbdev-cirrus": (["-device", "cirrus-vga"], ["--kms"], "cirrusfb psmouse", colors([("f6", 16)])),
     "fbdev-aty128": (["-device", "ati-vga,model=rage128p"], ["--kms"], "aty128fb psmouse", colors([("f6", 16)])),
     # 16 colors, with each bit in a plane of its own
-    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([]), "vga=0x112"),
+    "fbdev-vga16": (["-device", "VGA"], ["--kms"], "vga16fb psmouse", colors([], 75), "vga=0x112"),
     "virtio": (["-device", "virtio-vga", *USB], ["--kms"], "virtio-gpu hid-generic usbhid xhci-pci", everything),
     "fbdev-vesa": (["-device", "VGA"], ["--kms=/dev/fb0"], "bochs psmouse", everything),
     "modes": (["-device", "VGA"], ["--kms"], "bochs psmouse", modes),

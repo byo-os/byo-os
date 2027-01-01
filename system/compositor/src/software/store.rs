@@ -72,6 +72,13 @@ fn number(pixel: u32, format: Format, dot: i32) -> u8 {
             (r * CUBE * CUBE + g * CUBE + b) as u8
         }
         Some(16) => {
+            let is_it = |color: &u32| {
+                let each = parts(*color).into_iter().zip([r, g, b]);
+                each.map(|(a, b)| a.abs_diff(b)).sum::<u32>() < 12
+            };
+            if let Some(own) = VGA.iter().position(is_it) {
+                return own as u8;
+            }
             // Somewhere around the color, so that several of them make it up together
             let around = |v: u32| (v as i32 + (dot - 8) * 6).clamp(0, 255);
             let wanted = [r, g, b].map(around);

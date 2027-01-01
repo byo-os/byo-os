@@ -303,7 +303,8 @@ impl FbHead {
 
     /// Ask for it, and say what has become of it.
     fn try_shape(&mut self, mut shape: Shape) -> io::Result<Shape> {
-        shape.activate = ACTIVATE_NOW;
+        // The registers of the card may be as the firmware or someone else has left them, also if it looks the same to the driver.
+        shape.activate = ACTIVATE_NOW | ACTIVATE_FORCE;
         call(self.fd.as_raw_fd(), FBIOPUT_VSCREENINFO, &mut shape)?;
         call(self.fd.as_raw_fd(), FBIOGET_VSCREENINFO, &mut shape)?;
         call(self.fd.as_raw_fd(), FBIOGET_FSCREENINFO, &mut self.facts)?;
