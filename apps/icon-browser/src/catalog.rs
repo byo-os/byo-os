@@ -4,12 +4,12 @@ use std::collections::{BTreeMap, HashMap};
 
 use byo_kit::{find, types};
 
-use crate::equivalents;
-
 /// Where icons are from. Each has names of its own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Set {
     Symbols,
+    Material,
+    Fluent,
     Theme,
     Kinds,
     Apps,
@@ -18,8 +18,23 @@ pub enum Set {
 }
 
 /// Those that the icon daemon knows
-pub const ASKED: [Set; 4] = [Set::Symbols, Set::Theme, Set::Kinds, Set::Apps];
-const ALL: [Set; 5] = [Set::Symbols, Set::Theme, Set::Kinds, Set::Apps, Set::Files];
+pub const ASKED: [Set; 6] = [
+    Set::Symbols,
+    Set::Material,
+    Set::Fluent,
+    Set::Theme,
+    Set::Kinds,
+    Set::Apps,
+];
+const ALL: [Set; 7] = [
+    Set::Symbols,
+    Set::Material,
+    Set::Fluent,
+    Set::Theme,
+    Set::Kinds,
+    Set::Apps,
+    Set::Files,
+];
 
 /// Groups that aren't folders of a theme
 pub const MISSING: &str = "missing";
@@ -30,6 +45,8 @@ impl Set {
     pub fn key(self) -> &'static str {
         match self {
             Self::Symbols => "sf",
+            Self::Material => "md",
+            Self::Fluent => "fluent",
             Self::Theme => "fd",
             Self::Kinds => "mime",
             Self::Apps => "app",
@@ -40,6 +57,8 @@ impl Set {
     pub fn label(self) -> &'static str {
         match self {
             Self::Symbols => "Symbols",
+            Self::Material => "Material Symbols",
+            Self::Fluent => "Fluent Icons",
             Self::Theme => "Icon Theme",
             Self::Kinds => "File Types",
             Self::Apps => "Apps",
@@ -304,7 +323,7 @@ impl Catalog {
                 groups = vec![SYMBOLIC.to_owned()];
             }
             let numbers = line.split('\t').nth(2).unwrap_or_default().split(' ');
-            let others = equivalents::of(&format!("{}:{name}", set.key()));
+            let others = byo_symbols::equivalents(&format!("{}:{name}", set.key()));
             Some(Icon {
                 set,
                 name: name.to_owned(),
@@ -429,8 +448,8 @@ impl Catalog {
     /// Names in other sets that mean the same, and whether there are such icons
     pub fn equivalents(&self, icon: &Icon) -> Vec<(String, bool)> {
         let is_there = |name: &str| self.places.contains_key(name);
-        let known = equivalents::of(&icon.full());
-        let mut all: Vec<_> = known.into_iter().map(|n| (n.to_owned(), true)).collect();
+        let known = byo_symbols::equivalents(&icon.full());
+        let mut all: Vec<_> = known.into_iter().map(|n| (n, true)).collect();
         // These follow from the name, so they are only told if there are some.
         let mut guess = |name: String| {
             if is_there(&name) && !all.iter().any(|(n, _)| *n == name) {

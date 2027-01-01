@@ -46,6 +46,18 @@ static OTHERS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
     all
 });
 
+/// By the name of a symbol of ours: those of other libraries
+static FROM_OURS: LazyLock<HashMap<String, Vec<String>>> = LazyLock::new(|| {
+    let mut all: HashMap<String, Vec<String>> = HashMap::new();
+    for (name, ours) in OTHERS.iter() {
+        for ours in ours.iter().filter(|o| o.starts_with("sf:")) {
+            all.entry(ours.clone()).or_default().push(name.clone());
+        }
+    }
+    all.values_mut().for_each(|names| names.sort());
+    all
+});
+
 /// Whether a name is one of a symbol, and not of an icon of a theme, a file or an app
 pub fn is_symbol(name: &str) -> bool {
     name.starts_with("sf:") || LIBRARIES.iter().any(|(start, _)| name.starts_with(start))
@@ -109,6 +121,38 @@ pub fn spelled_out(names: &str) -> Cow<'_, str> {
         }
     }
     Cow::Owned(seen.join(" "))
+}
+
+/// All names of a library (`md` or `fluent`) that others mean the same with, and the names of ours for each
+pub fn names(library: &str) -> impl Iterator<Item = (&'static str, &'static [String])> {
+    let all = OTHERS.iter().filter_map(move |(name, others)| {
+        let (start, name) = name.split_once(':')?;
+        (start == library).then_some((name, &**others))
+    });
+    all.collect::<Vec<_>>().into_iter()
+}
+
+/// Everything that means the same as a name, in all libraries
+pub fn equivalents(name: &str) -> Vec<String> {
+    let mut all: Vec<String> = match LIBRARIES.iter().any(|(start, _)| name.starts_with(start)) {
+        true => spelled_out(name)
+            .split(' ')
+            .skip(1)
+            .map(str::to_owned)
+            .collect(),
+        false => of(name).into_iter().map(Into::into).collect(),
+    };
+    // Those of the other libraries for the same symbol of ours
+    let ours = match name.starts_with("sf:") {
+        true => Some(name.to_owned()),
+        false => all.iter().find(|n| n.starts_with("sf:")).cloned(),
+    };
+    for other in ours.and_then(|o| FROM_OURS.get(&o)).into_iter().flatten() {
+        if *other != name && !all.contains(other) {
+            all.push(other.clone());
+        }
+    }
+    all
 }
 
 /// The letter of Segoe Fluent Icons for a name of any library
@@ -191,5 +235,20 @@ mod tests {
                 assert!(names.all(|n| ours.insert(n)), "{line}");
             }
         }
+    }
+
+    #[test]
+    fn all_that_mean_the_same_are_found_from_each() {
+        let all = ["sf:arrow.left", "md:arrow_back", "fluent:Back"];
+        for name in all {
+            let others = equivalents(name);
+            for other in all.iter().filter(|o| **o != name) {
+                assert!(others.iter().any(|o| o == other), "{name}: {others:?}");
+            }
+            assert!(!others.iter().any(|o| o == name), "{others:?}");
+        }
+        assert!(equivalents("sf:nothing.like.that").is_empty());
+        assert!(names("md").any(|(n, ours)| n == "arrow_back" && ours == ["sf:arrow.left"]));
+        assert!(names("what").next().is_none());
     }
 }

@@ -463,7 +463,7 @@ fn details(app: &App) -> Vec<Part> {
         .enumerate()
     {
         // Pictures in files and those of apps stay as they are.
-        if !has_accent || matches!(icon.set, Set::Symbols | Set::Theme | Set::Kinds) {
+        if !has_accent || !matches!(icon.set, Set::Apps | Set::Files) {
             all.push(samples(i, icon, on_accent, has_accent));
         }
     }
