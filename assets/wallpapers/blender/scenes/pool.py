@@ -3,7 +3,7 @@
 import math
 
 import bpy
-from common import GREEN, PINK, around, bumpy, camera, cube, graded, material, rgb, soft
+from common import GREEN, PINK, around, bumpy, camera, clear_shadow, cube, graded, material, rgb, soft
 from floats import drops, float_of, handle, valve
 from water import pool
 
@@ -44,6 +44,8 @@ def make(scene):
     clear = material("Clear", (0.9, 0.95, 0.95), rough=0.15, glass=0.7)
     wet = material("Drop", (1, 1, 1), rough=0.0, glass=1.0)
     wet.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.333
+    # Otherwise, they would be dark, as light only gets through them by chance.
+    clear_shadow(wet, (1, 1, 1))
     places = [(-1.22, 0.14, 0.16), (0.0, -0.1, -0.1), (1.22, 0.16, 0.25)]
     made = []
     for i, color in enumerate((GREEN, PINK, (1.0, 0.68, 0.005))):
@@ -58,9 +60,9 @@ def make(scene):
         for spot in HANDLES[i]:
             handle(one, rings[0], *spot, white, rope)
         valve(one, *VALVES[i], clear, white)
-        drops(one, 420, wet, i)
+        drops(one, 300, wet, i)
         # They are light, so most of them is above the water.
         one.location = (x, y, 0.058 + high(x, y))
         one.rotation_euler = (0.03 * (i - 1), 0.02, turn)
-    camera((0.0, -3.1, 3.6), (0.0, -0.03, 0.0), lens=50)
+    camera((0.0, -3.1, 3.6), (0.0, -0.03, 0.0), lens=45)
     graded(scene)

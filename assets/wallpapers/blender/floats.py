@@ -110,7 +110,7 @@ def creases(rings, pick):
 def float_of(i, stuff):
     """A letter, 1 high, lying with its seam at 0. Returns it, and its outlines."""
     pick = random.Random(40 + i)
-    rings = [soft_corners(even(ring, STEP), 0.075 if n == 0 else 0.05) for n, ring in enumerate(rings_of(i, STEP, 0.012))]
+    rings = [soft_corners(even(ring, STEP), 0.048 if n == 0 else 0.04) for n, ring in enumerate(rings_of(i, STEP))]
     rings = [even(ring, STEP) for ring in rings]
     points, faces, edge, near = flat(rings)
     high = heights(points, faces, edge)
