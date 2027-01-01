@@ -762,9 +762,9 @@ impl App {
                 name,
                 system = live::system_name()
             ))
-            .text(format!(
+            .text(&format!(
                 "{}\n\n{}",
-                draw::what_is_there(&target),
+                draw::what_is_there(target),
                 tr!("You can’t undo this action.")
             ))
             .danger("install", tr!("Erase and Install")),
