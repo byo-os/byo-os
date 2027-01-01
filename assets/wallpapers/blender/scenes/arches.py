@@ -10,13 +10,19 @@ def arch(x, y, width, height, deep, stuff):
     """A wall with an opening that is round above"""
     made = cube("Arch", (x, y, height / 2), (width, deep, height), stuff)
     w = width * 0.3
-    hole = cube("Hole", (x, y, height * 0.3), (2 * w, deep * 3, height * 0.6 + 0.2), stuff)
-    bpy.ops.mesh.primitive_cylinder_add(radius=w, depth=deep * 3, location=(x, y, height * 0.6 + 0.1), rotation=(math.pi / 2, 0, 0), vertices=128)
-    top = bpy.context.object
-    for other in (hole, top):
-        cut = made.modifiers.new("Cut", "BOOLEAN")
-        cut.operation, cut.object, cut.solver = "DIFFERENCE", other, "EXACT"
-        other.hide_render = True
+    # In one piece, as two would leave a line where they meet
+    middle = height * 0.6 + 0.1
+    line = [(x - w, -0.1), (x + w, -0.1)] + [(x + w * math.cos(math.pi * i / 64), middle + w * math.sin(math.pi * i / 64)) for i in range(65)]
+    count = len(line)
+    shape = bpy.data.meshes.new("Hole")
+    front, back = ([(a, y + side * deep * 1.5, b) for a, b in line] for side in (-1, 1))
+    sides = [(i, i + count, (i + 1) % count + count, (i + 1) % count) for i in range(count)]
+    shape.from_pydata(front + back, [], [tuple(range(count)), tuple(range(2 * count - 1, count - 1, -1)), *sides])
+    hole = bpy.data.objects.new("Hole", shape)
+    bpy.context.scene.collection.objects.link(hole)
+    hole.hide_render = True
+    cut = made.modifiers.new("Cut", "BOOLEAN")
+    cut.operation, cut.object, cut.solver = "DIFFERENCE", hole, "EXACT"
     edge = made.modifiers.new("Round", "BEVEL")
     edge.width, edge.segments, edge.limit_method = 0.025, 3, "ANGLE"
 
@@ -39,7 +45,7 @@ def make(scene):
 
     rose, sand = plaster("#f0b3a6"), plaster("#f7e0c8")
     floor = surface("terrazzo_tiles", 4.2, tint=(2.1, 1.95, 1.85), rough=0.55, box=True)
-    cube("Ground", (-1, 1.5, -0.15), (15, 9, 0.5), floor, 0.03)
+    cube("Ground", (-1, 1.5, -0.65), (15, 9, 1.5), floor, 0.03)
     for i, (x, y, w, h) in enumerate(((-5.2, 3.6, 3.4, 5.6), (-2.0, 4.6, 3.0, 4.5), (0.9, 5.2, 2.6, 3.5))):
         arch(x, y, w, h, 0.9, (rose, sand, rose)[i])
     for i in range(7):
