@@ -1787,7 +1787,7 @@
      }
 --- a/src/tuned.rs
 +++ b/src/tuned.rs
-@@ -0,0 +1,636 @@
+@@ -0,0 +1,663 @@
 +//! BYO/OS: letters that someone has drawn by hand, for where those of [`crate::hard`] aren't good enough, and how wide strokes
 +//! are. There is a file for each font and size, such as `Inter-400-13.yaff`, with only the letters that are different, and
 +//! `strokes.txt` for all fonts. See `assets/fonts/tuned/TUNED.md`.
@@ -2254,10 +2254,25 @@
 +    std::fs::read_to_string(path).ok().filter(|_| is_ok)
 +}
 +
++/// `Quicksand` for `Quicksand Medium`. Old programs only know four styles for each family, so fonts put other weights into that name.
++fn without_weight(family: &str) -> &str {
++    const WEIGHTS: [&str; 12] = [
++        "Thin", "ExtraLight", "Extra Light", "Light", "Medium", "SemiBold", "Semi Bold", "DemiBold", "ExtraBold", "Extra Bold",
++        "Black", "Heavy",
++    ];
++    // The longest first, as `Light` is the end of `Extra Light`
++    let found = WEIGHTS.iter().filter_map(|w| family.strip_suffix(w)?.strip_suffix(' '));
++    found.min_by_key(|rest| rest.len()).unwrap_or(family)
++}
++
 +/// What files for a font begin with: its family without spaces, its weight, and its style
 +fn name(font: &FontRef, location: &[NormalizedCoord]) -> Option<(String, u16, &'static str)> {
 +    let of = |id| font.localized_strings(id).english_or_first();
-+    let family = of(StringId::TYPOGRAPHIC_FAMILY_NAME).or_else(|| of(StringId::FAMILY_NAME))?;
++    let typographic = of(StringId::TYPOGRAPHIC_FAMILY_NAME);
++    let family: String = match typographic {
++        Some(family) => family.chars().collect(),
++        None => without_weight(&of(StringId::FAMILY_NAME)?.chars().collect::<String>()).to_owned(),
++    };
 +    let mut family: String = family.chars().filter(|c| c.is_alphanumeric()).collect();
 +    let attributes = font.attributes();
 +    // Narrow ones often belong to the same family, but need other letters.
@@ -2423,4 +2438,16 @@
 +        .strip_prefix("u+")
 +        .or_else(|| label.strip_prefix("U+"))?;
 +    char::from_u32(u32::from_str_radix(code, 16).ok()?)
++}
++
++#[cfg(test)]
++mod tests {
++    #[test]
++    fn weights_are_no_part_of_a_family() {
++        let of = |name: &str| super::without_weight(name).to_owned();
++        assert_eq!(of("Quicksand Medium"), "Quicksand");
++        assert_eq!(of("Lato Extra Light"), "Lato");
++        assert_eq!(of("Highlight"), "Highlight");
++        assert_eq!(of("Source Serif 4"), "Source Serif 4");
++    }
 +}

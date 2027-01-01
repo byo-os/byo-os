@@ -1,0 +1,5 @@
+# Medium is hardly heavier than regular, and bold would have thin strokes in the smallest sizes.
+#
+# family  weights  sizes  strokes
+Quicksand  500  11-17  =1
+Quicksand  700  11-15  =2/1

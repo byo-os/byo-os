@@ -1,0 +1,6 @@
+# Medium would be as wide as bold at 16, and as thin as regular in other sizes, so it has one pixel in all of them.
+#
+# family  weights  sizes  strokes
+Montserrat  500      11-17  =1
+Montserrat  600-900  11-15  =2/1
+Montserrat  600      16-17  =2/1
