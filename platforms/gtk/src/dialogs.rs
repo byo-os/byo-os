@@ -257,8 +257,8 @@ impl Alert {
             self.dialog.set_response_enabled(&old, true);
         }
         self.inside.update(&self.dialog);
-        if has_new_buttons && !has_field(props) {
-            self.focus_main();
+        if has_new_buttons {
+            self.focus_main(has_field(props));
         }
         self.props.clone_from(&wanted.props);
         self.items.clone_from(&wanted.items);
@@ -288,9 +288,12 @@ impl Alert {
         dialog.set_close_response(&way_out);
     }
 
-    /// Otherwise, a checkbox would have the focus, and take Enter for itself.
-    fn focus_main(&self) {
-        let Some(main) = self.dialog.default_widget() else {
+    /// What someone types goes into the field, if there is one. Otherwise, a checkbox would have the focus, and take Enter for itself.
+    fn focus_main(&self, has_field: bool) {
+        let field = self.inside.field.borrow();
+        let field = field.as_ref().filter(|_| has_field);
+        let field = field.map(|f| f.clone().upcast::<gtk::Widget>());
+        let Some(main) = field.or_else(|| self.dialog.default_widget()) else {
             return;
         };
         match self.dialog.is_mapped() {

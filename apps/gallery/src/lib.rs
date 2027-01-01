@@ -148,7 +148,16 @@ impl App {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         match (id, kind) {
             ("main", "quit") | ("w", "close") => return true,
-            ("main", _) | ("w", "activate") => return false,
+            ("main", _) => return false,
+            ("w", "activate") => {
+                self.page(|page| page.focus("body", get(props, "seat").unwrap_or_default()));
+                return true;
+            }
+            ("sheet", "activate") => {
+                let seat = get(props, "seat").unwrap_or_default();
+                self.page(|page| page.focus("sheet-name", seat));
+                return true;
+            }
             ("w", "configure") => {
                 device::configured("w", props);
                 self.page(|page| page.resize("w", props));
@@ -169,7 +178,10 @@ impl App {
                 let at = |name| get(props, name).and_then(|n| n.parse().ok()).unwrap_or(0);
                 self.range = at("first")..at("last") + 1;
             }
-            ("sheet", "close") => self.page(|page| page.remove("app-window", "sheet")),
+            ("sheet-body", "keydown") if get(props, "key") != Some("Escape") => return false,
+            ("sheet", "close") | ("sheet-body", "keydown") => {
+                self.page(|page| page.remove("app-window", "sheet"))
+            }
             ("ask", "press") => {
                 let answer = Answer::of(props);
                 self.last = match answer.text {

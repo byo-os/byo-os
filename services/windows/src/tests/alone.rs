@@ -226,6 +226,19 @@ fn dialogs_are_windows_if_the_theme_wants_that() {
 }
 
 #[test]
+fn dialogs_that_are_windows_are_as_high_as_their_content() {
+    let mut t = alone();
+    t.send("+appearance s:look sheet-look=window");
+    t.open("a", "width=600 height=400");
+    let out = t.open("s", "width=300 fit-height parent=a sheet modal");
+    has(&out, "events=fit");
+    has(&out, "resizable=false");
+    let out = t.send("!fit 0 app_-s-content width=300 height=220");
+    has(&out, "@native-window app_-s-native");
+    has(&out, "height=220");
+}
+
+#[test]
 fn sheets_that_the_platform_has() {
     let mut t = alone();
     t.send("+native-widgets c:widgets types=\"menu-bar sheet\"");

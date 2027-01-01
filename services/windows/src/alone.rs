@@ -359,6 +359,8 @@ impl Daemon {
         let is_real = alone.native.has("sheet") || window.look.sheets == Sheets::Window;
         if window.is_sheet_of && is_real {
             window.is_sheet_of = false;
+            // As for the other ones, see `can_resize`
+            window.resizable &= window.has_least && !window.wants_fit;
             window.use_sheet_look();
         }
         let is_own = !window.is_sheet_of;

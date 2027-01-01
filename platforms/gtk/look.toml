@@ -193,6 +193,8 @@ sidebar-back = "bg-transparent"
 tooltip = "rounded-control bg-black/80 inside-fg-white"
 alert = "light:bg-surface dark:bg-raised"
 sheet = "light:bg-surface dark:bg-raised"
+# As behind the dialogs of libadwaita
+window-scrim = "light:bg-black/14 dark:bg-black/36"
 dialog = "light:bg-surface dark:bg-raised"
 popover = "rounded-menu bg-raised ring-1 ring-fg/10 shadow-md"
 

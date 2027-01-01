@@ -262,7 +262,7 @@ pub struct Window {
     /// What the app says about its frame, which doesn't count for a sheet
     pub own: Decorations,
     /// The app says how small it can be, so it can draw other sizes.
-    has_least: bool,
+    pub has_least: bool,
     /// What the app is called, for dialogs without a title
     pub app_name: String,
     /// The title bar still changes its color this many times, as someone has pressed what waits for it, and
@@ -1084,12 +1084,16 @@ impl Window {
     fn edges(&self) -> [Prop; 3] {
         let is_bead = self.look.signs == crate::signs::Signs::Beads;
         // The shadow is enough around these.
-        let outer = if is_bead { SOFT } else { OUTER };
+        let outer = if is_bead || self.is_box() {
+            SOFT
+        } else {
+            OUTER
+        };
         let shadow = match self.active {
             // It isn't far above its window.
             true if self.is_sheet() && is_bead => "0 5px 14px rgba(0,0,0,0.65)",
-            true if self.is_sheet() => "0 6px 18px rgba(0,0,0,0.35)",
-            false if self.is_sheet() => "0 4px 12px rgba(0,0,0,0.25)",
+            true if self.is_sheet() || self.is_box() => "0 6px 18px rgba(0,0,0,0.35)",
+            false if self.is_sheet() || self.is_box() => "0 4px 12px rgba(0,0,0,0.25)",
             // Close and dark, as if they were thick
             true if is_bead => "0 8px 17px rgba(0,0,0,0.7), 0 5px 12px rgba(0,0,0,0.4)",
             false if is_bead => "0 4px 11px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.2)",
