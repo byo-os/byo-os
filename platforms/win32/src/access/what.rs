@@ -1,11 +1,11 @@
 //! What each element is for those who don't see it. Widgets say it with their name, and what we draw with `role` and the
 //! other props of ARIA.
 
-use byo_compositor::engine::{Element, Look, NodeId};
+use byo_compositor::engine::{Element, Look, NodeId, Widget};
 use windows::Win32::UI::Accessibility::*;
 
 use crate::host::State;
-use crate::widgets::Props;
+use crate::widgets::{Props, can_close, is_tool};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Is {
@@ -36,11 +36,22 @@ pub enum Is {
     Tab,
     Tabs,
     Toolbar,
+    /// A row of a sidebar
+    Row,
 }
 
 impl Is {
-    fn of_widget(name: &str) -> Self {
-        match name {
+    /// None for one that only is around others, or is only some space
+    fn of_widget(widget: &Widget) -> Option<Self> {
+        let props = Props(&widget.props);
+        let has_name = !props.name().is_empty();
+        Some(match widget.name.as_str() {
+            "toolbar" => Self::Toolbar,
+            "button-group" if !has_name => return None,
+            "source-item" if props.has("heading") && !can_close(props) => {
+                return has_name.then_some(Self::Heading);
+            }
+            "source-item" => Self::Row,
             "button" => Self::Button,
             "checkbox" => Self::Checkbox,
             "select" => Self::Select,
@@ -48,7 +59,7 @@ impl Is {
             "stepper" => Self::Stepper,
             "progress-bar" => Self::Progress,
             _ => Self::Group,
-        }
+        })
     }
 
     /// The words of ARIA
@@ -105,6 +116,7 @@ impl Is {
             Self::Tab => UIA_TabItemControlTypeId,
             Self::Tabs => UIA_TabControlTypeId,
             Self::Toolbar => UIA_ToolBarControlTypeId,
+            Self::Row => UIA_TreeItemControlTypeId,
         }
     }
 
@@ -155,7 +167,7 @@ pub fn kind(state: &State, element: &Element) -> Option<Is> {
         return None;
     }
     if let Look::Widget(widget) = &element.look {
-        return Some(Is::of_widget(&widget.name));
+        return Is::of_widget(widget);
     }
     if let Some(is) = element.aria.get("role").and_then(|role| Is::of_role(role)) {
         return Some(is);
@@ -314,10 +326,17 @@ pub fn shows(state: &State, id: NodeId) -> Option<Shows> {
     let is = kind(state, element)?;
     if let Look::Widget(widget) = &element.look {
         let value = state.widgets.value(id, widget);
+        let props = Props(&widget.props);
         return match is {
             Is::Checkbox => Some(Shows::Checked(toggle_state(value))),
+            Is::Button if is_tool(props) => {
+                let is_down = props.has("selected");
+                Some(Shows::Checked(toggle_state(is_down.then_some("true"))))
+            }
+            Is::Row if can_close(props) => Some(Shows::Expanded(!props.has("collapsed"))),
+            Is::Row => Some(Shows::Selected(props.has("selected"))),
             Is::Group => {
-                let choices = Props(&widget.props).choices();
+                let choices = props.choices();
                 let chosen = choices.iter().position(|(own, _)| Some(*own) == value);
                 chosen.map(Shows::Chosen)
             }

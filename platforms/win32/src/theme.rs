@@ -17,6 +17,8 @@ use windows::Win32::UI::HiDpi::{OpenThemeDataForDpi, SystemParametersInfoForDpi}
 use windows::Win32::UI::WindowsAndMessaging::{NONCLIENTMETRICSW, SPI_GETNONCLIENTMETRICS};
 use windows::core::PCWSTR;
 
+use crate::signs;
+
 /// What Windows calls a kind of control
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Class {
@@ -27,6 +29,7 @@ pub enum Class {
     Edit,
     Progress,
     Toolbar,
+    TreeView,
 }
 
 impl Class {
@@ -36,6 +39,7 @@ impl Class {
             (Self::Combobox, true) => "DarkMode_CFD::Combobox",
             (Self::Spin, true) => "DarkMode_Explorer::Spin",
             (Self::Edit, true) => "DarkMode_CFD::Edit",
+            (Self::TreeView, true) => "DarkMode_Explorer::TreeView",
             (Self::Button, _) => "Button",
             (Self::Combobox, _) => "Combobox",
             (Self::Trackbar, _) => "Trackbar",
@@ -43,6 +47,7 @@ impl Class {
             (Self::Edit, _) => "Edit",
             (Self::Progress, _) => "Progress",
             (Self::Toolbar, _) => "Toolbar",
+            (Self::TreeView, _) => "Explorer::TreeView",
         }
     }
 }
@@ -68,6 +73,8 @@ pub enum What {
         color: [u8; 3],
         align: Align,
     },
+    /// A symbol of `signs.rs`, as high as the picture
+    Sign { sign: char, color: [u8; 3] },
     /// The dots around what has the focus
     Focus { color: [u8; 3] },
 }
@@ -122,6 +129,10 @@ type Key = (Class, bool, u32);
 pub struct Theme {
     themes: RefCell<HashMap<Key, HTHEME>>,
     fonts: RefCell<HashMap<u32, HFONT>>,
+    /// The font with symbols, by its size in pixels, if there is one
+    sign_fonts: RefCell<HashMap<i32, Option<HFONT>>>,
+    /// Whether it has a symbol
+    known_signs: RefCell<HashMap<char, bool>>,
     pictures: RefCell<HashMap<Piece, Rc<Pixels>>>,
     /// How many pictures were ever asked for since the last time that all were thrown away
     count: Cell<usize>,
@@ -130,11 +141,49 @@ pub struct Theme {
 /// So many pictures are kept. The windows have their own copies of those that they show.
 const MOST: usize = 600;
 
+/// Those with symbols of Windows 11 and 10
+const SIGN_FONTS: [&str; 2] = ["Segoe Fluent Icons", "Segoe MDL2 Assets"];
+
+/// What GDI says instead of the number of a letter that a font doesn't have
+const MISSING: u16 = 0xffff;
+
 /// `TMT_TRANSITIONDURATIONS`, which this function wants as a number
 const DURATIONS: i32 = 6000;
 
 pub fn wide(text: &str) -> Vec<u16> {
     text.encode_utf16().chain([0]).collect()
+}
+
+/// A font, only if there is one of that name. Windows would take another one otherwise.
+fn font_named(name: &str, size: i32) -> Option<HFONT> {
+    let name = wide(name);
+    let mut font = LOGFONTW {
+        // Below zero, it is the size of the letters and not of the line.
+        lfHeight: -size,
+        lfCharSet: DEFAULT_CHARSET,
+        lfQuality: ANTIALIASED_QUALITY,
+        ..Default::default()
+    };
+    font.lfFaceName
+        .get_mut(..name.len())?
+        .copy_from_slice(&name);
+    let mut found = [0u16; 32];
+    // SAFETY: the structure lives as long as the call, and the font is taken out again before the context goes.
+    let font = unsafe {
+        let font = CreateFontIndirectW(&font);
+        let context = CreateCompatibleDC(None);
+        let before = SelectObject(context, font.into());
+        GetTextFaceW(context, Some(&mut found));
+        SelectObject(context, before);
+        let _ = DeleteDC(context);
+        font
+    };
+    if found.starts_with(&name) {
+        return Some(font);
+    }
+    // SAFETY: nothing uses it.
+    let _ = unsafe { DeleteObject(font.into()) };
+    None
 }
 
 fn rgb(color: COLORREF) -> [u8; 3] {
@@ -191,7 +240,11 @@ impl Theme {
             for (_, font) in self.fonts.borrow_mut().drain() {
                 let _ = DeleteObject(font.into());
             }
+            for font in self.sign_fonts.borrow_mut().drain().filter_map(|(_, f)| f) {
+                let _ = DeleteObject(font.into());
+            }
         }
+        self.known_signs.borrow_mut().clear();
         self.pictures.borrow_mut().clear();
         self.count.set(0);
     }
@@ -199,6 +252,20 @@ impl Theme {
     pub fn window_color(&self) -> Rgba {
         let [r, g, b] = system(COLOR_BTNFACE).map(|c| f32::from(c) / 255.0);
         [r, g, b, 1.0]
+    }
+
+    /// The colors of a toolbar and of the line below it. As in Explorer, that is the color of the content.
+    pub fn bar(is_dark: bool) -> (Rgba, Rgba) {
+        let (color, line) = match is_dark {
+            // Those of `look.toml`, as Windows has no dark colors with names
+            true => ([0x20; 3], [0x4a; 3]),
+            false => (system(COLOR_WINDOW), system(COLOR_3DLIGHT)),
+        };
+        let whole = |[r, g, b]: [u8; 3]| {
+            let [r, g, b] = [r, g, b].map(|c| f32::from(c) / 255.0);
+            [r, g, b, 1.0]
+        };
+        (whole(color), whole(line))
     }
 
     /// None if visual styles are off, or this one doesn't have such a control
@@ -286,6 +353,43 @@ impl Theme {
         })
     }
 
+    fn sign_font(&self, size: i32) -> Option<HFONT> {
+        let mut fonts = self.sign_fonts.borrow_mut();
+        let find = || SIGN_FONTS.iter().find_map(|name| font_named(name, size));
+        *fonts.entry(size).or_insert_with(find)
+    }
+
+    /// The symbol that stands for an icon, if there is a font that has one
+    pub fn sign(&self, icon: &str, dpi: u32) -> Option<char> {
+        signs::of(icon).find(|sign| self.has_sign(*sign, dpi))
+    }
+
+    fn has_sign(&self, sign: char, dpi: u32) -> bool {
+        let look = || {
+            // Any size has the same symbols.
+            let Some(font) = self.sign_font((dpi / 6).max(1) as i32) else {
+                return false;
+            };
+            let letters = wide(&sign.to_string());
+            let mut glyph = MISSING;
+            // SAFETY: there is room for the number of one letter, and the font is taken out again before the context goes.
+            unsafe {
+                let context = CreateCompatibleDC(None);
+                let before = SelectObject(context, font.into());
+                let text = PCWSTR(letters.as_ptr());
+                GetGlyphIndicesW(context, text, 1, &mut glyph, GGI_MARK_NONEXISTING_GLYPHS);
+                SelectObject(context, before);
+                let _ = DeleteDC(context);
+            }
+            glyph != MISSING
+        };
+        *self
+            .known_signs
+            .borrow_mut()
+            .entry(sign)
+            .or_insert_with(look)
+    }
+
     /// The width and height of a line, in pixels
     pub fn measure(&self, text: &str, dpi: u32) -> [i32; 2] {
         let letters: Vec<u16> = text.encode_utf16().collect();
@@ -329,26 +433,21 @@ impl Theme {
         let size = [piece.width, piece.height];
         match &piece.what {
             What::Focus { color } => dots(size, *color),
+            What::Sign { sign, color } => match self.sign_font(piece.height) {
+                Some(font) => {
+                    let format = DT_CENTER | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_NOCLIP;
+                    written(size, &sign.to_string(), *color, font, format)
+                }
+                None => Pixels::default(),
+            },
             What::Text { text, color, align } => {
-                let [r, g, b] = color.map(u32::from);
-                let mut letters: Vec<u16> = text.encode_utf16().collect();
                 let align = match align {
                     Align::Start => DT_LEFT,
                     Align::Center => DT_CENTER,
                     Align::End => DT_RIGHT,
                 };
                 let format = align | DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS;
-                let font = self.font(piece.dpi);
-                see_through(size, &mut |context, rect| {
-                    // SAFETY: the font is taken out again before the context goes.
-                    unsafe {
-                        let before = SelectObject(context, font.into());
-                        SetBkMode(context, TRANSPARENT);
-                        SetTextColor(context, COLORREF(r | g << 8 | b << 16));
-                        DrawTextW(context, &mut letters, rect, format);
-                        SelectObject(context, before);
-                    }
-                })
+                written(size, text, *color, self.font(piece.dpi), format)
             }
             What::Part {
                 class,
@@ -371,6 +470,27 @@ impl Theme {
             }
         }
     }
+}
+
+fn written(
+    size: [i32; 2],
+    text: &str,
+    color: [u8; 3],
+    font: HFONT,
+    format: DRAW_TEXT_FORMAT,
+) -> Pixels {
+    let [r, g, b] = color.map(u32::from);
+    let mut letters: Vec<u16> = text.encode_utf16().collect();
+    see_through(size, &mut |context, rect| {
+        // SAFETY: the font is taken out again before the context goes.
+        unsafe {
+            let before = SelectObject(context, font.into());
+            SetBkMode(context, TRANSPARENT);
+            SetTextColor(context, COLORREF(r | g << 8 | b << 16));
+            DrawTextW(context, &mut letters, rect, format);
+            SelectObject(context, before);
+        }
+    })
 }
 
 /// Every other pixel at the edge
@@ -515,6 +635,19 @@ fn classic(context: HDC, rect: *mut RECT, class: Class, part: i32, state: i32) {
                 edge(EDGE_RAISED);
             }
             (Class::Progress, _) => fill(COLOR_HIGHLIGHT),
+            (Class::TreeView, 1) => match state {
+                3 | 6 => fill(COLOR_HIGHLIGHT),
+                5 => fill(COLOR_BTNFACE),
+                _ => {}
+            },
+            (Class::TreeView, _) => {
+                let way = if state == 2 {
+                    DFCS_SCROLLDOWN
+                } else {
+                    DFCS_SCROLLRIGHT
+                };
+                frame(DFC_SCROLL, way | DFCS_FLAT);
+            }
             (Class::Toolbar, _) => match state {
                 2 => edge(EDGE_ETCHED),
                 3 | 5 | 6 => edge(EDGE_SUNKEN),

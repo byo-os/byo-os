@@ -14,6 +14,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 
 use crate::host::Host;
 use crate::keys;
+use crate::widgets::{Props, is_container};
 
 #[derive(Default)]
 pub struct Pointers {
@@ -61,11 +62,12 @@ impl Host {
         (x as f32 / scale, y as f32 / scale)
     }
 
-    /// The widget at the front there
+    /// The widget at the front there, if pointers are for it and not for the engine
     fn widget_at(&self, window: NodeId, (x, y): (f32, f32)) -> Option<NodeId> {
         let state = self.state.borrow();
         let found = state.scene.at(window, x, y)?;
-        state.scene.widget(found).map(|_| found)
+        let widget = state.scene.widget(found)?;
+        (!is_container(&widget.name)).then_some(found)
     }
 
     /// Messages of the mouse. Says whether this was one.
@@ -137,10 +139,14 @@ impl Host {
 
     fn hover(&self, window: NodeId, at: (f32, f32)) {
         let over = self.widget_at(window, at);
+        let row = self.state.borrow().scene.row_at(window, at);
         let said = self.with(
             |parts, around| {
-                let widget = over.and_then(|id| Some((id, around.scene.widget(id)?)));
-                let hint = widget.and_then(|(id, w)| Some((id, w.props.get("tooltip")?.as_str())));
+                parts.widgets.over_row(row);
+                let widget = over
+                    .or(row)
+                    .and_then(|id| Some((id, around.scene.widget(id)?)));
+                let hint = widget.and_then(|(id, w)| Some((id, Props(&w.props).hint()?)));
                 parts.hint.over(hint);
                 parts.widgets.moved(around, over, at)
             },

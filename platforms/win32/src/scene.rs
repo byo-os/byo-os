@@ -117,6 +117,22 @@ impl Scene {
         self.front(self.get(window)?, x, y)
     }
 
+    /// The row of a list that is there, or that what is there is in
+    pub fn row_at(&self, window: NodeId, (x, y): (f32, f32)) -> Option<NodeId> {
+        let mut id = self.at(window, x, y)?;
+        while self.widget(id).is_none_or(|w| w.name != "source-item") {
+            id = self.get(id)?.parent?;
+        }
+        Some(id)
+    }
+
+    /// What our layout has for a part of a widget, such as its `label`
+    pub fn slot(&self, widget: NodeId, name: &str) -> Option<&Element> {
+        let children = self.get(widget)?.children.iter();
+        let mut all = children.filter_map(|id| self.get(*id));
+        all.find(|child| child.slot.as_deref() == Some(name))
+    }
+
     /// `x` and `y` are those of the element itself.
     fn front(&self, element: &Element, x: f32, y: f32) -> Option<NodeId> {
         let [_, _, w, h] = element.rect;

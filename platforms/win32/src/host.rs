@@ -111,6 +111,7 @@ enum Deed {
     },
     /// Screen readers have to hear that these are different.
     Tell(Vec<NodeId>),
+    Say(Said),
 }
 
 pub fn run() -> Result<()> {
@@ -318,6 +319,7 @@ impl Host {
             Deed::Cursor => messages::show_cursor(),
             Deed::Typing { was_wanted } => self.typing_changed(was_wanted),
             Deed::Tell(changed) => access::changed(self, &changed),
+            Deed::Say(said) => self.say(vec![said]),
         }
     }
 
@@ -403,13 +405,13 @@ impl Host {
     }
 
     fn change(&self, before: &WindowState, now: &WindowState) {
-        let shape = {
+        let (shape, is_shown) = {
             let mut state = self.state.borrow_mut();
             let Some(window) = state.windows.get_mut(&now.id) else {
                 return;
             };
             window.frame = window::Frame::of(now);
-            window.shape()
+            (window.shape(), window.is_shown)
         };
         if before.title != now.title {
             window::set_title(shape.handle, &now.title);
@@ -434,7 +436,10 @@ impl Host {
             window::set_frame(shape);
         }
         if now.is_new_size && !shape.is_fullscreen {
-            window::set_size(shape, now.size, None);
+            // Nobody has seen it yet, so it is still put in the middle.
+            let owner = now.parent.filter(|_| !is_shown);
+            let owner = owner.and_then(|id| self.handle(id));
+            window::set_size(shape, now.size, owner);
         }
         self.sized(now.id);
         self.enable();
@@ -454,6 +459,19 @@ impl Host {
             // SAFETY: only a call
             let _ = unsafe { EnableWindow(handle, is_enabled) };
         }
+    }
+
+    /// Someone uses a window now, or not any more.
+    pub fn focused(&self, id: NodeId, is_focused: bool) {
+        if let Ok(mut state) = self.state.try_borrow_mut() {
+            state.widgets.focused(id, is_focused);
+            // What is selected in it looks different then.
+            state.dirty.insert(id);
+        }
+        self.input(Input::Focus {
+            window: id,
+            is_focused,
+        });
     }
 
     /// Look how large a window is now, and tell the engine if that is new.
@@ -788,8 +806,10 @@ impl State {
             // Where it was is empty now.
             self.dirty.extend(self.scene.window_of(element.id));
             changed.push(element.id);
-            if matches!(element.look, Look::Widget(_)) {
+            if let Look::Widget(widget) = &element.look {
                 self.widgets.changed(element.id);
+                let said = widgets::missing_icon(element.id, widget, &self.theme);
+                deeds.extend(said.map(Deed::Say));
             }
             self.scene.put(element);
         }

@@ -17,10 +17,10 @@ use windows_numerics::{Matrix3x2, Vector2};
 use crate::blur;
 use crate::geometry::{Affine, Rounded, nine};
 use crate::gpu::{DPI, Gpu, format};
-use crate::scene::{Scene, background};
+use crate::scene::{Scene, background, is_dark};
 use crate::text::Fonts;
 use crate::theme::{Piece, Pixels, Theme};
-use crate::widgets::Widgets;
+use crate::widgets::{Boxes, Canvas, Widgets};
 
 /// Pictures that a target can draw. They stay as long as something uses them.
 #[derive(Default)]
@@ -175,6 +175,7 @@ impl Painter<'_> {
     /// Draw all of a window. `glass` stays free for what Windows draws itself, in pixels.
     pub fn window(&mut self, id: NodeId, glass: Option<[f32; 4]>) -> Result<()> {
         self.cache.next_turn();
+        self.widgets.begin(id);
         let empty = self.theme.window_color();
         self.behind = self.scene.color_of(id).unwrap_or(empty);
         // SAFETY: from here on to `EndDraw`, all is drawn into this target.
@@ -227,6 +228,7 @@ impl Painter<'_> {
                 self.boxed(look, &own, to);
             }
             Look::Text(text) => self.text(text),
+            Look::Widget(widget) if widget.name == "toolbar" => self.behind = self.bar([w, h]),
             Look::Widget(_) => self.widget(element.id, to, [w, h]),
         }
         if let Some(color) = background(&element.look) {
@@ -904,6 +906,35 @@ impl Painter<'_> {
         self.marks(&text.above);
     }
 
+    /// The background of a toolbar, with a line below it. Returns its color.
+    fn bar(&mut self, [w, h]: [f32; 2]) -> Rgba {
+        let said = self.widgets.is_dark;
+        let (color, line) = Theme::bar(said.unwrap_or_else(|| is_dark(self.behind)));
+        let width = self.scale.round().max(1.0) / self.scale;
+        self.fill_color(&Rounded::new([0.0, 0.0, w, h], [0.0; 4]), color);
+        self.fill_color(&Rounded::new([0.0, h - width, w, width], [0.0; 4]), line);
+        color
+    }
+
+    /// Where there is space in a widget for what it draws
+    fn boxes(&self, id: NodeId) -> Boxes {
+        let place = |element: &Element| {
+            let [x, y, w, h] = element.rect;
+            let px = |v: f32| (v * self.scale).round() as i32;
+            let (left, top) = (px(x), px(y));
+            [left, top, px(x + w) - left, px(y + h) - top]
+        };
+        // The app can have something of its own there instead.
+        let free = |name: &str| {
+            let slot = self.scene.slot(id, name);
+            slot.filter(|e| e.children.is_empty()).map(place)
+        };
+        Boxes {
+            start: free("start"),
+            label: free("label"),
+        }
+    }
+
     /// Widgets are drawn by Windows, in whole pixels.
     fn widget(&mut self, id: NodeId, to: &Affine, size: [f32; 2]) {
         let Some(widget) = self.scene.widget(id) else {
@@ -917,9 +948,14 @@ impl Painter<'_> {
         }
         self.transform(&at);
         let size = size.map(|v| (v * scale).round() as i32);
-        let placed = self
-            .widgets
-            .draw(id, widget, size, scale, self.behind, self.theme);
+        let canvas = Canvas {
+            size,
+            scale,
+            behind: self.behind,
+            theme: self.theme,
+            boxes: self.boxes(id),
+        };
+        let placed = self.widgets.draw(id, widget, &canvas);
         for part in placed {
             let picture = match &part.fade {
                 // It is only like this for one frame.

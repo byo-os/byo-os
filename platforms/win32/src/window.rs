@@ -104,14 +104,23 @@ fn style(state: &WindowState) -> WINDOW_STYLE {
     if state.is_resizable {
         style |= WS_THICKFRAME;
     }
-    if state.can_minimize {
+    // Dialogs go away with their owner, and are never as large as the screen.
+    let is_dialog = state.parent.is_some();
+    if state.can_minimize && !is_dialog {
         style |= WS_MINIMIZEBOX;
     }
-    // Dialogs are never as large as the screen.
-    if state.is_resizable && state.parent.is_none() {
+    if state.is_resizable && !is_dialog {
         style |= WS_MAXIMIZEBOX;
     }
     style
+}
+
+/// Dialogs have no icon in their title bar.
+fn more_style(state: &WindowState) -> WINDOW_EX_STYLE {
+    match state.parent.is_some() && Frame::of(state) == Frame::System {
+        true => WS_EX_DLGMODALFRAME,
+        false => WINDOW_EX_STYLE(0),
+    }
 }
 
 /// How thick the edge is that people can pull at
@@ -137,7 +146,8 @@ fn around(shape: Shape, dpi: u32) -> [i32; 4] {
     // SAFETY: the rectangle is ours.
     unsafe {
         let style = WINDOW_STYLE(GetWindowLongPtrW(shape.handle, GWL_STYLE) as u32);
-        let _ = AdjustWindowRectExForDpi(&mut rect, style, false, WINDOW_EX_STYLE(0), dpi);
+        let more = WINDOW_EX_STYLE(GetWindowLongPtrW(shape.handle, GWL_EXSTYLE) as u32);
+        let _ = AdjustWindowRectExForDpi(&mut rect, style, false, more, dpi);
     }
     let top = if shape.frame == Frame::Overlay {
         0
@@ -153,7 +163,7 @@ pub fn make(state: &WindowState, owner: Option<HWND>) -> Result<HWND> {
     // SAFETY: the texts live as long as the call.
     unsafe {
         CreateWindowExW(
-            WINDOW_EX_STYLE(0),
+            more_style(state),
             CLASS,
             PCWSTR(title.as_ptr()),
             style(state),
@@ -190,6 +200,20 @@ pub fn set_frame(shape: Shape) {
     }
 }
 
+/// The screen that a window is on, without the taskbar
+fn free_area(window: HWND) -> Option<RECT> {
+    let mut screen = MONITORINFO {
+        cbSize: size_of::<MONITORINFO>() as u32,
+        ..Default::default()
+    };
+    // SAFETY: the structure has the size that it says.
+    let is_known = unsafe {
+        let monitor = MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST);
+        GetMonitorInfoW(monitor, &mut screen).as_bool()
+    };
+    is_known.then_some(screen.rcWork)
+}
+
 /// Give the content a size, in logical pixels. New dialogs are in the middle of their owner.
 pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
     // SAFETY: only calls with values that live long enough
@@ -202,9 +226,16 @@ pub fn set_size(shape: Shape, size: [f32; 2], center_on: Option<HWND>) {
         let mut at = POINT::default();
         let mut rect = RECT::default();
         match center_on {
-            Some(owner) if GetWindowRect(owner, &mut rect).is_ok() => {
+            // A minimized one is somewhere far away.
+            Some(owner)
+                if !IsIconic(owner).as_bool() && GetWindowRect(owner, &mut rect).is_ok() =>
+            {
                 at.x = (rect.left + rect.right - width) / 2;
                 at.y = ((rect.top + rect.bottom - height) / 2).max(rect.top);
+                if let Some(free) = free_area(owner) {
+                    at.x = at.x.min(free.right - width).max(free.left);
+                    at.y = at.y.min(free.bottom - height).max(free.top);
+                }
             }
             _ => flags |= SWP_NOMOVE,
         }
@@ -227,6 +258,10 @@ pub fn set_style(window: HWND, state: &WindowState, owner: Option<HWND>) {
         let does = WS_VISIBLE | WS_MAXIMIZE | WS_MINIMIZE | WS_DISABLED | WS_CLIPSIBLINGS;
         let next = style(state) | now & does;
         SetWindowLongPtrW(window, GWL_STYLE, next.0 as isize);
+        // Windows has others there, such as whether it is above all windows.
+        let now = WINDOW_EX_STYLE(GetWindowLongPtrW(window, GWL_EXSTYLE) as u32);
+        let next = now & !WS_EX_DLGMODALFRAME | more_style(state);
+        SetWindowLongPtrW(window, GWL_EXSTYLE, next.0 as isize);
         SetWindowLongPtrW(
             window,
             GWLP_HWNDPARENT,
@@ -459,7 +494,8 @@ fn pull(window: HWND, part: u32) {
     }
 }
 
-/// Which windows nobody can use now, as a dialog has to be answered first
+/// Which windows nobody can use now, as a dialog has to be answered first. Those that aren't modal are only above their owner,
+/// which Windows does by itself.
 pub fn blocked<'a>(all: impl Iterator<Item = &'a WindowState>) -> Vec<NodeId> {
     all.filter(|state| state.is_modal)
         .filter_map(|state| state.parent)

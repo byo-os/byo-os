@@ -77,7 +77,7 @@ impl Widgets {
         };
         let props = Props(&widget.props);
         let is_one = match widget.name.as_str() {
-            "button" => props.get("variant") != Some("plain"),
+            "button" => props.get("variant") != Some("plain") && !is_tool(props),
             "checkbox" | "radio-group" | "select" | "slider" => true,
             "stepper" => props.get("text").is_some(),
             _ => false,
@@ -110,7 +110,19 @@ impl Widgets {
         Vec::new()
     }
 
+    /// The pointer is in this row now, or in none.
+    pub fn over_row(&mut self, row: Option<NodeId>) {
+        // While something is held down, nothing else reacts.
+        let row = row.filter(|_| self.held.is_none());
+        if self.row != row {
+            self.dirty.extend(self.row);
+            self.dirty.extend(row);
+            self.row = row;
+        }
+    }
+
     pub fn left(&mut self) {
+        self.over_row(None);
         if self.held.is_none() {
             self.dirty.extend(self.hover.take().map(|(id, _)| id));
         }

@@ -10,6 +10,9 @@ mod geometry;
 #[cfg(any(windows, test))]
 #[cfg_attr(not(windows), allow(dead_code))]
 mod keys;
+#[cfg(any(windows, test))]
+#[cfg_attr(not(windows), allow(dead_code))]
+mod signs;
 
 #[cfg(windows)]
 mod access;

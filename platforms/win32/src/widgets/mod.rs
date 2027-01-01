@@ -9,20 +9,26 @@ mod radio;
 mod segmented;
 mod select;
 mod slider;
+mod source_item;
 mod stepper;
+mod tool;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use byo_compositor::engine::{Asking, Measured, NodeId, Rgba, Widget};
-use windows::Win32::Graphics::Gdi::{COLOR_BTNTEXT, COLOR_GRAYTEXT};
+use windows::Win32::Graphics::Gdi::{
+    COLOR_BTNTEXT, COLOR_GRAYTEXT, COLOR_HIGHLIGHTTEXT, COLOR_HOTLIGHT,
+};
 use windows::Win32::UI::WindowsAndMessaging::{
     SPI_GETKEYBOARDCUES, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS, SystemParametersInfoW,
 };
 use windows::core::BOOL;
 
 pub use act::{Around, Said};
+pub use source_item::can_close;
+pub use tool::is_tool;
 
 use crate::scene::is_dark;
 use crate::theme::{Align, Class, Piece, Theme, What, system};
@@ -59,6 +65,12 @@ impl<'a> Props<'a> {
     /// What it is called for screen readers
     pub fn name(self) -> &'a str {
         self.get("aria-label").unwrap_or(self.label())
+    }
+
+    /// What a hint says about it
+    pub fn hint(self) -> Option<&'a str> {
+        let name = tool::is_unnamed(self).then(|| self.name());
+        self.get("tooltip").or(name).filter(|text| !text.is_empty())
     }
 
     pub fn options(self) -> Vec<Choice<'a>> {
@@ -99,6 +111,23 @@ pub const HOT: i32 = 2;
 pub const PRESSED: i32 = 3;
 pub const DISABLED: i32 = 4;
 
+/// Where our layout has space in a widget for what it draws, in pixels
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Boxes {
+    /// For its symbol. None if something else is there.
+    pub start: Option<[i32; 4]>,
+    pub label: Option<[i32; 4]>,
+}
+
+/// Where and how large one is drawn
+pub struct Canvas<'a> {
+    pub size: [i32; 2],
+    pub scale: f32,
+    pub behind: Rgba,
+    pub theme: &'a Theme,
+    pub boxes: Boxes,
+}
+
 /// What it takes to draw or measure one, and what it consists of afterwards. Everything is in pixels.
 pub struct Drawing<'a> {
     pub props: Props<'a>,
@@ -111,6 +140,9 @@ pub struct Drawing<'a> {
     hover: Option<usize>,
     pressed: Option<usize>,
     has_focus: bool,
+    /// Its window is the one that someone uses.
+    is_active: bool,
+    boxes: Boxes,
     /// For what moves by itself, in seconds
     pub time: f32,
     out: Vec<(Piece, i32, i32)>,
@@ -134,6 +166,8 @@ impl<'a> Drawing<'a> {
             hover: None,
             pressed: None,
             has_focus: false,
+            is_active: false,
+            boxes: Boxes::default(),
             time: 0.0,
             out: Vec::new(),
         }
@@ -170,6 +204,23 @@ impl<'a> Drawing<'a> {
         }
     }
 
+    /// The color of text that is less important
+    fn faint(&self) -> [u8; 3] {
+        match self.is_dark {
+            // That of `fg-muted` in `look.toml`, as Windows has no dark colors with names
+            true => [0xc5; 3],
+            false => system(COLOR_GRAYTEXT),
+        }
+    }
+
+    /// The color of text that stands out. In the dark, white does.
+    fn accent(&self) -> [u8; 3] {
+        match self.is_dark {
+            true => self.ink(),
+            false => system(COLOR_HOTLIGHT),
+        }
+    }
+
     /// The color of text that is on a part
     pub fn ink_on(&self, class: Class, part: (i32, i32)) -> [u8; 3] {
         let known = self.theme.text_color(class, part, self.is_dark, self.dpi);
@@ -197,6 +248,20 @@ impl<'a> Drawing<'a> {
             let text = text.to_owned();
             self.put(What::Text { text, color, align }, at);
         }
+    }
+
+    /// The symbol that the font of Windows has for its `icon`
+    fn sign_of_icon(&self) -> Option<char> {
+        // One of ours is in it already, which only needs the space.
+        if self.props.has("drawn-icon") {
+            return Some(' ');
+        }
+        self.theme.sign(self.props.get("icon")?, self.dpi)
+    }
+
+    /// One of these symbols, in a square
+    fn sign(&mut self, sign: char, color: [u8; 3], at: [i32; 4]) {
+        self.put(What::Sign { sign, color }, at);
     }
 
     /// The dots of the focus, if it has it
@@ -256,9 +321,15 @@ fn kind(name: &str) -> Option<Kind> {
         "segmented" => kind!(segmented),
         "select" => kind!(select),
         "slider" => kind!(slider),
+        "source-item" => kind!(source_item),
         "stepper" => kind!(stepper),
         _ => None,
     }
+}
+
+/// Whether the app can have anything in it. Pointers go to the engine then, as if we had drawn it.
+pub fn is_container(name: &str) -> bool {
+    matches!(name, "toolbar" | "button-group" | "source-item")
 }
 
 /// For those with only one part
@@ -283,6 +354,13 @@ const NEEDED: &[(&str, &Needed)] = &[
     (
         "progress-bar",
         &[(Class::Progress, 1, 1), (Class::Progress, 5, 1)],
+    ),
+    // Nothing of these two is from the visual style, but of the buttons in them.
+    ("toolbar", &[(Class::Toolbar, 1, 2)]),
+    ("button-group", &[(Class::Toolbar, 1, 2)]),
+    (
+        "source-item",
+        &[(Class::TreeView, 1, 3), (Class::TreeView, 2, 2)],
     ),
 ];
 
@@ -320,7 +398,11 @@ impl byo_compositor::engine::Widgets for Sizes {
         let props = Props(&widget.props.0);
         let d = Drawing::new(props, props.get("value"), [0; 2], dpi(scale), &self.theme);
         let [width, height] = (kind.size)(&d).map(|v| v as f32 / scale);
-        let can_shrink = matches!(widget.name, "button" | "select" | "slider" | "progress-bar");
+        // What isn't in a toolbar any more because of its width is up to the daemon.
+        let can_shrink = match widget.name {
+            "button" => !is_tool(props),
+            name => matches!(name, "select" | "slider" | "progress-bar"),
+        };
         Measured {
             width,
             height,
@@ -328,6 +410,22 @@ impl byo_compositor::engine::Widgets for Sizes {
             ..Default::default()
         }
     }
+}
+
+/// What the daemon has to know if there is no symbol for the icon of one, so that it puts one of ours there
+pub fn missing_icon(node: NodeId, widget: &Widget, theme: &Theme) -> Option<Said> {
+    let props = Props(&widget.props);
+    let needs_it = widget.name == "source-item" || widget.name == "button" && is_tool(props);
+    let icon = props.get("icon").filter(|i| needs_it && !i.is_empty())?;
+    if props.has("drawn-icon") || theme.sign(icon, 96).is_some() {
+        return None;
+    }
+    let all = [("icon", icon.to_owned()), ("size", "16".to_owned())];
+    Some(Said::Event {
+        node,
+        event: "no-icon",
+        props: all.map(|(k, v)| (k.to_owned(), v)).into(),
+    })
 }
 
 pub fn dpi(scale: f32) -> u32 {
@@ -348,7 +446,13 @@ pub struct Widgets {
     has_cues: bool,
     /// Which widget is below the pointer, and which part of it
     hover: Option<(NodeId, Option<usize>)>,
+    /// The row that the pointer is in, also if it is on something in that
+    row: Option<NodeId>,
     held: Option<act::Held>,
+    /// The window that someone uses
+    active: Option<NodeId>,
+    /// That is the one that is drawn now.
+    is_active: bool,
     /// What someone has chosen, until the engine says what counts
     shown: HashMap<NodeId, String>,
     fades: HashMap<(NodeId, usize), Fade>,
@@ -365,7 +469,10 @@ impl Default for Widgets {
             is_dark: None,
             has_cues: always_has_cues(),
             hover: None,
+            row: None,
             held: None,
+            active: None,
+            is_active: false,
             shown: HashMap::new(),
             fades: HashMap::new(),
             moving: HashSet::new(),
@@ -395,6 +502,20 @@ impl Widgets {
         }
     }
 
+    /// Someone uses this window now, or not any more.
+    pub fn focused(&mut self, window: NodeId, is_focused: bool) {
+        if is_focused {
+            self.active = Some(window);
+        } else if self.active == Some(window) {
+            self.active = None;
+        }
+    }
+
+    /// What is drawn from now on is in this window.
+    pub fn begin(&mut self, window: NodeId) {
+        self.is_active = self.active == Some(window);
+    }
+
     /// Its props count again.
     pub fn changed(&mut self, id: NodeId) {
         let is_dragged = |held: &act::Held| held.id == id && held.is_dragging;
@@ -412,6 +533,12 @@ impl Widgets {
         }
         if self.hover.is_some_and(|(of, _)| of == id) {
             self.hover = None;
+        }
+        if self.row == Some(id) {
+            self.row = None;
+        }
+        if self.active == Some(id) {
+            self.active = None;
         }
     }
 
@@ -449,29 +576,25 @@ impl Widgets {
         let value = self.value(id, widget);
         let mut d = Drawing::new(Props(&widget.props), value, size, dpi(scale), theme);
         let hover = self.hover.filter(|(of, _)| *of == id);
-        d.hover = hover.and_then(|(_, part)| part);
+        let row = self.row.filter(|row| *row == id).map(|_| 0);
+        d.hover = hover.and_then(|(_, part)| part).or(row);
         let held = self.held.as_ref().filter(|held| held.id == id);
         d.pressed = held.filter(|held| held.is_inside).map(|held| held.part);
         d.has_focus = d.props.has("focused") || self.has_cues && widget.has_focus;
+        d.is_active = self.is_active;
         d.time = self.began.elapsed().as_secs_f32();
         d
     }
 
     /// What a widget consists of now
-    pub fn draw(
-        &mut self,
-        id: NodeId,
-        widget: &Widget,
-        size: [i32; 2],
-        scale: f32,
-        behind: Rgba,
-        theme: &Theme,
-    ) -> Vec<Placed> {
+    pub fn draw(&mut self, id: NodeId, widget: &Widget, on: &Canvas) -> Vec<Placed> {
+        let theme = on.theme;
         let Some(kind) = kind(&widget.name) else {
             return Vec::new();
         };
-        let mut d = self.drawing(id, widget, size, scale, theme);
-        d.is_dark = self.is_dark.unwrap_or_else(|| is_dark(behind));
+        let mut d = self.drawing(id, widget, on.size, on.scale, theme);
+        d.is_dark = self.is_dark.unwrap_or_else(|| is_dark(on.behind));
+        d.boxes = on.boxes;
         (kind.draw)(&mut d);
         let parts = d.out;
         let now = Instant::now();

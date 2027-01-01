@@ -8,6 +8,10 @@
   (`blur.rs`). DirectWrite gets the bytes of our fonts, and puts letters where the engine says. In the look of Windows, the engine uses the font of its messages, usually Segoe UI.
 - **Controls** (`theme.rs`, `widgets/`): UxTheme draws their parts, on black and on white, which gives their transparency. They fade as the visual style says. Without visual styles, they look as in Windows 95. What they do is the same for
   all of them, in `widgets/act.rs`. Those that can't be drawn aren't in `types`, and there is no `switch`, as Win32 has none.
+- **Toolbars** (`widgets/tool.rs`, `signs.rs`): they have the color of the content and a line below, as in Explorer. Our layout puts everything into them. Their buttons are those of toolbars of the visual style, or like rows of lists in the
+  dark, which it has no toolbars for. Symbols are from `Segoe Fluent Icons` or `Segoe MDL2 Assets`, and where there is none for an icon, one reads the name. `tone=accent` has the color of links, and other tones look like all others.
+- **Sidebars** (`widgets/source_item.rs`): each row is one of `Explorer::TreeView`, in our own list, so the engine gets its pointers. What is selected is gray while someone uses another window.
+- **Dialogs**: windows with a `parent` belong to that one, which Windows keeps them above. They are in its middle, and not in the taskbar. If they are `modal`, it takes no input, until right before they go.
 - **Keys** (`input.rs`): the engine gets all of them. What nobody used comes back, and opens a `select`, or is for Windows (Alt+F4 and Alt+Space). A press gives the focus to a control as Windows does: not to buttons in toolbars, nor to
   arrows without a field. The dots of the focus only come once someone uses Tab, arrows or Alt, unless people always want them.
 - **Input methods** (`ime.rs`): IMM32, only while something takes text that isn't a password. The app shows unfinished text itself, and the list of words is below the field.
@@ -27,5 +31,6 @@ Wine 9 has no layers in Direct2D, so groups are drawn into pictures of their own
 ## Not there yet
 
 - A `select` has no pictures (`icons`).
-- Buttons with only an `icon` show a sign for the usual ones, and otherwise their name.
+- Buttons with only an `icon` show a sign for the usual ones, and otherwise their name. Only those in toolbars have symbols of Windows.
+- What is selected in a sidebar doesn't get gray if something else in the same window has the focus, as the engine doesn't say what we draw has it.
 - For screen readers: nothing can be scrolled. Of what we draw, only the text field that has the focus is a field, without its caret or selection, and the focus on other things isn't known, as the engine doesn't say it.

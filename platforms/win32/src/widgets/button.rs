@@ -1,4 +1,4 @@
-//! `button`: a push button, or a flat one as in a toolbar
+//! `button`: a push button, or a flat one. Those of toolbars are in `tool.rs`.
 
 use super::*;
 
@@ -12,7 +12,8 @@ const SYMBOLS: &[(&str, &str)] = &[
     ("view-more", "…"),
 ];
 
-fn label<'a>(d: &Drawing<'a>) -> &'a str {
+/// What is written on it
+pub fn label<'a>(d: &Drawing<'a>) -> &'a str {
     let label = d.props.label();
     if !label.is_empty() {
         return label;
@@ -32,6 +33,9 @@ fn arrow(d: &Drawing) -> i32 {
 }
 
 pub fn size(d: &Drawing) -> [i32; 2] {
+    if tool::is_tool(d.props) {
+        return tool::size(d);
+    }
     let [width, _] = d.text_size(label(d));
     let is_small = d.props.label().is_empty() || d.props.get("variant") == Some("plain");
     let (around, least) = if is_small { (6.0, 23.0) } else { (12.0, 75.0) };
@@ -40,6 +44,9 @@ pub fn size(d: &Drawing) -> [i32; 2] {
 }
 
 pub fn draw(d: &mut Drawing) {
+    if tool::is_tool(d.props) {
+        return tool::draw(d);
+    }
     let [width, height] = d.size;
     let is_plain = d.props.get("variant") == Some("plain");
     let mut state = d.state(0);

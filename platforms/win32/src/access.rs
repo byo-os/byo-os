@@ -17,7 +17,7 @@ use windows::core::{BOOL, BSTR, Error, HRESULT, IUnknown, PCWSTR, Result, implem
 
 use self::what::{Is, Shows, children, kind, shows, toggle_state};
 use crate::host::{Host, State, host};
-use crate::widgets::Props;
+use crate::widgets::{Props, is_container, is_tool};
 
 /// What screen readers know already
 #[derive(Default)]
@@ -245,6 +245,37 @@ impl Provider {
             .unwrap_or(false)
     }
 
+    /// A widget with others in it, whose pointers the engine gets
+    fn is_container(&self) -> bool {
+        self.with(|state| Some(is_container(&state.scene.widget(self.node()?)?.name)))
+            .unwrap_or(false)
+    }
+
+    /// Whether a button in a toolbar opens a menu, and that is open
+    fn tool_menu(&self) -> Option<bool> {
+        self.with(|state| {
+            let props = Props(&state.scene.widget(self.node()?)?.props);
+            let has_menu = is_tool(props) && props.has("opens-menu");
+            has_menu.then(|| props.has("pressed"))
+        })
+        .ok()
+    }
+
+    /// What is less important in a row, or next to its name: the first of these props that it has
+    fn row_text(&self, names: &[&str]) -> VARIANT {
+        let all = names.iter().filter_map(|name| self.prop(name));
+        let mut all = all.filter(|text| !text.is_empty());
+        all.next()
+            .map_or_else(VARIANT::default, |text| VARIANT::from(text.as_str()))
+    }
+
+    /// It is the window of a dialog.
+    fn is_dialog(&self) -> bool {
+        let is_owned =
+            self.with(|state| Some(state.windows.get(&self.root)?.state.parent.is_some()));
+        self.item == Item::Window && is_owned.unwrap_or(false)
+    }
+
     fn name(&self) -> Result<String> {
         self.with(|state| match self.item {
             Item::Window => state.windows.get(&self.root).map(|w| w.state.title.clone()),
@@ -281,11 +312,20 @@ impl Provider {
         self.with(|state| shows(state, self.node()?)).ok()
     }
 
+    fn is_select(&self) -> bool {
+        self.what().is_ok_and(|is| is == Is::Select)
+    }
+
     /// Whether it has a menu or so, and that is open
     fn is_open(&self) -> Option<bool> {
         if self.is_widget() {
-            let is_select = self.what().is_ok_and(|is| is == Is::Select);
-            return is_select.then(|| host().is_some_and(|host| host.menu.get() == self.node()));
+            if let Some(Shows::Expanded(is_open)) = self.shows() {
+                return Some(is_open);
+            }
+            return match self.is_select() {
+                true => Some(host().is_some_and(|host| host.menu.get() == self.node())),
+                false => self.tool_menu(),
+            };
         }
         match self.prop("aria-expanded") {
             Some(expanded) => Some(expanded == "true"),
@@ -301,7 +341,7 @@ impl Provider {
         match self.item {
             Item::Window => false,
             Item::Option(..) => true,
-            Item::Node(_) => !self.is_widget() && matches!(self.shows(), Some(Shows::Selected(_))),
+            Item::Node(_) => matches!(self.shows(), Some(Shows::Selected(_))),
         }
     }
 
@@ -355,7 +395,7 @@ impl Provider {
     fn press(&self, part: usize) -> Result<()> {
         let id = self.node().ok_or_else(gone)?;
         self.need_enabled()?;
-        if !self.is_widget() {
+        if !self.is_widget() || self.is_container() {
             return self.click(id);
         }
         let host = host().ok_or_else(gone)?;
@@ -407,7 +447,7 @@ impl Provider {
             return Ok(());
         }
         self.need_enabled()?;
-        if !is_open && self.is_widget() {
+        if !is_open && self.is_widget() && self.is_select() {
             // SAFETY: only a call. This is the thread that has the menu.
             return unsafe { EndMenu() };
         }
@@ -433,7 +473,8 @@ impl Provider {
                 Item::Node(id) => id,
                 Item::Option(..) => return Some(Vec::new()),
             };
-            if let Some(widget) = state.scene.widget(id) {
+            let widget = state.scene.widget(id);
+            if let Some(widget) = widget.filter(|w| !is_container(&w.name)) {
                 let is_group = kind(state, state.scene.get(id)?) == Some(Is::Group);
                 let count = if is_group {
                     Props(&widget.props).choices().len()
@@ -491,11 +532,15 @@ impl IRawElementProviderSimple_Impl for Provider_Impl {
                 matches!(what, Is::Button | Is::Link)
                     || what == Is::MenuItem && self.shows().is_none()
             }
-            UIA_TogglePatternId => matches!(self.shows(), Some(Shows::Checked(_))),
+            // Nobody knows of a button that isn't down whether it could stay there.
+            UIA_TogglePatternId => match self.shows() {
+                Some(Shows::Checked(state)) => what != Is::Button || state == ToggleState_On,
+                _ => false,
+            },
             UIA_RangeValuePatternId => matches!(self.shows(), Some(Shows::Number(_))),
             UIA_ValuePatternId => what.has_text_as_value() && !self.is_password(),
             UIA_SelectionPatternId => match is_widget {
-                true => what == Is::Group,
+                true => what == Is::Group && !self.is_container(),
                 false => matches!(what, Is::List | Is::Tabs),
             },
             UIA_SelectionItemPatternId => self.is_choice(),
@@ -537,12 +582,20 @@ impl IRawElementProviderSimple_Impl for Provider_Impl {
             UIA_IsPasswordPropertyId => VARIANT::from(self.is_password()),
             UIA_IsDialogPropertyId => {
                 let role = self.prop("role");
-                VARIANT::from(matches!(role.as_deref(), Some("dialog" | "alertdialog")))
+                let is_it = matches!(role.as_deref(), Some("dialog" | "alertdialog"));
+                VARIANT::from(is_it || self.is_dialog())
             }
             UIA_HeadingLevelPropertyId if what == Is::Heading => {
                 // Without a level, ARIA has the second one.
                 let level = self.prop("aria-level").and_then(|v| v.parse::<i32>().ok());
                 VARIANT::from(HeadingLevel1.0 + level.unwrap_or(2).clamp(1, 9) - 1)
+            }
+            UIA_ItemStatusPropertyId if what == Is::Row => self.row_text(&["badge", "count"]),
+            UIA_FullDescriptionPropertyId if what == Is::Row => self.row_text(&["detail"]),
+            UIA_LevelPropertyId if what == Is::Row => {
+                // The first level is 1 here.
+                let level = self.prop("level").and_then(|v| v.parse::<f64>().ok());
+                VARIANT::from(level.unwrap_or(0.0).clamp(0.0, 100.0) as i32 + 1)
             }
             UIA_HelpTextPropertyId => match self.prop("tooltip") {
                 Some(text) => VARIANT::from(text.as_str()),

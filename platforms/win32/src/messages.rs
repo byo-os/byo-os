@@ -196,10 +196,7 @@ fn answer(
             if !is_focused {
                 host.forget_keys();
             }
-            host.input(Input::Focus {
-                window: id,
-                is_focused,
-            });
+            host.focused(id, is_focused);
             done
         }
         WM_ENTERSIZEMOVE | WM_ENTERMENULOOP | WM_EXITSIZEMOVE | WM_EXITMENULOOP => {
