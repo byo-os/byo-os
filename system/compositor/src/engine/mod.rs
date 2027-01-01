@@ -216,6 +216,10 @@ impl Engine {
                     .after(crate::screens::fit_plane)
                     .before(bevy::ui::UiSystems::Prepare),
             )
+            .add_systems(
+                PostUpdate,
+                buffer::soft::convert.before(bevy::asset::AssetEventSystems),
+            )
             .add_systems(First, io::Pings::start_update)
             .add_systems(
                 Last,

@@ -167,7 +167,7 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build win32 $APPS
+      - run: cargo run -p byo-native -- build win32 $APPS disk-usage photos paint
       - name: Start them
         run: |
           mkdir shots
@@ -187,7 +187,7 @@ jobs:
           foreach ($flag in 2, 4) { Start-Sleep -Milliseconds 200; [Win.Api]::mouse_event($flag, 0, 0, 0, [IntPtr]::Zero) }
           END
           press() { powershell -ExecutionPolicy Bypass -File press.ps1 $1 $2 || true; }
-          for shown in $SHOWN; do
+          for shown in $SHOWN disk-usage photos paint; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
             # With two slashes, the shell doesn't make a path of it.

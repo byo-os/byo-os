@@ -58,6 +58,7 @@ struct Host {
     menus: Vec<Menu>,
     dialogs: Vec<Dialog>,
     fonts: Vec<FontId>,
+    pictures: std::collections::HashMap<ImageId, Picture>,
 }
 
 impl Host {
@@ -82,6 +83,7 @@ impl Host {
             menus: Vec::new(),
             dialogs: Vec::new(),
             fonts: Vec::new(),
+            pictures: Default::default(),
         }
     }
 
@@ -94,6 +96,7 @@ impl Host {
     fn update(&mut self) -> Frame {
         let frame = self.engine.update();
         self.fonts.extend(frame.fonts.iter().map(|f| f.0));
+        self.pictures.extend(frame.images.iter().cloned());
         for new in &frame.windows {
             self.windows.retain(|w| w.id != new.id);
             self.windows.push(new.clone());
@@ -577,4 +580,45 @@ fn dialogs_of_the_platform() {
     );
     host.send("-native-dialog d");
     assert!(host.dialogs.is_empty());
+}
+
+/// A picture of what a view shows from a buffer with this format
+fn shown(host: &mut Host, props: &str, data: &[u8]) -> Vec<u8> {
+    use std::io::Write as _;
+    let mut file = byo::memory::anonymous().unwrap();
+    file.write_all(data).unwrap();
+    let path = byo::memory::path_of(&file);
+    host.send(&format!(
+        "+buffer a:b path='{path}' {props} @view a:v background-image=\"$buf(a:b)\""
+    ));
+    let image = host.find("a:v").look.clone();
+    let Look::Box(look) = &image else {
+        panic!("{image:?}");
+    };
+    let image = look.image.as_ref().expect("nothing is shown");
+    host.pictures[&image.id].pixels.to_vec()
+}
+
+#[test]
+fn pictures_in_shared_memory_are_shown() {
+    let mut host = Host::new();
+    host.window("+view a:v class=\"w-10 h-10\"");
+    let plain = "width=2 height=1 format=argb8888 frame=0";
+    let pixels = shown(&mut host, plain, &[1, 2, 3, 255, 0, 0, 64, 128]);
+    assert_eq!(pixels, [3, 2, 1, 255, 128, 0, 0, 128]);
+    assert!(host.said().contains(".release a:b frame=0"));
+    // Only its second row is new.
+    let whole = "width=1 height=2 format=xrgb8888 frame=5";
+    shown(&mut host, whole, &[9, 9, 9, 0, 9, 9, 9, 0]);
+    let part = "width=1 height=2 format=xrgb8888 frame=6 damage=\"0 1 1 1\"";
+    let pixels = shown(&mut host, part, &[9, 9, 9, 0, 7, 7, 7, 0]);
+    assert_eq!(pixels, [9, 9, 9, 255, 7, 7, 7, 255]);
+    // White and black of a video
+    let video = "width=2 height=2 format=nv12 color-range=limited frame=7";
+    let pixels = shown(&mut host, video, &[235, 16, 235, 16, 128, 128]);
+    let near = |a: &[u8], b: u8| a[..3].iter().all(|v| v.abs_diff(b) < 4) && a[3] == 255;
+    assert!(
+        near(&pixels[..4], 255) && near(&pixels[4..8], 0),
+        "{pixels:?}"
+    );
 }
