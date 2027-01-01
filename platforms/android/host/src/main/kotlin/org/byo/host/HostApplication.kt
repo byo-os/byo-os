@@ -2,6 +2,7 @@ package org.byo.host
 
 import android.app.Application
 import android.content.Context
+import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
@@ -15,6 +16,7 @@ import org.byo.host.engine.RealEngine
 import org.byo.host.engine.Session
 import org.byo.host.engine.TAG
 import org.byo.host.system.Folders
+import org.byo.host.system.Given
 import org.byo.host.system.Symbols
 import org.byo.host.system.isDark
 import org.byo.host.system.surroundings
@@ -38,6 +40,10 @@ class HostApplication : Application() {
 internal class Host(private val context: Context) {
     private val handler = Handler(Looper.getMainLooper())
     private val folders = Folders(context)
+    private val given = Given(context, folders)
+
+    /** What others have given to the app before the engine was there */
+    private var early: MutableList<Intent>? = mutableListOf()
     private var isStarted = false
 
     /** The programs have ended, so nothing of this can go on. */
@@ -99,6 +105,21 @@ internal class Host(private val context: Context) {
         session.onBroken = { if (!isOver) end(1) }
         tellSurroundings()
         activity?.let(::connect)
+        val waiting = early.orEmpty()
+        early = null
+        waiting.forEach(::take)
+    }
+
+    /** Another app has opened or shared something with this one. */
+    fun take(intent: Intent) {
+        early?.let {
+            it += intent
+            return
+        }
+        thread(name = "given") {
+            val input = given.read(intent) ?: return@thread
+            handler.post { session?.send(input) }
+        }
     }
 
     /** There is an activity, which may have others before it. */

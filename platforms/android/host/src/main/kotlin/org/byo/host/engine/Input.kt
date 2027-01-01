@@ -47,6 +47,12 @@ internal class Input private constructor(private val json: String) {
             json.endArray()
         }
 
+        fun list(name: String, all: List<String>) = apply {
+            json.name(name).beginArray()
+            for (one in all) json.value(one)
+            json.endArray()
+        }
+
         fun words(name: String, all: Map<String, String>) = apply {
             json.name(name).beginObject()
             for ((key, value) in all) json.name(key).value(value)
@@ -68,6 +74,17 @@ internal class Input private constructor(private val json: String) {
         /** `left`, `right`, `middle`, `back` or `forward` */
         fun button(window: NodeID, button: String, isDown: Boolean) =
             of("button", window).put("button", button).put("down", isDown).end()
+
+        /** Something of others, for the app itself */
+        fun open(paths: List<String>, urls: List<String>) = Writing("open").list("paths", paths).list("urls", urls).end()
+
+        fun share(text: String?, url: String?, title: String?, paths: List<String>): Input {
+            val all = Writing("share").list("paths", paths)
+            for ((name, value) in listOf("text" to text, "url" to url, "title" to title)) {
+                if (value != null) all.put(name, value)
+            }
+            return all.end()
+        }
 
         fun leave(window: NodeID) = of("leave", window).end()
 

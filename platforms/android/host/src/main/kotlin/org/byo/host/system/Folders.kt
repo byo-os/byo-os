@@ -46,10 +46,16 @@ internal class Folders(context: Context) {
         unpacked.listFiles { file -> file.name.startsWith(PREFIX) && file != share }?.forEach { it.deleteRecursively() }
     }
 
+    /** What people have made */
+    val home get() = File(files, "home")
+
+    /** Files that others share with this app, until it ends */
+    val given get() = File(cache, "tmp/given")
+
     /** Before anything of ours has started, as others read them in their threads */
     fun setVariables(look: String) {
         val own = mapOf(
-            "HOME" to File(files, "home"),
+            "HOME" to home,
             "XDG_CONFIG_HOME" to File(files, "config"),
             "XDG_DATA_HOME" to File(files, "data"),
             "XDG_STATE_HOME" to File(files, "state"),

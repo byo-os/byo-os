@@ -305,7 +305,17 @@ impl Engine {
             }
             Input::Open { paths, urls } => {
                 let mut handed = self.app.world_mut().resource_mut::<handed::Handed>();
-                handed.add(&paths, &urls);
+                handed.open(&paths, &urls);
+                return;
+            }
+            Input::Share {
+                text,
+                url,
+                title,
+                paths,
+            } => {
+                let mut handed = self.app.world_mut().resource_mut::<handed::Handed>();
+                handed.share([("text", text), ("url", url), ("title", title)], &paths);
                 return;
             }
             Input::Menu { window, at } => {

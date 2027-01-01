@@ -346,8 +346,17 @@ fn files_wait_for_the_app() {
         "{said}"
     );
     assert!(said.contains("!open 1 notes:main url="), "{said}");
+    host.engine.input(Input::Share {
+        text: Some("Look".into()),
+        url: None,
+        title: Some(String::new()),
+        paths: Vec::new(),
+    });
     host.settle();
-    assert!(!host.said().contains("!open"));
+    let said = host.said();
+    assert!(said.contains("!share 0 notes:main text=Look"), "{said}");
+    assert!(!said.contains("title="), "{said}");
+    assert!(!said.contains("!open"), "{said}");
 }
 
 #[test]

@@ -154,6 +154,17 @@ pub enum Input {
         #[serde(default)]
         urls: Vec<String>,
     },
+    /// Someone shares this with the app. Only what is there is in it.
+    Share {
+        #[serde(default)]
+        text: Option<String>,
+        #[serde(default)]
+        url: Option<String>,
+        #[serde(default)]
+        title: Option<String>,
+        #[serde(default)]
+        paths: Vec<String>,
+    },
     /// The platform decides where something is, such as what it has put into its own toolbar or split view. Without `at`, our
     /// layout does again.
     Place {
@@ -195,6 +206,7 @@ impl Input {
             | Self::Compose { .. }
             | Self::Restyle
             | Self::Open { .. }
+            | Self::Share { .. }
             | Self::Surroundings { .. } => 0,
         }
     }
@@ -424,7 +436,8 @@ pub(crate) fn write(world: &mut World, window: Entity, input: Input) {
         | Input::Compose { .. }
         | Input::Surroundings { .. }
         | Input::Restyle
-        | Input::Open { .. } => {}
+        | Input::Open { .. }
+        | Input::Share { .. } => {}
     }
 }
 
