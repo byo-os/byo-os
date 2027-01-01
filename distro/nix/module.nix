@@ -86,6 +86,8 @@ in
     };
     systemd.tmpfiles.rules = [ "d /var/cache/byo-greeter 0750 greeter greeter -" ];
     security.pam.services.byo-lock = { };
+    # Controllers of games on the screen, for apps that only know real ones
+    services.udev.packages = [ cfg.package ];
     boot.plymouth = {
       enable = lib.mkDefault true;
       theme = lib.mkDefault branding.brand.ID;
