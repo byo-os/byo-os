@@ -1,7 +1,7 @@
 //! Text as shapes, with fonts that are always there
 
 use tiny_skia::{Path, PathBuilder, Transform};
-use ttf_parser::{Face, OutlineBuilder};
+use ttf_parser::{Face, GlyphId, OutlineBuilder};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Font {
@@ -59,12 +59,22 @@ impl OutlineBuilder for Outline {
     }
 }
 
+/// The glyph of a letter. Dates and times have spaces that lines can't be broken at, which few fonts know, such as the narrow one
+/// before “PM”.
+fn glyph(face: &Face, letter: char) -> Option<GlyphId> {
+    let letter = match letter {
+        '\u{a0}' | '\u{202f}' | '\u{2009}' => ' ',
+        other => other,
+    };
+    face.glyph_index(letter)
+}
+
 /// Whether the font has all letters of this text. These fonts are small, so many languages need others.
 pub fn has_all(text: &str, font: Font) -> bool {
     let Ok(face) = Face::parse(font.data(), 0) else {
         return false;
     };
-    text.chars().all(|c| face.glyph_index(c).is_some())
+    text.chars().all(|c| glyph(&face, c).is_some())
 }
 
 /// A line of text with a size of 1. It begins at 0, and stands on 0. Returns how wide it is as well.
@@ -79,7 +89,7 @@ pub fn line(text: &str, font: Font) -> (Option<Path>, f32) {
         scale,
     };
     for c in text.chars() {
-        let glyph = face.glyph_index(c).unwrap_or_default();
+        let glyph = glyph(&face, c).unwrap_or_default();
         face.outline_glyph(glyph, &mut outline);
         outline.x += f32::from(face.glyph_hor_advance(glyph).unwrap_or(0)) * scale;
     }
@@ -98,4 +108,16 @@ pub fn centered(text: &str, font: Font, size: f32) -> Option<Path> {
         -width * size / 2.0,
         size * 0.35,
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn spaces_of_times_are_spaces() {
+        assert!(has_all("9:37\u{202f}PM", Font::Round));
+        let of = |text| line(text, Font::Round).1;
+        assert!((of("9:37\u{202f}PM") - of("9:37 PM")).abs() < 0.001);
+    }
 }

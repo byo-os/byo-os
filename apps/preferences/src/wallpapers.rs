@@ -20,7 +20,7 @@ pub const OBSERVED: [&str; 3] = ["wallpapers", "wallpaper", "wallpaper-choice"];
 pub const NAME: &str = "online-wallpapers";
 
 /// How wide the pictures to choose from are
-const TILE: &str = "flex-1 min-w-[196px] max-w-[300px]";
+const TILE: &str = "flex-1 min-w-[224px] max-w-[300px]";
 
 /// The source that is chosen there at first
 const FIRST: &str = "collection";
@@ -200,7 +200,7 @@ impl Wallpapers {
                 ];
                 page.put_with("view", &tile, &look, |page| {
                     let file = Of::File(of("path").into());
-                    let size = "w-full h-[140px]";
+                    let size = "w-[224px] h-[140px]";
                     gallery.picture(&format!("{tile}-screen"), &file, size, is_chosen, page);
                 });
                 let class = "w-full flex flex-row items-center gap-1";
