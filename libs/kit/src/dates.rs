@@ -254,7 +254,7 @@ mod tests {
         // All that we write can be read again.
         for code in [
             "de", "fr", "es", "it", "pt-BR", "nl", "sv", "pl", "ru", "uk", "tr", "id", "hi", "th",
-            "ja", "zh-Hans", "ko", "vi", "ar", "fa", "he",
+            "ja", "zh-Hans", "ko", "vi", "ar", "fa", "he", "mn",
         ] {
             localized::within(code, || {
                 for month in 1..=12 {

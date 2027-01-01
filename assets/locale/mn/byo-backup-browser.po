@@ -1,0 +1,812 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "Байршил нэмэх…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "Хадгалах зай санал болгох…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "Нөөцлөлтийн түлхүүрийг хадгалах…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "Нууц үг сонгох…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "Нөөцлөлт"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "Одоо нөөцлөх"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "Нэг хоног түр зогсоох"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "Байршлыг хасах…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Түүх"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "Файлуудыг харуулах"
+
+#. Goes to the backup before this one
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "Өмнөх"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "Дараагийн"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "Сэргээх"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "Өөр газар сэргээх…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "Бүх файлыг сэргээх…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "Нөөцлөлт"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "Байршил нэмэх"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "Нөөцөлсөн файл"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "Бусдын нөөц хуулбар"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "Байршлыг хасах"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "Нөөцөлж байна… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "Нөөцөлж байна…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "Нөөцөлж чадсангүй"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "Нөөцлөөгүй байна"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "Нөөцлөлтийн үйлчилгээ ажиллахгүй байна"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "Ямартай ч нөөцлөх"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "Нөөцлөлт"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "Файлуудаа өмнө ямар байснаар нь харж, сэргээнэ үү."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "Өмнөх хувилбарууд"
+
+#. There has been no backup yet
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "Хараахан алга"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "Сүүлийн нөөцлөлт"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "{time} хүртэл түр зогссон"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "Зөвхөн гараар эхлүүлэх үед"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "Аль болох хурдан"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "Дараагийн нөөцлөлт"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "Хамгийн хуучин нөөц хуулбар"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "Таны файлууд"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} / {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "Сул"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "Таны төхөөрөмжүүд нөөц хуулбарыг нээж чадна. Түлхүүрээр ч нээж болно."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "Зөвхөн энэ компьютер нөөц хуулбарыг нээж чадна. Компьютерээ алдвал түлхүүр хэрэгтэй болно."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "Нөөцлөлтийн түлхүүр"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "Бусад хэрэглэгч эсвэл программ эдгээрт хандахыг зөвшөөрөхгүй байна."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "Нөөцлөөгүй файл"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "Эдгээрийг энэ компьютер устгаагүй, тэндээс устгасан байна."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "Алга болсон нөөц хуулбар"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "Хэн нэгэн баталгаажуулах ёстой"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "Шууд зөвшөөрөх"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "1 хоногийн дараа зөвшөөрөх"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "3 хоногийн дараа зөвшөөрөх"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "7 хоногийн дараа зөвшөөрөх"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "14 хоногийн дараа зөвшөөрөх"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "Бүртгэл сэргээсний дараа"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "Бүх төхөөрөмжөө алдвал бүртгэлээ сэргээсэн шинэ төхөөрөмж эдгээр нөөц хуулбарыг сэргээж чадна."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "“{device}” эдгээр нөөц хуулбарыг уншихыг хүсэж байна"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "Бүртгэлийг тань тэр төхөөрөмж дээр сэргээсэн."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "Энэ компьютерийг нөөцлөх"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "Файлынхаа шифрлэсэн хуулбарыг хаана хадгалахаа сонгоно уу. Үүний дараа бүгд автоматаар явагдана."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "Тохируулж байна…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "Диск"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "Сул: {free} / {total}"
+
+#. A button that chooses this disk or device for backups
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "Ашиглах"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "Энэ компьютерт суурилуулаагүй тусдаа диск илүү найдвартай."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "Өөр хавтас"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "Офлайн"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "Сул зай хүрэлцэхгүй байна"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} сул"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "Шалгаж байна…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "0.17 эсвэл түүнээс хойших хувилбарыг суулгана уу."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "Төхөөрөмж дээр нөөцлөхөд restic-ийн шинэ хувилбар хэрэгтэй"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "Өөр компьютерээс сэргээх"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "Диск эсвэл хавтас"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "Тодорхойгүй компьютер"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "“{device}” дээр, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "Тэнд байгаа нөөц хуулбарыг сэргээх хүсэлт гаргаж болно."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "Тэнд байгаа нөөц хуулбарыг сэргээх хүсэлт гаргаж болно. Үүнд {count} хоног шаардагдана."
+msgstr[1] "Тэнд байгаа нөөц хуулбарыг сэргээх хүсэлт гаргаж болно. Үүнд {count} хоног шаардагдана."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "Боломжтой болох: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "Таны нэг төхөөрөмж үүнээс татгалзсан."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "Эхлээд хэн нэгэн тэнд энэ компьютерийг баталгаажуулах ёстой."
+
+#: apps/backup/src/draw.rs
+msgctxt "button"
+msgid "Ask"
+msgstr "Хүсэлт гаргах"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{count} файл, {size}"
+msgstr[1] "{count} файл, {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "Тооцоолж байна…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "Нөөцөлсөн"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "Үндсэн хавтас"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "Жишээ нь өөр диск дээрх хавтас"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "Бусад хавтас"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "Мөн нөөцлөх"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "Кэш, хогийн сав, дахин татаж эсвэл бүтээж болох зүйлийг хэзээ ч нөөцөлдөггүй."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "Нөөцөлдөггүй"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "Нөөцлөлтөөс хасах…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "Таны бусад төхөөрөмж эсвэл итгэдэг хүмүүс тань нөөц хуулбараа энэ компьютер дээр хадгалж болно. Шифрлэсэн тул та тэдгээрийг унших боломжгүй."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "Бусдад зориулсан хадгалах зай"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” холбогдоогүй байна."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} ашигласан"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "Хэмжээг өөрчлөх…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "Санал болгохоо зогсоох…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "Нөөц хуулбар алга"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "Тодорхойгүй төхөөрөмж"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, сүүлд харагдсан: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "Устгасныг сэргээх…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "Өмнөх хувилбаруудыг хайж байна…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "Энэ хавтасны өөр хувилбар алга"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "“{name}” дээр нөөцлөх"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "Нөөцлөх"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "Өөрийн"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "Хүчтэй нууц үг автоматаар үүсгэнэ."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "Энэ компьютерээ алдвал нөөц хуулбараа энэ нууц үгээр нээнэ. Өөр газар хадгалж, хэнд ч үзүүлэхгүй байхыг анхаарна уу."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "QR код"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "Нөөцлөлтийн түлхүүр"
+
+#. Label: the person who may store backups here
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "Хэнд"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "Дээд хэмжээ"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "Энэ компьютер"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} сул)"
+
+#. Which disk backups of others are stored on, in front of the name of the disk
+#: apps/backup/src/draw.rs
+msgctxt "disk"
+msgid "On"
+msgstr "Диск"
+
+#. The verb: the button that lets others store backups here
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "Санал болгох"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "Хадгалах зай санал болгох"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "Нууц үг:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "зөвхөн доорх кодод"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "Компьютерээ алдвал энэ хуудсаар нөөц хуулбараа нээнэ."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "Шинэ компьютер дээр “Нөөцлөлт” аппыг нээж, “Байршил нэмэх” гэснийг сонгоод, нөөц хуулбартай диск эсвэл төхөөрөмжийг сонгоно уу. Дараа нь энэ нууц үгийг оруулах эсвэл кодыг уншуулна уу."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "Энэ хуудас болон нөөц хуулбар тань байгаа хэн ч файлуудыг тань уншиж чадна. Аюулгүй газар хадгална уу."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "Миний төхөөрөмжүүд"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "Нөөцлөлтийн үйлчилгээ хариу өгөхгүй байна."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "Нууц үг буруу байна"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "Энэ нөөц хуулбар нууц үгтэй"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "Нөгөө компьютерийн нөөцлөлтийн түлхүүр дээрх нууц үгийг оруулна уу."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "Нөөц хуулбарыг нээж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "Нөөцлөлтийг тохируулж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "Файлуудыг сэргээж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "Нөөцлөлтийн түлхүүрийг харуулж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "Одооноос тохируулах бүх нөөцлөлтөд үүнийг ашиглана. Үүнгүйгээр хэн ч нээж чадахгүй тул найдвартай газар хадгална уу."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "Нууц үгийг тохирууллаа"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "Энэ нууц үгийг ашиглах боломжгүй"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "Төхөөрөмж офлайн байна."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "Үүнийг зөвхөн тухайн төхөөрөмж дээр нь өөрчлөх боломжтой."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "Нөгөө төхөөрөмж BYO/OS-ийн хуучин хувилбартай байна."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "Холбогдсон төхөөрөмжийн үйлчилгээ ажиллахгүй байна."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "Алдаа гарлаа. Дахин оролдоно уу."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} файлыг сэргээх шаардлагагүй байсан."
+msgstr[1] "{count} файлыг сэргээх шаардлагагүй байсан."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "Ижил нэртэй өөр файл байсан тул {count} файлын нэрийг өөрчилсөн."
+msgstr[1] "Ижил нэртэй өөр файл байсан тул {count} файлын нэрийг өөрчилсөн."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "Сэргээсэн тохиргоог ашиглахын тулд системээс гараад дахин нэвтэрнэ үү."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count} файлыг сэргээж чадсангүй."
+msgstr[1] "{count} файлыг сэргээж чадсангүй."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count} файл сэргээсэн"
+msgstr[1] "{count} файл сэргээсэн"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "Хэмжээг өөрчилж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "Дор хаяж 1 ГБ байх бүхэл тоо оруулна уу."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "Нөөцлөх хавтас сонгох"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "Нөөц хуулбартай диск эсвэл хавтас сонгох"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "Хавтсыг нөөцлөлтөөс хасах"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "Нөөцлөлтөөс хасах"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "Хавтас нэмэх"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "Сэргээх газар"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "Энэ хавтсыг ашиглах боломжгүй"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "Энэ компьютер дээрх хавтсыг сонгоно уу."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "Бүртгэл сэргээсний дараа юу болохыг өөрчилж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "Нөөцлөлтийн түлхүүрийг хадгалах"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "Нөөцлөлтийн түлхүүрийг хэвлэж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "Нөөцлөлтийн түлхүүрийг хадгалж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} ашигласан байна. Шинэ хэмжээг ГБ-аар оруулна уу."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "Хадгалах зайн хэмжээг өөрчлөх: “{name}”"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "Хэмжээ (ГБ)"
+
+#. The verb, on a button
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "Өөрчлөх"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "Төхөөрөмжүүдийнхээ нөөц хуулбарыг хадгалахаа зогсоох уу?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "“{name}” гэдэг хүнд хадгалах зай санал болгохоо зогсоох уу?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "Энэ компьютер дээрх бүх нөөц хуулбар нь бүрмөсөн устана."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "Нөөц хуулбарыг устгах"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "“{name}” төхөөрөмжийн устгасан нөөц хуулбарыг сэргээх үү?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "Устгасан {count} зүйл буцаж ирнэ (устгаж эхэлсэн: {time}). Ингэхэд илүү зай эзлэх ч ямар ч хор хөнөөлгүй."
+msgstr[1] "Устгасан бүх {count} зүйл буцаж ирнэ (устгаж эхэлсэн: {time}). Ингэхэд илүү зай эзлэх ч ямар ч хор хөнөөлгүй."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "“{name}” төхөөрөмжийн нөөц хуулбарыг устгах уу?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "Бүрмөсөн устана. Төхөөрөмж шинэ нөөцлөлтөөр дахин эхэлж болно."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "Ихэвчлэн хүчтэй нууц үгийг автоматаар үүсгэдэг. Өөрөө сонгоод мартвал нөөц хуулбарыг тань хэн ч нээж чадахгүй. Дор хаяж 12 тэмдэгттэй байх ёстой."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "Нөөцлөлтийн нууц үгээ сонгоно уу"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "Сонгох"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” гэснийг хасах уу?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "Юу ч устахгүй. Дараа нь дахин нэмж болно."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "Үүн дээр цаашид нөөцлөхгүй. Тэнд байгаа нөөц хуулбар устахгүй ч нээхэд нууц үг нь хэрэгтэй."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "“{name}” дээрх бүх файлыг сэргээх үү?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "Хамгийн сүүлийн нөөц хуулбарыг үндсэн хавтас руу хуулна. Тэнд байгаа файлууд үлдэх ч тохиргоог нөөц хуулбарынхаар орлуулна."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "Нөөц хуулбарыг сэргээх хүсэлт гаргаж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "Үүнээс татгалзаж чадсангүй"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "Файлыг нээж чадсангүй"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "Автоматаар нөөцлөх"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "Батарейгаар ажиллах үед нөөцлөх"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "50%-иас дээш байвал"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "Төлбөр гарч болох сүлжээ ашиглах"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "Байршуулах хурд"
+
+#. How fast backups may be uploaded
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "Хязгааргүй"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 кБ/с"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 МБ/с"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 МБ/с"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 МБ/с"

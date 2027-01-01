@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. An effect that makes the colors stronger
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr "Тод өнгө"
+
+#. An effect that makes the picture more yellow
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr "Дулаан"
+
+#. A filter that makes colors more blue, the opposite of Warm
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr "Хүйтэн"
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr "Хар цагаан"
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr "Сепиа"
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg-ийг эхлүүлж чадсангүй: {error}"
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr "Энэ камерыг ашиглах боломжгүй болсон."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr "Камер хариу өгөхгүй байна."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr "Камерыг ашиглах боломжгүй болсон."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr "“{name}” ажиллахад GStreamer болон түүний PipeWire плагин шаардлагатай. Хоёуланг нь системийнхээ багц удирдагчаар суулгана уу."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr "“{name}” камерыг асааж чадсангүй."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr "Таны бүртгэлд камер ашиглах зөвшөөрөл алга. Админ таны бүртгэлийг “video” бүлэгт нэмж болно."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr "“{name}” камерыг өөр апп ашиглаж байна."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr "“{name}” камерыг асааж чадсангүй: {error}"
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr "“{name}” камерт дэмжигддэг формат алга."

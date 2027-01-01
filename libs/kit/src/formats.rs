@@ -432,6 +432,17 @@ pub fn time(time: impl Into<BrokenDownTime>, usual: &str) -> String {
     localized::numbers().shape(&text)
 }
 
+/// [`time`] for the clock of a screen saver, which is drawn with a small font. It is in English if that hasn't all letters.
+#[cfg(feature = "scenes")]
+pub fn drawn_time(now: &jiff::Zoned, usual: &str) -> String {
+    use byo_scenes::text::{Font, has_all};
+    let text = time(now, usual);
+    match has_all(&text, Font::Round) {
+        true => text,
+        false => now.strftime(&shown(usual)).to_string(),
+    }
+}
+
 /// The same text with the digits 0 to 9, in whichever it is written
 pub fn plain_digits(text: &str) -> String {
     let plain = |c: char| {
@@ -699,6 +710,7 @@ pub(crate) fn bytes_in(language: &str, numbers: &Numbers, number: u64) -> String
         "fr" => ["Ko", "Mo", "Go", "To", "Po"][unit],
         "ru" => ["КБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
         "uk" => ["КБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
+        "mn" => ["кБ", "МБ", "ГБ", "ТБ", "ПБ"][unit],
         "he" => ["ק״ב", "מ״ב", "ג״ב", "ט״ב", "פ״ב"][unit],
         _ => UNITS[unit],
     };

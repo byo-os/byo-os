@@ -1,0 +1,669 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "Тэмдэгт нэмэх"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "Шинэ жагсаалт…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "Alpha Vantage түлхүүр…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "Тэмдэгтийг хасах"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Жагсаалт"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "Жагсаалтын нэрийг өөрчлөх…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "Жагсаалтыг устгах"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "Тэмдэгтийг дээш зөөх"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "Тэмдэгтийг доош зөөх"
+
+#. Shares of companies, not goods in a warehouse
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "Хувьцаа"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "Хувьцааны үнийг харахын тулд Alpha Vantage түлхүүр нэмнэ үү"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "Түлхүүр оруулах…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "Үнэ алга"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "Үнийг онлайн серверээс авдаг. Эхлээд үүнийг зөвшөөрөх шаардлагатай."
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "Үнэ авах…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "Түлхүүрийг солих…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "Үнийн шинэчлэлт унтраалттай байна."
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "Зөвшөөрөх…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "Үнийг шинэчлэхэд Alpha Vantage түлхүүр шаардлагатай."
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change}, сүүлийн 24 цагт"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change}, сүүлийн долоо хоногт"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change}, сүүлийн нэг сард"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change}, сүүлийн 3 сард"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change}, сүүлийн нэг жилд"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change}, сүүлийн 5 жилд"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change}, эхлэх огноо: {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "Хугацааны хүрээ"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "График алга"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "Энэ графикт хувьцааны хуваагдал болон ногдол ашгийг тооцсон."
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "Зөвхөн мэдээллийн зориулалттай, арилжаанд зориулаагүй."
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "Үнийг нь харахын тулд тэмдэгт нэмнэ үү"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "Тэмдэгт нэмэх"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "Валют эсвэл USD/EUR мэт хос валют оруулна уу."
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "Нэр эсвэл тэмдэгт оруулна уу. Enter дарах хүртэл юу ч илгээхгүй."
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "Нэр эсвэл тэмдэгт"
+
+#: apps/stocks/src/draw.rs
+msgctxt "button"
+msgid "Search"
+msgstr "Хайх"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "Үр дүн"
+
+#. On a button, if the stock is in the list already
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "Нэмсэн"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "Хувьцаа ба сан"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "Валют"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "Крипто"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1Ө"
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1Д"
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1С"
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3С"
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1Ж"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5Ж"
+
+#. Shares and funds that someone follows
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "Ажиглах жагсаалт"
+
+#: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
+msgid "Allowed"
+msgstr "Зөвшөөрсөн"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "Таны өөрчлөлтийг дискэнд хадгалж чадсангүй."
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "Дараагийн оролдлого: {time}."
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "Үнэ шинэчлэгдсэн байна."
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” гэсэн хайлтад илэрц алга"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "Танд ирсэн түлхүүрийн үсэг, тоог оруулна уу."
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "Юу ч илгээгээгүй."
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” гэснийг устгах уу?"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "Энэ жагсаалтад {count} тэмдэгт байна."
+msgstr[1] "Энэ жагсаалтад {count} тэмдэгт байна."
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "Шинэ жагсаалт"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "Жагсаалтын нэрийг өөрчлөх"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "Америк доллар"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "Евро"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "Английн фунт"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "Японы иен"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "Швейцарын франк"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "Австралийн доллар"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "Бразилийн реал"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "Канадын доллар"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "Хятадын юань"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "Чехийн крон"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "Данийн крон"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "Энэтхэгийн рупи"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "Өмнөд Солонгосын вон"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "Мексикийн песо"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "Норвегийн крон"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "Польшийн злот"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "Шведийн крон"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "Ногоон"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "Улаан"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "Эхлээд асуух"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "Валют"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "Крипто болон валютын ханшид"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "Өсөлтийн өнгө"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "Хувьцааны үнийг онлайнаар авах"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "Таны дагадаг тэмдэгтүүдийг Alpha Vantage руу илгээнэ"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "Валютын ханшийг онлайнаар авах"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "Та ямар валют дагадгийг илгээхгүй"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "Криптогийн үнийг онлайнаар авах"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "Таны дагадаг койнуудыг CoinGecko руу илгээнэ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "Alpha Vantage түлхүүрээ оруулна уу"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage нь хувийн, арилжааны бус хэрэглээнд үнэгүй түлхүүр шаарддаг. Түүгээр өдөрт 25 хүсэлт илгээж болно."
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Түлхүүрийг энэ компьютер дээр зөвхөн та унших боломжтой файлд хадгална."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "Хувьцааны үнийг онлайнаар авах уу?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "Хэрэв зөвшөөрвөл “Хувьцаа” нээлттэй байх үед энэ серверээс үнийг асууна, тэмдэгт тус бүрд өдөрт нэгээс илүүгүй удаа. Хүсэлтэд энэ аппын нэр орно. Та хэдэн хувьцаа эзэмшдэгийг хэзээ ч асуухгүй, илгээхгүй."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "Үнэ авах"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "Валютын ханшийг онлайнаар авах уу?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "Хэрэв зөвшөөрвөл “Хувьцаа” нээлттэй байх үед бүх валютын ханштай файлыг энэ серверээс ихэвчлэн өдөрт нэг удаа татна. Хүсэлтэд энэ аппын нэр орно."
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "Ханш авах"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "Криптогийн үнийг онлайнаар авах уу?"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "Хэрэв зөвшөөрвөл “Хувьцаа” аппыг нээх эсвэл ашиглах үед энэ серверээс үнийг асууна, хэдэн минут тутамд нэгээс илүүгүй удаа. Хүсэлтэд энэ аппын нэр болон таны сонгосон валют орно."
+
+#. Something like a password for a server
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "Түлхүүр"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "Alpha Vantage түлхүүр"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "Түлхүүрийг хасах"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "Үнэгүй түлхүүр авах"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "Таны дагадаг эсвэл хайсан тэмдэгт, түлхүүр болон IP хаягийг Alpha Vantage-ийн {host} сервер лүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "Өгөгдлийн эх сурвалж: Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Open"
+msgstr "Нээлт"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "High"
+msgstr "Дээд"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "price"
+msgid "Low"
+msgstr "Доод"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "Өмнөх хаалт"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgctxt "shares"
+msgid "Volume"
+msgstr "Арилжааны хэмжээ"
+
+#. How much the price has changed since {day}, such as “Wed, 23 Dec”
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "{day} өдрөөс хойш"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "Таны дагадаг эсвэл хайсан койн болон IP хаягийг CoinGecko-гийн {host} сервер лүү илгээнэ. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "Өгөгдлийг CoinGecko өгдөг"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "24 цагийн дээд"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "24 цагийн доод"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "24 цагийн арилжаа"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "Зах зээлийн үнэлгээ"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "Түүхэн дээд үнэ"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "евро"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "Хонконгийн доллар"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "Унгарын форинт"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "Индонезийн рупи"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "Израилийн шекель"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "Исландын крон"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "Малайзын ринггит"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "Шинэ Зеландын доллар"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "Филиппиний песо"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "Румыны лей"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "Сингапурын доллар"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "Тайландын бат"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "Туркийн лир"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "Өмнөд Африкийн ранд"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} → {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "Европын Төв Банк"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "Таны IP хаягийг Европын Төв Банкны {host} сервер лүү илгээнэ, харин ямар валют дагадгийг тань илгээхгүй. Таныг зөвшөөрөх хүртэл юу ч илгээхгүй."
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "Эх сурвалж: Европын Төв Банк"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "Урвуу ханш"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "90 хоногийн дээд"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "90 хоногийн доод"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "Өмнөх ханш"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr "“Хувьцаа” аппад тэмдэгт нэмнэ үү"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} их наяд"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} тэрбум"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} сая"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "Шинэчилсэн: {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "Хаалтын үнэ: {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "Жишиг ханш: {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "{label} серверт холбогдож чадсангүй."
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} одоогоор хүсэлтийг хязгаарлаж байна."
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "Та {label} серверийн өнөөдрийн хүсэлтийн хязгаарт хүрсэн байна."
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} таны түлхүүрийг хүлээн авсангүй."
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} хүсэлтээс татгалзлаа."
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} серверт энэ тэмдэгтийн үнэ алга."
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} унших боломжгүй хариу илгээлээ."

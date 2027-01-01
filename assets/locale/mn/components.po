@@ -1,0 +1,1513 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. The license
+#: services/components/list/espeak-ng.toml
+#: services/components/list/lexicon.toml
+#: services/components/list/opensnitch.toml
+#: services/components/list/spelling.toml
+msgid "GPL 3"
+msgstr "GPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/espeak-ng.toml
+msgid "eSpeak NG"
+msgstr "eSpeak NG"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/espeak-ng.toml
+#: services/components/list/speech-voices.toml
+msgid "hear text read aloud"
+msgstr "текстийг дуугаар сонсох"
+
+#. More about a program or a dictionary
+#: services/components/list/espeak-ng.toml
+msgid "eSpeak NG is a small speech engine for more than 100 languages. It works offline and sounds like a robot."
+msgstr "eSpeak NG нь 100 гаруй хэл дэмждэг жижиг ярианы хөдөлгүүр юм. Офлайн ажилладаг бөгөөд робот шиг дуугардаг."
+
+#. The license
+#: services/components/list/face-models.toml
+msgid "Apache 2.0 and MIT"
+msgstr "Apache 2.0 ба MIT"
+
+#. The name of a program or a dictionary
+#: services/components/list/face-models.toml
+msgid "Face recognition"
+msgstr "Царай таних"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/face-models.toml
+msgid "unlock the screen with your face"
+msgstr "дэлгэцийн түгжээг царайгаараа тайлах"
+
+#. More about a program or a dictionary
+#: services/components/list/face-models.toml
+msgid "All of it runs on this computer, and no pictures are sent anywhere."
+msgstr "Бүгд энэ компьютер дээр ажилладаг бөгөөд зураг хаашаа ч илгээгддэггүй."
+
+#. The license
+#: services/components/list/ffmpeg.toml
+msgid "LGPL or GPL, depending on how it was built"
+msgstr "LGPL эсвэл GPL, хэрхэн бүтээснээс хамаарна"
+
+#. The name of a program or a dictionary
+#: services/components/list/ffmpeg.toml
+msgid "ffmpeg"
+msgstr "ffmpeg"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/ffmpeg.toml
+msgid "read and create videos"
+msgstr "видео унших, үүсгэх"
+
+#. More about a program or a dictionary
+#: services/components/list/ffmpeg.toml
+msgid "It only runs when needed."
+msgstr "Зөвхөн шаардлагатай үед ажилладаг."
+
+#. About a package
+#: services/components/list/ffmpeg.toml
+msgid "The version from RPM Fusion is called “ffmpeg” and supports more formats."
+msgstr "RPM Fusion репозиторийн хувилбар нь “ffmpeg” нэртэй бөгөөд илүү олон форматыг дэмждэг."
+
+#. The license
+#: services/components/list/firewalld.toml
+#: services/components/list/fprintd.toml
+#: services/components/list/lexicon.toml
+#: services/components/list/man.toml
+#: services/components/list/mercurial.toml
+#: services/components/list/udisks.toml
+msgid "GPL 2 or later"
+msgstr "GPL 2 эсвэл түүнээс шинэ"
+
+#. The name of a program or a dictionary
+#: services/components/list/firewalld.toml
+msgid "firewalld"
+msgstr "firewalld"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/firewalld.toml
+msgid "choose what others can connect to"
+msgstr "бусад нь юунд холбогдож болохыг сонгох"
+
+#. More about a program or a dictionary
+#: services/components/list/firewalld.toml
+msgid "It blocks connections from other computers, except to services and ports that you allow."
+msgstr "Таны зөвшөөрсөн үйлчилгээ болон портоос бусад тохиолдолд өөр компьютерээс ирэх холболтыг блоклодог."
+
+#. The name of a program or a dictionary
+#: services/components/list/fprintd.toml
+msgid "fprintd"
+msgstr "fprintd"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/fprintd.toml
+msgid "read fingerprints"
+msgstr "хурууны хээ унших"
+
+#. The license
+#: services/components/list/git.toml
+#: services/components/list/lexicon.toml
+#: services/components/list/qemu-tools.toml
+#: services/components/list/qemu.toml
+#: services/components/list/spelling.toml
+msgid "GPL 2"
+msgstr "GPL 2"
+
+#. The name of a program or a dictionary
+#: services/components/list/git.toml
+msgid "Git"
+msgstr "Git"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/git.toml
+#: services/components/list/jujutsu.toml
+#: services/components/list/mercurial.toml
+msgid "browse versions"
+msgstr "хувилбаруудыг үзэх"
+
+#. More about a program or a dictionary
+#: services/components/list/git.toml
+#: services/components/list/jujutsu.toml
+#: services/components/list/mercurial.toml
+msgid "It keeps the history of the files in a project."
+msgstr "Төслийн файлуудын түүхийг хадгалдаг."
+
+#. The license
+#: services/components/list/go-fonts.toml
+msgid "BSD 3-Clause"
+msgstr "BSD 3-Clause"
+
+#. The name of a program or a dictionary
+#: services/components/list/go-fonts.toml
+msgid "Go Fonts"
+msgstr "Go Fonts"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/go-fonts.toml
+msgid "have the font that Cupertino Pinstripe was made for"
+msgstr "Cupertino Pinstripe загварт зориулсан фонттой болох"
+
+#. The license
+#: services/components/list/input-dictionaries.toml
+msgid "Several free licenses, including CC BY-SA 3.0"
+msgstr "CC BY-SA 3.0 зэрэг хэд хэдэн чөлөөт лиценз"
+
+#. The name of a program or a dictionary
+#: services/components/list/input-dictionaries.toml
+msgid "Japanese and Chinese dictionaries"
+msgstr "Япон, хятад толь бичиг"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/input-dictionaries.toml
+msgid "type Japanese and Chinese"
+msgstr "япон, хятад хэлээр бичих"
+
+#. The license
+#: services/components/list/jujutsu.toml
+#: services/components/list/language-model.toml
+#: services/components/list/podman.toml
+#: services/components/list/spelling.toml
+msgid "Apache 2.0"
+msgstr "Apache 2.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/jujutsu.toml
+msgid "Jujutsu"
+msgstr "Jujutsu"
+
+#. The license
+#: services/components/list/ladybird.toml
+#: services/components/list/libfido2.toml
+#: services/components/list/restic.toml
+msgid "BSD 2-Clause"
+msgstr "BSD 2-Clause"
+
+#. The name of a program or a dictionary
+#: services/components/list/ladybird.toml
+msgid "Ladybird"
+msgstr "Ladybird"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/ladybird.toml
+msgid "browse the web"
+msgstr "вебээр аялах"
+
+#. More about a program or a dictionary
+#: services/components/list/ladybird.toml
+msgid "Ladybird is the engine that displays websites. It’s still an early version, so don’t rely on it for anything important."
+msgstr "Ladybird нь вебсайтыг харуулдаг хөдөлгүүр юм. Одоогоор эрт үеийн хувилбар тул чухал зүйлд бүү найдаарай."
+
+#. The name of a program or a dictionary
+#: services/components/list/language-model.toml
+msgid "Language model for typing"
+msgstr "Бичихэд туслах хэлний модель"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/language-model.toml
+msgid "suggest words that fit what you write on the on-screen keyboard"
+msgstr "дэлгэцийн гараар бичихэд тохирох үг санал болгох"
+
+#. More about a program or a dictionary
+#: services/components/list/language-model.toml
+msgid "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
+msgstr "Энэ бол IBM-ийн Granite 4.0 350M юм. Англи, герман, испани, франц, итали, португал, нидерланд, чех, араб, япон, солонгос, хятад хэл дээр ажилладаг. Энэ компьютер дээр ажилладаг бөгөөд таны бичсэн зүйл хаашаа ч илгээгддэггүй."
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Swedish – English dictionary"
+msgstr "Швед–англи толь бичиг"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/lexicon.toml
+msgid "translate words"
+msgstr "үг орчуулах"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish – German dictionary"
+msgstr "Испани–герман толь бичиг"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/words.toml
+msgid "CC BY-SA 4.0"
+msgstr "CC BY-SA 4.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish – French dictionary"
+msgstr "Испани–франц толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish – English dictionary"
+msgstr "Испани–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Russian – English dictionary"
+msgstr "Орос–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Portuguese – English dictionary"
+msgstr "Португал–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Polish – English dictionary"
+msgstr "Польш–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Italian – English dictionary"
+msgstr "Итали–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Hungarian – English dictionary"
+msgstr "Мажар–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – Spanish dictionary"
+msgstr "Герман–испани толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – Russian dictionary"
+msgstr "Герман–орос толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – Polish dictionary"
+msgstr "Герман–польш толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – French dictionary"
+msgstr "Герман–франц толь бичиг"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "GPL 3 or AGPL 3"
+msgstr "GPL 3 эсвэл AGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German – English dictionary"
+msgstr "Герман–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French – Spanish dictionary"
+msgstr "Франц–испани толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French – German dictionary"
+msgstr "Франц–герман толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French – English dictionary"
+msgstr "Франц–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Finnish – English dictionary"
+msgstr "Финлянд–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Turkish dictionary"
+msgstr "Англи–турк толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Swedish dictionary"
+msgstr "Англи–швед толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Spanish dictionary"
+msgstr "Англи–испани толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Russian dictionary"
+msgstr "Англи–орос толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Portuguese dictionary"
+msgstr "Англи–португал толь бичиг"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "GPL 3 or GFDL 1.2"
+msgstr "GPL 3 эсвэл GFDL 1.2"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Polish dictionary"
+msgstr "Англи–польш толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Japanese dictionary"
+msgstr "Англи–япон толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Italian dictionary"
+msgstr "Англи–итали толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Hungarian dictionary"
+msgstr "Англи–мажар толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – German dictionary"
+msgstr "Англи–герман толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – French dictionary"
+msgstr "Англи–франц толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Finnish dictionary"
+msgstr "Англи–финлянд толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Dutch dictionary"
+msgstr "Англи–нидерланд толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Czech dictionary"
+msgstr "Англи–чех толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Chinese dictionary"
+msgstr "Англи–хятад толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "English – Arabic dictionary"
+msgstr "Англи–араб толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Dutch – English dictionary"
+msgstr "Нидерланд–англи толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Arabic – English dictionary"
+msgstr "Араб–англи толь бичиг"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/spelling.toml
+msgid "GPL 2, LGPL 2.1 or MPL 1.1"
+msgstr "GPL 2, LGPL 2.1 эсвэл MPL 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Ukrainian thesaurus"
+msgstr "Украин хэлний ойролцоо утгатай үгийн толь"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/lexicon.toml
+msgid "find synonyms"
+msgstr "ойролцоо утгатай үг хайх"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "Synlex license"
+msgstr "Synlex лиценз"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Swedish thesaurus"
+msgstr "Швед хэлний ойролцоо утгатай үгийн толь"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/spelling.toml
+msgid "LGPL 2.1"
+msgstr "LGPL 2.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Spanish thesaurus"
+msgstr "Испани хэлний ойролцоо утгатай үгийн толь"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Russian thesaurus"
+msgstr "Орос хэлний ойролцоо утгатай үгийн толь"
+
+#. The license
+#: services/components/list/lexicon.toml
+msgid "CC BY 3.0"
+msgstr "CC BY 3.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Portuguese thesaurus"
+msgstr "Португал хэлний ойролцоо утгатай үгийн толь"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Italian thesaurus"
+msgstr "Итали хэлний ойролцоо утгатай үгийн толь"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Hungarian thesaurus"
+msgstr "Мажар хэлний ойролцоо утгатай үгийн толь"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "German thesaurus"
+msgstr "Герман хэлний ойролцоо утгатай үгийн толь"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "French thesaurus"
+msgstr "Франц хэлний ойролцоо утгатай үгийн толь"
+
+#. The license
+#: services/components/list/lexicon.toml
+#: services/components/list/speech-voices.toml
+msgid "CC BY 4.0"
+msgstr "CC BY 4.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Catalan thesaurus"
+msgstr "Каталан хэлний ойролцоо утгатай үгийн толь"
+
+#. The name of a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "Open English WordNet"
+msgstr "Open English WordNet"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/lexicon.toml
+msgid "look up words"
+msgstr "толь бичгээс үг хайх"
+
+#. More about a program or a dictionary
+#: services/components/list/lexicon.toml
+msgid "It has definitions, examples, synonyms and antonyms."
+msgstr "Тодорхойлолт, жишээ, ойролцоо болон эсрэг утгатай үгсийг агуулдаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/libfido2.toml
+msgid "libfido2"
+msgstr "libfido2"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/libfido2.toml
+msgid "use security keys"
+msgstr "аюулгүй байдлын түлхүүр ашиглах"
+
+#. The name of a program or a dictionary
+#: services/components/list/man.toml
+msgid "man"
+msgstr "man"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/man.toml
+msgid "read manual pages"
+msgstr "гарын авлагын хуудас унших"
+
+#. More about a program or a dictionary
+#: services/components/list/man.toml
+msgid "Most programs for the terminal come with manual pages."
+msgstr "Терминалд зориулсан ихэнх программ гарын авлагын хуудастай ирдэг."
+
+#. The name of a program or a dictionary
+#: services/components/list/mercurial.toml
+msgid "Mercurial"
+msgstr "Mercurial"
+
+#. The license
+#: services/components/list/mpv.toml
+msgid "GPL 2 or LGPL 2.1, depending on how it was built"
+msgstr "GPL 2 эсвэл LGPL 2.1, хэрхэн бүтээснээс хамаарна"
+
+#. The name of a program or a dictionary
+#: services/components/list/mpv.toml
+msgid "mpv"
+msgstr "mpv"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/mpv.toml
+msgid "play videos and music"
+msgstr "видео, хөгжим тоглуулах"
+
+#. The name of a program or a dictionary
+#: services/components/list/opensnitch.toml
+msgid "OpenSnitch"
+msgstr "OpenSnitch"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/opensnitch.toml
+msgid "control what apps connect to"
+msgstr "аппууд юунд холбогдохыг хянах"
+
+#. More about a program or a dictionary
+#: services/components/list/opensnitch.toml
+msgid "When an app connects to a new server, you’re asked whether to allow it."
+msgstr "Апп шинэ серверт холбогдох үед үүнийг зөвшөөрөх эсэхийг танаас асууна."
+
+#. The license
+#: services/components/list/openssh-server.toml
+#: services/components/list/spelling.toml
+msgid "BSD"
+msgstr "BSD"
+
+#. The name of a program or a dictionary
+#: services/components/list/openssh-server.toml
+msgid "OpenSSH Server"
+msgstr "OpenSSH сервер"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/openssh-server.toml
+msgid "let linked devices sign in"
+msgstr "холбосон төхөөрөмжүүдийг нэвтрүүлэх"
+
+#. More about a program or a dictionary
+#: services/components/list/openssh-server.toml
+msgid "Remote Apps on your other devices uses it. Some systems also start it for the network when it’s installed."
+msgstr "Таны бусад төхөөрөмж дээрх “Алсын аппууд” апп үүнийг ашигладаг. Зарим систем үүнийг суулгахад сүлжээнд зориулан мөн эхлүүлдэг."
+
+#. About a package
+#: services/components/list/openssh-server.toml
+msgid "The one that comes with macOS can’t be used for this. Terminals then also use the “ssh” of Homebrew, which doesn’t support “UseKeychain”. To keep Apple’s there: brew unlink openssh"
+msgstr "macOS-той хамт ирдэг хувилбарыг үүнд ашиглах боломжгүй. Суулгасны дараа терминал мөн Homebrew-ийн “ssh” программыг ашиглах бөгөөд энэ нь “UseKeychain” тохиргоог дэмждэггүй. Apple-ийн хувилбарыг терминалд үлдээх бол: brew unlink openssh"
+
+#. The license
+#: services/components/list/piper.toml
+msgid "MIT, with eSpeak NG under GPL 3"
+msgstr "MIT, eSpeak NG нь GPL 3 лицензтэй"
+
+#. The name of a program or a dictionary
+#: services/components/list/piper.toml
+msgid "Piper"
+msgstr "Piper"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/piper.toml
+msgid "use downloaded voices"
+msgstr "татсан дуу хоолой ашиглах"
+
+#. More about a program or a dictionary
+#: services/components/list/piper.toml
+msgid "Piper is a speech engine that works offline."
+msgstr "Piper нь офлайн ажилладаг ярианы хөдөлгүүр юм."
+
+#. The name of a program or a dictionary
+#: services/components/list/podman.toml
+msgid "Podman"
+msgstr "Podman"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/podman.toml
+msgid "run containers"
+msgstr "контейнер ажиллуулах"
+
+#. More about a program or a dictionary
+#: services/components/list/podman.toml
+msgid "Docker, OrbStack, Colima, Rancher Desktop and Apple’s container also work."
+msgstr "Docker, OrbStack, Colima, Rancher Desktop болон Apple-ийн container мөн ажиллана."
+
+#. The license
+#: services/components/list/poppler.toml
+#: services/components/list/spelling.toml
+#: services/components/list/transmission.toml
+msgid "GPL 2 or 3"
+msgstr "GPL 2 эсвэл 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/poppler.toml
+msgid "Poppler"
+msgstr "Poppler"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/poppler.toml
+msgid "search in PDFs"
+msgstr "PDF файлаас хайх"
+
+#. More about a program or a dictionary
+#: services/components/list/poppler.toml
+msgid "It gets the text out of them."
+msgstr "Файлаас текстийг нь гаргаж авдаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu-tools.toml
+msgid "QEMU Disk Tools"
+msgstr "QEMU дискийн хэрэгсэл"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/qemu-tools.toml
+msgid "create virtual machines"
+msgstr "виртуал машин үүсгэх"
+
+#. More about a program or a dictionary
+#: services/components/list/qemu-tools.toml
+msgid "The program “qemu-img” is part of QEMU."
+msgstr "“qemu-img” программ нь QEMU-ийн нэг хэсэг юм."
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "QEMU"
+msgstr "QEMU"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/qemu.toml
+msgid "run virtual machines"
+msgstr "виртуал машин ажиллуулах"
+
+#. More about a program or a dictionary
+#: services/components/list/qemu.toml
+#: services/components/list/transmission.toml
+msgid "It runs separately, and only for this app."
+msgstr "Тусдаа, зөвхөн энэ аппад зориулж ажилладаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-x86"
+msgstr "qemu-x86"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-desktop"
+msgstr "qemu-desktop"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-system-x86"
+msgstr "qemu-system-x86"
+
+#. The name of a program or a dictionary
+#: services/components/list/qemu.toml
+msgid "qemu-system-x86_64"
+msgstr "qemu-system-x86_64"
+
+#. The name of a program or a dictionary
+#: services/components/list/restic.toml
+msgid "restic"
+msgstr "restic"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/restic.toml
+msgid "back up files"
+msgstr "файл нөөцлөх"
+
+#. More about a program or a dictionary
+#: services/components/list/restic.toml
+msgid "It encrypts and stores what has changed. It only runs during a backup."
+msgstr "Өөрчлөгдсөн зүйлийг шифрлээд хадгалдаг. Зөвхөн нөөцлөлтийн үед ажилладаг."
+
+#. The license
+#: services/components/list/roboto.toml
+msgid "SIL Open Font License 1.1"
+msgstr "SIL Open Font License 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/roboto.toml
+msgid "Roboto"
+msgstr "Roboto"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/roboto.toml
+msgid "have the font that Paper was made for"
+msgstr "Paper загварт зориулсан фонттой болох"
+
+#. The license
+#: services/components/list/sherpa-onnx.toml
+msgid "Apache 2.0, with ONNX Runtime under MIT"
+msgstr "Apache 2.0, ONNX Runtime нь MIT лицензтэй"
+
+#. The name of a program or a dictionary
+#: services/components/list/sherpa-onnx.toml
+msgid "sherpa-onnx"
+msgstr "sherpa-onnx"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/sherpa-onnx.toml
+#: services/components/list/speech-models-live.toml
+msgid "dictate text live"
+msgstr "ярих явцад текстийг яриагаар бичих"
+
+#. More about a program or a dictionary
+#: services/components/list/sherpa-onnx.toml
+msgid "It turns speech into text while you speak, on this computer. It works offline, and nothing you say is sent anywhere."
+msgstr "Таныг ярих явцад яриаг энэ компьютер дээр текст болгодог. Офлайн ажилладаг бөгөөд таны хэлсэн зүйл хаашаа ч илгээгддэггүй."
+
+#. The license
+#: services/components/list/speech-models-live.toml
+msgid "CC BY-SA"
+msgstr "CC BY-SA"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Small live speech model (Spanish)"
+msgstr "Ярих явцад таних жижиг модель (испани)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It only knows Spanish, and also works well on older computers."
+msgstr "Зөвхөн испани хэл мэддэг бөгөөд хуучин компьютер дээр ч сайн ажилладаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Small live speech model (German)"
+msgstr "Ярих явцад таних жижиг модель (герман)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It only knows German, and also works well on older computers."
+msgstr "Зөвхөн герман хэл мэддэг бөгөөд хуучин компьютер дээр ч сайн ажилладаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Small live speech model (English)"
+msgstr "Ярих явцад таних жижиг модель (англи)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It only knows English, and also works well on older computers."
+msgstr "Зөвхөн англи хэл мэддэг бөгөөд хуучин компьютер дээр ч сайн ажилладаг."
+
+#. The license
+#: services/components/list/speech-models-live.toml
+msgid "OpenMDW 1.1"
+msgstr "OpenMDW 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "Live speech model"
+msgstr "Ярих явцад таних модель"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models-live.toml
+msgid "It knows 35 languages, and needs a fast computer and about 1 GB of memory."
+msgstr "35 хэл мэддэг. Хурдан компьютер болон 1 ГБ орчим санах ой шаардлагатай."
+
+#. The license
+#: services/components/list/speech-models.toml
+#: services/components/list/whisper.toml
+#: services/components/list/xwayland.toml
+msgid "MIT"
+msgstr "MIT"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "Accurate speech model"
+msgstr "Яриа таних нарийвчлалтай модель"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/speech-models.toml
+#: services/components/list/whisper.toml
+msgid "dictate text"
+msgstr "текстийг яриагаар бичих"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "It makes the fewest mistakes, but needs a fast computer and about 1 GB of memory."
+msgstr "Хамгийн цөөн алдаа гаргадаг ч хурдан компьютер болон 1 ГБ орчим санах ой шаардлагатай."
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "Balanced speech model"
+msgstr "Яриа таних тэнцвэртэй модель"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "It works well on most computers."
+msgstr "Ихэнх компьютер дээр сайн ажилладаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "Fast speech model"
+msgstr "Яриа таних хурдан модель"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-models.toml
+msgid "It makes more mistakes than larger models, but also works well on older computers."
+msgstr "Том модельтэй харьцуулахад илүү их алдаа гаргадаг боловч хуучин компьютер дээр ч сайн ажилладаг."
+
+#. The license
+#: services/components/list/speech-voices.toml
+#: services/components/list/spelling.toml
+msgid "CC BY-SA 3.0"
+msgstr "CC BY-SA 3.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Ona (Catalan)"
+msgstr "Ona (каталан)"
+
+#. More about a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "This voice also needs Piper, a free speech engine of about 26 MB."
+msgstr "Энэ дуу хоолойд мөн 26 МБ орчим хэмжээтэй, үнэгүй Piper ярианы хөдөлгүүр хэрэгтэй."
+
+#. The license
+#: services/components/list/speech-voices.toml
+msgid "CC0"
+msgstr "CC0"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Mihai (Romanian)"
+msgstr "Mihai (румын)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Anna (Hungarian)"
+msgstr "Anna (мажар)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Harri (Finnish)"
+msgstr "Harri (финлянд)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "NST (Swedish)"
+msgstr "NST (швед)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Talesyntese (Norwegian)"
+msgstr "Talesyntese (норвеги)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Talesyntese (Danish)"
+msgstr "Talesyntese (дани)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Kasandra (Czech)"
+msgstr "Kasandra (чех)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Darkman (Polish)"
+msgstr "Darkman (польш)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Gosia (Polish)"
+msgstr "Gosia (польш)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Nathalie (Flemish)"
+msgstr "Nathalie (фламанд)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Pim (Dutch)"
+msgstr "Pim (нидерланд)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Ronnie (Dutch)"
+msgstr "Ronnie (нидерланд)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Tugão (Portuguese)"
+msgstr "Tugão (португал)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Cadu (Brazilian Portuguese)"
+msgstr "Cadu (бразилийн португал)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Faber (Brazilian Portuguese)"
+msgstr "Faber (бразилийн португал)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Serena (Italian)"
+msgstr "Serena (итали)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Paola (Italian)"
+msgstr "Paola (итали)"
+
+#. The license
+#: services/components/list/speech-voices.toml
+msgid "Unlicense"
+msgstr "Unlicense"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Ald (Mexican Spanish)"
+msgstr "Ald (мексикийн испани)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Dave (Spanish)"
+msgstr "Dave (испани)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Gilles (French)"
+msgstr "Gilles (франц)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Siwis (French)"
+msgstr "Siwis (франц)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Kerstin (German)"
+msgstr "Kerstin (герман)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Thorsten (German)"
+msgstr "Thorsten (герман)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Alba (British English)"
+msgstr "Alba (британийн англи)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Cori (British English)"
+msgstr "Cori (британийн англи)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Joe (US English)"
+msgstr "Joe (америкийн англи)"
+
+#. The license
+#: services/components/list/speech-voices.toml
+msgid "Public domain"
+msgstr "Нийтийн өмч"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Norman (US English)"
+msgstr "Norman (америкийн англи)"
+
+#. The name of a program or a dictionary
+#: services/components/list/speech-voices.toml
+msgid "Kristin (US English)"
+msgstr "Kristin (америкийн англи)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "MPL 1.1"
+msgstr "MPL 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Ukrainian dictionary"
+msgstr "Украин хэлний толь бичиг"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/spelling.toml
+msgid "check spelling"
+msgstr "зөв бичгийн алдаа шалгах"
+
+#. The license
+#: services/components/list/spelling.toml
+#: services/components/list/syncthing.toml
+msgid "MPL 2.0"
+msgstr "MPL 2.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Turkish dictionary"
+msgstr "Турк хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 3"
+msgstr "LGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Swedish (Sweden) dictionary"
+msgstr "Швед хэлний толь бичиг (Швед)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Swedish (Finland) dictionary"
+msgstr "Швед хэлний толь бичиг (Финлянд)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL 3, LGPL 3 or MPL 1.1"
+msgstr "GPL 3, LGPL 3 эсвэл MPL 1.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Venezuela) dictionary"
+msgstr "Испани хэлний толь бичиг (Венесуэл)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (United States) dictionary"
+msgstr "Испани хэлний толь бичиг (АНУ)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Spain) dictionary"
+msgstr "Испани хэлний толь бичиг (Испани)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Peru) dictionary"
+msgstr "Испани хэлний толь бичиг (Перу)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Mexico) dictionary"
+msgstr "Испани хэлний толь бичиг (Мексик)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Colombia) dictionary"
+msgstr "Испани хэлний толь бичиг (Колумб)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Chile) dictionary"
+msgstr "Испани хэлний толь бичиг (Чили)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Spanish (Argentina) dictionary"
+msgstr "Испани хэлний толь бичиг (Аргентин)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL or GPL"
+msgstr "LGPL эсвэл GPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Slovenian dictionary"
+msgstr "Словени хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Slovak dictionary"
+msgstr "Словак хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 3, MPL 2.0 or GPL 3"
+msgstr "LGPL 3, MPL 2.0 эсвэл GPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Serbian (Latin) dictionary"
+msgstr "Серб хэлний толь бичиг (латин бичиг)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Serbian dictionary"
+msgstr "Серб хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Scottish Gaelic dictionary"
+msgstr "Шотландын гел хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Russian dictionary"
+msgstr "Орос хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Romanian dictionary"
+msgstr "Румын хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Portuguese (Portugal) dictionary"
+msgstr "Португал хэлний толь бичиг (Португал)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 3 and MPL"
+msgstr "LGPL 3 ба MPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Portuguese (Brazil) dictionary"
+msgstr "Португал хэлний толь бичиг (Бразил)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL 2, LGPL 2.1, MPL 1.1, Apache 2.0 or CC BY 4.0"
+msgstr "GPL 2, LGPL 2.1, MPL 1.1, Apache 2.0 эсвэл CC BY 4.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Polish dictionary"
+msgstr "Польш хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Persian dictionary"
+msgstr "Перс хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Norwegian Nynorsk dictionary"
+msgstr "Норвегийн нинорск хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Norwegian Bokmål dictionary"
+msgstr "Норвегийн букмол хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Lithuanian dictionary"
+msgstr "Литва хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Latvian dictionary"
+msgstr "Латви хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Italian dictionary"
+msgstr "Итали хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Indonesian dictionary"
+msgstr "Индонез хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Icelandic dictionary"
+msgstr "Исланд хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "MPL 2.0 or LGPL 3"
+msgstr "MPL 2.0 эсвэл LGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Hungarian dictionary"
+msgstr "Мажар хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Hindi dictionary"
+msgstr "Хинди хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "AGPL 3"
+msgstr "AGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Hebrew dictionary"
+msgstr "Еврей хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "MPL 1.1, GPL 2 or LGPL 2.1"
+msgstr "MPL 1.1, GPL 2 эсвэл LGPL 2.1"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Greek dictionary"
+msgstr "Грек хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "German (Switzerland) dictionary"
+msgstr "Герман хэлний толь бичиг (Швейцар)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "German (Germany) dictionary"
+msgstr "Герман хэлний толь бичиг (Герман)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "German (Austria) dictionary"
+msgstr "Герман хэлний толь бичиг (Австри)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Galician dictionary"
+msgstr "Галисия хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "French dictionary"
+msgstr "Франц хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL and that of EKI"
+msgstr "LGPL болон EKI-ийн лиценз"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Estonian dictionary"
+msgstr "Эстони хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL 2 or newer"
+msgstr "GPL 2 эсвэл түүнээс шинэ"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Esperanto dictionary"
+msgstr "Эсперанто хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "SCOWL, like MIT"
+msgstr "SCOWL, MIT лицензтэй төстэй"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (United States) dictionary"
+msgstr "Англи хэлний толь бичиг (АНУ)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL"
+msgstr "LGPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (United Kingdom) dictionary"
+msgstr "Англи хэлний толь бичиг (Их Британи)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (South Africa) dictionary"
+msgstr "Англи хэлний толь бичиг (Өмнөд Африк)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (Canada) dictionary"
+msgstr "Англи хэлний толь бичиг (Канад)"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "English (Australia) dictionary"
+msgstr "Англи хэлний толь бичиг (Австрали)"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "BSD or CC BY 3.0"
+msgstr "BSD эсвэл CC BY 3.0"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Dutch dictionary"
+msgstr "Нидерланд хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Danish dictionary"
+msgstr "Дани хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "GPL"
+msgstr "GPL"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Czech dictionary"
+msgstr "Чех хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Croatian dictionary"
+msgstr "Хорват хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "LGPL 2.1 or GPL 2"
+msgstr "LGPL 2.1 эсвэл GPL 2"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Catalan dictionary"
+msgstr "Каталан хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Bulgarian dictionary"
+msgstr "Болгар хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Breton dictionary"
+msgstr "Бретон хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Bengali dictionary"
+msgstr "Бенгал хэлний толь бичиг"
+
+#. The license
+#: services/components/list/spelling.toml
+msgid "CC BY-SA 4.0 or LGPL 3"
+msgstr "CC BY-SA 4.0 эсвэл LGPL 3"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Belarusian dictionary"
+msgstr "Беларусь хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Arabic dictionary"
+msgstr "Араб хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/spelling.toml
+msgid "Afrikaans dictionary"
+msgstr "Африкаанс хэлний толь бичиг"
+
+#. The name of a program or a dictionary
+#: services/components/list/syncthing.toml
+msgid "Syncthing"
+msgstr "Syncthing"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/syncthing.toml
+msgid "keep shared folders on this device"
+msgstr "хуваалцсан хавтсыг энэ төхөөрөмж дээр хадгалах"
+
+#. More about a program or a dictionary
+#: services/components/list/syncthing.toml
+msgid "It runs in the background while a folder is synchronized. Folders with other people need version 2.2 or later."
+msgstr "Хавтсыг синк хийх явцад далд ажилладаг. Бусад хүнтэй хуваалцсан хавтсанд 2.2 эсвэл түүнээс шинэ хувилбар шаардлагатай."
+
+#. The name of a program or a dictionary
+#: services/components/list/transmission.toml
+msgid "Transmission"
+msgstr "Transmission"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/transmission.toml
+msgid "download torrents"
+msgstr "торрент татах"
+
+#. About a package
+#: services/components/list/transmission.toml
+msgid "This also starts a system-wide service, which isn’t used here. To turn it off: sudo systemctl disable --now transmission-daemon"
+msgstr "Энэ нь мөн энд ашиглагддаггүй, бүх системд зориулсан үйлчилгээг эхлүүлдэг. Унтраах бол: sudo systemctl disable --now transmission-daemon"
+
+#. The name of a program or a dictionary
+#: services/components/list/udisks.toml
+msgid "UDisks"
+msgstr "UDisks"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/udisks.toml
+msgid "manage disks"
+msgstr "диск удирдах"
+
+#. The license
+#: services/components/list/wenquanyi.toml
+msgid "GPL 2, with an exception for documents"
+msgstr "GPL 2, документод хамаарах онцгой заалттай"
+
+#. The name of a program or a dictionary
+#: services/components/list/wenquanyi.toml
+msgid "WenQuanYi Bitmap Song"
+msgstr "WenQuanYi Bitmap Song"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/wenquanyi.toml
+msgid "make small Chinese text clearer on screens with few colors"
+msgstr "цөөн өнгөтэй дэлгэц дээр жижиг хятад текстийг тод харуулах"
+
+#. More about a program or a dictionary
+#: services/components/list/wenquanyi.toml
+msgid "These letters are drawn by hand, and only used for text that isn’t smooth."
+msgstr "Эдгээр тэмдэгтийг гараар зурсан бөгөөд зөвхөн ирмэгийг нь зөөлрүүлээгүй текстэд ашигладаг."
+
+#. The name of a program or a dictionary
+#: services/components/list/whisper.toml
+msgid "Whisper"
+msgstr "Whisper"
+
+#. More about a program or a dictionary
+#: services/components/list/whisper.toml
+msgid "The program whisper.cpp turns speech into text on this computer. It works offline, and nothing you say is sent anywhere."
+msgstr "whisper.cpp программ энэ компьютер дээр яриаг текст болгодог. Офлайн ажилладаг бөгөөд таны хэлсэн зүйл хаашаа ч илгээгддэггүй."
+
+#. About a package
+#: services/components/list/whisper.toml
+msgid "Older versions of Debian and Ubuntu don’t have this package."
+msgstr "Debian болон Ubuntu-ийн хуучин хувилбарт энэ багц байхгүй."
+
+#. The name of a program or a dictionary
+#: services/components/list/words.toml
+msgid "Common words"
+msgstr "Түгээмэл үгс"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/words.toml
+msgid "suggest and correct words on the on-screen keyboard"
+msgstr "дэлгэцийн гар дээр үг санал болгох, залруулах"
+
+#. More about a program or a dictionary
+#: services/components/list/words.toml
+msgid "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
+msgstr "Эдгээр нь 40 орчим хэлний үгс хэр түгээмэл болохыг харуулсан жагсаалт юм. Энэ компьютерт үлддэг бөгөөд таны бичсэн зүйл хаашаа ч илгээгддэггүй."
+
+#. The name of a program or a dictionary
+#: services/components/list/xwayland.toml
+msgid "Xwayland"
+msgstr "Xwayland"
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/xwayland.toml
+msgid "open X11 apps"
+msgstr "X11 апп нээх"

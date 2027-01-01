@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t allow this."
+msgstr "“{device}” төхөөрөмж үүнийг зөвшөөрдөггүй."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t allow this."
+msgstr "Нөгөө төхөөрөмж үүнийг зөвшөөрдөггүй."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” hasn’t confirmed this device. Confirm it in Settings on “{device}”, then try again."
+msgstr "“{device}” төхөөрөмж энэ төхөөрөмжийг баталгаажуулаагүй байна. “{device}” төхөөрөмжийн Тохиргоо хэсэгт баталгаажуулаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The other device hasn’t confirmed this device. Confirm it in Settings on the other device, then try again."
+msgstr "Нөгөө төхөөрөмж энэ төхөөрөмжийг баталгаажуулаагүй байна. Нөгөө төхөөрөмжийн Тохиргоо хэсэгт баталгаажуулаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”."
+msgstr "“{device}” төхөөрөмж дээр хэн ч хариулсангүй."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device."
+msgstr "Нөгөө төхөөрөмж дээр хэн ч хариулсангүй."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” doesn’t support this."
+msgstr "“{device}” төхөөрөмж үүнийг дэмждэггүй."
+
+#: libs/peers/src/error.rs
+msgid "The other device doesn’t support this."
+msgstr "Нөгөө төхөөрөмж үүнийг дэмждэггүй."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked."
+msgstr "“{device}” төхөөрөмж түгжээтэй байна."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked."
+msgstr "Нөгөө төхөөрөмж түгжээтэй байна."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy."
+msgstr "“{device}” төхөөрөмж завгүй байна."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy."
+msgstr "Нөгөө төхөөрөмж завгүй байна."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline."
+msgstr "“{device}” төхөөрөмж офлайн байна."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline."
+msgstr "Нөгөө төхөөрөмж офлайн байна."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is asleep."
+msgstr "“{device}” төхөөрөмж нойрсож байна."
+
+#: libs/peers/src/error.rs
+msgid "The other device is asleep."
+msgstr "Нөгөө төхөөрөмж нойрсож байна."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost."
+msgstr "“{device}” төхөөрөмжтэй холболт тасарлаа."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost."
+msgstr "Нөгөө төхөөрөмжтэй холболт тасарлаа."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” was reported as lost, so nothing is sent to it."
+msgstr "“{device}” төхөөрөмжийг алдсан гэж мэдэгдсэн тул түүн рүү юу ч илгээхгүй."
+
+#: libs/peers/src/error.rs
+msgid "The other device was reported as lost, so nothing is sent to it."
+msgstr "Нөгөө төхөөрөмжийг алдсан гэж мэдэгдсэн тул түүн рүү юу ч илгээхгүй."
+
+#: libs/peers/src/error.rs
+msgid "This app isn’t allowed to use other devices."
+msgstr "Энэ аппад бусад төхөөрөмжийг ашиглах зөвшөөрөл байхгүй."
+
+#: libs/peers/src/error.rs
+msgid "Connected devices aren’t set up on this computer."
+msgstr "Энэ компьютер дээр холбогдсон төхөөрөмжийг тохируулаагүй байна."
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to “{device}”: {error}"
+msgstr "“{device}” төхөөрөмжид холбогдох боломжгүй: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Can’t connect to the other device: {error}"
+msgstr "Нөгөө төхөөрөмжид холбогдох боломжгүй: {error}"
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on “{device}”. Try again."
+msgstr "“{device}” төхөөрөмж дээр хэн ч хариулсангүй. Дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "Nobody answered on the other device. Try again."
+msgstr "Нөгөө төхөөрөмж дээр хэн ч хариулсангүй. Дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is locked. Unlock it, then try again."
+msgstr "“{device}” төхөөрөмж түгжээтэй байна. Түгжээг нь тайлаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "Нөгөө төхөөрөмж түгжээтэй байна. Түгжээг нь тайлаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is busy. Try again in a moment."
+msgstr "“{device}” төхөөрөмж завгүй байна. Түр хүлээгээд дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "Нөгөө төхөөрөмж завгүй байна. Түр хүлээгээд дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” is offline. Make sure that it is on and connected to a network."
+msgstr "“{device}” төхөөрөмж офлайн байна. Асаалттай, сүлжээнд холбогдсон эсэхийг шалгана уу."
+
+#: libs/peers/src/error.rs
+msgid "The other device is offline. Make sure that it is on and connected to a network."
+msgstr "Нөгөө төхөөрөмж офлайн байна. Асаалттай, сүлжээнд холбогдсон эсэхийг шалгана уу."
+
+#: libs/peers/src/error.rs
+msgid "The connection to “{device}” was lost. Try again."
+msgstr "“{device}” төхөөрөмжтэй холболт тасарлаа. Дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The connection to the other device was lost. Try again."
+msgstr "Нөгөө төхөөрөмжтэй холболт тасарлаа. Дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The service for this isn’t running."
+msgstr "Үүнд шаардлагатай үйлчилгээ ажиллахгүй байна."
+
+#: libs/peers/src/error.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "Энэ төхөөрөмж үүнд хараахан бэлэн болоогүй байна. Түр хүлээгээд дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "This is no longer available."
+msgstr "Үүнийг цаашид ашиглах боломжгүй."
+
+#: libs/peers/src/error.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "Танай гэр бүл эсвэл бүлгийн дүрэм үүнийг зөвшөөрөхгүй."
+
+#: libs/peers/src/error.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "Кодын хугацаа дууссан. Нөгөө төхөөрөмж дээр шинэ код үүсгэнэ үү."
+
+#: libs/peers/src/error.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "Энэ кодыг аль хэдийн ашигласан байна. Нөгөө төхөөрөмж дээр шинэ код үүсгэнэ үү."
+
+#: libs/peers/src/error.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "Энэ код буруу байна. Шалгаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "Кодыг хэт олон удаа буруу оруулсан. Нөгөө төхөөрөмж дээр шинэ код үүсгэнэ үү."
+
+#: libs/peers/src/error.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "Энэ код өөр зүйлд зориулагдсан. Өөрийн төхөөрөмжийн код болон хүмүүсийн код өөр өөр байдаг."
+
+#: libs/peers/src/error.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "Тоонууд таараагүй тул юу ч холбоогүй. Энэ сүлжээнд хэн нэгэн саад хийж байж болзошгүй."
+
+#: libs/peers/src/error.rs
+msgid "This was canceled on the other device."
+msgstr "Үүнийг нөгөө төхөөрөмж дээр цуцалсан."
+
+#: libs/peers/src/error.rs
+msgid "You’re already connected with this device."
+msgstr "Та энэ төхөөрөмжтэй аль хэдийн холбогдсон байна."
+
+#: libs/peers/src/error.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "Энэ бол энэ төхөөрөмжийн код. Нөгөө төхөөрөмж дээр оруулна уу."
+
+#: libs/peers/src/error.rs
+msgid "Both devices were set up already. Choose “Remove This Device…” on one of them, then try again."
+msgstr "Хоёр төхөөрөмжийг аль хэдийн тохируулсан байна. Аль нэг дээр нь “Энэ төхөөрөмжийг хасах…” гэснийг сонгоод дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "Neither device was set up yet. Choose “Set Up This Device…” on one of them, then try again."
+msgstr "Хоёр төхөөрөмжийн алийг нь ч хараахан тохируулаагүй байна. Аль нэг дээр нь “Энэ төхөөрөмжийг тохируулах…” гэснийг сонгоод дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "Богино код зөвхөн нэг сүлжээнд, сервергүй үед ажиллана. QR код эсвэл түүний текстийг ашиглана уу."
+
+#: libs/peers/src/error.rs
+msgid "This is too large to be sent."
+msgstr "Энэ нь илгээхэд хэт том байна."
+
+#: libs/peers/src/error.rs
+msgid "The server has no more room for this."
+msgstr "Серверт үүнд хүрэлцэх зай алга."
+
+#: libs/peers/src/error.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "Энэ нэрийг ашиглах боломжгүй. Өөр нэр сонгоно уу."
+
+#: libs/peers/src/error.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "Өөр хүн энэ нэрийг ашиглаж байна. Өөр нэр сонгоно уу."
+
+#: libs/peers/src/error.rs
+msgid "This server requires an invitation. Ask the person who runs it."
+msgstr "Энэ серверт урилга шаардлагатай. Серверийг ажиллуулдаг хүнээс асууна уу."
+
+#: libs/peers/src/error.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "Ийм хаягтай хүн алга. Шалгаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "Энэ хаяг өмнөхөөс өөр хүн рүү заасан байна. Энэ зөв эсэхийг тэр хүнээс асууна уу."
+
+#: libs/peers/src/error.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "Энэ хүн таныг итгэмжлэгдсэн хүнээр сонгоогүй байна."
+
+#: libs/peers/src/error.rs
+msgid "Choose a passphrase for remote access first."
+msgstr "Эхлээд алсаас хандах нууц хэллэг сонгоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "Тэнд байгаа хүн тухайн төхөөрөмжийн админ биш байна."
+
+#: libs/peers/src/error.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "Энэ төхөөрөмж танд үүнийг удирдахыг зөвшөөрөхгүй байна."
+
+#: libs/peers/src/error.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "Эхлээд насанд хүрсэн хүн үүнийг зөвшөөрөх ёстой. Хүсэлтийг илгээсэн."
+
+#: libs/peers/src/error.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "Энэ нууц үгийг таахад хэт амархан байна. Илүү урт нууц үг сонгоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "Хаяг эсвэл нууц үг буруу байна. Хоёуланг нь шалгаад дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "Энэ сервер нууц үгээр нэвтрэхийг зөвшөөрдөггүй."
+
+#: libs/peers/src/error.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "Та цорын ганц зохион байгуулагч байна. Эхлээд өөр хүнийг зохион байгуулагч болгоно уу."
+
+#: libs/peers/src/error.rs
+msgid "One of your devices has refused this."
+msgstr "Таны нэг төхөөрөмж үүнээс татгалзсан."
+
+#: libs/peers/src/error.rs
+msgid "No app can open this."
+msgstr "Үүнийг нээх апп алга."
+
+#: libs/peers/src/error.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "Нөгөө төхөөрөмж BYO/OS-ийн өөр хувилбартай байна. Хоёуланг нь шинэчлээд дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "Something went wrong. Try again."
+msgstr "Алдаа гарлаа. Дахин оролдоно уу."
+
+#: libs/peers/src/error.rs
+msgid "The other device isn’t responding."
+msgstr "Нөгөө төхөөрөмж хариу өгөхгүй байна."
+
+#: libs/peers/src/error.rs
+msgid "“{device}” isn’t responding."
+msgstr "“{device}” төхөөрөмж хариу өгөхгүй байна."

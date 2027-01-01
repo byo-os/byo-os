@@ -126,7 +126,7 @@ Views with the class `dir-auto`, and all that is inside, go in the direction of 
 | `start-0`, `end-0` | Places. As props, they are `start=12` and `end=12`, for those that someone computes |
 | `border-s`, `border-e`, `rounded-s`, `rounded-ss` and so on | Borders and corners |
 | `text-start`, `text-end` | Text |
-| `text-auto` | Text that begins where its own direction does, such as what someone types, also if it isn't in the language of the rest |
+| `text-auto` | Text that begins where its own direction does, such as what someone types, also if it isn't in the language of the rest. Without letters, it is as `text-start` |
 | `rtl:` and `ltr:` | Only in this direction, such as `rtl:hidden` |
 
 `flex-row` begins at the right there, `items-start` in a `flex-col` is at the right, and text is at the right unless it says something else, also if it is a time or an untranslated word. `pl-4`,
@@ -195,7 +195,7 @@ its own forms, and gets those of Taiwan if there is no such font. The language a
 
 ## What is there
 
-Steps 1 to 5, and 7. All of our texts are translated into 24 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
+Steps 1 to 5, and 7. All of our texts are translated into 25 other languages, and CI checks that nothing is missing. `$t(…)` in `byo!`, the macro in Rust, isn’t there yet: use `Prop::refer`.
 
 [The example](example/example.sh) was tried in all of these languages, which were changed while it ran. What that has shown:
 

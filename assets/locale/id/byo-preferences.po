@@ -529,7 +529,7 @@ msgstr "Papan Ketik dan Mouse"
 #: apps/preferences/src/controllers.rs
 msgctxt "button"
 msgid "Nothing"
-msgstr "Tidak Ada"
+msgstr "Tidak Melakukan Apa Pun"
 
 #: apps/preferences/src/controllers.rs
 msgid "Act as"

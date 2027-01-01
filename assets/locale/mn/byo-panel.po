@@ -1,0 +1,347 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Өдөржин"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Арга хэмжээ"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Арга хэмжээ алга"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Календарийг нээх"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} ц"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ц {minutes} мин"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "Дүүрэхэд {time}"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Цэнэглэж байна"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Бүрэн цэнэглэгдсэн"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Залгаатай, цэнэглэхгүй байна"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} үлдсэн"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Батарейгаар ажиллаж байна"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Холбогдож байна: {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Бүү саад бол"
+
+#: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr "Гарыг үргэлж харуулах"
+
+#: apps/panel/src/controls.rs
+msgid "On-Screen Controller"
+msgstr "Дэлгэцийн контроллер"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Тэжээл хэмнэх"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Тэнцвэртэй"
+
+#: apps/panel/src/controls.rs
+msgctxt "power"
+msgid "Performance"
+msgstr "Гүйцэтгэл"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Камер ашиглаж байна"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}” ашиглагдаж байна"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Мэдэгдэл алга"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Тоглуулаагүй байна"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Апп"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Цэс"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "{app} аппын цэс"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Бараан горим"
+
+#. A switch: no notifications are shown while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Чимээгүй"
+
+#. A switch: a game controller is on the screen while it is on
+#: apps/panel/src/phone/draw.rs
+msgid "Controller"
+msgstr "Контроллер"
+
+#. A switch: the screen turns when the phone is turned
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Эргүүлэх"
+
+#. The screen is wider than high
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Хэвтээ"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Дэлгэцийн агшин"
+
+#. A button that starts recording a video of the screen
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Бичлэг хийх"
+
+#. Puts the computer to sleep
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Нойрсуулах"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Дахин эхлүүлэх…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Унтраах…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Системээс гарах…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Энэ компьютерийн тухай"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Хүчээр хаах…"
+
+#: apps/panel/src/system.rs
+msgctxt "button"
+msgid "Lock Screen"
+msgstr "Дэлгэцийг түгжих"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Компьютерийг дахин эхлүүлэх үү?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Бүх апп хаагдана. Хадгалаагүй өөрчлөлт алга болно."
+
+#: apps/panel/src/system.rs
+msgctxt "computer"
+msgid "Restart"
+msgstr "Дахин эхлүүлэх"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Компьютерийг унтраах уу?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Унтраах"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Системээс гарах уу?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Системээс гарах"
+
+#: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr "{system} суулгах…"
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr "Энэ сессийн бүх файл, тохиргоо алга болно."
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Хүчээр хаах"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Апп хариу өгөхгүй байвал түүнийг сонгоод “Хүчээр хаах” товчийг дарна уу."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (хариу өгөхгүй байна)"
+
+#: apps/panel/src/tasks.rs
+msgctxt "state"
+msgid "Done"
+msgstr "Дууссан"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} / {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} / {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "түр зогссон"
+
+#. The state of a task, in a list such as “45 %, waiting”
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "хүлээж байна"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/сек"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Ажил алга"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Даалгаврын менежерийг нээх"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Одоо тоглуулж буй"
+
+#. What takes the computer a while, such as copying files
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Ажил"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Ажлын орчин"
+
+#. Windows on the screen, not the system of Microsoft
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Цонх"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Шуурхай тохиргоо"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr "Шууд үйл ажиллагаа"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Цаг агаар"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Түр санах ой"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Оруулах арга"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Цаг агаарыг нээх"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Доод {low}, дээд {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Шинэчилсэн: {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Бүх цонхыг харуулах"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Энэ аппын цонхыг харуулах"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Ажлын талбарыг харуулах"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Шинэ ажлын орчин"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"

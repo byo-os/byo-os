@@ -1,0 +1,341 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr "Гадаад диск"
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "Диск"
+
+#. Why a disk can’t be chosen
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "Ашиглаж байгаа"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr "Хэт бага"
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr "Дискийг бэлтгэж байна"
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr "Системийг суулгаж байна"
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr "Системийг хуулж байна"
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr "Таны бүртгэлийг тохируулж байна"
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr "Дискнээс эхлэх боломжтой болгож байна"
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr "Бүртгэлийн нэр оруулна уу"
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr "Зөвхөн жижиг латин үсэг, цифр, - болон _ ашиглаж, үсгээр эхлүүлнэ үү"
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr "Бүртгэлийн нэр хэт урт байна"
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr "Энэ бүртгэлийн нэрийг систем ашигладаг"
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr "Компьютерийн нэрд зөвхөн латин үсэг, цифр болон - ашиглана уу"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr "Нэрд “:”, “,” эсвэл “=” байж болохгүй"
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr "Нууц үг оруулна уу"
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr "Диск салсан байна"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr "“{name}” дискийг ашиглах боломжгүй: {why}"
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr "“{name}” дискийг сонгосноос хойш өөрчлөгдсөн байна. Түүн дээр юу ч бичээгүй."
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr "Диск дээрх сул зай хүрэлцэхээ больсон"
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr "{system} суулгах"
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr "{system} системд тавтай морилно уу"
+
+#: apps/installer/src/window/draw.rs
+msgid "Time Zone"
+msgstr "Цагийн бүс"
+
+#: apps/installer/src/window/draw.rs
+msgid "Your Account"
+msgstr "Таны бүртгэл"
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr "Суулгахад бэлэн"
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr "{system} суулгаж байна"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr "{system} суулгасан"
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr "{system} суулгаж чадсангүй"
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr "{system} туршиж үзэх"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr "Үргэлжлүүлэн турших"
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr "Одоо дахин эхлүүлэх"
+
+#: apps/installer/src/window/draw.rs
+msgid "Open Disk Utility"
+msgstr "Дискийн хэрэгслийг нээх"
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr "Компьютерийг асаалттай, тэжээлд холбоотой байлгана уу. Энэ хооронд бусад аппыг ашиглаж болно."
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr "Ашиглаж эхлэхийн тулд компьютерийг дахин эхлүүлнэ үү. Дэлгэц харлах үед диск эсвэл USB драйвыг салгана уу."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr "Мөн системийг үргэлжлүүлэн туршиж болно. Дахин эхлүүлэхэд таны хийсэн өөрчлөлт устана."
+
+#: apps/installer/src/window/draw.rs
+msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+msgstr "Та {system} системийг энэ компьютер дээр юу ч өөрчлөхгүйгээр туршиж, эсвэл диск дээр суулгаж болно. Туршиж байхдаа хийсэн бүхэн дахин эхлүүлэхэд устана."
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr "Систем болон аппын хэл, огноо, тоог бичих хэлбэр"
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr "Хэл ба бүс нутаг"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr "Гар дээрээ хэвлэсэн тэмдэгтэд тохирох бүдүүвчийг сонгоно уу."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr "Бүдүүвч хайх"
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr "Өөрийн цагийн бүсэд байрлах хотыг сонгоно уу."
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr "Хот хайх"
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr "Одоогийн бүдүүвчийг туршихын тулд энд бичнэ үү"
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr "{name} дискийг арилгах"
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr "{name}, арилгасан"
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr "{name} диск дээрх {size} сул зай"
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr "{path} диск дээр хуваалт алга."
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr "{path} диск дээрх бүх зүйл устана: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr "{path} диск дээрх зүйл хэвээр үлдэнэ: {names}."
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr "Ашиглах боломжтой диск алга. Дор хаяж 26 ГБ багтаамжтай, ашиглагдаагүй байгаа диск шаардлагатай. Өөр диск холбоод “Шинэчлэх” товчийг дарна уу."
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr "{system} суулгах газар"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr "Дискийг өөр компьютерт шилжүүлсэн ч нууц үггүйгээр хэн ч файлыг унших боломжгүй."
+
+#: apps/installer/src/window/draw.rs
+msgid "Security"
+msgstr "Аюулгүй байдал"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr "Дискийг шифрлэх"
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr "Компьютер эхлэх бүрд үүнийг оруулна. Хэрэв мартвал файлыг сэргээх боломжгүй."
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr "Нууц үгийг давтах"
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "Бүтэн нэр"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr "Таны үндсэн хавтасны нэр мөн болно"
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "Бүртгэлийн нэр"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr "Бусад төхөөрөмжид энэ компьютер ингэж харагдана"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr "Компьютерийн нэр"
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr "Компьютер эхлэхэд нууц үг асуухгүй"
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr "Автоматаар нэвтрэх"
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr "Диск дээр юу ч өөрчлөөгүй байна."
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr "Эхлүүлж байна"
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr "Суулгагчийг эхлүүлэх боломжгүй: {reason}"
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr "Суулгалт гэнэт зогслоо."
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr "Нууц үг таарахгүй байна"
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr "Гарын бүдүүвчийг өөрчилж чадсангүй."
+
+#: apps/installer/src/window.rs
+msgid "Disk Utility couldn’t be opened."
+msgstr "Дискийн хэрэгслийг нээж чадсангүй."
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr "Ажлын талбар энэ бүдүүвчээр дахин эхэлнэ. Эхлээд бусад апп дээрх ажлаа хадгална уу. Дараа нь суулгагч эндээс үргэлжилнэ."
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr "Энэ гарын бүдүүвчийг ашиглах уу?"
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr "Бүдүүвчийг ашиглах"
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr "“{name}” дискийг арилгаж, {system} суулгах уу?"
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr "Энэ диск дээрх бүх файл, систем устана. Үүнийг буцаах боломжгүй."
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr "Арилгаад суулгах"
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr "“{name}” диск дээр {system} суулгах уу?"
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr "Сул зайд шинэ хуваалт үүсгэнэ. Диск дээрх бусад зүйл хэвээр үлдэнэ."
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "Цагийн бүс"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "Шифрлэлт"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "Бүртгэл"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr "Системийг суулгахын тулд компьютерийг диск эсвэл USB драйваас эхлүүлнэ үү."

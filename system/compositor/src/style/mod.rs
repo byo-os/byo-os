@@ -1230,9 +1230,15 @@ pub fn reconcile_text(
                     .remove::<bevy::ui::widget::TextShadow>(),
             ),
         }
+        // Nothing, or only numbers, can't say where it begins, so that is as in the rest of the layout.
+        let has_letters = || {
+            let content = resolved.content.as_deref().unwrap_or_default();
+            content.chars().any(char::is_alphabetic)
+        };
         let justify = resolved
             .text_align
             .as_ref()
+            .filter(|a| !matches!(a, ByoTextAlign::Start) || has_letters())
             // Without this, a time or an untranslated word would be at the other side than the rest.
             .map_or(
                 if props.around.is_rtl() {

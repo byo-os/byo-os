@@ -79,3 +79,7 @@ As a library, `document` reads and writes files, `original` writes one back so t
 
 Write `glossary/<language>.toml`, with all of `glossary/terms.txt`, run `update`, translate `todo`, and add it to `LANGUAGES` in `libs/kit/src/localized/cldr.py`, which makes `cldr.rs`. The settings
 offer whatever has a `common.po`.
+
+**Languages are called by their name and script**, never by a country or a people, and have no flags: “Mongolian (Cyrillic)” and “Mongolian (Traditional)”, “Chinese (Simplified)”. Many are written in several
+countries, and who reads which script isn't ours to say. In their own language, they are what CLDR has (`language::own_name`), as are names of countries and regions, which are only where
+a region is meant, such as for the format of dates. We don't make up any of them.

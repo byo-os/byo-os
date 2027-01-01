@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Мэдрэгч самбар"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "Тоглоомын контроллер"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Текстийн талбар"
+
+#. Keys of a keyboard
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Товчлуур"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Удаан заагч"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Энгийн заагч"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Хурдан заагч"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Төхөөрөмж сонгох"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Төхөөрөмж алга"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Эндээс удирдах төхөөрөмж нэмнэ үү."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Дахин холбогдож байна…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Удаан холболт"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Текстийг гараар эсвэл яриагаар бичих"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Delete"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Зүүн"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Доош"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Дээш"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Баруун"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Өмнөх"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Тоглуулах эсвэл түр зогсоох"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Дараах"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Дууг хаах"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Дууг намсгах"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Дууг чангаруулах"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Төхөөрөмж сонгоно уу"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "“{device}” зөвшөөрөхийг хүлээж байна"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "“{device}” түгжээтэй байна"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Үргэлжлүүлэхийн тулд түгжээг нь тайлна уу."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "“{device}” үүнийг зөвшөөрдөггүй"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Энэ төхөөрөмж түүнийг удирдахыг тэндхийн тохиргоонд зөвшөөрнө үү."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "“{device}” дээр зогсоосон"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "Өөр төхөөрөмж “{device}” төхөөрөмжийг удирдаж байна"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” төхөөрөмжийг хүлээж байна"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "“{device}” төхөөрөмжид холбогдож чадсангүй"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "“{device}” төхөөрөмжид холбогдож байна…"

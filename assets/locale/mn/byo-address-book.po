@@ -1,0 +1,390 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "Нэргүй"
+
+#. The street with the number of the house
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "Гудамж, байшин"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "Хаягийн 2-р мөр"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "Шуудангийн код"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "Хот"
+
+#. The state or province in an address
+#: apps/contacts/src/card.rs
+msgctxt "address"
+msgid "Region"
+msgstr "Аймаг, муж"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "Улс"
+
+#: apps/contacts/src/card.rs
+msgctxt "contact"
+msgid "Phone"
+msgstr "Утас"
+
+#: apps/contacts/src/card.rs
+msgctxt "street"
+msgid "Address"
+msgstr "Хаяг"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#. What comes before a name, such as “Dr.”
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "Нэрийн өмнөх цол"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "Нэр"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "Дунд нэр"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "Овог"
+
+#. What comes after a name, such as Jr. or PhD
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "Нэрийн дагавар"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "Хоч"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "Компани"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "Хэлтэс"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "Албан тушаал"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "Шинэ харилцагч"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "Шинэ бүлэг"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "Бүгдийг экспортлох…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "Карт"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "Имэйл илгээх"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "Бүлэг"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "Сонгосныг нэгтгэх"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "Давхардсаныг харуулах"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "Бүлгийн нэрийг өөрчлөх"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "Бүлгийг устгах"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "Овгоор эрэмбэлэх"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "Нэрээр эрэмбэлэх"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "Бүтэн дэлгэц"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "Бүгдэд имэйл илгээх"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Харилцагчид"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "Бүх харилцагч"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "Хаягийн дэвтэр"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "Давхардсан"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "Үр дүн"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "Бүгдийг нэгтгэх"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} карт"
+msgstr[1] "{count} карт"
+
+#. Makes one contact out of several
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "Нэгтгэх"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "Харилцагч сонгоогүй байна"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "Харилцагч алга"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} харилцагч"
+msgstr[1] "{count} харилцагч"
+
+#. The phone number of a mobile phone
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "Гар утас"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "Гэр"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "Ажил"
+
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "Ажлын гар утас"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "Үндсэн"
+
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "Факс"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "Гэрийн факс"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "Ажлын факс"
+
+#. A small device for messages, and its number
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "Пейжер"
+
+#. A phone number in a car
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "Машин"
+
+#. The verb, on a button: call this phone number
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "Залгах"
+
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Mail"
+msgstr "Имэйл бичих"
+
+#. Shows the address on a map
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Map"
+msgstr "Газрын зураг"
+
+#. Writes a message to this person
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Message"
+msgstr "Мессеж бичих"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} настай"
+msgstr[1] "{count} настай"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "Төрсөн өдөр"
+
+#: apps/contacts/src/draw.rs
+msgctxt "remarks"
+msgid "Notes"
+msgstr "Тэмдэглэл"
+
+#: apps/contacts/src/draw.rs
+msgctxt "button"
+msgid "Email"
+msgstr "Имэйл бичих"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "Шинэ харилцагч"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "Харилцагчийг засах"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "Бусад талбар"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} эсвэл {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "Зураг сонгох…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "Зургийг хасах"
+
+#. What an address or number of a contact is called, such as “Home” or “Work”
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "Шошго"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "Харилцагчийн үйлчилгээ ажиллахгүй байна эсвэл “Харилцагчид” апп түүнийг ашиглах зөвшөөрөлгүй байна."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "Энэ өөрчлөлтийг хийх зөвшөөрөл алга."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "Хаягийн дэвтэр"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "Цэгцлэх"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "Холбоос нээх апп алга эсвэл “Харилцагчид” апп бусад аппыг нээх зөвшөөрөлгүй байна."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Энэ зүйлийг нээж чадсангүй"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "Харилцагчийг хадгалж чадсангүй"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "Бүлгийн нэрийг өөрчилж чадсангүй"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "Шинэ бүлэг {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Файл, холбоос нээдэг үйлчилгээ ажиллахгүй байна."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "Зураг"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "Эхний хаягийн дэвтэр"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "Эрэмбэлэх"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "Өгөгдмөл хаягийн дэвтэр"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "Хаягийн дэвтэр сонгоогүй үед шинэ харилцагчид хэрэглэнэ"

@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: mn\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Энэ зургийн тухай"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Дараагийн зураг"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Энэ зургийг үлдээх"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Дахин харуулахгүй"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "“Файл” аппын шинэ цонх"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Шахах"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Замыг хуулах"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Зүйлийг энд зөөх"
+
+#. Shows files of the same kind as one pile
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Багцлах"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Дүрсийг томруулах"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Дүрсийг жижигрүүлэх"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Дүрсийн өгөгдмөл хэмжээ"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Нуугдсан файлыг харуулах"
+
+#. Files are sorted by hand
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Гараар"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Өөрчилсөн огноо"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Сүүлд нээсэн огноо"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Нэмсэн огноо"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Үүсгэсэн огноо"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Шошго"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Апп"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Дэвсгэр зургийг солих…"
+
+#. The folder with all files of a person
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Үндсэн хавтас"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Веб хуудсыг харуулах"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Лицензийг харуулах"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps ажиллахгүй байгаа тул файл нээх боломжгүй"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Онлайн зургийг ашиглах боломжгүй байна"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "Зургийг таны зургийн хавтаст хадгаллаа"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Энэ файлыг нээх апп суулгаагүй байна"

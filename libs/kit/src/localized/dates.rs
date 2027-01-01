@@ -49,6 +49,8 @@ pub fn language(code: &str) -> &'static Language {
 impl Language {
     /// A date in the usual form of `strftime`, as far as it is known, with what is between the parts as it is
     pub fn write(&self, usual: &str, time: &BrokenDownTime) -> String {
+        // The menu bar has no comma there in English, but each language has an order and signs of its own.
+        let usual = &*usual.replace("%a %-d %b", "%a, %-d %b");
         // A date and a time together aren't the same everywhere.
         if let Some(start) = ["%H", "%-I"].iter().filter_map(|t| usual.find(t)).min() {
             let (date, clock) = usual.split_at(start);
@@ -179,6 +181,12 @@ mod tests {
         assert_eq!(of("pl", "%B %Y"), "grudzień 2026");
         assert_eq!(of("he", "%A, %-d %B"), "יום ראשון, 27 בדצמבר");
         assert_eq!(of("fr", "%a, %-d %b"), "dim. 27 déc.");
+        // As in the menu bar
+        let usual = "%a %-d %b  %H:%M";
+        assert_eq!(of("ja", usual), "12月27日(日)  14:05");
+        assert_eq!(of("zh-Hans", usual), "12月27日周日  14:05");
+        assert_eq!(of("ko", usual), "12월 27일 (일)  14:05");
+        assert_eq!(of("de", usual), "So., 27. Dez.  14:05");
         assert_eq!(of("nl-BE", "%A"), "zondag");
         assert_eq!(of("xx", "%-d %b"), "Dec 27");
     }
