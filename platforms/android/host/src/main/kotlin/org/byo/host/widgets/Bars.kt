@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
@@ -30,12 +30,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -70,32 +72,26 @@ internal fun ToolbarWidget(widget: Widget, item: Item) {
     if (!isBack && title.isEmpty()) return
     val density = LocalDensity.current.density
     var width by remember { mutableFloatStateOf(0f) }
-    val row = item.children.firstOrNull()
-    // How far the row was from both ends before there was something at its start
-    val ends = remember(row) {
-        val end = row?.let { item.rect.c - it.rect.a - it.rect.c } ?: GAP
-        (row?.rect?.a ?: GAP) to max(end, 0f)
-    }
-    val (_, _, all, height) = item.rect
-    LaunchedEffect(row, width, all, height) {
-        if (row == null || width <= 0f || all <= 0f) return@LaunchedEffect
-        item.ownButton = if (isBack) Four(ends.first, 0f, BUTTON, height) else null
-        val start = ends.first + width + GAP
-        val place = Four(start, row.rect.b, max(0f, all - start - ends.second), row.rect.d)
-        item.session?.send(Input.place(row.id, place))
-    }
+    val row = item.children.firstOrNull() ?: return
+    val (x, y, inside, height) = row.rect
+    val room = if (width > 0f) width + GAP else 0f
+    // Our layout has left space before the row, so this also follows if something covers the top of the window.
+    val start = x - room
+    LaunchedEffect(row, room) { item.session?.send(Input.room(row.id, room)) }
+    SideEffect { item.ownButton = if (isBack) Four(start, y, BUTTON, height) else null }
     DisposableEffect(row) {
         onDispose {
             item.ownButton = null
-            if (row != null) item.session?.send(Input.unplace(row.id))
+            item.session?.send(Input.room(row.id, 0f))
         }
     }
     // The title takes what nothing else needs.
-    val taken = row?.children?.filter { it.look != Look.Nothing || it.children.isNotEmpty() }
-        ?.sumOf { it.rect.c.toDouble() }?.toFloat() ?: 0f
-    val left = all - ends.first - ends.second - GAP - (if (isBack) BUTTON + GAP else 0f)
+    val taken = row.children.filter { it.look != Look.Nothing || it.children.isNotEmpty() }
+        .sumOf { it.rect.c.toDouble() }.toFloat()
+    val left = room + inside - GAP - (if (isBack) BUTTON + GAP else 0f)
     Row(
-        Modifier.fillMaxSize().padding(start = ends.first.dp),
+        // It isn't there until the space for it is.
+        Modifier.offset(start.dp, y.dp).height(height.dp).alpha(if (start < 0f) 0f else 1f),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(

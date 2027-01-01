@@ -173,6 +173,21 @@ pub fn place(mut nodes: Query<(&Placed, &mut Node), Or<(Changed<Placed>, Changed
     }
 }
 
+/// How much space there is before something, for what the platform has there, in logical pixels. See
+/// [`Input::Room`](crate::engine::Input).
+#[derive(Component, Clone, Copy, Debug, PartialEq)]
+#[component(storage = "SparseSet")]
+pub struct Room(pub f32);
+
+/// PostUpdate system: leave that space.
+pub fn make_room(mut nodes: Query<(&Room, &mut Node), Or<(Changed<Room>, Changed<Node>)>>) {
+    for (room, mut node) in &mut nodes {
+        if node.margin.left != Val::Px(room.0) {
+            node.margin.left = Val::Px(room.0);
+        }
+    }
+}
+
 /// What was said about a widget the last time
 #[derive(Component, Clone, Copy, PartialEq)]
 #[component(storage = "SparseSet")]

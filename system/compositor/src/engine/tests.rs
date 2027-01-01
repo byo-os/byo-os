@@ -403,6 +403,30 @@ fn what_the_platform_has_put_somewhere() {
 }
 
 #[test]
+fn the_platform_has_something_before_others() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:bar class=\"w-full h-10 flex-row items-center px-4 pt-2\" { \
+            +view a:row class=\"flex-1 h-6 flex-row\" }",
+    );
+    let node = host.find("a:row").id;
+    let [x, y, width, height] = host.find("a:row").rect;
+    host.engine.input(Input::Room { node, start: 90.0 });
+    host.settle();
+    let with = [x + 90.0, y, width - 90.0, height];
+    assert_eq!(host.find("a:row").rect, with);
+    // All else is still up to our layout.
+    host.send("@view a:bar class=\"w-full h-12 flex-row items-center px-4 pt-4\"");
+    assert_eq!(
+        host.find("a:row").rect,
+        [x + 90.0, 20.0, width - 90.0, height]
+    );
+    host.engine.input(Input::Room { node, start: 0.0 });
+    host.settle();
+    assert_eq!(host.find("a:row").rect, [x, 20.0, width, height]);
+}
+
+#[test]
 fn windows_change() {
     let mut host = Host::new();
     host.window("");
