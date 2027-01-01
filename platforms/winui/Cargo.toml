@@ -5,10 +5,8 @@ edition.workspace = true
 license.workspace = true
 build = "../win32/build.rs"
 
-[dependencies]
-byo-host-win32 = { path = "../win32" }
-
 [target.'cfg(windows)'.dependencies]
+byo-host-win32 = { path = "../win32" }
 byo-compositor = { path = "../../system/compositor" }
 byo-winui-bindings = { path = "bindings" }
 windows-core = "0.101"

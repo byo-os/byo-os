@@ -267,9 +267,11 @@ jobs:
           is_good=true
           cd target/native/winui/gallery
           for one in byo-orchestrator byo-attach byo-host-winui byo-text; do
-            /c/mingw64/bin/gdb -q -batch -ex "set width 200" -ex run -ex bt -ex "info registers" -ex "x/12i \$pc-24" -ex "info files" bin/$one.exe 2>&1 < /dev/null | tail -n 90 || true
+            timeout -k 5 40 /c/mingw64/bin/gdb -q -batch -ex "set width 200" -ex run -ex bt -ex "info registers" -ex "x/12i \$pc-24" -ex "info files" bin/$one.exe 2>&1 < /dev/null > $GITHUB_WORKSPACE/shots/$one-gdb.log || true
+            taskkill //F //IM $one.exe || true
           done
           cd -
+          exit 1
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             # With two slashes, the shell doesn't make a path of it.
