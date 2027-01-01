@@ -39,10 +39,20 @@ import UIKit
   private func front(at point: CGPoint) -> Widget? { item.front(at: point)?.look.widget }
 
   override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
-    let found: UIView? = super.hitTest(point, with: event)
-    guard found != nil else { return nil }
-    return front(at: point) == nil ? self : found
+    guard let found = super.hitTest(point, with: event) else { return nil }
+    if item.front(at: point)?.hasControl(at: point) == true { return found }
+    // What the system has made gets its fingers itself, except for those on what we draw in it.
+    var next: UIView? = found
+    while let view = next, view !== self {
+      if view is TouchView { return view }
+      if view is UIBarPositioning || view is UITabBar || view is UICollectionView { return found }
+      next = view.superview
+    }
+    return self
   }
+
+  /// How much of it is covered at the bottom
+  var coveredBottom: CGFloat = 0
 
   // Fingers, and the mouse
 
@@ -88,7 +98,7 @@ import UIKit
   /// What a widget is in can be scrolled with a finger that began on it, unless the widget itself is dragged.
   override func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
     guard recognizer === pan else { return super.gestureRecognizerShouldBegin(recognizer) }
-    guard let widget = front(at: start(pan)) else { return false }
+    guard let widget = front(at: start(pan)), widget.isControl else { return false }
     return widget.name != "slider"
   }
 

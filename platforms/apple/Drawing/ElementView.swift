@@ -35,6 +35,20 @@ struct RootView: View {
   }
 }
 
+/// An element in something of the platform. Where that is in the window doesn't matter here.
+struct IslandView: View {
+  let item: Item?
+
+  var body: some View {
+    ZStack(alignment: .topLeading) {
+      if let item = item { ElementView(item: item) }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    .ignoresSafeArea()
+    .environment(\.layoutDirection, .leftToRight)
+  }
+}
+
 struct ElementView: View {
   let item: Item
 
@@ -80,11 +94,15 @@ struct LookView: View {
     case .nothing:
       EmptyView()
     case .box(let look):
-      BoxView(look: look, radii: item.form.radii)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+      if !item.isBackOfSidebar {
+        BoxView(look: look, radii: item.form.radii)
+          .allowsHitTesting(false)
+          .accessibilityHidden(true)
+      }
     case .text(let text):
       TextView(text: text, isHidden: isInert).allowsHitTesting(false)
+    case .widget(let widget) where widget.isContainer:
+      ContainerView(item: item, widget: widget).allowsHitTesting(!isInert)
     case .widget(let widget):
       WidgetView(item: item, widget: widget)
         .allowsHitTesting(!isInert)
@@ -99,15 +117,16 @@ struct ChildrenView: View {
   var body: some View {
     if item.form.clipsX || item.form.clipsY {
       children.clipShape(Clip(form: item.form, border: border))
-    } else if !item.children.isEmpty {
+    } else if !item.loose.isEmpty {
       children
     }
   }
 
   private var children: some View {
     Exactly {
-      ForEach(item.children) { (child: Item) in ElementView(item: child) }
+      ForEach(item.loose) { (child: Item) in ElementView(item: child) }
     }
+    .modifier(GlassTogether(isOn: item.look.widget?.name == "toolbar"))
   }
 
   private var border: Four {

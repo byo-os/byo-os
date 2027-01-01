@@ -121,6 +121,7 @@ import UIKit
   func finish(_ frame: Frame) {
     if let isDark = frame.isDark { window?.overrideUserInterfaceStyle = isDark ? .dark : .light }
     if !frame.windows.isEmpty || !frame.closed.isEmpty { arrange() }
+    for pane in panes.values where pane.isViewLoaded { pane.settle() }
     if let new = frame.typing {
       let isMove: Bool = new.isOn && new.isSameField(typing)
       typing = new

@@ -156,6 +156,8 @@ struct Axis: Decodable {
 
 struct Element: Decodable, Equatable {
   let id: NodeID
+  /// What it is in a widget that it is in, such as `sidebar`
+  let slot: String?
   let children: [NodeID]
   let rect: CGRect
   let form: Form
@@ -164,12 +166,13 @@ struct Element: Decodable, Equatable {
   let look: Look
 
   enum CodingKeys: String, CodingKey {
-    case id, children, rect, aria, look
+    case id, slot, children, rect, aria, look
   }
 
   init(from decoder: Decoder) throws {
     let all = try decoder.container(keyedBy: CodingKeys.self)
     id = try all.decode(NodeID.self, forKey: .id)
+    slot = try all.decodeIfPresent(String.self, forKey: .slot)
     children = try all.decode([NodeID].self, forKey: .children)
     rect = try all.decode(Four.self, forKey: .rect).rect
     aria = try all.decode([String: String].self, forKey: .aria)

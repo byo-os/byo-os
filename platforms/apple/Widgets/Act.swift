@@ -13,7 +13,17 @@ import SwiftUI
   /// None while it is only measured
   let item: Item?
 
-  func press() { send("press", []) }
+  /// `place` is where it is in its window, if the engine may not know that yet.
+  func press(at place: CGRect? = nil) { send("press", [], at: place) }
+
+  /// To the page before this one. `page` is that one, which one sees at once.
+  func goBack(to page: String? = nil) {
+    if let page = page { item?.chosen = page }
+    send("back", [])
+  }
+
+  /// One of the rows of a list
+  func select(_ index: String) { send("select", [["index", index]]) }
 
   /// Show it at once. The next props say whether that is so.
   func change(_ key: String, _ value: String) {
@@ -31,9 +41,9 @@ import SwiftUI
     send("input", [["value", value]])
   }
 
-  private func send(_ event: String, _ props: [[String]]) {
+  private func send(_ event: String, _ props: [[String]], at own: CGRect? = nil) {
     guard let item = item else { return }
-    let place: CGRect = item.place
+    let place: CGRect = own ?? item.place
     let numbers: [String] = [place.minX, place.minY, place.width, place.height].map {
       String(Double($0))
     }

@@ -7,7 +7,11 @@ struct Spoken: ViewModifier {
 
   func body(content: Content) -> some View {
     let aria = Aria(all: item.aria)
-    if item.aria.isEmpty || item.look.widget != nil {
+    if let group = item.look.widget, group.name == "button-group" {
+      content
+        .accessibilityElement(children: .contain)
+        .modifier(Named(label: group.spoken, value: ""))
+    } else if item.aria.isEmpty || item.look.widget != nil {
       content
     } else if aria.isHidden {
       content.accessibilityHidden(true)

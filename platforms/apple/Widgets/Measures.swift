@@ -25,10 +25,12 @@ import SwiftUI
   /// These change often, and never the size.
   private static let others: [String] = [
     "checked", "pressed", "focused", "disabled", "tooltip", "aria-label", "min", "max", "step",
-    "mark", "from", "ticks", "default",
+    "mark", "from", "ticks", "default", "selected",
   ]
 
   func measure(_ widget: Widget) -> Measured {
+    // What is in them says how large they are, or the platform does.
+    if widget.isContainer { return Measured(size: .zero) }
     var props: [String: String] = widget.props
     for name in Measures.others { props[name] = nil }
     let isBar: Bool = widget.name == "slider" || widget.name == "progress-bar"

@@ -1,0 +1,225 @@
+// A `navigation-view`: two panes of AppKit, or only one page if there is no space for more
+
+import AppKit
+import SwiftUI
+
+struct SplitWidget: View {
+  let item: Item
+  let widget: Widget
+  @Environment(\.accessibilityReduceMotion) private var isStill
+
+  var body: some View {
+    let shown: String = item.shownPage
+    if shown == "both" {
+      SplitPanes(
+        item: item, widget: widget, chosen: item.chosen, side: item.page("sidebar"),
+        content: item.page("content")
+      )
+      // AppKit can't change what kind of pane one is.
+      .id(widget.text("side"))
+    } else {
+      ZStack {
+        if let page = item.page(shown) {
+          IslandView(item: page)
+            .id(page.id)
+            .transition(isStill ? .opacity : .move(edge: edge(shown)))
+        }
+      }
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .clipped()
+      .animation(.snappy, value: shown)
+    }
+  }
+
+  /// The engine has the first page at the left in all languages.
+  private func edge(_ shown: String) -> Edge { shown == item.firstPage ? .leading : .trailing }
+}
+
+private struct SplitPanes: NSViewControllerRepresentable {
+  let item: Item
+  let widget: Widget
+  let chosen: String?
+  let side: Item?
+  let content: Item?
+
+  func makeNSViewController(context: Context) -> SplitController {
+    SplitController(item: item, isRight: widget.text("side") == "right")
+  }
+
+  func updateNSViewController(_ controller: SplitController, context: Context) {
+    controller.show(widget, chosen: chosen, side: side, content: content)
+  }
+
+  func sizeThatFits(
+    _ proposal: ProposedViewSize, nsViewController: SplitController, context: Context
+  ) -> CGSize? {
+    proposal.replacingUnspecifiedDimensions()
+  }
+}
+
+/// Says when someone begins to drag the line, and when they have let go.
+@MainActor final class SplitView: NSSplitView {
+  var onDrag: (Bool) -> Void = { _ in }
+
+  override func mouseDown(with event: NSEvent) {
+    onDrag(true)
+    // This usually returns once the button is up.
+    super.mouseDown(with: event)
+    if NSEvent.pressedMouseButtons & 1 == 0 { onDrag(false) }
+  }
+
+  override func mouseUp(with event: NSEvent) {
+    super.mouseUp(with: event)
+    onDrag(false)
+  }
+}
+
+@MainActor final class PageController: NSViewController {
+  private let host = NSHostingView(rootView: IslandView(item: nil))
+  var onLayout: () -> Void = {}
+  /// A closed sidebar is gone at once, but one sees it until it is out of sight.
+  var page: Item? {
+    didSet {
+      if page !== oldValue { host.rootView = IslandView(item: page) }
+    }
+  }
+
+  /// The view around it takes the pointers that SwiftUI has nothing for. Otherwise, AppKit would think that they are for the
+  /// line between the panes.
+  override func loadView() {
+    host.sizingOptions = []
+    host.safeAreaRegions = []
+    let around = NSView()
+    host.frame = around.bounds
+    host.autoresizingMask = [.width, .height]
+    around.addSubview(host)
+    view = around
+  }
+
+  override func viewDidLayout() {
+    super.viewDidLayout()
+    onLayout()
+  }
+}
+
+@MainActor final class SplitController: NSSplitViewController, Keeper {
+  private let item: Item
+  private let isRight: Bool
+  private let side = PageController()
+  private let content = PageController()
+  private let sideItem: NSSplitViewItem
+  private var watch: NSKeyValueObservation?
+  private var widget = Widget(name: "navigation-view", props: [:])
+  private var isClosed = false
+  /// How wide the sidebar should be, and whether it isn't yet
+  private var width: CGFloat = 0
+  private var isNewWidth = false
+  private var isDragged = false
+
+  init(item: Item, isRight: Bool) {
+    self.item = item
+    self.isRight = isRight
+    sideItem =
+      isRight
+      ? NSSplitViewItem(inspectorWithViewController: side)
+      : NSSplitViewItem(sidebarWithViewController: side)
+    super.init(nibName: nil, bundle: nil)
+    let split = SplitView()
+    split.isVertical = true
+    split.dividerStyle = .thin
+    split.onDrag = { [weak self] (isDragged: Bool) in self?.drag(isDragged) }
+    splitView = split
+    // Our code decides when there is only space for one.
+    sideItem.canCollapseFromWindowResize = false
+    let other = NSSplitViewItem(viewController: content)
+    for pane in isRight ? [other, sideItem] : [sideItem, other] { addSplitViewItem(pane) }
+    side.onLayout = { [weak self] in self?.tell() }
+    content.onLayout = { [weak self] in self?.tell() }
+    watch = sideItem.observe(\.isCollapsed, options: [.new]) { [weak self] (_, _) in
+      MainActor.assumeIsolated { self?.collapseChanged() }
+    }
+    item.keeper = self
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) { fatalError("it isn't in a file") }
+
+  func show(_ widget: Widget, chosen: String?, side: Item?, content: Item?) {
+    self.widget = widget
+    if let side = side { self.side.page = side }
+    if let content = content { self.content.page = content }
+    isClosed = chosen == "true" || (widget.has("collapsed") && chosen != "false")
+    sideItem.canCollapse = widget.has("collapsible") || isClosed
+    if sideItem.isCollapsed != isClosed {
+      if view.window == nil {
+        sideItem.isCollapsed = isClosed
+      } else {
+        sideItem.animator().isCollapsed = isClosed
+      }
+    }
+    guard !isDragged else { return }
+    let wanted: Double = chosen.flatMap { Double($0) } ?? widget.number("sidebar-width") ?? 240
+    let new = CGFloat(wanted)
+    if new != width {
+      width = new
+      isNewWidth = true
+    }
+    let canResize: Bool = widget.has("resizable")
+    let least: Double = canResize ? widget.number("min-sidebar-width") ?? wanted : wanted
+    let most: Double = canResize ? widget.number("max-sidebar-width") ?? wanted : wanted
+    sideItem.maximumThickness = NSSplitViewItem.unspecifiedDimension
+    sideItem.minimumThickness = CGFloat(min(least, wanted))
+    sideItem.maximumThickness = CGFloat(max(most, wanted))
+    applyWidth()
+  }
+
+  /// That is only possible once it has a size itself.
+  private func applyWidth() {
+    let all: CGFloat = splitView.bounds.width
+    guard isNewWidth, !isClosed, !sideItem.isCollapsed, all > width else { return }
+    isNewWidth = false
+    let place: CGFloat = isRight ? all - width - splitView.dividerThickness : width
+    splitView.setPosition(place, ofDividerAt: 0)
+  }
+
+  override func viewDidLayout() {
+    super.viewDidLayout()
+    applyWidth()
+    tell()
+  }
+
+  private func drag(_ isDragged: Bool) {
+    guard self.isDragged != isDragged else { return }
+    self.isDragged = isDragged
+    let now: CGFloat = side.view.frame.width.rounded()
+    guard !isDragged, !sideItem.isCollapsed, now > 0, abs(now - width) >= 1 else { return }
+    width = now
+    Act(item: item).change("sidebar-width", String(Double(now)))
+  }
+
+  /// Someone has closed it with its edge, or opened it. If that was us, it is what we want already.
+  private func collapseChanged() {
+    let isNow: Bool = sideItem.isCollapsed
+    guard isNow != isClosed else { return }
+    isClosed = isNow
+    Act(item: item).change("collapsed", isNow ? "true" : "false")
+  }
+
+  /// Where the line between both is in the window, if there is one
+  var edge: CGFloat? {
+    guard !isClosed, !sideItem.isCollapsed, item.shownPage == "both" else { return nil }
+    let first: NSView = isRight ? content.view : side.view
+    guard let place = first.stageAround?.place(of: first), place.width > 0 else { return nil }
+    return place.maxX
+  }
+
+  func tell() {
+    for pane in [side, content] {
+      guard let page = pane.page, pane.isViewLoaded, let place = pane.view.stageAround?.place(of: pane.view),
+        place.width > 0, item.shownPage == "both"
+      else { continue }
+      if pane === side && sideItem.isCollapsed { continue }
+      page.put(place)
+    }
+  }
+}

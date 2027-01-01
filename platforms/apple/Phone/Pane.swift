@@ -99,10 +99,29 @@ import UIKit
     tellCover()
   }
 
-  /// The status bar, the bar at the bottom and the keyboard
+  /// After each frame
+  func settle() {
+    let containers: [Item] = session.map { Array($0.containers.values) } ?? []
+    for item in containers where item.root.id == id {
+      item.findBar(in: view.bounds.size)
+      (item.keeper as? EdgeBarView)?.update()
+    }
+    tellCover()
+  }
+
+  /// How high the tabs at the bottom are, as pages go on below them
+  private var tabs: CGFloat {
+    let all: [Item] = session?.containers.values.filter { $0.look.widget?.name == "tab-bar" } ?? []
+    let heights: [CGFloat] = all.filter { $0.root.id == id && !$0.isOnAwayPage && $0.place.height > 0 }
+      .map { view.bounds.height - $0.place.minY }
+    return heights.max() ?? 0
+  }
+
+  /// The status bar, the bars at the bottom and the keyboard
   private func tellCover() {
     let safe: UIEdgeInsets = view.safeAreaInsets
-    let bottom: CGFloat = max(safe.bottom, keyboard)
+    let bottom: CGFloat = max(safe.bottom, keyboard, tabs)
+    stage.coveredBottom = bottom
     let area: [Double] = [
       Double(safe.top), Double(safe.right), Double(bottom), Double(safe.left),
     ]

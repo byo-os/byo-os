@@ -1,7 +1,7 @@
 # The host for macOS and iOS
 
 Draws what [the engine](../../system/compositor/ENGINE.md) says with SwiftUI: one view for each element, exactly where the engine has put it. Boxes and letters are drawn, and
-[widgets](../WIDGETS.md) are the controls of the system. AppKit and UIKit are only below that, for windows, input and the pop-up button of a Mac.
+[widgets](../WIDGETS.md) are the controls of the system. AppKit and UIKit are only below that, for windows, input, the pop-up button of a Mac, and what other elements are in.
 
 | | |
 |---|---|
@@ -9,9 +9,9 @@ Draws what [the engine](../../system/compositor/ENGINE.md) says with SwiftUI: on
 | `Engine` | The engine through [its interface in C](../engine-c/byo_engine.h), and an `Item` for each element, which is changed in place |
 | `Drawing` | Boxes, text, and the view of an element |
 | `Widgets` | Controls, what they say, and how large they want to be |
-| `Mac`, `Phone` | Windows, input and keys |
+| `Mac`, `Phone` | Windows, input and keys, and what AppKit and UIKit have for toolbars, sidebars and tabs |
 
-It needs macOS 14 or iOS 17, and Xcode 16. With Xcode 26, sliders have ticks, marks and `from` on the systems of the same year. On older ones, they are left out.
+It needs macOS 14 or iOS 17, and Xcode 16. With Xcode 26, sliders have ticks, marks and `from` on the systems of the same year, and bubbles are of glass. On older ones, the former are left out, and the latter are of a material.
 
 ## Building
 
@@ -71,9 +71,29 @@ All in the first table of WIDGETS.md are announced. Where iOS has nothing of tha
 | `select` | a pop-up button | a button with a menu |
 | `progress-bar` without `value` | a bar that moves | a spinner |
 
+## Toolbars, sidebars and tabs
+
+These have elements of ours in them, each in an `Island`, and say with `place` where AppKit or UIKit has put them (`Engine/Places.swift`). They say so after each frame, when they are laid out, and on a Mac after each
+event, but only if something is different. So pointers still go to what the engine has there, and menus open in the right place.
+
+| | macOS | iOS |
+|---|---|---|
+| `toolbar` at the top | the `NSToolbar` of a window with `decorations=overlay`. Each pane can have one, and a line that follows the edge of the sidebar is between them | a `UINavigationBar` with its button to go back |
+| `toolbar` at the bottom | as below | a `UIToolbar` |
+| other toolbars | our layout, with buttons of glass | the same |
+| `navigation-view` with both | an `NSSplitViewController` with a sidebar, or an inspector with `side=right` | a `UISplitViewController` |
+| `navigation-view` with one page | pages that slide | a `UINavigationController`, whose pages can be swiped back |
+| `source-list` | an `NSTableView` | a `UICollectionView` |
+| `tab-bar` | | a `UITabBar` |
+
+Our layout knows which view in a toolbar takes the space that is left, but doesn't say so. `Item.learnStretch` finds out: it has the engine lay the view out in the row, and then as wide as it wants to be.
+
+The lists only draw, scroll and talk to screen readers. The engine gets pointers and fingers there, too, so selecting, dragging and menus are the same as in our own. A background that fills all of a sidebar is left out, as the
+system has a material for that.
+
 ## Pictures for tests
 
-`BYO_HOST_SHOT=<path.png>` writes what is in the first window once nothing has changed for 700 ms, and `BYO_HOST_SHOT_EXIT=1` ends after that. It is drawn again for this, without the title bar.
+`BYO_HOST_SHOT=<path.png>` writes what is in the first window once nothing has changed for 700 ms, and `BYO_HOST_SHOT_EXIT=1` ends after that. It is drawn again for this, without the title bar, unless there is a toolbar in it.
 
 ## When the system changes
 

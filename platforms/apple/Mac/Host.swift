@@ -195,6 +195,7 @@ import AppKit
       NSApp.appearance = NSAppearance(named: isDark ? .darkAqua : .aqua)
     }
     for id in order where panes[id]?.hasContent == true { show(id) }
+    for pane in panes.values { pane.settle() }
     if let name = frame.cursor {
       Pointer.shared.set(name)
       for pane in panes.values { pane.stage.updateCursor() }

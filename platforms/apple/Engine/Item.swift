@@ -10,12 +10,21 @@ import Observation
   private(set) var aria: [String: String] = [:]
   private(set) var look: Look = .nothing
   private(set) var children: [Item] = []
+  /// What it is in a widget that it is in, such as `sidebar`
+  private(set) var slot: String?
+  /// Where a toolbar is, which can be in something of the platform
+  var bar: BarPlace = .here
   /// What someone has chosen in a widget, until its props say what is so
   var chosen: String?
   /// Someone drags it, so its value waits.
   @ObservationIgnored var isHeld = false
   /// What its widget does with a key that nobody else wants. Says whether it had a use for it.
   @ObservationIgnored var onKey: ((String) -> Bool)?
+  /// What the platform has made for what is in it
+  @ObservationIgnored weak var keeper: Keeper?
+  /// Where a button of ours is that the engine doesn't know of, such as to go back
+  @ObservationIgnored var ownButton: CGRect?
+  @ObservationIgnored var stretch: Stretch = .unknown
   @ObservationIgnored weak var parent: Item?
   @ObservationIgnored weak var session: Session?
   @ObservationIgnored private var element: Element?
@@ -31,6 +40,7 @@ import Observation
     if rect != new.rect { rect = new.rect }
     if form != new.form { form = new.form }
     if aria != new.aria { aria = new.aria }
+    if slot != new.slot { slot = new.slot }
     if old?.children != new.children {
       var next: [Item] = []
       for id in new.children {

@@ -18,6 +18,12 @@ import Foundation
   private let measures = Measures()
   private let clock = Clock()
   private var items: [NodeID: Item] = [:]
+  /// Those with something in them that the platform can have in something of its own
+  private(set) var containers: [NodeID: Item] = [:]
+  /// What the platform has put somewhere. What is hidden is still there when it comes back.
+  private var places: [NodeID: Placed] = [:]
+  /// How many frames there were. What depends on what the engine says to something has to wait for the next one.
+  private(set) var frames = 0
   private var isUpdating = false
   private var isAsked = false
   private var timer: Timer?
@@ -87,6 +93,22 @@ import Foundation
 
   func find(_ id: NodeID) -> Item? { items[id] }
 
+  /// Say where something is, or that our layout decides about it, unless that is known.
+  func place(_ id: NodeID, _ placed: Placed?) {
+    let old: Placed? = places[id]
+    if let old = old, let new = placed, old.isSame(new) { return }
+    if old == nil && placed == nil { return }
+    places[id] = placed
+    send(Input.place(id, placed))
+  }
+
+  func isPlaced(_ id: NodeID) -> Bool { places[id] != nil }
+
+  /// Something may be somewhere else now.
+  func tellPlaces() {
+    for item in containers.values { item.keeper?.tell() }
+  }
+
   /// The widget that has the focus of the engine
   var focused: Item? { items.values.first { $0.look.widget?.hasFocus == true } }
 
@@ -104,19 +126,30 @@ import Foundation
   }
 
   private func apply(_ frame: Frame) {
+    frames += 1
     for new in frame.fonts {
       if let data = engine.fontData(new.id) { Assets.shared.add(new.id, data, new.thing) }
     }
     for new in frame.images { Assets.shared.pictures[new.id] = engine.takePicture(new.id) }
     for state in frame.windows { windows?.apply(state, item(state.id)) }
-    for element in frame.changed { item(element.id).take(element) }
-    for id in frame.removed { items[id] = nil }
+    for element in frame.changed {
+      let changed: Item = item(element.id)
+      changed.take(element)
+      let isContainer: Bool = element.look.widget?.isContainer ?? false
+      containers[element.id] = isContainer ? changed : nil
+    }
+    for id in frame.removed {
+      items[id] = nil
+      containers[id] = nil
+    }
     for id in frame.closed {
       windows?.close(id)
       items[id] = nil
     }
     for asked in frame.asked { windows?.ask(asked.window, asked.what) }
     for id in frame.unused { Assets.shared.pictures[id] = nil }
+    for item in containers.values { item.settlePages() }
     windows?.finish(frame)
+    tellPlaces()
   }
 }

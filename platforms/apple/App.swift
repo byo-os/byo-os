@@ -3,10 +3,17 @@
 import Foundation
 
 /// Which widgets are done, see platforms/WIDGETS.md
-let widgetTypes: [String] = [
-  "window", "button", "checkbox", "switch", "radio-group", "segmented", "select", "slider",
-  "stepper", "progress-bar",
-]
+let widgetTypes: [String] = {
+  var types: [String] = [
+    "window", "button", "checkbox", "switch", "radio-group", "segmented", "select", "slider",
+    "stepper", "progress-bar", "toolbar", "toolbar-title", "button-group", "bubble",
+    "navigation-view", "source-list", "source-item",
+  ]
+  #if os(iOS)
+    types.append("tab-bar")
+  #endif
+  return types
+}()
 
 @_cdecl("byo_host_run")
 public func byoHostRun(_ input: Int, _ output: Int) -> Int32 {

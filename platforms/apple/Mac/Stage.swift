@@ -47,17 +47,38 @@ import SwiftUI
   override func hitTest(_ point: NSPoint) -> NSView? {
     let place: NSPoint = convert(point, from: superview)
     guard bounds.contains(place) else { return nil }
+    return receiver(at: place, super.hitTest(point) ?? self)
+  }
+
+  /// Whether the view that AppKit has found at a place gets what happens there, or we do. What is in a toolbar of the window
+  /// also asks this.
+  func receiver(at place: CGPoint, _ found: NSView) -> NSView {
+    let front: Item? = item.front(at: place)
     if let type = NSApp.currentEvent?.type {
+      // Lists of AppKit scroll by themselves.
+      if type == .scrollWheel, front?.isIn("source-list") == true { return found }
       let others: [NSEvent.EventType] = [
         .rightMouseDown, .rightMouseUp, .otherMouseDown, .otherMouseUp, .scrollWheel, .magnify,
       ]
       if others.contains(type) { return self }
     }
-    guard let widget = item.front(at: place)?.look.widget, !Stage.opensMenu(widget) else {
-      return self
-    }
-    return super.hitTest(point) ?? self
+    // The line between two panes, and the bar at the side of a list
+    if found is NSSplitView || found is NSScroller { return found }
+    guard let front = front, front.hasControl(at: place), let widget = front.look.widget,
+      !Stage.opensMenu(widget)
+    else { return self }
+    return found
   }
+
+  /// Where a view is here, also if the system has put it into another window, as with toolbars of those that fill the screen
+  func place(_ rect: NSRect, of view: NSView) -> CGRect? {
+    guard let own = window, let other = view.window else { return nil }
+    let there: NSRect = view.convert(rect, to: nil)
+    if other === own { return convert(there, from: nil) }
+    return convert(own.convertFromScreen(other.convertToScreen(there)), from: nil)
+  }
+
+  func place(of view: NSView) -> CGRect? { place(view.bounds, of: view) }
 
   /// It is pressed as soon as the button is down, which buttons of the system don't do.
   private static func opensMenu(_ widget: Widget) -> Bool {
@@ -66,7 +87,13 @@ import SwiftUI
 
   // The mouse
 
-  private func point(_ event: NSEvent) -> CGPoint { convert(event.locationInWindow, from: nil) }
+  private func point(_ event: NSEvent) -> CGPoint {
+    guard let other = event.window, let own = window, other !== own else {
+      return convert(event.locationInWindow, from: nil)
+    }
+    let there = NSRect(origin: event.locationInWindow, size: .zero)
+    return convert(own.convertFromScreen(other.convertToScreen(there)).origin, from: nil)
+  }
 
   private func move(_ event: NSEvent) { session?.send(Input.pointer(id, point(event))) }
 

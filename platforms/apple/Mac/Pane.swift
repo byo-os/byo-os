@@ -20,6 +20,9 @@ final class HostWindow: NSWindow {
   var onKey: (Bool) -> Void = { _ in }
   private var lastState: [Bool] = [false, false, false]
   private var lastCover: [Double] = [0, 0]
+  private let bar: WindowBar
+  /// The title bar is higher with a toolbar in it.
+  private var barWatch: NSKeyValueObservation?
 
   init(state: WindowState, item: Item, session: Session) {
     id = state.id
@@ -30,6 +33,7 @@ final class HostWindow: NSWindow {
     window = HostWindow(
       contentRect: rect, styleMask: Pane.style(state), backing: .buffered, defer: false)
     stage = Stage(id: state.id, item: item, session: session)
+    bar = WindowBar(id: state.id, stage: stage, window: window, session: session)
     super.init()
     window.isReleasedWhenClosed = false
     window.tabbingMode = .disallowed
@@ -37,6 +41,9 @@ final class HostWindow: NSWindow {
     window.contentView = stage
     window.makeFirstResponder(stage)
     window.delegate = self
+    barWatch = window.observe(\.contentLayoutRect, options: [.new]) { [weak self] (_, _) in
+      MainActor.assumeIsolated { self?.tellCover() }
+    }
     apply(state, isNew: true)
   }
 
@@ -58,7 +65,6 @@ final class HostWindow: NSWindow {
   private func apply(_ new: WindowState, isNew: Bool) {
     let old: WindowState = state
     state = new
-    window.title = new.title
     let hasOther: Bool =
       old.decorations != new.decorations || old.isResizable != new.isResizable
       || old.canMinimize != new.canMinimize
@@ -68,9 +74,7 @@ final class HostWindow: NSWindow {
       if window.styleMask.contains(.fullScreen) { style.insert(.fullScreen) }
       window.styleMask = style
     }
-    let isOverlay: Bool = new.decorations == "overlay"
-    window.titlebarAppearsTransparent = isOverlay
-    window.titleVisibility = isOverlay ? .hidden : .visible
+    showTitle()
     if new.min.count == 2 { window.contentMinSize = CGSize(width: new.min[0], height: new.min[1]) }
     if new.max.count == 2 {
       let far = Double(CGFloat.greatestFiniteMagnitude)
@@ -78,6 +82,26 @@ final class HostWindow: NSWindow {
     }
     if new.isNewSize && !isNew && !window.styleMask.contains(.fullScreen) { resize(new.wanted) }
     tellSize()
+  }
+
+  /// Without a toolbar of its own, the app draws what is below the title bar.
+  private func showTitle() {
+    let isOverlay: Bool = state.decorations == "overlay"
+    let title: String = bar.title ?? state.title
+    if window.title != title { window.title = title }
+    let isClear: Bool = isOverlay && !bar.isShown
+    if window.titlebarAppearsTransparent != isClear { window.titlebarAppearsTransparent = isClear }
+    let isHidden: Bool = isOverlay && bar.title == nil
+    let visibility: NSWindow.TitleVisibility = isHidden ? .hidden : .visible
+    if window.titleVisibility != visibility { window.titleVisibility = visibility }
+  }
+
+  /// After each frame
+  func settle() {
+    bar.update(isAllowed: state.decorations == "overlay")
+    showTitle()
+    bar.tell()
+    tellCover()
   }
 
   /// Its top stays where it is.
@@ -119,6 +143,7 @@ final class HostWindow: NSWindow {
   }
 
   func close() {
+    barWatch = nil
     window.delegate = nil
     if let parent = window.sheetParent { parent.endSheet(window) }
     window.orderOut(nil)
@@ -166,6 +191,12 @@ final class HostWindow: NSWindow {
 
   func windowDidChangeBackingProperties(_ notification: Notification) { tellSize() }
 
+  /// After each event. Nobody tells when a toolbar has moved what is in it.
+  func windowDidUpdate(_ notification: Notification) {
+    bar.tell()
+    session?.tellPlaces()
+  }
+
   func windowDidBecomeKey(_ notification: Notification) {
     session?.send(Input.focus(id, true))
     onKey(true)
@@ -205,7 +236,12 @@ final class HostWindow: NSWindow {
   /// The buttons of the window, if they are on top of the content
   private func tellCover() {
     var (height, width): (Double, Double) = (0, 0)
-    if state.decorations == "overlay", !window.styleMask.contains(.fullScreen),
+    let isFull: Bool = window.styleMask.contains(.fullScreen)
+    // The buttons go away there, and a toolbar doesn't.
+    if state.decorations == "overlay", isFull, bar.isShown {
+      height = Double(window.frame.height - window.contentLayoutRect.height)
+    }
+    if state.decorations == "overlay", !isFull,
       let first = window.standardWindowButton(.closeButton),
       let last = window.standardWindowButton(.zoomButton)
     {
@@ -219,8 +255,10 @@ final class HostWindow: NSWindow {
   }
 
   func picture() -> Data? {
-    guard let bitmap = stage.bitmapImageRepForCachingDisplay(in: stage.bounds) else { return nil }
-    stage.cacheDisplay(in: stage.bounds, to: bitmap)
+    // A toolbar isn't in the content.
+    let view: NSView = bar.isShown ? stage.superview ?? stage : stage
+    guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return nil }
+    view.cacheDisplay(in: view.bounds, to: bitmap)
     return bitmap.representation(using: .png, properties: [:])
   }
 }

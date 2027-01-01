@@ -39,10 +39,13 @@ struct Input: Encodable {
   var isDark: Bool?
   var accent: String?
   var palette: [String: String]?
+  var at: [Double]?
+  /// Without one of the numbers, it is up to the element.
+  var size: [Double?]?
 
   enum CodingKeys: String, CodingKey {
     case type, window, node, x, y, button, down, phase, finger, by, key, code, text, width, height
-    case scale, event, props, caret, area, corners, accent, palette
+    case scale, event, props, caret, area, corners, accent, palette, at, size
     case isDark = "is_dark"
     case isFullscreen = "fullscreen"
     case isMaximized = "maximized"
@@ -139,6 +142,15 @@ struct Input: Encodable {
     input.node = node
     input.event = event
     input.props = props
+    return input
+  }
+
+  /// Without a place, our layout decides again.
+  static func place(_ node: NodeID, _ placed: Placed?) -> Input {
+    var input = Input("place")
+    input.node = node
+    input.at = placed.map { [$0.x, $0.y] }
+    input.size = placed.map { [$0.width, $0.height] }
     return input
   }
 

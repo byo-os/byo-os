@@ -21,6 +21,14 @@ struct ButtonWidget: View {
   }
 
   @ViewBuilder private var styled: some View {
+    if widget.has("toolbar") || widget.text("variant") == "bubble" {
+      BubbleButton(widget: widget, press: { act.press() })
+    } else {
+      ordinary
+    }
+  }
+
+  @ViewBuilder private var ordinary: some View {
     switch widget.text("variant") {
     case "primary": button.buttonStyle(.borderedProminent)
     case "plain": button.buttonStyle(.borderless)
