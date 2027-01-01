@@ -284,7 +284,7 @@ jobs:
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             # With two slashes, the shell doesn't make a path of it.
-            (cd target/native/winui/$app && cmd //c $app.cmd ${page:+/$page}) > shots/$name.log 2>&1 < /dev/null
+            export RUST_LOG=info,byo_messages=trace; (cd target/native/winui/$app && cmd //c $app.cmd ${page:+/$page}) > shots/$name.log 2>&1 < /dev/null
             for i in $(seq 40); do grep -q "is shown" shots/$name.log && break; sleep 1; done
             # What the picture has to have comes after that.
             sleep 6
@@ -292,9 +292,9 @@ jobs:
             grep -q "is shown" shots/$name.log || is_good=false
             case $shown in
               gallery) hands 'press 843 241' 'press 829 446' 'picture gallery-1' 'press 25 52' 'picture gallery-2' 'keys {ESC}' 'press 815 395' 'picture gallery-3' 'keys {DOWN}{ENTER}' 'picture gallery-4' 'move 500 500' 'wheel -600' 'picture gallery-5' 'keys %v' 'picture gallery-6' 'keys {RIGHT}' 'picture gallery-7' 'keys {ESC}{ESC}' ;;
-              gallery/fields) hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 609' 'picture fields-2' 'keys {ESC}' 'wait 500' 'press 803 658' 'picture fields-3' ;;
+              gallery/fields) hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 609' 'picture fields-2' 'keys {ESC}' 'wait 500' 'press 803 658' 'picture fields-3' 'keys {ESC}' 'wait 500' 'right 760 190' 'picture fields-4' 'keys {ESC}' 'wait 500' 'press 840 609' 'wait 500' 'keys {ESC}' ;;
               gallery/dialogs) hands 'press 823 189' 'picture dialogs-1' 'keys {ESC}' 'wait 500' 'press 823 238' 'picture dialogs-2' 'keys {ESC}' 'wait 500' 'press 823 389' 'picture dialogs-3' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dialogs-4' 'keys {ESC}' 'wait 500' 'press 823 238' 'wait 500' 'press 877 15' 'picture dialogs-5' 'keys %{F4}' 'picture dialogs-6' 'keys {ESC}' 'wait 500' 'keys ^w' 'wait 1000' 'picture dialogs-7' ;;
-              notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'press 25 52' 'picture notes-2' 'keys {ESC}' 'press 78 52' 'picture notes-3' 'keys {UP}{RIGHT}' 'picture notes-4' 'keys {ESC}{ESC}{ESC}' 'right 600 200' 'picture notes-5' 'keys {ESC}' 'press 363 84' 'picture notes-6' ;;
+              notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'right 530 185' 'wait 1000' 'picture notes-7' 'keys {ESC}' 'wait 500' 'press 25 52' 'picture notes-2' 'keys {ESC}' 'press 78 52' 'picture notes-3' 'keys {UP}{RIGHT}' 'picture notes-4' 'keys {ESC}{ESC}{ESC}' 'right 600 200' 'picture notes-5' 'keys {ESC}' 'press 412 84' 'picture notes-6' ;;
               gallery/buttons) hands 'keys {TAB}{TAB}{TAB}' 'picture buttons-1' 'press 840 15' 'picture buttons-2' ;;
               gallery/lists) hands 'press 400 300' 'keys {DOWN}{DOWN}' 'picture lists-1' 'down 400 15' 'move 380 30' 'move 360 60' 'up 340 80' 'picture lists-2' ;;
               calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
