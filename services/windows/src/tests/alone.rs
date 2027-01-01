@@ -216,6 +216,16 @@ fn sheets_are_in_their_window() {
 }
 
 #[test]
+fn dialogs_are_windows_if_the_theme_wants_that() {
+    let mut t = alone();
+    t.send("+appearance s:look sheet-look=window");
+    t.open("a", "width=600 height=400");
+    let out = t.open("s", "width=300 height=200 parent=a sheet modal");
+    has(&out, "+native-window app_-s-native");
+    has(&out, "parent=windows:app_-a-native modal");
+}
+
+#[test]
 fn sheets_that_the_platform_has() {
     let mut t = alone();
     t.send("+native-widgets c:widgets types=\"menu-bar sheet\"");

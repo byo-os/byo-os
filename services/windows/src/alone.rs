@@ -4,7 +4,7 @@
 //! desktop” in `WINDOWS.md`.
 
 use super::*;
-use crate::controls::{Menus, Opening};
+use crate::controls::{Menus, Opening, Sheets};
 use crate::density::is_near;
 use crate::menubar::{MENUS, MENUS_BUTTON};
 use crate::screens::Display;
@@ -355,7 +355,9 @@ impl Daemon {
             return self.use_screen_of(id, HOST);
         }
         let window = self.windows.get_mut(id).expect("just added");
-        if window.is_sheet_of && alone.native.has("sheet") {
+        // Also those that hang at their window there, as on a Mac
+        let is_real = alone.native.has("sheet") || window.look.sheets == Sheets::Window;
+        if window.is_sheet_of && is_real {
             window.is_sheet_of = false;
             window.use_sheet_look();
         }
