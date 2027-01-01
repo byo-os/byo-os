@@ -15,6 +15,7 @@ use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, UiGlobalTransform};
 
 #[derive(Component, Debug, Clone, Copy, PartialEq, Eq)]
+#[component(storage = "SparseSet")]
 pub struct Concentric {
     /// Which corners: top left, top right, bottom right, bottom left
     corners: [bool; 4],

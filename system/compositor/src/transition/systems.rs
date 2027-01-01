@@ -4,6 +4,7 @@ use bevy::prelude::*;
 use bevy::window::RequestRedraw;
 
 use crate::components::LayerPlane;
+use crate::gpu::{MeshMaterial3d, StandardMaterial};
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::window::WindowProps;

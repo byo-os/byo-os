@@ -28,6 +28,7 @@ const LEAST: f32 = 0.5;
 
 /// Something with `fit` in its `events`
 #[derive(Component, Default)]
+#[component(storage = "SparseSet")]
 pub struct FitWatch {
     /// It was looked at once.
     is_known: bool,

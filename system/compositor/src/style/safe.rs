@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use bevy::prelude::*;
 
 use crate::props::types::{ByoRect, ByoVal, parse_f32};
-use crate::props::view::ViewProps;
+use crate::props::view::{ViewFields, ViewProps};
 
 /// How much is covered, in logical pixels
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -148,7 +148,7 @@ impl<'a> Class<'a> {
 }
 
 /// Apply a class about safe areas. Returns whether it is one.
-pub fn apply_class(props: &mut ViewProps, class: &str) -> bool {
+pub fn apply_class(props: &mut ViewFields, class: &str) -> bool {
     let Some(class) = Class::parse(class) else {
         return false;
     };
@@ -216,7 +216,7 @@ impl Class<'_> {
 
 /// What is still covered for those inside of a view: what it says itself, without what it has
 /// made space for
-fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
+fn inside(props: &ViewFields, around: SafeArea) -> SafeArea {
     let mut area = around;
     if area != SafeArea::default() {
         let classes = props.class.as_deref().unwrap_or_default();
@@ -331,8 +331,8 @@ mod tests {
         is_chrome: false,
     };
 
-    fn with(class: &str) -> ViewProps {
-        let props = ViewProps {
+    fn with(class: &str) -> ViewFields {
+        let props = ViewFields {
             safe: AREA,
             class: Some(class.into()),
             ..default()
@@ -374,7 +374,7 @@ mod tests {
 
     #[test]
     fn only_once() {
-        let mut props = ViewProps {
+        let mut props = ViewFields {
             class: Some("pt-safe".into()),
             ..default()
         };
@@ -397,7 +397,7 @@ mod tests {
         let bar = with("h-safe-top-or-11 px-safe-top-or-2");
         assert_eq!(bar.height.as_ref().unwrap().0, Val::Px(80.0));
         assert_eq!(bar.padding.as_ref().unwrap().0.top, Val::Px(36.0));
-        let props = ViewProps {
+        let props = ViewFields {
             class: Some("h-safe-top-or-11".into()),
             ..default()
         };

@@ -7,11 +7,13 @@
 use bevy::app::App;
 use bevy::ecs::schedule::{Schedules, SingleThreadedExecutor};
 use bevy::ecs::world::World;
+#[cfg(feature = "gpu")]
 use bevy::render::{Render, RenderApp};
 
 /// Has to come after everything that adds systems.
 pub fn run_in_order(app: &mut App) {
     in_order(app.world_mut(), |_| true);
+    #[cfg(feature = "gpu")]
     if let Some(render) = app.get_sub_app_mut(RenderApp) {
         // On a Mac, surfaces can only be made on the main thread, while this one is on another. Only the other executor
         // can give a system to it.

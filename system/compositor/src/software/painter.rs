@@ -9,20 +9,21 @@ use bevy::ecs::entity::EntityHashMap;
 use bevy::ecs::system::SystemState;
 use bevy::math::Affine2;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
-use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured};
 use bevy::window::RequestRedraw;
 use byo_raster::{
     Capture, IRect, Item, Look, Options, Paper, Pixmap, Region, Surfaces, blur, changes, flip,
     paint, reduce,
 };
+use wgpu_types::{Extent3d, TextureDimension, TextureFormat};
 
 use super::Software;
 use super::areas::Areas;
 use super::collect::{Kept, Parts, Placed, Target, collect};
+use super::output::Outputs;
 use super::pictures::{Pictures, bytes, unmultiplied};
 use super::present::Windows;
 use crate::buffer::software::{Sources, convert};
+use crate::gpu::{Screenshot, ScreenshotCaptured};
 use crate::render::detail::{Drawing, Raster};
 use crate::render::group::ShadowBlur;
 use crate::render::layer::LayerRender;
@@ -152,6 +153,7 @@ impl Painter {
         if self.later.is_some_and(|later| later <= Instant::now()) {
             (self.later, self.is_owed) = (None, true);
         }
+        let is_ready = world.get_non_send::<Outputs>().and_then(|o| o.are_ready());
         let pause = match self.is_eink {
             true => PAPER_FRAME,
             false => FRAME,
@@ -160,7 +162,15 @@ impl Painter {
             .drawn
             .map(|drawn| pause.saturating_sub(drawn.elapsed()));
         let early = early.filter(|early| !early.is_zero());
-        if !(needs_frame || self.is_owed) {
+        // These screens have a clock of their own, and whoever has them waits for it.
+        let early = early.filter(|_| is_ready.is_none() || self.is_eink);
+        if needs_frame && is_ready == Some(false) {
+            self.is_owed = true;
+        }
+        if !(needs_frame || self.is_owed) || is_ready == Some(false) {
+            if let Some(mut outputs) = world.get_non_send_mut::<Outputs>() {
+                self.windows.refresh(&mut outputs);
+            }
             // Something that moves without being seen would update as often as it can.
             if let Some(early) = early
                 && !self.is_eink

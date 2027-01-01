@@ -7,16 +7,21 @@
 //! What is drawn doesn't depend on the size of the node, so all that look the same share a material.
 
 use bevy::prelude::*;
-use bevy::render::render_resource::*;
-use bevy::shader::ShaderRef;
-use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+#[cfg(feature = "gpu")]
+use bevy::{
+    render::render_resource::*,
+    shader::ShaderRef,
+    ui_render::prelude::{UiMaterial, UiMaterialKey},
+};
 
+use crate::gpu::MaterialNode;
 use crate::style::edges::{Edges, MOST};
 use crate::style::gradient::{MOST_LINES, Pattern};
 
-#[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
+#[cfg_attr(feature = "gpu", derive(AsBindGroup))]
+#[derive(Asset, TypePath, Clone, Debug)]
 pub struct EdgesMaterial {
-    #[uniform(0)]
+    #[cfg_attr(feature = "gpu", uniform(0))]
     params: Params,
 }
 
@@ -24,7 +29,8 @@ pub struct EdgesMaterial {
 const INVERTED: usize = 16;
 
 /// The same as in `edges.wgsl`. Lengths are in physical pixels.
-#[derive(ShaderType, Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(feature = "gpu", derive(ShaderType))]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Params {
     /// Two for each ring: of the top and left, and of the bottom and right
     rings: [Vec4; 2 * MOST],
@@ -46,6 +52,7 @@ pub struct Params {
     shift: f32,
 }
 
+#[cfg(feature = "gpu")]
 impl UiMaterial for EdgesMaterial {
     fn fragment_shader() -> ShaderRef {
         "embedded://byo_compositor/render/edges.wgsl".into()

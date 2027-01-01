@@ -497,7 +497,7 @@ fn root(at: Option<Vec2>) -> Node {
 
 /// Put an arrow and the name in there.
 fn draw(commands: &mut Commands, images: &mut Assets<Image>, parent: Entity, look: &Look) {
-    use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+    use wgpu_types::{Extent3d, TextureDimension, TextureFormat};
     let Srgba {
         red, green, blue, ..
     } = look.color;

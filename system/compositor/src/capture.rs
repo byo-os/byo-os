@@ -13,12 +13,12 @@ use std::time::{Duration, Instant};
 
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
-use bevy::render::render_resource::TextureFormat;
-use bevy::render::view::screenshot::Screenshot;
 use bevy::ui::{CalculatedClip, ComputedStackIndex, UiGlobalTransform};
 use bevy::window::RequestRedraw;
 use byo::Prop;
+use wgpu_types::TextureFormat;
 
+use crate::gpu::Screenshot;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::pointer::Pointer;
@@ -40,6 +40,7 @@ const KEPT: usize = 4;
 /// On what is drawn into a texture of its own for a moment, so that there is a picture of only
 /// that. It gets a [`Group`], as if it had an effect.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct Alone;
 
 /// Those who want such pictures. One gets them after the other.

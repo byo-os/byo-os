@@ -28,6 +28,7 @@ use crate::buffer::Picture;
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
 use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size, parse_variations};
+use crate::gpu::{MeshMaterial3d, StandardMaterial};
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
 use crate::measure::FitWatch;
@@ -36,7 +37,7 @@ use crate::props::layer::LayerProps;
 use crate::props::text::{Shade, TextProps};
 use crate::props::tty::TtyProps;
 use crate::props::types::*;
-use crate::props::view::ViewProps;
+use crate::props::view::{ViewFields, ViewProps};
 use crate::props::window::WindowProps;
 use crate::render::group::{Effects, Pane};
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
@@ -55,12 +56,12 @@ use tailwind::TransformStyle;
 const DEFAULT_ORDER_SCALE: f32 = 0.001;
 
 /// Resolve class + individual props. Individual props always override class-derived values.
-pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
-    let mut r = ViewProps {
+pub(crate) fn resolve_view_props(props: &ViewFields) -> ViewFields {
+    let mut r = ViewFields {
         safe: props.safe,
         ink: props.ink,
         around: props.around,
-        ..ViewProps::default()
+        ..ViewFields::default()
     };
     if let Some(ref class) = props.class {
         tailwind::apply_classes(&mut r, class);
@@ -169,7 +170,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
 
 /// Have the background begin below what covers the view at its top, such as the part of a window with its buttons.
 /// One sees what is behind the view there.
-fn begin_below_bar(r: &mut ViewProps) {
+fn begin_below_bar(r: &mut ViewFields) {
     let top = r.safe.top();
     if top <= 0.0 {
         return;
@@ -187,7 +188,7 @@ fn begin_below_bar(r: &mut ViewProps) {
 ///
 /// Priority: wire `box-shadow` prop > TW preset. Shadow color override is applied
 /// to TW-derived shadows only.
-pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
+pub(crate) fn resolve_box_shadow(resolved: &ViewFields) -> Vec<ByoShadow> {
     let mut shadows = resolve_shadow_alone(resolved);
     // The first one is on top in CSS, but the last one in Bevy.
     shadows.reverse();
@@ -207,7 +208,7 @@ pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
     shadows
 }
 
-fn resolve_shadow_alone(resolved: &ViewProps) -> Vec<ByoShadow> {
+fn resolve_shadow_alone(resolved: &ViewFields) -> Vec<ByoShadow> {
     // Wire prop takes priority
     if let Some(ref wire) = resolved.box_shadow {
         return shadow::parse_box_shadow(wire);
@@ -359,7 +360,7 @@ fn is_same(a: Val, b: Val) -> bool {
 }
 
 /// The values of all animatable properties of a view or tty.
-fn node_values(r: &ViewProps) -> Values {
+fn node_values(r: &ViewFields) -> Values {
     use AnimatableProp as P;
     let d = Node::default();
     let val = |v: &Option<ByoVal>, default: Val| v.as_ref().map_or(default, |v| v.0);
@@ -513,12 +514,12 @@ fn clamp_val(val: Val, min: Val, max: Val) -> Val {
 
 /// The same, but as some classes say, whatever the props are. Only what is good for something to
 /// come from or go to counts.
-fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
-    let mut other = ViewProps {
+fn with_classes(resolved: &ViewFields, classes: &str) -> ViewFields {
+    let mut other = ViewFields {
         safe: resolved.safe,
         ink: resolved.ink,
         around: resolved.around,
-        ..ViewProps::default()
+        ..ViewFields::default()
     };
     tailwind::apply_classes(&mut other, classes);
     let mut r = resolved.clone();
@@ -546,9 +547,9 @@ fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
 }
 
 /// Without what a flat theme doesn't have. Shadows with sharp edges stay.
-fn flattened(r: &ViewProps) -> ViewProps {
+fn flattened(r: &ViewFields) -> ViewFields {
     let is_sharp = |shadow: &ByoShadow| matches!(shadow.blur_radius, Val::Px(b) if b <= 0.0);
-    let mut flat = ViewProps {
+    let mut flat = ViewFields {
         backdrop_blur: None,
         backdrop_saturate: None,
         refraction: None,
@@ -577,7 +578,7 @@ fn flattened(r: &ViewProps) -> ViewProps {
 }
 
 /// The pane of glass that a view is, if it is one
-fn pane(r: &ViewProps) -> Option<Pane> {
+fn pane(r: &ViewFields) -> Option<Pane> {
     let finite = |value: Option<f32>, usual: f32| value.filter(|v| v.is_finite()).unwrap_or(usual);
     let strength = finite(r.glass, 0.0).clamp(0.0, 2.0);
     (strength > 0.0).then(|| Pane {
@@ -590,7 +591,7 @@ fn pane(r: &ViewProps) -> Option<Pane> {
 
 /// Style a view or tty by its resolved props, and start transitions.
 fn style_node(
-    r: &ViewProps,
+    r: &ViewFields,
     computed: &ComputedNode,
     active: &mut ActiveTransitions,
     style: &mut NodeStyleItem,
@@ -659,7 +660,7 @@ fn style_node(
     style.node.set_if_neq(node);
 }
 
-/// Reconcile `ViewProps` changes onto Bevy `Node` + `BackgroundColor` etc., and
+/// Reconcile `ViewFields` changes onto Bevy `Node` + `BackgroundColor` etc., and
 /// start transitions.
 #[allow(clippy::type_complexity)]
 pub fn reconcile_views(
@@ -797,7 +798,7 @@ fn build_slicer(border: [f32; 4], image_scale: f32, repeat_mode: &str) -> Textur
 
 /// The buffer that a view shows, and which part of it.
 fn background_buffer(
-    props: &ViewProps,
+    props: &ViewFields,
     ids: &IdMap,
     buffers: &Query<&Picture>,
 ) -> Option<(Handle<Image>, Option<Rect>)> {
@@ -827,7 +828,7 @@ fn density(computed: &ComputedNode) -> f32 {
 
 /// The image that a view shows, and how.
 fn background_image(
-    props: &ViewProps,
+    props: &ViewFields,
     computed: &ComputedNode,
     store: &KittyGfxImageStore,
 ) -> Option<(Handle<Image>, NodeImageMode)> {
@@ -860,7 +861,7 @@ fn background_image(
 }
 
 /// What an image is multiplied with. One that is white gets that color. `fg` is that of the text around it.
-fn image_color(props: &ViewProps) -> Color {
+fn image_color(props: &ViewFields) -> Color {
     let Some(name) = props.background_image_color.as_deref() else {
         return Color::WHITE;
     };
@@ -1003,9 +1004,9 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
 pub struct SpanPart;
 
 /// What the parts of a text were made from. They are laid out again if they are made again, which takes long in long
-/// paragraphs, and isn't needed for carets and selections.
-#[derive(Component, PartialEq)]
-pub struct Drawn(Vec<Part>);
+/// paragraphs, and isn't needed for carets and selections. There is nothing before that.
+#[derive(Component, Default, PartialEq)]
+pub struct Drawn(Option<Vec<Part>>);
 
 #[derive(PartialEq)]
 struct Part {
@@ -1091,7 +1092,7 @@ fn place_text(
     node: &mut Mut<Node>,
     transform: &mut Mut<UiTransform>,
 ) {
-    let mut r = ViewProps {
+    let mut r = ViewFields {
         around: props.around,
         ..default()
     };
@@ -1162,8 +1163,8 @@ pub fn reconcile_text(
             &mut Node,
             &mut UiTransform,
             Option<&Children>,
-            Option<&Marks>,
-            Option<&Drawn>,
+            &mut Marks,
+            &mut Drawn,
             Has<Cut>,
         ),
         Changed<TextProps>,
@@ -1184,8 +1185,8 @@ pub fn reconcile_text(
         mut node,
         mut transform,
         children,
-        marks,
-        drawn,
+        mut marks,
+        mut drawn,
         was_cut,
     ) in &mut query
     {
@@ -1222,8 +1223,8 @@ pub fn reconcile_text(
         }
 
         let new = Marks::new(props);
-        if marks.map_or(new != Marks::default(), |old| *old != new) {
-            commands.entity(entity).insert(new);
+        if *marks != new {
+            *marks = new;
         }
 
         let content = resolved.content.as_deref().unwrap_or_default();
@@ -1246,8 +1247,8 @@ pub fn reconcile_text(
                 lines: (resolved.underline, resolved.line_through),
             }
         });
-        let new = Drawn(new.collect());
-        if drawn == Some(&new) {
+        let new = Drawn(Some(new.collect()));
+        if *drawn == new {
             continue;
         }
         for child in children.into_iter().flatten() {
@@ -1255,7 +1256,7 @@ pub fn reconcile_text(
                 commands.entity(*child).despawn();
             }
         }
-        for (i, part) in new.0.iter().enumerate() {
+        for (i, part) in new.0.iter().flatten().enumerate() {
             let (new_font, new_color, new_height) = part.style.clone();
             if i == 0 {
                 if text.0 != part.text {
@@ -1272,7 +1273,7 @@ pub fn reconcile_text(
                 decorate(part.lines, commands.entity(span));
             }
         }
-        commands.entity(entity).insert(new);
+        *drawn = new;
     }
 }
 
@@ -1338,7 +1339,7 @@ pub fn reconcile_tty_style(
 ) {
     for (entity, props, cell, computed, mut active, mut style, old_edges) in &mut query {
         let _within = theme::within(props.around);
-        let mut r = ViewProps {
+        let mut r = ViewFields {
             around: props.around,
             ..default()
         };
@@ -1816,35 +1817,45 @@ fn apply_pbr_props(
 }
 
 /// An object's own `pointer-events`, if it has any. Otherwise it inherits them.
-#[derive(Component, PartialEq)]
-pub struct OwnPointerEvents(ByoPointerEvents);
+#[derive(Component, Default, PartialEq)]
+pub struct OwnPointerEvents(Option<ByoPointerEvents>);
 
 impl OwnPointerEvents {
-    pub const NONE: Self = Self(ByoPointerEvents::None);
+    pub const NONE: Self = Self(Some(ByoPointerEvents::None));
 }
+
+type Picking<'w, 's> = Query<
+    'w,
+    's,
+    (
+        &'static mut EventSubscriptions,
+        &'static mut OwnPointerEvents,
+    ),
+>;
 
 fn set_picking(
     commands: &mut Commands,
+    picking: &mut Picking,
     entity: Entity,
     events: Option<&str>,
     pointer_events: Option<&ByoPointerEvents>,
 ) {
-    let mut entity = commands.entity(entity);
-    let events = events.map(EventSubscriptions::parse);
-    let is_fit = |events: &EventSubscriptions| events.contains(&EventKind::from_wire("fit"));
-    match events.as_ref().is_some_and(is_fit) {
+    let events = events.map(EventSubscriptions::parse).unwrap_or_default();
+    match events.contains(&EventKind::from_wire("fit")) {
         // What it has heard still counts.
-        true => entity.insert_if_new(FitWatch::default()),
-        false => entity.remove::<FitWatch>(),
+        true => drop(commands.entity(entity).insert_if_new(FitWatch::default())),
+        false => drop(commands.entity(entity).remove::<FitWatch>()),
+    }
+    let own = OwnPointerEvents(pointer_events.cloned());
+    let Ok((mut old_events, mut old_own)) = picking.get_mut(entity) else {
+        commands.entity(entity).insert((events, own));
+        return;
     };
-    match events {
-        Some(events) => entity.insert(events),
-        None => entity.remove::<EventSubscriptions>(),
-    };
-    match pointer_events {
-        Some(value) => entity.insert(OwnPointerEvents(value.clone())),
-        None => entity.remove::<OwnPointerEvents>(),
-    };
+    if !(events.is_empty() && old_events.is_empty()) {
+        *old_events = events;
+    }
+    // If one has others, all are looked at again.
+    old_own.set_if_neq(own);
 }
 
 /// Reconcile `events` and `pointer-events` props onto `EventSubscriptions` and
@@ -1852,6 +1863,7 @@ fn set_picking(
 #[allow(clippy::type_complexity)]
 pub fn reconcile_picking(
     mut commands: Commands,
+    mut picking: Picking,
     views: Query<(Entity, &ViewProps), (With<Node>, Changed<ViewProps>)>,
     texts: Query<(Entity, &TextProps), Changed<TextProps>>,
     // Nested layers count as views.
@@ -1864,22 +1876,22 @@ pub fn reconcile_picking(
     >,
     windows: Query<(Entity, &WindowProps), Changed<WindowProps>>,
 ) {
+    let mut set = |entity, events: &Option<String>, pointer_events: &Option<ByoPointerEvents>| {
+        let (events, pointer_events) = (events.as_deref(), pointer_events.as_ref());
+        set_picking(&mut commands, &mut picking, entity, events, pointer_events);
+    };
     for (entity, props) in &views {
         let r = resolve_view_props(props);
-        let events = r.events.as_deref();
-        set_picking(&mut commands, entity, events, r.pointer_events.as_ref());
+        set(entity, &r.events, &r.pointer_events);
     }
     for (entity, props) in &texts {
-        let events = props.events.as_deref();
-        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+        set(entity, &props.events, &props.pointer_events);
     }
     for (entity, props) in &layers {
-        let events = props.events.as_deref();
-        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+        set(entity, &props.events, &props.pointer_events);
     }
     for (entity, props) in &windows {
-        let events = props.events.as_deref();
-        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+        set(entity, &props.events, &props.pointer_events);
     }
 }
 
@@ -1889,29 +1901,31 @@ pub fn reconcile_picking(
 pub fn inherit_pointer_events(
     mut commands: Commands,
     changed: Query<(), Or<(Changed<ByoNode>, Changed<OwnPointerEvents>)>>,
-    mut removed: RemovedComponents<OwnPointerEvents>,
-    objects: Query<(Entity, &ByoNode, Option<&OwnPointerEvents>, Has<Pickable>)>,
+    roots: Query<(Entity, &ByoNode)>,
+    mut objects: Query<(&ByoNode, Option<&OwnPointerEvents>, Option<&mut Pickable>)>,
 ) {
-    // Always read these, so that old ones don't come up later.
-    if removed.read().count() == 0 && changed.is_empty() {
+    if changed.is_empty() {
         return;
     }
-    let mut todo: Vec<(Entity, bool)> = objects
-        .iter()
-        .filter(|(_, node, ..)| node.parent.is_none())
-        .map(|(entity, ..)| (entity, true))
-        .collect();
+    let roots = roots.iter().filter(|(_, node)| node.parent.is_none());
+    let mut todo: Vec<(Entity, bool)> = roots.map(|(entity, _)| (entity, true)).collect();
     while let Some((entity, inherited)) = todo.pop() {
-        let Ok((_, node, own, ignored)) = objects.get(entity) else {
+        let Ok((node, own, pickable)) = objects.get_mut(entity) else {
             continue;
         };
-        let pickable = own.map_or(inherited, |o| o.0 == ByoPointerEvents::Auto);
-        if pickable && ignored {
-            commands.entity(entity).remove::<Pickable>();
-        } else if !pickable && !ignored {
-            commands.entity(entity).insert(Pickable::IGNORE);
+        let own = own.and_then(|o| o.0.as_ref());
+        let is_pickable = own.map_or(inherited, |o| *o == ByoPointerEvents::Auto);
+        let new = match is_pickable {
+            true => Pickable::default(),
+            false => Pickable::IGNORE,
+        };
+        match pickable {
+            Some(mut pickable) => drop(pickable.set_if_neq(new)),
+            // That is the same as the default.
+            None if is_pickable => {}
+            None => drop(commands.entity(entity).insert(new)),
         }
-        todo.extend(node.children.iter().map(|c| (*c, pickable)));
+        todo.extend(node.children.iter().map(|c| (*c, is_pickable)));
     }
 }
 

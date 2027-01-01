@@ -266,6 +266,7 @@ pub struct Shape {
 }
 
 /// PreUpdate system: ask winit for it. Other hosts say it themselves.
+#[cfg(feature = "windows")]
 pub fn read_shapes(
     mut windows: Query<(Entity, &mut Shape), With<WindowOf>>,
     _main: bevy::ecs::system::NonSendMarker,
@@ -286,6 +287,7 @@ pub fn read_shapes(
 }
 
 /// First system: whether the system is dark, which winit says for each window.
+#[cfg(feature = "windows")]
 pub fn read_theme(
     windows: Query<&Window, With<WindowOf>>,
     mut changes: MessageReader<bevy::window::WindowThemeChanged>,

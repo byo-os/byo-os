@@ -46,6 +46,16 @@ pub fn is_phone(device: &str) -> bool {
     matches!(device, "phone" | "watch")
 }
 
+/// Whether it is a width and height in pixels, and how often there is a new picture, such as `1024x768@59.94` or `1024x768`
+pub fn is_mode(text: &str) -> bool {
+    let (size, rate) = text.split_once('@').unwrap_or((text, "60"));
+    let is_side = |side: &str| side.parse::<u16>().is_ok_and(|s| s > 0);
+    let is_size = size
+        .split_once('x')
+        .is_some_and(|(w, h)| is_side(w) && is_side(h));
+    is_size && rate.parse::<f32>().is_ok_and(|r| r > 0.0 && r < 1000.0)
+}
+
 /// Whether that says when a screen shows things that are brighter than white
 pub fn is_hdr(name: &str) -> bool {
     matches!(name, "auto" | "on" | "off")
@@ -289,6 +299,13 @@ pub struct Screen {
     pub headroom: f64,
     /// The colors that it has: `display-p3` or `bt2020`. There is nothing if it is `srgb`, or if nobody knows.
     pub gamut: Option<String>,
+    /// How many pixels it shows, and how often, such as `1024x768@60`, if that can be changed
+    pub mode: Option<String>,
+    /// All that it can show, and the best one first
+    pub modes: Vec<String>,
+    /// How many bits each pixel has, if that can be changed
+    pub depth: Option<u32>,
+    pub depths: Vec<u32>,
 }
 
 impl Screen {
@@ -345,6 +362,16 @@ impl Screen {
                 }
                 "hdr-capable" => self.is_hdr_capable = is_set,
                 "hdr" => self.is_hdr = is_set,
+                "mode" => self.mode = value.filter(|v| is_mode(v)).map(str::to_owned),
+                "modes" => {
+                    let all = value.unwrap_or_default().split_whitespace();
+                    self.modes = all.filter(|m| is_mode(m)).map(str::to_owned).collect();
+                }
+                "depth" => self.depth = value.and_then(|v| v.parse().ok()),
+                "depths" => {
+                    let all = value.unwrap_or_default().split_whitespace();
+                    self.depths = all.filter_map(|d| d.parse().ok()).collect();
+                }
                 "headroom" => self.headroom = number().unwrap_or(1.0).max(1.0),
                 "gamut" => {
                     let wide = value.filter(|v| matches!(*v, "display-p3" | "bt2020"));
@@ -375,6 +402,10 @@ pub struct Wanted {
     pub orientation: Option<String>,
     /// Instead of the one for all: `auto`, `on` or `off`
     pub hdr: Option<String>,
+    /// Instead of the best one, such as `1024x768@60`
+    pub mode: Option<String>,
+    /// How many bits each pixel should have
+    pub depth: Option<u32>,
 }
 
 impl Wanted {
@@ -406,6 +437,10 @@ impl Wanted {
                 .and_then(orientation)
                 .map(str::to_owned),
             hdr: value("hdr").filter(|h| is_hdr(h)).map(str::to_owned),
+            mode: value("mode").filter(|m| is_mode(m)).map(str::to_owned),
+            depth: value("depth")
+                .and_then(|d| d.parse().ok())
+                .filter(|d| (1..=32).contains(d)),
         })
     }
 
@@ -438,6 +473,12 @@ impl std::fmt::Display for Wanted {
         }
         if let Some(hdr) = &self.hdr {
             write!(f, " hdr={hdr}")?;
+        }
+        if let Some(mode) = &self.mode {
+            write!(f, " mode={mode}")?;
+        }
+        if let Some(depth) = self.depth {
+            write!(f, " depth={depth}")?;
         }
         Ok(())
     }
@@ -727,6 +768,23 @@ mod tests {
         let line = "dp-1 scale=2 hdr=auto";
         assert_eq!(Wanted::parse(line).unwrap().to_string(), line);
         assert_eq!(Wanted::parse("dp-1 hdr=bright").unwrap().hdr, None);
+    }
+
+    #[test]
+    fn sizes_and_colors() {
+        let mut screens = Screens::default();
+        let commands = "+screen c:a mode=1024x768@60 modes=\"1024x768@60 640x480@59.94 wrong\" depth=16 depths=\"32 16 8\"";
+        for command in parse(commands).unwrap() {
+            assert!(screens.apply(&command));
+        }
+        let a = screens.get("c:a").unwrap();
+        assert_eq!(a.mode.as_deref(), Some("1024x768@60"));
+        assert_eq!(a.modes, ["1024x768@60", "640x480@59.94"]);
+        assert_eq!((a.depth, &*a.depths), (Some(16), &[32, 16, 8][..]));
+        let line = "vga-1 mode=640x480@59.94 depth=8";
+        assert_eq!(Wanted::parse(line).unwrap().to_string(), line);
+        let wrong = Wanted::parse("vga-1 mode=large depth=0").unwrap();
+        assert_eq!((wrong.mode, wrong.depth), (None, None));
     }
 
     #[test]

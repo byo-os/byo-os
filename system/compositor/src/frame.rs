@@ -6,6 +6,7 @@
 
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::prelude::*;
+#[cfg(feature = "gpu")]
 use bevy::render::{ExtractSchedule, MainWorld, Render, RenderApp, RenderSystems};
 use bevy::ui::UiSystems;
 use bevy::window::Monitor;
@@ -25,6 +26,7 @@ impl Plugin for FramePlugin {
                 .after(VisibilitySystems::VisibilityPropagate)
                 .after(UiSystems::PostLayout),
         );
+        #[cfg(feature = "gpu")]
         if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
             render_app
                 .init_resource::<Due>()
@@ -74,6 +76,7 @@ fn find_visible(
 }
 
 /// What to answer once the frame is drawn.
+#[cfg(feature = "gpu")]
 #[derive(Resource, Default)]
 struct Due {
     seqs: Vec<u64>,
@@ -92,6 +95,7 @@ pub fn answer_now(world: &mut World) {
     }
 }
 
+#[cfg(feature = "gpu")]
 fn extract(mut world: ResMut<MainWorld>, mut due: ResMut<Due>) {
     if due.emitter.is_none() {
         due.emitter = world.get_resource::<StdoutEmitter>().cloned();
@@ -101,6 +105,7 @@ fn extract(mut world: ResMut<MainWorld>, mut due: ResMut<Due>) {
     due.refresh_rate = requests.refresh_rate;
 }
 
+#[cfg(feature = "gpu")]
 fn answer(mut due: ResMut<Due>) {
     let seqs = std::mem::take(&mut due.seqs);
     if let Some(emitter) = &due.emitter {

@@ -1,20 +1,19 @@
 //! Puts what was drawn into the windows, and only what of it is new.
 
 use std::collections::{HashMap, VecDeque};
-use std::num::NonZeroU32;
+use std::sync::Arc;
 
 use bevy::camera::RenderTarget;
 use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
-use bevy::window::{
-    PrimaryWindow, RawHandleWrapper, ThreadLockedRawWindowHandleWrapper, WindowRef,
-};
+use bevy::window::{PrimaryWindow, RawHandleWrapper, WindowRef};
 use byo_raster::{IRect, Paper, Pixmap, Region, reduce};
-use softbuffer::{Context, Surface};
 
+use super::output::{Format, Memory, Output, Outputs};
+use super::store::{palette, store};
+use super::surface::Surface;
+use crate::pointer::Pointer;
 use crate::screens::{Shows, ShowsPart, to_content, turned_size};
-
-type Handle = ThreadLockedRawWindowHandleWrapper;
 
 /// How many frames old a buffer of a window can be at most, so that only what has changed since then is copied into it
 const MOST_AGE: usize = 4;
@@ -30,13 +29,18 @@ pub struct Windows {
 }
 
 struct Presented {
-    surface: Surface<Handle, Handle>,
+    /// The window, if it is one of another system. Otherwise, it is among the [`Outputs`].
+    surface: Option<Surface>,
     /// What is in the window
     pixels: Pixmap,
     /// What it shows of the picture
     parts: Vec<ShowsPart>,
     /// What was new in the last frames, and in the last one first
     news: VecDeque<Region>,
+    /// The pointer that was drawn into the last frame
+    pointer: Option<(Arc<Pointer>, IVec2)>,
+    /// What the last frame was in. The palette is the one for that.
+    format: Option<Format>,
 }
 
 impl Windows {
@@ -58,9 +62,16 @@ impl Windows {
             }
         }
         let has_plane = !parts.is_empty();
-        let mut windows = world.query::<(Entity, &Window, &RawHandleWrapper, Has<PrimaryWindow>)>();
+        let mut outputs = world.remove_non_send::<Outputs>().unwrap_or_default();
+        let mut windows = world.query::<(
+            Entity,
+            &Window,
+            Option<&RawHandleWrapper>,
+            Has<PrimaryWindow>,
+        )>();
         self.all
             .retain(|window, _| windows.get(world, *window).is_ok());
+        outputs.0.retain(|w, _| windows.get(world, *w).is_ok());
         for (entity, window, handle, is_primary) in windows.iter(world) {
             let size = window.physical_size();
             let whole = || ShowsPart {
@@ -78,46 +89,60 @@ impl Windows {
             if size.min_element() == 0 || self.failed.get(&entity) == Some(&size) {
                 continue;
             }
+            let own = outputs.0.get_mut(&entity);
             if !self.all.contains_key(&entity) {
-                match open(handle) {
-                    Ok(surface) => {
-                        let new = Presented {
-                            surface,
-                            pixels: Pixmap::new(UVec2::ZERO),
-                            parts: Vec::new(),
-                            news: VecDeque::new(),
-                        };
-                        self.all.insert(entity, new);
-                    }
-                    Err(e) => {
-                        error!("can't draw into a window: {e}");
-                        self.failed.insert(entity, size);
-                        continue;
-                    }
-                }
+                let surface = match handle {
+                    _ if own.is_some() => None,
+                    None => continue,
+                    Some(handle) => match Surface::new(handle) {
+                        Ok(surface) => Some(surface),
+                        Err(e) => {
+                            error!("can't draw into a window: {e}");
+                            self.failed.insert(entity, size);
+                            continue;
+                        }
+                    },
+                };
+                self.all.insert(entity, Presented::new(surface));
             }
             let Some(shown) = self.all.get_mut(&entity) else {
                 continue;
             };
             let new = shown.update(size, parts, picture, paper, damage);
+            let is_all = is_all || own.as_ref().is_some_and(|o| o.is_lost());
             if new.is_empty() && !is_all {
                 continue;
             }
-            if let Err(e) = shown.show(new, is_all) {
+            if let Err(e) = shown.show(own.map(|o| &mut **o), new, is_all) {
                 warn!("can't show a frame: {e}");
                 // It is made again with the next one.
                 self.all.remove(&entity);
             }
         }
+        world.insert_non_send(outputs);
+    }
+
+    /// Show the pointer where it is now, on screens that have it in their picture, and everything on those that have lost it.
+    pub fn refresh(&mut self, outputs: &mut Outputs) {
+        for (entity, output) in &mut outputs.0 {
+            if let Some(shown) = self.all.get_mut(entity)
+                && (output.is_lost() || !same_pointer(&shown.pointer, &output.pointer()))
+                && output.is_ready() != Some(false)
+                && let Err(e) = shown.show(Some(&mut **output), Region::default(), false)
+            {
+                warn!("can't show the pointer: {e}");
+                self.all.remove(entity);
+            }
+        }
     }
 }
 
-fn open(handle: &RawHandleWrapper) -> Result<Surface<Handle, Handle>, softbuffer::SoftBufferError> {
-    // SAFETY: This is the main thread, as the system that draws isn't used elsewhere.
-    let handles = unsafe { [handle.get_handle(), handle.get_handle()] };
-    let [display, window] = handles;
-    let context = Context::new(display)?;
-    Surface::new(&context, window)
+fn same_pointer(a: &Option<(Arc<Pointer>, IVec2)>, b: &Option<(Arc<Pointer>, IVec2)>) -> bool {
+    match (a, b) {
+        (Some(a), Some(b)) => a.1 == b.1 && Arc::ptr_eq(&a.0, &b.0),
+        (None, None) => true,
+        _ => false,
+    }
 }
 
 /// What of a part of a window is new, if `damage` of the picture is
@@ -140,6 +165,17 @@ fn place(part: &ShowsPart, damage: &IRect) -> IRect {
 }
 
 impl Presented {
+    fn new(surface: Option<Surface>) -> Self {
+        Self {
+            surface,
+            pixels: Pixmap::new(UVec2::ZERO),
+            parts: Vec::new(),
+            news: VecDeque::new(),
+            pointer: None,
+            format: None,
+        }
+    }
+
     /// Returns which pixels of the window are new.
     fn update(
         &mut self,
@@ -219,53 +255,65 @@ impl Presented {
         }
     }
 
-    fn show(&mut self, new: Region, is_all: bool) -> Result<(), softbuffer::SoftBufferError> {
-        let size = self.pixels.size();
-        let (Some(width), Some(height)) = (NonZeroU32::new(size.x), NonZeroU32::new(size.y)) else {
-            return Ok(());
+    /// Show what is `new` in the window, or in `output`, if it isn't one of another system.
+    fn show(
+        &mut self,
+        output: Option<&mut (dyn Output + 'static)>,
+        mut new: Region,
+        is_all: bool,
+    ) -> Result<(), String> {
+        let output = match (output, &mut self.surface) {
+            (Some(output), _) => output,
+            (None, Some(surface)) => surface,
+            (None, None) => return Err("there is nothing to draw into".to_owned()),
         };
-        self.surface.resize(width, height)?;
-        let mut buffer = self.surface.buffer_mut()?;
+        let all = self.pixels.rect();
+        let pointer = output.pointer();
+        if !same_pointer(&self.pointer, &pointer) {
+            for (pointer, at) in self.pointer.iter().chain(&pointer) {
+                new.add(pointer.rect(*at).intersect(&all));
+            }
+        }
+        self.pointer = pointer;
         self.news.push_front(new);
         self.news.truncate(MOST_AGE);
-        let age = usize::from(buffer.age());
-        let all = self.pixels.rect();
-        let mut old = Region::default();
-        match age {
-            0 => old.add(all),
-            age if age > self.news.len() => old.add(all),
-            age => (self.news.iter().take(age)).for_each(|news| old.add_all(news)),
+        let format = output.format();
+        if self.format != Some(format) || output.is_lost() {
+            self.format = Some(format);
+            if let Some(colors) = palette(format) {
+                output.set_palette(0, &colors)?;
+            }
         }
-        for part in old.rects() {
-            for y in part.y0..part.y1 {
-                let columns = part.x0 as usize..part.x1 as usize;
-                let from = &self.pixels.row(y as u32)[columns.clone()];
-                let start = y as usize * size.x as usize;
-                let to = &mut buffer[start + columns.start..start + columns.end];
-                for (to, from) in to.iter_mut().zip(from) {
-                    *to = from & 0x00ff_ffff;
+        let (pixels, news, pointer) = (&self.pixels, &self.news, &self.pointer);
+        let mut row = Vec::new();
+        output.show(pixels.size(), &mut |memory: Memory| {
+            let Memory { bytes, stride, age } = memory;
+            let mut old = Region::default();
+            match age {
+                0 => old.add(all),
+                age if age > news.len() => old.add(all),
+                age => (news.iter().take(age)).for_each(|news| old.add_all(news)),
+            }
+            for part in old.rects() {
+                for y in part.y0..part.y1 {
+                    let columns = part.x0 as usize..part.x1 as usize;
+                    row.clear();
+                    row.extend_from_slice(&pixels.row(y as u32)[columns]);
+                    if let Some((pointer, at)) = pointer {
+                        pointer.draw_row(&mut row, IVec2::new(part.x0, y), *at);
+                    }
+                    let start = y as usize * stride;
+                    let to = &mut bytes[start..start + stride];
+                    store(&row, part.x0 as usize, y as usize, format, to);
                 }
             }
-        }
-        let mut damage = match is_all || age == 0 {
-            true => {
-                let mut whole = Region::default();
-                whole.add(all);
-                whole
-            }
-            false => self.news.front().cloned().unwrap_or_default(),
-        };
-        damage.simplify(MOST_RECTS);
-        let rect = |r: &IRect| {
-            Some(softbuffer::Rect {
-                x: r.x0 as u32,
-                y: r.y0 as u32,
-                width: NonZeroU32::new(r.width() as u32)?,
-                height: NonZeroU32::new(r.height() as u32)?,
-            })
-        };
-        let damage: Vec<_> = damage.rects().iter().filter_map(rect).collect();
-        buffer.present_with_damage(&damage)
+            let mut damage = match is_all || age == 0 {
+                true => Region::from(all),
+                false => news.front().cloned().unwrap_or_default(),
+            };
+            damage.simplify(MOST_RECTS);
+            damage.rects().to_vec()
+        })
     }
 }
 
@@ -273,6 +321,80 @@ impl Presented {
 mod tests {
     use super::*;
     use crate::screens::Turned;
+    use crate::software::output::Fill;
+
+    /// A screen with two buffers
+    #[derive(Default)]
+    struct Twice {
+        buffers: [Vec<u8>; 2],
+        shown: usize,
+        frames: usize,
+        pointer: Option<(Arc<Pointer>, IVec2)>,
+        damage: Vec<IRect>,
+    }
+
+    impl Output for Twice {
+        fn show(&mut self, size: UVec2, fill: &mut Fill) -> Result<(), String> {
+            let next = 1 - self.shown;
+            // Each row has some more bytes than it needs.
+            let stride = size.x as usize * 4 + 8;
+            let bytes = &mut self.buffers[next];
+            bytes.resize(stride * size.y as usize, 0);
+            let age = if self.frames < 2 { 0 } else { 2 };
+            self.damage = fill(Memory { bytes, stride, age });
+            (self.shown, self.frames) = (next, self.frames + 1);
+            Ok(())
+        }
+
+        fn pointer(&self) -> Option<(Arc<Pointer>, IVec2)> {
+            self.pointer.clone()
+        }
+    }
+
+    impl Twice {
+        fn seen(&self, size: UVec2) -> Vec<u32> {
+            let rows = self.buffers[self.shown].chunks(size.x as usize * 4 + 8);
+            let pixels = rows.flat_map(|row| &row.as_chunks::<4>().0[..size.x as usize]);
+            pixels.map(|p| u32::from_le_bytes(*p)).collect()
+        }
+    }
+
+    #[test]
+    fn both_buffers_get_what_has_changed() {
+        let size = UVec2::new(8, 6);
+        let mut shown = Presented::new(None);
+        shown.pixels = Pixmap::new(size);
+        let mut output = Twice::default();
+        let pointer = Arc::new(Pointer {
+            size: UVec2::new(2, 2),
+            hotspot: UVec2::ZERO,
+            pixels: vec![255; 16],
+        });
+        for step in 0..40_i32 {
+            let at = IVec2::new(step * 5 % 7, step * 3 % 5);
+            let rect = IRect::new(at.x, at.y, at.x + 1, at.y + 1);
+            shown.pixels.row_mut(at.y as u32)[at.x as usize] = step as u32 + 1;
+            // It comes, moves, rests, and goes, also partly off the screen.
+            output.pointer = (step % 11 > 3).then(|| (pointer.clone(), IVec2::splat(step / 2 % 9)));
+            let old = output.pointer.clone();
+            shown
+                .show(Some(&mut output), Region::from(rect), false)
+                .unwrap();
+            let mut wanted = shown.pixels.clone();
+            if let Some((_, at)) = old {
+                for (x, y) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+                    let (x, y) = (at.x + x, at.y + y);
+                    if x < 8 && y < 6 {
+                        wanted.row_mut(y as u32)[x as usize] = 0x00ff_ffff;
+                    }
+                }
+            }
+            assert_eq!(output.seen(size), wanted.pixels, "{step}");
+            if step > 1 {
+                assert!(output.damage.iter().map(IRect::area).sum::<i64>() < 48);
+            }
+        }
+    }
 
     #[test]
     fn turned_screens_show_the_same() {

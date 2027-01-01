@@ -5,9 +5,12 @@
 //!
 //! A phone isn't next to any of the others, so it isn't in the picture of them. What each is used as can be chosen.
 
+use std::fmt::Write;
+
 use byo::Command;
 use byo::Prop;
 use byo::screens::{Place, Screen, Screens, Wanted, settle};
+use byo_kit::alert::{Alert, Answer};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
@@ -51,6 +54,8 @@ pub struct Displays {
     spaces: String,
     /// The object of `byo-windows`, which can show the numbers
     manager: Option<String>,
+    /// What [`SETTING`] was before another resolution, until someone says that they can see it
+    before: Option<Vec<String>>,
 }
 
 struct Drag {
@@ -124,6 +129,32 @@ fn change(all: &mut Vec<Wanted>, key: &str, f: impl FnOnce(&mut Wanted)) {
         all.len() - 1
     });
     f(&mut all[at]);
+}
+
+/// The question whether one sees anything, and when nobody has said so
+const KEEP: &str = "mode-keep";
+const KEEP_TIME: &str = "mode-time";
+const SECONDS: u32 = 15;
+
+/// `1024x768@60` for people
+fn mode_name(mode: &str) -> String {
+    let (size, rate) = mode.split_once('@').unwrap_or((mode, ""));
+    let size = size.replace('x', " × ");
+    match rate {
+        "" => size,
+        rate => format!("{size}, {rate} Hz"),
+    }
+}
+
+/// How many colors there are with so many bits
+fn depth_name(bits: u32) -> String {
+    match bits {
+        24 | 32 => "Millions".to_owned(),
+        16 => "65,536".to_owned(),
+        15 => "32,768".to_owned(),
+        1 => "Black and White".to_owned(),
+        bits => (1_u64 << bits.min(32)).to_string(),
+    }
 }
 
 fn store(all: &[Wanted], settings: &mut Settings, out: &SharedOut) {
@@ -418,6 +449,45 @@ impl Displays {
         }
     }
 
+    /// How many pixels and colors each one shows, if that can be changed
+    pub fn draw_modes(&self, settings: &Settings, page: &mut Page) {
+        let all = Wanted::parse_all(settings.get(SETTING));
+        for (i, (key, _)) in self.places.iter().enumerate() {
+            let Some(screen) = self.screen(key) else {
+                continue;
+            };
+            let own = all.iter().find(|w| w.name == *key);
+            let label = |what: &str| match self.has_several() {
+                true => format!("{what} of {}", self.name(key)),
+                false => what.to_owned(),
+            };
+            // The first one of each can be found by searching for it.
+            let row_id = |what: &str| match i {
+                0 => format!("display-{what}-r"),
+                _ => format!("display-{what}-{key}-r"),
+            };
+            if let (Some(mode), [best, ..]) = (&screen.mode, &*screen.modes) {
+                let mut options = format!("{AUTO}={} (Recommended)", mode_name(best));
+                for other in &screen.modes[1..] {
+                    write!(options, "\n{other}={}", mode_name(other)).expect("it is text");
+                }
+                let chosen = own.and_then(|w| w.mode.as_deref());
+                let chosen = chosen.filter(|_| mode != best).map_or(AUTO, |_| mode);
+                row(&row_id("mode"), &label("Resolution"), "", page, |page| {
+                    select(&format!("screen-mode-{key}"), &options, chosen, page);
+                });
+            }
+            if let (Some(depth), true) = (screen.depth, screen.depths.len() > 1) {
+                let options = screen.depths.iter();
+                let options: Vec<_> = options.map(|d| format!("{d}={}", depth_name(*d))).collect();
+                let id = format!("screen-depth-{key}");
+                row(&row_id("depth"), &label("Colors"), "", page, |page| {
+                    select(&id, &options.join("\n"), &depth.to_string(), page);
+                });
+            }
+        }
+    }
+
     /// Someone moves one of them. Returns whether it was that, and if so, whether everything has to be drawn again.
     pub fn drag(
         &mut self,
@@ -519,6 +589,17 @@ impl Displays {
                 }
                 return true;
             }
+            ("press", KEEP) | ("fire", KEEP_TIME) => {
+                let before = self.before.take();
+                if let Some(before) = before.filter(|_| Answer::of(props).button != "keep") {
+                    settings.set_list(SETTING, &before, out);
+                }
+                out.batch(|em| {
+                    em.destroy("timer", KEEP_TIME)?;
+                    em.destroy("alert", KEEP)
+                });
+                return true;
+            }
             // Whoever keeps the settings changes it.
             ("change", id) if id.strip_prefix("opt-") == Some(SPACES) => {
                 value.clone_into(&mut self.spaces);
@@ -575,6 +656,39 @@ impl Displays {
             if kind == "change" && byo::screens::is_hdr(value) {
                 let mut all = Wanted::parse_all(settings.get(SETTING));
                 change(&mut all, key, |wanted| wanted.hdr = Some(value.to_owned()));
+                store(&all, settings, out);
+            }
+            return true;
+        }
+        if let Some(key) = id.strip_prefix("screen-mode-") {
+            if kind == "change" && (value == AUTO || byo::screens::is_mode(value)) {
+                let mut all = Wanted::parse_all(settings.get(SETTING));
+                let before = || settings.get(SETTING).lines().map(str::to_owned).collect();
+                self.before.get_or_insert_with(before);
+                let new = (value != AUTO).then(|| value.to_owned());
+                change(&mut all, key, |wanted| wanted.mode = new);
+                store(&all, settings, out);
+                // A monitor may not show what it has promised.
+                let mut page = Page::new(());
+                let text = format!(
+                    "The previous resolution will be restored in {SECONDS} seconds unless you keep the new one."
+                );
+                Alert::new("Keep This Resolution?")
+                    .text(&text)
+                    .button("keep", "Keep")
+                    .button("cancel", "Restore")
+                    .parent("settings")
+                    .put(KEEP, &mut page);
+                let delay = [val("delay", (SECONDS * 1000).to_string())];
+                page.put("timer", KEEP_TIME, &delay);
+                page.send(out);
+            }
+            return true;
+        }
+        if let Some(key) = id.strip_prefix("screen-depth-") {
+            if let ("change", Ok(depth)) = (kind, value.parse()) {
+                let mut all = Wanted::parse_all(settings.get(SETTING));
+                change(&mut all, key, |wanted| wanted.depth = Some(depth));
                 store(&all, settings, out);
             }
             return true;
@@ -847,6 +961,62 @@ mod tests {
         let value = [val("value", "on")];
         assert!(!displays.event("change", "opt-display-hdr", &value, &mut settings, &out));
         assert_eq!(settings.get(SETTING), "");
+    }
+
+    #[test]
+    fn pixels_and_colors() {
+        let (out, _) = test_out();
+        let (mut displays, mut settings) = (two(), Settings::default());
+        let draw = |displays: &Displays, settings: &Settings| {
+            let mut page = Page::new(());
+            displays.draw_modes(settings, &mut page);
+            String::from_utf8(page.commands).unwrap()
+        };
+        assert_eq!(draw(&displays, &settings), "", "the system decides it");
+        let can = "@screen c:dp-2 mode=1024x768@60 modes=\"1024x768@60 640x480@59.94\" depth=32 depths=\"32 16 8\"";
+        displays.update(&parse(can).unwrap()[0]);
+        let drawn = draw(&displays, &settings);
+        for text in [
+            "Resolution of Beamer",
+            "1024 × 768, 60 Hz (Recommended)",
+            "640 × 480, 59.94 Hz",
+            "65,536",
+            "value=auto",
+            "value=32",
+        ] {
+            assert!(drawn.contains(text), "{text}: {drawn}");
+        }
+        let mut choose = |id: &str, value: &str| {
+            let value = [val("value", value)];
+            assert!(displays.event("change", id, &value, &mut settings, &out));
+            settings.get(SETTING).to_owned()
+        };
+        let wanted = "dp-2 mode=640x480@59.94";
+        assert_eq!(choose("screen-mode-dp-2", "640x480@59.94"), wanted);
+        assert_eq!(
+            choose("screen-depth-dp-2", "8"),
+            format!("{wanted} depth=8")
+        );
+        assert_eq!(choose("screen-mode-dp-2", "auto"), "dp-2 depth=8");
+        // Nobody says that they see anything.
+        let mut answer = |displays: &mut Displays, kind: &str, id: &str, button: &str| {
+            let button = [val("button", button)];
+            assert!(displays.event(kind, id, &button, &mut settings, &out));
+            settings.get(SETTING).to_owned()
+        };
+        assert_eq!(answer(&mut displays, "fire", KEEP_TIME, ""), "");
+        assert_eq!(answer(&mut displays, "press", KEEP, "cancel"), "", "late");
+        let change = |displays: &mut Displays, settings: &mut Settings| {
+            let value = [val("value", "640x480@59.94")];
+            assert!(displays.event("change", "screen-mode-dp-2", &value, settings, &out));
+        };
+        change(&mut displays, &mut settings);
+        for (button, left) in [("cancel", ""), ("keep", "dp-2 mode=640x480@59.94")] {
+            change(&mut displays, &mut settings);
+            let value = [val("button", button)];
+            assert!(displays.event("press", KEEP, &value, &mut settings, &out));
+            assert_eq!(settings.get(SETTING), left);
+        }
     }
 
     #[test]
