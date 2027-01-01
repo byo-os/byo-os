@@ -11,6 +11,7 @@ use windows_core::{EventRevoker, IInspectable, Interface, Result};
 use super::choices::Chosen;
 use super::{Env, Kind, Words, button};
 use crate::host::host;
+use crate::signs::Sign;
 use crate::xaml::{Xaml, edges, text};
 
 /// What is before the text, and the arrow with all around it
@@ -22,7 +23,7 @@ const GAP: f32 = 8.0;
 #[derive(Clone, PartialEq)]
 enum Line {
     Separator,
-    Option { label: String, sign: Option<char> },
+    Option { label: String, sign: Option<Sign> },
 }
 
 pub struct Select {
@@ -39,13 +40,13 @@ fn lines(props: Props, env: &Env) -> Vec<Line> {
         Choice::Separator => Line::Separator,
         Choice::Option { label, .. } => Line::Option {
             label: label.to_owned(),
-            sign: icons.next().and_then(|icon| env.theme.sign(icon, 96)),
+            sign: icons.next().and_then(|icon| Sign::of(icon, env)),
         },
     };
     props.options().into_iter().map(line).collect()
 }
 
-fn content(label: &str, sign: Option<char>) -> Result<IInspectable> {
+fn content(label: &str, sign: Option<Sign>, env: &Env) -> Result<IInspectable> {
     let Some(sign) = sign else {
         return text(label);
     };
@@ -55,17 +56,17 @@ fn content(label: &str, sign: Option<char>) -> Result<IInspectable> {
     row.SetOrientation(Orientation::Horizontal)?;
     row.SetSpacing(f64::from(GAP))?;
     let children = row.children()?;
-    children.Append(&button::symbol(&sign.to_string(), button::ICON)?)?;
+    children.Append(&sign.icon(button::ICON, env)?.element()?)?;
     children.Append(&words.element()?)?;
     row.cast()
 }
 
-fn item(line: &Line) -> Result<ComboBoxItem> {
+fn item(line: &Line, env: &Env) -> Result<ComboBoxItem> {
     let item = ComboBoxItem::new()?;
     let holder = item.cast::<IContentControl>()?;
     match line {
         Line::Option { label, sign } => {
-            holder.SetContent(&content(label, *sign)?)?;
+            holder.SetContent(&content(label, *sign, env)?)?;
             AutomationProperties::SetName(&item.element()?, label)?;
         }
         Line::Separator => {
@@ -113,12 +114,12 @@ impl Select {
         })
     }
 
-    fn fill(&self, lines: &[Line]) -> Result<()> {
+    fn fill(&self, lines: &[Line], env: &Env) -> Result<()> {
         let items = self.combo.cast::<IItemsControl>()?.Items()?;
         let items: IVector<IInspectable> = items.cast()?;
         items.Clear()?;
         for line in lines {
-            items.Append(&item(line)?.cast::<IInspectable>()?)?;
+            items.Append(&item(line, env)?.cast::<IInspectable>()?)?;
         }
         Ok(())
     }
@@ -138,7 +139,7 @@ impl Kind for Select {
         let chosen = self.chosen.set(props);
         let lines = lines(props, env);
         if *self.shown.borrow() != lines {
-            self.fill(&lines)?;
+            self.fill(&lines, env)?;
             self.shown.replace(lines);
         }
         let placeholder = props.get("placeholder").unwrap_or_default();

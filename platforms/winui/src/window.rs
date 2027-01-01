@@ -110,7 +110,7 @@ impl Window {
         let app_window: IAppWindow = more.AppWindow()?.cast()?;
         let presenter: OverlappedPresenter = app_window.Presenter()?.cast()?;
         let view = View::new()?;
-        let holder = Holder::new(&view.root)?;
+        let holder = Holder::new(&view.root, id)?;
         window.SetContent(&holder.grid.element()?)?;
         let mut events = vec![
             window.Activated(move |_, args| {
@@ -293,13 +293,19 @@ impl Window {
     }
 
     fn set_pixels(&self, [width, height]: [i32; 2], center_on: Option<HWND>) {
-        let wanted = [width, height + self.above()];
+        let mut wanted = [width, height + self.above()];
         // What is around the content can be different after the first time, as Windows asks for it then.
         for _ in 0..2 {
             let Some([outer, inner]) = sizes(self.handle) else {
                 return;
             };
-            let size = [0, 1].map(|i| wanted[i] + (outer[i] - inner[i]).max(0));
+            let around = [0, 1].map(|i| (outer[i] - inner[i]).max(0));
+            // One that is larger than the screen would have its edges where nobody gets to them.
+            if let Some(free) = free_area(center_on.unwrap_or(self.handle)) {
+                let most = [free.right - free.left, free.bottom - free.top];
+                wanted = [0, 1].map(|i| wanted[i].min(most[i] - around[i]).max(1));
+            }
+            let size = [0, 1].map(|i| wanted[i] + around[i]);
             let at = center_on.and_then(|owner| middle(owner, size));
             if inner == wanted && at.is_none() {
                 return;

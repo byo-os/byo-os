@@ -4,19 +4,26 @@ use std::cell::RefCell;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use byo_compositor::engine::{Dialog, NodeId};
 use byo_host_win32::dialogs::Answer;
-use byo_host_win32::dialogs::alert::Alert;
+use byo_host_win32::dialogs::alert::{Alert, Sign as What};
+use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows::Win32::UI::WindowsAndMessaging::IDCANCEL;
 use windows_core::{EventRevoker, Interface, Result};
 
 use super::panel::{Closed, Panel};
 use crate::ask::{Places, places};
+use crate::widgets::Env;
+use crate::widgets::button::symbol;
+use crate::widgets::colors::{self, Colors, recolor};
 use crate::window::Window;
-use crate::xaml::{OrSay, Xaml, text};
+use crate::xaml::{OrSay, Xaml, brush, text};
 
 /// Between the text, the field and so on
 const GAP: f64 = 12.0;
+/// As high as the letters of a title
+const ICON: f32 = 20.0;
 
 /// Which buttons only work with something in the field
 #[derive(Default)]
@@ -35,6 +42,9 @@ pub struct Question {
     /// Buttons that have no place at the bottom
     more: StackPanel,
     needs: Arc<Needs>,
+    /// Buttons that destroy something
+    dangers: Vec<NodeId>,
+    env: Env,
     pressed: RefCell<Vec<EventRevoker>>,
     _events: [EventRevoker; 3],
 }
@@ -44,6 +54,12 @@ fn visible(element: &UIElement, is_visible: bool) -> Result<()> {
         true => Visibility::Visible,
         false => Visibility::Collapsed,
     })
+}
+
+fn dangers(dialog: &Dialog) -> Vec<NodeId> {
+    let all = dialog.items.iter();
+    let all = all.filter(|item| Props(&item.props).has("danger"));
+    all.map(|item| item.id).collect()
 }
 
 /// Let people only press what works with what is in the field.
@@ -65,7 +81,13 @@ fn places_of(alert: &Alert) -> Places {
 }
 
 impl Question {
-    pub fn new(window: &Window, is_dark: bool, number: usize, alert: Alert) -> Result<Self> {
+    pub fn new(
+        window: &Window,
+        env: Env,
+        number: usize,
+        alert: Alert,
+        dialog: &Dialog,
+    ) -> Result<Self> {
         let words = TextBlock::new()?;
         words.SetTextWrapping(TextWrapping::Wrap)?;
         let (field, password) = (TextBox::new()?, PasswordBox::new()?);
@@ -83,7 +105,7 @@ impl Question {
         }
         // The field has the focus at first, or else the button for Enter, which the checkbox would take for itself.
         check.ui()?.SetIsTabStop(false)?;
-        let panel = Panel::new(window, is_dark, number, &content.element()?)?;
+        let panel = Panel::new(window, env.is_dark, number, &content.element()?)?;
         let needs = Arc::new(Needs::default());
         let changed = |is_empty: Result<bool>, dialog: &ContentDialog, needs: &Needs| {
             is_empty
@@ -131,21 +153,73 @@ impl Question {
             check,
             more,
             needs,
+            dangers: dangers(dialog),
+            env,
             pressed: RefCell::default(),
             _events: events,
         };
-        new.set(alert)?;
+        new.set(alert, dialog)?;
         Ok(new)
     }
 
+    /// Whether this can show it, too. Buttons that are there can't get red any more.
+    pub fn fits(&self, dialog: &Dialog) -> bool {
+        self.dangers == dangers(dialog)
+    }
+
+    /// Put an icon next to the title, if Windows has one.
+    fn set_title(&self, title: &str, icon: &str) -> Result<()> {
+        // Screen readers say this when it opens.
+        AutomationProperties::SetName(&self.panel.dialog.element()?, title)?;
+        let Some(sign) = self.env.theme.sign(icon, 96) else {
+            return self.panel.set_title(title);
+        };
+        let color = match What::of(icon, false) {
+            Some(What::Warning) => Some(colors::caution(self.env.is_dark)),
+            Some(What::Error) => Some(colors::critical(self.env.is_dark)),
+            Some(What::Information) => Some(self.env.accent),
+            None => None,
+        };
+        let sign = symbol(&sign.to_string(), ICON)?;
+        if let Some(color) = color {
+            let color = brush(colors::solid(color))?;
+            sign.cast::<IIconElement>()?.SetForeground(&color)?;
+        }
+        AutomationProperties::SetAccessibilityView(&sign, AccessibilityView::Raw)?;
+        let words = TextBlock::new()?;
+        words.SetTextWrapping(TextWrapping::Wrap)?;
+        words.SetText(title)?;
+        let row = Grid::new()?;
+        row.SetColumnSpacing(GAP)?;
+        let columns = row.ColumnDefinitions()?;
+        for (at, (unit, child)) in [
+            (GridUnitType::Auto, sign),
+            (GridUnitType::Star, words.element()?),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let column = ColumnDefinition::new()?;
+            column.SetWidth(GridLength {
+                value: 1.0,
+                grid_unit_type: unit,
+            })?;
+            columns.Append(&column)?;
+            Grid::SetColumn(&child.cast::<FrameworkElement>()?, at as i32)?;
+            row.children()?.Append(&child)?;
+        }
+        self.panel.dialog.SetTitle(&row)
+    }
+
     /// Show this from now on. What someone has typed stays, unless the app wants something else there.
-    pub fn set(&self, alert: Alert) -> Result<()> {
+    pub fn set(&self, alert: Alert, dialog: &Dialog) -> Result<()> {
         let old = self.shown.replace(Some(alert.clone()));
         let old = old.as_ref();
+        let icon = dialog.props.get("icon").map_or("", String::as_str);
+        self.set_title(&alert.title, icon)?;
         if old == Some(&alert) {
             return Ok(());
         }
-        self.panel.set_title(&alert.title)?;
         self.words.SetText(&alert.text)?;
         visible(&self.words.element()?, !alert.text.is_empty())?;
         self.set_field(&alert, old)?;
@@ -213,6 +287,19 @@ impl Question {
         } else {
             ContentDialogButton::None
         })?;
+        if old.is_none() {
+            for (at, name) in [
+                (places.primary, "PrimaryButton"),
+                (places.secondary, "SecondaryButton"),
+                (places.close, "CloseButton"),
+            ] {
+                if button(at).is_some_and(|button| self.dangers.contains(&button.item)) {
+                    let red = self.red(is_default(at));
+                    let colored = self.panel.button(name).and_then(|b| recolor(&b, &red));
+                    colored.or_say("make a button red");
+                }
+            }
+        }
         let needs = |at| button(at).is_some_and(|button| alert.needs_text(button));
         let now = [needs(places.primary), needs(places.secondary)];
         self.needs.primary.store(now[0], Ordering::Relaxed);
@@ -237,6 +324,9 @@ impl Question {
             element
                 .framework()?
                 .SetHorizontalAlignment(HorizontalAlignment::Stretch)?;
+            if self.dangers.contains(&button.item) {
+                recolor(&element.element()?, &self.red(false))?;
+            }
             let close = self.panel.closer(button.number);
             let base = element.cast::<IButtonBase>()?;
             pressed.push(base.Click(move |_, _| close())?);
@@ -245,6 +335,14 @@ impl Question {
         visible(&self.more.element()?, !pressed.is_empty())?;
         self.pressed.replace(pressed);
         Ok(())
+    }
+
+    /// The colors of a button that destroys something. That for Enter is filled.
+    fn red(&self, is_default: bool) -> Colors {
+        match is_default {
+            true => colors::danger(self.env.is_dark),
+            false => colors::red_text("ButtonForeground", self.env.is_dark),
+        }
     }
 
     /// What is in the field, if there is one

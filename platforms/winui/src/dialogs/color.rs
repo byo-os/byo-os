@@ -9,6 +9,7 @@ use byo_winui_bindings::*;
 use windows_core::Result;
 
 use super::panel::{Closed, Panel};
+use super::texts;
 use crate::ask::{color_of, color_text};
 use crate::window::Window;
 use crate::xaml::Xaml;
@@ -35,8 +36,8 @@ impl ColorPanel {
             .framework()?
             .SetHorizontalAlignment(HorizontalAlignment::Center)?;
         let panel = Panel::new(window, is_dark, number, &picker.element()?)?;
-        panel.dialog.SetPrimaryButtonText("OK")?;
-        panel.dialog.SetCloseButtonText("Cancel")?;
+        panel.dialog.SetPrimaryButtonText(&texts::ok())?;
+        panel.dialog.SetCloseButtonText(&texts::cancel())?;
         panel
             .dialog
             .SetDefaultButton(ContentDialogButton::Primary)?;

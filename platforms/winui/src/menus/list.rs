@@ -12,7 +12,8 @@ use windows_core::{EventRevoker, IInspectable, Interface, Ref, Result};
 use crate::ask::letters;
 use crate::host::host;
 use crate::order::{Step, steps};
-use crate::widgets::button::{ICON, symbol};
+use crate::signs::Sign;
+use crate::widgets::button::ICON;
 use crate::widgets::{Env, colors, tell};
 use crate::xaml::{OrSay, Xaml, brush};
 
@@ -38,6 +39,29 @@ impl Kind {
             _ if props.has("submenu") => Self::Submenu,
             _ if props.has("checked") => Self::Check,
             _ => Self::Plain,
+        }
+    }
+}
+
+/// Which item it is. If anything of this is different, it has to be made again.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Key {
+    id: NodeId,
+    kind: Kind,
+    /// It destroys something. This says whether the red for that is one on something dark.
+    danger: Option<bool>,
+}
+
+impl Key {
+    fn of(item: &MenuItem, env: &Env) -> Self {
+        let props = Props(&item.props);
+        let kind = Kind::of(item);
+        let can_be_red = matches!(kind, Kind::Plain | Kind::Check | Kind::Radio);
+        let is_red = can_be_red && props.has("danger") && !props.has("disabled");
+        Self {
+            id: item.id,
+            kind,
+            danger: is_red.then_some(env.is_dark),
         }
     }
 }
@@ -76,7 +100,7 @@ impl Opens {
 }
 
 struct Entry {
-    key: (NodeId, Kind),
+    key: Key,
     base: MenuFlyoutItemBase,
     /// What it shows now
     shown: Option<MenuItem>,
@@ -103,8 +127,8 @@ fn mark(item: &IInspectable, kind: Kind, is_on: bool) -> Result<()> {
 }
 
 impl Entry {
-    fn new(key: (NodeId, Kind), has_icons: bool) -> Result<Self> {
-        let (id, kind) = key;
+    fn new(key: Key, has_icons: bool) -> Result<Self> {
+        let Key { id, kind, danger } = key;
         let base: MenuFlyoutItemBase = match kind {
             Kind::Separator => MenuFlyoutSeparator::new()?.cast()?,
             Kind::Plain | Kind::Blank => MenuFlyoutItem::new()?.cast()?,
@@ -118,6 +142,10 @@ impl Entry {
             }
             Kind::Submenu => MenuFlyoutSubItem::new()?.cast()?,
         };
+        if let Some(is_dark) = danger {
+            let red = colors::red_text("MenuFlyoutItemForeground", is_dark);
+            colors::recolor(&base.element()?, &red)?;
+        }
         let is_checked = Arc::new(AtomicBool::new(false));
         let mut inside = None;
         let mut events = None;
@@ -151,11 +179,11 @@ impl Entry {
     }
 
     fn icon(props: Props, env: &Env) -> Result<Option<IconElement>> {
-        let Some(sign) = props.get("icon").and_then(|icon| env.theme.sign(icon, 96)) else {
+        let Some(sign) = props.get("icon").and_then(|icon| Sign::of(icon, env)) else {
             return Ok(None);
         };
-        let icon: IconElement = symbol(&sign.to_string(), ICON)?.cast()?;
-        if props.has("accent") {
+        let icon = sign.icon(ICON, env)?;
+        if let (true, Sign::Glyph(_)) = (props.has("accent"), sign) {
             let accent = brush(colors::solid(env.accent))?;
             icon.cast::<IIconElement>()?.SetForeground(&accent)?;
         }
@@ -166,7 +194,7 @@ impl Entry {
         if self.shown.as_ref() == Some(item) {
             return Ok(());
         }
-        let kind = self.key.1;
+        let kind = self.key.kind;
         let props = Props(&item.props);
         if kind != Kind::Separator {
             self.base.control()?.SetIsEnabled(!props.has("disabled"))?;
@@ -223,9 +251,13 @@ impl List {
 
     /// Have exactly these in it. What was there already stays as it is, so a menu that is open doesn't move.
     pub fn fill(&mut self, wanted: &[MenuItem], env: &Env) -> Result<()> {
-        let mut keys: Vec<_> = wanted.iter().map(|i| (i.id, Kind::of(i))).collect();
+        let mut keys: Vec<_> = wanted.iter().map(|i| Key::of(i, env)).collect();
         if keys.is_empty() {
-            keys.push((0, Kind::Blank));
+            keys.push(Key {
+                id: 0,
+                kind: Kind::Blank,
+                danger: None,
+            });
         }
         let now: Vec<_> = self.entries.iter().map(|entry| entry.key).collect();
         // The first one is never ours.
@@ -268,6 +300,8 @@ pub struct Bar {
     pub id: NodeId,
     window: NodeId,
     pub bar: MenuBar,
+    /// What the engine has said last
+    pub items: Vec<MenuItem>,
     all: Vec<Title>,
 }
 
@@ -277,6 +311,7 @@ impl Bar {
             id,
             window,
             bar: MenuBar::new()?,
+            items: Vec::new(),
             all: Vec::new(),
         })
     }

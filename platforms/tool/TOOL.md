@@ -5,6 +5,7 @@ Builds and starts one of our apps on its own, on any [platform](../PLATFORMS.md)
 ```sh
 cargo run -p byo-native -- run gtk notes          # or `byo-native run gtk notes`, once it is built
 byo-native build win32 notes editor --release
+byo-native build winui notes                      # with the controls of Windows 11
 byo-native run byo notes -- ~/list.md             # with a file for the app
 byo-native run macos notes --look byo
 byo-native apps ios       # what there is, and why the rest isn't
@@ -23,6 +24,8 @@ byo-native entries        # write the .desktop files again
 | `share` | Fonts, icons, themes and so on. Programs find it next to their own folder. |
 | `system.toml` | What the orchestrator starts |
 | `notes` or `notes.cmd` | Starts it |
+
+What is made for `winui` needs the Windows App Runtime on the computer where it runs. It isn't in the folder: the app offers to download it if it is missing, see [there](../winui/README.md).
 
 On Apple platforms, this is in an app such as `Notes.app`. For the web, there is an `app.json` for the page, with a list of all files. With `--release`, the folder can be moved to another
 computer. Without, `share` only has links, which is faster.

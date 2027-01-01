@@ -6,8 +6,6 @@
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Instant;
 
 use byo_compositor::engine::{Engine, Frame as News, Input, KeyLeft, Look, NodeId, Options};
@@ -27,8 +25,10 @@ use crate::plan::Node;
 use crate::surroundings;
 use crate::typing::Typist;
 use crate::view::Around;
+use crate::waker::{Waker, enqueue};
 use crate::widgets::{self, Bench, Env, Sizes};
 use crate::window::Window;
+use crate::writer::Writing;
 use crate::xaml::OrSay;
 
 // It is there until the program ends, as XAML may still call us while it does.
@@ -58,42 +58,6 @@ pub enum Happened {
     DialogDone(usize),
     /// The graphics card has forgotten all pictures.
     Lost,
-}
-
-/// Has the host go on, from any thread
-#[derive(Clone)]
-pub struct Waker {
-    queue: DispatcherQueue,
-    /// It is on its way.
-    is_woken: Arc<AtomicBool>,
-}
-
-impl Waker {
-    fn wake(&self) {
-        if self.is_woken.swap(true, Ordering::AcqRel) {
-            return;
-        }
-        let handler = DispatcherQueueHandler::new(|| {
-            if let Some(host) = host() {
-                host.woken();
-            }
-        });
-        if !enqueue(&self.queue, &handler) {
-            // The loop has ended.
-            self.is_woken.store(false, Ordering::Release);
-        }
-    }
-
-    /// Do something from the loop, once it is done with what it does now.
-    pub fn call(&self, what: impl Fn() + Send + Sync + 'static) {
-        enqueue(&self.queue, &DispatcherQueueHandler::new(what));
-    }
-}
-
-/// Call something from the loop. Says whether there still is one.
-fn enqueue(queue: &DispatcherQueue, handler: &DispatcherQueueHandler) -> bool {
-    let queue = queue.cast::<IDispatcherQueue>();
-    queue.and_then(|queue| queue.TryEnqueue(handler)) == Ok(true)
 }
 
 fn take_both<A, B>(new: &mut Vec<A>, gone: &mut Vec<B>) -> (Vec<A>, Vec<B>) {
@@ -129,7 +93,7 @@ pub struct Host {
     pub active: Cell<Option<NodeId>>,
     /// Someone goes through the window with the keyboard, so one sees what has the focus.
     pub uses_keys: Cell<bool>,
-    pub takes_text: Cell<bool>,
+    pub writing: Writing,
     /// Whose menu is open: a `select`, a menu, or one in a bar
     pub menu: Cell<Option<NodeId>>,
     pub menus: Menus,
@@ -154,14 +118,12 @@ pub struct Host {
 impl Host {
     /// Make the host and go on with the first step. It needs the loop of this thread.
     pub fn start() -> Result<()> {
-        let waker = Waker {
-            queue: DispatcherQueue::GetForCurrentThread()?,
-            is_woken: Arc::new(AtomicBool::new(false)),
-        };
+        let waker = Waker::new()?;
         let theme = Rc::new(Theme::default());
         let settings = UISettings::new()?;
         let env = Env {
             theme,
+            pictures: Rc::default(),
             is_dark: false,
             accent: surroundings::accent(&settings, false),
         };
@@ -235,7 +197,7 @@ impl Host {
             known: RefCell::default(),
             active: Cell::new(None),
             uses_keys: Cell::new(false),
-            takes_text: Cell::new(false),
+            writing: Writing::default(),
             menu: Cell::new(None),
             menus: Menus::default(),
             dialogs: Dialogs::default(),
@@ -286,8 +248,8 @@ impl Host {
         self.input(Input::Focus { window, is_focused });
     }
 
-    fn woken(&self) {
-        self.waker.is_woken.store(false, Ordering::Release);
+    pub fn woken(&self) {
+        self.waker.is_heard();
         self.step();
     }
 
@@ -322,6 +284,7 @@ impl Host {
             self.take_menus(new_menus, menus_gone);
             self.take_dialogs(new_dialogs, dialogs_gone);
             self.show();
+            self.place_writer();
             self.finish();
             self.open_menu();
             self.open_dialogs();
@@ -413,6 +376,8 @@ impl Host {
         for (id, font) in &news.fonts {
             ink.fonts.add(*id, font);
         }
+        let pictures = self.env.borrow().pictures.clone();
+        pictures.add(&news.images);
         scene.images.extend(news.images);
         if let Some(is_dark) = news.is_dark {
             self.is_dark.set(Some(is_dark));
@@ -446,10 +411,11 @@ impl Host {
         }
         for id in news.unused {
             scene.images.remove(&id);
+            pictures.remove(id);
             ink.forget(id);
         }
         if let Some(typing) = news.typing {
-            self.takes_text.set(typing.is_on);
+            self.writing.typing_changed(typing);
         }
         let mut deeds: Vec<Deed> = news.windows.into_iter().map(Deed::Put).collect();
         deeds.extend(news.closed.into_iter().map(Deed::Close));

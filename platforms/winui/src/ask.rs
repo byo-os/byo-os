@@ -61,9 +61,44 @@ pub fn color_text([r, g, b, a]: [u8; 4], has_alpha: bool) -> String {
     }
 }
 
+/// The number in `$img(3)`
+pub fn picture_of(icon: &str) -> Option<u64> {
+    let number = icon.strip_prefix("$img(")?.strip_suffix(')')?;
+    number.parse().ok()
+}
+
+/// A text of Windows without the letter that is underlined, which is in brackets in some languages
+pub fn plain(text: &str) -> String {
+    let text = match text.find("(&") {
+        Some(at) => &text[..at],
+        None => text,
+    };
+    text.replace('&', "").trim().to_owned()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn labels_of_windows() {
+        for (said, expected) in [
+            ("&Cancel", "Cancel"),
+            ("キャンセル(&C)", "キャンセル"),
+            ("OK", "OK"),
+            ("", ""),
+        ] {
+            assert_eq!(plain(said), expected);
+        }
+    }
+
+    #[test]
+    fn pictures() {
+        assert_eq!(picture_of("$img(3)"), Some(3));
+        for other in ["sf:gear", "$img()", "$img(a:3)", "$img(3"] {
+            assert_eq!(picture_of(other), None);
+        }
+    }
 
     #[test]
     fn each_menu_has_a_letter_of_its_own() {

@@ -44,6 +44,7 @@ pub struct Menus {
     open: Cell<Option<NodeId>>,
     /// Where someone has pressed outside of that
     pressed_at: Cell<Option<[f32; 2]>>,
+    is_dark: Cell<bool>,
 }
 
 impl Popup {
@@ -116,6 +117,13 @@ impl Host {
             self.drop_menu(id);
         }
         let env = self.env.borrow().clone();
+        if self.menus.is_dark.replace(env.is_dark) != env.is_dark {
+            // What we have colored needs the other red.
+            for bar in self.menus.bars.borrow_mut().values_mut() {
+                let items = bar.items.clone();
+                bar.fill(&items, &env).or_say("color a menu bar");
+            }
+        }
         for menu in new {
             if menu.is_bar {
                 self.put_bar(&menu, &env);
@@ -184,6 +192,7 @@ impl Host {
             bars.insert(id, bar);
         }
         if let Some(bar) = bars.get_mut(&id) {
+            bar.items.clone_from(&menu.items);
             let filled = bar.fill(&menu.items, env);
             for title in filled.or_say("fill a menu bar").unwrap_or_default() {
                 self.menu_closed(title);

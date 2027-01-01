@@ -1,8 +1,10 @@
 //! What the content of a window is in: a menu bar can be above it, and menus open next to something in it.
 
+use byo_compositor::engine::NodeId;
 use byo_winui_bindings::*;
 use windows_core::{Interface, Result};
 
+use crate::writer::Writer;
 use crate::xaml::{Xaml, edges};
 
 /// The height of a `MenuBar`, as its own style has it
@@ -12,11 +14,13 @@ pub struct Holder {
     pub grid: Grid,
     /// Menus open next to this. Nobody sees it.
     anchor: Border,
+    /// What takes text from Windows
+    pub writer: Writer,
     bar: Option<MenuBar>,
 }
 
 impl Holder {
-    pub fn new(root: &Canvas) -> Result<Self> {
+    pub fn new(root: &Canvas, window: NodeId) -> Result<Self> {
         let grid = Grid::new()?;
         let rows = grid.RowDefinitions()?;
         for (value, grid_unit_type) in [(1.0, GridUnitType::Auto), (1.0, GridUnitType::Star)] {
@@ -32,14 +36,16 @@ impl Holder {
         let place = anchor.framework()?;
         place.SetHorizontalAlignment(HorizontalAlignment::Left)?;
         place.SetVerticalAlignment(VerticalAlignment::Top)?;
+        let writer = Writer::new(window)?;
         let children = grid.children()?;
-        for child in [anchor.element()?, root.element()?] {
+        for child in [anchor.element()?, writer.element()?, root.element()?] {
             Grid::SetRow(&child.cast::<FrameworkElement>()?, 1)?;
             children.Append(&child)?;
         }
         Ok(Self {
             grid,
             anchor,
+            writer,
             bar: None,
         })
     }

@@ -187,6 +187,8 @@ impl Host {
                 continue;
             }
             self.uses_keys.set(false);
+            // What is unfinished stays where it is.
+            self.finish_writing(window);
             let native = self.native_at(window, at);
             let is_ours = native.is_none();
             self.pointers.borrow_mut().down.push((button, is_ours));

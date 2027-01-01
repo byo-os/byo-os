@@ -40,7 +40,7 @@ pub struct Field {
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Button {
-    item: NodeId,
+    pub item: NodeId,
     pub label: String,
     pub is_default: bool,
     pub is_cancel: bool,
@@ -50,7 +50,7 @@ pub struct Button {
 
 /// The pictures that Windows has for alerts. It also plays a sound for some.
 #[derive(Clone, Copy, Debug, PartialEq)]
-enum Sign {
+pub enum Sign {
     Warning,
     Error,
     Information,
@@ -58,7 +58,7 @@ enum Sign {
 
 impl Sign {
     /// That of an icon of ours, if it means the same. Windows warns of what destroys something.
-    fn of(icon: &str, has_danger: bool) -> Option<Self> {
+    pub fn of(icon: &str, has_danger: bool) -> Option<Self> {
         let is = |names: &[&str]| names.iter().any(|name| icon.contains(name));
         if is(&["warning", "exclamationmark"]) {
             Some(Self::Warning)

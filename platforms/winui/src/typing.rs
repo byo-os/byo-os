@@ -132,6 +132,15 @@ impl Typist {
         }
     }
 
+    /// An input method makes something of the last key, so it writes nothing itself.
+    pub fn composes(&mut self) {
+        if let Some((key, _)) = self.waiting.take() {
+            self.held.retain(|held| !is_same(held, &key));
+        }
+        self.half = None;
+        self.is_said = false;
+    }
+
     /// The next letters are from something else than a key, such as an input method.
     pub fn others_write(&mut self) {
         self.is_said = false;
@@ -193,6 +202,14 @@ mod tests {
             said("e", "KeyE", None, false),
         ];
         assert_eq!(typist.up(e()), all);
+    }
+
+    #[test]
+    fn input_methods_take_a_key() {
+        let mut typist = Typist::default();
+        typist.down(e(), Writes::Soon("e".into()));
+        typist.composes();
+        assert!(typist.up(e()).is_empty());
     }
 
     #[test]
