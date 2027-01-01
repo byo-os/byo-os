@@ -125,8 +125,9 @@ void Host::say(NodeId id, const QString &event, const Props &props, bool isPress
     QJsonArray all;
     for (auto it = props.begin(); it != props.end(); ++it)
         all.append(QJsonArray{it.key(), it.value()});
-    if (const auto [window, rect] = place(id); window && isPressed)
-        all.append(QJsonArray{QStringLiteral("from"), numbers(rect)});
+    // For the engine, a menu bar isn't in the window.
+    if (const Window *window = windowOf(id); window && isPressed)
+        all.append(QJsonArray{QStringLiteral("from"), numbers(place(id).second.translated(0, -window->above()))});
     m_engine->input({
         {QStringLiteral("type"), QStringLiteral("widget")},
         {QStringLiteral("node"), Engine::number(id)},
@@ -142,7 +143,9 @@ std::pair<QWidget *, QRectF> Host::place(NodeId id) const
     const auto at = m_tree.place(id);
     if (!node || !at)
         return {nullptr, QRectF()};
-    return {window(at->window), at->toWindow.mapRect(node->element.box())};
+    Window *window = this->window(at->window);
+    const QRectF rect = at->toWindow.mapRect(node->element.box());
+    return {window, rect.translated(0, window ? window->above() : 0)};
 }
 
 int Host::frameTime() const
@@ -220,6 +223,7 @@ void Host::apply(Frame &&frame)
         }
         window->apply(state, state.parent ? this->window(*state.parent) : nullptr);
     }
+    m_menus.apply(frame.menus, frame.menusGone);
 
     std::vector<NodeId> widgets;
     for (const Element &e : frame.changed)

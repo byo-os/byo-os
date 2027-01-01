@@ -17,10 +17,10 @@ The result is `target/qt/byo-qt`, which the orchestrator starts as its process `
 What makes a program look like one of KDE is its `QStyle`, such as Breeze. Qt Quick has no such thing: its styles are drawn again in QML, and the one for the desktop asks a `QStyle` to draw into a picture, too. So with Widgets, there is one step
 less, and nothing else to install.
 
-There is only one `QWidget` for each window, and no others in it. Everything is drawn into it from the back to the front, and a widget is just one of the things that are drawn, with `QStyle::drawControl`. So between any two of our own
+There is only one `QWidget` for each window, and no others in it but its menu bar. Everything is drawn into it from the back to the front, and a widget is just one of the things that are drawn, with `QStyle::drawControl`. So between any two of our own
 views, there can be a widget of the platform, and it is cut off, scrolled, covered and faded like everything else. Real child widgets are always above all that their window draws, so a menu of ours couldn't be on top of a button.
 
-The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. The menu of a `select` is a real `QMenu`.
+The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. Only menus are real ones: `QMenu`, also for a `select`, and a `QMenuBar` above the content.
 
 ## Files
 
@@ -33,6 +33,7 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 | `window`, `keys`, `cursor` | Windows, and what people do in them |
 | `drawing`, `lines`, `shadows`, `pictures`, `glyphs` | Draw everything |
 | `widgets/` | A file for each kind of widget |
+| `menus` | Menus and menu bars |
 | `appearance` | Dark or light |
 | `access` | Screen readers |
 
@@ -47,6 +48,10 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 - **Names in toolbars** are next to the icons if people have chosen that in KDE, except for buttons in groups. If there is less space, only the icon is drawn.
 - **Dialogs**: a window with `parent` is a `Qt::Dialog`, which desktops put in the middle of that, and blocks it with `modal`. If it gets another size before someone has used it, its middle stays where it is. On Wayland, the desktop decides
   about that.
+- **Menus**: what changes in one is changed in its `QAction`s, so it stays open. Their keys are only text, as the engine has all shortcuts. While one is open, the engine hears that all keys and buttons are up. Someone who presses next to it
+  only closes it, and the window doesn't get that press, as with our own.
+- **Menu bars** are a child of the window, and the engine only knows what is below them (`Window::above`). If the desktop has one bar for all windows, Qt puts it there, and it takes no space. Alt goes there as in all programs with Qt, if
+  the style wants that, but no letters with Alt do: they are for the engine.
 - **Dark or light** is what the engine says. If the colors of the platform fit, they are used as they are. Otherwise, there are those of Breeze, with the accent of the platform. Before Qt 6.8, title bars can't be told.
 
 ## What is missing
@@ -54,6 +59,7 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 - `switch`: Qt has none, so we draw it.
 - `variant=danger` looks like an ordinary button, and `from` of a slider and `size` do nothing, as no style has anything for these.
 - `tone` of a button in a toolbar does nothing, as no style has anything for it. With `solid`, it has a frame, and the toolbar has no background.
+- `danger` and pictures such as `$img(3)` in menus do nothing. In a menu bar outside of the window, items don't show their keys.
 - Lines between things in a toolbar are ours, as they aren't widgets.
 - `decorations=overlay` has an ordinary title bar above the content, as Qt 6.4 can't put anything below it. So nothing ever covers the content, and `Covered` isn't sent.
 - What an input method hasn't finished is `compose`, and shown by the text daemon. Its panel is at the `caret` of `typing`.

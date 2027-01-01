@@ -29,6 +29,7 @@ add_executable(byo-qt
     src/keys.cpp
     src/lines.cpp
     src/main.cpp
+    src/menus.cpp
     src/pictures.cpp
     src/scene.cpp
     src/shadows.cpp

@@ -12,7 +12,7 @@
 #include <cmath>
 
 const char *const Widget::TYPES = "window button checkbox radio-group segmented select slider stepper progress-bar "
-                                  "toolbar button-group source-item text-frame";
+                                  "toolbar button-group source-item text-frame menu menu-bar";
 
 namespace {
 

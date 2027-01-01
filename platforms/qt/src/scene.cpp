@@ -165,15 +165,28 @@ TextLook text(const QJsonValue &v)
     return look;
 }
 
+Props props(const QJsonValue &v)
+{
+    Props all;
+    const QJsonObject props = v.toObject();
+    for (auto it = props.begin(); it != props.end(); ++it)
+        all.insert(it.key(), it.value().toString());
+    return all;
+}
+
 WidgetLook widget(const QJsonValue &v)
 {
-    WidgetLook look;
-    look.name = v["name"].toString();
-    look.hasFocus = v["has_focus"].toBool();
-    const QJsonObject props = v["props"].toObject();
-    for (auto it = props.begin(); it != props.end(); ++it)
-        look.props.insert(it.key(), it.value().toString());
-    return look;
+    return {v["name"].toString(), props(v["props"]), v["has_focus"].toBool()};
+}
+
+MenuItem item(const QJsonValue &v)
+{
+    return {id(v["id"]), props(v["props"]), list(v["items"], item)};
+}
+
+Menu menu(const QJsonValue &v)
+{
+    return {id(v["id"]), id(v["window"]), v["is_bar"].toBool(), rect(v["at"]), props(v["props"]), list(v["items"], item)};
 }
 
 WindowState window(const QJsonValue &v)
@@ -333,7 +346,7 @@ bool Element::isSamePlace(const Element &other) const
 bool Frame::isEmpty() const
 {
     return windows.empty() && closed.empty() && asked.empty() && changed.empty() && removed.empty()
-        && !cursor && !isDark && !typing && keys.empty();
+        && !cursor && !isDark && !typing && keys.empty() && menus.empty() && menusGone.empty();
 }
 
 Frame Frame::parse(const QJsonObject &json)
@@ -354,6 +367,8 @@ Frame Frame::parse(const QJsonObject &json)
     for (const QJsonValue &key : json["keys"].toArray())
         if (!key["ctrl"].toBool() && !key["alt"].toBool() && !key["meta"].toBool())
             f.keys.push_back(key["key"].toString());
+    f.menus = list(json["menus"], ::menu);
+    f.menusGone = list(json["menus_gone"], ::id);
     f.isMoving = json["is_moving"].toBool();
     return f;
 }

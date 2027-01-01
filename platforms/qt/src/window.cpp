@@ -100,29 +100,85 @@ void Window::apply(const WindowState &state, Window *parent)
     const QRect before = geometry();
     const QSize size = whole(state.size);
     const bool isLarge = windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
-    const QSize now = state.isNewSize && !isLarge ? size : this->size();
+    const QSize now = state.isNewSize && !isLarge ? size : contentSize();
     if (state.isResizable) {
-        setMinimumSize(whole(state.min));
         const auto most = [](const std::optional<double> &v) {
             return v ? std::min(int(std::ceil(*v)), QWIDGETSIZE_MAX) : QWIDGETSIZE_MAX;
         };
-        setMaximumSize(most(state.maxWidth), most(state.maxHeight));
+        m_least = whole(state.min);
+        m_most = {most(state.maxWidth), most(state.maxHeight)};
     } else {
-        setFixedSize(now);
+        m_least = m_most = now;
     }
-    if (now != this->size())
-        resize(now);
+    setLimits();
+    if (now != contentSize())
+        resize(now.width(), now.height() + m_above);
     if (m_isShown) {
         stayInMiddle(before);
     } else {
         m_isShown = true;
         // Without a window, it isn't known how many pixels it has.
         winId();
-        connect(windowHandle(), &QWindow::screenChanged, this, &Window::sendSize);
+        connect(windowHandle(), &QWindow::screenChanged, this, [this] {
+            placeBar();
+            sendSize();
+        });
         sendSize();
     }
     if (isHidden())
         show();
+}
+
+void Window::setLimits()
+{
+    setMinimumSize(m_least.width(), m_least.height() + m_above);
+    setMaximumSize(m_most.width(), std::min(m_most.height() + m_above, QWIDGETSIZE_MAX));
+}
+
+void Window::setBar(QMenuBar *bar)
+{
+    if (bar && bar != m_bar) {
+        // What is done in it isn't for the content, and neither is the cursor of that for the bar.
+        bar->setAttribute(Qt::WA_NoMousePropagation);
+        bar->setCursor(Qt::ArrowCursor);
+        bar->setAutoFillBackground(testAttribute(Qt::WA_TranslucentBackground));
+        bar->installEventFilter(this);
+    }
+    m_bar = bar;
+    placeBar();
+}
+
+void Window::placeBar()
+{
+    int above = 0;
+    // One that the desktop shows somewhere else takes no space.
+    if (m_bar && !m_bar->isHidden() && !m_bar->isNativeMenuBar()) {
+        m_bar->ensurePolished();
+        above = std::max(m_bar->heightForWidth(width()), 0);
+        // Otherwise, with sizes such as 1.25, lines of the content could be between two pixels.
+        const auto isWhole = [this](int height) {
+            const double pixels = height * devicePixelRatioF();
+            return std::abs(pixels - std::round(pixels)) < 0.01;
+        };
+        for (int more = 0; more < 4; ++more) {
+            if (isWhole(above + more)) {
+                above += more;
+                break;
+            }
+        }
+        m_bar->setGeometry(0, 0, width(), above);
+    }
+    if (above == m_above)
+        return;
+    // The content stays as large as it is, unless the window can't be larger.
+    const QSize wanted(width(), height() + above - m_above);
+    m_above = above;
+    setLimits();
+    if (!(windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen)))
+        resize(wanted);
+    sendSize();
+    updateMicroFocus();
+    QWidget::update();
 }
 
 void Window::stayInMiddle(const QRect &before)
@@ -176,7 +232,7 @@ void Window::ask(const WindowAsk &ask)
 void Window::drawAgain(const QRectF &rect)
 {
     // Edges can be a bit soft.
-    QWidget::update(rect.toAlignedRect().adjusted(-1, -1, 1, 1));
+    QWidget::update(rect.toAlignedRect().adjusted(-1, -1, 1, 1).translated(0, m_above));
 }
 
 void Window::treeChanged()
@@ -195,17 +251,22 @@ void Window::paintEvent(QPaintEvent *event)
     if (devicePixelRatioF() != m_sentRatio)
         sendSize();
     QPainter painter(this);
-    m_host.drawing().draw(painter, m_host.tree(), m_id, event->region());
+    const QRect content(QPoint(), contentSize());
+    painter.translate(0, m_above);
+    if (m_above > 0)
+        painter.setClipRect(content);
+    m_host.drawing().draw(painter, m_host.tree(), m_id, event->region().translated(0, -m_above) & content);
 }
 
 void Window::sendSize()
 {
     const double ratio = devicePixelRatioF();
-    if (size() == m_sentSize && ratio == m_sentRatio)
+    const QSize size = contentSize();
+    if (size == m_sentSize && ratio == m_sentRatio)
         return;
-    m_sentSize = size();
+    m_sentSize = size;
     m_sentRatio = ratio;
-    m_host.input(m_id, "resize", {{"width", width()}, {"height", height()}, {"scale", ratio}});
+    m_host.input(m_id, "resize", {{"width", size.width()}, {"height", size.height()}, {"scale", ratio}});
 }
 
 void Window::sendState()
@@ -223,6 +284,8 @@ void Window::sendState()
 
 void Window::resizeEvent(QResizeEvent *)
 {
+    if (m_bar && m_above > 0)
+        m_bar->setGeometry(0, 0, width(), m_above);
     // Before it is ready, it has sizes that nobody has asked for.
     if (m_isShown)
         sendSize();
@@ -297,7 +360,7 @@ void Window::keepDown(Qt::MouseButtons down)
 
 void Window::mouseMoveEvent(QMouseEvent *event)
 {
-    const QPointF at = event->position();
+    const QPointF at = toContent(event->position());
     // A menu that has opened since may have got the release.
     keepDown(event->buttons());
     if (Widget *widget = m_host.tree().widget(m_pressed)) {
@@ -315,7 +378,7 @@ void Window::mouseMoveEvent(QMouseEvent *event)
 
 void Window::mousePressEvent(QMouseEvent *event)
 {
-    const QPointF at = event->position();
+    const QPointF at = toContent(event->position());
     m_isUsed = true;
     QToolTip::hideText();
     pointer(at);
@@ -331,7 +394,7 @@ void Window::mousePressEvent(QMouseEvent *event)
 
 void Window::mouseReleaseEvent(QMouseEvent *event)
 {
-    const QPointF at = event->position();
+    const QPointF at = toContent(event->position());
     if (m_pressed != 0 && event->button() == Qt::LeftButton) {
         const NodeId id = std::exchange(m_pressed, 0);
         if (Widget *widget = m_host.tree().widget(id))
@@ -348,7 +411,14 @@ void Window::mouseReleaseEvent(QMouseEvent *event)
 
 void Window::leaveEvent(QEvent *)
 {
-    if (m_pressed != 0 || m_buttons)
+    if (m_pressed == 0 && !m_buttons)
+        pointerLeaves();
+}
+
+void Window::pointerLeaves()
+{
+    // It can be a menu that it has left for, and then the window.
+    if (!m_mouse)
         return;
     m_mouse.reset();
     setHovered(0, 0);
@@ -370,7 +440,7 @@ void Window::wheelEvent(QWheelEvent *event)
         name = "start";
     else if (phase == Qt::ScrollEnd)
         name = "end";
-    pointer(event->position());
+    pointer(toContent(event->position()));
     m_host.input(m_id, "scroll",
                  {{"x", by.x()}, {"y", by.y()}, {"is_exact", m_isExactScroll}, {"phase", name}});
     event->accept();
@@ -381,14 +451,58 @@ void Window::key(QKeyEvent *event, bool isDown)
     // X11 also has a release for each time that a key repeats.
     if (!isDown && event->isAutoRepeat())
         return;
+    event->accept();
+    // The menu bar passes on those that it has no use for.
+    if (m_bar && m_bar->hasFocus())
+        return;
+    const QString name = keyOf(*event), code = codeOf(*event);
+    if (isDown)
+        m_keys.insert(code, name);
+    else if (!m_keys.remove(code))
+        // It was pressed in a menu, which has closed because of that.
+        return;
     const QString text = textOf(*event);
     m_host.input(m_id, "key",
-                 {{"key", keyOf(*event)},
-                  {"code", codeOf(*event)},
+                 {{"key", name},
+                  {"code", code},
                   {"text", isDown && !text.isEmpty() ? QJsonValue(text) : QJsonValue()},
                   {"down", isDown},
                   {"repeat", event->isAutoRepeat()}});
-    event->accept();
+}
+
+void Window::releaseKeys()
+{
+    const QHash<QString, QString> all = std::exchange(m_keys, {});
+    for (auto it = all.begin(); it != all.end(); ++it)
+        m_host.input(m_id, "key",
+                     {{"key", it.value()}, {"code", it.key()}, {"text", QJsonValue()}, {"down", false}, {"repeat", false}});
+}
+
+void Window::releaseAll()
+{
+    releaseKeys();
+    keepDown(Qt::NoButton);
+    cancelFingers();
+    pointerLeaves();
+}
+
+void Window::menuOpens()
+{
+    // The button that opens it was pressed, and the menu gets the release.
+    for (const NodeId id : {std::exchange(m_pressed, 0), std::exchange(m_finger, {}).widget})
+        if (Widget *widget = m_host.tree().widget(id))
+            widget->cancel();
+    releaseAll();
+}
+
+void Window::focusOutEvent(QFocusEvent *event)
+{
+    // The window is still active then, so nobody else tells the engine.
+    if (event->reason() == Qt::PopupFocusReason)
+        releaseAll();
+    else if (event->reason() == Qt::MenuBarFocusReason)
+        releaseKeys();
+    QWidget::focusOutEvent(event);
 }
 
 void Window::keyPressEvent(QKeyEvent *event)
@@ -462,6 +576,13 @@ void Window::finger(int id, const char *phase, QPointF at)
     m_host.input(m_id, "touch", {{"finger", id}, {"phase", phase}, {"x", at.x()}, {"y", at.y()}});
 }
 
+void Window::cancelFingers()
+{
+    const QHash<int, QPointF> all = std::exchange(m_fingers, {});
+    for (auto it = all.begin(); it != all.end(); ++it)
+        finger(it.key(), "cancel", it.value());
+}
+
 void Window::touch(QTouchEvent *event)
 {
     /// How far a finger can move and still press something
@@ -470,7 +591,7 @@ void Window::touch(QTouchEvent *event)
     const bool isCancelled = event->type() == QEvent::TouchCancel;
     for (const QEventPoint &point : event->points()) {
         const int id = point.id();
-        const QPointF at = point.position();
+        const QPointF at = toContent(point.position());
         Widget *held = id == m_finger.id ? m_host.tree().widget(m_finger.widget) : nullptr;
         if (isCancelled) {
             if (held)
@@ -518,9 +639,7 @@ void Window::touch(QTouchEvent *event)
     }
     if (isCancelled) {
         m_finger = {};
-        const QHash<int, QPointF> all = std::exchange(m_fingers, {});
-        for (auto it = all.begin(); it != all.end(); ++it)
-            finger(it.key(), "cancel", it.value());
+        cancelFingers();
     }
     event->accept();
 }
@@ -543,19 +662,23 @@ bool Window::event(QEvent *event)
     }
     case QEvent::ToolTip: {
         const auto *help = static_cast<QHelpEvent *>(event);
-        const Widget *widget = widgetAt(help->pos());
-        if (!widget)
-            widget = m_host.tree().behind(m_id, help->pos());
+        const QPointF at = toContent(help->pos());
+        const Widget *widget = at.y() < 0 ? nullptr : widgetAt(at);
+        if (!widget && at.y() >= 0)
+            widget = m_host.tree().behind(m_id, at);
         const QString hint = widget ? widget->tooltip() : QString();
         if (hint.isEmpty())
             QToolTip::hideText();
         else
             // It would show HTML otherwise.
-            QToolTip::showText(help->globalPos(), hint.toHtmlEscaped(), this, m_host.tree().visible(widget->id()).toAlignedRect());
+            QToolTip::showText(help->globalPos(), hint.toHtmlEscaped(), this,
+                               m_host.tree().visible(widget->id()).toAlignedRect().translated(0, m_above));
         return true;
     }
     case QEvent::WindowActivate:
     case QEvent::WindowDeactivate:
+        // The engine lets go of all keys itself then.
+        m_keys.clear();
         m_host.input(m_id, "focus", {{"is_focused", event->type() == QEvent::WindowActivate}});
         // Styles draw widgets differently then.
         QWidget::update();
@@ -568,9 +691,13 @@ bool Window::event(QEvent *event)
         m_host.surroundingsChanged();
         break;
     case QEvent::StyleChange:
-        // Toolbars have another height then.
+        // Toolbars have another height then, and so has the menu bar, once it has the style, too.
         m_host.surroundingsChanged();
+        QMetaObject::invokeMethod(this, &Window::placeBar, Qt::QueuedConnection);
         QWidget::update();
+        break;
+    case QEvent::LayoutRequest:
+        placeBar();
         break;
     case QEvent::PaletteChange:
         QWidget::update();
@@ -579,4 +706,12 @@ bool Window::event(QEvent *event)
         break;
     }
     return QWidget::event(event);
+}
+
+bool Window::eventFilter(QObject *object, QEvent *event)
+{
+    // Qt doesn't say that the pointer leaves a widget if it goes to one in it.
+    if (object == m_bar && event->type() == QEvent::Enter && m_pressed == 0 && !m_buttons)
+        pointerLeaves();
+    return QWidget::eventFilter(object, event);
 }

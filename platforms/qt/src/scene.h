@@ -154,6 +154,23 @@ struct WindowState {
     bool isResizable = true, isModal = false, isNewSize = false;
 };
 
+struct MenuItem {
+    NodeId id = 0;
+    Props props;
+    /// What is in its submenu
+    std::vector<MenuItem> items;
+};
+
+/// A menu, or the menu bar of a window
+struct Menu {
+    NodeId id = 0, window = 0;
+    bool isBar = false;
+    /// What it opens next to, in the content of the window. A point has no size.
+    QRectF at;
+    Props props;
+    std::vector<MenuItem> items;
+};
+
 struct WindowAsk {
     NodeId window = 0;
     QString what;
@@ -190,6 +207,9 @@ struct Frame {
     std::optional<Typing> typing;
     /// Those without Ctrl and so on that nobody had a use for
     std::vector<QString> keys;
+    /// Those that are new or different, each with all that is in it
+    std::vector<Menu> menus;
+    std::vector<NodeId> menusGone;
     bool isMoving = false;
 
     bool isEmpty() const;

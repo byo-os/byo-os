@@ -239,22 +239,30 @@ public:
     {
     }
 
-    int childCount() const override { return int(all().size()); }
+    int childCount() const override { return int(all().size()) + (bar() ? 1 : 0); }
     QAccessibleInterface *child(int i) const override
     {
+        // The menu bar is the first one.
+        if (QAccessibleInterface *bar = this->bar(); bar && i-- == 0)
+            return bar;
         const auto ids = all();
         return i >= 0 && i < int(ids.size()) ? accessOf(m_window->host(), ids[i]) : nullptr;
     }
     int indexOfChild(const QAccessibleInterface *child) const override
     {
+        const QAccessibleInterface *bar = this->bar();
+        if (bar && child && bar->object() == child->object())
+            return 0;
         const auto ids = all();
         for (int i = 0; i < int(ids.size()); ++i)
             if (accessOf(m_window->host(), ids[i]) == child)
-                return i;
+                return i + (bar ? 1 : 0);
         return -1;
     }
     QAccessibleInterface *childAt(int x, int y) const override
     {
+        if (QAccessibleInterface *bar = this->bar(); bar && bar->rect().contains(x, y))
+            return bar;
         // Those in front come last.
         const auto ids = all();
         for (auto it = ids.rbegin(); it != ids.rend(); ++it) {
@@ -266,6 +274,8 @@ public:
     }
     QAccessibleInterface *focusChild() const override
     {
+        if (QAccessibleInterface *bar = this->bar(); bar && m_window->bar()->hasFocus())
+            return bar;
         for (const NodeId id : all())
             if (const Widget *widget = m_window->host().tree().widget(id); widget && widget->state().focused)
                 return accessOf(m_window->host(), id);
@@ -273,6 +283,11 @@ public:
     }
 
 private:
+    /// Null if there is none in the window
+    QAccessibleInterface *bar() const
+    {
+        return m_window->above() > 0 ? QAccessible::queryAccessibleInterface(m_window->bar()) : nullptr;
+    }
     std::vector<NodeId> all() const { return m_window->host().tree().readable(m_window->id()); }
 
     Window *m_window;

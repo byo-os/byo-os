@@ -4,6 +4,7 @@
 #include "appearance.h"
 #include "drawing.h"
 #include "engine.h"
+#include "menus.h"
 #include "tree.h"
 
 #include <QCursor>
@@ -60,6 +61,7 @@ private:
     Drawing m_drawing;
     std::map<NodeId, std::unique_ptr<Window>> m_windows;
     Tree m_tree;
+    Menus m_menus{*this};
     QTimer m_timer, m_pictureTimer;
     QElapsedTimer m_last;
     std::atomic<bool> m_isWoken = false;
