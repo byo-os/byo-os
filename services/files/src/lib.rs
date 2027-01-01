@@ -108,6 +108,8 @@ struct Files {
     /// chooses in them
     extracting: HashMap<String, (String, Vec<PathBuf>)>,
     sender: Sender<Input>,
+    /// Whether the platform has file dialogs
+    native: byo_kit::native::Native,
 }
 
 /// How many files are shown at most that were found
@@ -160,6 +162,7 @@ impl Files {
             searches: HashMap::new(),
             measuring: HashMap::new(),
             sender,
+            native: Default::default(),
             objects: HashMap::new(),
             numbers: HashMap::new(),
             next: 0,
@@ -174,6 +177,7 @@ impl Files {
             em.observe_many(&OBSERVED)?;
             em.observe(byo_kit::formats::OBSERVED)?;
             em.observe(LOOK)?;
+            em.observe(byo_kit::native::TYPE)?;
             em.observe_many(&byo_kit::linked::OBSERVED)?;
             let archives = [
                 val("domain", "files"),
@@ -378,6 +382,7 @@ impl Files {
     }
 
     fn command(&mut self, command: Command) {
+        self.native.learn(&command);
         if byo_kit::device::learn_screen(&command) || self.hear_of_devices(&command) {
             return;
         }
@@ -511,6 +516,9 @@ impl Files {
                 dialog
                     .view
                     .add_places(&page.icons.sources, &page.icons.devices);
+                if self.native.has("file-dialog") {
+                    dialog.use_platform(props);
+                }
                 self.objects
                     .insert(id.to_owned(), Object::Dialog(Box::new(dialog)));
             }

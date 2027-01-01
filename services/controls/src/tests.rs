@@ -2396,6 +2396,41 @@ fn alerts_have_their_buttons_where_they_belong() {
 }
 
 #[test]
+fn alerts_of_the_platform() {
+    let mut t = Test::new();
+    t.send("+native-widgets c:w types='alert no-check button'");
+    let props = "parent=w text=Really field=a danger=go buttons='go=Go\ncancel=Cancel'";
+    let out = t.alert(props, (260, 60), 200);
+    has(
+        &out,
+        "+native-dialog app_-ask-al-window kind=alert title=Hm text=Really parent=app:w field=a {",
+    );
+    has(&out, "+native-item app_-ask-al-b0 label=Go danger");
+    has(
+        &out,
+        "+native-item app_-ask-al-b1 label=Cancel default cancel",
+    );
+    has_not(&out, "app-window");
+    let out = t.send("!press 0 controls:app_-ask-al-b0 text=abc seat=c:s");
+    has(&out, "!press 0 app:ask button=go text=abc seat=c:s");
+    has(
+        &t.send("!close 0 controls:app_-ask-al-window"),
+        "!press 1 app:ask button=cancel",
+    );
+    // It changes where it is.
+    let out = t.send(&format!("?expand 1 app:ask kind=alert title=Wrong {props}"));
+    has(&out, "kind=alert title=Wrong");
+    // What the app puts into it can only be in one of ours, and so can a checkbox here.
+    has(
+        &t.send("!resize 2 app_-ask-al-more width=260 height=56"),
+        "+app-window app_-ask-al-window",
+    );
+    let mut t = Test::new();
+    t.send("+native-widgets c:w types='alert no-check button'");
+    has(&t.alert("check=Always", (260, 60), 200), "+app-window");
+}
+
+#[test]
 fn alerts_are_as_large_as_what_is_in_them() {
     let mut t = Test::new();
     let out = t.alert("parent=w", (350, 60), 200);

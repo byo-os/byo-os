@@ -56,6 +56,7 @@ struct Host {
     nodes: Vec<Element>,
     windows: Vec<WindowState>,
     menus: Vec<Menu>,
+    dialogs: Vec<Dialog>,
     fonts: Vec<FontId>,
 }
 
@@ -79,6 +80,7 @@ impl Host {
             nodes: Vec::new(),
             windows: Vec::new(),
             menus: Vec::new(),
+            dialogs: Vec::new(),
             fonts: Vec::new(),
         }
     }
@@ -102,6 +104,11 @@ impl Host {
             self.menus.push(new.clone());
         }
         self.menus.retain(|m| !frame.menus_gone.contains(&m.id));
+        for new in &frame.dialogs {
+            self.dialogs.retain(|d| d.id != new.id);
+            self.dialogs.push(new.clone());
+        }
+        self.dialogs.retain(|d| !frame.dialogs_gone.contains(&d.id));
         for new in &frame.changed {
             self.nodes.retain(|n| n.id != new.id);
             self.nodes.push(new.clone());
@@ -535,4 +542,39 @@ fn menus_of_the_platform() {
     assert!(!deep.props.contains_key("checked"));
     host.send("-native-menu m");
     assert!(host.menus.is_empty());
+}
+
+#[test]
+fn dialogs_of_the_platform() {
+    let mut host = Host::new();
+    let window = host.window("+view v");
+    host.send(
+        "+native-dialog d kind=alert title=Hm parent=app:main {
+            +native-item go label=Go danger
+            +native-item no label=Cancel cancel default
+        }",
+    );
+    let [dialog] = &host.dialogs[..] else {
+        panic!("{:?}", host.dialogs);
+    };
+    assert_eq!((&*dialog.kind, dialog.window), ("alert", None));
+    assert_eq!(dialog.items.len(), 2);
+    let go = dialog.items[0].id;
+
+    // Its window says which one of the app it is for.
+    host.send("@native-window w:a for='app:main app:box'");
+    assert_eq!(host.dialogs[0].window, Some(window));
+
+    host.engine.input(Input::Widget {
+        node: go,
+        event: "press".into(),
+        props: vec![("text".into(), "abc".into())],
+    });
+    let said = host.said();
+    assert!(
+        said.contains("!press 0 go seat=compositor:seat text=abc"),
+        "{said}"
+    );
+    host.send("-native-dialog d");
+    assert!(host.dialogs.is_empty());
 }

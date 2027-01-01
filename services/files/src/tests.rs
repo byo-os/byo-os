@@ -327,6 +327,34 @@ fn opening() {
 }
 
 #[test]
+fn dialogs_of_the_platform() {
+    let mut t = Test::new("platform");
+    t.send("+native-widgets c:w types=file-dialog");
+    let folder = t.folder.display().to_string();
+    let props = "parent=main multiple filters=\"Images:*.png;Text:*.txt\"";
+    let out = t.send(&format!(
+        "?expand 0 app:d kind=file-dialog folder=\"{folder}\" {props}"
+    ));
+    let has_all = [
+        "+native-dialog v1-window kind=files mode=open",
+        "parent=app:main",
+        "multiple",
+    ];
+    assert!(has_all.iter().all(|p| out.contains(p)), "{out}");
+    assert!(!out.contains("app-window"), "{out}");
+    let out = t.send("!select 0 files:v1-window paths=\"/a\\n/b\" filter=Text");
+    assert!(
+        out.contains("!select 0 app:d paths=\"/a\\n/b\" filter=Text"),
+        "{out}"
+    );
+    let out = t.send("!close 0 files:v1-window");
+    assert!(out.contains("!close 0 app:d"), "{out}");
+    // It doesn't know places that aren't folders here.
+    let out = t.send("?expand 1 app:e kind=file-dialog folder=remote://office/home");
+    assert!(out.contains("+app-window"), "{out}");
+}
+
+#[test]
 fn not_modal() {
     for (props, is_modal) in [("", true), ("modeless", false)] {
         let mut t = Test::new("modeless");

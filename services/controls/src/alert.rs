@@ -67,6 +67,8 @@ struct Alert {
     around: f64,
     /// The space between buttons
     gap: f64,
+    /// The platform shows it. That is only possible with nothing of the app in it, which is known once it was tried.
+    is_native: bool,
 }
 
 #[derive(Default)]
@@ -77,6 +79,9 @@ pub struct Alerts {
     /// What the theme says about that
     around: Option<f64>,
     has_widgets: bool,
+    /// The platform has alerts, and can have a checkbox in them.
+    is_native: bool,
+    has_check: bool,
     gap: Option<f64>,
 }
 
@@ -252,7 +257,7 @@ impl Alert {
             let props = [class(look), Prop::val("events", "resize")];
             em.upsert_with("view", &self.part("try-column"), &props, |em| {
                 self.draw_column(em, "try-", |em| {
-                    match self.shape {
+                    match self.shape.filter(|_| !self.is_native) {
                         None => self.draw_more(em, is_expansion)?,
                         // It stays in the window that is there.
                         Some(_) => {
@@ -374,6 +379,9 @@ impl Alert {
 
     /// What is in it has another height now.
     fn fit(&mut self, out: Out) -> io::Result<()> {
+        if self.is_native {
+            return Ok(());
+        }
         let Some((mut shape, new)) = self.shape.zip(self.measured()) else {
             return Ok(());
         };
@@ -401,7 +409,50 @@ impl Alert {
         !of_people.iter().any(|p| self.client.starts_with(p))
     }
 
+    /// IDs in props belong to whoever says them.
+    fn parent(&self) -> String {
+        let parent = self.get("parent");
+        match parent.contains(':') || self.client.is_empty() {
+            true => parent.to_owned(),
+            false => format!("{}:{parent}", self.client),
+        }
+    }
+
+    /// The platform shows it, with places of its own for everything.
+    fn draw_native(&self, em: &mut Em) -> io::Result<()> {
+        let mut props = vec![Prop::val("kind", "alert")];
+        for name in ["title", "text", "icon", "placeholder", "purpose", "check"] {
+            let value = self.get(name);
+            props.extend((!value.is_empty()).then(|| Prop::val(name.to_owned(), value.to_owned())));
+        }
+        if !self.get("parent").is_empty() {
+            props.push(Prop::val("parent", self.parent()));
+        }
+        if self.has_field() {
+            props.push(Prop::val("field", self.text.clone()));
+        }
+        props.extend(self.is("required").then(|| Prop::flag("required")));
+        props.extend(self.is_checked.then(|| Prop::flag("checked")));
+        em.upsert_with("native-dialog", &self.part("window"), &props, |em| {
+            let (main, way_out) = (self.main(), self.way_out());
+            self.buttons().into_iter().try_for_each(|button| {
+                let mut props = vec![Prop::val("label", button.label.clone())];
+                let flags = [
+                    ("default", button.name == main),
+                    ("cancel", button.name == way_out),
+                    ("danger", button.is_danger),
+                ];
+                props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
+                let id = self.part(&format!("b{}", button.number));
+                em.upsert("native-item", &id, &props)
+            })
+        })
+    }
+
     fn draw_window(&self, em: &mut Em, shape: Shape, is_expansion: bool) -> io::Result<()> {
+        if self.is_native {
+            return self.draw_native(em);
+        }
         let mut window = vec![
             Prop::val("title", self.get("title").to_owned()),
             Prop::flag("heading"),
@@ -416,14 +467,9 @@ impl Alert {
                 }
                 "rounded-b-concentric"
             }
-            parent => {
-                // IDs in props belong to whoever says them.
-                let parent = match parent.contains(':') || self.client.is_empty() {
-                    true => parent.to_owned(),
-                    false => format!("{}:{parent}", self.client),
-                };
+            _ => {
                 window.extend([
-                    Prop::val("parent", parent),
+                    Prop::val("parent", self.parent()),
                     Prop::flag("modal"),
                     Prop::flag("sheet"),
                 ]);
@@ -629,6 +675,8 @@ impl Alerts {
     /// Whether its buttons are those of the platform
     pub fn set_native(&mut self, native: &Native) {
         self.has_widgets = native.has("button");
+        self.is_native = native.has("alert");
+        self.has_check = !native.has("no-check");
     }
 
     /// Those that are already there stay as they are.
@@ -668,6 +716,7 @@ impl Alerts {
             seen: None,
             around,
             gap,
+            is_native: false,
         });
         if !is_new && alert.props == props {
             return alert.draw_expansion(out, seq);
@@ -683,6 +732,11 @@ impl Alerts {
         if old.get("buttons") != alert.props.get("buttons") {
             alert.current = None;
         }
+        let can_be_native = self.is_native && (self.has_check || alert.get("check").is_empty());
+        if alert.is_native && can_be_native {
+            return alert.draw_expansion(out, seq);
+        }
+        alert.is_native = false;
         // Sizes are only told if they change, so those of before still count if it is there.
         if !std::mem::replace(&mut alert.is_trying, true) {
             (alert.column, alert.row) = (None, None);
@@ -714,6 +768,7 @@ impl Alerts {
         let Some(alert) = self.alerts.get_mut(id) else {
             return Ok(false);
         };
+        let can_be_native = self.is_native && (self.has_check || alert.get("check").is_empty());
         let seat: Vec<Prop> = match get(props, "seat") {
             "" => Vec::new(),
             seat => vec![Prop::val("seat", seat.to_owned())],
@@ -728,13 +783,18 @@ impl Alerts {
                     return Ok(true);
                 }
                 alert.column = size();
-                alert.show(out)?;
+                alert.show(out, can_be_native)?;
             }
             ("try-row", "resize") if alert.is_trying => {
                 alert.row = size();
-                alert.show(out)?;
+                alert.show(out, can_be_native)?;
             }
-            ("more", "resize") => alert.more = size().map_or(0.0, |(_, height)| height),
+            ("more", "resize") => {
+                alert.more = size().map_or(0.0, |(_, height)| height);
+                if alert.is_native && alert.more > 0.0 && !alert.is_trying {
+                    alert.show(out, false)?;
+                }
+            }
             // Fonts can have changed since, or what the app has put into it.
             ("column", "resize") if !alert.is_trying => {
                 alert.column = size();
@@ -797,6 +857,10 @@ impl Alerts {
                 Key::Nothing => return Ok(false),
             },
             (part, "press") => {
+                if alert.is_native {
+                    get(props, "text").clone_into(&mut alert.text);
+                    alert.is_checked = has(props, "checked");
+                }
                 let number = part.strip_prefix('b').and_then(|n| n.parse::<usize>().ok());
                 let mut buttons = alert.buttons().into_iter();
                 let Some(button) = number.and_then(|n| buttons.nth(n)) else {
@@ -825,7 +889,7 @@ impl Alert {
             if let Some(shape) = self.shape {
                 self.draw_window(em, shape, true)?;
             }
-            if self.is_trying {
+            if self.is_trying || self.is_native {
                 self.draw_trial(em, true)?;
             }
             Ok(())
@@ -835,11 +899,13 @@ impl Alert {
     }
 
     /// Open the window as soon as its size is known, or change it.
-    fn show(&mut self, out: Out) -> io::Result<()> {
+    fn show(&mut self, out: Out, can_be_native: bool) -> io::Result<()> {
         let Some(shape) = self.measured() else {
             return Ok(());
         };
-        let old = self.shape.replace(shape);
+        let was_native = self.is_native;
+        self.is_native = can_be_native && self.more == 0.0;
+        let old = self.shape.replace(shape).filter(|_| !was_native);
         self.is_trying = false;
         let seat = self.get("seat");
         let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat.to_owned()));
@@ -855,6 +921,10 @@ impl Alert {
             em.patch_with(PARTS, &self.part("all"), &[], |em| {
                 self.draw_window(em, shape, false)
             })?;
+            if self.is_native {
+                // The trial stays, as it has the place for what the app may put into it. The platform sees to the keyboard.
+                return Ok(());
+            }
             // What the app has put into it is in the window now.
             em.destroy("view", &self.part("try"))?;
             match old {

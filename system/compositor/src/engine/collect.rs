@@ -18,8 +18,9 @@ use bevy::ui::{ComputedStackIndex, InterpolationColorSpace, UiGlobalTransform};
 use ttf_parser::Face;
 
 use super::scene::{
-    BoxLook, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId, ImageLook,
-    Look, Mark, Menu, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText, Widget,
+    BoxLook, Dialog, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId,
+    ImageLook, Look, Mark, Menu, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText,
+    Widget,
 };
 use crate::events::seat::Seats;
 use crate::native::{Aria, NativeProps, Slot, WindowOf};
@@ -44,6 +45,7 @@ pub struct Known {
     pub again: HashSet<Entity>,
     pub frame: Frame,
     pub(super) menus: BTreeMap<NodeId, Menu>,
+    pub(super) dialogs: BTreeMap<NodeId, Dialog>,
 }
 
 impl Known {

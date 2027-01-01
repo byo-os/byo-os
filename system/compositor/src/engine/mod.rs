@@ -26,9 +26,9 @@ use byo::protocol::MessageKind;
 
 pub use input::{Input, Phase};
 pub use scene::{
-    BoxLook, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId, ImageLook,
-    KeyLeft, Look, Mark, Menu, MenuItem, NodeId, OutlineLook, Picture, Rgba, Shadow, Text, Typing,
-    Widget, WindowAsk, WindowState,
+    BoxLook, Dialog, Element, Font, FontId, Frame, GlyphRun, Gradient, GradientShape, ImageId,
+    ImageLook, KeyLeft, Look, Mark, Menu, MenuItem, NodeId, OutlineLook, Picture, Rgba, Shadow,
+    Text, Typing, Widget, WindowAsk, WindowState,
 };
 
 pub use crate::native::{Measured, NativeProps, Widget as Asking, Widgets};

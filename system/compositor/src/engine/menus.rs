@@ -1,11 +1,12 @@
-//! Menus that the platform shows, with all that is in them: `native-menu` objects. They have no place in our layout.
+//! Menus and dialogs that the platform shows, with all that is in them: `native-menu` and `native-dialog` objects. They have no
+//! place in our layout.
 
 use std::collections::BTreeMap;
 
 use bevy::prelude::*;
 
 use super::collect::{Known, is_same};
-use super::scene::{Menu, MenuItem, NodeId};
+use super::scene::{Dialog, Menu, MenuItem, NodeId};
 use crate::native::{NativeProps, WindowOf};
 use crate::tree::ByoNode;
 
@@ -31,14 +32,41 @@ pub fn collect(
     >,
     mut gone: RemovedComponents<NativeProps>,
 ) {
-    let is_ours = |n: &ByoNode| matches!(n.kind.as_str(), "native-menu" | "native-item");
+    let is_ours = |n: &ByoNode| {
+        // A window says which ones of apps it is for.
+        let kinds = [
+            "native-menu",
+            "native-dialog",
+            "native-item",
+            "native-window",
+        ];
+        kinds.contains(&n.kind.as_str())
+    };
     // All have to be read, or they would be there the next time.
     let has_gone = gone.read().count() > 0;
     if !has_gone && new_windows.is_empty() && !changed.iter().any(is_ours) {
         return;
     }
     let mut found = BTreeMap::new();
+    let mut dialogs = BTreeMap::new();
     for (entity, node, props) in &all {
+        if node.kind == "native-dialog" {
+            let said = |name: &str| props.0.get(name).map(String::as_str);
+            let parent = said("parent");
+            let window = windows.iter().find(|w| {
+                let of = all.get(w.object).ok().and_then(|(_, _, p)| p.0.get("for"));
+                of.is_some_and(|of| of.split(' ').any(|id| Some(id) == parent))
+            });
+            let dialog = Dialog {
+                id: entity.to_bits(),
+                window: window.map(|w| w.object.to_bits()),
+                kind: said("kind").unwrap_or("alert").to_owned(),
+                props: props.0.clone(),
+                items: items(&nodes, node, 1),
+            };
+            dialogs.insert(dialog.id, dialog);
+            continue;
+        }
         if node.kind != "native-menu" {
             continue;
         }
@@ -62,7 +90,11 @@ pub fn collect(
         };
         found.insert(menu.id, menu);
     }
-    known.keep_menus(found);
+    let known = &mut *known;
+    let (menus, gone) = (&mut known.frame.menus, &mut known.frame.menus_gone);
+    keep(&mut known.menus, found, menus, gone);
+    let (new, gone) = (&mut known.frame.dialogs, &mut known.frame.dialogs_gone);
+    keep(&mut known.dialogs, dialogs, new, gone);
 }
 
 fn items(nodes: &Nodes, of: &ByoNode, depth: u32) -> Vec<MenuItem> {
@@ -81,13 +113,15 @@ fn items(nodes: &Nodes, of: &ByoNode, depth: u32) -> Vec<MenuItem> {
         .collect()
 }
 
-impl Known {
-    /// Have exactly these, and say which of them are new or different.
-    fn keep_menus(&mut self, new: BTreeMap<NodeId, Menu>) {
-        let gone = self.menus.keys().filter(|id| !new.contains_key(id));
-        self.frame.menus_gone.extend(gone);
-        let changed = new.values().filter(|m| self.menus.get(&m.id) != Some(m));
-        self.frame.menus.extend(changed.cloned());
-        self.menus = new;
-    }
+/// Have exactly these, and say which of them are new or different, and which have gone.
+fn keep<T: Clone + PartialEq>(
+    known: &mut BTreeMap<NodeId, T>,
+    found: BTreeMap<NodeId, T>,
+    new: &mut Vec<T>,
+    gone: &mut Vec<NodeId>,
+) {
+    gone.extend(known.keys().filter(|id| !found.contains_key(id)));
+    let changed = found.iter().filter(|(id, one)| known.get(id) != Some(one));
+    new.extend(changed.map(|(_, one)| one.clone()));
+    *known = found;
 }

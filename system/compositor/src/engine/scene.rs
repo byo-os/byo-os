@@ -45,6 +45,9 @@ pub struct Frame {
     /// Those that are new or different, each with all that is in it. See “Menus” in `platforms/WIDGETS.md`
     pub menus: Vec<Menu>,
     pub menus_gone: Vec<NodeId>,
+    /// The same for questions and dialogs for files, see “Dialogs” there
+    pub dialogs: Vec<Dialog>,
+    pub dialogs_gone: Vec<NodeId>,
     /// Something moves, so the next frame has to come soon.
     pub is_moving: bool,
 }
@@ -62,6 +65,8 @@ impl Frame {
             && self.typing.is_none()
             && self.menus.is_empty()
             && self.menus_gone.is_empty()
+            && self.dialogs.is_empty()
+            && self.dialogs_gone.is_empty()
     }
 }
 
@@ -75,6 +80,19 @@ pub struct Menu {
     /// What it opens next to, as `x y width height` in the window. It is below that, or a point.
     pub at: [f32; 4],
     pub props: BTreeMap<String, String>,
+    pub items: Vec<MenuItem>,
+}
+
+/// A question, or a dialog for choosing files, that the platform shows
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Dialog {
+    pub id: NodeId,
+    /// The window that it is about, if there is one
+    pub window: Option<NodeId>,
+    /// `alert` or `files`
+    pub kind: String,
+    pub props: BTreeMap<String, String>,
+    /// The buttons of an alert
     pub items: Vec<MenuItem>,
 }
 

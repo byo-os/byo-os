@@ -215,7 +215,7 @@ With `app-menu`, too, the first menu is the one with the name of the app, with `
 
 ## Dialogs
 
-**No daemon makes these yet.** With `alert` or `file-dialog` in the types, questions and dialogs for choosing files are those of the platform. They have no place in the layout, either: what is in them comes with `Frame::dialogs`, and they close
+With `alert` or `file-dialog` in the types, questions and dialogs for choosing files are those of the platform. They have no place in the layout, either: what is in them comes with `Frame::dialogs`, and they close
 if they are in `Frame::dialogs_gone`.
 
 ```

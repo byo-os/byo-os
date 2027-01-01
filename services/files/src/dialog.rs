@@ -53,6 +53,8 @@ pub struct Dialog {
     name: String,
     folder_name: String,
     question: Option<Question>,
+    /// What the platform is told for a dialog of its own, unless it is drawn here
+    native: Option<Vec<Prop>>,
 }
 
 impl Dialog {
@@ -117,7 +119,52 @@ impl Dialog {
             name: byo_kit::files::allowed(get(props, "name").unwrap_or_default()),
             folder_name: String::new(),
             question: None,
+            native: None,
         }
+    }
+
+    /// Have the platform show one of its own. It only knows folders of this computer.
+    pub fn use_platform(&mut self, props: &[Prop]) {
+        let folder = get(props, "folder").map(PathBuf::from);
+        if has(props, "within") || folder.as_deref().is_some_and(|f| !place::is_local(f)) {
+            return;
+        }
+        let mode = match self.mode {
+            Mode::Open => "open",
+            Mode::Save => "save",
+            Mode::Folder => "folder",
+        };
+        let mut all = vec![
+            val("kind", "files"),
+            val("mode", mode),
+            val("title", &*self.title),
+            val("accept", &*self.accept),
+        ];
+        let filters = ["filters", "filter"].map(|name| Some((name, get(props, name)?)));
+        all.extend(filters.into_iter().flatten().map(|(n, v)| val(n, v)));
+        let folder = folder.filter(|f| f.is_dir());
+        all.extend(folder.map(|f| val("folder", f.to_string_lossy())));
+        if self.mode == Mode::Save {
+            all.push(val("name", &*self.name));
+        } else {
+            flag_if(&mut all, "multiple", has(props, "multiple"));
+        }
+        all.extend(self.parent.as_deref().map(|p| val("parent", p)));
+        flag_if(&mut all, "modeless", self.is_modeless);
+        self.native = Some(all);
+    }
+
+    /// What was chosen in that of the platform
+    fn chosen_there(&mut self, props: &[Prop]) -> End {
+        let paths = get(props, "paths").unwrap_or_default().lines();
+        let paths: Vec<PathBuf> = paths.map(PathBuf::from).collect();
+        if paths.is_empty() || !paths.iter().all(|p| p.is_absolute()) {
+            return End::Closed;
+        }
+        let filter = get(props, "filter");
+        let filter = filter.and_then(|f| self.filters.iter().position(|(name, _)| name == f));
+        self.filter = filter.unwrap_or(self.filter);
+        self.chosen(&paths)
     }
 
     fn id(&self, part: &str) -> String {
@@ -125,6 +172,9 @@ impl Dialog {
     }
 
     pub fn draw(&mut self, folders: &mut Folders, page: &mut Page) {
+        if let Some(props) = &self.native {
+            return page.put("native-dialog", &self.id("window"), props);
+        }
         let mut props = vec![
             val("title", &*self.title),
             val("width", self.size.0.to_string()),
@@ -412,6 +462,7 @@ impl Dialog {
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let end = match (part, kind) {
             ("window", "close") => Some(End::Closed),
+            ("window", "select") => Some(self.chosen_there(props)),
             ("window", "configure") => {
                 // The dialog itself isn't in anything, but its window is somewhere.
                 if self.view.place(props) {
