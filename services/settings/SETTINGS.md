@@ -148,12 +148,13 @@ These are about [phones](../PHONES.md) and touchscreens:
 | `home pages` | the apps on the [home screen](../../apps/launcher/HOME.md), a list with a line for each page. `byo-settings delete home pages` goes back to how it was at first |
 | `home dock-size` | how many of the apps kept in the dock are there, `0` to `4` |
 | `sidebars navigation-tabs` | where apps show their sidebar on a phone: `tabs` or `pages`, and `org.example.App=tabs` for single apps, with spaces between them |
-| `keyboard show` | when the [keyboard on the screen](../keyboard/KEYBOARD.md) is there: `auto`, `always` or `never` |
-| `keyboard layouts` | `auto`, or those that people want, such as `en de` |
+| `keyboard show` | when the [keyboard on the screen](../keyboard/KEYBOARD.md) is there: `auto`, `always`, `pinned` or `never` |
+| `keyboard layouts` | `auto`, or those that people want, such as `en de+dvorak` |
 | `keyboard size` | `small`, `normal` or `large` |
 | `keyboard capitals`, `full-stops`, `previews` | whether sentences begin with a capital letter, two spaces make a full stop, and letters are shown above the finger |
 | `keyboard panel` | whether the [keyboard on a desktop](../keyboard/KEYBOARD.md#on-a-desktop) is shown, `true` or `false` |
 | `keyboard panel-width`, `function-keys` | how wide that is in pixels, and whether it has F1 and so on |
+| others in `keyboard` | words, keys, where it is and so on, see [`KEYBOARD.md`](../keyboard/KEYBOARD.md) |
 
 ## Themes
 

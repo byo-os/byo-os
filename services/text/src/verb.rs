@@ -17,12 +17,58 @@ pub enum Case {
     Title,
 }
 
+/// At which side one begins to read a paragraph
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Side {
+    Left,
+    Right,
+    /// Both, and the paragraph as a whole begins at the right or not.
+    Mixed {
+        is_right: bool,
+    },
+}
+
+/// Letters that are read from the right, such as Hebrew, Arabic, Syriac and N’Ko
+fn is_from_right(c: char) -> bool {
+    matches!(c as u32,
+        0x0590..=0x08ff | 0xfb1d..=0xfdff | 0xfe70..=0xfeff | 0x1_0800..=0x1_0fff | 0x1_e800..=0x1_efff
+        | 0x200f | 0x202b | 0x202e | 0x2067)
+}
+
+impl Side {
+    pub fn of(text: &str) -> Self {
+        let mut letters = text
+            .chars()
+            .filter(|c| c.is_alphabetic() || is_from_right(*c));
+        let Some(first) = letters.next() else {
+            return Self::Left;
+        };
+        let is_right = is_from_right(first);
+        if !is_right && !letters.any(is_from_right) {
+            return Self::Left;
+        }
+        // Numbers are read from the left, also in Arabic.
+        let is_from_left = |c: char| c.is_alphanumeric() && !is_from_right(c) || c.is_numeric();
+        match is_right && !text.contains(is_from_left) {
+            true => Self::Right,
+            false => Self::Mixed { is_right },
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Verb {
     /// Move the caret. With `extend`, the selection goes along.
     Move {
         by: Step,
         forwards: bool,
+        extend: bool,
+    },
+    /// The same, to where that is for the eye, whichever way the text goes there. Before it is done, it becomes a
+    /// [`Verb::Move`] with [`Verb::seen`], unless only the compositor knows where that is.
+    Side {
+        by: Step,
+        is_right: bool,
         extend: bool,
     },
     /// Delete the selection, or else as far as that.
@@ -167,7 +213,17 @@ impl Verb {
             Some("backward" | "left" | "up") => Some(false),
             Some(_) => None,
         };
+        let side = match prop(props, "to") {
+            Some("left") => Some(false),
+            Some("right") => Some(true),
+            _ => None,
+        };
         Some(match kind.as_str() {
+            "move" if side.is_some() => Self::Side {
+                by: by(Step::Character)?,
+                is_right: side?,
+                extend: flag(props, "extend"),
+            },
             "move" => Self::Move {
                 by: by(Step::Character)?,
                 forwards: forwards(true)?,
@@ -268,8 +324,11 @@ impl Verb {
         };
         let edge = if ctrl || meta { Step::All } else { Step::Line };
         Some(match key {
-            "ArrowLeft" => to(by, false),
-            "ArrowRight" => to(by, true),
+            "ArrowLeft" | "ArrowRight" => Self::Side {
+                by,
+                is_right: key == "ArrowRight",
+                extend,
+            },
             "Home" => to(edge, false),
             "End" => to(edge, true),
             "ArrowUp" if is_multiline => to(rows, false),
@@ -309,6 +368,31 @@ impl Verb {
                 _ => return None,
             },
             _ => return None,
+        })
+    }
+
+    /// What going to a side is in text that is read from the right, or not. `None` if that isn't the same
+    /// everywhere in it, and the compositor has to say where that is.
+    pub fn seen(self, side: Side) -> Option<Self> {
+        let Self::Side {
+            by,
+            is_right,
+            extend,
+        } = self
+        else {
+            return Some(self);
+        };
+        let forwards = match side {
+            Side::Left => is_right,
+            Side::Right => !is_right,
+            Side::Mixed { .. } if by == Step::Character => return None,
+            // Words and lines are as in the paragraph, as on a Mac.
+            Side::Mixed { is_right: starts } => is_right != starts,
+        };
+        Some(Self::Move {
+            by,
+            forwards,
+            extend,
         })
     }
 
@@ -464,6 +548,9 @@ impl Verb {
                 Some(place) => editor.put_caret(seat, place, extend),
                 None => editor.move_caret(seat, step(by), forwards, extend),
             },
+            Self::Side { extend, .. } => {
+                editor.put_caret(seat, place.unwrap_or(head), extend);
+            }
             // Before the text goes to the paragraph above, it is no item of a list any more.
             Self::Delete {
                 by: Step::Character,

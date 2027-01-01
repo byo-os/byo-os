@@ -32,6 +32,7 @@ mod remote;
 mod samples;
 mod screens;
 mod scrims;
+mod shrunk;
 mod signs;
 mod spaces;
 mod swipe;
@@ -182,6 +183,8 @@ struct Reserve {
     is_safe: bool,
     /// It is a keyboard on the screen, which comes and goes.
     is_keyboard: bool,
+    /// A finger has hold of it.
+    is_pulled: bool,
 }
 
 struct Daemon {
@@ -1872,6 +1875,7 @@ impl Daemon {
     fn change_screens(&mut self) -> io::Result<()> {
         if self.read_screens()? {
             self.follow_screens()?;
+            self.follow_insets()?;
             self.arrange_all()?;
             self.show_active();
         }
@@ -1911,6 +1915,7 @@ impl Daemon {
         if self.read_screens()? {
             self.follow_screens()?;
         }
+        self.follow_insets()?;
         self.arrange_all()?;
         // Until there was a screen, nobody could have the focus.
         match is_first {

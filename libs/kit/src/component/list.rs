@@ -27,6 +27,7 @@ const FILES: &[(&str, &str)] = files![
     "input-dictionaries",
     "jujutsu",
     "ladybird",
+    "language-model",
     "lexicon",
     "libfido2",
     "man",
@@ -51,6 +52,7 @@ const FILES: &[(&str, &str)] = files![
     "udisks",
     "wenquanyi",
     "whisper",
+    "words",
     "xwayland",
 ];
 
@@ -91,6 +93,10 @@ const SCRIPTS: &[(&str, &str)] = &[
     (
         "input-dictionaries",
         include_str!("../../../../libs/conversion/fetch.sh"),
+    ),
+    (
+        "words",
+        include_str!("../../../../services/components/scripts/words.sh"),
     ),
 ];
 

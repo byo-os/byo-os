@@ -139,6 +139,19 @@ interface like the file, with up to 15 letters), `plugin` (NetworkManager can't 
 
 Passwords only go to NetworkManager: they are in no object, no log and no argument of a program.
 
+## Feeling keys
+
+`key-feedback` says what the computer can do when a key on the screen is pressed: the flag `sound` if it can click, and `haptics` if it can vibrate.
+`.tap` does it, with the same flags. Only the [keyboard](../keyboard/KEYBOARD.md) may send that.
+
+```
++key-feedback key-feedback sound haptics
+.tap hardware:key-feedback haptics
+```
+
+The sound is a few milliseconds long, made here, and played with `pw-play`, `paplay` or `afplay`. Motors are those that `feedbackd` has, as on phones with
+Linux. This was not tried with a real one yet.
+
 ## Where it is from
 
 | | |

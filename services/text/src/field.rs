@@ -18,7 +18,7 @@ use byo_kit::spelling::Spelling;
 use crate::edit::{Editor, SpanKind};
 use crate::native::Shown;
 use crate::rich::{BOLD, Block, CODE, ITALIC, Look, STRIKE, UNDERLINE};
-use crate::verb::{Habit, Keys};
+use crate::verb::{Habit, Keys, Side};
 use crate::vim::Vim;
 use crate::{flag, prop};
 
@@ -91,6 +91,9 @@ pub enum Unsaved {
 pub struct Person {
     /// Where the caret wants to be in lines when it goes up and down
     pub goal: Option<f32>,
+    /// The caret is at the character before it, if it is still at that place. Where text changes its direction, that
+    /// is somewhere else.
+    pub upstream: Option<usize>,
     /// Moving selects, as after C-Space in Emacs.
     pub is_marking: bool,
     /// What was yanked just now, and which one that is of those that were killed
@@ -436,10 +439,27 @@ impl Field {
     }
 
     /// The pointer or a message has moved the caret of a seat.
+    /// Whether the caret of someone is at the character before it
+    fn is_upstream(&self, seat: &str, at: usize) -> bool {
+        self.people
+            .get(seat)
+            .is_some_and(|p| p.upstream == Some(at))
+    }
+
+    /// Where the text changes its direction, the caret stays at what was typed.
+    pub fn stay_at_typed(&mut self, seat: &str) {
+        let head = self.editor.seat(seat).head;
+        let paragraph = self.editor.paragraph(head);
+        let side = Side::of(&self.editor.text()[paragraph]);
+        let is_mixed = matches!(side, Side::Mixed { .. }) && !self.is_secret();
+        self.person(seat).upstream = is_mixed.then_some(head);
+    }
+
     pub fn moved(&mut self, seat: &str) {
         let has_vim = self.has_vim();
         let person = self.person(seat);
         person.goal = None;
+        person.upstream = None;
         person.is_typing = false;
         person.is_marking = false;
         person.yanked = None;
@@ -713,6 +733,9 @@ impl Field {
                         format!("{index}-{} {caret}/50 rounded-sm", index + 1)
                     }
                     Some(_) => format!("{index} w-[8px] {caret}/50"),
+                    None if inside == 0 && self.is_upstream(seat, at) => {
+                        format!("{index} {caret} upstream")
+                    }
                     None => format!("{index} {caret}"),
                 });
             }
@@ -793,7 +816,8 @@ impl Field {
         }
         let shape = match self.editor.is_multiline {
             true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
-            true => "break-words w-full",
+            // Arabic and Hebrew begin at the right.
+            true => "break-words w-full text-start",
             false => "whitespace-nowrap shrink-0",
         };
         for (i, paragraph) in wanted.iter().enumerate() {

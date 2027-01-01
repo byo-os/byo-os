@@ -168,6 +168,8 @@ pub struct ViewFields {
     pub pointer_lock: bool,
     // As long as it has the mouse, shortcuts of others don't take keys from it, unless they are for `always`
     pub all_keys: bool,
+    // At the top level: also below the keyboard that takes a part of the screen (`screen-inset`, see SCREENS.md)
+    pub whole_screen: bool,
     // Someone who presses it may be about to drag it (see INPUT.md)
     pub draggable: bool,
     // What fingers do on it: `none` if it handles all of that, `scroll` if it scrolls by itself

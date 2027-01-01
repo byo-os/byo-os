@@ -81,7 +81,11 @@ static DOMAINS: [Domain; 66] = [
     domain("global", "", "", ""),
     domain("home", "", "pages dock-size", ""),
     domain("input", "sources predictions wide-space shift-switches wide-punctuation similar-sounds learn", "", ""),
-    domain("keyboard", "", "show layouts size capitals full-stops previews", ""),
+    domain("keyboard",
+        "never suggestions corrections learn emoji-suggestions multilingual swipe smart-punctuation stickers pad-typing",
+        "show layouts size capitals full-stops previews number-row modifiers arrows number-pad \
+         dictation-key writing-tools trackpad pads place place-sideways haptics sounds",
+        "moved panel panel-width panel-place panel-keys panel-trackpad large-keys function-keys"),
     domain("keys", "", "keyboard-navigation style text-editing", ""),
     domain("launcher", "", "on-desktop pinned style view", ""),
     domain("lock", "", "", "after keys sleep"),

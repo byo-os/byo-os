@@ -692,6 +692,21 @@ fn do_not_disturb() {
 }
 
 #[test]
+fn a_keyboard_that_is_always_there() {
+    let (mut panel, now) = (panel(), Instant::now());
+    feed(&mut panel, "!change 0 keyboard value=always", now);
+    let out = feed(&mut panel, "!click 0 controls", now);
+    assert!(out.contains("+switch ctl-keyboard checked=false"), "{out}");
+    let out = feed(&mut panel, "!change 1 ctl-keyboard checked=true", now);
+    assert!(out.contains(".set keyboard value=pinned"), "{out}");
+    // It is as it was before then, whoever has changed it.
+    let out = feed(&mut panel, "!change 2 ctl-keyboard checked=false", now);
+    assert!(out.contains(".set keyboard value=always"), "{out}");
+    let out = feed(&mut panel, "!change 3 keyboard value=pinned", now);
+    assert!(out.contains("ctl-keyboard checked=true"), "{out}");
+}
+
+#[test]
 fn icons_without_anything_in_them() {
     let mut panel = Panel::new(Vec::new());
     let now = Instant::now();

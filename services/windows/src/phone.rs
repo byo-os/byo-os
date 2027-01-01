@@ -7,6 +7,7 @@ use std::time::Instant;
 
 use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
+use byo_kit::motion::FIRM;
 use byo_kit::out::{flag, val};
 
 use crate::cards::View;
@@ -58,6 +59,8 @@ pub struct Space {
     bottom: f64,
     /// How high the keyboard is now, together with that bar
     pub keyboard: f64,
+    /// A finger pulls the keyboard down, and everything has to stay right above it.
+    pub is_pulled: bool,
     /// What a camera covers at the left and right if the phone is on its side
     sides: (f64, f64),
 }
@@ -115,6 +118,10 @@ pub struct Place {
     pub most: Size,
     /// It is in the middle of the screen instead of at its lower end.
     pub is_middle: bool,
+    /// How high the keyboard is that it makes space for
+    keyboard: f64,
+    /// It gets to its place as the keyboard does, as that has come or left.
+    glides: bool,
 }
 
 impl Place {
@@ -542,6 +549,12 @@ impl Window {
             false => root.push(self.phone_order(on)),
         }
         root.extend(self.shift.props());
+        if is_sheet && on.place.glides {
+            let firm = FIRM.name();
+            let moves = format!("{}, top {firm}, height {firm}", self.shift.transition());
+            root.retain(|p| p.key() != "transition");
+            root.push(val("transition", moves));
+        }
         if on.place.is_middle {
             root.extend(["enter", "exit"].map(|name| val(name, "opacity-0 scale-95")));
         } else if is_sheet {
@@ -575,6 +588,8 @@ impl Window {
         };
         content.extend((!events.is_empty()).then(|| val("events", events)));
         content.extend(self.phone_covered(on));
+        let moves = on.place.safe.filter(|_| on.place.glides);
+        content.extend(moves.map(|_| val("transition", format!("safe-area {}", FIRM.name()))));
         (mask, content)
     }
 
@@ -796,6 +811,10 @@ impl Daemon {
             top: most(1, false).max(self.below_camera(here)),
             bottom: most(3, false).max(self.home_height()),
             keyboard: most(3, true),
+            is_pulled: self
+                .reserved
+                .iter()
+                .any(|r| r.is_pulled && self.is_beside(r, here)),
             sides: (
                 beside(0).max(self.covered_in_host(3)),
                 beside(2).max(self.covered_in_host(1)),
@@ -862,7 +881,11 @@ impl Daemon {
             true => Kind::Sheet,
             false => Kind::Page,
         };
-        let place = window.place_on_phone(&on, kind, host.is_none(), &space);
+        let mut place = window.place_on_phone(&on, kind, host.is_none(), &space);
+        place.keyboard = space.keyboard;
+        let is_new = on.place == Place::default();
+        let has_moved = on.place.keyboard != place.keyboard && !is_new;
+        place.glides = (has_moved || on.place.glides) && !space.is_pulled;
         let is_other = on.place != place || on.host != host;
         (on.place, on.host) = (place, host);
         window.phone = Some(on);

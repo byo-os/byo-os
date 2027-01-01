@@ -226,7 +226,7 @@ pub fn reachable(all: &Screens) -> Vec<Place> {
     let others = others.filter(|s| Some(&s.id) != main.map(|m| &m.id));
     // A phone isn't next to anything.
     let others = others.filter(|s| !is_phone && !s.is_phone());
-    main.into_iter().chain(others).map(|s| s.place).collect()
+    main.into_iter().chain(others).map(Screen::whole).collect()
 }
 
 /// The pointer of someone else, who has come in over an edge and can go back there

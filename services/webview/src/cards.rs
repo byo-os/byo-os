@@ -7,18 +7,38 @@ use byo_kit::page::{Page, flag_if};
 use crate::asks::Ask;
 use crate::wire::Value;
 
+/// What a field of a page is for, as `input-purpose` says it. `ime` is the `InputMethodState` of the engine, with the
+/// `inputmode` of the field. It is empty for ordinary text, and if the page has no field.
+pub fn purpose(ime: &Value) -> &'static str {
+    if !ime.get("is_enabled").flag() {
+        return "";
+    }
+    if ime.get("is_sensitive").flag() {
+        return "password";
+    }
+    match &*ime.get("input_mode").text() {
+        "Telephone" => "tel",
+        "URL" => "url",
+        "Email" => "email",
+        "Numeric" => "numeric",
+        "Decimal" => "decimal",
+        "Search" => "search",
+        // `None` is for pages with keys of their own, which not all of them have.
+        _ => "",
+    }
+}
+
 /// What a page is told about. Input methods only see those that take text. A finger scrolls it.
-pub fn input(takes_text: bool, is_secret: bool) -> Vec<Prop> {
+pub fn input(takes_text: bool, purpose: &'static str) -> Vec<Prop> {
     let mut events = String::from(
         "pointerdown,pointerup,pointercancel,pointermove,pointerleave,scroll,pinch,keydown,keyup,focus,blur",
     );
     if takes_text {
         events += ",textinput,composition";
     }
-    let purpose = if is_secret {
-        val("input-purpose", "password")
-    } else {
-        Prop::remove("input-purpose")
+    let purpose = match purpose {
+        "" => Prop::remove("input-purpose"),
+        purpose => val("input-purpose", purpose),
     };
     vec![
         val("events", events),

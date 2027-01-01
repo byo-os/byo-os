@@ -17,6 +17,9 @@ the bar, and a picture just fills everything.
 These are for what is inside of the view, not for itself. A value can be `inherit`, to change only
 the others.
 
+If that changes, it does so at once, or with a transition of its own, such as `transition="safe-area 200ms ease-out"`. All that is inside
+moves together then, as above a keyboard that comes or leaves. `all` isn't about it.
+
 ## Making space
 
 All that is inside inherits it, no matter which client it is from. So a `file-browser` has the

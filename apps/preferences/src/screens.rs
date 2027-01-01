@@ -191,7 +191,10 @@ impl Displays {
         let mut own: Vec<_> = self.known.iter().filter(|s| s.of.is_none()).collect();
         // `byo-windows` numbers them in the same way.
         own.sort_by_key(|&s| (Some(&s.id) != main.as_ref(), s.key()));
-        self.places = own.iter().map(|s| (s.key().to_owned(), s.place)).collect();
+        self.places = own
+            .iter()
+            .map(|s| (s.key().to_owned(), s.whole()))
+            .collect();
         self.drag = None;
         true
     }

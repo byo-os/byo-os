@@ -318,6 +318,41 @@ fn panels_keep_their_space() {
     has(&t.send("-reserve w:panels"), "width=1000 height=764");
 }
 
+/// A keyboard that is always there makes the screen lower.
+#[test]
+fn windows_get_lower_above_a_keyboard() {
+    let screen = |t: &mut Test, height: u32, inset: u32| {
+        let inset_prop = if inset > 0 {
+            format!("inset-bottom={inset}")
+        } else {
+            String::new()
+        };
+        t.send(&format!(
+            "!resize 0 screen width=1000 height={height} \
+             +screen c:s name=S x=0 y=0 width=1000 height={height} scale=1 main {inset_prop}"
+        ))
+    };
+    let mut t = Test::new();
+    screen(&mut t, 800, 0);
+    t.open("a", "width=400 height=600 x=100 y=136");
+    t.open("small", "width=400 height=100 x=100 y=136");
+    t.open("moved", "width=400 height=600 x=100 y=136");
+    let out = screen(&mut t, 400, 400);
+    has(&out, "width=400 height=364");
+    assert_eq!(t.at("a"), (100.0, 0.0));
+    assert_eq!(t.at("small"), (100.0, 100.0));
+    for name in ["a", "moved"] {
+        t.send(&format!("@app-window app:{name} width=400 height=364"));
+    }
+    t.0.windows.get_mut("app:moved").unwrap().at.x = 300.0;
+    let out = screen(&mut t, 800, 0);
+    has(&out, "width=400 height=600");
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    // Someone wanted that one there.
+    assert_eq!(t.at("moved"), (300.0, 0.0));
+    assert!(t.window("moved").shrunk.is_none());
+}
+
 #[test]
 fn super_moves_windows() {
     let mut t = Test::new();

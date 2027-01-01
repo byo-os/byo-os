@@ -46,6 +46,8 @@ pub struct MeasureRequest {
     pub seq: u64,
     /// Not about all of a text, but the caret before this character
     pub index: Option<usize>,
+    /// The caret is at the character before it, where the text changes its direction.
+    pub is_upstream: bool,
     /// Not how large it is, but how large it would have to be to show all that is in it
     pub is_fit: bool,
 }
@@ -80,7 +82,8 @@ fn respond_to_measures(
                 .and_then(|e| texts.get(e).ok());
             let caret = text.map(|(props, block, node, transform)| {
                 let content = props.content.as_deref().unwrap_or_default();
-                let rect = caret_in_window(content, block, node, transform, index);
+                let rect =
+                    caret_in_window(content, block, node, transform, (index, req.is_upstream));
                 let scale = node.inverse_scale_factor;
                 [rect.width(), rect.height(), rect.min.x, rect.min.y]
                     .map(|v| format!("{:.1}", v * scale))
@@ -105,7 +108,7 @@ fn respond_to_measures(
             } else if let Ok(node) = parts.get(entity) {
                 // Windows only position their layers on the screen.
                 let screen = screens.of(Some(node))?;
-                let (w, h) = (screen.place.width, screen.place.height);
+                let (w, h) = (screen.place.width, screen.rest().height);
                 Some((w, h, w, h))
             } else {
                 computed_nodes.get(entity).ok().map(compute_dimensions)

@@ -1,6 +1,7 @@
-//! What fingers on the surface mean: moving, tapping, scrolling, swiping. Nothing here knows where that goes.
+//! What fingers on a trackpad mean: moving, tapping, scrolling, swiping. Nothing here knows where that goes. `byo-trackpad` and
+//! the keyboard on the screen have one.
 
-use byo_kit::motion::Point;
+use crate::motion::Point;
 
 /// How far a finger moves by accident, in logical pixels
 const STILL: f64 = 4.0;

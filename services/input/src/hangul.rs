@@ -175,6 +175,17 @@ impl Syllable {
         })
     }
 
+    /// A vowel, or a part of one that changes what is there
+    pub fn push_stroke(&mut self, stroke: char) -> Option<String> {
+        if let ([.., last], true) = (self.medial.as_mut_slice(), self.last.is_empty())
+            && let Some((.., new)) = STROKES.iter().find(|s| (s.0, s.1) == (*last, stroke))
+        {
+            *last = *new;
+            return None;
+        }
+        self.push_vowel(stroke)
+    }
+
     /// The same with three sets, where what is at the end stays there
     pub fn push_vowel_after(&mut self, letter: char) -> Option<String> {
         if self.last.is_empty() {
@@ -190,6 +201,46 @@ impl Syllable {
     pub fn pop(&mut self) -> bool {
         let parts = [&mut self.last, &mut self.medial, &mut self.initial];
         parts.into_iter().any(|part| part.pop().is_some())
+    }
+}
+
+/// What a stroke makes of a vowel: `ㆍ` after `ㅣ` is `ㅏ`, and so on, as on phones in Korea (Cheonjiin). `‥` are two dots
+/// that wait for a line.
+const STROKES: [(char, char, char); 23] = [
+    ('ㅣ', 'ㆍ', 'ㅏ'),
+    ('ㅏ', 'ㆍ', 'ㅑ'),
+    ('ㅏ', 'ㅣ', 'ㅐ'),
+    ('ㅑ', 'ㅣ', 'ㅒ'),
+    ('ㆍ', 'ㆍ', '‥'),
+    ('ㆍ', 'ㅣ', 'ㅓ'),
+    ('‥', 'ㅣ', 'ㅕ'),
+    ('ㅓ', 'ㅣ', 'ㅔ'),
+    ('ㅕ', 'ㅣ', 'ㅖ'),
+    ('ㆍ', 'ㅡ', 'ㅗ'),
+    ('‥', 'ㅡ', 'ㅛ'),
+    ('ㅗ', 'ㅣ', 'ㅚ'),
+    ('ㅚ', 'ㆍ', 'ㅘ'),
+    ('ㅘ', 'ㅣ', 'ㅙ'),
+    ('ㅡ', 'ㆍ', 'ㅜ'),
+    ('ㅜ', 'ㆍ', 'ㅠ'),
+    ('ㅜ', 'ㅣ', 'ㅟ'),
+    ('ㅠ', 'ㅣ', 'ㅝ'),
+    ('ㅝ', 'ㅣ', 'ㅞ'),
+    ('ㅡ', 'ㅣ', 'ㅢ'),
+    // Back to what it was, for whoever has pressed it too often
+    ('ㅑ', 'ㆍ', 'ㅏ'),
+    ('ㅠ', 'ㆍ', 'ㅜ'),
+    ('‥', 'ㆍ', 'ㆍ'),
+];
+
+/// A letter of Korean that a key has by itself
+pub fn on_screen(key: &str) -> Option<Letter> {
+    let mut chars = key.chars();
+    let one = chars.next().filter(|_| chars.next().is_none())?;
+    match one {
+        'ㄱ'..='ㅎ' => Some(Letter::Consonant(one)),
+        'ㅏ'..='ㅣ' | 'ㆍ' => Some(Letter::Vowel(one)),
+        _ => None,
     }
 }
 

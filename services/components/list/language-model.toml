@@ -1,0 +1,13 @@
+name = "Language model for typing"
+to = "suggest words that fit what you write on the on-screen keyboard"
+why = "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
+from = "huggingface.co/ibm-granite/granite-4.0-350m-base-GGUF"
+license = "Apache 2.0"
+kind = "model"
+used-by = ["On-Screen Keyboard"]
+
+[download]
+to = "language-models/typing"
+files = [
+  { url = "https://huggingface.co/ibm-granite/granite-4.0-350m-base-GGUF/resolve/b2628819fb4e3ee4a42988e532483124b3366bd2/granite-4.0-350m-base-Q4_K_M.gguf", sha256 = "2c22ed74d6c11791eb017886e1356ae11a6b8207b1ab2c1dfee047370110389a", bytes = 236979072, name = "model.gguf" },
+]

@@ -48,6 +48,8 @@ rules = [
   # Whoever turns the screen of a phone turns all that is on it. Apps say what they want in their windows.
   "deny  make    orientation-sensor,screen-orientation",
   "deny  ask     screen-settings?turn",
+  # It takes a part of the screen away from all others. Only a keyboard that is always there does.
+  "deny  make    screen-inset",
   # Only the compositor has screens. More of them, and what is on one, are for `screens`.
   "deny  make    screen,virtual-screen,screen-copy",
   "deny  ask     screen?add,remove",
@@ -69,6 +71,12 @@ rules = [
   # Keys that work everywhere, such as for locking the screen, are pressed by people.
   "deny  event   shortcut!*",
   "deny  event   screen-edge!*",
+  "deny  event   ime!*",
+  # What an app expects someone to write, such as names in a conversation, is for the keyboard. That it clicks says when a key
+  # is pressed.
+  "deny  observe typing-hints",
+  "deny  make    key-feedback",
+  "deny  ask     key-feedback?*",
   "allow ask     *?*",
   # A text on the lock screen, where people trust what they read
   "deny  ask     locker?note",
@@ -132,6 +140,10 @@ rules = [
   "deny  make    agent-sessions,writing-tools",
   "deny  observe agent-sessions",
   "deny  ask     agent-sessions?*",
+  # Who pretends to be a language model gets to know what someone types. Only the keyboard asks it.
+  "deny  make    language-model",
+  "deny  handle  language-model?*",
+  "deny  ask     language-model?*",
   # These send text to whomever someone has chosen, and could cost them something.
   "deny  ask     writing-tools?*",
   # What is spoken into the microphone. People should know why it is on, so only their choice in a menu begins it.
@@ -219,6 +231,10 @@ rules = [
   "deny  ask     *?screenshot,picture",
   "allow ask     *?@focus",
 ]
+
+# Clears the words that the keyboard on the screen has learned
+[profile.learned-words]
+rules = ["allow ask keyboard?forget"]
 
 # Screen readers, recorders and so on
 [profile.screen]

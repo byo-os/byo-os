@@ -35,6 +35,7 @@ members = [
     "apps/trackpad",
     "services/pickers",
     "services/share",
+    "services/inference",
     "services/shelf",
     "services/mail",
     "apps/mail",
@@ -82,6 +83,7 @@ members = [
     "libs/codes",
     "libs/faces",
     "libs/kit",
+    "libs/words",
     "libs/conversion",
     "libs/feeds",
     "apps/reader",
@@ -168,6 +170,7 @@ byo-faces = { path = "libs/faces" }
 byo-kit = { path = "libs/kit" }
 byo-widgets = { path = "services/widgets" }
 byo-scenes = { path = "libs/scenes" }
+byo-words = { path = "libs/words" }
 byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }

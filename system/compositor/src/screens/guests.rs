@@ -16,13 +16,13 @@ use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
 use byo::FromProps;
 use byo::protocol::EventKind;
 
-use super::{RemoteStep, Screens};
+use super::{RemoteHand, RemoteStep, Screens};
 use crate::events::engine::{Button, EngineInput, Modifiers};
 use crate::events::gesture;
 use crate::events::observers::{
     Dispatcher, GUESTS, PointerEnterState, SCROLL_LINE_HEIGHT, guest_pointer,
 };
-use crate::events::seat::{POINTER, SeatMember, Seats, relative_to};
+use crate::events::seat::{POINTER, SEAT, SeatMember, Seats, relative_to};
 use crate::events::shortcut::client_of;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
@@ -195,7 +195,8 @@ pub fn is_one(world: &World, entity: Entity) -> bool {
     world.get::<GuestProps>(entity).is_some()
 }
 
-/// Which seat a pointer is for. It has to be one of the same client: nobody gets the focus of someone else that way.
+/// Which seat a pointer is for. It has to be one of the same client, or the one of whoever is here, who can have another one
+/// for a trackpad on the screen. Whoever may make pointers may move the mouse as well.
 fn seat_of(
     node: &ByoNode,
     member: &SeatMember,
@@ -210,7 +211,8 @@ fn seat_of(
     let seat = relative_to(id, member.seat.as_deref()?);
     let is_seat = |e| nodes.get(e).is_ok_and(|n| n.kind == "seat");
     let is_there = ids.get_entity(&seat).is_some_and(is_seat);
-    (is_there && client_of(&seat) == client_of(id)).then_some(seat)
+    let is_ours = client_of(&seat) == client_of(id) || seat == seats.own(SEAT);
+    (is_there && is_ours).then_some(seat)
 }
 
 /// One that is there after this frame
@@ -477,6 +479,42 @@ fn place(screens: &Screens, step: &RemoteStep, from: Option<Vec2>) -> Vec2 {
             screens.onto(from + *by, |s| last.is_none_or(|l| s.is_next_to(l)))
         }
         _ => from.unwrap_or_else(middle),
+    }
+}
+
+/// The pointer that people have here, while it is moved by something that isn't a mouse, and wants it to be seen
+#[derive(Component)]
+pub struct Drawn;
+
+pub fn draw_own(
+    hand: Res<RemoteHand>,
+    screens: Res<Screens>,
+    locked: Option<Res<Locked>>,
+    mut drawn: Query<(Entity, &mut Node), With<Drawn>>,
+    mut images: ResMut<Assets<Image>>,
+    mut commands: Commands,
+) {
+    let at = screens.mouse.filter(|_| hand.is_drawn && locked.is_none());
+    match (at, drawn.single_mut()) {
+        (Some(_), Ok((_, mut node))) => {
+            node.set_if_neq(root(at));
+        }
+        (Some(_), Err(_)) => {
+            let density = match screens.plane() {
+                Some(plane) => plane.density,
+                None => screens.main().map_or(1.0, |main| main.shown),
+            };
+            let look = Look {
+                name: String::new(),
+                color: Srgba::rgb(0.09, 0.09, 0.11),
+                density,
+            };
+            let above = (BELOW, Pickable::IGNORE);
+            let parent = commands.spawn((Drawn, root(at), above)).id();
+            draw(&mut commands, &mut images, parent, &look);
+        }
+        (None, Ok((entity, _))) => commands.entity(entity).despawn(),
+        (None, Err(_)) => {}
     }
 }
 

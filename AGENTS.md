@@ -1063,6 +1063,12 @@ They are off until someone chooses a provider, and nothing is sent to others bef
 `byo-translate` (Translate) is the app for translating, which uses the same provider with `?translate`. See
 [`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
+### Small language models
+
+`byo-inference` runs them in its own process, in Rust with candle, without a server or a network. A `language-model` object says which there is and what
+it is for, and the keyboard on the screen asks the one for typing what fits a sentence: `?predict 0 inference:typing before="Thank you very " typed=m words="much\nmany"`.
+Without the download, there is no such object, and all has to work without it. See [`services/inference/INFERENCE.md`](services/inference/INFERENCE.md).
+
 ### Reading aloud, and dictation
 
 `byo-speech` reads text with voices that work offline: `.speak speech:main text=…`, with `for=<object>` to hear which word it is at. `byo-dictation` writes what
@@ -1192,7 +1198,8 @@ words for what was typed. Its dictionaries are a download of their own. See
 ### The keyboard on the screen
 
 `byo-keyboard` is for phones and touchscreens. It is an ordinary client with a `keyboard` and an `ime`, comes when something that takes text has the
-focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
+focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard.
+It suggests and corrects words with `libs/words`. An app that knows what someone may write, such as answers or names, says so with `+typing-hints h for=<field> words=… phrases=…`. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
 
 ### Dictionaries
 

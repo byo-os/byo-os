@@ -25,6 +25,8 @@ pub struct Display {
     pub name: String,
     pub area: Area,
     scale: f64,
+    /// How much of it a keyboard has that is always there, below `area`
+    pub inset: f64,
     /// What it is on, such as `phone`. Empty for a desktop.
     pub device: String,
 }
@@ -80,6 +82,7 @@ fn displays(known: &Screens, size: Size) -> Vec<Display> {
             },
         },
         scale: if several { s.scale } else { 0.0 },
+        inset: s.inset,
         device: s.device.clone().unwrap_or_default(),
     };
     let mut all: Vec<_> = known.iter().map(display).collect();
@@ -128,6 +131,7 @@ fn screens_of(known: &Screens, windows: Vec<(String, Size)>) -> Vec<Display> {
                 },
             },
             scale: screen.scale,
+            inset: screen.inset,
             device: String::new(),
         }
     };

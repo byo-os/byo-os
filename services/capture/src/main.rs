@@ -315,6 +315,7 @@ impl Capture {
                 val("order", "-1000"),
                 val("class", class),
                 val("events", "resize"),
+                flag("whole-screen"),
             ];
             page.put("view", SCREEN, &screen);
             for (id, keys) in KEYS {
@@ -357,7 +358,7 @@ impl Capture {
 
     /// Screens were added, removed or moved, or one has another size.
     fn change_screens(&mut self) {
-        let places = self.known.iter().map(|s| Rect::of_place(&s.place));
+        let places = self.known.iter().map(|s| Rect::of_place(&s.whole()));
         let all = places.reduce(|all, one| all.with(&one));
         let has_several = self.has_several();
         let had_all = std::mem::replace(&mut self.has_all, has_several);
@@ -374,7 +375,7 @@ impl Capture {
     /// The one that shows a point
     fn screen_at(&self, at: Point) -> Rect {
         match self.known.at(at.x, at.y).filter(|_| self.has_several()) {
-            Some(screen) => Rect::of_place(&screen.place),
+            Some(screen) => Rect::of_place(&screen.whole()),
             None => self.main,
         }
     }
@@ -383,7 +384,7 @@ impl Capture {
     fn used_screen(&self) -> Rect {
         let screen = self.windows.screen().and_then(|id| self.known.get(id));
         let screen = screen.filter(|_| self.has_several());
-        screen.map_or(self.main, |s| Rect::of_place(&s.place))
+        screen.map_or(self.main, |s| Rect::of_place(&s.whole()))
     }
 
     /// What the compositor has to be asked about a part of the screens, or about all
@@ -419,7 +420,7 @@ impl Capture {
         }
         // The picture of the main one, which comes first, is what is shown in the end.
         let seen = self.known.iter().rev().filter(|s| s.of.is_none());
-        let places = seen.map(|s| (Rect::of_place(&s.place), seat.to_owned()));
+        let places = seen.map(|s| (Rect::of_place(&s.whole()), seat.to_owned()));
         self.waiting = places.collect();
         self.take_next_screen();
     }
@@ -1119,7 +1120,7 @@ impl Capture {
         };
         // There is nothing around all of a screen.
         let is_whole = area.is_some_and(|area| {
-            let mut places = self.known.iter().map(|s| Rect::of_place(&s.place));
+            let mut places = self.known.iter().map(|s| Rect::of_place(&s.whole()));
             places.any(|place| place == area)
         });
         self.recording = Some(Recording {

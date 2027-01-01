@@ -6,9 +6,11 @@ use crate::board::{Enter, Purpose};
 const MOST: usize = 200;
 
 /// Something that takes text and has the focus
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Field {
     pub target: String,
+    /// What the app calls it, if something else draws it
+    pub made_as: Option<String>,
     pub seat: String,
     pub purpose: Purpose,
     /// The text before the caret, as far as we know it. `None` if nobody says what it is.
@@ -18,17 +20,51 @@ pub struct Field {
     pub has_lines: bool,
     /// What it has said about its return key
     pub enter: Option<Enter>,
-    /// It wants no capital letters by itself.
-    pub is_small: bool,
+    /// What begins with a capital letter by itself
+    pub capitals: Capitals,
+    /// Its words can be wrong, so they can be suggested and corrected. That of a name can't.
+    pub spells: bool,
+    pub corrects: bool,
+}
+
+/// What begins with a capital letter, as the field says it with `capitals`
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum Capitals {
+    None,
+    #[default]
+    Sentences,
+    /// Such as in names
+    Words,
+    /// All letters are, such as in a code
+    All,
+}
+
+impl Capitals {
+    /// Also with the names that `autocapitalize` has in HTML
+    pub fn parse(name: &str) -> Self {
+        match name {
+            "none" | "off" => Self::None,
+            "words" => Self::Words,
+            "all" | "characters" => Self::All,
+            _ => Self::Sentences,
+        }
+    }
 }
 
 impl Field {
     pub fn new(target: &str, seat: &str, purpose: Purpose) -> Self {
         Self {
             target: target.to_owned(),
+            made_as: None,
             seat: seat.to_owned(),
             purpose,
-            ..Self::default()
+            before: None,
+            has_text: false,
+            has_lines: false,
+            enter: None,
+            capitals: Capitals::default(),
+            spells: true,
+            corrects: !matches!(purpose, Purpose::Search),
         }
     }
 
@@ -50,6 +86,21 @@ impl Field {
         self.purpose == Purpose::Text && self.has_text
     }
 
+    /// What it says is from before our last keys, which haven't arrived there yet.
+    pub fn is_behind(&self, before: &str) -> bool {
+        /// More than that aren't on their way at once.
+        const KEYS: usize = 4;
+        let Some(ours) = self.before.as_deref().filter(|ours| *ours != before) else {
+            return false;
+        };
+        // Both are cut off at the start, but not at the same place.
+        let is_cut = before.chars().count() >= MOST;
+        let is_same =
+            |old: &str| old == before || is_cut && (before.ends_with(old) || old.ends_with(before));
+        let mut ends = ours.char_indices().rev().take(KEYS);
+        ends.any(|(i, _)| is_same(&ours[..i]))
+    }
+
     pub fn hear(&mut self, before: &str) {
         let start = before.char_indices().rev().nth(MOST - 1);
         let last = &before[start.map_or(0, |(i, _)| i)..];
@@ -69,9 +120,17 @@ impl Field {
         }
     }
 
-    /// Whether the next letter begins a sentence
+    /// Whether the next letter is a capital one
     pub fn is_at_start(&self) -> bool {
-        self.has_sentences() && !self.is_small && self.before.as_deref().is_some_and(is_start)
+        let Some(before) = self.before.as_deref().filter(|_| self.has_sentences()) else {
+            return false;
+        };
+        match self.capitals {
+            Capitals::None => false,
+            Capitals::Sentences => is_start(before),
+            Capitals::Words => before.chars().next_back().is_none_or(is_between_words),
+            Capitals::All => true,
+        }
     }
 
     /// Whether another space means the end of the sentence
@@ -84,6 +143,11 @@ impl Field {
                 c.is_alphanumeric() || matches!(c, ')' | '"' | '”' | '’' | '\'' | '»')
             })
     }
+}
+
+/// Whether another word begins after it, also within a name, such as Anne-Marie
+fn is_between_words(last: char) -> bool {
+    last.is_whitespace() || matches!(last, '-' | '–' | '(' | '"' | '“' | '„' | '«' | '/')
 }
 
 fn is_start(before: &str) -> bool {
@@ -141,6 +205,35 @@ mod tests {
         other.purpose = Purpose::Email;
         assert!(!other.is_at_start());
         assert!(!Field::new("a:f", "c:s", Purpose::Text).is_at_start());
+    }
+
+    #[test]
+    fn what_is_heard_too_late() {
+        let mut one = field("reall");
+        one.typed("y");
+        assert!(one.is_behind("reall") && one.is_behind("rea"));
+        assert!(!one.is_behind("really") && !one.is_behind("really ") && !one.is_behind(""));
+        let long = "é".repeat(MOST);
+        let mut one = field(&long);
+        one.typed("y");
+        assert!(one.is_behind(&long));
+        assert!(!one.is_behind(&format!("{}y", "é".repeat(MOST - 1))));
+    }
+
+    #[test]
+    fn other_capitals() {
+        let starts = |capitals: &str, before: &str| {
+            let mut field = field(before);
+            field.capitals = Capitals::parse(capitals);
+            field.is_at_start()
+        };
+        assert!(!starts("none", ""));
+        for before in ["", "Ana ", "Ana-", "Ana ("] {
+            assert!(starts("words", before), "{before:?}");
+        }
+        assert!(!starts("words", "Ana") && !starts("words", "Ana’"));
+        assert!(starts("characters", "AB") && starts("all", ""));
+        assert!(!starts("sentences", "Ana ") && starts("whatever", ""));
     }
 
     #[test]

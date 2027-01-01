@@ -30,6 +30,8 @@ there after it was handed over.
 
 To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`), and
 `./run.sh --phone-and-desktop` one more for a desktop next to it. ⌃⇧F7 turns the phone, see [On its side](#on-its-side).
+The mouse is a finger in such a window, so it is a circle there, whatever it is over. A mouse that is connected to a real phone, where the compositor
+has the whole display (`--fullscreen`), is an arrow as usual, as is the pointer of the keyboard's trackpad.
 
 ## What apps can do
 

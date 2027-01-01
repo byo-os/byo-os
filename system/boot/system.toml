@@ -228,7 +228,23 @@ profile = "input"
 [[process]]
 name = "keyboard"
 command = "byo-keyboard"
-rules = ["allow make ime,keyboard", "allow ask view,text,layer,tty?text,focus,text-context,move,reveal"]
+rules = [
+  "allow make   ime,keyboard,pointer,screen-inset",
+  "allow ask    view,text,layer,tty?text,compose,focus,text-context,move,select,reveal,paste",
+  # Its trackpad is the mouse of this computer, or has a pointer of its own.
+  "allow ask    pointer?point,press,release,scroll to compositor",
+  "allow ask    writing-tools?write",
+  "allow ask    dictation?start,stop",
+  "allow observe typing-hints",
+  "allow ask    key-feedback?tap",
+  "allow ask    language-model?predict",
+]
+
+# Small language models on this computer. It only answers, and knows nothing but what it is asked about.
+[[process]]
+name = "inference"
+command = "byo-inference"
+rules = ["allow make language-model", "allow handle language-model?predict"]
 
 # Reads text aloud
 [[process]]
@@ -349,7 +365,7 @@ command = "byo-passwords"
 [[process]]
 name = "hardware"
 command = "byo-hardware"
-rules = ["allow make orientation-sensor"]
+rules = ["allow make orientation-sensor,key-feedback"]
 
 # Shows them, and the time
 [[process]]
@@ -399,7 +415,7 @@ profile = ["console", "linked-shells"]
 # Settings has pages for that.
 [[match]]
 process = "app-byo-preferences*"
-profile = ["hardware", "search-source", "search-settings"]
+profile = ["hardware", "search-source", "search-settings", "learned-words"]
 
 # The app for calendars
 [[match]]

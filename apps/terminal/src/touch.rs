@@ -1,4 +1,4 @@
-//! On a phone: a toolbar instead of a title, and the keys that its keyboard doesn't have.
+//! On a phone: a toolbar instead of a title. Keys such as Escape are in the keyboard, as terminals have `input-purpose`.
 
 use byo::Prop;
 use byo_kit::device;
@@ -7,28 +7,13 @@ use byo_kit::page::Page;
 
 use super::Terminal;
 
-/// The name of each, what is on it, or an icon, and the key or the text that it stands for
-pub const KEYS: [(&str, &str, &str); 11] = [
-    ("esc", "esc", "Escape"),
-    ("tab", "tab", "Tab"),
-    ("ctrl", "ctrl", ""),
-    ("left", "sf:arrow.left fd:go-previous", "ArrowLeft"),
-    ("down", "sf:arrow.down fd:go-down", "ArrowDown"),
-    ("up", "sf:arrow.up fd:go-up", "ArrowUp"),
-    ("right", "sf:arrow.right fd:go-next", "ArrowRight"),
-    ("pipe", "|", "|"),
-    ("slash", "/", "/"),
-    ("tilde", "~", "~"),
-    ("dash", "-", "-"),
-];
-
 /// What is in the window around the tabs
 pub fn draw(n: u64, is_phone: bool, page: &mut Page) {
     let window = format!("w{n}");
     let rest = format!("rest{n}");
     if !is_phone {
         page.remove("toolbar", &format!("top{n}"));
-        page.remove("view", &format!("keys{n}"));
+        page.remove("view", &format!("below{n}"));
         let safe = [Prop::remove("safe-area"), Prop::remove("safe-corners")];
         page.patch("view", &rest, &safe);
         page.patch("app-window", &window, &[Prop::remove("decorations")]);
@@ -61,51 +46,9 @@ pub fn draw(n: u64, is_phone: bool, page: &mut Page) {
         let safe = [val("safe-area", "0"), val("safe-corners", "0")];
         page.patch("view", &rest, &safe);
         // The keyboard is below it, or the edge of the screen.
-        let class = "w-full shrink-0 flex-col bg-zinc-900 pb-safe";
-        page.view(&format!("keys{n}"), class, |page| {
-            let class = "w-full flex-row items-center gap-1 px-1.5 py-1.5";
-            page.view(&format!("keyrow{n}"), class, |page| {
-                KEYS.iter().for_each(|key| draw_key(n, key, page));
-            });
-        });
+        let class = "w-full shrink-0 bg-zinc-900 pb-safe";
+        page.view(&format!("below{n}"), class, |_| ());
     });
-    draw_control(n, false, page);
-}
-
-const KEY: &str = "flex-1 min-w-0 h-10 flex-row items-center justify-center rounded-md";
-
-fn draw_key(n: u64, (name, label, _): &(&str, &str, &str), page: &mut Page) {
-    let id = format!("key{n}-{name}");
-    let props = [
-        val("class", format!("{KEY} bg-zinc-700 active:bg-zinc-500")),
-        // As on a keyboard, it counts once it is pressed.
-        val("events", "pointerdown"),
-        val("touch-action", "none"),
-        val("role", "button"),
-        val("aria-label", *name),
-    ];
-    page.put_with("view", &id, &props, |page| match label.starts_with("sf:") {
-        true => {
-            let icon = [
-                val("name", *label),
-                val("size", "16"),
-                val("class", "text-white"),
-            ];
-            page.put("icon", &format!("{id}-sign"), &icon);
-        }
-        false => page.text(&format!("{id}-sign"), label, "text-sm text-white"),
-    });
-}
-
-/// Whether ctrl is for the next key
-pub fn draw_control(n: u64, is_on: bool, page: &mut Page) {
-    let (key, text) = match is_on {
-        true => ("bg-white", "text-sm text-black"),
-        false => ("bg-zinc-700 active:bg-zinc-500", "text-sm text-white"),
-    };
-    let class = [val("class", format!("{KEY} {key}"))];
-    page.patch("view", &format!("key{n}-ctrl"), &class);
-    page.patch("text", &format!("key{n}-ctrl-sign"), &[val("class", text)]);
 }
 
 impl Terminal {
@@ -127,15 +70,5 @@ impl Terminal {
                 self.renew(n, page);
             }
         });
-    }
-
-    /// Whether the next key is held together with ctrl
-    pub fn set_control(&mut self, n: u64, is_on: bool) {
-        let Some(window) = self.window(n) else {
-            return;
-        };
-        if std::mem::replace(&mut window.has_control, is_on) != is_on {
-            self.page(|page| draw_control(n, is_on, page));
-        }
     }
 }

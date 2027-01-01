@@ -174,6 +174,11 @@ const WIDGETS: &[(&str, &str)] = &[
         "keyboard",
         "bg-surface border-t border-line shadow-lg inside-fg-normal",
     ),
+    // On top of it where it isn't at the edge of the screen: floating, at one side, or in two parts
+    (
+        "keyboard-loose",
+        "rounded-2xl border border-line overflow-clip shadow-xl",
+    ),
     (
         "keyboard-key",
         "rounded-lg bg-raised dark:bg-control border border-control-line shadow-sm inside-fg-normal",

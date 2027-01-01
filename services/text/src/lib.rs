@@ -39,7 +39,7 @@ use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, SearchSign, Unsaved, id_prefix};
 use crate::menu::Menu;
 use crate::speech::Speech;
-use crate::verb::{Keys, Verb};
+use crate::verb::{Keys, Side, Verb};
 use crate::vim::{Copied, Input, Register};
 use crate::writing::Tools;
 
@@ -675,7 +675,8 @@ impl Daemon {
 
     /// What an input method may want to know about the text and where it is.
     fn context(&mut self, seq: u64, part: &str, props: &[Prop]) -> io::Result<()> {
-        let field = self.field_of(part).and_then(|f| self.fields.get_mut(&f));
+        let id = self.field_of(part);
+        let field = id.as_ref().and_then(|f| self.fields.get_mut(f));
         let mut em = Emitter::new(&mut self.out);
         let (Some(field), Some(seat)) = (field, prop(props, "seat")) else {
             return em.frame(|em| byo_write!(em, .text-context {seq} error="not-found"));
@@ -703,9 +704,11 @@ impl Daemon {
         ];
         // For the return key and capital letters of a keyboard on the screen
         answer.extend(field.editor.is_multiline.then(|| Prop::flag("multiline")));
-        for name in ["enter", "capitals"] {
+        for name in ["enter", "capitals", "spelling"] {
             answer.extend(field.said(name).map(|v| Prop::val(name, v)));
         }
+        // What the app calls it, which has made `typing-hints` for it
+        answer.push(Prop::val("for", id.unwrap_or_default()));
         em.frame(|em| em.response("text-context", seq, &answer))
     }
 
@@ -758,6 +761,7 @@ impl Daemon {
                 if text == " " {
                     field.editor.expand_typed(seat);
                 }
+                field.stay_at_typed(seat);
                 field.person(seat).is_typing = true;
             }
             EventKind::Composition => {
@@ -943,7 +947,10 @@ impl Daemon {
         // Without a name, it can only be about the one who is there.
         let seat = prop(props, "seat").or(field.only_seat()).map(str::to_owned);
         // One can say what is selected before the focus gets there.
-        let is_early = matches!(verb, Verb::Move { .. } | Verb::Select(_) | Verb::Range(..));
+        let is_early = matches!(
+            verb,
+            Verb::Move { .. } | Verb::Side { .. } | Verb::Select(_) | Verb::Range(..)
+        );
         let Some(seat) = seat.filter(|s| is_early || field.has(s)) else {
             return Ok(());
         };
@@ -1089,6 +1096,31 @@ impl Daemon {
                 forwards,
                 extend: true,
             },
+            Verb::Side { by, is_right, .. } if person.is_marking => Verb::Side {
+                by,
+                is_right,
+                extend: true,
+            },
+            verb => verb,
+        };
+        let verb = match verb {
+            Verb::Side { extend, .. } => {
+                let selection = field.editor.seat(seat);
+                let (head, is_empty) = (selection.head, selection.range().is_empty());
+                let paragraph = field.editor.paragraph(head);
+                let side = match field.is_secret() {
+                    true => Side::Left,
+                    false => Side::of(&field.editor.text()[paragraph]),
+                };
+                match (verb.seen(side), side) {
+                    (Some(verb), _) => verb,
+                    // To the end of what is selected, as in the paragraph
+                    (None, Side::Mixed { is_right }) if !extend && !is_empty => verb
+                        .seen(if is_right { Side::Right } else { Side::Left })
+                        .unwrap_or(verb),
+                    (None, _) => return self.go_aside(verb, id, seat, seq),
+                }
+            }
             verb => verb,
         };
         if !field.editor.is_multiline {
@@ -1144,6 +1176,44 @@ impl Daemon {
         Ok(Handled::Later)
     }
 
+    /// Ask the compositor what is at the left or right of the caret, as the text goes to both sides there.
+    fn go_aside(
+        &mut self,
+        verb: Verb,
+        id: &str,
+        seat: &str,
+        key: Option<u64>,
+    ) -> io::Result<Handled> {
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        let head = field.editor.seat(seat).head;
+        let Some((text, index)) = field.place_of(head) else {
+            return Ok(Handled::Yes);
+        };
+        let is_upstream = field.person(seat).upstream == Some(head);
+        let going = Going {
+            field: id.to_owned(),
+            seat: seat.to_owned(),
+            verb,
+            key,
+        };
+        let text = format!("{}:{text}", self.client);
+        let seq = self.next_hit;
+        self.next_hit += 1;
+        self.going.insert(seq, going);
+        let place = format!("{}-line", id_prefix(id));
+        let to = match verb {
+            Verb::Side { is_right: true, .. } => "right",
+            _ => "left",
+        };
+        Emitter::new(&mut self.out).frame(|em| {
+            byo_write!(em,
+                ?text-move {seq} {place.as_str()} text={text.as_str()} index={index.to_string()}
+                    by=character to={to} if is_upstream { upstream }
+            )
+        })?;
+        Ok(Handled::Later)
+    }
+
     /// The compositor has said where the caret goes.
     fn arrive(&mut self, seq: u64, props: &[Prop]) -> io::Result<()> {
         let Some(going) = self.going.remove(&seq) else {
@@ -1166,6 +1236,7 @@ impl Daemon {
             let old = field.editor.snapshot();
             self.perform_at(verb, &id, &seat, place)?;
             let field = self.fields.get_mut(&id).expect("it is still there");
+            field.person(&seat).upstream = place.filter(|_| flag(props, "upstream"));
             let goal = prop(props, "x").and_then(|x| x.parse().ok());
             field.person(&seat).goal = goal.filter(|_| is_vertical && !flag(props, "end"));
             self.update(&id, &seat, false)?;
@@ -1188,10 +1259,11 @@ impl Daemon {
         let field = self.fields.get_mut(id).expect("it was looked up");
         let person = field.person(seat);
         person.goal = None;
+        person.upstream = None;
         let was_killing = std::mem::take(&mut person.is_killing);
         let yanked = person.yanked.take();
         person.is_typing &= matches!(verb, Verb::Delete { .. });
-        if !matches!(verb, Verb::Move { .. }) {
+        if !matches!(verb, Verb::Move { .. } | Verb::Side { .. }) {
             person.is_marking = verb == Verb::Mark(true);
         }
         match verb {
@@ -1564,6 +1636,7 @@ impl Daemon {
                 .put_caret(seat, position, kind == HitKind::Extend),
         }
         field.moved(seat);
+        field.person(seat).upstream = Some(position).filter(|_| flag(props, "upstream"));
         match hit.kind {
             HitKind::Menu => {
                 self.update(&hit.field, seat, false)?;

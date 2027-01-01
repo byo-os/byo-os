@@ -354,6 +354,16 @@ fn pinyin() {
     assert!(chinese.candidates("''", 5).is_empty());
 }
 
+/// Keys with several letters, as ② to ⑨
+#[test]
+fn nine_keys() {
+    let chinese = chinese(false);
+    assert_eq!(best(&chinese, "⑥④④②⑥"), "你好");
+    let list = chinese.candidates("⑥④④②⑥⑥②", 50);
+    assert_eq!((list[0].text.as_str(), list[0].length), ("你好吗", 7));
+    assert_eq!(best(&chinese, "⑨④'②⑥"), "西安");
+}
+
 #[test]
 fn dividing() {
     let chinese = chinese(false);
