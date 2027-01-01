@@ -261,7 +261,10 @@ pub struct Screen {
     pub id: String,
     /// What people call it
     pub name: String,
+    /// Without what a keyboard that is always there takes of it, see [`whole`](Self::whole)
     pub place: Place,
+    /// How much that is, at the bottom
+    pub inset: f64,
     /// Pixels of the screen for a logical one
     pub scale: f64,
     /// The same if everything had its normal size
@@ -297,13 +300,22 @@ impl Screen {
             .map_or(self.id.as_str(), |(_, id)| id)
     }
 
+    /// All of it, also what a keyboard takes that is always there. It says how screens are next to each other, and what
+    /// kind of device it is.
+    pub fn whole(&self) -> Place {
+        Place {
+            height: self.place.height + self.inset,
+            ..self.place
+        }
+    }
+
     pub fn is_phone(&self) -> bool {
         self.device.as_deref().is_some_and(is_phone)
     }
 
     /// It is wider than high now.
     pub fn is_wide(&self) -> bool {
-        self.place.width > self.place.height
+        self.place.width > self.whole().height
     }
 
     fn set(&mut self, props: &[Prop]) {
@@ -325,6 +337,7 @@ impl Screen {
                 "y" => self.place.y = number().unwrap_or(0.0),
                 "width" => self.place.width = number().unwrap_or(0.0),
                 "height" => self.place.height = number().unwrap_or(0.0),
+                "inset-bottom" => self.inset = number().unwrap_or(0.0),
                 "scale" => self.scale = number().unwrap_or(1.0),
                 "pixel-ratio" => self.base = number().unwrap_or(1.0),
                 "pixels" => {
@@ -575,6 +588,18 @@ mod tests {
             assert!(same.iter().skip(i + 1).all(|b| !a.overlaps(b)), "{same:?}");
             assert!(same.iter().any(|b| a.touches(b)), "{same:?}");
         }
+    }
+
+    #[test]
+    fn a_keyboard_takes_a_part_of_a_screen() {
+        let mut screens = Screens::default();
+        let text = "+screen s x=0 y=0 width=600 height=400 inset-bottom=300 main";
+        for command in parse(text).unwrap() {
+            screens.apply(&command);
+        }
+        let screen = screens.main().unwrap();
+        assert_eq!(screen.place, Place::new(0.0, 0.0, 600.0, 400.0));
+        assert_eq!(screen.whole(), Place::new(0.0, 0.0, 600.0, 700.0));
     }
 
     #[test]

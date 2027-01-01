@@ -5320,6 +5320,75 @@ fn an_accent_for_a_part() {
     assert_eq!(all(&app), ["#111111"; 4]);
 }
 
+/// Have the camera draw all screens, as in the real compositor.
+fn main_camera(app: &mut App) {
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
+    let camera = cameras.single(world).unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+}
+
+/// A keyboard that is always there takes a part of the screen away from all others.
+#[test]
+fn a_screen_that_ends_above_a_keyboard() {
+    let (mut app, output) = app_with_output();
+    main_camera(&mut app);
+    let size = |app: &mut App, id: &str| {
+        let size = get::<ComputedNode>(app, id).size();
+        (size.x, size.y)
+    };
+    let (w, h) = (1280.0, 720.0);
+    let full = "class='absolute inset-0'";
+    send(
+        &mut app,
+        &format!("+view a:app {full} +view k:keys {full} +view d:wall {full} whole-screen"),
+    );
+    assert_eq!(size(&mut app, "a:app"), (w, h));
+    output.take_now();
+    send(&mut app, "+screen-inset k:i bottom=200");
+    app.update();
+    let out = output.take_now();
+    assert!(
+        out.contains("height=520") && out.contains("inset-bottom=200"),
+        "{out}"
+    );
+    assert_eq!(size(&mut app, "a:app"), (w, h - 200.0));
+    assert_eq!(size(&mut app, "k:keys"), (w, h));
+    assert_eq!(size(&mut app, "d:wall"), (w, h));
+    // Something always stays for the others.
+    send(&mut app, "+screen-inset k:i bottom=5000");
+    app.update();
+    assert_eq!(size(&mut app, "a:app"), (w, h / 4.0));
+    // All of it is locked.
+    send(&mut app, "+lock l:lock class='absolute inset-0'");
+    app.update();
+    assert_eq!(size(&mut app, "l:lock"), (w, h));
+    send(&mut app, "@lock l:lock open -lock l:lock");
+    send(&mut app, "-screen-inset k:i");
+    app.update();
+    assert_eq!(size(&mut app, "a:app"), (w, h));
+}
+
+/// The same with several screens, where everything is drawn into one picture
+#[test]
+fn one_of_several_screens_ends_above_a_keyboard() {
+    let mut app = app();
+    main_camera(&mut app);
+    let full = "class='absolute inset-0'";
+    send(
+        &mut app,
+        &format!(
+            "+virtual-screen v:s width=400 height=300 +screen-inset k:i bottom=100 screen=c:virtual-v-s
+             +view a:one {full} +view a:two {full} screen=c:virtual-v-s +view k:keys {full} screen=c:virtual-v-s"
+        ),
+    );
+    app.update();
+    let height = |app: &mut App, id: &str| get::<ComputedNode>(app, id).size().y;
+    assert_eq!(height(&mut app, "a:one"), 720.0);
+    assert_eq!(height(&mut app, "a:two"), 200.0);
+    assert_eq!(height(&mut app, "k:keys"), 300.0);
+}
+
 /// A phone next to a computer: nothing goes from one to the other.
 #[test]
 fn a_phone_among_screens() {

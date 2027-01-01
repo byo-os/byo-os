@@ -42,6 +42,8 @@ rules = [
   # Whoever turns the screen of a phone turns all that is on it. Apps say what they want in their windows.
   "deny  make    orientation-sensor,screen-orientation",
   "deny  ask     screen-settings?turn",
+  # It takes a part of the screen away from all others. Only a keyboard that is always there does.
+  "deny  make    screen-inset",
   # Only the compositor has screens. More of them, and what is on one, are for `screens`.
   "deny  make    screen,virtual-screen,screen-copy",
   "deny  ask     screen?add,remove",

@@ -21,7 +21,7 @@ With `show` in the domain `keyboard`:
 |---|---|
 | `auto` | On a phone (`device=phone`), whenever something that takes text has the focus. Elsewhere, only if someone has touched the field |
 | `always` | Whenever something that takes text has the focus |
-| `pinned` | All the time, also if nothing takes text, but not next to the panel for desktops. The controls of `byo-panel` have a switch for it. Its keys then go to whatever has the focus, and its hide key goes back to `auto` |
+| `pinned` | All the time, also if nothing takes text, but not next to the panel for desktops. The controls of `byo-panel` have a switch for it. The screen ends above it for everything else. Its keys then go to whatever has the focus, and its hide key goes back to `auto` |
 | `never` | It isn't there at all, and nothing is between the keys and the apps |
 
 It leaves when the focus does, a short moment later, as the next field may get it. Its hide key hides it until something gets the focus
@@ -35,6 +35,9 @@ pixels of the keyboard have no keys, for the bar with which one goes home.
 A finger that scrolls what is above, and gets to the keys, pulls them down with it. The compositor tells the `ime` so with `!pull`, see
 [`INPUT.md`](../../system/compositor/INPUT.md#input-methods). Halfway down, or if the finger is fast, they stay away as after the hide key.
 The `reserve` gets lower with them, with the flag `pulled`, so what they push up, such as the address bar of the browser, comes along.
+
+With `pinned`, or if the panel for desktops is `docked`, it has a [`screen-inset`](../../system/compositor/SCREENS.md#a-part-that-is-taken-away) instead, so all
+that there is becomes lower: also the home screen, the dock, panels and the lower bar of a phone. It can't be pulled down then. One that floats takes nothing away.
 
 It is as wide as the screen, but not wider than 760 pixels, in the middle, unless there is space for the keys of a computer.
 

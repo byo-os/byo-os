@@ -1028,6 +1028,41 @@ fn what_an_app_offers() {
 }
 
 #[test]
+fn the_screen_ends_above_one_that_is_always_there() {
+    let mut t = start();
+    let out = t.set("show", "pinned");
+    has(&out, "+screen-inset inset bottom=273");
+    has(&out, "+reserve space bottom=0 keyboard");
+    // It can't be pulled down.
+    let top = t.service.board_top();
+    let out = t.send(&format!(
+        "!pull 0 screen-ime client-y={} type=move",
+        top + 60.0
+    ));
+    lacks(&out, "translate-y=60");
+    lacks(&out, "screen-inset");
+    let out = t.set("show", "always");
+    has(&out, "-screen-inset inset");
+    // Nothing has the focus, so it doesn't stay for a moment.
+    has(&out, "-reserve space");
+    lacks(&t.focus(""), "screen-inset");
+}
+
+#[test]
+fn what_the_screen_has_taken_away_is_not_reserved_twice() {
+    let mut t = start();
+    t.set("show", "pinned");
+    t.focus("touch");
+    let screen = "+screen c:phone x=0 y=0 width=390 height=571 main device=phone";
+    t.send(&format!("{screen} inset-bottom=273"));
+    let out = t.set("show", "auto");
+    has(&out, "-screen-inset inset");
+    lacks(&out, "bottom=273");
+    let out = t.send("+screen c:phone x=0 y=0 width=390 height=844 main device=phone");
+    has(&out, "+reserve space bottom=273 keyboard");
+}
+
+#[test]
 fn a_trackpad_with_a_pointer_of_its_own() {
     let mut t = start();
     t.set("trackpad", "true");

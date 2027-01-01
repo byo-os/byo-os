@@ -79,6 +79,18 @@ pub struct VirtualScreenProps {
     pub pointer: bool,
 }
 
+/// A `screen-inset`: what a keyboard that is always there takes of a screen. For all others, the screen ends above it.
+#[derive(Component, Debug, Default, Clone, PartialEq, FromProps)]
+pub struct InsetProps {
+    /// In logical pixels
+    pub bottom: Option<f32>,
+    /// The main one without it
+    pub screen: Option<String>,
+}
+
+/// As much of a screen stays for all others, whatever an inset says.
+const LEAST_LEFT: f64 = 0.25;
+
 /// What shows a screen
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Source {
@@ -112,6 +124,8 @@ pub struct Screen {
     pub turn: u8,
     /// Whether it can show more than white, and does
     pub light: Light,
+    /// What is kept at its bottom by a `screen-inset`, and the client that has it
+    pub inset: Option<(f64, String)>,
 }
 
 /// A window has got a number, which never changes.
@@ -336,6 +350,26 @@ impl Screen {
         self.place.height as f32
     }
 
+    /// Where everything is that isn't from whoever has an inset
+    pub fn rest(&self) -> Place {
+        let kept = self.inset.as_ref().map_or(0.0, |(bottom, _)| *bottom);
+        Place {
+            height: self.place.height - kept,
+            ..self.place
+        }
+    }
+
+    /// Whether something at the top level is on all of it, as it is from whoever has the inset
+    fn is_whole_for(&self, node: Option<&ByoNode>) -> bool {
+        let client = |id: &str| {
+            id.split_once(':')
+                .map_or(String::new(), |(c, _)| c.to_owned())
+        };
+        let id = node.and_then(|n| n.id.as_deref());
+        let owner = self.inset.as_ref().map(|(_, owner)| owner);
+        owner.is_none_or(|owner| id.is_some_and(|id| client(id) == *owner))
+    }
+
     pub fn is_phone(&self) -> bool {
         self.device.is_some_and(screens::is_phone)
     }
@@ -486,6 +520,8 @@ pub fn arrange(
     virtuals: Query<(Entity, &ByoNode, &VirtualScreenProps, &Made)>,
     copies: Query<&output::CopyProps>,
     orientations: Query<(&OrientationProps, &Made)>,
+    insets: Query<(&ByoNode, &InsetProps)>,
+    locked: Option<Res<crate::locked::Locked>>,
     mut turns: ResMut<Turns>,
     (device, lights): (Option<Res<RenderDevice>>, Res<Lights>),
     mut scale: ResMut<Scale>,
@@ -541,7 +577,10 @@ pub fn arrange(
                 .iter()
                 .filter(|s| matches!(s.source, Source::Window(window, _) if window == *entity));
             found.extend(old.map(|s| Found {
-                screen: s.clone(),
+                screen: Screen {
+                    inset: None,
+                    ..s.clone()
+                },
                 has_place: true,
             }));
             continue;
@@ -597,6 +636,7 @@ pub fn arrange(
                 orientation: None,
                 turn: 0,
                 light: lights.of(*entity, hdr),
+                inset: None,
             };
             found.push(Found {
                 screen,
@@ -641,6 +681,7 @@ pub fn arrange(
                 orientation: None,
                 turn: 0,
                 light: Light::default(),
+                inset: None,
                 id,
             },
             has_place: wish.is_some_and(|w| w.x.is_some()),
@@ -771,6 +812,23 @@ pub fn arrange(
         }
         scale.set_if_neq(new);
     }
+    // Nothing of whoever has one is seen while the screen is locked.
+    for (node, props) in insets.iter().filter(|_| locked.is_none()) {
+        let of = props.screen.as_deref().map(without_client);
+        let Some(screen) = (match of {
+            Some(id) => new.iter_mut().find(|s| s.id == id),
+            None => new.first_mut(),
+        }) else {
+            continue;
+        };
+        let bottom = props.bottom.filter(|b| b.is_finite() && *b > 0.0);
+        let bottom = f64::from(bottom.unwrap_or(0.0)).min(screen.place.height * (1.0 - LEAST_LEFT));
+        let id = node.id.as_deref().unwrap_or_default();
+        if bottom > screen.inset.as_ref().map_or(0.0, |(old, _)| *old) {
+            let owner = id.split_once(':').map_or("", |(client, _)| client);
+            screen.inset = Some((bottom, owner.to_owned()));
+        }
+    }
     if screens.all != new {
         screens.all = new;
     }
@@ -858,7 +916,7 @@ fn tell_screens(
         .iter()
         .enumerate()
         .map(|(i, screen)| {
-            let place = screen.place;
+            let place = screen.rest();
             let mut props = vec![
                 Prop::val("name", screen.name.as_str()),
                 Prop::val("x", number(place.x)),
@@ -870,6 +928,8 @@ fn tell_screens(
                 Prop::val("pixels", format!("{} {}", screen.pixels.x, screen.pixels.y)),
             ];
             props.extend((i == 0).then(|| Prop::flag("main")));
+            let inset = screen.inset.as_ref();
+            props.extend(inset.map(|(bottom, _)| Prop::val("inset-bottom", number(*bottom))));
             props.extend(screen.device.map(|d| Prop::val("device", d)));
             props.extend(screen.cutout.as_deref().map(|c| Prop::val("cutout", c)));
             props.extend(screen.orientation.map(|o| Prop::val("orientation", o)));
@@ -928,6 +988,7 @@ mod tests {
                 orientation: None,
                 turn: 0,
                 light: Light::default(),
+                inset: None,
             },
             has_place: at.is_some(),
         }

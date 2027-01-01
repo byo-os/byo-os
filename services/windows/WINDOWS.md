@@ -445,6 +445,9 @@ keyboard on the screen the flag `keyboard`:
 +reserve space bottom=273 keyboard
 ```
 
+A keyboard that is always there makes the [screen](../../system/compositor/SCREENS.md#a-part-that-is-taken-away) lower instead. Windows that no
+longer fit move up and get lower, and are as before once it is gone, unless someone has moved or resized them meanwhile.
+
 What is above a keyboard moves as fast as that when it comes, leaves or has another height (`FIRM` of `byo_kit::motion`). While a finger
 pulls it down, it says `pulled` and how high it still is, and all is right above it at once.
 
@@ -757,7 +760,7 @@ the size of the content, and `mode=maximized`, or `fullscreen` after `.fullscree
 
 If the phone is on its side, content stays beside a camera (`left` and `right` of a `reserve` with `safe`), unless the window is in the full screen, and sheets are 640 px wide at most.
 
-A keyboard never changes the size of a window. The safe area at the bottom is as high as the keyboard or the bar, whichever is higher.
+A keyboard never changes the size of a window, unless it is always there, as the screen ends above it then. The safe area at the bottom is as high as the keyboard or the bar, whichever is higher.
 
 **Sheets** come from below, as wide as the screen and as high as what is in them, up to nearly all of it. The app says how high it wants to be with `height` or `fit-height`, as always, and is
 asked for the width of the screen. All windows with a `parent` are one, also Settings or a color panel, and so is a question (`heading` and `fixed`) without one, if its app has

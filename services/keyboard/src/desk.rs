@@ -607,7 +607,7 @@ impl Desk {
             Some(Spot::Floating) => out.batch(|em| em.destroy(floating::KIND, PANEL)),
             Some(_) => out.batch(|em| {
                 if had_space {
-                    em.destroy("reserve", SPACE)?;
+                    em.destroy("screen-inset", SPACE)?;
                 }
                 em.destroy("view", DOCK)
             }),
@@ -707,12 +707,12 @@ impl Desk {
         let keys = keys.iter().map(|k| self.key(k, around, sizes.unit));
         self.parts.update(PAD, keys.collect(), &mut page);
         page.send(out);
-        // Windows make room for it, as for the dock. On a screen of its own, there are none.
+        // The screen ends above it for all others. On a screen of its own, there are none.
         if self.spot == Spot::Docked {
             let mut space = vec![val("bottom", format!("{:.0}", sizes.height))];
             space.extend(around.screen_id.as_deref().map(|id| val("screen", id)));
             if space != self.reserved {
-                out.batch(|em| em.upsert("reserve", SPACE, &space));
+                out.batch(|em| em.upsert("screen-inset", SPACE, &space));
                 self.reserved = space;
             }
         }

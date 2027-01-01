@@ -108,7 +108,7 @@ fn respond_to_measures(
             } else if let Ok(node) = parts.get(entity) {
                 // Windows only position their layers on the screen.
                 let screen = screens.of(Some(node))?;
-                let (w, h) = (screen.place.width, screen.place.height);
+                let (w, h) = (screen.place.width, screen.rest().height);
                 Some((w, h, w, h))
             } else {
                 computed_nodes.get(entity).ok().map(compute_dimensions)

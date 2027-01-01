@@ -33,7 +33,7 @@ use crate::render::group::Effects;
 use crate::scale::DisplaySettingsProps;
 use crate::screens::guests::{self, GuestInput, GuestProps};
 use crate::screens::{
-    self, CopyProps, EdgeProps, OrientationProps, RemoteHand, RemoteInput, RemoteStep,
+    self, CopyProps, EdgeProps, InsetProps, OrientationProps, RemoteHand, RemoteInput, RemoteStep,
     ScreenSettingsProps, Screens, VirtualScreenProps,
 };
 use crate::scroll_message::{Reveal, ScrollMessage};
@@ -638,6 +638,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "screen-settings" => {
             set_component::<ScreenSettingsProps>(world, entity, props, replace);
         }
+        "screen-inset" => set_component::<InsetProps>(world, entity, props, replace),
         "screen-orientation" | "orientation-sensor" => {
             set_component::<OrientationProps>(world, entity, props, replace);
         }
@@ -773,6 +774,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         }
         "screen-edge" => {
             world.entity_mut(entity).insert(EdgeProps::default());
+        }
+        "screen-inset" => {
+            world.entity_mut(entity).insert(InsetProps::default());
         }
         "appearance" | "display-settings" | "skin" | "palette" | "shortcut" | "key-bindings"
         | "screen-settings" | "virtual-screen" | "screen-orientation" | "orientation-sensor" => {

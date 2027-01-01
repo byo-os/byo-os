@@ -73,6 +73,8 @@ const STEP: (f64, f64) = (9.0, 22.0);
 pub const KEYS: &str = "screen-keys";
 const IME: &str = "screen-ime";
 const SPACE: &str = "space";
+/// What it takes of the screen if it is always there
+const INSET: &str = "inset";
 const TRAY: &str = "tray";
 const STICKER: &str = "sticker";
 
@@ -279,6 +281,7 @@ pub struct Service {
     placed: Vec<Prop>,
     panes: Parts,
     reserved: Option<Vec<Prop>>,
+    inset: Option<Vec<Prop>>,
     /// For each of the parts that it can have
     keys: [Parts; 2],
     grid: Parts,
@@ -403,6 +406,7 @@ impl Service {
             placed: Vec::new(),
             panes: Parts::default(),
             reserved: None,
+            inset: None,
             keys: Default::default(),
             grid: Parts::default(),
             above: Parts::default(),
@@ -475,6 +479,9 @@ impl Service {
         self.out.batch(|em| {
             if self.reserved.take().is_some() {
                 em.destroy("reserve", SPACE)?;
+            }
+            if self.inset.take().is_some() {
+                em.destroy("screen-inset", INSET)?;
             }
             em.destroy("view", "all")?;
             em.destroy("view", "screen")?;
@@ -693,7 +700,8 @@ impl Service {
             None => self.screens.main(),
         };
         if let Some(screen) = screen {
-            self.screen = (screen.place.width, screen.place.height);
+            let whole = screen.whole();
+            self.screen = (whole.width, whole.height);
         }
         self.on = on;
         self.reveals = true;
@@ -745,7 +753,7 @@ impl Service {
         } else if self.is_shown {
             match self.hides_at {
                 // Someone wants that, so it is no short moment between two fields.
-                _ if !self.fields.is_empty() => self.hide(),
+                _ if !self.fields.is_empty() || self.inset.is_some() => self.hide(),
                 None => self.hides_at = Some(self.now + HIDES_AFTER),
                 Some(at) if at <= self.now => self.hide(),
                 Some(_) => {}
@@ -759,7 +767,8 @@ impl Service {
         const FAST: f64 = 300.0;
         let y = number(props, "client-y").unwrap_or(0.0) - self.board.y;
         let is_floating = self.board.y + self.board.height < self.screen.1 - 1.0;
-        if !self.is_shown || is_floating {
+        // One that is always there stays, as the screen ends above it.
+        if !self.is_shown || is_floating || self.options.show == Show::Pinned {
             self.pull = None;
             return;
         }
@@ -953,7 +962,7 @@ impl Service {
             layout: self.layout(),
             has_globe: self.choices.len() > 1,
             is_secret: self.field().is_some_and(Field::is_secret),
-            screen: main.map_or(place, |s| s.place),
+            screen: main.map_or(place, |s| s.whole()),
             screen_id: main.filter(|s| !s.is_main).map(|s| s.id.clone()),
             is_one_of_many: has_others,
         }
@@ -1422,10 +1431,46 @@ impl Service {
         parts
     }
 
+    /// If it is always there, the screen ends above it for all others, such as the home screen, panels and the dock.
+    fn take_inset(&mut self) {
+        let is_pinned = self.is_shown && self.options.show == Show::Pinned;
+        let bottom = self.board.takes.bottom;
+        let new = (is_pinned && bottom > 0.0).then(|| {
+            let mut props = vec![val("bottom", format!("{bottom:.0}"))];
+            props.extend(self.on.as_deref().map(|id| val("screen", id)));
+            props
+        });
+        if new == self.inset {
+            return;
+        }
+        self.out.batch(|em| match &new {
+            Some(props) => em.upsert("screen-inset", INSET, props),
+            None => em.destroy("screen-inset", INSET),
+        });
+        self.inset = new;
+    }
+
+    /// How much the screen that it is on is lower than it could be
+    fn inset_now(&self) -> f64 {
+        let screen = match &self.on {
+            Some(id) => self.screens.get(id),
+            None => self.screens.main(),
+        };
+        screen.map_or(0.0, |s| s.inset)
+    }
+
     fn reserve(&mut self) {
+        self.take_inset();
         let new = self.is_shown.then(|| {
             // Windows keep their size, and have that much less of it that isn't covered.
-            let takes = self.board.takes;
+            let mut takes = self.board.takes;
+            if self.options.show == Show::Pinned {
+                // Then all that there is ends above it.
+                takes.bottom = 0.0;
+            } else {
+                // If it was there always until now, the screen is only whole again in a moment.
+                takes.bottom = (takes.bottom - self.inset_now()).max(0.0);
+            }
             // What is above it goes down with it.
             let pulled = self.pull.unwrap_or(0.0);
             let mut props = vec![

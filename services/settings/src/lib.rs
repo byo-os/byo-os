@@ -54,7 +54,8 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     if is_window_there && std::env::var_os(DEVICE_THERE).is_none_or(|d| d != "auto") {
         return None;
     }
-    (screen.place.width.min(screen.place.height) < PHONE_WIDTH).then_some("phone")
+    let whole = screen.whole();
+    (whole.width.min(whole.height) < PHONE_WIDTH).then_some("phone")
 }
 
 /// Whether Tab goes to buttons and other controls, too
