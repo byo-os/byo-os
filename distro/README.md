@@ -71,7 +71,7 @@ byo-os.nixosModules.default
 
 `withoutComponents` leaves out programs of others, `settings` makes files for `/etc/byo-os/system.d`, and `user` logs someone in at the start. The installer writes
 an ordinary configuration into `/etc/nixos` and runs `nixos-install`, which needs the internet. What has no package, such as the engine of the browser, is
-downloaded in Settings > Components. The names in `brand.conf` aren't used there, but those in `nix/live.nix`.
+downloaded in Settings > Components. The names and the logo are also from `brand.conf`, except for the version, which is that of NixOS.
 
 ## Your own
 

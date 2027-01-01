@@ -1,3 +1,4 @@
 # See apps/installer/INSTALLER.md
-install = "@out@/lib/byo-os/install-nixos"
+# Only the disc has it, see live.nix.
+install = "/etc/byo-os/install-nixos"
 needs-network = true
