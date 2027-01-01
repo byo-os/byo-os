@@ -62,7 +62,7 @@ Photos in there have no children, no faces with masks, and nobody whom it could 
 
 ## Balloons
 
-`balloons/render.sh` inflates letters as cloth, lets them wrinkle, and renders each from 25 sides with Cycles. The page chooses the view that fits how a balloon swings. Without a graphics card, that takes long.
+`balloons/render.sh` inflates letters as cloth, lets them wrinkle, and renders each from 25 sides with Cycles. The page chooses the view that fits how a balloon swings. That takes about half an hour with four cores.
 
 ## Try It
 
