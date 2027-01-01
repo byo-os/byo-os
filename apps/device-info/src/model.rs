@@ -7,6 +7,7 @@ use std::fmt::Write;
 
 use byo_kit::find::simplify;
 use byo_kit::formats;
+use byo_kit::localized::source;
 use byo_kit::out::clean;
 use byo_kit::{tr, tr_later, tr_now, trn};
 use serde_json::{Value, json};
@@ -201,7 +202,10 @@ impl Group {
 
     /// By the label in English
     pub fn value(&self, label: &str) -> Option<&str> {
-        let row = self.rows.iter().find(|r| r.label == label)?;
+        let row = self
+            .rows
+            .iter()
+            .find(|r| source(&r.label) == source(label))?;
         Some(&row.value)
     }
 }
@@ -322,12 +326,15 @@ pub fn search(sections: &[(&'static str, Vec<Group>)], text: &str) -> Vec<Shown>
         for (i, group) in groups.iter().enumerate() {
             let own_title = group.shown_title();
             // People may know what something is called in English, too.
-            let above = simplify(&format!("{title} {section} {own_title} {}", group.title));
+            let above = simplify(&format!(
+                "{title} {section} {own_title} {}",
+                source(&group.title)
+            ));
             let rows = group.rows.iter().cloned().enumerate().filter(|(_, row)| {
                 let own = simplify(&format!(
                     "{} {} {}",
                     row.shown_label(),
-                    row.label,
+                    source(&row.label),
                     row.value
                 ));
                 words.iter().all(|w| own.contains(w) || above.contains(w))

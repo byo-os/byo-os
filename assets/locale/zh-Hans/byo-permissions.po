@@ -146,6 +146,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "它可以看到它们的名称，这可能会暴露你的位置。"
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "它的小组件可以在你看到时立即更新。它会知道你何时查看小组件。"
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "它可以读取和更改个人文件夹及其他磁盘上的所有内容。"
 
@@ -249,3 +253,7 @@ msgstr "允许“{name}”读取剪贴板？"
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "允许“{name}”查找附近的网络和设备？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "允许“{name}”知道你何时查看它的小组件？"

@@ -149,6 +149,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "यह उनके नाम देख सकता है, जिनसे आपके स्थान का पता चल सकता है।"
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "आपके देखते ही इसके विजेट अपडेट हो सकते हैं। इसे पता चलता है कि आप उन्हें कब देखते हैं।"
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "यह आपके होम फ़ोल्डर और दूसरी डिस्क पर सब कुछ पढ़ और बदल सकता है।"
 
@@ -252,3 +256,7 @@ msgstr "“{name}” को आपका क्लिपबोर्ड पढ�
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "“{name}” को आस-पास के नेटवर्क और डिवाइस ढूँढने की अनुमति दें?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "“{name}” को यह जानने की अनुमति दें कि आप इसके विजेट कब देखते हैं?"

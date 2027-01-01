@@ -152,6 +152,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "Програма бачитиме їхні назви, а за ними можна визначити ваше місцезнаходження."
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Віджети можуть оновлюватися, щойно ви їх бачите. Програма дізнається, коли ви на них дивитеся."
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "Програма зможе читати й змінювати все у вашій домашній папці та на інших дисках."
 
@@ -255,3 +259,7 @@ msgstr "Дозволити програмі «{name}» читати ваш бу�
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "Дозволити програмі «{name}» шукати мережі та пристрої поблизу?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "Дозволити програмі «{name}» дізнаватися, коли ви дивитеся на її віджети?"

@@ -149,6 +149,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "Può vederne i nomi, che possono rivelare la tua posizione."
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "I suoi widget possono aggiornarsi non appena li vedi. L’app saprà quando li guardi."
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "Può leggere e modificare tutto ciò che si trova nella cartella Inizio e su altri dischi."
 
@@ -252,3 +256,7 @@ msgstr "Consentire a “{name}” di leggere gli appunti?"
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "Consentire a “{name}” di trovare reti e dispositivi nelle vicinanze?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "Consentire a “{name}” di sapere quando guardi i suoi widget?"

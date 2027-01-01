@@ -565,7 +565,11 @@ mod tests {
         assert_eq!(tasks.press("hold-9"), None);
         tasks.forget(&ObjectTree::new(), "12:00");
         assert!(tasks.is_empty());
-        let past: Vec<_> = tasks.past.iter().map(|p| (&*p.title, p.end)).collect();
+        let past: Vec<_> = tasks
+            .past
+            .iter()
+            .map(|p| (&*p.title, byo_kit::localized::source(p.end)))
+            .collect();
         let all = [
             ("org.x", "Ended"),
             ("Three", "Cancelled"),

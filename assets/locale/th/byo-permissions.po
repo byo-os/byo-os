@@ -146,6 +146,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "แอปนี้จะเห็นชื่อของเครือข่ายและอุปกรณ์ ซึ่งอาจเปิดเผยตำแหน่งที่ตั้งของคุณ"
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "วิดเจ็ตของแอปนี้สามารถอัปเดตได้ทันทีที่คุณเห็น แอปจะรู้ว่าคุณดูวิดเจ็ตเมื่อใด"
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงทุกอย่างในโฟลเดอร์บ้านและบนดิสก์อื่นๆ ได้"
 
@@ -249,3 +253,7 @@ msgstr "อนุญาตให้ “{name}” อ่านคลิปบอ�
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "อนุญาตให้ “{name}” ค้นหาเครือข่ายและอุปกรณ์ใกล้เคียงหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "อนุญาตให้ “{name}” รู้ว่าคุณดูวิดเจ็ตของแอปเมื่อใดหรือไม่"

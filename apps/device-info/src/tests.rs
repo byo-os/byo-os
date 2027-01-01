@@ -1,4 +1,5 @@
 use byo::parser::parse;
+use byo_kit::localized::source;
 use byo_kit::out::test_out;
 
 use super::*;
@@ -50,9 +51,9 @@ impl Drop for Folder {
 fn text(groups: &[Group]) -> String {
     let mut text = String::new();
     for group in groups {
-        text += &format!("[{}]\n", group.title);
+        text += &format!("[{}]\n", source(&group.title));
         for row in &group.rows {
-            text += &format!("{}: {}\n", row.label, row.value);
+            text += &format!("{}: {}\n", source(&row.label), row.value);
         }
     }
     text

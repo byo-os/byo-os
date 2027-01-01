@@ -149,6 +149,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "می‌تواند نام آن‌ها را ببیند، که ممکن است مکان شما را آشکار کند."
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "ابزارک‌های آن به‌محض اینکه آن‌ها را ببینید به‌روز می‌شوند. برنامه متوجه می‌شود چه زمانی به آن‌ها نگاه می‌کنید."
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "می‌تواند همه‌چیز را در پوشهٔ خانهٔ شما و روی دیسک‌های دیگر بخواند و تغییر دهد."
 
@@ -252,3 +256,7 @@ msgstr "به «{name}» اجازهٔ خواندن بریده‌دان شما د�
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "به «{name}» اجازهٔ یافتن شبکه‌ها و دستگاه‌های نزدیک داده شود؟"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "به «{name}» اجازه داده شود بداند چه زمانی به ابزارک‌هایش نگاه می‌کنید؟"

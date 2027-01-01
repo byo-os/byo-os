@@ -3,7 +3,7 @@
 use byo_kit::{tr, tr_later, tr_now};
 
 /// What it says about permissions, and what can happen with other rules
-const KNOWN: [&str; 25] = [
+const KNOWN: [&str; 26] = [
     tr_later!("It can see everything on your screen, including other apps."),
     tr_later!("It can type and click in other apps as if it were you."),
     tr_later!(
@@ -22,6 +22,9 @@ const KNOWN: [&str; 25] = [
     tr_later!("It can respond to certain keys while you use other apps."),
     tr_later!("It can read what you’ve copied, even if you don’t paste it."),
     tr_later!("It can see their names, which can reveal your location."),
+    tr_later!(
+        "Its widgets can update as soon as you see them. It gets to know when you look at them."
+    ),
     tr_later!("It can read and change everything in your home folder and on other disks."),
     tr_later!("It can send any data it has access to over the network."),
     tr_later!("Allows everything, including typing in other apps and seeing your screen."),
@@ -73,6 +76,9 @@ fn whole(name: &str, question: &str) -> Option<String> {
         "read your clipboard" => tr!("Allow “{name}” to read your clipboard?", name),
         "find nearby networks and devices" => {
             tr!("Allow “{name}” to find nearby networks and devices?", name)
+        }
+        "know when you look at its widgets" => {
+            tr!("Allow “{name}” to know when you look at its widgets?", name)
         }
         _ => return None,
     })

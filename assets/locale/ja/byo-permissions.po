@@ -146,6 +146,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "それらの名前がわかります。名前から位置が特定されることがあります。"
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "表示されるとすぐにウィジェットを更新できます。ウィジェットを見たタイミングがアプリに伝わります。"
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "ホームフォルダーとほかのディスクにあるすべてのものを読み取り、変更できます。"
 
@@ -249,3 +253,7 @@ msgstr "「{name}」にクリップボードの読み取りを許可しますか
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "「{name}」に近くのネットワークとデバイスの検索を許可しますか？"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "「{name}」に、ウィジェットを見たタイミングを知ることを許可しますか？"

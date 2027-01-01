@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use byo::Prop;
 use byo_kit::empty::Empty;
+use byo_kit::localized::source;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::share;
@@ -343,7 +344,7 @@ fn stage(
 
 /// What kind of computer it is, and its name
 fn picture(group: &Group) -> Part {
-    let icon = match group.looks {
+    let icon = match source(group.looks) {
         "Laptop" => "sf:laptopcomputer fd:computer-laptop fd:computer",
         "Tablet" => "sf:ipad fd:tablet fd:computer",
         "Desktop" => "sf:macmini.fill sf:pc fd:computer",

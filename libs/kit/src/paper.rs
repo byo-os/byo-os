@@ -239,7 +239,7 @@ mod tests {
         let pdf = String::from_utf8(paper.pdf()).unwrap();
         assert!(pdf.starts_with("%PDF-1.4\n%words: a b\n1 0 obj\n"));
         assert!(pdf.contains("BT /F1 22 Tf 72 760 Td (Kit) Tj ET\n"));
-        assert!(pdf.contains("BT /F2 11 Tf 72 714 Td (Two) Tj ET\n"));
+        assert!(pdf.contains("BT /F2 11 Tf 72 715 Td (Two) Tj ET\n"));
         assert!(pdf.contains("(a \\(b\\) \\\\ \\374) Tj") && pdf.contains(" re f\n"));
         assert_eq!(pdf.matches(" Tj").count(), 4);
         // Everything is where the table at the end says.

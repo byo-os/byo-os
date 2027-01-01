@@ -152,6 +152,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "היישום יכול לראות את השמות שלהם, והם עלולים לחשוף את המיקום שלכם."
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "הווידג׳טים שלו יכולים להתעדכן ברגע שרואים אותם. היישום יידע מתי מסתכלים עליהם."
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "היישום יכול לקרוא ולשנות את כל מה שנמצא בתיקיית הבית שלכם ובדיסקים אחרים."
 
@@ -255,3 +259,7 @@ msgstr "לאפשר ל-״{name}״ לקרוא את לוח העריכה שלכם?"
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "לאפשר ל-״{name}״ לחפש רשתות ומכשירים בקרבת מקום?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "לאפשר ל-״{name}״ לדעת מתי מסתכלים על הווידג׳טים שלו?"

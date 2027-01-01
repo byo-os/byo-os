@@ -2,6 +2,7 @@
 
 use byo_kit::dialog::{Actions, Dialog};
 use byo_kit::find::rank;
+use byo_kit::localized::source;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 use byo_kit::{tr, tr_later, tr_now};
@@ -149,7 +150,7 @@ impl Fields {
             (Slot::What, "start" | "end") => (&self.what, &names.programs),
             (Slot::What, "set" | "all") => return Vec::new(),
             (Slot::What, _) => (&self.what, &names.types),
-            (Slot::Part, _) if action.part == "Event" => (&self.part, &names.events),
+            (Slot::Part, _) if source(action.part) == "Event" => (&self.part, &names.events),
             (Slot::Part, _) => (&self.part, &names.requests),
             (Slot::Of, _) => (&self.of, &names.programs),
         };
@@ -474,5 +475,8 @@ mod tests {
         let number = form.fields.of.number.to_string();
         assert!(form.fields.typed("of", &number, "note"));
         assert_eq!(form.fields.suggestions(&names), ["app-notes"]);
+        let number = form.fields.part.number.to_string();
+        assert!(form.fields.typed("part", &number, "key"));
+        assert_eq!(form.fields.suggestions(&names), ["keydown"]);
     }
 }

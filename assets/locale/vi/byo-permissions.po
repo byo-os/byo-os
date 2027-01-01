@@ -146,6 +146,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "Ứng dụng này có thể thấy tên của chúng, điều này có thể tiết lộ vị trí của bạn."
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Widget của ứng dụng có thể cập nhật ngay khi bạn nhìn thấy. Ứng dụng sẽ biết khi nào bạn xem chúng."
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "Ứng dụng này có thể đọc và thay đổi mọi thứ trong thư mục chính của bạn và trên các đĩa khác."
 
@@ -249,3 +253,7 @@ msgstr "Cho phép “{name}” đọc bảng nhớ tạm của bạn?"
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "Cho phép “{name}” tìm mạng và thiết bị ở gần?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "Cho phép “{name}” biết khi nào bạn xem widget của ứng dụng?"

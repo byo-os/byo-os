@@ -146,6 +146,10 @@ msgid "It can see their names, which can reveal your location."
 msgstr "Aplikasi ini dapat melihat namanya, yang dapat mengungkapkan lokasi Anda."
 
 #: services/permissions/src/words.rs
+msgid "Its widgets can update as soon as you see them. It gets to know when you look at them."
+msgstr "Widgetnya dapat diperbarui begitu Anda melihatnya. Aplikasi ini akan tahu kapan Anda melihatnya."
+
+#: services/permissions/src/words.rs
 msgid "It can read and change everything in your home folder and on other disks."
 msgstr "Aplikasi ini dapat membaca dan mengubah semua yang ada di folder rumah Anda dan di disk lain."
 
@@ -249,3 +253,7 @@ msgstr "Izinkan “{name}” membaca papan klip Anda?"
 #: services/permissions/src/words.rs
 msgid "Allow “{name}” to find nearby networks and devices?"
 msgstr "Izinkan “{name}” menemukan jaringan dan perangkat di sekitar?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to know when you look at its widgets?"
+msgstr "Izinkan “{name}” mengetahui kapan Anda melihat widgetnya?"
