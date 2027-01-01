@@ -148,6 +148,10 @@ fn has_owner(of: &Value) -> bool {
 pub fn read(json: &str) -> Result<Vec<Disk>, String> {
     let all: Value = serde_json::from_str(json).map_err(|e| e.to_string())?;
     let all = all["blockdevices"].as_array().ok_or("lsblk has no list")?;
+    // If they weren't in their disks, all of those would seem to be empty and unused.
+    if all.iter().any(|d| text(d, "type") == "part") {
+        return Err("lsblk doesn’t say which disks the partitions are on".to_owned());
+    }
     let is_disk = |d: &&Value| {
         let path = text(d, "path");
         let is_odd = ["/dev/zram", "/dev/ram", "/dev/nbd", "/dev/fd"];
@@ -184,10 +188,10 @@ pub fn read(json: &str) -> Result<Vec<Disk>, String> {
 
 /// Ask the system. The ones at the front are those that someone most likely wants.
 pub fn list() -> Result<Vec<Disk>, String> {
-    let columns =
-        "PATH,TYPE,SIZE,START,MODEL,SERIAL,RO,RM,HOTPLUG,PTTYPE,PARTTYPE,FSTYPE,LABEL,MOUNTPOINTS";
+    // Partitions are only in their disks if there is a NAME, or if one asks for it. Otherwise they come after them.
+    let columns = "NAME,PATH,TYPE,SIZE,START,MODEL,SERIAL,RO,RM,HOTPLUG,PTTYPE,PARTTYPE,FSTYPE,LABEL,MOUNTPOINTS";
     let mut command = Command::new("lsblk");
-    command.args(["--json", "--bytes", "--output", columns]);
+    command.args(["--json", "--tree", "--bytes", "--output", columns]);
     let done = programs::run(&mut command, Duration::from_secs(20));
     let done = done.map_err(|e| format!("lsblk can’t be started: {e}"))?;
     if !done.is_right() {
@@ -219,6 +223,13 @@ pub mod tests {
          {"path":"/dev/sdd1","type":"part","size":499000000000,"start":2048,"fstype":"linux_raid_member","mountpoints":[null],
           "children":[{"path":"/dev/md0","type":"raid1","size":499000000000,"mountpoints":[null]}]}]}
     ]}"#;
+
+    #[test]
+    fn partitions_without_a_disk() {
+        let flat = r#"{"blockdevices":[{"path":"/dev/vda","type":"disk","size":42949672960},
+            {"path":"/dev/vda1","type":"part","size":42948624384}]}"#;
+        assert!(read(flat).is_err());
+    }
 
     #[test]
     fn what_there_is() {
