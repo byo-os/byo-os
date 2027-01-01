@@ -408,6 +408,8 @@ impl Router {
         let Some(client) = self.client_name(from).map(str::to_owned) else {
             return;
         };
+        // All that anyone says, with what people type, so only if someone asks for it. Those of a batch that had to wait are there twice.
+        tracing::trace!(target: "byo_messages", "{client}: {commands:?}");
 
         // Answers don't depend on what the sender has said before, and others
         // may be waiting for them, so they are never held back.

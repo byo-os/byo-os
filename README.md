@@ -61,6 +61,7 @@ Videos and music need mpv: `brew install mpv`. The browser needs the engine of L
 downloads (84 MB, about 250 MB on the disk, for macOS 14.4 or newer on Apple silicon).
 
 `RUST_LOG=byo_compositor=debug` (or `byo_controls`, `byo_orchestrator`) shows every object and event.
+`RUST_LOG=byo_messages=trace` shows all that programs say to each other, also what is typed.
 
 These need Linux: Wayland and X11 apps, the lock and login screens, and sound, networks, Bluetooth and the
 battery in the panel. macOS takes some keys before we get them, such as ⌘Tab, ⌘Space and ⌃⌘Q.
