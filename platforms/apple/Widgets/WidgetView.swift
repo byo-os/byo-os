@@ -19,7 +19,8 @@ struct WidgetView: View {
   /// That of a button which isn't one of the system
   private var radius: CGFloat? {
     #if os(macOS)
-      return widget.tallness(item).map { TallButtonStyle.radius($0) }
+      let isBubble: Bool = widget.text("variant") == "bubble"
+      return widget.tallness(item).map { isBubble ? $0 / 2 : TallButtonStyle.radius($0) }
     #else
       return nil
     #endif

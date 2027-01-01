@@ -22,7 +22,7 @@ struct ButtonWidget: View {
 
   @ViewBuilder private var styled: some View {
     if widget.has("toolbar") || widget.text("variant") == "bubble" {
-      BubbleButton(widget: widget, press: { act.press() })
+      BubbleButton(widget: widget, height: height, press: { act.press() })
     } else {
       ordinary
     }
@@ -96,7 +96,7 @@ extension Widget {
   /// How high a button is, if our layout has made it clearly higher than those of the system, such as the keys of a calculator
   @MainActor func tallness(_ item: Item?) -> CGFloat? {
     guard let item = item, name == "button", !has("toolbar"),
-      !["bubble", "plain"].contains(text("variant"))
+      text("variant") != "plain"
     else { return nil }
     let natural: CGFloat = item.session?.natural(self)?.height ?? usualHeight
     let height: CGFloat = item.rect.height
@@ -122,7 +122,7 @@ extension Widget {
 }
 
 /// Larger letters in a high button
-private struct TallLabel: ViewModifier {
+struct TallLabel: ViewModifier {
   let height: CGFloat?
 
   #if os(macOS)

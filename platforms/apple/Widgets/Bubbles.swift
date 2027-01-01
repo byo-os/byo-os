@@ -5,6 +5,8 @@ import SwiftUI
 
 struct BubbleButton: View {
   let widget: Widget
+  /// How high it is, if our layout has made it clearly larger than those of the system, such as the keys of a calculator
+  var height: CGFloat? = nil
   let press: () -> Void
 
   #if os(macOS)
@@ -20,8 +22,9 @@ struct BubbleButton: View {
   private var hidesLabel: Bool { widget.has("toolbar") || widget.text("label").isEmpty }
   private var icon: String? { symbol(widget.text("icon")) }
   private var isRound: Bool {
-    (icon != nil || widget.hasDrawnIcon) && hidesLabel && !widget.has("caption")
+    (icon != nil || widget.hasDrawnIcon) && hidesLabel && !widget.has("caption") && !fills
   }
+  private var fills: Bool { height != nil }
 
   var body: some View {
     if isInGroup {
@@ -42,8 +45,11 @@ struct BubbleButton: View {
     return Button(role: role, action: press) {
       content
         .foregroundStyle(color)
-        .padding(.horizontal, isPadded && !isRound ? 10 : 0)
+        .modifier(TallLabel(height: height))
+        .padding(.horizontal, isPadded && !isRound && !fills ? 10 : 0)
         .frame(minWidth: side, minHeight: side)
+        // Buttons are as large as what is in them, so that has to fill the place.
+        .frame(maxWidth: fills ? CGFloat.infinity : nil, maxHeight: fills ? CGFloat.infinity : nil)
         .contentShape(Rectangle())
     }
     .help(Text(verbatim: widget.hint))
@@ -87,6 +93,19 @@ struct BubbleButton: View {
   }
 
   @ViewBuilder private var material: some View {
+    #if os(macOS)
+      // Without glass, those of AppKit have a few heights, and get no higher.
+      if fills {
+        button(isPadded: false).buttonStyle(LargeBubbleStyle(isAccent: isAccent))
+      } else {
+        usual
+      }
+    #else
+      usual
+    #endif
+  }
+
+  @ViewBuilder private var usual: some View {
     if isAccent {
       button(isPadded: false)
         .buttonStyle(.borderedProminent)
@@ -121,6 +140,22 @@ struct BubbleButton: View {
     }
   #endif
 }
+
+#if os(macOS)
+  private struct LargeBubbleStyle: ButtonStyle {
+    let isAccent: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+      let back: Color = isAccent ? Color.accentColor : Color.primary.opacity(0.08)
+      let held: Color = isAccent ? Color.black.opacity(0.15) : Color.primary.opacity(0.1)
+      return configuration.label
+        .background(back, in: Capsule())
+        .overlay { Capsule().fill(configuration.isPressed ? held : Color.clear) }
+        .opacity(isEnabled ? 1 : 0.5)
+    }
+  }
+#endif
 
 /// Most of what is behind it can't be seen through this.
 private var solidTint: Color {
