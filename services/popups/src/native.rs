@@ -160,10 +160,7 @@ impl Drawing<'_> {
 impl Popups {
     /// Whether the platform shows it. It has none that stay, nor those that come down from the top of a phone.
     pub fn is_native(&self, popup: &Popup) -> bool {
-        self.native.types.has("menu")
-            && !popup.stays
-            && popup.titles.is_none()
-            && !self.is_stacked(popup)
+        self.native.types.has("menu") && !popup.stays && popup.titles.is_none()
     }
 
     pub fn draw_native(&mut self, page: &mut Page) {

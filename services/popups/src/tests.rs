@@ -966,6 +966,19 @@ fn the_platform_can_show_menus() {
     has_not(&t.send("!close 0 m1 seat=c:s"), "!close 1");
 }
 
+/// Ours put a submenu in the place of its menu. The platform does that as it likes.
+#[test]
+fn the_platform_can_show_menus_on_a_phone() {
+    let mut t = on_a_phone();
+    t.send(PLATFORM);
+    let out = t.send(MENU);
+    has(&out, "+native-menu m1 ");
+    has_not(&out, "+view");
+    let out = t.send("!press 0 m1-a_-deep seat=c:s");
+    has(&out, "!activate 0 a:deep seat=c:s");
+    has(&out, "-native-menu m1");
+}
+
 #[test]
 fn closing_a_menu_of_the_platform() {
     let mut t = start();
