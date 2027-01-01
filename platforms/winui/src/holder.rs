@@ -4,6 +4,7 @@ use byo_compositor::engine::NodeId;
 use byo_winui_bindings::*;
 use windows_core::{Interface, Result};
 
+use crate::access::Area;
 use crate::title::Title;
 use crate::writer::Writer;
 use crate::xaml::{Xaml, brush, edges};
@@ -33,7 +34,8 @@ const SHADE: Color = Color {
 
 impl Holder {
     pub fn new(root: &Canvas, window: NodeId) -> Result<Self> {
-        let grid = Grid::new()?;
+        // It says what is in all of it.
+        let grid = Grid::compose(Area(window))?;
         let rows = grid.RowDefinitions()?;
         for grid_unit_type in [GridUnitType::Auto, GridUnitType::Auto, GridUnitType::Star] {
             let row = RowDefinition::new()?;
@@ -70,6 +72,14 @@ impl Holder {
             bar: None,
             shade,
         })
+    }
+
+    /// What screen readers have before the content
+    pub fn above(&self) -> Result<Vec<UIElement>> {
+        let bar = self.bar.iter().map(Xaml::element);
+        std::iter::once(self.title.row.element())
+            .chain(bar)
+            .collect()
     }
 
     pub fn has_bar(&self) -> bool {

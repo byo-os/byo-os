@@ -205,7 +205,7 @@ impl Window {
     }
 
     /// The height of what is above the content, in pixels
-    fn above(&self) -> i32 {
+    pub fn above(&self) -> i32 {
         let heights = self.has_above().into_iter().zip([title::HEIGHT, BAR]);
         let height: f32 = heights.filter(|(has, _)| *has).map(|(_, h)| h).sum();
         (height * win32::scale_of(self.handle)).round() as i32
@@ -354,11 +354,15 @@ impl Window {
             let above = if i == 1 { self.above() } else { 0 };
             (v * scale).round() as i32 + above + (outer[i] - inner[i]).max(0)
         };
+        // If everything is large, an app can want more than the screen has.
+        let free = free_area(self.handle).map(|f| [f.right - f.left, f.bottom - f.top]);
+        let free = free.unwrap_or([i32::MAX; 2]);
+        let least = |i: usize| px(i, self.state.min[i]).min(free[i]);
         let most = |i: usize| self.state.max[i].map(|v| px(i, v));
         let set = || {
             let sizes: IOverlappedPresenter3 = self.presenter.cast()?;
-            sizes.SetPreferredMinimumWidth(Some(px(0, self.state.min[0])))?;
-            sizes.SetPreferredMinimumHeight(Some(px(1, self.state.min[1])))?;
+            sizes.SetPreferredMinimumWidth(Some(least(0)))?;
+            sizes.SetPreferredMinimumHeight(Some(least(1)))?;
             sizes.SetPreferredMaximumWidth(most(0))?;
             sizes.SetPreferredMaximumHeight(most(1))
         };

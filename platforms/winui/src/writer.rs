@@ -1,7 +1,7 @@
 //! Input methods, the emoji panel and so on. They only work with a field of XAML, so there is one in each window that nobody sees. It has
 //! the focus while something takes text, and is where the caret is, as lists of words open next to it. The app shows the text itself.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{Cell, Ref, RefCell};
 
 use byo_compositor::engine::{Input, NodeId, Typing};
 use byo_host_win32::ime::is_wanted;
@@ -37,6 +37,11 @@ impl Writing {
         }
     }
 
+    /// None if it is changing right now
+    pub fn typing(&self) -> Option<Ref<'_, Typing>> {
+        self.typing.try_borrow().ok()
+    }
+
     pub fn takes_text(&self) -> bool {
         self.typing.borrow().is_on
     }
@@ -57,7 +62,6 @@ impl Writing {
 #[derive(Clone, Debug, PartialEq)]
 struct Place {
     purpose: Option<String>,
-    name: String,
     caret: [f32; 4],
 }
 
@@ -159,7 +163,6 @@ impl Writer {
             self.field
                 .SetInputScope(&scope(place.purpose.as_deref())?)?;
         }
-        AutomationProperties::SetName(&self.field.element()?, &place.name)?;
         let [x, y, width, height] = place.caret.map(f64::from);
         let framework = self.field.framework()?;
         framework.SetMargin(edges([x, y, 0.0, 0.0]))?;
@@ -186,7 +189,7 @@ impl Host {
         let Some(node) = typing.node.filter(|_| is_wanted(&typing)) else {
             return;
         };
-        let (Some(place), Some(element)) = (scene.place(node), scene.get(node)) else {
+        let Some(place) = scene.place(node) else {
             return;
         };
         let [x, y, width, height] = place.rect();
@@ -194,10 +197,8 @@ impl Host {
             Some([cx, cy, cw, ch]) => [x + cx, y + cy, cw, ch],
             None => [x, y, width, height],
         };
-        let name = element.aria.get("aria-label").cloned().unwrap_or_default();
         let new = Place {
             purpose: typing.purpose.clone(),
-            name,
             caret,
         };
         let windows = self.windows.borrow();

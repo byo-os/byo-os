@@ -16,6 +16,7 @@ windows-numerics = "0.101"
 windows-reference = "0.101"
 windows-time = "0.101"
 windows = { version = "0.101", features = [
+    "UI_ViewManagement",
     "Win32_Foundation",
     "Win32_Graphics_Direct2D",
     "Win32_Graphics_Direct2D_Common",
@@ -24,8 +25,11 @@ windows = { version = "0.101", features = [
     "Win32_Graphics_Gdi",
     "Win32_Security",
     "Win32_Storage_Packaging_Appx",
+    "Win32_Storage_Xps",
     "Win32_System_Com",
     "Win32_System_LibraryLoader",
+    "Win32_System_WinRT",
+    "Win32_UI_Accessibility",
     "Win32_UI_Controls",
     "Win32_UI_HiDpi",
     "Win32_UI_Input_KeyboardAndMouse",

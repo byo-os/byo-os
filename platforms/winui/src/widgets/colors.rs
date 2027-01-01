@@ -121,6 +121,31 @@ pub fn subtle(control: &str, is_dark: bool, is_selected: bool) -> Colors {
     .into()
 }
 
+/// The same for one that is less important than those next to it
+pub fn quiet(is_dark: bool, is_selected: bool) -> Colors {
+    let [strong, weak, _] = ink(is_dark);
+    let mut all = subtle("Button", is_dark, is_selected);
+    all.extend(named(&[
+        ("ButtonForeground", weak),
+        ("ButtonForegroundPointerOver", strong),
+        ("ButtonForegroundPressed", weak),
+    ]));
+    all
+}
+
+/// `ControlStrongFillColorDefault` and `Disabled`, for lines and bars
+pub fn line(is_dark: bool, is_disabled: bool) -> Color {
+    match is_disabled {
+        true => tone(is_dark, 0x51, 0x3f),
+        false => tone(is_dark, 0x72, 0x8b),
+    }
+}
+
+/// `AccentFillColorDisabled`
+pub fn off(is_dark: bool) -> Color {
+    tone(is_dark, 0x37, 0x28)
+}
+
 /// For buttons on top of a picture or a map, which nobody may see through them
 pub fn covering(is_dark: bool, is_selected: bool) -> Colors {
     let [usual, hovered, pressed] = match is_dark {

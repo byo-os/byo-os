@@ -11,9 +11,25 @@ const METADATA: [&str; 3] = [
 ];
 
 /// What the host implements itself
-const OURS: [&str; 2] = [
+const OURS: [&str; 11] = [
+    "Microsoft.UI.Xaml.Automation.Peers.IAutomationPeerOverrides",
+    "Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider",
+    "Microsoft.UI.Xaml.Automation.Provider.IInvokeProvider",
+    "Microsoft.UI.Xaml.Automation.Provider.IRangeValueProvider",
+    "Microsoft.UI.Xaml.Automation.Provider.ISelectionItemProvider",
+    "Microsoft.UI.Xaml.Automation.Provider.ISelectionProvider",
+    "Microsoft.UI.Xaml.Automation.Provider.IToggleProvider",
+    "Microsoft.UI.Xaml.Automation.Provider.IValueProvider",
     "Microsoft.UI.Xaml.IApplicationOverrides",
+    "Microsoft.UI.Xaml.IUIElementOverrides",
     "Microsoft.UI.Xaml.Markup.IXamlMetadataProvider",
+];
+
+/// Those of its classes that ours are made from
+const COMPOSED: [&str; 3] = [
+    "Microsoft.UI.Xaml.Application",
+    "Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer",
+    "Microsoft.UI.Xaml.Controls.Grid",
 ];
 
 /// The signature that windows-bindgen gives to delegates, which is that of other interfaces
@@ -52,7 +68,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     builder
         .input_default()
         .filters(types.split_whitespace())
-        .compose("Microsoft.UI.Xaml.Application")
+        .composes(COMPOSED)
         .implements(OURS)
         .output(&to)
         .write();

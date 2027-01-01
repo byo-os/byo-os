@@ -10,17 +10,20 @@ use std::time::Instant;
 
 use byo_compositor::engine::{Engine, Frame as News, Input, KeyLeft, Look, NodeId, Options};
 use byo_host_win32::scene::Scene;
+use byo_host_win32::shot::Shot;
 use byo_host_win32::theme::Theme;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, Interface, Result};
 use windows_time::TimeSpan;
 
+use crate::access::Peers;
 use crate::deeds::{Deed, PATIENCE};
 use crate::dialogs::{self, Dialogs};
 use crate::ink::{Ink, Subject};
 use crate::input::Pointers;
 use crate::look::Changed;
 use crate::menus::{self, Menus};
+use crate::pane::Pane;
 use crate::plan::Node;
 use crate::surroundings;
 use crate::typing::Typist;
@@ -100,6 +103,10 @@ pub struct Host {
     pub menu: Cell<Option<NodeId>>,
     pub menus: Menus,
     pub dialogs: Dialogs,
+    /// For screen readers
+    pub peers: Peers,
+    pub pane: Pane,
+    pub shot: RefCell<Option<Shot>>,
     /// The row of a sidebar that the pointer is in, and the one that shows that
     pub row: Cell<Option<NodeId>>,
     shown_row: Cell<Option<NodeId>>,
@@ -128,6 +135,7 @@ impl Host {
             pictures: Rc::default(),
             is_dark: false,
             accent: surroundings::accent(&settings, false),
+            arrows: Rc::default(),
         };
         let bench = Rc::new(Bench::new()?);
         let wake = waker.clone();
@@ -203,6 +211,9 @@ impl Host {
             menu: Cell::new(None),
             menus: Menus::default(),
             dialogs: Dialogs::default(),
+            peers: Peers::default(),
+            pane: Pane::default(),
+            shot: RefCell::new(Shot::wanted()),
             row: Cell::new(None),
             shown_row: Cell::new(None),
             cursor: RefCell::new("default".to_owned()),
@@ -289,15 +300,18 @@ impl Host {
             self.show();
             self.place_writer();
             self.finish();
+            self.place_pane();
             self.open_menu();
             self.open_dialogs();
             for key in &keys {
                 self.key_left(key);
             }
+            self.tell_readers();
             if !self.has_more() {
                 break;
             }
         }
+        self.shoot();
         self.is_stepping.set(false);
         if self.has_more() {
             self.waker.wake();
@@ -331,6 +345,7 @@ impl Host {
                 }
                 Happened::CanMeasure => {
                     eprintln!("controls can be measured");
+                    self.name_arrows();
                     self.inputs.borrow_mut().push(Input::Restyle);
                 }
                 Happened::Recolored => {
@@ -347,6 +362,20 @@ impl Host {
                     self.lose();
                 }
             }
+        }
+    }
+
+    /// Controls that are there already hear it with their next props, which are the same.
+    fn name_arrows(&self) {
+        let Some(names) = self.bench.arrows() else {
+            return;
+        };
+        let _ = self.env.borrow().arrows.set(names);
+        let windows = self.windows.borrow();
+        let mut fresh = self.fresh.borrow_mut();
+        fresh.windows.extend(windows.keys());
+        for window in windows.values() {
+            fresh.natives.extend(window.view.natives());
         }
     }
 
@@ -381,6 +410,7 @@ impl Host {
         let mut nodes = self.nodes.borrow_mut();
         let mut fresh = self.fresh.borrow_mut();
         let mut ink = self.ink.borrow_mut();
+        let mut heard = self.peers.news.borrow_mut();
         for (id, font) in &news.fonts {
             ink.fonts.add(*id, font);
         }
@@ -404,12 +434,14 @@ impl Host {
                 // Where a widget has space for its own things
                 fresh.natives.extend(element.parent);
             }
+            heard.put(scene, &element);
             fresh.changed.put(scene, &mut nodes, element);
         }
         for id in &news.removed {
             fresh.windows.extend(scene.window_of(*id));
         }
         for id in news.removed {
+            heard.remove(id);
             fresh.changed.remove(scene, &mut nodes, id);
             self.known.borrow_mut().remove(&id);
             self.menu_closed(id);
@@ -477,6 +509,7 @@ impl Host {
         if fresh.windows.is_empty() {
             return;
         }
+        self.delay_shot();
         let scene = self.scene.borrow();
         let nodes = self.nodes.borrow();
         let env = self.env.borrow().clone();
@@ -541,7 +574,9 @@ impl Host {
         let next = self.engine.borrow().next();
         let windows = self.windows.borrow();
         let hidden = windows.values().filter(|w| !w.is_shown);
-        let next = hidden.map(|w| w.made + PATIENCE).chain(next).min();
+        let shot = self.shot.borrow().as_ref().and_then(Shot::next);
+        let hidden = hidden.map(|w| w.made + PATIENCE);
+        let next = hidden.chain(next).chain(shot).min();
         let set = || {
             self.timer.Stop()?;
             if let Some(next) = next {

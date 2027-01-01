@@ -80,6 +80,8 @@ impl Host {
             return;
         };
         cursor::show(&window.view.root, &self.cursor.borrow()).or_say("change the pointer");
+        let known = self.peers.opened(id, &window.holder.grid);
+        known.or_say("tell screen readers about a window");
         self.windows.borrow_mut().insert(id, window);
         self.place_bench();
     }
@@ -120,6 +122,7 @@ impl Host {
         if let Some(window) = window {
             window.close();
         }
+        self.peers.closed(id);
     }
 
     /// Windows that wait for a dialog take no input. For a dialog of Windows, that does this by itself.
@@ -195,6 +198,9 @@ impl Host {
             });
             if !window.is_shown && (is_ready || window.made.elapsed() >= PATIENCE) {
                 window.show();
+                if let Some(shot) = self.shot.borrow_mut().as_mut() {
+                    shot.changed();
+                }
                 self.happened(Happened::Sized(*id));
             }
             if window.is_shown {
