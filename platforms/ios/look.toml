@@ -11,11 +11,12 @@ symbol-theme = "NudgeMonochrome"
 # How far the text of a UITextField is from its edge
 field-padding = 7
 
+# The colors of UIKit for pages, and for what is on them
 [palette.light]
-surface = "#f2f2f7"
-raised = "#ffffff"
+surface = "#ffffff"
+raised = "#f2f2f7"
 field = "#ffffff"
-titlebar = "#f2f2f7"
+titlebar = "#ffffff"
 control = "#e5e5ea"
 control-hover = "#dcdce1"
 control-pressed = "#c7c7cc"
