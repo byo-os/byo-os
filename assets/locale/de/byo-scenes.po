@@ -6,6 +6,14 @@ msgstr ""
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr "Folienballons"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr "Unsere Buchstaben auf einer Party. Jemand hat die Schnüre losgelassen."
+
 #: libs/scenes/src/savers/basics.rs
 msgid "Black"
 msgstr "Schwarz"
@@ -314,6 +322,15 @@ msgstr "Schmelzender Bildschirm"
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Deinem Hintergrundbild wird es zu warm."
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr "Build Your Own"
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr "Oder mitbringen, backen, brauen, starten: wofür unser Name stehen kann."
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"

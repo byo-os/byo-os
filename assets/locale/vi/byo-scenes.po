@@ -6,6 +6,14 @@ msgstr ""
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr "Bóng bay tráng bạc"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr "Các chữ cái của chúng tôi ở một bữa tiệc. Ai đó đã thả dây ra."
+
 #: libs/scenes/src/savers/basics.rs
 msgid "Black"
 msgstr "Đen"
@@ -314,6 +322,15 @@ msgstr "Màn hình tan chảy"
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "Hình nền của bạn nóng quá rồi."
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr "Build Your Own"
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr "Hoặc mang đến, nướng, pha hay khởi động. Mọi điều mà tên của chúng tôi có thể nói lên."
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"

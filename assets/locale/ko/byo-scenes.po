@@ -6,6 +6,14 @@ msgstr ""
 "Language: ko\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr "은박 풍선"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr "파티에 온 우리 로고 글자들. 누군가 끈을 놓쳤습니다."
+
 #: libs/scenes/src/savers/basics.rs
 msgid "Black"
 msgstr "검은색"
@@ -314,6 +322,15 @@ msgstr "녹아내리는 화면"
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "배경화면이 더위를 먹었습니다."
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr "Build Your Own"
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr "가져오고, 굽고, 내리고, 부팅하고. 우리 이름에 담길 수 있는 여러 뜻입니다."
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"

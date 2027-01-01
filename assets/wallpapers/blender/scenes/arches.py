@@ -3,7 +3,7 @@
 import math
 
 import bpy
-from common import area, ball, camera, cube, material, rgb, sky, sun
+from common import around, ball, bumpy, camera, cube, graded, grid, material, rgb, smooth_sides, sun, surface
 
 
 def arch(x, y, width, height, deep, stuff):
@@ -18,33 +18,39 @@ def arch(x, y, width, height, deep, stuff):
         cut.operation, cut.object, cut.solver = "DIFFERENCE", other, "EXACT"
         other.hide_render = True
     edge = made.modifiers.new("Round", "BEVEL")
-    edge.width, edge.segments, edge.limit_method = 0.04, 3, "ANGLE"
+    edge.width, edge.segments, edge.limit_method = 0.025, 3, "ANGLE"
+
+
+def sea(x, y):
+    """Calm, with long waves, and smaller ones close to us"""
+    near = 1 / (1 + 0.02 * (y + 40) ** 2 / 40)
+    high = 0.07 * math.sin(0.5 * y + 0.16 * x) + 0.05 * math.sin(0.9 * y - 0.3 * x + 1)
+    return high + near * 0.05 * math.sin(2.1 * y + 0.8 * x + math.sin(0.7 * x))
 
 
 def make(scene):
-    sky(rgb("#ffb48f"), rgb("#7f9be0"), 1.0)
-    sea = material("Sea", rgb("#2b6f8f"), rough=0.06)
-    nodes, links = sea.node_tree.nodes, sea.node_tree.links
-    noise, bump = nodes.new("ShaderNodeTexNoise"), nodes.new("ShaderNodeBump")
-    noise.inputs["Scale"].default_value, bump.inputs["Strength"].default_value = 26, 0.05
-    links.new(noise.outputs["Fac"], bump.inputs["Height"])
-    links.new(bump.outputs["Normal"], nodes["Principled BSDF"].inputs["Normal"])
-    cube("Sea", (0, 200, -0.35), (900, 900, 0.1), sea)
-    rose = material("Rose", rgb("#f2a79b"), rough=0.85)
-    sand = material("Sand", rgb("#f7d8b9"), rough=0.9)
-    cream = material("Cream", rgb("#fdeee0"), rough=0.8)
-    cube("Ground", (-1, 1.5, -0.15), (15, 9, 0.5), cream, 0.05)
+    around("belfast_sunset_puresky.hdr", power=1.0, sun_at=170)
+    wet = material("Sea", rgb("#0d3a4c"), rough=0.07)
+    wet.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = 1.33
+    grid("Sea", (420, 380), (420, 760), sea, bumpy(wet, 1.1, 0.12, 6), (0, 185, -0.75))
+
+    def plaster(color, turn=0):
+        return surface("beige_wall_001", 2.6, tint=tuple(c * 2.3 for c in rgb(color)), depth=1.7, turn=turn, box=True)
+
+    rose, sand = plaster("#f0b3a6"), plaster("#f7e0c8")
+    floor = surface("terrazzo_tiles", 4.2, tint=(2.1, 1.95, 1.85), rough=0.55, box=True)
+    cube("Ground", (-1, 1.5, -0.15), (15, 9, 0.5), floor, 0.03)
     for i, (x, y, w, h) in enumerate(((-5.2, 3.6, 3.4, 5.6), (-2.0, 4.6, 3.0, 4.5), (0.9, 5.2, 2.6, 3.5))):
         arch(x, y, w, h, 0.9, (rose, sand, rose)[i])
     for i in range(7):
-        cube("Step", (4.1, 1.0 + i * 0.5, 0.1 + 0.16 * (i + 1)), (2.6, 0.5, 0.32 * (i + 1)), sand, 0.02)
-    ball("Ball", (-1.6, 0.6, 1.1), 1.0, material("Ball", rgb("#ff5a4e"), rough=0.25, coat=0.5), 96)
-    ball("Small", (0.7, -0.4, 0.42), 0.32, material("Gold", rgb("#ffcf6b"), rough=0.15, metal=1.0), 64)
-    ball("On top", (4.1, 4.0, 2.86), 0.45, material("Blue", rgb("#3f6fd8"), rough=0.3), 64)
-    bpy.ops.mesh.primitive_cone_add(radius1=0.55, depth=1.5, location=(2.1, 0.7, 0.85), vertices=96)
-    bpy.context.object.data.materials.append(material("Cone", rgb("#4fb3a5"), rough=0.5))
-    bpy.ops.object.shade_smooth()
-    bpy.context.object.data.use_auto_smooth = True
-    sun((math.radians(62), 0, math.radians(-52)), 4.6, rgb("#ffb37a"), 1.5)
-    area((-6, -10, 8), (0, 2, 1), 700, 8, rgb("#c7d2ff"))
-    camera((0.4, -13.5, 3.0), (-0.3, 2, 2.2), lens=38)
+        cube("Step", (4.1, 1.0 + i * 0.5, 0.1 + 0.16 * (i + 1)), (2.6, 0.5, 0.32 * (i + 1)), sand, 0.015)
+    ball("Ball", (-1.6, 0.6, 1.1), 1.0, bumpy(material("Ball", rgb("#e8402f"), rough=0.2, coat=0.5), 3, 0.004, dull=0.16), 128)
+    gold = material("Gold", (1.0, 0.72, 0.32), rough=0.12, metal=1.0)
+    ball("Small", (0.7, -0.4, 0.42), 0.32, bumpy(gold, 6, 0.0015, dull=0.14), 96)
+    ball("On top", (4.1, 4.0, 2.79), 0.45, bumpy(material("Blue", rgb("#2c55b8"), rough=0.35), 40, 0.001, dull=0.2), 96)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.55, depth=1.5, location=(2.1, 0.7, 0.85), vertices=128)
+    bpy.context.object.data.materials.append(plaster("#3f9f92"))
+    smooth_sides(bpy.context.object)
+    sun((math.radians(74), 0, math.radians(-100)), 5.0, (1.0, 0.62, 0.34), 0.7)
+    camera((0.4, -13.5, 2.5), (-0.3, 2, 2.35), lens=38, blur=5.6, focus=(-1.6, -0.3, 1))
+    graded(scene, 1.0)

@@ -3759,6 +3759,7 @@ dependencies = [
 name = "byo-scenes"
 version = "0.1.0"
 dependencies = [
+ "serde_json",
  "tiny-skia 0.12.0",
  "ttf-parser",
 ]

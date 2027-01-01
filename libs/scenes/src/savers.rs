@@ -2,12 +2,14 @@
 //!
 //! Most of them are our own versions of well-known ones from all systems that we have themes of.
 
+mod balloons;
 mod basics;
 mod calm;
 mod classics;
 mod depth;
 mod fun;
 mod light;
+mod verbs;
 
 use std::sync::Arc;
 
@@ -144,7 +146,11 @@ impl About {
 /// All of them, in the order that they are shown in
 pub fn all() -> impl Iterator<Item = &'static About> {
     let all = basics::ALL.iter().chain(classics::ALL).chain(depth::ALL);
-    let all = all.chain(calm::ALL).chain(fun::ALL);
+    let all = all
+        .chain(calm::ALL)
+        .chain(verbs::ALL)
+        .chain(balloons::ALL)
+        .chain(fun::ALL);
     Group::ALL
         .into_iter()
         .flat_map(move |group| all.clone().filter(move |a| a.group == group))

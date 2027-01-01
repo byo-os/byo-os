@@ -7,7 +7,7 @@ To look at them without a desktop:
 
 ```sh
 cargo run --release -p byo-scenes --example scenes -- /tmp/out wall 1280x800 dark
-cargo run --release -p byo-scenes --example scenes -- /tmp/out saver 1280x800 12 pipes toasters
+cargo run --release -p byo-scenes --example scenes -- /tmp/out saver 1280x800 4,12 pipes toasters
 ```
 
 ## Wallpapers
@@ -30,13 +30,16 @@ which the desktop, the lock screen and Settings use. An ID can’t change any mo
 
 A `Saver` gets a sheet and how much time has gone by, and draws the next picture. It can leave on the sheet what was there before. `About` says what it is
 called, and how many lines it is drawn with at most (`lines`): `byo-screensaver` makes that less on slow computers. What looks the same at 30 and at 120
-pictures per second is right. `solid.rs` draws things in space, with a depth and one light, without a GPU.
+pictures per second is right. `solid.rs` draws things in space, with a depth, without a GPU, and only asks for the color of what one sees.
+
+Foil Balloons reads its balloons from `savers/balloons.glb`, a glTF file, which `assets/wallpapers/blender/export.py` makes. Build Your Own has the outlines of a few
+letters of Urbanist in `savers/verbs.txt`, which `verbs.py` makes. Its verbs are those of our website.
 
 Many of them are after famous ones, but none has pictures, sounds, names or code of those.
 
 ## Rules for new ones
 
-- No pictures or fonts in files. Text is drawn with the letters in `text.rs`.
+- No pictures or fonts in files, and shapes only if code can't make them in a moment. Text is drawn with the letters in `text.rs`.
 - No logos, names or characters of others. “In the manner of” is fine, a copy isn’t.
 - Chance comes from the seed, so that the small picture in Settings shows what one gets.
 - The tests draw all of them, also very small and very wide, and check that no ID is there twice.

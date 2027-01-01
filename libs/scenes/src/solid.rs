@@ -250,10 +250,10 @@ impl Mesh {
     }
 }
 
-type Line = ((f32, f32), (f32, f32));
+pub type Line = ((f32, f32), (f32, f32));
 
 /// The edges of a shape, with curves as short lines
-fn flat(path: &Path) -> Vec<Line> {
+pub fn flat(path: &Path) -> Vec<Line> {
     let mut all = Vec::new();
     let (mut start, mut at) = ((0.0, 0.0), (0.0, 0.0));
     let mut go = |at: &mut (f32, f32), to: (f32, f32)| {
@@ -374,10 +374,43 @@ pub struct View {
 
 const NEAR: f32 = 0.05;
 
+/// How much of each corner there is at X = 0, and how it changes
+type Shares = [(f32, f32); 3];
+
 struct Ready {
     /// X and Y in pixels, and 1 / Z
     at: [V3; 3],
     corners: [Corner; 3],
+}
+
+impl Ready {
+    /// How much of each corner there is on a line of pixels, and where it begins and ends
+    fn line(&self, y: f32, width: usize) -> Option<(Shares, usize, usize)> {
+        let [a, b, c] = self.at;
+        let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+        if area.abs() < 1e-6 {
+            return None;
+        }
+        let edge = |p: V3, q: V3| {
+            let slope = -(q[1] - p[1]) / area;
+            let start = ((q[0] - p[0]) * (y - p[1]) + (q[1] - p[1]) * p[0]) / area;
+            (start, slope)
+        };
+        let parts = [edge(b, c), edge(c, a), edge(a, b)];
+        let (mut from, mut to) = (0.0f32, width as f32);
+        for (start, slope) in parts {
+            if slope > 0.0 {
+                from = from.max(-start / slope);
+            } else if slope < 0.0 {
+                to = to.min(-start / slope);
+            } else if start < 0.0 {
+                return None;
+            }
+        }
+        let from = (from - 0.5).ceil().max(0.0) as usize;
+        let to = (to - 0.5).ceil().max(0.0) as usize;
+        (from < to.min(width)).then_some((parts, from, to.min(width)))
+    }
 }
 
 impl View {
@@ -504,58 +537,55 @@ impl View {
         let eye = self.eye.at;
         rows(&mut self.pixels, self.width, |y, row| {
             let py = y as f32 + 0.5;
+            // First what is in front, so that only what one sees needs a color
+            let mut front: Vec<u32> = Vec::new();
+            let (mut first, mut last) = (self.width, 0);
             for i in &bands[y / BAND] {
                 let t = &all[*i as usize];
-                let [a, b, c] = t.at;
-                let area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-                if area.abs() < 1e-6 {
+                let Some((parts, from, to)) = t.line(py, self.width) else {
                     continue;
-                }
-                // How much of each corner there is: a number at X = 0, and how it changes
-                let edge = |p: V3, q: V3| {
-                    let slope = -(q[1] - p[1]) / area;
-                    let start = ((q[0] - p[0]) * (py - p[1]) + (q[1] - p[1]) * p[0]) / area;
-                    (start, slope)
                 };
-                let parts = [edge(b, c), edge(c, a), edge(a, b)];
-                let (mut from, mut to) = (0.0f32, self.width as f32);
-                for (start, slope) in parts {
-                    if slope > 0.0 {
-                        from = from.max(-start / slope);
-                    } else if slope < 0.0 {
-                        to = to.min(-start / slope);
-                    } else if start < 0.0 {
-                        to = -1.0;
+                if front.is_empty() {
+                    front.resize(self.width, u32::MAX);
+                }
+                (first, last) = (first.min(from), last.max(to));
+                // How near it is changes evenly along a line.
+                let near = |x: f32| {
+                    (0..3)
+                        .map(|i| (parts[i].0 + parts[i].1 * x) * t.at[i][2])
+                        .sum()
+                };
+                let px = from as f32 + 0.5;
+                let (start, slope): (f32, f32) = (near(px), near(px + 1.0) - near(px));
+                for x in from..to {
+                    let near = start + slope * (x - from) as f32;
+                    if near > row[x].near {
+                        row[x].near = near;
+                        front[x] = *i;
                     }
                 }
-                let (from, to) = ((from - 0.5).ceil().max(0.0), (to - 0.5).ceil());
-                if from >= to {
+            }
+            for x in first..last {
+                let Some(t) = all.get(front[x] as usize) else {
                     continue;
-                }
-                for x in from as usize..(to as usize).min(row.len()) {
-                    let px = x as f32 + 0.5;
-                    let w = parts.map(|(start, slope)| start + slope * px);
-                    let near = w[0] * a[2] + w[1] * b[2] + w[2] * c[2];
-                    let pixel = &mut row[x];
-                    if near <= pixel.near {
-                        continue;
-                    }
-                    let w = [w[0] * a[2] / near, w[1] * b[2] / near, w[2] * c[2] / near];
-                    let of = |f: &dyn Fn(&Corner) -> V3| {
-                        let [p, q, r] = [0, 1, 2].map(|i| f(&t.corners[i]));
-                        [0, 1, 2].map(|i| p[i] * w[0] + q[i] * w[1] + r[i] * w[2])
-                    };
-                    let at = of(&|c| c.at);
-                    let uv = of(&|c| [c.uv[0], c.uv[1], 0.0]);
-                    let hit = Hit {
-                        at,
-                        normal: unit(of(&|c| c.normal)),
-                        uv: [uv[0], uv[1]],
-                        eye: unit(less(eye, at)),
-                    };
-                    pixel.near = near;
-                    pixel.color = color(&hit);
-                }
+                };
+                let Some((parts, ..)) = t.line(py, self.width) else {
+                    continue;
+                };
+                let (px, near) = (x as f32 + 0.5, row[x].near);
+                let w = [0, 1, 2].map(|i| (parts[i].0 + parts[i].1 * px) * t.at[i][2] / near);
+                let of = |f: fn(&Corner) -> V3| {
+                    let [p, q, r] = [0, 1, 2].map(|i| f(&t.corners[i]));
+                    [0, 1, 2].map(|i| p[i] * w[0] + q[i] * w[1] + r[i] * w[2])
+                };
+                let at = of(|c| c.at);
+                let uv = of(|c| [c.uv[0], c.uv[1], 0.0]);
+                row[x].color = color(&Hit {
+                    at,
+                    normal: unit(of(|c| c.normal)),
+                    uv: [uv[0], uv[1]],
+                    eye: unit(less(eye, at)),
+                });
             }
         });
     }

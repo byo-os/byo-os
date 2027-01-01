@@ -112,6 +112,16 @@ summary = "A font."
 texts = ["assets/fonts/LICENSE-Inter.txt"]
 
 [[entry]]
+name = "Urbanist"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-screensaver"]
+homepage = "https://github.com/coreyhu/Urbanist"
+summary = "A font."
+note = "Only the outlines of the letters in the screen saver Build Your Own."
+texts = ["libs/scenes/src/savers/LICENSE-Urbanist.txt"]
+
+[[entry]]
 name = "JetBrains Mono"
 group = "art"
 license = "OFL-1.1"

@@ -787,7 +787,7 @@ static KEYS: [Known; 445] = [
         tr_later!("Show the last screen of each computer in the list.")),
     key("remote-desktop", "share", "'ask'", &["ask", "never"],
         tr_later!("What happens when another computer requests this screen: people are asked, or the request is declined.")),
-    key("screensaver", "saver", "'aurora'", &["random", "black", "clock", "message", "pictures", "logo", "starfield", "tangle", "curves", "flying-logos", "soap-bubbles", "flurry", "glyph-rain", "life", "attractor", "fireworks", "card-cascade", "pipes", "maze", "flower-box", "solid-logo", "bouncing-ball", "ribbons", "wings", "aurora", "drift", "hello", "aquarium", "lava-lamp", "city-night", "sunset-drive", "rainy-window", "slime-mold", "winged-breakfast", "counting-sheep", "crash-screens", "sand-clock", "black-hole", "melting"],
+    key("screensaver", "saver", "'aurora'", &["random", "black", "clock", "message", "pictures", "logo", "starfield", "tangle", "curves", "flying-logos", "soap-bubbles", "flurry", "glyph-rain", "life", "attractor", "fireworks", "card-cascade", "pipes", "maze", "flower-box", "solid-logo", "bouncing-ball", "ribbons", "wings", "aurora", "drift", "hello", "aquarium", "lava-lamp", "city-night", "sunset-drive", "rainy-window", "slime-mold", "winged-breakfast", "counting-sheep", "crash-screens", "sand-clock", "black-hole", "melting", "build-your-own", "foil-balloons"],
         tr_later!("What the screen saver shows. “random” is another one each time.")),
     key("screensaver", "after", "5", &[],
         tr_later!("Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself.")),

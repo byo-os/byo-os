@@ -6,6 +6,14 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#: libs/scenes/src/savers/balloons.rs
+msgid "Foil Balloons"
+msgstr "फ़ॉइल के गुब्बारे"
+
+#: libs/scenes/src/savers/balloons.rs
+msgid "Our letters at a party. Somebody let go of the strings."
+msgstr "पार्टी में हमारे अक्षर। किसी ने डोरियाँ छोड़ दीं।"
+
 #: libs/scenes/src/savers/basics.rs
 msgid "Black"
 msgstr "काला"
@@ -314,6 +322,15 @@ msgstr "पिघलती स्क्रीन"
 #: libs/scenes/src/savers/fun.rs
 msgid "Your wallpaper gets too warm."
 msgstr "आपके वॉलपेपर को कुछ ज़्यादा ही गर्मी लग रही है।"
+
+#. The name of a screen saver, and what BYO stands for. The screen saver itself is always in English
+#: libs/scenes/src/savers/verbs.rs
+msgid "Build Your Own"
+msgstr "Build Your Own"
+
+#: libs/scenes/src/savers/verbs.rs
+msgid "Or bring, bake, brew or boot it. What our name can stand for."
+msgstr "या लाएँ, बेक करें, ब्रू करें या बूट करें। हमारे नाम के कई मतलब हो सकते हैं।"
 
 #: libs/scenes/src/savers.rs
 msgctxt "screen savers"
