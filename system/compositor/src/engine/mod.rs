@@ -4,6 +4,7 @@
 //! [`Frame`] with what has changed.
 
 pub(crate) mod collect;
+mod handed;
 mod input;
 mod menus;
 mod scene;
@@ -196,12 +197,14 @@ impl Engine {
             .init_resource::<render::cover::Cover>()
             .init_resource::<render::skip::NeedsFrame>()
             .init_resource::<collect::Known>()
+            .init_resource::<handed::Handed>()
             .add_systems(
                 Startup,
                 (
                     font::setup_font_store,
                     plugin::setup_engine,
                     io::setup_io,
+                    handed::observe,
                     tty::setup_root_tty,
                 )
                     .chain(),
@@ -231,7 +234,13 @@ impl Engine {
             .add_systems(First, io::Pings::start_update)
             .add_systems(
                 Last,
-                (collect::collect, menus::collect, io::Pings::end_update).chain(),
+                (
+                    handed::tell,
+                    collect::collect,
+                    menus::collect,
+                    io::Pings::end_update,
+                )
+                    .chain(),
             );
         plugin::add_object_systems(&mut app);
         plugin::redraw_until_ready(&mut app);
@@ -292,6 +301,11 @@ impl Engine {
                     accent,
                     palette,
                 });
+                return;
+            }
+            Input::Open { paths, urls } => {
+                let mut handed = self.app.world_mut().resource_mut::<handed::Handed>();
+                handed.add(&paths, &urls);
                 return;
             }
             Input::Menu { window, at } => {

@@ -147,6 +147,13 @@ pub enum Input {
         #[serde(default)]
         palette: BTreeMap<String, String>,
     },
+    /// Someone has opened these with the app, such as in a file manager. They can also come before the app has begun. Paths are absolute.
+    Open {
+        #[serde(default)]
+        paths: Vec<String>,
+        #[serde(default)]
+        urls: Vec<String>,
+    },
     /// The platform decides where something is, such as what it has put into its own toolbar or split view. Without `at`, our
     /// layout does again.
     Place {
@@ -187,6 +194,7 @@ impl Input {
             Self::Text { .. }
             | Self::Compose { .. }
             | Self::Restyle
+            | Self::Open { .. }
             | Self::Surroundings { .. } => 0,
         }
     }
@@ -415,7 +423,8 @@ pub(crate) fn write(world: &mut World, window: Entity, input: Input) {
         | Input::Text { .. }
         | Input::Compose { .. }
         | Input::Surroundings { .. }
-        | Input::Restyle => {}
+        | Input::Restyle
+        | Input::Open { .. } => {}
     }
 }
 
