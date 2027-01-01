@@ -98,6 +98,8 @@ struct How {
     is_dark: bool,
     /// They are on a panel, which has the colors of the theme.
     is_on_panel: bool,
+    /// Something is on top of it, so nobody gets to it with keys or a controller.
+    is_below: bool,
 }
 
 /// What is in an icon: that of an app, or small ones of those in a folder
@@ -153,6 +155,13 @@ fn tile(launcher: &Launcher, id: String, tile: &Tile, area: Area, how: How) -> P
         let class = format!("absolute flex-col items-center gap-1.5 pt-[{above}px] {STILL}");
         let mut props = vec![val("class", class)];
         props.extend(at(area));
+        if !how.is_below {
+            // Fingers are for the whole screen. This is for whoever has none there.
+            props.extend([
+                val("events", "click, focus, keydown"),
+                val("focusable", "controls"),
+            ]);
+        }
         let moves = match how.is_still {
             true => "none",
             false => "left 220ms ease-out, top 220ms ease-out",
@@ -351,6 +360,11 @@ impl Launcher {
         press.is_some_and(|p| p.on.as_ref().is_some_and(|s| s.tile == *tile))
     }
 
+    /// The search, or a folder that is open
+    fn has_something_over(&self) -> bool {
+        self.is_open || self.home.folder.is_some()
+    }
+
     /// It is with the finger, or still on its way.
     fn is_in_motion(&self, tile: &Tile) -> bool {
         let home = &self.home;
@@ -384,6 +398,7 @@ impl Launcher {
                     is_joined: joins == Some(each.key()),
                     is_still,
                     is_dark,
+                    is_below: self.has_something_over(),
                     ..How::default()
                 };
                 let area = [x, y, layout.cell.0, layout.cell.1];
@@ -403,6 +418,7 @@ impl Launcher {
             let id = format!("home-dock-{}", self.number(app));
             let how = How {
                 is_bare: true,
+                is_below: self.has_something_over(),
                 is_pressed: self.is_pressed(&each),
                 is_still,
                 ..How::default()

@@ -11,6 +11,7 @@ pub mod checks;
 pub mod component;
 pub mod consent;
 pub mod context;
+pub mod controllers;
 pub mod copied;
 pub mod dates;
 pub mod detect;

@@ -2,6 +2,7 @@
 
 use byo::Prop;
 use byo_kit::alert::Alert;
+use byo_kit::controllers;
 use byo_kit::dialog::Actions;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
@@ -91,6 +92,14 @@ pub fn size_props((width, height): (f64, f64)) -> [Prop; 2] {
     [number("width", width), number("height", height)]
 }
 
+/// What is on a controller
+const CONTROLS: [(&str, &str, &str); 4] = [
+    ("go", "dpad left-stick", ""),
+    ("uncover", "south", "Uncover"),
+    ("flag", "west east", "Flag"),
+    ("new", "start", "New"),
+];
+
 pub fn window(app: &App, page: &mut Page) {
     let mut window = vec![
         val("title", "Minefield"),
@@ -138,6 +147,13 @@ pub fn window(app: &App, page: &mut Page) {
         });
     });
     page.put("menu", "menus", &[val("window", "w")]);
+    let pad = [
+        val("window", "w"),
+        val("for", "stage"),
+        val("kind", "custom"),
+        flag("optional"),
+    ];
+    controllers::put("pad", &pad, &CONTROLS, page);
 }
 
 /// The place for the cells, which is larger than the space for it if they are too large on a phone

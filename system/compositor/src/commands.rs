@@ -14,7 +14,7 @@ use crate::buffer::{self, BufferProps};
 use crate::components::*;
 use crate::events::drag::{self, DragProps, DragWatcherProps, Drags, HoldProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
-use crate::events::seat::{KeyBindingsProps, POINTER, SeatInput, SeatMember, Seats};
+use crate::events::seat::{KEYBOARD, KeyBindingsProps, POINTER, SeatInput, SeatMember, Seats};
 use crate::events::shortcut::ShortcutProps;
 use crate::font::{FontLibraryProps, FontProps};
 use crate::frame::FrameRequests;
@@ -389,6 +389,19 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     external: false,
                     overflow_x: None,
                     overflow_y: None,
+                });
+            }
+
+            byo::Command::Message {
+                kind: kind @ MessageKind::ScrollBy,
+                target,
+                props,
+                ..
+            } if is_keyboard(world, target) => {
+                world.write_message(SeatInput::Message {
+                    kind: kind.clone(),
+                    target: target.to_string(),
+                    props: props.clone(),
                 });
             }
 
@@ -788,6 +801,13 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
     };
     set_props(world, entity, props, true);
     entity
+}
+
+/// What scrolls with a controller is what has the focus.
+fn is_keyboard(world: &World, target: &str) -> bool {
+    let entity = world.resource::<IdMap>().get_entity(target);
+    let node = entity.and_then(|e| world.get::<ByoNode>(e));
+    node.is_some_and(|n| n.kind == KEYBOARD)
 }
 
 /// Whether it is the pointer of the seat here, which others can move

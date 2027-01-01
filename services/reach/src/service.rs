@@ -31,7 +31,7 @@ const SERVE_AGAIN: u64 = 5000;
 const MOST_CONTROLS: usize = 8;
 
 /// What a `remote-control` can be told
-const MESSAGES: [&str; 9] = [
+const MESSAGES: [&str; 10] = [
     "remote-control?move",
     "remote-control?press",
     "remote-control?release",
@@ -40,6 +40,7 @@ const MESSAGES: [&str; 9] = [
     "remote-control?up",
     "remote-control?type",
     "remote-control?do",
+    "remote-control?hold",
     "remote-control?retry",
 ];
 
@@ -232,6 +233,7 @@ impl Service {
             ("stop" | "stop-now", "activate") => {
                 self.close_menu(page);
                 self.guests.end(Some(Why::Stopped), page);
+                self.guests.stop_pads(page);
                 self.sounds.stop(false, page, now);
             }
             ("note" | "sound-note", "close") => page.remove("notification", id),
@@ -422,12 +424,22 @@ impl Service {
     /// What a device says that is controlled from here
     fn said(&mut self, stream: u64, data: &[u8], page: &mut Page, now: u64) {
         let controls = &mut self.controls;
-        if let Some(control) = controls.values_mut().find(|c| c.arm.stream == stream) {
+        if let Some((id, control)) = controls.iter_mut().find(|(_, c)| c.arm.stream == stream) {
             match control.arm.said(data, now) {
                 // It begins again by itself once that is over.
                 Heard::Ended(Why::Locked) | Heard::Nothing | Heard::Started => {}
-                Heard::Ended(why) => control.ended = Some(why),
+                Heard::Ended(why) => {
+                    control.ended = Some(why);
+                    if control.arm.is_pad() {
+                        control.arm.leave(now);
+                    }
+                }
                 Heard::Back(_) => control.arm.leave(now),
+                Heard::Game(wants) => {
+                    let id = id.clone();
+                    page.write(|em| em.event("game", self.seq, &id, &[val("wants", wants)]));
+                    self.seq += 1;
+                }
             }
             return;
         }
@@ -445,7 +457,7 @@ impl Service {
             }
             Heard::Back(along) if is_away(self) => self.go_home(Some(along), page, now),
             Heard::Ended(_) => self.go_home(None, page, now),
-            Heard::Back(_) | Heard::Nothing => {}
+            Heard::Back(_) | Heard::Nothing | Heard::Game(_) => {}
         }
         self.learn_size(&device, page);
     }
@@ -579,7 +591,10 @@ impl Service {
     fn signs(&self) -> Vec<String> {
         let control = self.guests.who();
         let control = control.map(|who| format!("“{}” is controlling this device", who.name));
-        control.into_iter().chain(self.sounds.signs()).collect()
+        let players = self.guests.players();
+        let players = players.map(|name| format!("“{name}” is a game controller"));
+        let all = control.into_iter().chain(players);
+        all.chain(self.sounds.signs()).collect()
     }
 
     fn open_menu(&mut self, page: &mut Page) {
@@ -610,6 +625,7 @@ impl Service {
     fn stop_all(&mut self, page: &mut Page, now: u64) {
         self.go_home(None, page, now);
         self.guests.end(Some(Why::Stopped), page);
+        self.guests.stop_pads(page);
         self.sounds.stop(true, page, now);
         for control in self.controls.values_mut() {
             control.arm.leave(now);
@@ -698,7 +714,8 @@ impl Service {
         if is_gone {
             self.go_home(None, page, now);
         }
-        self.tell_controls(page);
+        self.guests.set_game(self.world.game());
+        self.tell_controls(page, now);
         self.show(page);
     }
 
@@ -736,7 +753,14 @@ impl Service {
             self.controls.insert(id, control);
         }
         let is_locked = self.about.locked;
-        for control in self.controls.values_mut() {
+        for (id, control) in &mut self.controls {
+            if self.world.is_pad(id) {
+                let can_be = control.arm.state() == State::Ready && control.ended.is_none();
+                if can_be && !is_locked {
+                    control.arm.be_pad();
+                }
+                continue;
+            }
             let is_idle = control.arm.state() == State::Ready && !control.arm.wants();
             if is_idle && control.ended.is_none() && !is_locked {
                 control.arm.start(None);
@@ -768,12 +792,14 @@ impl Service {
         }
     }
 
-    fn tell_controls(&mut self, page: &mut Page) {
+    fn tell_controls(&mut self, page: &mut Page, now: u64) {
         for (id, control) in &mut self.controls {
             let state = control.arm.state();
             let mut props = match (&control.ended, &state) {
                 (Some(why), _) => vec![val("state", "ended"), val("why", why.word())],
                 (None, State::Failed(why)) => vec![val("state", "failed"), val("why", *why)],
+                (None, State::Ready) if control.arm.is_pad_lost(now) => vec![val("state", "lost")],
+                (None, State::Ready) if control.arm.is_pad() => vec![val("state", "on")],
                 // It is about to begin.
                 (None, State::Ready) => vec![val("state", "connecting")],
                 (None, state) => vec![val("state", state.word())],

@@ -14,7 +14,7 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 68] = [
+pub static DOMAINS: [(&str, &str); 69] = [
     ("agents", "Agents"),
     ("appearance", "Colors, sizes and icons"),
     ("audio-recorder", "Audio Recorder"),
@@ -28,6 +28,7 @@ pub static DOMAINS: [(&str, &str); 68] = [
     ("commands", "Command palette"),
     ("contacts", "Contacts"),
     ("containers", "Containers"),
+    ("controllers", "Game controllers"),
     ("desktop", "Wallpaper and files on the desktop"),
     ("devices", "Keyboard and pointer of other devices"),
     ("dictation", "Dictation"),
@@ -102,7 +103,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 439] = [
+static KEYS: [Known; 452] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -385,6 +386,30 @@ static KEYS: [Known; 439] = [
         "The size of the sampled area, in pixels. The color is its average."),
     key("color-meter", "notation", "'hex'", &["hex", "rgb", "hsl", "hsb", "cmyk", "parts"],
         "The format of color values."),
+    key("controllers", "show", "'auto'", &["auto", "always", "never"],
+        "When the on-screen controller appears. “auto” is in games that need one, if none is connected."),
+    key("controllers", "place", "'auto'", &["auto", "docked", "split", "overlay"],
+        "Where the on-screen controller is. “auto” is what the game wants."),
+    key("controllers", "size", "1", &[],
+        "How large the on-screen controller is, from 0.6 to 1.6."),
+    key("controllers", "opacity", "1", &[],
+        "How opaque the on-screen controller is, from 0.2 to 1."),
+    key("controllers", "labels", "'auto'", &["auto", "generic", "xbox", "playstation", "nintendo"],
+        "What is written on the buttons. “auto” is what is on your controller."),
+    key("controllers", "rest", "0.12", &[],
+        "How far you have to move a stick before it responds, from 0 to 0.5."),
+    key("controllers", "swap-confirm", "false", &[],
+        "Swap the buttons that confirm and go back."),
+    key("controllers", "navigate", "true", &[],
+        "Use controllers outside of games."),
+    key("controllers", "rumble", "1", &[],
+        "How much controllers vibrate, from 0 to 1."),
+    key("controllers", "speed", "1", &[],
+        "How fast the right stick scrolls."),
+    key("controllers", "others", "'auto'", &["auto", "controller", "keys", "off"],
+        "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."),
+    key("controllers", "changes", "''", &[],
+        "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."),
     key("desktop", "wallpaper", "''", &[],
         "The path of the wallpaper image."),
     key("desktop", "wallpaper-dark", "''", &[],
@@ -921,6 +946,8 @@ static KEYS: [Known; 439] = [
         "Show a grid behind transparent images."),
     key("trackpad", "device", "''", &[],
         "The ID of the device that is controlled."),
+    key("trackpad", "mode", "'trackpad'", &["trackpad", "controller"],
+        "Whether this device is a trackpad or a game controller."),
     key("trackpad", "pace", "'normal'", &["slow", "normal", "fast"],
         "The speed of the pointer."),
     key("trackpad", "keys", "true", &[],

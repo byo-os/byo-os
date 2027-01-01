@@ -15,7 +15,7 @@ schemes = ["byo-settings"]
 
 part-of = "desktop"
 services = [
-  "assistant", "calendar", "components", "devices", "dictation", "dictionary", "files", "folders", "hardware",
+  "assistant", "calendar", "components", "controllers", "devices", "dictation", "dictionary", "files", "folders", "hardware",
   "pickers", "preview", "reach", "screensaver", "search", "share", "speech", "together", "transfer",
   "wallpapers",
 ]

@@ -20,6 +20,7 @@ use board::{Board, Level, Size, State};
 use byo::pipes::Io;
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::controllers::{self, Steps};
 use byo_kit::device;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
@@ -113,6 +114,8 @@ struct App {
     opened: Option<(usize, Instant)>,
     /// What the keyboard is at, once someone uses it
     cursor: Option<usize>,
+    /// The cross or stick of a controller
+    steps: Steps,
     sheet: Option<Sheet>,
     /// What is chosen in the sheet about a field of one's own
     draft: Size,
@@ -176,6 +179,7 @@ impl App {
             is_face_down: false,
             opened: None,
             cursor: None,
+            steps: Steps::default(),
             sheet: None,
             now: Instant::now(),
             next_second: None,
@@ -514,6 +518,35 @@ impl App {
         true
     }
 
+    // A controller
+
+    fn step(&mut self, way: (i32, i32)) {
+        let key = match way {
+            (1.., _) => "ArrowRight",
+            (..=-1, _) => "ArrowLeft",
+            (_, 1..) => "ArrowDown",
+            _ => "ArrowUp",
+        };
+        self.key(&[val("key", key)], "");
+    }
+
+    fn controller(&mut self, props: &[Prop]) {
+        for (name, values) in controllers::values(props) {
+            let is_down = values[0] > 0.5;
+            match name {
+                "go" => {
+                    if let Some(way) = self.steps.hold(values, self.now) {
+                        self.step(way);
+                    }
+                }
+                "uncover" if is_down => drop(self.key(&[val("key", " ")], "")),
+                "flag" if is_down => drop(self.key(&[val("key", "f")], "")),
+                "new" if is_down => drop(self.act("new", "")),
+                _ => {}
+            }
+        }
+    }
+
     // The pointer
 
     /// Returns whether the pointer is needed until it is released.
@@ -609,7 +642,12 @@ impl App {
 
     /// When something happens without anyone doing something
     fn due(&self) -> Option<Instant> {
-        let all = [self.next_second, self.settles, self.holds];
+        let all = [
+            self.next_second,
+            self.settles,
+            self.holds,
+            self.steps.next(),
+        ];
         all.into_iter().flatten().min()
     }
 
@@ -625,6 +663,9 @@ impl App {
         if is_due(self.settles) {
             self.settles = None;
             self.settle();
+        }
+        if let Some(way) = self.steps.tick(now) {
+            self.step(way);
         }
         if is_due(self.holds) {
             self.holds = None;
@@ -751,6 +792,10 @@ impl App {
             ("main", "quit") | ("w", "close") => true,
             // Its window comes to the front by itself.
             ("main", _) => false,
+            ("pad", "game-input") => {
+                self.controller(props);
+                true
+            }
             ("field", "pointerdown") => return (true, self.down(props, point)),
             ("field", "pointermove") => {
                 self.pull(point);

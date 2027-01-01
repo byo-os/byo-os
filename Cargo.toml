@@ -54,6 +54,7 @@ members = [
     "apps/devices",
     "apps/rules",
     "services/contacts",
+    "services/controllers",
     "services/permissions",
     "apps/screenshot",
     "apps/audio-recorder",
@@ -92,6 +93,7 @@ members = [
     "services/devices",
     "services/devices/pages",
     "services/devices/server",
+    "libs/pads",
     "libs/pointers",
     "libs/raster",
     "libs/rfb",
@@ -176,6 +178,7 @@ byo-feeds = { path = "libs/feeds" }
 byo-buffer-feeds = { path = "services/feeds" }
 byo-link = { path = "libs/link" }
 byo-peers = { path = "libs/peers" }
+byo-pads = { path = "libs/pads" }
 byo-pointers = { path = "libs/pointers" }
 byo-raster = { path = "libs/raster" }
 byo-rfb = { path = "libs/rfb" }

@@ -1,0 +1,3 @@
+# byo-controllers has the controller on the screen, and a phone that is one, appear as an ordinary controller to games that only
+# know those. So whoever sits at the computer needs to be able to make one, as with Steam.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

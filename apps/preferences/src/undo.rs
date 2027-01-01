@@ -188,7 +188,7 @@ pub const SEVERAL: &str = "Settings";
 
 /// The IDs of `setting` objects without `set-`, and what they are called in “Undo Change of …”
 #[rustfmt::skip]
-const LABELS: [(&str, &str); 197] = [
+const LABELS: [(&str, &str); 209] = [
     ("appearance-theme", THEME),
     ("appearance-theme-accent", "Accent Color"),
     ("appearance-accent", "Accent Color"),
@@ -282,6 +282,18 @@ const LABELS: [(&str, &str); 197] = [
     ("sidebars-navigation-tabs", "Tabs"),
     ("home-pages", "Home Screen"),
     ("home-dock-size", "Apps in Dock"),
+    ("controllers-show", "On-Screen Controller"),
+    ("controllers-place", "Controller Position"),
+    ("controllers-size", "Controller Size"),
+    ("controllers-opacity", "Controller Opacity"),
+    ("controllers-labels", "Button Labels"),
+    ("controllers-rest", "Stick Dead Zone"),
+    ("controllers-swap-confirm", "Confirm Button"),
+    ("controllers-navigate", "Controller Navigation"),
+    ("controllers-rumble", "Controller Vibration"),
+    ("controllers-speed", "Scrolling Speed"),
+    ("controllers-others", "Controllers in Other Apps"),
+    ("controllers-changes", "Controller Buttons"),
     ("keyboard-show", "On-Screen Keyboard"),
     ("keyboard-layouts", "Keyboard Layouts"),
     ("keyboard-size", "Key Size"),

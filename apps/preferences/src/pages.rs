@@ -4,7 +4,9 @@ use byo_kit::find::rank;
 use byo_kit::findable::Item;
 
 use crate::parts::app_icon;
-use crate::{account, components, devices, home, privacy, programs, saver, speech, wallpapers};
+use crate::{
+    account, components, controllers, devices, home, privacy, programs, saver, speech, wallpapers,
+};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -85,7 +87,7 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 47] = [
+pub static PAGES: [Info; 48] = [
     // Without an account, the first of them is the only one, so it can be found with the words of all.
     page(ACCOUNT, account::NAME, "Account", "sf:person.crop.circle.fill fd:avatar-default",
         "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"),
@@ -128,6 +130,7 @@ pub static PAGES: [Info; 47] = [
     inside(KEYBOARD, speech::DICTATION, "Dictation", "sf:mic.fill fd:audio-input-microphone",
         "voice speak speech to text microphone whisper accessibility"),
     page(HARDWARE, "pointer", "Mouse Pointer", "sf:cursorarrow fd:input-mouse", "cursor cursors"),
+    page(HARDWARE, controllers::NAME, "Controllers", "sf:gamecontroller.fill fd:input-gaming", "gamepad joystick game pad xbox playstation nintendo"),
     page(HARDWARE, "printers", "Printers", "sf:printer.fill fd:printer", "print printing queue jobs scanner"),
     page(SYSTEM, GENERAL, "General", "sf:gearshape fd:preferences-system", "system computer"),
     inside(GENERAL, "about", "About", "sf:info.circle fd:help-about", "version computer processor memory licenses"),
@@ -303,7 +306,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 178] = [
+pub static SETTINGS: [Setting; 186] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino paper match"),
     ("looks", "combos", "Color scheme", "colors theme combination customize face buttons desert brick high contrast"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
@@ -387,6 +390,14 @@ pub static SETTINGS: [Setting; 178] = [
     (SCREEN_KEYS, "screen-stickers-r", "Stickers", "on-screen keyboard pictures"),
     (SCREEN_KEYS, "screen-panel-r", "Show keyboard panel", "on-screen virtual desktop mouse window accessibility"),
     (SCREEN_KEYS, "screen-function-keys-r", "Function keys", "f1 f12 escape on-screen keyboard panel"),
+    (controllers::NAME, "pads-navigate-r", "Navigate with controllers", "gamepad d-pad stick console"),
+    (controllers::NAME, "pads-swap-confirm-r", "Swap confirm and back", "controller buttons a b cross circle"),
+    (controllers::NAME, "pads-rumble-r", "Controller vibration", "rumble haptics"),
+    (controllers::NAME, "pads-rest-r", "Stick dead zone", "controller drift"),
+    (controllers::NAME, "pads-labels-r", "Controller button labels", "xbox playstation nintendo"),
+    (controllers::NAME, "pads-show-r", "On-screen controller", "virtual gamepad joystick touch games"),
+    (controllers::NAME, "pads-place-r", "On-screen controller position", "docked split overlay"),
+    (controllers::NAME, "pads-others-r", "Controllers in other apps", "wayland x11 wine keyboard mouse"),
     (INPUT, "source-add-r", "Input languages", "for typing input method layout japanese chinese korean"),
     (INPUT, "typing-learn-r", "Learn from your choices", "remember what is chosen japanese chinese input"),
     ("pointer", "pointer-size", "Pointer size", "of the mouse cursor larger accessibility"),

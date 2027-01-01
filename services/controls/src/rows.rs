@@ -228,6 +228,8 @@ impl Piece {
         let mut what = vec![class(look)];
         if !is_disabled {
             what.push(Prop::val("events", "click"));
+            // The control itself is what one gets to without a pointer.
+            what.push(Prop::val("focusable", "never"));
         }
         let (faint, faint_icon) = match is_disabled {
             true => ("skin-control-label-disabled", "opacity-50"),

@@ -634,6 +634,12 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         "Keyboard",
         controls.is_keyboard_pinned(),
     ));
+    others.push(small(
+        "phone-controller",
+        "sf:gamecontroller.fill fd:input-gaming",
+        "Controller",
+        controls.is_controller_shown(),
+    ));
     if panel.own_settings().is_some() {
         let (icon, label) = match panel.has_sensor() {
             true => ("sf:rectangle.portrait.rotate fd:rotation-allowed", "Rotate"),

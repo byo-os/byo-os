@@ -118,7 +118,7 @@ rules = ["allow make screen-host,incoming-screen", "allow observe elevation", "a
 [[process]]
 name = "reach"
 command = "byo-reach"
-profile = ["input", "reach", "peers"]
+profile = ["input", "reach", "peers", "controller-links"]
 
 # What several devices of one person have in common: the clipboard, notifications, what plays, settings and printers
 [[process]]
@@ -240,6 +240,12 @@ rules = [
   "allow ask    key-feedback?tap",
   "allow ask    language-model?predict",
 ]
+
+# Controllers of games, real ones and one on the screen, which also go through everything else
+[[process]]
+name = "controllers"
+command = "byo-controllers"
+profile = "controllers"
 
 # Small language models on this computer. It only answers, and knows nothing but what it is asked about.
 [[process]]

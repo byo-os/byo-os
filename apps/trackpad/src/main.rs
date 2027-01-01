@@ -2,6 +2,7 @@
 
 mod draw;
 mod keys;
+mod pad;
 
 use std::collections::BTreeMap;
 use std::io;
@@ -21,13 +22,25 @@ use byo_kit::scrolls::Scroll;
 use byo_kit::{device, menus};
 
 use keys::{Mods, Said};
+use pad::Pad;
 
 pub const APP: &str = "org.byo.Trackpad";
 
 /// The object that stands for the hands of the other device
 const PAD: &str = "pad";
 
-const SETTINGS: [(&str, &str); 3] = [("device", ""), ("pace", "normal"), ("keys", "true")];
+const SETTINGS: [(&str, &str); 4] = [
+    ("device", ""),
+    ("pace", "normal"),
+    ("keys", "true"),
+    ("mode", TRACKPAD),
+];
+
+const TRACKPAD: &str = "trackpad";
+const CONTROLLER: &str = "controller";
+
+/// How often a ball moves on by itself
+const FRAME: Duration = Duration::from_millis(16);
 
 /// How fast the pointer is
 const PACES: [(&str, f64); 3] = [("slow", 0.6), ("normal", 1.0), ("fast", 1.6)];
@@ -51,8 +64,8 @@ struct App {
     device: Option<String>,
     /// The one that the setting wants, which may not be there yet
     wanted: String,
-    /// The device that `pad` is for now
-    asked: Option<String>,
+    /// The device that `pad` is for now, and whether it is the controller of a game there
+    asked: Option<(String, bool)>,
     state: String,
     why: String,
     is_slow: bool,
@@ -60,6 +73,11 @@ struct App {
     mods: Mods,
     style: KeyStyle,
     pace: String,
+    /// It is the controller of a game, and not a trackpad.
+    is_pad: bool,
+    pad: Pad,
+    /// What the other device knows of it
+    held: String,
     has_field: bool,
     has_keys: bool,
     /// A new field is the way to empty it.
@@ -101,6 +119,9 @@ impl App {
             mods: Mods::default(),
             style: KeyStyle::default(),
             pace: "normal".into(),
+            is_pad: false,
+            pad: Pad::default(),
+            held: String::new(),
             has_field: false,
             has_keys: true,
             field: 0,
@@ -138,6 +159,9 @@ impl App {
         self.bar.update_in("toolbar", "bar", bar, &mut page);
         self.body.update("rest", body, &mut page);
         self.menus.update_in("menu", "menus", menus, &mut page);
+        if self.is_pad && self.is_on() {
+            self.pad.draw(&mut page);
+        }
         page.send(&self.out);
     }
 
@@ -219,10 +243,9 @@ impl App {
 
     /// Say which device it is about, or that it is none now. Nobody is controlled by a window that nobody sees.
     fn connect(&mut self) {
-        let wanted = self
-            .device
-            .clone()
-            .filter(|_| !self.is_minimized && self.is_open);
+        let wanted = self.device.clone();
+        let wanted = wanted.filter(|_| !self.is_minimized && self.is_open);
+        let wanted = wanted.map(|device| (device, self.is_pad));
         if wanted == self.asked {
             return;
         }
@@ -230,7 +253,11 @@ impl App {
         self.state.clear();
         self.why.clear();
         self.page(|page| match &wanted {
-            Some(device) => page.put("remote-control", PAD, &[val("device", device.as_str())]),
+            Some((device, is_pad)) => {
+                let mut props = vec![val("device", device.as_str())];
+                props.extend(is_pad.then(|| val("kind", CONTROLLER)));
+                page.put("remote-control", PAD, &props);
+            }
             None => page.remove("remote-control", PAD),
         });
         self.asked = wanted;
@@ -244,6 +271,30 @@ impl App {
         let mut said = Said::new();
         self.mods.clear(&mut said);
         self.say(said);
+        self.pad.forget();
+        self.hold();
+    }
+
+    /// Say what is pressed on the controller, if that is something else than before.
+    fn hold(&mut self) {
+        let held = self.pad.state().text();
+        if self.is_pad && held != self.held {
+            self.say(vec![("hold", vec![val("state", held.as_str())])]);
+            self.held = held;
+        }
+    }
+
+    /// Be a trackpad or a controller.
+    fn set_mode(&mut self, mode: &str) {
+        let is_pad = mode == CONTROLLER;
+        if is_pad != self.is_pad {
+            self.let_go();
+            self.is_pad = is_pad;
+            self.has_field = false;
+            self.held.clear();
+            self.pad.set_wants("");
+            self.connect();
+        }
     }
 
     fn choose(&mut self, device: Option<String>) {
@@ -328,6 +379,7 @@ impl App {
                 self.gestures.pace = known.1;
                 known.0.clone_into(&mut self.pace);
             }
+            "mode" => self.set_mode(value),
             _ => self.has_keys = value != "false",
         }
         self.draw();
@@ -336,7 +388,7 @@ impl App {
     fn command(&mut self, name: &str) -> bool {
         match name {
             "close" => self.is_open = false,
-            "keyboard" if self.is_on() => {
+            "keyboard" if self.is_on() && !self.is_pad => {
                 self.has_field = !self.has_field;
                 self.empty_field();
             }
@@ -344,6 +396,10 @@ impl App {
                 let has_keys = !self.has_keys;
                 self.store("keys", &has_keys.to_string());
                 self.set("keys", &has_keys.to_string());
+            }
+            TRACKPAD | CONTROLLER => {
+                self.store("mode", name);
+                self.set_mode(name);
             }
             "send" => self.send(),
             "retry" => {
@@ -426,6 +482,9 @@ impl App {
         let was_on = self.is_on();
         (self.state, self.why) = (of("state"), of("why"));
         self.is_slow = has(props, "slow");
+        if !was_on && self.is_on() {
+            self.held.clear();
+        }
         if was_on && !self.is_on() {
             self.let_go();
             self.has_field = false;
@@ -443,6 +502,23 @@ impl App {
                 true
             }
             ("surface", _) => return (true, self.pointer(kind, props, now)),
+            (pad::VIEW, "resize") => {
+                self.pad.resize(props);
+                self.draw();
+                true
+            }
+            (pad::VIEW, _) => {
+                let captures = self.pad.pointer(kind, props, Instant::now());
+                self.hold();
+                self.draw();
+                return (true, captures);
+            }
+            (PAD, "game") => {
+                self.pad.set_wants(get(props, "wants").unwrap_or_default());
+                self.hold();
+                self.draw();
+                true
+            }
             (PAD, "state") => {
                 self.state(props);
                 true
@@ -576,6 +652,11 @@ impl App {
     }
 
     fn tick(&mut self, now: u64) {
+        if self.pad.is_rolling() {
+            self.pad.roll(Instant::now());
+            self.hold();
+            self.draw();
+        }
         if self.gestures.next().is_some_and(|next| next <= now) {
             let mut acts = Vec::new();
             self.gestures.tick(now, &mut acts);
@@ -595,6 +676,11 @@ fn main() {
     loop {
         let next = app.gestures.next().map(|next| next.saturating_sub(now()));
         let wait = Duration::from_millis(next.unwrap_or(3_600_000));
+        let wait = if app.pad.is_rolling() {
+            wait.min(FRAME)
+        } else {
+            wait
+        };
         let commands = match inputs.recv_timeout(wait) {
             Ok(commands) => commands,
             Err(RecvTimeoutError::Timeout) => Vec::new(),
