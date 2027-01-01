@@ -33,7 +33,8 @@ copy_source() {
 compile() {
   say "Building the programs"
   export CARGO_TARGET_DIR="$WORK/target"
-  (cd "$WORK/src" && cargo build --workspace --release --locked)
+  # Also what is only for other platforms, as the list of licenses is made without a network.
+  (cd "$WORK/src" && cargo fetch --locked && cargo build --workspace --release --locked)
 }
 
 # All that install.sh installs, in "$WORK/stage"
