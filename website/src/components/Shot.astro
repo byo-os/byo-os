@@ -10,7 +10,7 @@ const common = { sizes, quality: 88, loading: eager ? "eager" : "lazy", decoding
 ---
 <figure class:list={["pic", frame, name]}>
   <div class="in">
-    {isExact ? <img src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" /> :
+    {isExact ? <img data-shot={shot} data-exact src={src.src} width={src.width} height={src.height} alt={alt} loading="lazy" decoding="async" /> :
     <Image data-shot={shot} src={src} alt={alt} widths={widths(src)} {...common} class={dark && "light"} fetchpriority={eager ? "high" : undefined} />}
     {dark && <Image data-shot={darkName} src={dark} alt={alt} widths={widths(dark)} {...common} class="dark" loading="lazy" />}
   </div>

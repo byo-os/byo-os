@@ -20,15 +20,15 @@ const isLeftOut = (path) => /^(developers|live)\//.test(path) || path === "404.h
 
 const inline = new Set("a abbr b bdi br cite code em i img kbd mark q s small span strong sub sup svg time u var wbr".split(" "));
 const opaque = new Set(["svg", "code", "kbd", "img", "br", "wbr"]);
-const skipped = new Set(["script", "style", "pre", "svg", "template", "noscript", "textarea"]);
-const attributes = ["alt", "aria-label", "title", "placeholder", "data-text"];
+const skipped = new Set(["code", "kbd", "script", "style", "pre", "svg", "template", "noscript", "textarea"]);
+const attributes = ["alt", "aria-label", "title", "placeholder", "data-languages", "data-placeholder", "data-label", "data-none"];
 
 const attr = (node, name) => node.attrs?.find((a) => a.name === name);
 const isText = (node) => node.nodeName === "#text";
 const hasWords = (text) => /\p{L}{2}/u.test(text.replace(/<\/?\d+\/?>/g, ""));
 
 /** Whether there is nothing but text and what is in lines of it */
-const isLine = (node) => (node.childNodes ?? []).every((c) => isText(c) || c.nodeName === "#comment" || (inline.has(c.nodeName) && attr(c, "translate")?.value !== "no" && (opaque.has(c.nodeName) || isLine(c))));
+const isLine = (node) => (node.childNodes ?? []).every((c) => isText(c) || c.nodeName === "#comment" || (inline.has(c.nodeName) && (attr(c, "translate")?.value !== "no" || opaque.has(c.nodeName)) && (opaque.has(c.nodeName) || isLine(c))));
 
 /** What a translator sees, and the elements that the numbers stand for */
 function line(node) {
@@ -37,7 +37,7 @@ function line(node) {
     if (isText(c)) return c.value;
     if (c.nodeName === "#comment") return "";
     const number = found.push(c);
-    return opaque.has(c.nodeName) && c.nodeName !== "code" && c.nodeName !== "kbd" ? `<${number}/>`
+    return opaque.has(c.nodeName) && (attr(c, "translate")?.value === "no" || !/^(code|kbd)$/.test(c.nodeName)) ? `<${number}/>`
       : c.nodeName === "code" || c.nodeName === "kbd" ? `<${number}>${words(c)}</${number}>` : `<${number}>${walk(c)}</${number}>`;
   }).join("");
   const text = walk(node).replace(/\s+/g, " ").trim();
@@ -142,7 +142,7 @@ if (process.argv.includes("--update")) {
       }
       if (languages.length > 1 && attr(node, "data-languages")) {
         const current = languages.find(([l]) => l === language)[1];
-        const label = { en: "Language" }[language] ?? "Language";
+        const label = attr(node, "data-languages").value;
         node.childNodes = parseFragment(`<details translate="no"><summary aria-label="${label}: ${current}">${current.replace(/ \(.*/, "")}</summary><ul>${languages.map(([l, n]) => `<li><a href="${address(page, l)}" lang="${l}" hreflang="${l}"${l === language ? ' aria-current="true"' : ""}>${n}</a></li>`).join("")}</ul></details>`).childNodes;
       }
     });
@@ -154,7 +154,7 @@ if (process.argv.includes("--update")) {
         if (link && docs.has(`${link[1]}index.html`.replace(/^index/, "index"))) href.value = `${base}/${language}/${link[1]}${link[2]}`;
         if (node.nodeName === "link" && attr(node, "rel")?.value === "canonical") href.value = site + address(page, language);
         const shot = shots[attr(node, "data-shot")?.value];
-        if (shot) { attr(node, "src").value = shot.src; const set = attr(node, "srcset"); if (set) set.value = shot.srcset; }
+        if (shot) { attr(node, "src").value = attr(node, "data-exact") ? shot.exact : shot.src; const set = attr(node, "srcset"); if (set) set.value = shot.srcset; }
       });
       finish(doc, page, language);
       const target = join(dist, language, page);

@@ -3,9 +3,12 @@
 // pixels of the old kind, and one with twice as many is shown just as large.
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import { shots as all } from "../lib/shots";
 interface Shot { image: ImageMetadata; name: string; alt: string; about?: string; command?: string }
 interface Props { shots: Shot[]; how?: "buttons" | "scroll" | "two"; exact?: boolean; label: string; width?: number; height?: number }
 const { shots, how = "buttons", exact, label, width = 1024, height = 640 } = Astro.props;
+// For translate.mjs, which puts those of other languages there
+const nameOf = (image: ImageMetadata) => Object.keys(all).find((n) => all[n] === image);
 ---
 <byo-wipe data-how={how} exact={exact} data-width={width} data-height={height} style={`--w:${width}px;--h:${height}px;--ratio:${width}/${height};--steps:${shots.length}`}>
   <div class:list={["inner", how === "scroll" && "stays"]}>
@@ -15,8 +18,8 @@ const { shots, how = "buttons", exact, label, width = 1024, height = 640 } = Ast
         {shots.map((s, i) => (
           <div class:list={["shot", s.image.width <= width && "old"]} style={i ? "visibility:hidden" : ""}>
             {exact
-              ? <img src={s.image.src} width={s.image.width} height={s.image.height} alt={s.alt} loading="lazy" decoding="async" draggable="false" />
-              : <Image src={s.image} alt={s.alt} widths={[780, 1216, 2048].filter((w) => w <= s.image.width)} sizes="(min-width: 1300px) 1216px, 94vw" quality={86} loading="lazy" draggable="false" />}
+              ? <img data-shot={nameOf(s.image)} data-exact src={s.image.src} width={s.image.width} height={s.image.height} alt={s.alt} loading="lazy" decoding="async" draggable="false" />
+              : <Image data-shot={nameOf(s.image)} src={s.image} alt={s.alt} widths={[780, 1216, 2048].filter((w) => w <= s.image.width)} sizes="(min-width: 1300px) 1216px, 94vw" quality={86} loading="lazy" draggable="false" />}
             {how === "two" && <span class="name">{s.name}</span>}
           </div>))}
         <input class="edge" type="range" min="0" max="1000" value={how === "two" ? 500 : 1000} aria-label={label} />

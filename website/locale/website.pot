@@ -94,6 +94,12 @@ msgstr ""
 #: index
 #: download
 #: native
+msgid "Language"
+msgstr ""
+
+#: index
+#: download
+#: native
 msgid "Switch between light and dark"
 msgstr ""
 
@@ -101,18 +107,6 @@ msgstr ""
 #: download
 #: native
 msgid "Download"
-msgstr ""
-
-#: index
-msgid "BYO: Build Your Own"
-msgstr ""
-
-#: index
-msgid "uild"
-msgstr ""
-
-#: index
-msgid "Your Own"
 msgstr ""
 
 #: index
@@ -318,15 +312,7 @@ msgid "Five bits for red, six for green, five for blue. Photos still look fine."
 msgstr ""
 
 #: index
-msgid "byo-settings write display colors -string 565"
-msgstr ""
-
-#: index
 msgid "A palette, part of which follows what is on the screen."
-msgstr ""
-
-#: index
-msgid "byo-settings write display colors -string 256"
 msgstr ""
 
 #: index
@@ -334,15 +320,7 @@ msgid "The ones that every PC had. Photos get other dots than plain areas."
 msgstr ""
 
 #: index
-msgid "byo-settings write display colors vga"
-msgstr ""
-
-#: index
 msgid "As on the first laptops."
-msgstr ""
-
-#: index
-msgid "byo-settings write display colors gray4"
 msgstr ""
 
 #: index
@@ -350,15 +328,7 @@ msgid "One bit for each pixel, with letters made of whole ones."
 msgstr ""
 
 #: index
-msgid "byo-settings write display colors mono"
-msgstr ""
-
-#: index
 msgid "Paper with black, white and one more ink. Nothing moves, and nothing glows."
-msgstr ""
-
-#: index
-msgid "./run.sh --eink=inks:black,white,orange"
 msgstr ""
 
 #: index
@@ -685,42 +655,12 @@ msgstr ""
 #: index
 #: download
 #: native
-msgid "<1>B</1><2>Y</2><3>O</3> NOW!"
-msgstr ""
-
-#: index
-#: download
-#: native
-msgid "MADE OF<1/>ESC _ B"
-msgstr ""
-
-#: index
-#: download
-#: native
-msgid "BEST VIEWED<1/>IN ANY COLORS"
-msgstr ""
-
-#: index
-#: download
-#: native
-msgid "1 BIT<1/>FRIENDLY"
-msgstr ""
-
-#: index
-#: download
-#: native
-msgid "WORKS<1/>OVER SSH"
-msgstr ""
-
-#: index
-#: download
-#: native
 msgid "BYO/OS is free software under the <1>MIT</1> or <2>Apache 2.0</2> license, as you prefer. This site has no trackers, cookies or fonts of others."
 msgstr ""
 
 #: index
 #: try
-msgid "Built from <1><2>36d65944</2></1>."
+msgid "Built from <1><2/></1>."
 msgstr ""
 
 #: download
@@ -850,7 +790,7 @@ msgstr ""
 #: download
 #: native
 #: protocol
-msgid "Built from <1><2>36d65944</2></1>. <3>Source of this page</3>"
+msgid "Built from <1><2/></1>. <3>Source of this page</3>"
 msgstr ""
 
 #: native
@@ -907,19 +847,11 @@ msgid "Runs on"
 msgstr ""
 
 #: native
-msgid "byo"
-msgstr ""
-
-#: native
 msgid "Bevy and wgpu, or the processor"
 msgstr ""
 
 #: native
 msgid "Linux, macOS, Windows"
-msgstr ""
-
-#: native
-msgid "gtk"
 msgstr ""
 
 #: native
@@ -935,10 +867,6 @@ msgid "Linux"
 msgstr ""
 
 #: native
-msgid "qt"
-msgstr ""
-
-#: native
 msgid "KDE and others"
 msgstr ""
 
@@ -947,19 +875,11 @@ msgid "Qt 6"
 msgstr ""
 
 #: native
-msgid "macos"
-msgstr ""
-
-#: native
 msgid "macOS"
 msgstr ""
 
 #: native
 msgid "SwiftUI with AppKit"
-msgstr ""
-
-#: native
-msgid "ios"
 msgstr ""
 
 #: native
@@ -975,10 +895,6 @@ msgid "iPhone and iPad"
 msgstr ""
 
 #: native
-msgid "win32"
-msgstr ""
-
-#: native
 msgid "Windows"
 msgstr ""
 
@@ -987,19 +903,11 @@ msgid "Common controls and Direct2D"
 msgstr ""
 
 #: native
-msgid "winui"
-msgstr ""
-
-#: native
 msgid "Windows 11"
 msgstr ""
 
 #: native
 msgid "WinUI 3"
-msgstr ""
-
-#: native
-msgid "android"
 msgstr ""
 
 #: native
@@ -1012,10 +920,6 @@ msgstr ""
 
 #: native
 msgid "phones and tablets"
-msgstr ""
-
-#: native
-msgid "web"
 msgstr ""
 
 #: native
@@ -1103,10 +1007,6 @@ msgid "Escape, underscore, B, plus view hello class p-4, escape, backslash"
 msgstr ""
 
 #: protocol
-msgid "ESC _ B"
-msgstr ""
-
-#: protocol
 msgid "begins a message"
 msgstr ""
 
@@ -1115,15 +1015,7 @@ msgid "what to do"
 msgstr ""
 
 #: protocol
-msgid "view"
-msgstr ""
-
-#: protocol
 msgid "the type"
-msgstr ""
-
-#: protocol
-msgid "hello"
 msgstr ""
 
 #: protocol
@@ -1131,15 +1023,7 @@ msgid "its name"
 msgstr ""
 
 #: protocol
-msgid "class=\"p-4\""
-msgstr ""
-
-#: protocol
 msgid "its props"
-msgstr ""
-
-#: protocol
-msgid "ESC \\"
 msgstr ""
 
 #: protocol
@@ -2829,15 +2713,7 @@ msgid "For"
 msgstr ""
 
 #: docs/displays
-msgid "gpu"
-msgstr ""
-
-#: docs/displays
 msgid "everything, including 3D, bloom and HDR"
-msgstr ""
-
-#: docs/displays
-msgid "software"
 msgstr ""
 
 #: docs/displays
@@ -2845,23 +2721,11 @@ msgid "the same look, with glass and blur"
 msgstr ""
 
 #: docs/displays
-msgid "plain"
-msgstr ""
-
-#: docs/displays
 msgid "no blur or reflections"
 msgstr ""
 
 #: docs/displays
-msgid "direct"
-msgstr ""
-
-#: docs/displays
 msgid "slow computers: no compositing"
-msgstr ""
-
-#: docs/displays
-msgid "simple"
 msgstr ""
 
 #: docs/displays
@@ -4077,15 +3941,7 @@ msgid "To find"
 msgstr ""
 
 #: docs/search
-msgid "\"summer trip\""
-msgstr ""
-
-#: docs/search
 msgid "these words next to each other"
-msgstr ""
-
-#: docs/search
-msgid "kind:pdf"
 msgstr ""
 
 #: docs/search
@@ -4093,23 +3949,11 @@ msgid "only PDFs. There is also <1>image</1>, <2>music</2>, <3>folder</3> and <4
 msgstr ""
 
 #: docs/search
-msgid "date:last-week"
-msgstr ""
-
-#: docs/search
 msgid "what is from last week"
 msgstr ""
 
 #: docs/search
-msgid "from:ana"
-msgstr ""
-
-#: docs/search
 msgid "what is from Ana"
-msgstr ""
-
-#: docs/search
-msgid "invoice -draft"
 msgstr ""
 
 #: docs/search
@@ -4336,15 +4180,7 @@ msgid "two that came before their time"
 msgstr ""
 
 #: docs/themes-and-icons
-msgid "ceramic"
-msgstr ""
-
-#: docs/themes-and-icons
 msgid "Linux desktops of the early 2000s"
-msgstr ""
-
-#: docs/themes-and-icons
-msgid "paper"
 msgstr ""
 
 #: docs/themes-and-icons

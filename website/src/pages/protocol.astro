@@ -25,10 +25,10 @@ const signs: [string, string, string][] = [
       <h1 class="title">The SDK is printf</h1>
       <p class="lead">A program in BYO/OS writes what it wants to have on the screen to stdout, and reads what people do from stdin. There is no library to link, no socket to find, and no binding to wait for.</p>
       <div class="anatomy" role="img" aria-label="Escape, underscore, B, plus view hello class p-4, escape, backslash">
-        <span class="bit q"><b>ESC _ B</b><i>begins a message</i></span>
-        <span class="bit g"><b>+</b><i>what to do</i></span><span class="bit p"><b>view</b><i>the type</i></span><span class="bit y"><b>hello</b><i>its name</i></span>
-        <span class="bit"><b>class="p-4"</b><i>its props</i></span>
-        <span class="bit q"><b>ESC \</b><i>ends it</i></span>
+        <span class="bit q"><b translate="no">ESC _ B</b><i>begins a message</i></span>
+        <span class="bit g"><b translate="no">+</b><i>what to do</i></span><span class="bit p"><b translate="no">view</b><i>the type</i></span><span class="bit y"><b translate="no">hello</b><i>its name</i></span>
+        <span class="bit"><b translate="no">class="p-4"</b><i>its props</i></span>
+        <span class="bit q"><b translate="no">ESC \</b><i>ends it</i></span>
       </div>
       <p class="small">Terminals ignore what they don’t know between <code>ESC _</code> and <code>ESC \</code>. The Kitty graphics protocol uses the same form with <code>G</code>, and BYO/OS understands that, too.</p>
     </div>
@@ -92,7 +92,7 @@ const signs: [string, string, string][] = [
   .bit b { font-weight: 500; white-space: nowrap; } .bit i { display: block; font: 400 .84rem/1.3 var(--body); color: var(--soft); border-top: 2px solid currentColor; margin-top: 9px; padding-top: 7px; }
   .bit.g b { color: var(--green); } .bit.p b { color: #ff6f94; } .bit.y b { color: var(--yellow); } .bit.q b { color: #7f8694; }
   .talk { list-style: none; padding: 0; display: grid; gap: 20px; max-width: 62rem; margin-inline: auto; }
-  .talk li { display: grid; gap: 8px; width: min(100%, 35rem); } .talk .desktop { margin-left: auto; } .who { font: 650 1.05rem/1 var(--display); }
+  .talk li { display: grid; gap: 8px; width: min(100%, 35rem); } .talk .desktop { margin-inline-start: auto; } .who { font: 650 1.05rem/1 var(--display); }
   .signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 34px 30px; }
   .signs > div { display: grid; grid-template-columns: 3.2rem 1fr; align-items: center; gap: 8px 6px; } .signs p { font-weight: 600; line-height: 1.35; }
   .signs :global(pre) { grid-column: 1 / -1; padding: 12px 16px; font-size: .8rem; } .sign { font-size: 2rem; line-height: 1; font-weight: 600; letter-spacing: -.12em; }

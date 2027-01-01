@@ -86,6 +86,10 @@ cargo run -p byo-native -- run gtk notes
 
 See [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md) and [`platforms/tool/TOOL.md`](platforms/tool/TOOL.md).
 
+## Website
+
+[`website`](website/README.md) has the pages about BYO/OS, and the manuals for everyone and for developers.
+
 ## License
 
 BYO/OS is licensed under either of the [MIT license](LICENSE-MIT) or the [Apache License, Version 2.0](LICENSE-APACHE), as you

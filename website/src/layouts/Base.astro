@@ -50,7 +50,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
         <nav id="menu" aria-label="Main">
           {menu.map((m) => <a href={to(m.path)} aria-current={is(m.path) ? "page" : undefined}>{m.label}</a>)}
         </nav>
-        <div class="languages" data-languages></div>
+        <div class="languages" data-languages="Language"></div>
         <button class="look" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
         <a class="get" href={to("/download/")}>Download</a>
       </div>
@@ -97,7 +97,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
             </ul>
           </div>
         </div>
-        <div class="badges" aria-hidden="true">
+        <div class="badges" translate="no" aria-hidden="true">
           <span class="badge b1"><i>B</i><i>Y</i><i>O</i> NOW!</span>
           <span class="badge b2">MADE OF<br/>ESC _ B</span>
           <span class="badge b3">BEST VIEWED<br/>IN ANY COLORS</span>
@@ -106,7 +106,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
         </div>
         <div class="end">
           <p>BYO/OS is free software under the <a href={`${repo}/blob/main/LICENSE-MIT`}>MIT</a> or <a href={`${repo}/blob/main/LICENSE-APACHE`}>Apache 2.0</a> license, as you prefer. This site has no trackers, cookies or fonts of others.</p>
-          <p class="made">{commit && <>Built from <a href={`${repo}/commit/${commit}`}><code>{commit}</code></a>. </>}{source && <a href={`${repo}/blob/main/${source}`}>Source of this page</a>}</p>
+          <p class="made">{commit && <>Built from <a href={`${repo}/commit/${commit}`}><code translate="no">{commit}</code></a>. </>}{source && <a href={`${repo}/blob/main/${source}`}>Source of this page</a>}</p>
         </div>
       </div>
     </footer>)}
@@ -133,7 +133,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
 <style>
   .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: blur(14px) saturate(1.5); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; gap: 22px; min-height: 60px; }
-  .home { margin-right: auto; }
+  .home { margin-inline-end: auto; }
   nav { display: flex; gap: 24px; font-size: .94rem; font-weight: 500; }
   nav a { text-decoration: none; white-space: nowrap; }
   nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: .5em; }
@@ -167,7 +167,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
   .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 44px 0 22px; }
   .badge { width: 88px; height: 31px; font: 10px/11px var(--pixel); display: grid; place-content: center; text-align: center; border: 2px outset #ccc; background: #000; color: #fff; -webkit-font-smoothing: none; }
   .badge i { font-style: normal; } .b1 { display: flex; align-items: center; justify-content: center; gap: 1px; }
-  .b1 i:nth-child(1) { color: var(--green); } .b1 i:nth-child(2) { color: var(--pink); } .b1 i:nth-child(3) { color: var(--yellow); margin-right: 4px; }
+  .b1 i:nth-child(1) { color: var(--green); } .b1 i:nth-child(2) { color: var(--pink); } .b1 i:nth-child(3) { color: var(--yellow); margin-inline-end: 4px; }
   .b2 { background: #003a00; color: var(--green); } .b3 { background: linear-gradient(90deg, #f36, #fc0, #0f0); color: #000; }
   .b4 { background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0/2px 2px; } .b4 { color: #000; text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff; }
   .b5 { background: #fc0; color: #000; }

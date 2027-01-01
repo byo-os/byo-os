@@ -1140,6 +1140,12 @@ those itself. Only programs with the profile `passwords` get what is in them, wi
 for greetd. A screen that is locked also opens with a PIN, a pattern, a fingerprint (fprintd), a security key (libfido2) or a face (`libs/faces`, which runs
 models with `rten`), if someone has set that up. Signals from the system bus have to be checked with `bus::is_from`, as anyone can forge them. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 
+### The website
+
+`website` has the pages about BYO/OS and both manuals, which are mostly files of this repository: `HELP.md` of each app, and the documents for developers. A new app or
+document needs an entry in `website/src/lib/library.mjs`. Pages are written in English, and translated in `website/locale`. Pictures of the desktop are taken by scripts, in any
+language. `apps/playground` is only for its page “Try It”. See [`website/README.md`](website/README.md).
+
 ### The browser
 
 `byo-browser` shows websites with the engine of Ladybird, a separate download, which it talks to over a socket. All that is
@@ -1361,6 +1367,7 @@ system/     — Core infrastructure (compositor, orchestrator)
 services/   — System daemons (controls, text, windows, clipboard, files, icons, apps, Wayland, D-Bus)
 apps/       — Userland applications (any language)
 platforms/  — Our apps on their own on other platforms: hosts, and the tool that builds them
+website/    — The website, with the manuals
 ```
 
 ### Tier definitions
