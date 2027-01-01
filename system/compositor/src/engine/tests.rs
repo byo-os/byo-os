@@ -171,7 +171,7 @@ fn a_window_with_things_in_it() {
     host.settle();
     let said = host.said();
     assert!(
-        said.contains("types=\"button window\" color-scheme=light accent=\"#3584e4\" theme=platform surface=\"#fafafa\""),
+        said.contains("types=\"button window\" keys=pc color-scheme=light accent=\"#3584e4\" theme=platform surface=\"#fafafa\""),
         "{said}"
     );
     host.engine.input(around(false, "#3584e4"));
