@@ -66,7 +66,7 @@ fn script(up: &str, programs: &str, config: &str) -> String {
          export BYO_CONFIG=\"$here{config}\"\n\
          export BYO_ASSETS=\"$share/byo-os/assets\"\n\
          export XDG_DATA_DIRS=\"$share:${{XDG_DATA_DIRS:-{DATA_FOLDERS}}}\"\n\
-         exec byo-orchestrator\n"
+         exec byo-orchestrator \"$@\"\n"
     )
 }
 

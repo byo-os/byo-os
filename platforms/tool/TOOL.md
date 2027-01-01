@@ -29,7 +29,7 @@ computer. Without, `share` only has links, which is faster.
 
 `system.toml` is made from [that of the desktop](../../system/orchestrator/config/system.toml), so rules are written only once. The app is called `app-<program>`, as in the desktop, and gets the
 same rules and sandbox. Everything ends with it. Services that behave differently for one app are told so with `args` in [`platforms.toml`](../platforms.toml), such as
-`byo-windows --alone`. The host has the look in `BYO_LOOK`.
+`byo-windows --alone`. The host has the look in `BYO_LOOK`. The app gets what its start file was started with, such as `gallery/gallery /lists` or the path of a file.
 
 Settings, notes and so on are the same files as those of the desktop. Services that shouldn't run twice, such as `mail`, `messages`, `devices` and `calendar`, do so if the desktop runs at the same time.
 So end it before you start an app that has one of them.

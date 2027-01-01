@@ -99,14 +99,11 @@ fn the_orchestrator_understands_all_sessions() {
 #[test]
 fn arguments_are_for_the_app() {
     let all = all();
-    let mut session = session(&all, "gtk", "notes");
-    let app = all.app("notes").unwrap();
-    session::add_arguments(&mut session, app, &["--settings".into()]);
-    let own = process(&session, "app-byo-notes").unwrap();
-    assert_eq!(
-        own["args"].as_array().unwrap()[0].as_str(),
-        Some("--settings")
-    );
+    let text = session(&all, "gtk", "notes").to_string();
+    let mut config = byo_orchestrator::config::Config::parse(&text).unwrap();
+    config.pass_arguments(vec!["--settings".to_owned()]);
+    let own = config.process.iter().find(|p| p.name == "app-byo-notes");
+    assert_eq!(own.unwrap().args, ["--settings"]);
 }
 
 #[test]

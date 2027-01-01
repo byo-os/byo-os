@@ -29,7 +29,7 @@ pub fn finish(place: &Place, app: &App, is_windows: bool) -> Result<String> {
         "set \"PATH=%~dp0bin;%PATH%\"",
         "set \"BYO_CONFIG=%~dp0system.toml\"",
         "set \"BYO_ASSETS=%~dp0share\\byo-os\\assets\"",
-        "start \"\" /b \"%~dp0bin\\byo-orchestrator.exe\"",
+        "start \"\" /b \"%~dp0bin\\byo-orchestrator.exe\" %*",
         "",
     ];
     crate::write(&place.bundle.join(&start), lines.join("\r\n"))?;

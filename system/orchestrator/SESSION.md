@@ -1,6 +1,7 @@
 # Starting and ending programs
 
-The orchestrator starts what is in [`system.toml`](config/system.toml). While it runs, programs
+The orchestrator starts what is in [`system.toml`](config/system.toml). `byo-orchestrator <command> …` starts that, too. If one of the processes there has
+`takes-arguments = true`, as in a session for one app, all arguments are for that one instead. While it runs, programs
 can ask it to start and end others. It does that itself because it is who they talk to: through
 their stdin and stdout.
 

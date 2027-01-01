@@ -129,6 +129,7 @@ pub fn make(
     let mut own = Table::new();
     own.insert("name".into(), client(app).into());
     own.insert("command".into(), app.program.clone().into());
+    own.insert("takes-arguments".into(), true.into());
     // Everything ends with it.
     own.insert("essential".into(), true.into());
     processes.push(own);
@@ -158,15 +159,4 @@ fn host(platform: &Platform, look: Look) -> Table {
         }
     }
     table
-}
-
-/// Have the app start with these as well.
-pub fn add_arguments(session: &mut Table, app: &App, arguments: &[String]) {
-    let name = client(app);
-    let all = session.get_mut(PROCESS).and_then(Value::as_array_mut);
-    let own = all.into_iter().flatten();
-    let mut own = own.filter(|p| p.get("name").and_then(Value::as_str) == Some(&*name));
-    if let Some(Value::Table(own)) = own.next() {
-        own.insert("args".into(), arguments.to_vec().into());
-    }
 }

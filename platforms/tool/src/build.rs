@@ -17,7 +17,6 @@ pub const ORCHESTRATOR: &str = "byo-orchestrator";
 const CONFIG: &str = "system.toml";
 
 /// The configuration if someone has given arguments to the app, which only count once
-const CONFIG_ONCE: &str = "system-run.toml";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -333,18 +332,12 @@ pub fn run(platform: &Platform, app: &App, built: &Built, options: &Options) -> 
         return Ok(());
     }
     let place = &built.place;
-    let mut config = place.config.join(CONFIG);
-    if !options.arguments.is_empty() {
-        let mut session: toml::Table = crate::parse(&config)?;
-        session::add_arguments(&mut session, app, &options.arguments);
-        config = place.config.join(CONFIG_ONCE);
-        crate::write(&config, session.to_string())?;
-    }
+    let config = place.config.join(CONFIG);
     let mut command = Command::new(place.programs.join(ORCHESTRATOR));
     let old = std::env::var_os("PATH").unwrap_or_default();
     let paths = std::iter::once(place.programs.clone()).chain(std::env::split_paths(&old));
     let paths = std::env::join_paths(paths).map_err(|e| format!("PATH can’t be set: {e}"))?;
-    command.env("PATH", paths);
+    command.args(&options.arguments).env("PATH", paths);
     command.env("BYO_CONFIG", config);
     command.env("BYO_ASSETS", place.share.join("byo-os/assets"));
     #[cfg(unix)]

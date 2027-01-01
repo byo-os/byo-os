@@ -19,18 +19,13 @@ pub async fn main() {
 
     info!("byo-orchestrator starting");
 
-    // Parse CLI: `byo-orchestrator [--safe] [command [args...]]`
+    // `byo-orchestrator [--safe] [command [args...]]`, or only arguments if a process takes them
     let mut cli_args: Vec<String> = std::env::args().skip(1).collect();
     let mut is_safe = std::env::var("BYO_SAFE").is_ok_and(|v| !matches!(v.as_str(), "" | "0"));
     if cli_args.first().is_some_and(|a| a == "--safe") {
         cli_args.remove(0);
         is_safe = true;
     }
-    let app_command = if !cli_args.is_empty() {
-        Some(cli_args)
-    } else {
-        None
-    };
 
     // Load config.
     let config_path = find_config();
@@ -43,9 +38,9 @@ pub async fn main() {
     };
 
     // Append CLI app as an additional process.
-    if let Some(args) = app_command {
-        let command = args[0].clone();
-        let extra_args = args[1..].to_vec();
+    let app_command = config.pass_arguments(cli_args);
+    if let Some((command, extra_args)) = app_command.split_first() {
+        let (command, extra_args) = (command.clone(), extra_args.to_vec());
 
         let name = app_name(&command);
 
