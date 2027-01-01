@@ -15,7 +15,7 @@ env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
   # One with nothing but buttons, and one with a toolbar, a sidebar, menus and fields
-  APPS: calculator reminders
+  APPS: calculator reminders notes config-editor
 
 jobs:
   linux:
