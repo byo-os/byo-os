@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "Үүсгэсэн"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Ашиглагч"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "Драйвер"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Дэд сүлжээ"
@@ -705,7 +703,6 @@ msgstr "Хөтчийг нээж чадсангүй: {error}"
 msgid "Unhealthy"
 msgstr "Асуудалтай"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -914,7 +911,6 @@ msgstr "Имижийнх"
 msgid "Allow connections from other devices"
 msgstr "Бусад төхөөрөмжөөс холбогдохыг зөвшөөрөх"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "Мөр бүрд нэг"

@@ -36,7 +36,6 @@ msgstr "“{name}” программд {to} хаягт холбогдохыг �
 msgid "Once"
 msgstr "Нэг удаа"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Дахин эхлүүлэх хүртэл"

@@ -249,6 +249,10 @@ msgid "Containers"
 msgstr "Контейнерууд"
 
 #: apps/config-editor/src/known.rs
+msgid "Game controllers"
+msgstr "Тоглоомын контроллер"
+
+#: apps/config-editor/src/known.rs
 msgid "Wallpaper and files on the desktop"
 msgstr "Дэвсгэр зураг ба ажлын талбар дээрх файл"
 
@@ -1030,6 +1034,54 @@ msgstr "Өнгө авах хэсгийн хэмжээ, пикселээр. Өн�
 #: apps/config-editor/src/known.rs
 msgid "The format of color values."
 msgstr "Өнгөний утгын формат."
+
+#: apps/config-editor/src/known.rs
+msgid "When the on-screen controller appears. “auto” is in games that need one, if none is connected."
+msgstr "Дэлгэцийн контроллер хэзээ гарч ирэх. “auto” нь контроллер шаардлагатай тоглоомд, холбогдсон контроллер байхгүй үед гэсэн үг."
+
+#: apps/config-editor/src/known.rs
+msgid "Where the on-screen controller is. “auto” is what the game wants."
+msgstr "Дэлгэцийн контроллер хаана байх. “auto” нь тоглоомын хүссэнээр гэсэн үг."
+
+#: apps/config-editor/src/known.rs
+msgid "How large the on-screen controller is, from 0.6 to 1.6."
+msgstr "Дэлгэцийн контроллерын хэмжээ, 0.6-аас 1.6 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "How opaque the on-screen controller is, from 0.2 to 1."
+msgstr "Дэлгэцийн контроллер хэр тунгалаг бус байх, 0.2-оос 1 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "What is written on the buttons. “auto” is what is on your controller."
+msgstr "Товчнууд дээр юу бичигдэх. “auto” нь таны контроллер дээр байгаагаар гэсэн үг."
+
+#: apps/config-editor/src/known.rs
+msgid "How far you have to move a stick before it responds, from 0 to 0.5."
+msgstr "Стикийг хэр хол хөдөлгөвөл хариу үзүүлэх, 0-оос 0.5 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "Swap the buttons that confirm and go back."
+msgstr "Баталгаажуулах, буцах товчийг солих."
+
+#: apps/config-editor/src/known.rs
+msgid "Use controllers outside of games."
+msgstr "Контроллерыг тоглоомоос гадуур ашиглах."
+
+#: apps/config-editor/src/known.rs
+msgid "How much controllers vibrate, from 0 to 1."
+msgstr "Контроллер хэр хүчтэй чичрэх, 0-оос 1 хүртэл."
+
+#: apps/config-editor/src/known.rs
+msgid "How fast the right stick scrolls."
+msgstr "Баруун стик хэр хурдан гүйлгэх."
+
+#: apps/config-editor/src/known.rs
+msgid "What a controller is for apps that weren’t made for BYO/OS. “keys” is a keyboard and mouse."
+msgstr "BYO/OS-д зориулж хийгээгүй аппуудад контроллер юу болох. “keys” нь гар ба хулгана."
+
+#: apps/config-editor/src/known.rs
+msgid "What buttons do instead, with a line for each controller, such as “045e-028e app=org.example.Game south=east”."
+msgstr "Товчнууд оронд нь юу хийх. Контроллер бүрт нэг мөр, жишээ нь “045e-028e app=org.example.Game south=east”."
 
 #: apps/config-editor/src/known.rs
 msgid "The path of the wallpaper image."
@@ -2134,6 +2186,10 @@ msgstr "Заагчийн хурд."
 #: apps/config-editor/src/known.rs
 msgid "Show keys below the trackpad."
 msgstr "Мэдрэгч самбарын доор товчлуурууд харуулах."
+
+#: apps/config-editor/src/known.rs
+msgid "Whether this device is a trackpad or a game controller."
+msgstr "Энэ төхөөрөмж трекпад эсвэл тоглоомын контроллер болох эсэх."
 
 #: apps/config-editor/src/known.rs
 msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."

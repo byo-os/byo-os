@@ -7,6 +7,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Мэдрэгч самбар"
+
+#: apps/trackpad/src/draw.rs
+msgid "Game Controller"
+msgstr "Тоглоомын контроллер"
+
+#: apps/trackpad/src/draw.rs
 msgid "Text Field"
 msgstr "Текстийн талбар"
 
@@ -26,11 +35,6 @@ msgstr "Энгийн заагч"
 #: apps/trackpad/src/draw.rs
 msgid "Fast Pointer"
 msgstr "Хурдан заагч"
-
-#: apps/trackpad/src/draw.rs
-#: apps/trackpad/src/main.rs
-msgid "Trackpad"
-msgstr "Мэдрэгч самбар"
 
 #: apps/trackpad/src/draw.rs
 msgid "Choose Device"

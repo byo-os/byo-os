@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "Хавтас"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Тэмдэглэл алга"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "Хэв маяг"
 
@@ -318,10 +323,6 @@ msgstr "Зөвхөн устгасан тэмдэглэлийг бүрмөсөн 
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Энэ хавтсыг устгах боломжгүй."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "Тэмдэглэл алга"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

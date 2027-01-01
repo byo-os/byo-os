@@ -1227,8 +1227,8 @@ msgstr "Бусад төхөөрөмжийнхөө заагч, гарыг уди�
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/trackpad/app.toml
-msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
-msgstr "мэдрэгч самбар;хулгана;заагч;гар;алсын;удирдах;танилцуулга;дууны түвшин;touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume;game controller;gamepad"
+msgstr "тачпад;трекпад;хулгана;заагч;гар;алсын удирдлага;удирдах;танилцуулга;дууны түвшин;тоглоомын контроллер;геймпад"
 
 #. The name of an app
 #: apps/translate/app.toml
@@ -1319,3 +1319,6 @@ msgstr "Веб апп"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Апп болгон суулгасан вебсайтуудыг ажиллуулна"
+
+#~ msgid "touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"
+#~ msgstr "мэдрэгч самбар;хулгана;заагч;гар;алсын;удирдах;танилцуулга;дууны түвшин;touchpad;mouse;pointer;keyboard;remote;control;presentation;volume"

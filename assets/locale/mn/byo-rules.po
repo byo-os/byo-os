@@ -143,7 +143,6 @@ msgstr "“{name}” профайл"
 msgid "Running"
 msgstr "Ажиллаж байна"
 
-#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Ажиллаагүй"

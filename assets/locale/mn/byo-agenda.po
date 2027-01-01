@@ -271,7 +271,6 @@ msgstr "Шинэ арга хэмжээ"
 msgid "Duration"
 msgstr "Үргэлжлэх хугацаа"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Өдөржин үргэлжлэхээс бусад арга хэмжээнд"

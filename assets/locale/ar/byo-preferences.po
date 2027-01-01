@@ -361,11 +361,11 @@ msgstr "الزر العلوي"
 
 #: apps/preferences/src/controllers.rs
 msgid "Left bumper"
-msgstr "المصد الأيسر"
+msgstr "زر الكتف الأيسر"
 
 #: apps/preferences/src/controllers.rs
 msgid "Right bumper"
-msgstr "المصد الأيمن"
+msgstr "زر الكتف الأيمن"
 
 #: apps/preferences/src/controllers.rs
 msgid "Left trigger"
