@@ -128,6 +128,7 @@ pub struct Drawn {
     head: Parts,
     folders: Parts,
     notes: Parts,
+    no_notes: Parts,
     paper: Parts,
     titles: Parts,
     pub doing: Activity,
@@ -185,14 +186,17 @@ fn sidebar(page: &mut Page) {
         ];
         page.put_with("view", "notes-box", &notes, |page| {
             page.view("head", HEAD, |_| ());
-            let list = [
-                val("count", "0"),
-                val("item-height", "56"),
-                val("class", "w-full flex-1 min-h-0"),
-                swipe(),
-                flag("draggable"),
-            ];
-            page.put("list-view", "notes", &list);
+            page.view("notes-rest", "relative w-full flex-1 min-h-0", |page| {
+                let list = [
+                    val("count", "0"),
+                    val("item-height", "56"),
+                    val("class", "w-full h-full"),
+                    swipe(),
+                    flag("draggable"),
+                ];
+                page.put("list-view", "notes", &list);
+                page.view("no-notes", "absolute inset-0 pointer-events-none", |_| ());
+            });
         });
     });
 }
@@ -309,6 +313,13 @@ impl Drawn {
         let item = |i: usize| item(notes, i, &notes.store.notes[notes.shown[i]]);
         let items = range.map(item).collect();
         self.notes.update_in("list-view", "notes", items, page);
+        // With more space, the note next to the list says it.
+        let none = (count == 0 && notes.is_stepping()).then(|| match notes.query.is_empty() {
+            true => nothing_in(tr!("No Notes"), "none"),
+            false => nothing_in(tr!("No Results"), "none"),
+        });
+        self.no_notes
+            .update("no-notes", none.into_iter().collect(), page);
     }
 }
 
@@ -690,8 +701,12 @@ fn paper(notes: &Notes) -> Vec<Part> {
 }
 
 fn nothing(text: &str) -> Part {
+    nothing_in(text, "nothing")
+}
+
+fn nothing_in(text: &str, id: &str) -> Part {
     let nothing = Empty::new(text).icon("sf:note.text fd:accessories-text-editor");
-    nothing.part("nothing")
+    nothing.part(id)
 }
 
 fn deleted_bar() -> Part {

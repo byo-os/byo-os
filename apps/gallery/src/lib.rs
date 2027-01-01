@@ -184,9 +184,11 @@ impl App {
                 return true;
             }
             ("w", "configure") => {
-                device::configured("w", props);
+                let is_new = device::configured("w", props);
                 self.page(|page| page.resize("w", props));
-                return true;
+                if !is_new {
+                    return true;
+                }
             }
             ("places", "select") => {
                 let index = get(props, "current").and_then(|i| i.parse::<usize>().ok());

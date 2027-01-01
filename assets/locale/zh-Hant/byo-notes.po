@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "資料夾"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "沒有附註"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "樣式"
 
@@ -318,10 +323,6 @@ msgstr "只有已刪除的備忘錄可以永久刪除。"
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "無法刪除此資料夾。"
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "沒有附註"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

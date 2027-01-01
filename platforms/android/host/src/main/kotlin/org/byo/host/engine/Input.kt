@@ -141,8 +141,8 @@ internal class Input private constructor(private val json: String) {
                 .numbers("size", floatArrayOf(at.c, at.d)).end()
         }
 
-        /** Our own layout decides about it again. */
-        fun unplace(node: NodeID) = Writing("place").id("node", node).end()
+        /** How much space there is before an element, for what we have there */
+        fun room(node: NodeID, start: Float) = Writing("room").id("node", node).put("start", start).end()
 
         fun widget(node: NodeID, event: String, props: List<Pair<String, String>> = emptyList()) =
             Writing("widget").id("node", node).put("event", event).pairs("props", props).end()

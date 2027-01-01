@@ -23,7 +23,6 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_kit::{routes, share};
 use byo_kit::{tr, tr_later, tr_now, trn};
-use byo_symbols as equivalents;
 use catalog::{ASKED, Catalog, Choice, Icon, Set};
 
 const APP: &str = "org.byo.IconBrowser";
@@ -455,7 +454,7 @@ impl App {
         // Not every computer has all sets.
         if matches!(icon.set, Set::Symbols | Set::Theme) {
             let own = icon.set.key();
-            let others = equivalents::of(&names);
+            let others = byo_symbols::of(&names);
             if let Some(other) = others.iter().find(|o| !o.starts_with(own)) {
                 names = format!("{names} {other}");
             }

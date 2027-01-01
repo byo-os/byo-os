@@ -3,6 +3,7 @@ package org.byo.host.widgets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -53,7 +54,9 @@ internal fun SegmentedWidget(widget: Widget, chosen: String?, act: Act) {
     val value = chosen ?: widget.props["value"]
     val choices = widget.choices()
     Row(
-        Modifier.selectableGroup().semantics { contentDescription = widget.spoken },
+        // All are equally wide, also while somebody asks how wide that has to be.
+        (if (act.item == null) Modifier.width(IntrinsicSize.Max) else Modifier)
+            .selectableGroup().semantics { contentDescription = widget.spoken },
         horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -62,8 +65,7 @@ internal fun SegmentedWidget(widget: Widget, chosen: String?, act: Act) {
             ToggleButton(
                 isChosen,
                 { if (!isChosen) act.change("value", choice.value) },
-                // All are equally wide once there is a width.
-                (if (act.item == null) Modifier else Modifier.weight(1f)).semantics { role = Role.RadioButton },
+                Modifier.weight(1f).semantics { role = Role.RadioButton },
                 enabled = widget.isEnabled,
                 shapes = when {
                     choices.size == 1 -> ButtonGroupDefaults.connectedMiddleButtonShapes()

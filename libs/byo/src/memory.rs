@@ -76,8 +76,14 @@ impl Write for Stash {
     }
 }
 
+/// Android lets nobody open memory by a path, not even the program that it is from, but files of the app.
+#[cfg(target_os = "android")]
+pub fn anonymous() -> io::Result<File> {
+    on_disk()
+}
+
 /// A file that is only in memory.
-#[cfg(any(target_os = "linux", target_os = "android"))]
+#[cfg(target_os = "linux")]
 pub fn anonymous() -> io::Result<File> {
     use std::os::fd::FromRawFd as _;
     // SAFETY: The name ends with 0.

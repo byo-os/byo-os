@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "المجلدات"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "لا توجد ملاحظات"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "النمط"
 
@@ -318,10 +323,6 @@ msgstr "لا يمكن حذف الملاحظات نهائيًا إلا بعد ح�
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "لا يمكن حذف هذا المجلد."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "لا توجد ملاحظات"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

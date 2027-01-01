@@ -148,7 +148,7 @@ The `version` changes if there may be others than before: with the theme, and wi
 
 | Request | Props | Answer |
 |---|---|---|
-| `?icons` | `set`: `sf`, `fd`, `mime` or `app`. `inline` for those who can't open files of this computer | `count`, `themes`, and the list as `text`, or in the file `path` if it has more than 64 KB |
+| `?icons` | `set`: `sf`, `md`, `fluent`, `fd`, `mime` or `app`. Those of `md` and `fluent` are the names that there is a picture for. `inline` for those who can't open files of this computer | `count`, `themes`, and the list as `text`, or in the file `path` if it has more than 64 KB |
 | `?icon` | `name`, as in the prop of an `icon` | where the first one that there is comes from: `name` and `file`. `found` is what the file is called, which can be the start of the name only, and `theme` where it is. `files` has all by that name, one per line: the size and theme, a tab and the path. For symbols, `same` are other names for the same picture |
 | `?picture` | `name`, `size` in pixels (256, up to 1024), and `accent` | a PNG in the file `path`, or in base64 as `data` with `inline`. `width` and `height` are how large it really is, as pictures aren't made larger |
 
