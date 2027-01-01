@@ -162,6 +162,8 @@ struct App {
     choosing: Option<(Disk, Option<String>)>,
     /// An image that should be shown once it is there
     awaited: Option<String>,
+    /// The volume that gets mounted to find out how small it can be, before someone is asked for its new size
+    measured: Option<String>,
     running: BTreeMap<u64, Running>,
     problem: String,
     note: String,
@@ -203,6 +205,7 @@ impl App {
             asking: None,
             choosing: None,
             awaited: None,
+            measured: None,
             running: BTreeMap::new(),
             problem: String::new(),
             note: String::new(),
@@ -486,6 +489,16 @@ impl App {
                 .clone_into(&mut self.problem);
         }
         self.plan = new;
+        // Ended comes before what the disks are like after it.
+        let is_known = |id: &String| {
+            let volume = self.plan.as_ref().and_then(|p| p.disk.volume(id));
+            volume.is_none_or(|v| v.used.is_some()) || self.working_on(&plan.disk.id).is_none()
+        };
+        if self.measured.as_ref().is_some_and(is_known)
+            && let Some(id) = self.measured.take()
+        {
+            self.ask_size(&id);
+        }
     }
 
     fn update_task(&self, id: u64) {
@@ -526,6 +539,10 @@ impl App {
                 };
                 news.clone_into(&mut self.problem);
                 self.awaited = None;
+                // It can still be made larger.
+                if let Some(id) = self.measured.take() {
+                    self.ask_size(&id);
+                }
             }
             (Ok(_), None) => {}
         }
@@ -762,21 +779,43 @@ impl App {
                     Err(why) => self.problem = why,
                 };
             }
-            ("part-resize", false) => match plan.sizes(&id) {
-                Ok((least, most)) => {
-                    let volume = plan.preview().volume(&id);
-                    let title = volume.map_or("", Volume::title).to_owned();
-                    self.ask(Ask::Resize {
-                        id,
-                        title,
-                        size,
-                        least,
-                        most,
-                    });
+            ("part-resize", false) => {
+                // Only what is mounted says how much is in it.
+                let volume = plan.disk.volume(&id).cloned();
+                let volume = volume.filter(|v| v.can_shrink && v.used.is_none());
+                match volume {
+                    Some(volume)
+                        if guard::may(What::Mount, &plan.disk, Some(&volume), &self.can)
+                            .is_ok() =>
+                    {
+                        self.measured = Some(id);
+                        self.start_with(&volume, Act::Mount);
+                    }
+                    _ => self.ask_size(&id),
                 }
-                Err(why) => self.problem = why,
-            },
+            }
             _ => {}
+        }
+    }
+
+    /// Ask for the new size of a partition of the plan.
+    fn ask_size(&mut self, id: &str) {
+        let Some(plan) = self.plan.as_ref().filter(|_| self.asking.is_none()) else {
+            return;
+        };
+        let Some(volume) = plan.preview().volume(id) else {
+            return;
+        };
+        let (title, size) = (volume.title().to_owned(), volume.size);
+        match plan.sizes(id) {
+            Ok((least, most)) => self.ask(Ask::Resize {
+                id: id.to_owned(),
+                title,
+                size,
+                least,
+                most,
+            }),
+            Err(why) => self.problem = why,
         }
     }
 
