@@ -2,12 +2,10 @@
 // See src/scripts/wipe.ts for what `how` is. `exact` is for pictures that are shown pixel by pixel: `width` and `height` are their size in
 // pixels of the old kind, and one with twice as many is shown just as large.
 import type { ImageMetadata } from "astro";
-import { Image, getImage } from "astro:assets";
+import { Image } from "astro:assets";
 interface Shot { image: ImageMetadata; name: string; alt: string; about?: string; command?: string }
 interface Props { shots: Shot[]; how?: "buttons" | "scroll" | "two"; exact?: boolean; label: string; width?: number; height?: number }
 const { shots, how = "buttons", exact, label, width = 1024, height = 640 } = Astro.props;
-// Lossless, as they are, so that each pixel stays what it is
-const src = exact ? await Promise.all(shots.map((s) => getImage({ src: s.image, format: "webp", quality: "lossless" as any, width: s.image.width }).catch(() => getImage({ src: s.image, format: "png" })))) : [];
 ---
 <byo-wipe data-how={how} exact={exact} data-width={width} data-height={height} style={`--w:${width}px;--h:${height}px;--ratio:${width}/${height};--steps:${shots.length}`}>
   <div class:list={["inner", how === "scroll" && "stays"]}>
@@ -17,7 +15,7 @@ const src = exact ? await Promise.all(shots.map((s) => getImage({ src: s.image, 
         {shots.map((s, i) => (
           <div class:list={["shot", s.image.width <= width && "old"]} style={i ? "visibility:hidden" : ""}>
             {exact
-              ? <img src={src[i].src} width={s.image.width} height={s.image.height} alt={s.alt} loading="lazy" decoding="async" draggable="false" />
+              ? <img src={s.image.src} width={s.image.width} height={s.image.height} alt={s.alt} loading="lazy" decoding="async" draggable="false" />
               : <Image src={s.image} alt={s.alt} widths={[780, 1216, 2048].filter((w) => w <= s.image.width)} sizes="(min-width: 1300px) 1216px, 94vw" quality={86} loading="lazy" draggable="false" />}
             {how === "two" && <span class="name">{s.name}</span>}
           </div>))}

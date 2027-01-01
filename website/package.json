@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist --exclude-selectors \"pre .ops, .toc\"",
+    "build": "astro build && node scripts/translate.mjs && pagefind --site dist --exclude-selectors \"pre .ops, .toc\"",
     "preview": "astro preview",
+    "strings": "node scripts/translate.mjs --update",
     "check": "node scripts/check-links.mjs"
   },
   "dependencies": {
@@ -14,6 +15,7 @@
     "@fontsource-variable/jost": "^5.3.1",
     "astro": "^7.5.8",
     "pagefind": "^1.6.0",
+    "parse5": "^8.1.1",
     "sharp": "^0.35.6"
   }
 }

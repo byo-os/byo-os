@@ -50,6 +50,7 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
         <nav id="menu" aria-label="Main">
           {menu.map((m) => <a href={to(m.path)} aria-current={is(m.path) ? "page" : undefined}>{m.label}</a>)}
         </nav>
+        <div class="languages" data-languages></div>
         <button class="look" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
         <a class="get" href={to("/download/")}>Download</a>
       </div>
@@ -120,6 +121,8 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
       const more = document.querySelector<HTMLButtonElement>(".more")!;
       more.addEventListener("click", () => more.setAttribute("aria-expanded", String(more.getAttribute("aria-expanded") !== "true")));
       addEventListener("keydown", (e) => { if (e.key === "Escape") more.setAttribute("aria-expanded", "false"); });
+      const languages = document.querySelector<HTMLDetailsElement>(".languages details");
+      if (languages) addEventListener("click", (e) => { if (!languages.contains(e.target as Node)) languages.open = false; });
       const seen = new IntersectionObserver((all) => {
         for (const e of all) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
       }, { rootMargin: "0px 0px -8% 0px" });
@@ -135,6 +138,13 @@ const is = (path: string) => path === "/" ? here === to("/") : here.startsWith(t
   nav a { text-decoration: none; white-space: nowrap; }
   nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: .5em; }
   .look, .more { background: none; border: 0; cursor: pointer; padding: 10px; display: grid; place-items: center; }
+  .languages:empty { display: none; }
+  .languages { position: relative; }
+  .languages :global(summary) { list-style: none; cursor: pointer; padding: 10px; font-size: .94rem; font-weight: 500; white-space: nowrap; }
+  .languages :global(summary::-webkit-details-marker) { display: none; }
+  .languages :global(ul) { position: absolute; inset-inline-end: 0; top: 100%; list-style: none; margin: 4px 0 0; padding: 8px; min-width: 200px; max-height: 70vh; overflow-y: auto; background: var(--page); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -18px rgb(0 0 0 / .5); }
+  .languages :global(a) { display: block; padding: 7px 12px; border-radius: 7px; text-decoration: none; font-size: .94rem; }
+  .languages :global(a:hover) { background: var(--tint); } .languages :global(a[aria-current]) { font-weight: 700; }
   .more { display: none; font-weight: 600; font-size: .94rem; }
   .get { background: var(--ink); color: var(--page); text-decoration: none; font-weight: 600; font-size: .94rem; padding: 7px 16px; border-radius: 8px; white-space: nowrap; }
   .get:hover { background: var(--pink); color: #000; }

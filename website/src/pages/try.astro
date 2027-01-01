@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { live, samples } from "../data/live";
+import { to } from "../lib/site";
+const has = live.length > 0;
+const first = live[0];
+---
+<Base title="Try It" description="Write a few lines of the BYO/OS protocol, and see them become a window, or use one of our apps. All of it runs in this page.">
+  <section class="wide start">
+    <h1 class="title">Try it right here</h1>
+    <p class="lead">The same programs as on the desktop, compiled for the browser: the orchestrator, the controls, the text fields and the app. The page only draws what they say.</p>
+    {has ? (
+    <byo-live data-at={to("/live/")} data-worker={to("/isolate.js")} data-shown={first.id} data-old="This browser can’t run programs with threads in a page.">
+      <div class="apps" role="group" aria-label="What to run">
+        {live.map((app, i) => <button type="button" data-app={app.id} data-size={`${app.megabytes} MB`} data-about={app.about} aria-pressed={String(i === 0)}>{app.name}</button>)}
+      </div>
+      <p class="about" data-about>{first.about}</p>
+      <div class="desk">
+        <div class="write">
+          <div class="samples" role="group" aria-label="Examples">{samples.map((s) => <button type="button" data-code={s.code}>{s.name}</button>)}</div>
+          <textarea spellcheck="false" autocapitalize="off" autocomplete="off" translate="no" aria-label="Commands">{samples[0].code}</textarea>
+          <p class="error" data-error aria-live="polite"></p>
+          <p class="event"><span>Last event</span> <code data-event></code></p>
+        </div>
+        <div class="screen">
+          <button class="go" type="button" data-start={first.id}><strong>Start</strong> <span>Downloads <span data-size>{`${first.megabytes} MB`}</span></span></button>
+          <p class="wait" aria-live="polite">Starting…</p>
+        </div>
+      </div>
+    </byo-live>) : (
+    <p class="none">They weren’t built into this copy of the website. <a href={to("/developers/native/")}>BYO Native</a> says how to run an app in a browser.</p>)}
+    <p class="small">Nothing leaves this page: there is no server behind it, and what you write is gone when you close it. A few things are missing in browsers, such as glass, 3D and themes.</p>
+    <p class="links"><a href={to("/developers/first-app/")}>Your first app</a><a href={to("/protocol/")}>The protocol</a><a href={to("/native/")}>BYO Native</a></p>
+  </section>
+</Base>
+<script>import "../scripts/live";</script>
+<style>
+  .start { padding-block: clamp(44px, 6vw, 88px); display: grid; gap: 22px; }
+  byo-live { display: grid; gap: 14px; margin-top: 18px; }
+  .apps, .samples { display: flex; flex-wrap: wrap; gap: 4px; }
+  button { font: inherit; cursor: pointer; }
+  .apps button, .samples button { border: 0; background: none; padding: 7px 13px; border-radius: 8px; font-size: .94rem; font-weight: 500; color: var(--soft); }
+  .apps button:hover, .samples button:hover { color: var(--ink); background: var(--tint); }
+  .apps button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+  .desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-height: 560px; }
+  byo-live:not([data-shown="playground"]) .desk { grid-template-columns: 1fr; min-height: 680px; }
+  byo-live:not([data-shown="playground"]) .write { display: none; }
+  .write { display: flex; flex-direction: column; min-width: 0; border-inline-end: 1px solid var(--line); }
+  .samples { padding: 8px; border-bottom: 1px solid var(--line); } .samples button { font-size: .86rem; padding: 5px 10px; }
+  textarea { flex: 1; min-height: 300px; resize: none; border: 0; padding: 16px; background: none; color: var(--ink); font: .84rem/1.65 var(--mono); tab-size: 2; white-space: pre; overflow: auto; }
+  textarea:focus-visible { outline: 2px solid var(--pink); outline-offset: -2px; }
+  .error { padding: 0 16px; color: var(--link); font-size: .86rem; } .error:not(:empty) { padding-block: 10px; border-top: 1px solid var(--line); }
+  .event { padding: 10px 16px; border-top: 1px solid var(--line); font-size: .82rem; color: var(--soft); min-height: 42px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .screen { position: relative; background: var(--tint); display: grid; place-items: center; }
+  .screen :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .go { border: 0; border-radius: 10px; background: var(--ink); color: var(--page); padding: 14px 24px; display: grid; gap: 2px; justify-items: center; } .go > span { font-size: .8rem; opacity: .75; }
+  .wait { display: none; position: absolute; z-index: 2; inset: auto 0 24px; text-align: center; color: var(--soft); }
+  .loading .wait { display: block; } .screen:has(:global(iframe)) .go { display: none; }
+  .none { padding: 28px; border: 1px solid var(--line); border-radius: 14px; }
+  @media (max-width: 860px) { .desk { grid-template-columns: 1fr; } .write { border-inline-end: 0; border-bottom: 1px solid var(--line); } .screen { min-height: 460px; } }
+</style>

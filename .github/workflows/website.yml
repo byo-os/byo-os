@@ -66,4 +66,6 @@ jobs:
         if: always()
         with:
           name: website
-          path: website/dist
+          path: |
+            website/dist
+            website/live.png
