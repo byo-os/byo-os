@@ -110,6 +110,7 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y lld
       - run: cargo install cargo-wasix --locked && cargo wasix download-toolchain
       - run: npm ci --prefix platforms/web && npm run check --prefix platforms/web
       - run: cargo run -p byo-native -- build web $APP notes

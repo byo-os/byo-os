@@ -47,6 +47,13 @@ name = "Python"
 program = "python3"
 get = { apt = "python3", dnf = "python3", pacman = "python", brew = "python" }
 
+# That Rust links programs for the computer itself with it, such as build scripts, but doesn’t bring it.
+[[requires]]
+name = "LLD"
+program = "ld.lld"
+on = "linux"
+get = { apt = "lld", dnf = "lld", pacman = "lld" }
+
 [[requires]]
 name = "Rust for WASIX"
 target = "wasm32-wasmer-wasi"

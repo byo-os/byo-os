@@ -199,7 +199,7 @@ dependencies = [
  "piper",
  "polling",
  "regex-automata",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "rustix-openpty",
  "signal-hook",
  "unicode-width",
@@ -589,7 +589,7 @@ dependencies = [
  "futures-lite",
  "parking",
  "polling",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "slab",
  "windows-sys 0.101.0",
 ]
@@ -2533,7 +2533,7 @@ dependencies = [
  "jiff",
  "libloading",
  "lzma-rust2",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "ruzstd",
  "sevenz-rust2",
  "tar",
@@ -2576,7 +2576,7 @@ dependencies = [
  "byo-peers",
  "getrandom 0.4.1",
  "jiff",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -2948,7 +2948,7 @@ dependencies = [
  "iroh",
  "iroh-mdns-address-lookup",
  "libc",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "rustls",
  "serde",
  "serde_json",
@@ -3048,7 +3048,7 @@ dependencies = [
  "byo-kit",
  "futures-util",
  "roxmltree",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "tokio",
  "tracing",
@@ -3128,7 +3128,7 @@ dependencies = [
  "byo",
  "byo-kit",
  "jiff",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "tracing",
  "tracing-subscriber",
 ]
@@ -3146,7 +3146,7 @@ dependencies = [
  "getrandom 0.4.1",
  "jiff",
  "quick-xml 0.38.4",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "toml 0.8.23",
@@ -3306,7 +3306,7 @@ dependencies = [
  "notify",
  "qrcode",
  "resvg",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde_json",
  "spellbook",
  "toml 0.8.23",
@@ -3629,7 +3629,7 @@ dependencies = [
  "hmac 0.12.1",
  "jiff",
  "quick-xml 0.37.5",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "salsa20",
  "sha1 0.10.7",
  "sha2 0.10.9",
@@ -3768,7 +3768,7 @@ dependencies = [
  "byo",
  "byo-kit",
  "byo-peers",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "tracing",
@@ -3813,7 +3813,7 @@ dependencies = [
  "byo-peers",
  "byo-remote-frames",
  "byo-remote-helper",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "shlex",
  "toml 0.8.23",
@@ -3947,7 +3947,7 @@ dependencies = [
  "memchr",
  "quick-xml 0.38.4",
  "rusqlite",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "tokio",
@@ -4079,7 +4079,7 @@ dependencies = [
  "byo-peers",
  "futures-util",
  "getrandom 0.4.1",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde",
  "serde_json",
  "tokio",
@@ -4096,7 +4096,7 @@ dependencies = [
  "byo",
  "byo-kit",
  "byo-pointers",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "serde_json",
  "tracing",
  "tracing-subscriber",
@@ -4136,7 +4136,7 @@ dependencies = [
  "getrandom 0.4.1",
  "rcgen",
  "ring",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "rustls",
  "serde",
  "serde_json",
@@ -4165,7 +4165,7 @@ dependencies = [
  "byo",
  "byo-kit",
  "jiff",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "tracing",
  "tracing-subscriber",
 ]
@@ -4363,7 +4363,7 @@ checksum = "43b32313e937c8721c9d17ee9bf60699a6402b4b7c2cb6ac1bee0ffcaa4b4e5e"
 dependencies = [
  "bitflags 2.13.2",
  "polling",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "tracing",
 ]
 
@@ -4391,7 +4391,7 @@ dependencies = [
  "io-lifetimes 3.0.2",
  "ipnet",
  "maybe-owned",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "rustix-linux-procfs",
  "windows-sys 0.61.2",
  "winx",
@@ -4406,7 +4406,7 @@ dependencies = [
  "cap-primitives",
  "io-extras",
  "io-lifetimes 3.0.2",
- "rustix 1.1.3",
+ "rustix 1.1.7",
 ]
 
 [[package]]
@@ -5278,7 +5278,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "51a91c9b32ac4e8105dec255e849e0d66e27d7c34d184364fb93e469db08f690"
 dependencies = [
  "drm-sys",
- "rustix 1.1.3",
+ "rustix 1.1.7",
 ]
 
 [[package]]
@@ -5704,7 +5704,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
 dependencies = [
  "io-lifetimes 2.0.4",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "windows-sys 0.101.0",
 ]
 
@@ -5942,7 +5942,7 @@ version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8"
 dependencies = [
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "windows-link 0.2.1",
 ]
 
@@ -7736,9 +7736,9 @@ checksum = "cd945864f07fe9f5371a27ad7b52a172b4b499999f1d97574c9fa68373937e12"
 
 [[package]]
 name = "linux-raw-sys"
-version = "0.11.0"
+version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df1d3c3b53da64cf5760482273a98e575c651a67eec7f77df96b5b642de8f039"
+checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "litemap"
@@ -9368,7 +9368,7 @@ dependencies = [
  "concurrent-queue",
  "hermit-abi",
  "pin-project-lite",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "windows-sys 0.61.2",
 ]
 
@@ -10061,15 +10061,15 @@ dependencies = [
 
 [[package]]
 name = "rustix"
-version = "1.1.3"
+version = "1.1.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "146c9e247ccc180c1f61615433868c99f3de3ae256a30a43b49f67c2d9171f34"
+checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
 dependencies = [
  "bitflags 2.13.2",
  "errno",
  "libc",
- "linux-raw-sys 0.11.0",
- "windows-sys 0.61.2",
+ "linux-raw-sys 0.12.1",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -10079,7 +10079,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2fc84bf7e9aa16c4f2c758f27412dc9841341e16aa682d9c7ac308fe3ee12056"
 dependencies = [
  "once_cell",
- "rustix 1.1.3",
+ "rustix 1.1.7",
 ]
 
 [[package]]
@@ -10090,7 +10090,7 @@ checksum = "1de16c7c59892b870a6336f185dc10943517f1327447096bbb7bb32cd85e2393"
 dependencies = [
  "errno",
  "libc",
- "rustix 1.1.3",
+ "rustix 1.1.7",
 ]
 
 [[package]]
@@ -10668,7 +10668,7 @@ dependencies = [
  "libc",
  "profiling",
  "rand 0.9.5",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "scopeguard",
  "sha2 0.10.9",
  "smallvec",
@@ -11072,7 +11072,7 @@ dependencies = [
  "fastrand",
  "getrandom 0.4.1",
  "once_cell",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "windows-sys 0.61.2",
 ]
 
@@ -12041,7 +12041,7 @@ checksum = "fee64194ccd96bf648f42a65a7e589547096dfa702f7cadef84347b66ad164f9"
 dependencies = [
  "cc",
  "downcast-rs 1.2.1",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "scoped-tls",
  "smallvec",
  "wayland-sys",
@@ -12054,7 +12054,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8e6faa537fbb6c186cb9f1d41f2f811a4120d1b57ec61f50da451a0c5122bec"
 dependencies = [
  "bitflags 2.13.2",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "wayland-backend",
  "wayland-scanner",
 ]
@@ -12076,7 +12076,7 @@ version = "0.31.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5864c4b5b6064b06b1e8b74ead4a98a6c45a285fe7a0e784d24735f011fdb078"
 dependencies = [
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "wayland-client",
  "xcursor",
 ]
@@ -12154,7 +12154,7 @@ checksum = "9297ab90f8d1f597711d36455c5b1b2290eca59b8134485e377a296b80b118c9"
 dependencies = [
  "bitflags 2.13.2",
  "downcast-rs 1.2.1",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "wayland-backend",
  "wayland-scanner",
 ]
@@ -13007,7 +13007,7 @@ dependencies = [
  "libc",
  "log",
  "os_pipe",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "thiserror 2.0.27",
  "tree_magic_mini",
  "wayland-backend",
@@ -13093,7 +13093,7 @@ dependencies = [
  "libc",
  "libloading",
  "once_cell",
- "rustix 1.1.3",
+ "rustix 1.1.7",
  "x11rb-protocol",
 ]
 
