@@ -258,7 +258,9 @@ impl Keys {
     fn label(&self, act: Act) -> String {
         match act {
             Act::Type(' ') => self.layouts[self.layout].name.to_owned(),
-            Act::Type(c) if self.is_large => layouts::label(self.layouts[self.layout].with_shift(c)),
+            Act::Type(c) if self.is_large => {
+                layouts::label(self.layouts[self.layout].with_shift(c))
+            }
             Act::Type(c) | Act::Instead(c) => layouts::label(c),
             Act::Shift => "⇧".to_owned(),
             Act::Backspace => "⌫".to_owned(),

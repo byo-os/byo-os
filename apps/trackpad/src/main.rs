@@ -10,16 +10,15 @@ use std::time::{Duration, Instant};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::gestures::{Do, Gestures, Phase};
 use byo_kit::keys::KeyStyle;
 use byo_kit::motion::Point;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
-use byo_kit::gestures::{Do, Gestures, Phase};
 use byo_kit::scrolls::Scroll;
 use byo_kit::{device, menus};
-
 
 use keys::{Mods, Said};
 
