@@ -171,6 +171,9 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 }
 
 fn welcome(app: &App, page: &mut Page) {
+    if let Some(base) = live::system_base() {
+        page.text("base", &base, "text-sm text-fg-muted w-full");
+    }
     look::hints(page);
     form::card("language-card", "", page, |page| {
         let note = "How dates and numbers are written, and the language of apps that support it";

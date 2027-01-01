@@ -77,7 +77,7 @@ downloaded in Settings > Components. The names and the logo are also from `brand
 
 Everything that has a name is in [`brand.conf`](brand.conf): the name, version, logo, color and where updates come from. `BYO_NAME="My OS" distro/build.sh` does the
 same for one build. The computers of Ubuntu keep `EFI/ubuntu` as the folder of their boot loader, as the one that is signed for Secure Boot only looks there, and
-`ID_LIKE` says what the system is based on, for scripts that ask.
+`ID_LIKE` says what the system is based on, for scripts that ask, and `BYO_BASE` for people: the installer shows “Version 0.1, based on Ubuntu 26.04 LTS”.
 
 `/etc/byo-os/system.d/*.toml` changes what runs, without a copy of `system.toml`, see [`system/boot`](../system/boot/README.md).
 

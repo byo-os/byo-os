@@ -19,6 +19,22 @@ pub fn system_name() -> &'static str {
     &NAME
 }
 
+/// Which version of it this is, and what it is based on, such as “Version 0.1, based on Ubuntu 26.04 LTS”. Nothing if it isn't
+/// based on anything else.
+pub fn system_base() -> Option<String> {
+    based_on(&about()?)
+}
+
+fn based_on(about: &str) -> Option<String> {
+    let base = value(about, "BYO_BASE")?;
+    Some(
+        match value(about, "BYO_VERSION").or_else(|| value(about, "VERSION")) {
+            Some(version) => format!("Version {version}, based on {base}"),
+            None => format!("Based on {base}"),
+        },
+    )
+}
+
 /// A picture of the logo of the whole system, if whoever made it has said which one that is
 pub fn system_logo() -> Option<PathBuf> {
     let name = value(&about()?, "LOGO")?;
@@ -58,5 +74,13 @@ mod tests {
         assert_eq!(value("NAME=Arch\n", "NAME").as_deref(), Some("Arch"));
         assert_eq!(value("NAME=\"\"\n", "NAME"), None);
         assert_eq!(value("", "NAME"), None);
+        let base = "VERSION=\"0.1\"\nBYO_BASE=\"Ubuntu 26.04 LTS\"\n";
+        let text = "Version 0.1, based on Ubuntu 26.04 LTS";
+        assert_eq!(based_on(base).as_deref(), Some(text));
+        assert_eq!(
+            based_on("BYO_BASE=Arch\n").as_deref(),
+            Some("Based on Arch")
+        );
+        assert_eq!(based_on(about), None);
     }
 }

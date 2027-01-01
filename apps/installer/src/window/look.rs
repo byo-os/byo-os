@@ -2,7 +2,7 @@
 
 use std::time::{Duration, Instant};
 
-use byo_kit::out::{Image, SharedOut, val};
+use byo_kit::out::{Image, Out, SharedOut, val};
 use byo_kit::page::{Page, Part, Parts, Sent};
 use byo_kit::{icons, live, wallpaper};
 
@@ -99,10 +99,36 @@ const FEATURES: [Feature; 7] = [
     },
 ];
 
+/// A picture for bright windows, and one for dark ones
+struct Backdrop {
+    images: [Image; 2],
+    size: (u32, u32),
+}
+
+impl Backdrop {
+    fn new(size: (u32, u32), out: &mut Out) -> Self {
+        let large = (size.0 * DENSITY, size.1 * DENSITY);
+        let images = [true, false].map(|is_light| out.upload(&wallpaper::own(large, is_light)));
+        Self { images, size }
+    }
+
+    /// Behind all else in a view that is `relative`. It keeps its shape where there is less space.
+    fn show(&self, id: &str, page: &mut Page) {
+        let (width, height) = self.size;
+        for (image, scheme) in self.images.iter().zip(["light", "dark"]) {
+            let other = if scheme == "light" { "dark" } else { "light" };
+            let class =
+                format!("absolute left-0 top-0 w-[{width}px] h-[{height}px] {other}:hidden");
+            let props = [val("class", class), image.prop("background-image")];
+            page.put("view", &format!("{id}-{scheme}"), &props);
+        }
+    }
+}
+
 /// The pictures, and what of this is shown
 pub struct Look {
-    side: Image,
-    stage: Image,
+    side: Backdrop,
+    stage: Backdrop,
     logo: Option<(Image, u32)>,
     steps: Parts,
     words: Sent,
@@ -114,15 +140,14 @@ pub struct Look {
 
 impl Look {
     pub fn new(out: &SharedOut) -> Self {
-        let own = |size: (u32, u32)| wallpaper::own((size.0 * DENSITY, size.1 * DENSITY), false);
         let file = live::system_logo().and_then(|path| std::fs::read(path).ok());
         let size = LOGO_WIDTH * DENSITY;
         let logo = file.and_then(|data| icons::decode(&data, size));
         let logo = logo.or_else(|| icons::decode(LOGO, size));
         let mut out = out.lock();
         Self {
-            side: out.upload(&own(SIDE)),
-            stage: out.upload(&own(STAGE)),
+            side: Backdrop::new(SIDE, &mut out),
+            stage: Backdrop::new(STAGE, &mut out),
             logo: logo.map(|p| (out.upload(&p), p.height * LOGO_WIDTH / p.width.max(1))),
             steps: Parts::default(),
             words: Sent::default(),
@@ -135,14 +160,12 @@ impl Look {
     /// The side, which isn't there if the window is narrow
     pub fn side(&self, page: &mut Page) {
         let class = format!(
-            "hidden @2xl:flex w-[{}px] h-full flex-none flex-col gap-8 px-5 pt-7 pb-6 bg-black overflow-clip rounded-bl-concentric",
+            "relative hidden @2xl:flex w-[{}px] h-full flex-none flex-col gap-8 px-5 pt-7 pb-6 bg-surface overflow-clip rounded-bl-concentric",
             SIDE.0
         );
-        let props = [
-            val("class", class),
-            self.side.dense_prop("background-image", DENSITY.into()),
-        ];
-        page.put_with("view", "side", &props, |page| {
+        let props = [val("class", class), val("clip-corners", "true")];
+        page.put_with("layer", "side", &props, |page| {
+            self.side.show("side-back", page);
             if let Some((logo, height)) = &self.logo {
                 let class = format!("flex-none w-[{LOGO_WIDTH}px] h-[{height}px] rounded-md");
                 let props = [
@@ -165,9 +188,9 @@ impl Look {
                 let class = "w-full flex-row items-center gap-3 py-1.5";
                 page.view(id, class, |page| {
                     let class = match (is_done, is_now) {
-                        (true, _) => "bg-white/25",
-                        (_, true) => "bg-white",
-                        _ => "border border-white/40",
+                        (true, _) => "bg-fg/25",
+                        (_, true) => "bg-fg",
+                        _ => "border border-fg/50",
                     };
                     let round = "w-6 h-6 flex-none rounded-full flex items-center justify-center";
                     page.view(
@@ -175,23 +198,19 @@ impl Look {
                         &format!("{round} {class}"),
                         |page| {
                             if is_done {
-                                // The picture is always dark, so this doesn't follow the symbols of the theme.
-                                let class = "text-sm font-bold text-white";
+                                // Symbols of some themes have colors, which are hard to see on this.
+                                let class = "text-sm font-bold text-fg";
                                 page.text(&format!("{id}-done"), "✓", class);
                                 return;
                             }
-                            let color = if is_now {
-                                "text-black"
-                            } else {
-                                "text-white/70"
-                            };
+                            let color = if is_now { "text-surface" } else { "text-fg" };
                             let class = format!("text-xs font-semibold tabular-nums {color}");
                             page.text(&format!("{id}-number"), &(i + 1).to_string(), &class);
                         },
                     );
                     let class = match is_now {
-                        true => "text-sm font-semibold text-white",
-                        false => "text-sm text-white/70",
+                        true => "text-sm font-semibold text-fg",
+                        false => "text-sm text-fg",
                     };
                     page.text(&format!("{id}-name"), name, &format!("{class} truncate"));
                 });
@@ -208,15 +227,12 @@ impl Look {
         page.view("about-system", class, |page| {
             let (width, height) = STAGE;
             let class = format!(
-                "relative w-full max-w-[{width}px] h-[{height}px] shrink min-h-[104px] flex-row items-center justify-center bg-black \
+                "relative w-full max-w-[{width}px] h-[{height}px] shrink min-h-[104px] flex-row items-center justify-center bg-surface \
                  rounded-xl overflow-clip"
             );
             let props = [val("class", class), val("clip-corners", "true")];
             page.put_with("layer", "stage", &props, |page| {
-                // It keeps its shape where there is less space.
-                let class = format!("absolute left-0 top-0 w-[{width}px] h-[{height}px]");
-                let props = [val("class", class), self.stage.prop("background-image")];
-                page.put("view", "stage-back", &props);
+                self.stage.show("stage-back", page);
                 page.view("stage-icons", "relative flex-row", |_| ());
             });
             page.view("words", "w-full flex-col items-center gap-2 min-h-[84px]", |page| {
