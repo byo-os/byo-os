@@ -1,8 +1,9 @@
-// Questions and dialogs for files, which are those of AppKit: sheets of the window that they are about, or windows of their own
+// Questions and dialogs for files, colors and fonts, which are those of AppKit: sheets of the window that they are about, or windows of
+// their own
 
 import AppKit
 
-/// Something of AppKit that waits for an answer. It closes by itself once there is one, and says so once.
+/// Something of AppKit that waits for an answer. It closes by itself once there is one, and says so once. Panels stay open instead.
 @MainActor protocol OpenDialog: AnyObject {
   /// What it is a sheet of
   var parent: NSWindow? { get }
@@ -63,12 +64,17 @@ import AppKit
       let typed: String? = (old as? AlertSheet)?.typed
       old?.close()
       let tell: DialogTeller = { [weak self] (node: NodeID, event: String, props: [[String]]) in
-        self?.shown[id] = nil
+        // Panels for colors and fonts stay open.
+        if event != "input" && event != "change" { self?.shown[id] = nil }
         self?.host?.session?.send(Input.widget(node, event, props))
       }
-      let new: OpenDialog =
-        state.kind == "files"
-        ? FilePanel(state, tell: tell) : AlertSheet(state, typed: typed, tell: tell)
+      let new: OpenDialog
+      switch state.kind {
+      case "files": new = FilePanel(state, tell: tell)
+      case "color": new = ColorPanel(state, tell: tell)
+      case "font": new = FontPanel(state, tell: tell)
+      default: new = AlertSheet(state, typed: typed, tell: tell)
+      }
       shown[id] = new
       new.open(over: host?.window(for: state))
     }

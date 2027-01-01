@@ -102,6 +102,10 @@ None of them has a loop of its own, so the engine goes on. They open in the next
   filters, there is a pop-up button for them. The ending is added to a name before AppKit asks whether to replace a file.
 - **Alerts on iOS** (`Phone/Dialogs.swift`) are a `UIAlertController`, one after the other, which `PhoneHost.arrange` has on top of all windows. It can't have a checkbox, so there is `no-check`. If a button is different, there is
   another alert instead.
+- **Colors and fonts on a Mac** (`Mac/Panels.swift`) are the `NSColorPanel` and the `NSFontPanel`, of which a program has one each. They stay open, and can't be sheets, so there is `no-modal`. A color is still on its way while
+  a button of the mouse is down, and AppKit says nothing once it is up, so we look when the run loop is out of the mode for that. The font panel only says what to do with the font that there was, and has hidden names for
+  those of the system, which are the one without a name and `monospace` here.
+- **Colors and fonts on iOS** (`Phone/Pickers.swift`) are a `UIColorPickerViewController` and a `UIFontPickerViewController`. The latter has neither styles nor sizes, so it is only for apps that want nothing but a family.
 
 The icon of an alert is that of the app on a Mac, as always there, and there is none on iOS.
 

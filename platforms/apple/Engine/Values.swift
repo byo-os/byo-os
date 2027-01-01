@@ -121,7 +121,7 @@ struct DialogState: Decodable, Equatable {
   let id: NodeID
   /// What it is about
   let window: NodeID?
-  /// `alert` or `files`
+  /// `alert`, `files`, `color` or `font`
   let kind: String
   let props: [String: String]
   /// The buttons of an alert

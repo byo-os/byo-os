@@ -77,6 +77,9 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
+          press() {
+            osascript -l JavaScript -e "ObjC.import('CoreGraphics'); for (const kind of [\$.kCGEventMouseMoved, \$.kCGEventLeftMouseDown, \$.kCGEventLeftMouseUp]) { \$.CGEventPost(\$.kCGHIDEventTap, \$.CGEventCreateMouseEvent(null, kind, {x: $1, y: $2}, 0)); delay(0.2) }" || true
+          }
           for shown in $SHOWN; do
             name=${shown/\//-} page=${shown#"${shown%%/*}"}
             app=$(find target/native/macos/${shown%%/*} -name '*.app' -maxdepth 1 | head -1)
@@ -95,6 +98,11 @@ jobs:
                 echo "The key hasn't arrived after $i times"
               done
               screencapture -x shots/$name-question.png || true
+            fi
+            # The panels of the system for colors and fonts. These are about where their wells are.
+            if [ "$name" = gallery-fields ]; then
+              press 871 581; sleep 4; screencapture -x shots/$name-color.png || true
+              press 861 630; sleep 6; screencapture -x shots/$name-font.png || true
             fi
             kill $pid || true; wait $pid || true
             # It can be very long, and what it says at the end is what it never stops with.
@@ -156,6 +164,19 @@ jobs:
           screen() {
             powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
           }
+          cat > press.ps1 <<'END'
+          param([int] $x, [int] $y)
+          Add-Type -Namespace Win -Name Api -MemberDefinition '
+            [DllImport("user32.dll")] public static extern IntPtr FindWindow(string a, string b);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, int[] sides);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(int flags, int x, int y, int data, IntPtr more);'
+          $sides = New-Object int[] 4
+          [Win.Api]::GetWindowRect([Win.Api]::FindWindow([NullString]::Value, "Control Gallery"), $sides)
+          [Win.Api]::SetCursorPos($sides[0] + $x, $sides[1] + $y)
+          foreach ($flag in 2, 4) { Start-Sleep -Milliseconds 200; [Win.Api]::mouse_event($flag, 0, 0, 0, [IntPtr]::Zero) }
+          END
+          press() { powershell -ExecutionPolicy Bypass -File press.ps1 $1 $2 || true; }
           for shown in $SHOWN; do
             name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
@@ -169,6 +190,12 @@ jobs:
             if [ "$page" = /dialogs ]; then
               powershell -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('^o')" || true
               sleep 3; screen $name-question
+            fi
+            # The dialogs of Windows for colors and fonts. These are about where their wells are in the window.
+            if [ "$name" = gallery-fields ]; then
+              press 764 548; sleep 4; screen $name-color
+              powershell -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('{ESC}')" || true
+              sleep 2; press 760 594; sleep 4; screen $name-font
             fi
             taskkill //F //IM byo-orchestrator.exe || true
             [ -s shots/$name.png ]

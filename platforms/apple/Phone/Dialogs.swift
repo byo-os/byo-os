@@ -1,10 +1,21 @@
-// Questions, as alerts of UIKit. One comes after the other, on top of all windows.
+// Questions, as alerts of UIKit, and its pickers for colors and fonts. One comes after the other, on top of all windows.
 
 import UIKit
 
+/// Something that is on top of all windows until someone has answered
+@MainActor protocol OpenDialog: AnyObject {
+  var state: DialogState { get }
+  var controller: UIViewController { get }
+  /// What is in its field
+  var typed: String? { get }
+  /// Show this instead, if that is possible while it is open.
+  func change(to new: DialogState) -> Bool
+}
+
 /// An alert, and what it is about. What UIKit can't change in one needs another one.
-@MainActor private final class OpenAlert {
+@MainActor private final class OpenAlert: OpenDialog {
   private(set) var state: DialogState
+  var controller: UIViewController { alert }
   let alert = UIAlertController(title: nil, message: nil, preferredStyle: .alert)
   private let tell: DialogTeller
   private var main: UIAlertAction?
@@ -97,27 +108,27 @@ import UIKit
 @MainActor final class Dialogs {
   private weak var host: PhoneHost?
   /// In the order in which they have come
-  private var waiting: [OpenAlert] = []
+  private var waiting: [OpenDialog] = []
   /// Their windows have closed, so they are over, even if the engine still has them.
   private var left: Set<NodeID> = []
 
   init(host: PhoneHost) { self.host = host }
 
   /// The one that people see
-  var front: UIViewController? { waiting.first?.alert }
+  var front: UIViewController? { waiting.first?.controller }
 
   func take(_ new: [DialogState], gone: [NodeID]) {
     waiting.removeAll { gone.contains($0.state.id) }
     left.subtract(gone)
-    for state in new where state.kind == "alert" {
+    for state in new {
       if left.contains(state.id) && state.window == nil { continue }
       left.remove(state.id)
       let index: Int? = waiting.firstIndex { $0.state.id == state.id }
       if let index = index {
-        let old: OpenAlert = waiting[index]
-        if !old.change(to: state) { waiting[index] = question(state, typed: old.typed) }
+        let old: OpenDialog = waiting[index]
+        if !old.change(to: state) { waiting[index] = dialog(state, typed: old.typed) }
       } else {
-        waiting.append(question(state, typed: nil))
+        waiting.append(dialog(state, typed: nil))
       }
     }
   }
@@ -127,14 +138,19 @@ import UIKit
     waiting.removeAll { $0.state.window == id }
   }
 
-  private func question(_ state: DialogState, typed: String?) -> OpenAlert {
+  private func dialog(_ state: DialogState, typed: String?) -> OpenDialog {
     let id: NodeID = state.id
-    return OpenAlert(state, typed: typed) {
-      [weak self] (node: NodeID, event: String, props: [[String]]) in
-      // UIKit has closed it already.
-      self?.waiting.removeAll { $0.state.id == id }
+    let tell: DialogTeller = { [weak self] (node: NodeID, event: String, props: [[String]]) in
+      let isOver: Bool = event != "input" && event != "change"
+      // UIKit closes it itself then.
+      if isOver { self?.waiting.removeAll { $0.state.id == id } }
       self?.host?.session?.send(Input.widget(node, event, props))
-      self?.host?.arrange()
+      if isOver { self?.host?.arrange() }
+    }
+    switch state.kind {
+    case "color": return ColorSheet(state, tell: tell)
+    case "font": return FontSheet(state, tell: tell)
+    default: return OpenAlert(state, typed: typed, tell: tell)
     }
   }
 }
