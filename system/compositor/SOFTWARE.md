@@ -67,7 +67,9 @@ without any, and what is different from what it is on stays so. With four grays 
 - Letters are made for whole pixels, like those of old systems. They are hinted, automatically if the font has no hints, as is the case for
   most of ours. Each stroke has as many pixels as it is wide, wherever it is, so none is lost or twice as wide as the others, also
   if it is slanted. Where strokes meet, there are neither holes nor lumps. Letters are a whole number of pixels wide, so that the space between
-  them is even. See `third_party/bevy_text/src/hard.rs`. Text can be a bit wider or
+  them is even. Letters whose halves are alike, such as A and T, stay so,
+  if need be with a pixel less. Those that still aren't good can be drawn by hand, see [`TUNED.md`](../../assets/fonts/tuned/TUNED.md). All else is
+  in `third_party/bevy_text/src/hard.rs`. Text can be a bit wider or
   narrower than on other screens because of that.
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
 

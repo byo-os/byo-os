@@ -1,6 +1,8 @@
 //! BYO/OS: letters for screens that only have a few colors, such as e-ink in black and white. Each pixel is part of a letter
 //! or not, so strokes have to be right at pixels, and can't be lost or twice as wide because of where they happen to be.
 
+use std::sync::Arc;
+
 use skrifa::instance::{LocationRef, NormalizedCoord, Size};
 use skrifa::outline::{
     DrawSettings, Engine, GlyphStyles, HintingInstance, HintingOptions, OutlinePen, Target,
@@ -9,14 +11,30 @@ use skrifa::raw::TableProvider;
 use skrifa::{FontRef, GlyphId, MetadataProvider, Tag};
 use swash::zeno::{Command, Mask, PathBuilder, Vector};
 
+use crate::tuned::{Letters, Tuned};
+
 /// How many sizes of fonts are kept
 const KEPT: usize = 16;
 
 /// What was found out about fonts
 #[derive(Default)]
 pub struct HardCx {
+    /// What was drawn by hand
+    pub tuned: Arc<Tuned>,
+    hinters: Hinters,
+}
+
+/// The hints for fonts in some sizes
+#[derive(Default)]
+pub(crate) struct Hinters {
     styles: Vec<((u64, u32), GlyphStyles)>,
     sizes: Vec<(Key, Hinter)>,
+}
+
+impl std::fmt::Debug for Hinters {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(f, "Hinters({})", self.sizes.len())
+    }
 }
 
 #[derive(PartialEq)]
@@ -30,9 +48,13 @@ struct Hinter {
     instance: Option<HintingInstance>,
     /// How wide an upright stroke usually is, in pixels
     stem: f32,
+    /// How wide upright and flat ones should be
+    stems: (f32, f32),
+    letters: Arc<Letters>,
 }
 
 /// A letter whose pixels are all or nothing
+#[derive(Clone, Debug)]
 pub struct HardGlyph {
     /// From where the letter begins
     pub left: i32,
@@ -44,6 +66,123 @@ pub struct HardGlyph {
     pub height: u32,
     /// Row by row
     pub pixels: Vec<bool>,
+}
+
+impl HardGlyph {
+    /// How many pixels are free between this letter and another one that begins `advance` pixels later, where they are closest. 0 is if
+    /// they touch, also at corners. There is none if they are at different heights.
+    pub(crate) fn space_to(&self, other: &HardGlyph, advance: i32) -> Option<i32> {
+        let row = |letter: &HardGlyph, y: i32| {
+            let row = usize::try_from(y - letter.top).ok()?;
+            let on = letter.pixels.chunks_exact(letter.width.max(1) as usize).nth(row)?;
+            let first = on.iter().position(|is_on| *is_on)? as i32;
+            let last = on.iter().rposition(|is_on| *is_on)? as i32;
+            Some((letter.left + first, letter.left + last))
+        };
+        let rows = self.top..self.top + self.height as i32;
+        let spaces = rows.filter_map(|y| {
+            let (_, last) = row(self, y)?;
+            let first = (y - 1..=y + 1).filter_map(|y| Some(row(other, y)?.0)).min()?;
+            Some(advance + first - last - 1)
+        });
+        spaces.min()
+    }
+
+    /// This letter, which is `base` with something above or below, if that is `tuned` instead, and has `mark` above it
+    fn with_base(
+        &self,
+        base: &HardGlyph,
+        tuned: &HardGlyph,
+        mark: Option<&HardGlyph>,
+    ) -> Option<HardGlyph> {
+        let pixels = |letter: &HardGlyph| -> Vec<(i32, i32)> {
+            let width = letter.width.max(1) as usize;
+            let on = letter.pixels.iter().enumerate().filter(|(_, is_on)| **is_on);
+            let at = |i: usize| (letter.left + (i % width) as i32, letter.top + (i / width) as i32);
+            on.map(|(i, _)| at(i)).collect()
+        };
+        let (base, tuned) = (pixels(base), pixels(tuned));
+        let rows = |all: &[(i32, i32)]| {
+            let rows = all.iter().map(|at| at.1);
+            Some((rows.clone().min()?, rows.max()?))
+        };
+        let ((top, bottom), (new_top, new_bottom)) = (rows(&base)?, rows(&tuned)?);
+        // Twice where the middle is
+        let middle = |all: &[(i32, i32)]| {
+            let columns = all.iter().map(|at| at.0);
+            Some(columns.clone().min()? + columns.max()?)
+        };
+        let by = (middle(&tuned)? - middle(&base)?).div_euclid(2);
+        let own = pixels(self);
+        let above: Vec<_> = own.iter().copied().filter(|at| at.1 < top).collect();
+        let marks = mark.filter(|_| !above.is_empty()).map(|mark| {
+            // It is in the middle of the letter, except for slanted ones and so on.
+            let (own, of_letter) = (middle(&above)? + 2 * by, middle(&tuned)?);
+            let middle = if (own - of_letter).abs() <= 3 { of_letter } else { own };
+            let left = (middle + 1 - mark.width as i32).div_euclid(2);
+            let all = pixels(mark).into_iter();
+            Some(all.map(move |(x, y)| (x - mark.left + left, y + new_top)).collect::<Vec<_>>())
+        });
+        let marks = marks.flatten();
+        let has_mark = marks.is_some();
+        let others = own.into_iter().filter_map(|(x, y)| match y {
+            y if y < top && has_mark => None,
+            y if y < top => Some((x + by, y + new_top - top)),
+            y if y > bottom => Some((x + by, y + new_bottom - bottom)),
+            _ => None,
+        });
+        let all: Vec<_> = others.chain(marks.into_iter().flatten()).chain(tuned.iter().copied()).collect();
+        let (left, right) = (all.iter().map(|at| at.0).min()?, all.iter().map(|at| at.0).max()?);
+        let (top, bottom) = rows(&all)?;
+        let (width, height) = (right - left + 1, bottom - top + 1);
+        let mut pixels = vec![false; (width * height) as usize];
+        for (x, y) in all {
+            pixels[((y - top) * width + x - left) as usize] = true;
+        }
+        Some(HardGlyph {
+            left,
+            top,
+            width: width as u32,
+            height: height as u32,
+            pixels,
+        })
+    }
+
+    /// How many parts of it, or of what is around and in it, don't touch each other. Parts of it also touch at corners.
+    pub fn parts(&self, is_ink: bool) -> usize {
+        self.areas(is_ink).len()
+    }
+
+    /// How many pixels each of these has
+    pub fn areas(&self, is_ink: bool) -> Vec<usize> {
+        // With a line around it
+        let (width, height) = (self.width as usize + 2, self.height as usize + 2);
+        let mut left = vec![!is_ink; width * height];
+        for (i, is_on) in self.pixels.iter().enumerate() {
+            let at = (i / (width - 2) + 1) * width + i % (width - 2) + 1;
+            left[at] = *is_on == is_ink;
+        }
+        let mut areas = Vec::new();
+        while let Some(first) = left.iter().position(|is_left| *is_left) {
+            let mut count = 0;
+            left[first] = false;
+            let mut next = vec![first];
+            while let Some(at) = next.pop() {
+                count += 1;
+                let (x, y) = (at % width, at / width);
+                for y_by in y.saturating_sub(1)..(y + 2).min(height) {
+                    for x_by in x.saturating_sub(1)..(x + 2).min(width) {
+                        let is_next = is_ink || x_by == x || y_by == y;
+                        if is_next && std::mem::take(&mut left[y_by * width + x_by]) {
+                            next.push(y_by * width + x_by);
+                        }
+                    }
+                }
+            }
+            areas.push(count);
+        }
+        areas
+    }
 }
 
 struct Path(Vec<Command>);
@@ -71,6 +210,19 @@ impl HardCx {
     /// `id` stands for the font, and has to be another one for each.
     pub fn glyph(
         &mut self,
+        font: (&[u8], u64, u32),
+        size: f32,
+        coords: &[i16],
+        glyph: u16,
+    ) -> Option<HardGlyph> {
+        self.hinters.glyph(&self.tuned, font, size, coords, glyph)
+    }
+}
+
+impl Hinters {
+    pub(crate) fn glyph(
+        &mut self,
+        tuned: &Tuned,
         (data, id, index): (&[u8], u64, u32),
         size: f32,
         coords: &[i16],
@@ -78,7 +230,6 @@ impl HardCx {
     ) -> Option<HardGlyph> {
         let font = FontRef::from_index(data, index).ok()?;
         let location: Vec<_> = coords.iter().map(|c| NormalizedCoord::from_bits(*c)).collect();
-        let plain = outline(&font, size, &location, None, glyph.into())?;
         let key = Key {
             font: (id, index),
             size: size.to_bits(),
@@ -90,20 +241,27 @@ impl HardCx {
                 if self.sizes.len() >= KEPT {
                     self.sizes.remove(0);
                 }
-                let hinter = self.hinter(&font, &key, size, &location);
+                let hinter = self.hinter(tuned, &font, &key, size, &location);
                 self.sizes.push((key, hinter));
                 self.sizes.len() - 1
             }
         };
         let hinter = &self.sizes[at].1;
-        // Fonts that are made of pixels are right already.
-        let instance = hinter.instance.as_ref().filter(|_| !is_of_pixels(&plain));
-        let hinted = instance.and_then(|i| outline(&font, size, &location, Some(i), glyph.into()));
-        Some(draw(&hinted.unwrap_or(plain), size, hinter.stem))
+        if let Some(letter) = hinter.letters.glyphs.get(&glyph) {
+            return Some(letter.clone());
+        }
+        let drawn = hinter.draw(&font, size, &location, glyph)?;
+        let base = hinter.letters.base(glyph);
+        let with_base = base.and_then(|(base, tuned, mark)| {
+            let base = hinter.draw(&font, size, &location, base)?;
+            drawn.with_base(&base, tuned.unwrap_or(&base), mark)
+        });
+        Some(with_base.unwrap_or(drawn))
     }
 
     fn hinter(
         &mut self,
+        tuned: &Tuned,
         font: &FontRef,
         key: &Key,
         size: f32,
@@ -134,18 +292,61 @@ impl HardCx {
         let options = HintingOptions { engine, target };
         let at = LocationRef::new(location);
         let instance = HintingInstance::new(&outlines, Size::new(size), at, options).ok();
-        let stem = ['l', 'I', 'H'].into_iter().find_map(|c| {
-            let glyph = font.charmap().map(c)?;
-            let path = outline(font, size, location, None, glyph)?;
-            let fine = Fine::new(&path, 16);
-            let middle = fine.top + fine.height / 2;
-            let (start, end) = (0..fine.width).find_map(|x| fine.run(fine.left + x, middle, false))?;
-            Some((end - start) as f32 / 16.0)
-        });
+        let stem = |hinting| stem(font, size, location, hinting);
+        let plain = stem(None).unwrap_or(size / 14.0);
+        let letters = tuned.letters(font, key.font, size, &key.coords);
+        let stems = letters.stems(plain);
+        // Hinting has made them wider or thinner already.
+        let hinted = instance.as_ref().filter(|_| stems != (plain, plain));
+        let stem = hinted.and_then(|i| stem(Some(i))).unwrap_or(plain);
         Hinter {
             instance,
-            stem: stem.unwrap_or(size / 14.0),
+            stem,
+            stems,
+            letters,
         }
+    }
+}
+
+/// How wide an upright stroke of this font is
+pub(crate) fn stem(
+    font: &FontRef,
+    size: f32,
+    location: &[NormalizedCoord],
+    hinting: Option<&HintingInstance>,
+) -> Option<f32> {
+    ['l', 'I', 'H'].into_iter().find_map(|c| {
+        let glyph = font.charmap().map(c)?;
+        let path = outline(font, size, location, hinting, glyph)?;
+        let fine = Fine::new(&path, 16);
+        let middle = fine.top + fine.height / 2;
+        let mut all = 0..fine.width;
+        let (start, end) = all.find_map(|x| fine.run(fine.left + x, middle, false))?;
+        Some((end - start) as f32 / 16.0)
+    })
+}
+
+impl Hinter {
+    /// As it is by itself
+    fn draw(
+        &self,
+        font: &FontRef,
+        size: f32,
+        location: &[NormalizedCoord],
+        glyph: u16,
+    ) -> Option<HardGlyph> {
+        let plain = outline(font, size, location, None, glyph.into())?;
+        // Fonts that are made of pixels are right already.
+        let instance = self.instance.as_ref().filter(|_| !is_of_pixels(&plain));
+        let hinted = instance.and_then(|i| outline(font, size, location, Some(i), glyph.into()));
+        let is_mirrored = Fine::new(&plain, 16).is_mirrored();
+        let glyph = draw(
+            &hinted.unwrap_or(plain),
+            size,
+            self.stem,
+            self.stems,
+        );
+        Some(if is_mirrored { mirror(glyph) } else { glyph })
     }
 }
 
@@ -228,6 +429,18 @@ impl Fine {
         Some((start, end))
     }
 
+    /// Whether the left half is like the right one, as in an A
+    fn is_mirrored(&self) -> bool {
+        let rows = self.mask.chunks_exact(self.width.max(1) as usize);
+        let (mut all, mut different) = (0, 0);
+        for row in rows {
+            let pairs = row.iter().zip(row.iter().rev());
+            all += row.iter().filter(|m| **m >= 128).count();
+            different += pairs.filter(|(a, b)| (**a >= 128) != (**b >= 128)).count();
+        }
+        different * 16 < all
+    }
+
     /// How far the edge of a stroke goes to the right for each row downwards. `x` is the last point that is still in it.
     fn slope(&self, x: i32, y: i32, is_left: bool) -> Option<f32> {
         const ROWS: i32 = 6;
@@ -250,7 +463,9 @@ impl Fine {
 
 /// Strokes have as many pixels as they are wide, wherever they are. If only the pixels whose middle is in the letter were part
 /// of it, a stroke of 1.3 pixels would be one or two, and one of 0.9 pixels could be lost.
-fn draw(path: &[Command], size: f32, stem: f32) -> HardGlyph {
+///
+/// An upright one is `real` pixels wide, but should be `upright`, and others `flat`.
+fn draw(path: &[Command], size: f32, real: f32, (upright, flat): (f32, f32)) -> HardGlyph {
     let scale = if size > 48.0 { 4 } else { 16 };
     let fine = Fine::new(path, scale);
     let (left, top) = (fine.left.div_euclid(scale) - 1, fine.top.div_euclid(scale) - 1);
@@ -264,32 +479,34 @@ fn draw(path: &[Command], size: f32, stem: f32) -> HardGlyph {
         height: height as u32,
         pixels: vec![false; (width * height) as usize],
     };
-    let usual = stem.round().max(1.0);
-    // How wide a stroke is that is this long in a row and a column. Straight across, slanted ones seem to be wider than they
-    // are, so thin ones would have two pixels next to strokes with one, such as in an N. In bold text, they need these.
-    let thickness = |length: i32, other: i32| {
-        let (length, other) = (length as f32 / scale as f32, other as f32 / scale as f32);
-        match usual < 2.0 && other > 0.0 {
-            true => length * other / length.hypot(other),
-            false => length,
-        }
-    };
-    let is_stroke = |length: i32, other: i32| thickness(length, other) < (usual + 0.9).max(stem + 0.8);
-    // From which pixel to which a stroke goes
-    let pixels = |start: i32, end: i32, other: i32| {
-        let length = thickness(end - start, other);
-        // Hinting can make slanted ones wider than upright ones, so if those have one pixel, all have.
-        let count = match usual < 2.0 || (length - stem).abs() < 0.35 {
-            true => usual,
-            false => length.round().max(1.0),
-        };
-        let first = ((start + end) as f32 / 2.0 / scale as f32 - count / 2.0 + 0.01).round() as i32;
-        first..first + count as i32
-    };
     let half = scale / 2;
     // Which pixels are of slanted strokes
     let mut slanted = vec![false; glyph.pixels.len()];
     for (is_column, is_rest) in [(false, false), (true, false), (false, true), (true, true)] {
+        let stem = if is_column { flat } else { upright };
+        let usual = stem.round().max(1.0);
+        // How wide a stroke is that is this long in a row and a column. Straight across, slanted ones seem to be wider than they
+        // are, so thin ones would have two pixels next to strokes with one, such as in an N. In bold text, they need these.
+        let thickness = |length: i32, other: i32| {
+            let (length, other) = (length as f32 / scale as f32, other as f32 / scale as f32);
+            match usual < 2.0 && other > 0.0 {
+                true => length * other / length.hypot(other),
+                false => length,
+            }
+        };
+        let is_stroke =
+            |length: i32, other: i32| thickness(length, other) < (real.round().max(1.0).max(usual) + 0.9).max(real + 0.8);
+        // From which pixel to which a stroke goes
+        let pixels = |start: i32, end: i32, other: i32| {
+            let length = thickness(end - start, other) + stem - real;
+            // Hinting can make slanted ones wider than upright ones, so if those have one pixel, all have.
+            let count = match usual < 2.0 || (length - stem).abs() < 0.35 {
+                true => usual,
+                false => length.round().max(1.0),
+            };
+            let first = ((start + end) as f32 / 2.0 / scale as f32 - count / 2.0 + 0.01).round() as i32;
+            first..first + count as i32
+        };
         let (lines, from, until) = match is_column {
             true => (left..right, fine.top, fine.top + fine.height),
             false => (top..bottom, fine.left, fine.left + fine.width),
@@ -344,7 +561,7 @@ fn draw(path: &[Command], size: f32, stem: f32) -> HardGlyph {
                         && a.abs().max(b.abs()) < 1.5
                         && (a - b).abs() > 0.15
                     {
-                        let [wide_a, wide_b] = [a, b].map(|slope| stem * slope.hypot(1.0) * scale as f32);
+                        let [wide_a, wide_b] = [a, b].map(|slope| real * slope.hypot(1.0) * scale as f32);
                         let (a_at, b_at) = (start as f32 + wide_a / 2.0, end as f32 - wide_b / 2.0);
                         let is_wider = length as f32 > wide_a.max(wide_b) + 0.1 * scale as f32;
                         if is_wider && length as f32 <= wide_a + wide_b + half as f32 {
@@ -365,8 +582,8 @@ fn draw(path: &[Command], size: f32, stem: f32) -> HardGlyph {
                 }
                 // Where another stroke joins an upright or flat one, both seem to be one that is wider. But that one still has its
                 // straight edge.
-                let width = (stem * scale as f32).round() as i32;
-                if usual < 2.0 && length as f32 > (stem + 0.35) * scale as f32 {
+                let width = (real * scale as f32).round() as i32;
+                if usual < 2.0 && length as f32 > (real + 0.35) * scale as f32 {
                     let edges = [-scale, scale].map(|by| {
                         let inside = [start + half, end - half].map(|at| {
                             let (x, y) = point(at);
@@ -407,7 +624,7 @@ fn draw(path: &[Command], size: f32, stem: f32) -> HardGlyph {
         }
     }
     connect(&mut glyph, |x, y| fine.has(x * scale + half, y * scale + half));
-    if usual < 2.0 {
+    if upright.round() < 2.0 {
         let covered = |x: i32, y: i32| {
             let rows = (0..scale).map(|row| {
                 let all = (0..scale).filter(|at| fine.has(x * scale + at, y * scale + row));
@@ -447,6 +664,63 @@ fn thin(glyph: &mut HardGlyph, slanted: &[bool], covered: impl Fn(i32, i32) -> u
         };
         glyph.pixels[index(at)] = false;
     }
+}
+
+/// Hinting and rounding can make a V or an O different on both sides. This gives both the same half, if the letter is as good
+/// with that. It can also be a pixel less wide, so that there is one in the middle, such as for the stem of a T.
+fn mirror(glyph: HardGlyph) -> HardGlyph {
+    let (width, height) = (glyph.width as usize, glyph.height as usize);
+    let columns = (0..width).filter(|x| (0..height).any(|y| glyph.pixels[y * width + x]));
+    let (Some(first), Some(last)) = (columns.clone().min(), columns.max()) else {
+        return glyph;
+    };
+    let is_same = |x: usize| {
+        (0..height).all(|y| glyph.pixels[y * width + x] == glyph.pixels[y * width + first + last - x])
+    };
+    if (first..=last).all(is_same) {
+        return glyph;
+    }
+    let with = |(first, last): (usize, usize), is_left: bool| {
+        let mut new = glyph.clone();
+        new.pixels.fill(false);
+        for (y, x) in (0..height).flat_map(|y| (first..=last).map(move |x| (y, x))) {
+            let other = first + last - x;
+            let from = if is_left { x.min(other) } else { x.max(other) };
+            new.pixels[y * width + x] = glyph.pixels[y * width + from];
+        }
+        new
+    };
+    // How many pixels are in squares of four
+    let lumps = |glyph: &HardGlyph| {
+        let has = |i: usize| glyph.pixels.get(i).is_some_and(|is_on| *is_on);
+        let squares = (0..glyph.pixels.len())
+            .filter(|i| i % width + 1 < width)
+            .filter(|i| [*i, i + 1, i + width, i + width + 1].into_iter().all(has));
+        squares.count()
+    };
+    let (parts, lumpy) = ([true, false].map(|is_ink| glyph.parts(is_ink)), lumps(&glyph));
+    let ink = glyph.pixels.iter().filter(|is_on| **is_on).count();
+    let different = |new: &HardGlyph| {
+        let pairs = new.pixels.iter().zip(&glyph.pixels);
+        pairs.filter(|(a, b)| a != b).count()
+    };
+    // A half without the stroke in the middle must not become both.
+    let rows = |glyph: &HardGlyph| -> Vec<bool> {
+        let rows = glyph.pixels.chunks_exact(width);
+        rows.map(|row| row.contains(&true)).collect()
+    };
+    let has_rows = rows(&glyph);
+    let best = [(first, last), (first, last.saturating_sub(1)), (first + 1, last)]
+        .into_iter()
+        .filter(|(first, last)| first <= last)
+        .flat_map(|all| [with(all, true), with(all, false)])
+        .filter(|new| rows(new) == has_rows)
+        .filter(|new| [true, false].map(|is_ink| new.parts(is_ink)) == parts)
+        .filter(|new| lumps(new) <= lumpy)
+        // Small signs such as * would be others with that.
+        .filter(|new| different(new) * 5 < 2 * ink)
+        .min_by_key(different);
+    best.unwrap_or(glyph)
 }
 
 /// Which of the pixels around this one are set, against the clock from the one on the right

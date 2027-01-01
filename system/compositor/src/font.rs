@@ -718,12 +718,22 @@ pub fn system_fonts() -> FontCx {
 /// "BYO Symbols", see `make.py` next to it
 const SYMBOLS: &[u8] = include_bytes!("../../../assets/fonts/symbols/ByoSymbols.ttf");
 
-/// Where fonts are that people have installed for something of ours, such as a theme. See `services/COMPONENTS.md`.
-fn folder_of_components() -> Option<PathBuf> {
+/// Where letters drawn by hand are, for screens with few colors: ours, and then those of people. See `TUNED.md` there.
+pub fn folders_of_tuned() -> Vec<PathBuf> {
+    let own = folder_of_data().map(|d| d.join("byo/tuned"));
+    let ours = assets_dir().join("fonts/tuned");
+    std::iter::once(ours).chain(own).collect()
+}
+
+fn folder_of_data() -> Option<PathBuf> {
     let of = |name| std::env::var_os(name).map(PathBuf::from);
     let data = of("XDG_DATA_HOME").filter(|d| d.is_absolute());
-    let data = data.or_else(|| Some(of("HOME")?.join(".local/share")));
-    data.map(|d| d.join("byo/fonts"))
+    data.or_else(|| Some(of("HOME")?.join(".local/share")))
+}
+
+/// Where fonts are that people have installed for something of ours, such as a theme. See `services/COMPONENTS.md`.
+fn folder_of_components() -> Option<PathBuf> {
+    folder_of_data().map(|d| d.join("byo/fonts"))
 }
 
 /// The fonts to fall back to. Those of the registry are assets instead.

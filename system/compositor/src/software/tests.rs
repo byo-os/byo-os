@@ -265,6 +265,148 @@ fn letters_of_whole_pixels_have_no_holes() {
     }
 }
 
+/// A font of ours
+fn font(name: &str) -> Vec<u8> {
+    let path = format!(
+        "{}/../../assets/fonts/{name}.ttf",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    std::fs::read(path).unwrap()
+}
+
+#[test]
+fn letters_with_equal_halves_lose_nothing() {
+    for name in ["Inter", "SourceSerif4", "LiberationMono-Regular"] {
+        let data = font(name);
+        let face = ttf_parser::Face::parse(&data, 0).unwrap();
+        let mut hard = bevy::text::hard::HardCx::default();
+        for (size, c) in (11..=24).flat_map(|size| "T+AVIo".chars().map(move |c| (size, c))) {
+            let id = face.glyph_index(c).unwrap().0;
+            let glyph = hard.glyph((&data, 1, 0), size as f32, &[], id).unwrap();
+            let rows = glyph.pixels.chunks_exact(glyph.width as usize);
+            let rows: Vec<_> = rows.map(|row| row.contains(&true)).collect();
+            let inner = rows.iter().skip_while(|is_on| !**is_on);
+            let count = inner.take_while(|is_on| **is_on).count();
+            let all = rows.iter().filter(|is_on| **is_on).count();
+            assert!(count == all && count > 3, "{name} {size} {c}");
+        }
+    }
+}
+
+#[test]
+fn letters_of_whole_pixels_do_not_touch() {
+    use bevy::text::tuned::Tuned;
+    use parley::WholeAdvances;
+    let ours = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/tuned");
+    let tuned = std::sync::Arc::new(Tuned::new(vec![ours.into()]));
+    let mut hard = bevy::text::hard::HardCx::default();
+    hard.tuned = tuned.clone();
+    let text: Vec<char> = "mnrnlmillwvWMAVxsxyoTtfi".chars().collect();
+    for name in ["LiberationSans-Bold", "SourceSerif4", "LiberationMono-Bold"] {
+        let data = font(name);
+        let face = ttf_parser::Face::parse(&data, 0).unwrap();
+        let font = parley::FontData::new(data.clone().into(), 0);
+        let glyphs: Vec<u16> = text
+            .iter()
+            .map(|c| face.glyph_index(*c).unwrap().0)
+            .collect();
+        let ids: Vec<u32> = glyphs.iter().map(|id| u32::from(*id)).collect();
+        for size in 11..=16 {
+            let usual = |id: &u16| {
+                let wide = face.glyph_hor_advance(ttf_parser::GlyphId(*id)).unwrap();
+                (f32::from(wide) * size as f32 / f32::from(face.units_per_em())).round()
+            };
+            let before: Vec<f32> = glyphs.iter().map(usual).collect();
+            let mut advances = before.clone();
+            tuned.change(&font, size as f32, &[], &ids, &mut advances);
+            if name.contains("Mono") {
+                assert_eq!(advances, before);
+                continue;
+            }
+            // All in one picture have as many parts as by themselves.
+            let (mut x, mut parts) = (0, 0);
+            let (wide, high) = (600, 40);
+            let mut all = vec![false; wide * high];
+            for (id, advance) in glyphs.iter().zip(&advances) {
+                let glyph = hard
+                    .glyph((&data, font.data.id(), 0), size as f32, &[], *id)
+                    .unwrap();
+                parts += glyph.parts(true);
+                let on = glyph.pixels.iter().enumerate().filter(|(_, is_on)| **is_on);
+                for (i, _) in on {
+                    let at = (i % glyph.width as usize, i / glyph.width as usize);
+                    let column = (x + 5 + glyph.left) as usize + at.0;
+                    all[(glyph.top + 25) as usize * wide + at.1 * wide + column] = true;
+                }
+                x += *advance as i32;
+            }
+            let mut picture = hard
+                .glyph((&data, font.data.id(), 0), 11.0, &[], glyphs[0])
+                .unwrap();
+            (picture.width, picture.height, picture.pixels) = (wide as u32, high as u32, all);
+            assert_eq!(picture.parts(true), parts, "{name} {size}");
+        }
+    }
+}
+
+#[test]
+fn letters_drawn_by_hand_are_right() {
+    let ours = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/tuned");
+    assert_eq!(bevy::text::tuned::mistakes(ours.as_ref()), [""; 0]);
+}
+
+#[test]
+fn letters_can_be_drawn_by_hand() {
+    use bevy::text::{hard::HardCx, tuned::Tuned};
+    use parley::WholeAdvances;
+    let folder = std::env::temp_dir().join(format!("byo-tuned-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let file = "u+0065:\n    @@@@\n    @@@@\n\n    left-bearing: 1\n    right-bearing: 9\n\
+        \n'T':\n    @@@\n    .@.\n\n    left-bearing: 0\n    right-kerning:\n        'o' -3\n\
+        \nu+0301:\n    @\n    @\n\n    shift-up: 1\n";
+    std::fs::write(folder.join("Inter-400-13.yaff"), file).unwrap();
+    std::fs::write(folder.join("Inter.strokes"), "Inter 400 20 =4 # thick\n").unwrap();
+    assert_eq!(bevy::text::tuned::mistakes(&folder), [""; 0]);
+    let tuned = std::sync::Arc::new(Tuned::new(vec![folder.clone()]));
+    let mut hard = HardCx::default();
+    hard.tuned = tuned.clone();
+    let data = font("Inter");
+    let face = ttf_parser::Face::parse(&data, 0).unwrap();
+    let id = |c| face.glyph_index(c).unwrap().0;
+    let font = parley::FontData::new(data.clone().into(), 0);
+    let mut glyph = |c, size| {
+        let key = (&data[..], font.data.id(), 0);
+        hard.glyph(key, size, &[], id(c)).unwrap()
+    };
+    assert_eq!(glyph('e', 13.0).pixels, [true; 8]);
+    // The accent is above the new letter, with a row between them.
+    let accented = glyph('é', 13.0);
+    assert_eq!((accented.left, accented.top, accented.height), (1, -5, 5));
+    let first: Vec<_> = accented
+        .pixels
+        .chunks(4)
+        .map(|row| row.iter().filter(|p| **p).count())
+        .collect();
+    assert_eq!(first, [1, 1, 0, 4, 4]);
+    // Another size stays as it is, and strokes follow the rule.
+    assert_ne!(glyph('e', 14.0).pixels.len(), 8);
+    let thick = glyph('I', 20.0);
+    let row = thick.pixels.chunks(thick.width as usize).nth(6).unwrap();
+    assert_eq!(row.iter().filter(|is_on| **is_on).count(), 4);
+    let glyphs = ['e', 'é', 'T', 'ó', 'x'].map(|c| u32::from(id(c)));
+    let usual = |c| {
+        let wide = f32::from(face.glyph_hor_advance(ttf_parser::GlyphId(id(c))).unwrap());
+        (wide * 13.0 / f32::from(face.units_per_em())).round()
+    };
+    let mut advances = ['e', 'é', 'T', 'ó', 'x'].map(usual);
+    tuned.change(&font, 13.0, &[], &glyphs, &mut advances);
+    assert_eq!(
+        advances,
+        [14.0, 14.0, usual('T') - 3.0, usual('ó'), usual('x')]
+    );
+    std::fs::remove_dir_all(&folder).unwrap();
+}
+
 /// How many parts of a letter don't touch each other, not even at a corner
 fn parts(glyph: &bevy::text::hard::HardGlyph) -> usize {
     let (width, height) = (glyph.width as i32, glyph.height as i32);

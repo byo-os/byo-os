@@ -1,0 +1,76 @@
+# Accents of all fonts whose upright strokes have 2 pixels, up to a size of 17. See TUNED.md.
+
+# grave
+u+0300:
+    @@.
+    .@@
+
+    shift-up: 1
+
+# acute
+u+0301:
+    .@@
+    @@.
+
+    shift-up: 1
+
+# circumflex
+u+0302:
+    .@@.
+    @..@
+
+    shift-up: 1
+
+# tilde
+u+0303:
+    .@@.@
+    @.@@.
+
+    shift-up: 1
+
+# macron
+u+0304:
+    @@@@
+
+    shift-up: 1
+
+# breve
+u+0306:
+    @...@
+    .@@@.
+
+    shift-up: 1
+
+# dot
+u+0307:
+    @@
+
+    shift-up: 1
+
+# diaeresis
+u+0308:
+    @@.@@
+
+    shift-up: 1
+
+# ring
+u+030a:
+    .@@.
+    @..@
+    .@@.
+
+    shift-up: 1
+
+# double acute
+u+030b:
+    .@@.@@
+    @@.@@.
+
+    shift-up: 1
+
+# caron
+u+030c:
+    @..@
+    .@@.
+
+    shift-up: 1

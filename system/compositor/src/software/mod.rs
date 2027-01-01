@@ -10,9 +10,13 @@ mod present;
 #[cfg(test)]
 mod tests;
 
+use std::sync::Arc;
+
 use bevy::prelude::*;
 use bevy::render::RenderPlugin;
 use bevy::render::settings::{RenderCreation, WgpuSettings};
+use bevy::text::tuned::Tuned;
+use bevy::text::{LayoutCx, ScaleCx};
 use byo_raster::Screen;
 
 use crate::render::cover::Cover;
@@ -98,6 +102,10 @@ impl Software {
         let painter = painter::Painter::new(&self);
         // Nobody would draw the picture that hides a change of the theme.
         app.world_mut().get_resource_or_init::<Cover>().is_off = true;
+        let tuned = Arc::new(Tuned::new(crate::font::folders_of_tuned()));
+        let world = app.world_mut();
+        world.get_resource_or_init::<ScaleCx>().1.tuned = tuned.clone();
+        world.get_resource_or_init::<LayoutCx>().0.whole_advances = Some(tuned);
         app.insert_resource(self)
             .insert_non_send(painter)
             .add_systems(Last, painter::draw);

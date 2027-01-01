@@ -17,12 +17,33 @@ use crate::builder::TreeBuilder;
 use crate::inline_box::InlineBox;
 use crate::shape::ShapeContext;
 
+/// BYO/OS: knows better how wide glyphs are than their font, as they look different in pixels.
+pub trait WholeAdvances: Send + Sync + core::fmt::Debug {
+    /// `advances` are those of `glyphs`, which are in the order in which one sees them, and can be changed.
+    fn change(
+        &self,
+        font: &crate::FontData,
+        size: f32,
+        coords: &[i16],
+        glyphs: &[u32],
+        advances: &mut [f32],
+    );
+}
+
+impl PartialEq for dyn WholeAdvances {
+    fn eq(&self, other: &Self) -> bool {
+        core::ptr::addr_eq(self, other)
+    }
+}
+
 /// Shared scratch space used when constructing text layouts.
 ///
 /// This type is designed to be a global resource with only one per-application (or per-thread).
 pub struct LayoutContext<B: Brush = [u8; 4]> {
     /// BYO/OS: whether each glyph is as wide as a whole number of pixels, for text without smooth edges.
     pub has_whole_advances: bool,
+    /// BYO/OS: how wide they are then, if that isn't just rounded.
+    pub whole_advances: Option<alloc::sync::Arc<dyn WholeAdvances>>,
     pub(crate) rcx: ResolveContext,
     pub(crate) style_table: Vec<ResolvedStyle<B>>,
     pub(crate) style_runs: Vec<StyleRun>,
@@ -45,6 +66,7 @@ impl<B: Brush> LayoutContext<B> {
     pub fn new() -> Self {
         Self {
             has_whole_advances: false,
+            whole_advances: None,
             rcx: ResolveContext::default(),
             style_table: vec![],
             style_runs: vec![],

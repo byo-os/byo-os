@@ -45,6 +45,8 @@ mod tree;
 mod tty;
 mod wake;
 
+pub use font::folders_of_tuned;
+
 use std::f32::consts::FRAC_PI_6;
 
 use bevy::asset::AssetPlugin;

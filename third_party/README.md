@@ -11,7 +11,7 @@ own licenses.
   seemed to be longer than it is. The change is in `src/measurement.rs`, and used in `src/widget/text.rs` and
   `src/layout/ui_surface.rs`, marked with `BYO/OS`.
 - `bevy_text` also draws letters whose pixels are all or nothing if `font_smoothing` is `None`, for screens with few
-  colors. See `src/hard.rs`, which is only ours.
+  colors. See `src/hard.rs` and `src/tuned.rs`, which are only ours.
 - `parley` 0.11.1: with `LayoutContext::has_whole_advances`, glyphs are as wide as a whole number of pixels, for these letters.
 
 Each copy is the published crate with `<name>.patch`, made by `patch.sh`. After changing a copy, run `./patch.sh --save`,

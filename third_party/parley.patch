@@ -11,77 +11,128 @@
  }
 --- a/src/builder.rs
 +++ b/src/builder.rs
-@@ -307,6 +307,7 @@
+@@ -307,6 +307,8 @@
      layout.data.clear();
      layout.data.scale = scale;
      layout.data.quantize = quantize;
 +    layout.data.has_whole_advances = lcx.has_whole_advances;
++    layout.data.whole_advances = lcx.whole_advances.clone();
      layout.data.base_level = lcx.bidi.base_level();
      layout.data.text_len = text.len();
  
 --- a/src/context.rs
 +++ b/src/context.rs
-@@ -21,6 +21,8 @@
+@@ -17,10 +17,33 @@
+ use crate::inline_box::InlineBox;
+ use crate::shape::ShapeContext;
+ 
++/// BYO/OS: knows better how wide glyphs are than their font, as they look different in pixels.
++pub trait WholeAdvances: Send + Sync + core::fmt::Debug {
++    /// `advances` are those of `glyphs`, which are in the order in which one sees them, and can be changed.
++    fn change(
++        &self,
++        font: &crate::FontData,
++        size: f32,
++        coords: &[i16],
++        glyphs: &[u32],
++        advances: &mut [f32],
++    );
++}
++
++impl PartialEq for dyn WholeAdvances {
++    fn eq(&self, other: &Self) -> bool {
++        core::ptr::addr_eq(self, other)
++    }
++}
++
+ /// Shared scratch space used when constructing text layouts.
  ///
  /// This type is designed to be a global resource with only one per-application (or per-thread).
  pub struct LayoutContext<B: Brush = [u8; 4]> {
 +    /// BYO/OS: whether each glyph is as wide as a whole number of pixels, for text without smooth edges.
 +    pub has_whole_advances: bool,
++    /// BYO/OS: how wide they are then, if that isn't just rounded.
++    pub whole_advances: Option<alloc::sync::Arc<dyn WholeAdvances>>,
      pub(crate) rcx: ResolveContext,
      pub(crate) style_table: Vec<ResolvedStyle<B>>,
      pub(crate) style_runs: Vec<StyleRun>,
-@@ -42,6 +44,7 @@
+@@ -42,6 +65,8 @@
  impl<B: Brush> LayoutContext<B> {
      pub fn new() -> Self {
          Self {
 +            has_whole_advances: false,
++            whole_advances: None,
              rcx: ResolveContext::default(),
              style_table: vec![],
              style_runs: vec![],
 --- a/src/layout/data.rs
 +++ b/src/layout/data.rs
-@@ -270,6 +270,8 @@
+@@ -270,6 +270,9 @@
      pub(crate) scale: f32,
      /// Whether metrics should be quantized to pixel boundaries
      pub(crate) quantize: bool,
 +    /// BYO/OS: see `LayoutContext::has_whole_advances`
 +    pub(crate) has_whole_advances: bool,
++    pub(crate) whole_advances: Option<alloc::sync::Arc<dyn crate::context::WholeAdvances>>,
      /// The `BiDi` base level
      pub(crate) base_level: u8,
      /// The length of the text in the layout
-@@ -319,6 +321,7 @@
+@@ -319,6 +322,8 @@
          Self {
              scale: 1.,
              quantize: true,
 +            has_whole_advances: false,
++            whole_advances: None,
              base_level: 0,
              text_len: 0,
              width: 0.,
-@@ -348,6 +351,7 @@
+@@ -348,6 +353,8 @@
      pub(crate) fn clear(&mut self) {
          self.scale = 1.;
          self.quantize = true;
 +        self.has_whole_advances = false;
++        self.whole_advances = None;
          self.base_level = 0;
          self.text_len = 0;
          self.width = 0.;
-@@ -490,6 +494,7 @@
+@@ -482,6 +489,20 @@
+         }
+         let glyph_positions = glyph_buffer.glyph_positions();
+         let scale_factor = font_size / units_per_em;
++        // BYO/OS: see `LayoutContext::has_whole_advances`
++        let advances = self.has_whole_advances.then(|| {
++            let advances = glyph_positions.iter();
++            let mut advances: Vec<f32> = advances
++                .map(|p| ((p.x_advance as f32) * scale_factor).round())
++                .collect();
++            if let Some(known) = &self.whole_advances {
++                let glyphs: Vec<u32> = glyph_infos.iter().map(|g| g.glyph_id).collect();
++                let coords = &self.coords[coords_start..coords_end];
++                let font = &self.fonts[font_index];
++                known.change(font, font_size, coords, &glyphs, &mut advances);
++            }
++            advances
++        });
+         let cluster_range_start = self.clusters.len();
+         let is_rtl = bidi_level & 1 == 1;
+         if !is_rtl {
+@@ -490,6 +511,7 @@
                  &mut self.clusters,
                  &mut self.glyphs,
                  scale_factor,
-+                self.has_whole_advances,
++                advances.as_deref(),
                  glyph_infos,
                  glyph_positions,
                  char_infos,
-@@ -501,6 +506,7 @@
+@@ -501,6 +523,7 @@
                  &mut self.clusters,
                  &mut self.glyphs,
                  scale_factor,
-+                self.has_whole_advances,
++                advances.as_deref(),
                  glyph_infos,
                  glyph_positions,
                  char_infos,
-@@ -525,7 +531,10 @@
+@@ -525,7 +548,10 @@
      pub(crate) fn finish(&mut self) {
          for run in &self.runs {
              let word = run.word_spacing;
@@ -93,31 +144,53 @@
              if nearly_zero(word) && nearly_zero(letter) {
                  continue;
              }
-@@ -643,6 +652,7 @@
+@@ -643,6 +669,7 @@
  /// ## Input Parameters:
  /// * `direction` - Direction of the text.
  /// * `scale_factor` - Scaling factor used to convert font units to the target size.
-+/// * `has_whole_advances` - Whether glyphs are as wide as a whole number of pixels.
++/// * `advances` - How wide the glyphs are, if that isn't what the font says.
  /// * `glyph_infos` - `HarfRust` glyph information in visual order.
  /// * `glyph_positions` - `HarfRust` glyph positioning data in visual order.
  /// * `char_infos` - Character information from text analysis, indexed by cluster ID.
-@@ -653,6 +663,7 @@
+@@ -653,6 +680,7 @@
      clusters: &mut Vec<ClusterData>,
      glyphs: &mut Vec<Glyph>,
      scale_factor: f32,
-+    has_whole_advances: bool,
++    advances: Option<&[f32]>,
      glyph_infos: &[harfrust::GlyphInfo],
      glyph_positions: &[harfrust::GlyphPosition],
      char_infos: &[(CharInfo, u16)],
-@@ -785,7 +796,10 @@
+@@ -707,7 +735,9 @@
+         Direction::Rtl => char_infos.len() as u32,
+     };
+ 
+-    for (glyph_info, glyph_pos) in glyph_infos.iter().zip(glyph_positions.iter()) {
++    for (index, (glyph_info, glyph_pos)) in
++        glyph_infos.iter().zip(glyph_positions.iter()).enumerate()
++    {
+         // Flush previous cluster if we've reached a new cluster
+         if cluster_id != glyph_info.cluster {
+             run_advance += cluster_advance;
+@@ -785,7 +815,10 @@
              x: (glyph_pos.x_offset as f32) * scale_factor,
              // Convert from font space (Y-up) to layout space (Y-down)
              y: -(glyph_pos.y_offset as f32) * scale_factor,
 -            advance: (glyph_pos.x_advance as f32) * scale_factor,
-+            advance: match (glyph_pos.x_advance as f32) * scale_factor {
-+                advance if has_whole_advances => advance.round(),
-+                advance => advance,
++            advance: match advances {
++                Some(advances) => advances[index],
++                None => (glyph_pos.x_advance as f32) * scale_factor,
 +            },
          };
          cluster_advance += glyph.advance;
          // Push any pending glyph. If it was a zero-offset, single glyph cluster, it would
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -137,7 +137,7 @@
+     LineBreakContext, LineBreakOverrideFn,
+ };
+ pub use builder::{RangedBuilder, StyleRunBuilder, TreeBuilder};
+-pub use context::LayoutContext;
++pub use context::{LayoutContext, WholeAdvances};
+ pub use font::FontContext;
+ pub use inline_box::{InlineBox, InlineBoxKind};
+ #[doc(inline)]
