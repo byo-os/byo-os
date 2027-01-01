@@ -132,7 +132,8 @@ It has a [`keyboard` with `directional`](../../system/compositor/INPUT.md#withou
 For a window of `byo-wayland`, with Wayland, X11 or Wine apps, we make an ordinary controller with `/dev/uinput`, which looks like one for an Xbox 360. Real controllers stay as
 they are for these apps, unless people have changed something about them for that app. The one on the screen comes if the app has opened ours.
 
-That needs permission for `/dev/uinput`, which the udev rule `70-byo-controllers.rules` gives to whoever sits at the computer. Without it, a controller is the keyboard and mouse: W A S D, arrows, space and so on, and the right stick moves the
+That needs permission for `/dev/uinput`, which nobody has by default: with it, every program that isn't in a sandbox could also make a keyboard, type into other apps, and agree to what
+[only people](../../system/orchestrator/PERMISSIONS.md) may. Those who want it anyway can copy the udev rule `/usr/share/byo-os/70-byo-controllers.rules` to `/etc/udev/rules.d`. Without it, a controller is the keyboard and mouse: W A S D, arrows, space and so on, and the right stick moves the
 pointer.
 
 ## Phones as controllers

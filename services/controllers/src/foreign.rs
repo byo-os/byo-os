@@ -107,7 +107,7 @@ mod linux {
     }
 
     impl Made {
-        /// The system has to let us, for which it has a rule (`70-byo-controllers.rules`).
+        /// The system has to let us, which it only does if someone has added a rule for it (`70-byo-controllers.rules`).
         pub fn new(number: usize) -> io::Result<Self> {
             let mut options = OpenOptions::new();
             options.read(true).write(true);

@@ -55,8 +55,8 @@ install -Dm755 system/boot/byo-greeter "$root$prefix/bin/byo-greeter"
 install -Dm644 system/boot/greeter.toml "$root$prefix/share/byo-os/greeter.toml"
 [ -e "$etc/pam.d/byo-lock" ] ||
   install -Dm644 system/boot/byo-lock.pam "$etc/pam.d/byo-lock"
-# Who sits at the computer may make game controllers, for apps that don't know ours
-install -Dm644 system/boot/70-byo-controllers.rules "$root$prefix/lib/udev/rules.d/70-byo-controllers.rules"
+# Only for those who want it, as all programs could type for others then
+install -Dm644 system/boot/70-byo-controllers.rules "$root$prefix/share/byo-os/70-byo-controllers.rules"
 mkdir -p "$units"
 sed "s|/usr/bin/|$prefix/bin/|" system/boot/byo-os.service >"$units/byo-os.service"
 chmod 644 "$units/byo-os.service"
