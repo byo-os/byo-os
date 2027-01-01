@@ -215,6 +215,44 @@ fn letters_of_whole_pixels_are_even() {
     }
 }
 
+/// The corners of a large bold B are where its stem is, and nothing sticks out of round letters.
+#[test]
+fn large_letters_have_straight_edges() {
+    use bevy::text::{hard::HardCx, tuned::Tuned};
+    for name in ["Inter", "LiberationSans-Bold"] {
+        let data = font(name);
+        let mut face = ttf_parser::Face::parse(&data, 0).unwrap();
+        face.set_variation(ttf_parser::Tag::from_bytes(b"wght"), 700.0);
+        let coords = face.variation_coordinates().iter().map(|c| c.get());
+        let coords: Vec<i16> = coords.collect();
+        let mut hard = HardCx::default();
+        hard.tuned = std::sync::Arc::new(Tuned::new(crate::font::folders_of_tuned()));
+        for size in 18..=40 {
+            let mut rows = |c: char| -> Vec<Vec<bool>> {
+                let id = face.glyph_index(c).unwrap().0;
+                let glyph = hard.glyph((&data, 1, 0), size as f32, &coords, id).unwrap();
+                let rows = glyph.pixels.chunks_exact(glyph.width as usize);
+                rows.filter(|row| row.contains(&true))
+                    .map(<[bool]>::to_vec)
+                    .collect()
+            };
+            for c in "BDEFHKLPR".chars() {
+                let rows = rows(c);
+                let first = |row: &Vec<bool>| row.iter().position(|is_on| *is_on);
+                let is_straight = rows.iter().all(|row| first(row) == first(&rows[0]));
+                assert!(is_straight, "{name} {size} {c}: {rows:?}");
+            }
+            for c in "OSaeos".chars() {
+                let rows = rows(c);
+                for row in [&rows[0], &rows[rows.len() - 1]] {
+                    let count = row.iter().filter(|is_on| **is_on).count();
+                    assert!(count >= 3, "{name} {size} {c}: {rows:?}");
+                }
+            }
+        }
+    }
+}
+
 #[test]
 fn letters_of_whole_pixels_have_no_holes() {
     use bevy::text::hard::HardCx;
