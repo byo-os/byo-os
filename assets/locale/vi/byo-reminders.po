@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "Lời nhắc mới"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "Nhiệm vụ con mới"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "Danh sách mới"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "Lời nhắc"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Đã hoàn thành"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Đã gắn cờ"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "Hiển thị chi tiết"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "Ngày đến hạn"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "Mức ưu tiên"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "Chuyển đến"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "Thụt lề lời nhắc"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "Giảm thụt lề lời nhắc"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Danh sách"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "Xóa danh sách"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "Sắp xếp thủ công"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "Sắp xếp theo ngày đến hạn"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "Sắp xếp theo mức ưu tiên"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "Sắp xếp theo tiêu đề"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "Hiển thị mục đã hoàn thành"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "Đã lên lịch"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "Tối nay"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "Sau một tuần"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "Không có ngày"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "Ngọc lam"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "Xanh lá"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "Vàng kim"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "Cam"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "Đỏ"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "Hồng"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "Tía"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "Công việc"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "Trường học"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "Mua sắm"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "Đồ ăn"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "Quà tặng"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "Sinh nhật"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "Du lịch"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "Sách"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "Thể thao"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "Tình trạng"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "Thú cưng"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "Vườn"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "Sửa chữa"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "Tiền"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "Ngôi sao"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "Lời nhắc"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "Gắn cờ"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "Kết quả"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "Mức ưu tiên thấp"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "Mức ưu tiên trung bình"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "Mức ưu tiên cao"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "Được giữ dưới dạng văn bản"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "Dùng ngày"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "Giữ dưới dạng văn bản"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "Dịch vụ lịch không chạy"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "Không có lời nhắc cho hôm nay"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "Không có lời nhắc đã hoàn thành"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "Không có lời nhắc được gắn cờ"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "Không có lời nhắc đã lên lịch"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "Không có lời nhắc"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "Lời nhắc"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "Ghi chú"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "Đến hạn"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "Lặp lại"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "Cho đến"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Ngày hoặc “{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "Nhắc"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "Nhãn"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "nhà, vườn"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "Liên kết"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "Thêm nhiệm vụ con"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "Dịch vụ lịch không chạy hoặc Lời nhắc không được phép sử dụng dịch vụ này."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "Bạn không có quyền thay đổi danh sách này."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Không thể hoàn tất tác vụ"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "Danh sách"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "Đến hạn {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "Đến hạn {date}, {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "Lịch"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "Danh sách đầu tiên"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "Lúc 7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "Lúc 8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "Lúc 9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "Lúc 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "Lúc 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "Lúc 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "Chế độ xem mặc định"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "Hiển thị lời nhắc đã hoàn thành"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "Lời nhắc mới"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "Danh sách mặc định"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "Nếu không có danh sách nào được chọn"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "Nhắc tôi"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "Cho lời nhắc có ngày nhưng không có giờ"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "Quá hạn"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "Ngày không xác định"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "{count, plural, =1 {Hằng ngày} other {Mỗi # ngày}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "Các ngày trong tuần"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "{count, plural, =1 {Hằng tuần} other {Mỗi # tuần}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Mỗi 2 tuần"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "{count, plural, =1 {Hằng tháng} other {Mỗi # tháng}}"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "{count, plural, =1 {Hằng năm} other {Mỗi # năm}}"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "Vào ngày đó lúc 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "Vào ngày đó lúc 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 ngày trước lúc 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 tuần trước lúc 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "Khi đến hạn"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 phút trước"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 phút trước"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 phút trước"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 giờ trước"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 ngày trước"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "Thấp"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "Cao"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} lúc {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "Lặp lại"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "{days} hằng tuần"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every} vào {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every} vào ngày cuối cùng"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every} vào ngày {day}"

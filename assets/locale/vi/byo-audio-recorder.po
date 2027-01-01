@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Bản ghi mới"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Cắt ngắn"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Phát lại"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Phát hoặc tạm dừng"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Lùi 10 giây"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Tiến 10 giây"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Đi tới đầu"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Máy ghi âm"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Xuất"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "Ghi"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Micrô mặc định"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Giọng nói (mono, 16 bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Nhạc (stereo, 24 bit)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Không có bản ghi"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Nhấn nút đỏ để bắt đầu. Bản ghi được lưu liên tục trong khi ghi."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Chọn Ghi để bắt đầu. Bản ghi được lưu liên tục trong khi ghi."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Chưa chọn bản ghi"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Đang lưu…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Đang chờ micrô…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "Đang ghi"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Không có âm thanh từ micrô."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Không có âm thanh từ micrô. Micrô có thể bị tắt tiếng hoặc một micrô khác đang được chọn."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Kéo các tay nắm để chọn phần cần giữ."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "Giữ lại {length}."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Đang cắt ngắn…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "Dừng ghi"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (gốc)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "“.{kind}” không phải là định dạng được hỗ trợ."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "Bạn có thể xuất tệp WAV mà không cần nó."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Không thể khởi động ffmpeg: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg gặp lỗi mà không có thông báo lỗi."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Bản ghi này đã bị gián đoạn và được khôi phục. Bản ghi bao gồm mọi nội dung cho đến lúc gián đoạn."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Không thể đổi tên bản ghi: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Không thể chuyển bản ghi vào Thùng rác: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Xuất bản ghi"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Không thể xuất “{name}”. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Bản ghi {date} lúc {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Không thể bắt đầu ghi: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Không thể mở Tệp: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Không thể cắt ngắn bản ghi: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "Đang xuất “{name}”"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Giọng nói"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Thư mục ứng dụng"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Micrô"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Chất lượng"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Lưu bản ghi vào"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Hoàn tác chuyển vào Thùng rác"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Hoàn tác cắt ngắn"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Làm lại chuyển vào Thùng rác"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Làm lại cắt ngắn"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Mục không còn trong Thùng rác."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "Không thể khôi phục “{name}”. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "đã đạt độ dài tối đa của tệp WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "không phải là tệp WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "không được ghi bằng ứng dụng này"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "sẽ không còn lại gì"

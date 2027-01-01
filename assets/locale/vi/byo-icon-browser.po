@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Ký hiệu"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Chủ đề biểu tượng"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Loại tệp"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Mũi tên"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Liên lạc"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Chỉnh sửa"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Tệp và thư mục"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "Tình trạng"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Phương tiện"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Tiền và mua sắm"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Thiên nhiên"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "Người"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Giao thông"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Thời tiết"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Chữ cái và số"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Hình khối"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Một màu"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Thành phần giao diện"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Khuôn mặt"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Phông chữ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "Mô hình 3D"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Tài liệu của ứng dụng"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Thư mục và thiết bị"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Thư mục đặc biệt"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Đĩa và thẻ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Tất cả biểu tượng"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "Không có trong {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Mở thư mục…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Mở hình ảnh…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Lưu hình ảnh…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Sao chép tên"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Sao chép dưới dạng lệnh"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Sao chép hình ảnh"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Biểu tượng lớn hơn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Biểu tượng nhỏ hơn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Biểu tượng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} biểu tượng"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Mở thư mục"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Hiển thị {count} biểu tượng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Dịch vụ biểu tượng (byo-icons) không khả dụng."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Không có biểu tượng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Chưa chọn biểu tượng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Kích cỡ thông dụng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "Mức sử dụng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Nguồn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Biểu tượng tương đương"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "Xuất"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Tệp hình ảnh"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "Không có trong “{theme}”, hiển thị từ “{other}”"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "Không có trong “{theme}”, hiển thị từ chủ đề khác"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Màu nhấn trên nền màu nhấn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Màu nhấn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Đường dẫn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Lệnh"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "bất kỳ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Do ứng dụng cung cấp"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Không có trong chủ đề nào, do hệ thống vẽ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Biểu tượng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Kích cỡ theo điểm ảnh"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Có trong"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Thiếu trong"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Tên khác"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Không khả dụng"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Trình duyệt biểu tượng"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Lưu hình ảnh"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Mở hình ảnh"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Không thể mở thư mục"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Không tìm thấy hình ảnh nào"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Thư mục này rất lớn"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Chỉ hiển thị {count} hình ảnh."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Không thể hiển thị tệp"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Không có ứng dụng nào mở được thư mục."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Không thể lưu hình ảnh"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Không thể chia sẻ hình ảnh"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Không thể tạo hình ảnh"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Dịch vụ biểu tượng không cung cấp hình ảnh."

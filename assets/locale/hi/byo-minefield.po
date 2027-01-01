@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "शुरुआती"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "मध्यम"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "विशेषज्ञ"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "गेम"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "नया गेम"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "प्रश्न चिह्न"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "सर्वश्रेष्ठ समय…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "कैसे खेलें"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "माइनफ़ील्ड"
+
+#: apps/minefield/src/draw.rs
+msgid "Level"
+msgstr "स्तर"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "सर्वश्रेष्ठ समय"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "कस्टम मैदान"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} सेकंड। अपना नाम डालें।"
+msgstr[1] "{level}: {count} सेकंड। अपना नाम डालें।"
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "नया सर्वश्रेष्ठ समय"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "अनाम"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "ऊँचाई"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "चौड़ाई"
+
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "माइन"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} सेकंड"
+msgstr[1] "{count} सेकंड"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "बिना माइन वाले सभी ख़ाने खोलें। संख्या बताती है कि आस-पास के आठ ख़ानों में कितनी माइन हैं। पहला ख़ाना हमेशा सुरक्षित होता है।"
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "ख़ाना खोलने के लिए उसे दबाएँ। जिस ख़ाने में आपको माइन लगती है, उस पर झंडा लगाने के लिए राइट-क्लिक करें, और प्रश्न चिह्न लगाने या सब हटाने के लिए फिर से करें। ट्रैकपैड पर Ctrl या ⌘ दबाए रखकर क्लिक करें।"
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "अगर किसी संख्या के चारों ओर उतने ही झंडे हैं, तो उसके आस-पास के बाक़ी सभी ख़ाने खोलने के लिए उस पर माउस के दोनों बटन दबाएँ, मिडल-क्लिक, Shift-क्लिक या डबल-क्लिक करें। अगर कोई झंडा ग़लत है, तो आप हार जाते हैं।"
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "टचस्क्रीन पर ख़ाना खोलने के लिए उसे दबाएँ, आस-पास के ख़ाने खोलने के लिए संख्या दबाएँ, और झंडा लगाने के लिए ख़ाने को दबाए रखें।"
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "बायाँ काउंटर दिखाता है कि कितनी माइन पर अभी झंडा नहीं है, और दायाँ बीते हुए सेकंड दिखाता है। नया गेम शुरू करने के लिए चेहरा दबाएँ।"
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "कीबोर्ड: इधर-उधर जाने के लिए तीर कुंजियों का उपयोग करें। ख़ाना या किसी संख्या के आस-पास के सभी ख़ाने खोलने के लिए Space या Enter, झंडा लगाने के लिए F, और नया गेम शुरू करने के लिए F2 दबाएँ।"
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "प्रश्न चिह्न"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "उन ख़ानों के लिए जिनके बारे में आप पक्का नहीं जानते"

@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "Dùng một máy chủ trên máy tính này?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "Gửi những gì bạn nói đến {name}?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "Dùng dịch vụ trực tuyến để đọc chính tả?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "Nhập địa chỉ của một máy chủ hỗ trợ API chép lời của OpenAI."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "Những gì bạn nói được gửi đến máy chủ này. Máy chủ chạy trên máy tính này nhưng có thể gửi bản ghi cho bên khác."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Trong khi bạn đọc chính tả, bản ghi giọng nói của bạn được gửi đến {name} qua kết nối được mã hóa. Điều khoản của bên đó áp dụng cho các bản ghi và bạn có thể bị tính phí. Không có gì được gửi khi bạn không đọc chính tả."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Trong khi bạn đọc chính tả, bản ghi giọng nói của bạn được gửi đến {name} mà không được mã hóa nên người khác trong mạng có thể nghe thấy. Điều khoản của bên đó áp dụng cho các bản ghi và bạn có thể bị tính phí. Không có gì được gửi khi bạn không đọc chính tả."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "Nhập địa chỉ của một máy chủ, chẳng hạn api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "Nhập tên của một mô hình."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "Khóa chỉ được chứa chữ cái, chữ số và ký hiệu, không có dấu cách."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "Đọc chính tả trực tuyến"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "Máy chủ"
+
+#: services/dictation/src/consent.rs
+msgid "Model"
+msgstr "Kiểu máy"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "Khóa"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "Đã lưu một khóa. Để trống trường này để giữ khóa đó."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Khóa được lưu trong một tệp trên máy tính này mà chỉ bạn mới có thể đọc."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Không cho phép nữa"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "Đọc chính tả"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "Được gửi đến {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "Không thể khởi động trình nhận dạng giọng nói."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "Trình nhận dạng giọng nói đã thoát đột ngột."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} không phản hồi."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} không chấp nhận khóa. Hãy kiểm tra khóa trong cài đặt Đọc chính tả."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} không có mô hình “{model}”."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} hiện không nhận thêm yêu cầu từ bạn."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} cho biết: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} phản hồi với trạng thái {status}."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Cần có curl, hiện chưa được cài đặt."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "Phản hồi của {name} không phải là văn bản của bản ghi."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "Những gì bạn nói được chuyển thành văn bản ngay trên máy tính này. Nội dung không được ghi lại hoặc gửi đi đâu."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "Những gì bạn nói được gửi đến {who} để chuyển thành văn bản."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "Cho phép tính năng đọc chính tả dùng micrô?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "Không tìm thấy trình nhận dạng giọng nói."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "Không thể lưu khóa: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "Không thể gỡ bỏ khóa: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "Đọc chính tả không khả dụng"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "Micrô không có tín hiệu. Hãy kiểm tra xem micrô đã được kết nối và không bị tắt tiếng."
+
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "Đang viết…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "Chọn một trường văn bản"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "Đang nghe"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "Không thể mở mô hình giọng nói."

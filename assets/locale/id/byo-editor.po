@@ -1,0 +1,520 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "Ini adalah folder."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "Ini bukan file biasa."
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "Ukuran file ini {size}. Editor Teks dapat membuka file hingga {largest}."
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "Dokumen ini berisi terlalu banyak teks untuk ditampilkan dengan gaya."
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "Ini bukan file teks."
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "File tidak ada lagi."
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "Anda tidak memiliki izin untuk mengakses file ini."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "Disk penuh."
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "Disk hanya dapat dibaca."
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — Hanya Baca"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — Diedit"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "Jadikan Teks Biasa"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "Bersihkan Menu"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "Isi"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "Tebal"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "Miring"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "Garis Bawah"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "Coret"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "Daftar Berpoin"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "Daftar Bernomor"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "Gaya Teks"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "Tambah Tautan"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "Tidak ditemukan"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} dari {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} ditemukan"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "Cocokkan huruf besar/kecil"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "Ganti dengan"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "Font Dokumen"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "Font Teks Biasa"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "File ini terlalu besar untuk diedit. Hanya {count, number} baris pertama yang ditampilkan."
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "File ini terlalu besar untuk diedit."
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "Baris {line, number}, kolom {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, other {# kata}} dan {characters, plural, other {# karakter}} dipilih"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} baris"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} kata"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} karakter"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "File tidak ada lagi"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "Simpan Versi Saya"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "Muat Versi Baru"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "Tetap Simpan"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "Simpan sebagai UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "Konversi"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "Kembalikan"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "Atur Tautan"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "Hapus Tautan"
+
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "Mulai"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "Simpan perubahan pada “{name}”?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "Perubahan Anda akan hilang jika tidak disimpan."
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” telah diubah oleh aplikasi lain"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "Jika Anda memuat versi baru, perubahan Anda akan hilang."
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "Anda dapat memuat versi baru atau menyimpan versi Anda."
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "File ini telah berubah sejak Anda membukanya. Apakah Anda ingin menggantinya dengan versi Anda?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}” berisi konten yang tidak dapat disimpan"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "Editor Teks tidak dapat menyimpan: {things}. Untuk mempertahankan aslinya, simpan ini sebagai file lain."
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "“{c}” tidak dapat disimpan dalam file ini"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "File ini menggunakan {encoding}, yang tidak memiliki karakter ini. UTF-8 mendukung semua karakter."
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "Konversi ke teks biasa?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "Gaya, tautan, daftar, dan riwayat urungkan akan hilang."
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "Kembalikan “{name}” ke versi yang disimpan?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "Perubahan yang Anda buat sejak terakhir menyimpan akan hilang."
+
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "Tautan"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "Masukkan alamat web atau email."
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "Buka baris"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "Masukkan nomor baris dari 1 hingga {count, number}."
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Teks berformat"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "Dokumen Teks Baru"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "Dokumen Teks Berformat Baru"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "Buka yang Terbaru"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "Kembalikan ke Versi Tersimpan"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "Cari dan Ganti…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "Buka Baris…"
+
+#: apps/editor/src/lib.rs
+msgid "Code"
+msgstr "Kode"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "Tambah Tautan…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "Judul 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "Judul 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "Judul 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "Blok Kode"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "Font…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "Jadikan Teks Berformat"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "Lipat Baris"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "Font Monospasi"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "Lebih Besar"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "Lebih Kecil"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "Ukuran Default"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "Buka File di Tab"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "Editor Teks"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "Tanpa Judul {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "Membuka “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "Teks Bersama"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” tidak dapat dibuka"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "Menyimpan “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” tidak dapat disimpan"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "Simpan Sebagai"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "File tidak dapat dibuka"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "Salinan {name}"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "grup yang bersarang dalam"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "simbol"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "karakter dengan pengodean lama"
+
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "warna"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "superskrip dan subskrip"
+
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "gambar"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "header dan footer"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "catatan kaki"
+
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "komentar"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "teks yang dihapus"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "pemisah halaman"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "tabel"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "semua setelah batas ukuran"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "tingkat daftar"
+
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "perataan"
+
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "indentasi"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "font dan ukuran"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "Teks biasa"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "Lipat baris"
+
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "Jendela"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "Buka file di tab"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "Bukan di jendela terpisah"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "karakter yang tidak dapat dibaca"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "akhir baris campuran"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "karakter kontrol"

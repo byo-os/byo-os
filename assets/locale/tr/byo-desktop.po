@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "Bu Resim Hakkında"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "Sonraki Resim"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "Bu Resmi Tut"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "Bir Daha Gösterme"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "Yeni Dosyalar Penceresi"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "Sıkıştır"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "Yol Olarak Kopyala"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "Ögeyi Buraya Taşı"
+
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "Yığınlar"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Simge Boyutunu Artır"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Simge Boyutunu Azalt"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "Varsayılan Simge Boyutu"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Gizli Dosyaları Göster"
+
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "Elle"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "Değiştirilme Tarihi"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "Son Açılma Tarihi"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "Eklenme Tarihi"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "Oluşturulma Tarihi"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "Etiketler"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "Uygulama"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "Duvar Kâğıdını Değiştir…"
+
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "Web Sayfasını Göster"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "Lisansı Göster"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "byo-apps çalışmadığı için dosyalar açılamıyor"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "Çevrimiçi görüntüler kullanılamıyor"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "Görüntü, resimlerinize kaydedildi"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "Bu dosyayı açabilecek yüklü uygulama yok"

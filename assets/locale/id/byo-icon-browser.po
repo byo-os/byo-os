@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Simbol"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Tema Ikon"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Tipe File"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Panah"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Komunikasi"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Pengeditan"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "File dan Folder"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "Kesehatan"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "Rumah"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Media"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Uang dan Belanja"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Alam"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "Orang"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Transportasi"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Cuaca"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Huruf dan Angka"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Bentuk"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Satu Warna"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Elemen Antarmuka"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Wajah"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Font"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "Model 3D"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Dokumen Aplikasi"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Folder dan Perangkat"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Folder Khusus"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Disk dan Kartu"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Semua Ikon"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "Tidak Ada di {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Buka Folder…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Buka Gambar…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Simpan Gambar…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Salin Nama"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Salin sebagai Perintah"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Salin Gambar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Ikon Lebih Besar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Ikon Lebih Kecil"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Ikon"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} ikon"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Buka Folder"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Tampilkan {count} Ikon"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Layanan ikon (byo-icons) tidak tersedia."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Tidak Ada Ikon"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Tidak Ada Ikon yang Dipilih"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Ukuran umum"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "Penggunaan"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Sumber"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Ikon yang setara"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "Ekspor"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "File gambar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "Tidak ada di “{theme}”, ditampilkan dari “{other}”"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "Tidak ada di “{theme}”, ditampilkan dari tema lain"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Warna aksen di atas latar belakang aksen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Warna aksen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Jalur"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Perintah"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "apa pun"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Disediakan oleh aplikasi"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Tidak ada di tema mana pun, digambar oleh sistem"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Ikon"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Ukuran dalam piksel"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Ada di"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Tidak ada di"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Nama lain"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Tidak tersedia"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Browser Ikon"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Simpan Gambar"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Buka Gambar"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Tidak dapat membuka folder"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Gambar tidak ditemukan"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Folder ini sangat besar"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Hanya {count} gambar yang ditampilkan."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Tidak dapat menampilkan file"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Tidak ada aplikasi yang dapat membuka folder."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Tidak dapat menyimpan gambar"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Tidak dapat membagikan gambar"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Tidak dapat membuat gambar"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Layanan ikon tidak memberikan gambar."

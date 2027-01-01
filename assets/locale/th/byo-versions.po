@@ -1,0 +1,218 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "ไม่ใช่ไฟล์"
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "ผู้เขียนที่ไม่ทราบชื่อ"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – เวอร์ชัน"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "เวอร์ชัน"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "เลือกดูเวอร์ชัน"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "กู้คืนเป็นสำเนา"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "กู้คืน"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "แสดงเฉพาะ {count} เวอร์ชันล่าสุด"
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "เวอร์ชันปัจจุบัน"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "ยังไม่ได้คอมมิต"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "ไม่มีคำอธิบาย"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "เปลี่ยนชื่อจาก “{name}”"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state}จาก “{name}”"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "เนื้อหาไม่มีการเปลี่ยนแปลง"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "แสดงการเปลี่ยนแปลงในไฟล์นี้ไม่ได้"
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "ไฟล์ถูกลบในเวอร์ชันนี้"
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "รายการทั้งหมดในโฟลเดอร์นี้เป็นรายการใหม่"
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "การเปลี่ยนแปลงตั้งแต่คอมมิตล่าสุด"
+
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "การเปลี่ยนแปลง"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "บรรทัด {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "ไม่ได้แสดงอีก {count} บรรทัด"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "ไม่ได้เลือกรายการ"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "ไม่มีการเปลี่ยนแปลง"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "คอมมิตการเปลี่ยนแปลงทั้งหมดใน “{name}” แล้ว"
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "ไม่มีเวอร์ชัน"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "ยังไม่ได้คอมมิต “{name}”"
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "เวอร์ชันไม่พร้อมใช้งาน"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "ไฟล์เปลี่ยนไปในระหว่างนี้ ลองอีกครั้ง"
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "คุณไม่มีสิทธิ์เปลี่ยนแปลงโฟลเดอร์นี้"
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "ดิสก์นี้อ่านได้อย่างเดียว"
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "พื้นที่บนดิสก์ไม่พอ"
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "ไม่มีโฟลเดอร์นี้แล้ว"
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "บันทึกไฟล์ไม่ได้: {error}"
+
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "แก้ไขเมื่อ"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "ไม่ได้ติดตาม"
+
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "เปลี่ยนชื่อ"
+
+#: services/versions/src/state.rs
+msgid "Deleted"
+msgstr "ลบแล้ว"
+
+#: services/versions/src/state.rs
+msgid "Added"
+msgstr "เพิ่มแล้ว"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "ข้อขัดแย้ง"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "รายการนี้ไม่ได้อยู่ในระบบควบคุมเวอร์ชัน"
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "ไม่ได้ติดตั้ง {app}"
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "ต้องใช้ {app} {version} ขึ้นไป"
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "โฟลเดอร์นี้เป็นของผู้ใช้คนอื่น Git จึงไม่เชื่อถือ"
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "การโหลดประวัติเวอร์ชันใช้เวลานานเกินไป"
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "เวอร์ชันนี้ใหญ่เกินกว่าจะแสดงได้"
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "เนื้อหาของเวอร์ชันนี้จัดเก็บอยู่บนเซิร์ฟเวอร์ ไม่ใช่บนคอมพิวเตอร์เครื่องนี้"
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "อ่านประวัติเวอร์ชันไม่ได้"
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "แทนที่ “{name}” ด้วยเวอร์ชันก่อนหน้าหรือไม่"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "เวอร์ชันของ {author} จาก {day} จะแทนที่เวอร์ชันปัจจุบัน และการเปลี่ยนแปลงที่ยังไม่ได้คอมมิตจะหายไป คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "เวอร์ชันของ {author} จาก {day} จะแทนที่เวอร์ชันปัจจุบัน ซึ่งจะยังอยู่ในประวัติเวอร์ชัน"
+
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "กู้คืนแล้ว"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "บันทึกเป็น “{name}” แล้ว"

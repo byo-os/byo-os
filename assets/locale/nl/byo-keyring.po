@@ -1,0 +1,326 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "Deel website…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "Nieuw wachtwoord"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "Nieuwe kluis…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "Open KeePass-bestand…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "Importeer wachtwoorden…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "Wijzig kluiswachtwoord…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "Vergrendel"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "Kopieer gebruikersnaam"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "Kopieer wachtwoord"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "Kopieer code"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "Open website"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "Wachtwoorden"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "Met codes"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "Zwak of hergebruikt"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "Verwijderd"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "Bewaar je wachtwoorden op één plek"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "Je wachtwoorden worden op deze computer bewaard in een versleuteld bestand dat alleen jij kunt ontgrendelen. Andere apps die KeePass-bestanden ondersteunen, kunnen het ook gebruiken."
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "Maak kluis aan"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "Open bestaand bestand…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "‘{name}’ is vergrendeld"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "Ontgrendel"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "Geen wachtwoorden"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "Geen wachtwoord geselecteerd"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "Dit wachtwoord is makkelijk te raden. Wijzig het op de website of in de app en werk het daarna hier bij."
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "Je gebruikt dit wachtwoord ook ergens anders. Als iemand erachter komt, lopen al deze accounts risico."
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "Website"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "Notities"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "Je kunt het 30 seconden lang plakken."
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "Gewijzigd op {time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "Code"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} s"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "Wijzig wachtwoord"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "Genereer"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "Bijvoorbeeld {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "Bijvoorbeeld ‘Werk’"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "Website of app"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "Of e-mailadres"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "Instelsleutel"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "Wordt met de QR-code door de website getoond"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "Groep"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "Geheim"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "Waarde"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "Voeg veld toe"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "Voeg geheim veld toe"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "Maak verwijderen ongedaan"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "Verwijder opnieuw"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "Dit wachtwoord definitief verwijderen?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "Je hebt niet-bewaarde wijzigingen"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "Bewaar of annuleer eerst je wijzigingen."
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV-bestanden"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "Importeer wachtwoorden"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "Open KeePass-bestand"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "Wachtwoorden {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "De wachtwoordservice is niet actief, of Wachtwoorden heeft geen toestemming om deze te gebruiken."
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "Het onderdeel bestaat niet meer."
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "Het onderdeel bevat deze informatie niet."
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "De kluis bestaat niet meer."
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "De handeling kon niet worden voltooid"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} wachtwoord geïmporteerd"
+msgstr[1] "{count} wachtwoorden geïmporteerd"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "Verwijder het oorspronkelijke bestand. Iedereen kan de wachtwoorden erin lezen."
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 minuut"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 minuten"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 minuten"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 minuten"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 uur"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 tekens"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 tekens"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 tekens"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 tekens"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 tekens"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "Vergrendel automatisch na"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "Nieuwe wachtwoorden"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "Lengte"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "Gebruik symbolen"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "Vermijd tekens die op elkaar lijken"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "Zoals 0 en O"

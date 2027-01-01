@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "به {site} اجازهٔ استفاده از دوربین داده شود؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "به {site} اجازهٔ استفاده از میکروفون داده شود؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "به {site} اجازهٔ استفاده از مکان شما داده شود؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "به {site} اجازهٔ نمایش اعلان داده شود؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "به {site} اجازهٔ استفاده از یک قابلیت محدودشده داده شود؟"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "پیام {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "ورود به {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "از این صفحه خارج می‌شوید؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "به {site} اجازهٔ باز کردن برنامه‌ای دیگر داده شود؟"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "به {site} اجازهٔ خواندن بریده‌دان داده شود؟"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "انتخاب رنگ"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "انتخاب زمان"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "انتخاب ماه"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "انتخاب هفته"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "انتخاب تاریخ"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "این صفحه از کار افتاد"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "گذرواژه‌ها"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "آنچه وارد می‌کنید رمزنگاری نمی‌شود. دیگران در شبکه می‌توانند آن را بخوانند."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "ممکن است تغییراتی که داده‌اید ذخیره نشوند."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "صفحه‌های دیگر تحت تأثیر قرار نمی‌گیرند."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "نام کاربری"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "ماندن"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "ترک کردن"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "بارگیری‌شده از {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "از {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "پرونده‌های پشتیبانی‌شده"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "موتور وب به طور نامنتظر بسته شد."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "نمی‌توان این صفحه را نمایش داد"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "این وبگاه شما را به {site} هدایت می‌کند که نمی‌توان آن را در اینجا باز کرد."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "جستجوی «{words}» در وب"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "موتور مرورگر چند بار از کار افتاد."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "نمی‌توان این نشانی را در اینجا باز کرد."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "باز کردن پیوند در مرورگر"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "رونوشت پیوند"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "ذخیرهٔ پیوند با نام…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "ذخیرهٔ تصویر با نام…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "رونوشت تصویر"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "پیشنهادی یافت نشد"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "یادگیری املا"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "نادیده گرفتن املا"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "متنی را که می‌خواهید ابزارهای نگارش را برای آن به کار ببرید انتخاب کنید."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "متنی انتخاب نشده است"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "رونوشت متن جدید"

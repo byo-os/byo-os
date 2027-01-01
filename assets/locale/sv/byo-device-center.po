@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Lägg till enhet …"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Lägg till person …"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Enhet"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Öppna filer"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Öppna terminal"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Öppna appar"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Visa skärm"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Använd som styrplatta och tangentbord"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Ring"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Förlorad enhet …"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Den här enheten"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Inte bekräftad"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Förlorad"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Mina enheter"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Delat med mig"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "I närheten"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Konto …"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Lägg till enhet"

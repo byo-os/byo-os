@@ -1,0 +1,175 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Chia sẻ phần đã chọn…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Nhập bàn phím an toàn"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Lớn hơn"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Nhỏ hơn"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Kích cỡ mặc định"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Hiển thị tab trước"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Hiển thị tab tiếp theo"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Hiển thị tất cả tab"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Nhập an toàn"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Cửa sổ mới trên"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "Đóng khi “{one}” đang chạy?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Việc đóng sẽ thoát chương trình này."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "Đóng khi {count} chương trình đang chạy?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "Việc đóng sẽ thoát các chương trình này: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Đã gặp sự cố: {reason}. Nhấn phím bất kỳ để đóng."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Không có console: {error}. Nhấn phím bất kỳ để đóng."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Đang chờ cụm mật khẩu…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "Đang chờ “{name}”. Hãy cho phép truy cập trên “{name}” để mở terminal."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "Đang kết nối với “{name}”…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Nhấn Return để kết nối lại."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "Không thể khởi động ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "Không thể khởi động {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Nhấn phím bất kỳ để đóng"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "Đã mất kết nối với “{name}”."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Tiến trình đã kết thúc với mã {code}. Nhấn phím bất kỳ để đóng."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Tiến trình đã kết thúc. Nhấn phím bất kỳ để đóng."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "Trong Terminal"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Không thể kết nối với “{name}”."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1.000 dòng"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5.000 dòng"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10.000 dòng"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Lịch sử cuộn"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Kết quả mà bạn có thể cuộn lại để xem"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Cửa sổ mới mở trong"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Thư mục chính"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Áp dụng cho tab mới"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Xác nhận trước khi đóng"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Khi một chương trình vẫn đang chạy"

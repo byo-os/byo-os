@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} پرونده"
+msgstr[1] "{count} پرونده"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "بدون محتوا"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "مشترک"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "پرونده خوانده نشد"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "خطایی رخ داد: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "برنامه‌ای که بتواند این کار را انجام دهد نصب نیست."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "برنامه باز نشد: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "ذخیرهٔ {count} پرونده"
+msgstr[1] "ذخیرهٔ {count} پرونده"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "ذخیره در اینجا"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "در حال ذخیرهٔ «{name}»"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "در حال ذخیرهٔ {count} پرونده"
+msgstr[1] "در حال ذخیرهٔ {count} پرونده"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "«{name}» ذخیره نشد"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} پرونده ذخیره نشد"
+msgstr[1] "{count} پرونده ذخیره نشدند"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "کاغذدیواری تغییر نکرد"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "«{action}» انجام نشد"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "هم‌رسانی با «{name}» انجام نشد"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "نزدیک"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend، رمزنگاری‌نشده"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "ویرایش کارها…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "برای تغییر ترتیب موارد، آن‌ها را بکشید"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "ویرایش کارها"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "ارسال به"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "مخاطبان…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "همهٔ برنامه‌ها…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "باز کردن با"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "نمایش موارد اخیراً استفاده‌شده در ابتدا"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "برنامه‌ها"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "کارها"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "برای افزودن موارد بیشتر، پرونده‌هایی در ~/.config/byo-os/share بگذارید"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "نام یا نشانی ایمیل"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "رونوشت پیوند"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "هم‌رسانی پوشه…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "فرستادن با پیوند…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "ذخیره در پرونده‌ها…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "تنظیم به عنوان کاغذدیواری"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "متن بیش از حد طولانی است."

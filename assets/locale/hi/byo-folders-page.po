@@ -1,0 +1,402 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "देख सकते हैं"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "जोड़ सकते हैं"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "बदल सकते हैं"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "आप इसे खोल सकते हैं और फ़ाइलें जोड़ सकते हैं"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "आप इसे खोल और बदल सकते हैं"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "आप इसे खोल सकते हैं"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "आपके डिवाइस"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "{names} के साथ"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "“{device}” पर"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} विरोध"
+msgstr[1] "{count} विरोध"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "तैयारी हो रही है…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "कनेक्शन की प्रतीक्षा हो रही है"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "लिंक वाला कोई भी व्यक्ति फ़ाइलें भेज सकता है"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "लिंक वाला कोई भी व्यक्ति इसे डाउनलोड कर सकता है"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} फ़ाइल मिली"
+msgstr[1] "{count} फ़ाइलें मिलीं"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "लिंक कॉपी करें"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "रोकें…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "शेयर किए गए फ़ोल्डर की सेवा नहीं चल रही है"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "इस डिवाइस पर"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "लोग, समूह और आपके दूसरे डिवाइस इसे खोल सकते हैं, या इसकी ऐसी कॉपी रख सकते हैं जो हमेशा अप-टू-डेट रहती है।"
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "फ़ोल्डर शेयर करें"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "दूसरे डिवाइस पर"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "उनमें क्या है, यह आप नहीं पढ़ सकते।"
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "दूसरों के लिए स्टोर किए गए"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "उन लोगों के लिए जिनके पास कनेक्टेड डिवाइस नहीं है। लिंक किसी भी ब्राउज़र में खुलता है।"
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "लिंक"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "किसी से फ़ाइलें पाएँ"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "फ़ाइलें माँगें…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "आस-पास"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "इस नेटवर्क के वे फ़ोन और कंप्यूटर फ़ाइलें भेज सकते हैं जिनमें LocalSend ऐप है। आपसे हमेशा पूछा जाता है।"
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "LocalSend से प्राप्त करें"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "आप जिन लोगों से कनेक्टेड हैं, उन सभी के पास यह फ़ोल्डर पहले से है।"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "अभी शेयर नहीं किया गया"
+
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "इनके साथ"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "शेयर किए गए सभी फ़ोल्डर"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "इनके साथ शेयर किया गया"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "फ़ाइलें बिना कनेक्शन के भी उपलब्ध रहती हैं, और इस डिवाइस पर जगह लेती हैं।"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "इस डिवाइस पर रखें"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "इस डिवाइस पर रखें"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "शेयर करना बंद करें…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "अपडेट करना बंद करें…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "अपडेट करना पॉज़ करें"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "एक ही समय में दो डिवाइस किसी रिपॉज़िटरी का उपयोग करें, तो वह ख़राब हो सकती है।"
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Git रिपॉज़िटरी शामिल करें"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "उन्हें एक साथ दो डिवाइस पर बदला गया। जो संस्करण आप चाहते हैं उसे रखें, और दूसरा डिलीट करें।"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "दो संस्करणों वाली {count} फ़ाइल"
+msgstr[1] "दो संस्करणों वाली {count} फ़ाइलें"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "उपयोग में रहते समय रिपॉज़िटरी, डेटाबेस और वर्चुअल मशीनें कॉपी करने से वे ख़राब हो जाएँगी।"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} आइटम अपडेट नहीं हुआ"
+msgstr[1] "{count} आइटम अपडेट नहीं हुए"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "बहुत ज़्यादा फ़ाइलों वाले फ़ोल्डर अपडेट करने में समय लगता है।"
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "बहुत सारी फ़ाइलें"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "दो संस्करणों वाली फ़ाइलें"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "अपडेट नहीं हुआ"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "कोई फ़ाइल नहीं"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "आपकी पहचान का कोई व्यक्ति ऐसी कॉपी स्टोर कर सकता है जिसे सिर्फ़ आप पढ़ सकते हैं। रिकवरी शीट सेव करें, क्योंकि डिवाइस खो जाने पर इसके बिना कोई कॉपी नहीं खोल सकता।"
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "एन्क्रिप्ट की गई कॉपी (बीटा)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "रिकवरी शीट…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "स्टोर करने को कहें"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "फ़ोल्डर शेयर नहीं किया जा सका"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "फ़ोल्डर इस डिवाइस पर नहीं रखा जा सकता"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "फ़ाइलें नहीं दिखाई जा सकतीं"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "रिकवरी शीट नहीं दिखाई जा सकती"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "शेयर किए गए फ़ोल्डर की सेवा नहीं चल रही है।"
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "“{name}” की रिकवरी शीट"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "फ़ोल्डर अब भी शेयर किया गया है"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "फ़ोल्डर अब भी इस डिवाइस पर रखा गया है"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "एन्क्रिप्ट की गई कॉपी हटाई नहीं जा सकी"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "{name} की रिकवरी शीट.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "रिकवरी शीट सेव करें"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "रिकवरी शीट सेव नहीं की जा सकी"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "फ़ोल्डर पॉज़ नहीं किया जा सका"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "इसे नहीं बदला जा सका"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "लिंक से {name} को शेयर करना बंद करें?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "लिंक अब काम नहीं करेगा, उन लोगों के लिए भी जिनके पास वह पहले से है।"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "शेयर करना बंद करें"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "फ़ोल्डर शेयर करें"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "चुनें"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "एन्क्रिप्ट की गई कॉपी जोड़ी नहीं जा सकी"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "“{device}” पर एन्क्रिप्ट की गई कॉपी हटाएँ?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "यह फ़ोल्डर अब वहाँ से रिकवर नहीं किया जा सकेगा। आपके डिवाइस पर इसकी फ़ाइलें बनी रहती हैं।"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "“{name}” को शेयर करना बंद करें?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "फ़ोल्डर इस डिवाइस पर बना रहता है। दूसरे डिवाइस की कॉपी वहाँ बनी रहती हैं, लेकिन अब अपडेट नहीं होतीं।"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "इस डिवाइस पर “{name}” को अपडेट करना बंद करें?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "फ़ाइलें इस डिवाइस पर बनी रहती हैं, लेकिन अब अपडेट नहीं होतीं।"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "अपडेट करना बंद करें"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "“{name}” के लिए एन्क्रिप्ट की गई कॉपी डिलीट करें?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "अगर इसके मालिक के पास दूसरी कॉपी नहीं है, तो फ़ाइलें खो जाएँगी। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "फ़ोल्डर नहीं खोला जा सका"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "हटाया गया डिवाइस"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "आपके डिवाइस"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "अब कनेक्टेड नहीं"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (बच्चे)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (वयस्क)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (आयोजक)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (ऐडमिनिस्ट्रेटर)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (सदस्य)"

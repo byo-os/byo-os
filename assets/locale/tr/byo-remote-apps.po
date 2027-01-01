@@ -1,0 +1,272 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "Bilgisayar Ekle…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "Komut Çalıştır…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "Bilgisayarı Kaldır…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Bilgisayar"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "Uygulamaları Yenile"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "Yardımcı Programı Yükle…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "Bağlı Aygıtları Terminallerde Kullan"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "Uzak Uygulamalar"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "Bilgisayar Ekle"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "Komut Çalıştır"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Yeniden bağlanılıyor…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "Bağlantı kesildi"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "Bağlanılamıyor"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "Uzak uygulamalar servisi çalışmıyor"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "Bilgisayar Yok"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "Uygulamalarını ve dosyalarını SSH üzerinden kullanmak için bir bilgisayar ekleyin."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "Uygulama Yok"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "Yalnızca BYO/OS ile çalışan uygulamalar gösterilir."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "Bağlı aygıt"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} ms"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "Yeniden Bağlan"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "Yardımcı program yükleniyor…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "Yardımcı program bu bilgisayarda yüklü değil"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "Bu bilgisayardaki yardımcı program farklı bir sürüm"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "Güncelle…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "Oradaki uygulamaları listeler ve bağlantı kesildiğinde onları çalışır durumda tutar."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "Yardımcı program"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "Açık uygulamalar"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "Açılıyor…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "Bağlantı kesildi. Uygulama diğer bilgisayarda hâlâ çalışıyor."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "Artık çalışmıyor"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "Yeniden Aç"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "{count} uygulama daha var ama BYO/OS ile çalışmıyor."
+msgstr[1] "{count} uygulama daha var ama BYO/OS ile çalışmıyor."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "Başlatıcı’dan Çıkar"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "Başlatıcı’ya Ekle"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "Port"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "Başkalarının aygıtları"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "Yardımcı Program Yükleniyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "Bu bilgisayarla bağlantı yok."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "Artık yok."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "Bu ögeyi açabilecek uygulama yok."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "Uzak uygulamalar servisi yanıt vermiyor."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "Başlatıcı değiştirilemiyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Yardımcı program “{name}” üzerine yüklenemiyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "Bu bilgisayar kaldırılamıyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "Komut çalıştırılamıyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "SSH yapılandırmanız değiştirilemiyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "Bağlantı kesilemiyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "Liste yenilenemiyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "Dosyalar gösterilemiyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "“{name}” üzerinde komut çalıştırın"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "Komut, BYO/OS ile çalışan bir uygulama olmalıdır. Bağlantı kesildiğinde kapanır."
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "Çalıştır"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” kaldırılsın mı?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "Uygulamaları bu bilgisayarın Başlatıcı’sından ve Dock’undan da çıkarılır. Diğer bilgisayarda hiçbir şey değişmez."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "Yardımcı program “{name}” üzerine yüklensin mi?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper o bilgisayarda ~/.local/bin klasörüne kopyalanır. Oradaki uygulamaları listeler ve bağlantı kesildiğinde onları çalışır durumda tutar. Sistemi için henüz bir sürüm yoksa önce derlenir."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "“ssh laptop” gibi komutların her terminalde çalışması için ~/.ssh/config dosyasına bir satır eklenir. Aygıtlar, burada onlara bağlandıktan sonra dahil edilir."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "Bağlı aygıtlar terminallerde kullanılsın mı?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "Durdurulamıyor"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "Uygulama açılamıyor"

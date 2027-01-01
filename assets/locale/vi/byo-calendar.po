@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "Thời điểm bắt đầu và kết thúc phải cùng là ngày hoặc cùng là giờ."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "Thời điểm kết thúc phải sau thời điểm bắt đầu."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "Ngày đến hạn không hợp lệ."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "Mức ưu tiên phải là cao, trung bình, thấp hoặc không có."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} lúc {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "Lịch"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "Lời nhắc"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "Lời nhắc không tồn tại."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "Sự kiện không tồn tại."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "Sự kiện"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "Báo lại sau 5 phút"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "Lời nhắc"
+
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "Hoàn thành"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "Báo lại sau 1 giờ"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "Sự kiện không có thời điểm bắt đầu."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "Không có lịch nào có thể thay đổi."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "Không thể đọc tệp."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "Lịch không tồn tại."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "Tệp không tồn tại."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "Lời nhắc lặp lại cần có ngày đến hạn."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "Lời nhắc không thể là nhiệm vụ con của chính nó."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "Danh sách này cũng chứa sự kiện nên không thể xóa trong Lời nhắc."

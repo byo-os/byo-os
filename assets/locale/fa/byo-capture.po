@@ -1,0 +1,299 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/capture/src/draw.rs
+msgid "Capture Entire Screen"
+msgstr "گرفتن کل صفحه"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Window"
+msgstr "گرفتن پنجرهٔ انتخاب‌شده"
+
+#: services/capture/src/draw.rs
+msgid "Capture Selected Portion"
+msgstr "گرفتن بخش انتخاب‌شده"
+
+#: services/capture/src/draw.rs
+msgid "Record Entire Screen"
+msgstr "ضبط کل صفحه"
+
+#: services/capture/src/draw.rs
+msgid "Record Selected Portion"
+msgstr "ضبط بخش انتخاب‌شده"
+
+#: services/capture/src/draw.rs
+msgid "Manage Components…"
+msgstr "مدیریت مؤلفه‌ها…"
+
+#: services/capture/src/draw.rs
+msgid "Record"
+msgstr "ضبط"
+
+#: services/capture/src/draw.rs
+msgid "Capture"
+msgstr "گرفتن"
+
+#: services/capture/src/draw.rs
+msgid "Capture in {seconds} s"
+msgstr "گرفتن تا {seconds} ثانیهٔ دیگر"
+
+#: services/capture/src/draw.rs
+msgid "Save To"
+msgstr "ذخیره در"
+
+#: services/capture/src/draw.rs
+msgid "Clipboard"
+msgstr "بریده‌دان"
+
+#: services/capture/src/draw.rs
+msgid "Other Folder…"
+msgstr "پوشهٔ دیگر…"
+
+#: services/capture/src/draw.rs
+msgid "Timer"
+msgstr "زمان‌سنج"
+
+#: services/capture/src/draw.rs
+msgid "5 Seconds"
+msgstr "۵ ثانیه"
+
+#: services/capture/src/draw.rs
+msgid "10 Seconds"
+msgstr "۱۰ ثانیه"
+
+#: services/capture/src/draw.rs
+msgid "Microphone"
+msgstr "میکروفون"
+
+#: services/capture/src/draw.rs
+msgid "Default Microphone"
+msgstr "میکروفون پیش‌فرض"
+
+#: services/capture/src/draw.rs
+msgid "Record Computer Audio"
+msgstr "ضبط صدای رایانه"
+
+#: services/capture/src/draw.rs
+msgid "Show Pointer"
+msgstr "نمایش اشاره‌گر"
+
+#: services/capture/src/draw.rs
+msgid "Include Window Shadows"
+msgstr "همراه با سایهٔ پنجره‌ها"
+
+#: services/capture/src/draw.rs
+msgid "Show Floating Thumbnail"
+msgstr "نمایش تصویر کوچک شناور"
+
+#: services/capture/src/draw.rs
+#: services/capture/src/main.rs
+msgid "Stop Recording"
+msgstr "توقف ضبط"
+
+#: services/capture/src/draw.rs
+msgid "Discard Recording"
+msgstr "دور انداختن ضبط"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg اجرا نشد: {error}"
+
+#: services/capture/src/encoder.rs
+msgid "The installed version of ffmpeg can’t encode H.264 or MPEG-4"
+msgstr "نسخهٔ نصب‌شدهٔ ffmpeg نمی‌تواند H.264 یا MPEG-4 کدگذاری کند"
+
+#: services/capture/src/encoder.rs
+msgid "ffmpeg doesn’t accept input"
+msgstr "ffmpeg ورودی نمی‌پذیرد"
+
+#: services/capture/src/encoder.rs
+#: services/capture/src/record.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "ویدیو ذخیره نشد: {error}"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be saved: {error}"
+msgstr "نماگرفت ذخیره نشد: {error}"
+
+#: services/capture/src/main.rs
+msgid "Screenshot"
+msgstr "نماگرفت"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be taken"
+msgstr "نماگرفت گرفته نشد"
+
+#: services/capture/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "برنامه‌ای که بتواند این پرونده را باز کند نصب نیست"
+
+#: services/capture/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "برنامهٔ پرونده‌ها باز نشد"
+
+#: services/capture/src/main.rs
+msgid "The screenshot couldn’t be copied"
+msgstr "از نماگرفت رونوشت گرفته نشد"
+
+#: services/capture/src/main.rs
+msgid "The file couldn’t be moved to the Trash"
+msgstr "پرونده به زباله‌دان منتقل نشد"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be copied"
+msgstr "از ضبط رونوشت گرفته نشد"
+
+#: services/capture/src/main.rs
+msgid "A recording is already in progress"
+msgstr "ضبطی از قبل در جریان است"
+
+#: services/capture/src/main.rs
+msgid "Stop it before you start a new one."
+msgstr "پیش از شروع ضبط جدید، آن را متوقف کنید."
+
+#: services/capture/src/main.rs
+msgid "Screen recording"
+msgstr "ضبط صفحه"
+
+#: services/capture/src/main.rs
+msgid "The screen can’t be recorded"
+msgstr "نمی‌توان صفحه را ضبط کرد"
+
+#: services/capture/src/main.rs
+msgid "The recording was stopped"
+msgstr "ضبط متوقف شد"
+
+#: services/capture/src/main.rs
+msgid "The recording couldn’t be saved"
+msgstr "ضبط ذخیره نشد"
+
+#: services/capture/src/main.rs
+msgid "Recording Paused"
+msgstr "ضبط مکث شده است"
+
+#: services/capture/src/main.rs
+msgid "A program sees what is on the screen"
+msgstr "برنامه‌ای محتوای صفحه را می‌بیند"
+
+#: services/capture/src/main.rs
+msgid "Choose a Folder for Screenshots and Recordings"
+msgstr "انتخاب پوشه برای نماگرفت‌ها و ضبط‌ها"
+
+#: services/capture/src/main.rs
+msgid "“{name}” contains everything up to the interruption."
+msgstr "«{name}» همه‌چیز تا لحظهٔ قطع شدن را دارد."
+
+#: services/capture/src/main.rs
+msgid "Screen recording recovered"
+msgstr "ضبط صفحه بازیابی شد"
+
+#: services/capture/src/main.rs
+msgid "Saving screen recording"
+msgstr "در حال ذخیرهٔ ضبط صفحه"
+
+#: services/capture/src/names.rs
+msgid "{what} {date} at {time}"
+msgstr "{what} {date} ساعت {time}"
+
+#: services/capture/src/picture.rs
+msgid "The screen is locked"
+msgstr "صفحه قفل است"
+
+#: services/capture/src/picture.rs
+msgid "The window is no longer open"
+msgstr "پنجره دیگر باز نیست"
+
+#: services/capture/src/picture.rs
+msgid "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
+msgstr "byo-capture اجازهٔ گرفتن صفحه را ندارد. به نمایهٔ «screen» نیاز دارد."
+
+#: services/capture/src/picture.rs
+#: services/capture/src/record.rs
+msgid "The screen couldn’t be captured: {error}"
+msgstr "صفحه گرفته نشد: {error}"
+
+#: services/capture/src/picture.rs
+msgid "The screen couldn’t be captured: invalid response"
+msgstr "صفحه گرفته نشد: پاسخ نامعتبر"
+
+#: services/capture/src/picture.rs
+msgid "the image is incomplete"
+msgstr "تصویر ناقص است"
+
+#: services/capture/src/record.rs
+#: services/capture/src/videos.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "نمی‌توان در «{folder}» نوشت: {error}"
+
+#: services/capture/src/record.rs
+msgid "The recording ended early. {error}"
+msgstr "ضبط زودتر پایان یافت. {error}"
+
+#: services/capture/src/record.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "صدا دیگر ضبط نمی‌شود. {why}"
+
+#: services/capture/src/record.rs
+msgid "Computer audio isn’t being recorded."
+msgstr "صدای رایانه ضبط نمی‌شود."
+
+#: services/capture/src/record.rs
+msgid "The microphone isn’t being recorded."
+msgstr "میکروفون ضبط نمی‌شود."
+
+#: services/capture/src/sound.rs
+msgid "macOS asks only once whether the app that started this one, such as Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > Microphone."
+msgstr "macOS فقط یک بار می‌پرسد که برنامه‌ای که این برنامه را اجرا کرده است، مانند Terminal، می‌تواند از میکروفون استفاده کند یا نه. می‌توانید این را در System Settings > Privacy & Security > Microphone تغییر دهید."
+
+#: services/capture/src/sound.rs
+msgid "No microphone found. Connect one and try again."
+msgstr "میکروفونی یافت نشد. یکی وصل کنید و دوباره تلاش کنید."
+
+#: services/capture/src/sound.rs
+msgid "Computer audio"
+msgstr "صدای رایانه"
+
+#: services/capture/src/sound.rs
+msgid "The microphone"
+msgstr "میکروفون"
+
+#: services/capture/src/sound.rs
+msgid "{what} is no longer available"
+msgstr "{what} دیگر در دسترس نیست"
+
+#: services/capture/src/sound.rs
+msgid "{what} can’t be recorded. Sound may not be working on this computer."
+msgstr "نمی‌توان {what} را ضبط کرد. شاید صدا روی این رایانه کار نکند."
+
+#: services/capture/src/sound.rs
+msgid "This input device is no longer available"
+msgstr "این دستگاه ورودی دیگر در دسترس نیست"
+
+#: services/capture/src/sound.rs
+msgid "Recording computer audio requires PipeWire"
+msgstr "ضبط صدای رایانه به PipeWire نیاز دارد"
+
+#: services/capture/src/sound.rs
+msgid "This input device can’t be used: {error}"
+msgstr "نمی‌توان از این دستگاه ورودی استفاده کرد: {error}"
+
+#: services/capture/src/sound.rs
+msgid "The audio format {format} isn’t supported"
+msgstr "از قالب صوتی {format} پشتیبانی نمی‌شود"
+
+#: services/capture/src/sound.rs
+msgid "The microphone isn’t responding"
+msgstr "میکروفون پاسخ نمی‌دهد"
+
+#: services/capture/src/sound.rs
+msgid "Sound isn’t available because PipeWire isn’t running"
+msgstr "صدا در دسترس نیست، چون PipeWire در حال اجرا نیست"
+
+#: services/capture/src/sound.rs
+msgid "PipeWire couldn’t start recording: {error}"
+msgstr "PipeWire نتوانست ضبط را شروع کند: {error}"

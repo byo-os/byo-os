@@ -1,0 +1,522 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "Ny påminnelse"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "Ny deluppgift"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "Ny lista"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "Påminnelse"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Slutförda"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Flaggade"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "Visa detaljer"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "Förfallodatum"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "Prioritet"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "Flytta till"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "Öka indraget"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "Minska indraget"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Lista"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "Symbol"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "Radera lista"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "Sortera manuellt"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "Sortera efter förfallodatum"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "Sortera efter prioritet"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "Sortera efter titel"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "Visa slutförda"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "Schemalagda"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "I kväll"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "Om en vecka"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "Inget datum"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "Blå"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "Turkos"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "Grön"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "Guld"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "Orange"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "Röd"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "Rosa"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "Lila"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "Hem"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "Arbete"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "Skola"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "Inköp"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "Mat"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "Presenter"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "Födelsedagar"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "Resor"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "Böcker"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "Sport"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "Hälsa"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "Husdjur"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "Trädgård"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "Reparationer"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "Pengar"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "Stjärna"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "Påminnelser"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "Flagga"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "Resultat"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "Låg prioritet"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "Medelhög prioritet"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "Hög prioritet"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "Behålls som text"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "Använd datum"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "Behåll som text"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "Kalendertjänsten körs inte"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "Inga påminnelser för idag"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "Inga slutförda påminnelser"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "Inga flaggade påminnelser"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "Inga schemalagda påminnelser"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "Inga påminnelser"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "Påminnelse"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "Anteckningar"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "Förfaller"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "Upprepa"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "Till"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Datum eller ”{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "Påminn"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "Taggar"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "hem, trädgård"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "Länk"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "Lägg till deluppgift"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "Kalendertjänsten körs inte, eller så har Påminnelser inte tillåtelse att använda den."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "Du har inte behörighet att ändra den här listan."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Åtgärden kunde inte slutföras"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "Listor"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "Förfaller {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "Förfaller {date}, {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "Kalendrar"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "Första listan"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "Kl. 07:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "Kl. 08:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "Kl. 09:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "Kl. 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "Kl. 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "Kl. 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "Förvald visning"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "Visa slutförda påminnelser"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "Nya påminnelser"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "Förvald lista"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "Om ingen lista har markerats"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "Påminn mig"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "För påminnelser med datum men utan tid"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "Försenade"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "Okänt datum"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "Varje dag"
+msgstr[1] "Var {count}:e dag"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "Varje vardag"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "Varje vecka"
+msgstr[1] "Var {count}:e vecka"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Varannan vecka"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "Varje månad"
+msgstr[1] "Var {count}:e månad"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "Varje år"
+msgstr[1] "Var {count}:e år"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "Samma dag kl. 09:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "Samma dag kl. 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 dag före kl. 09:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 vecka före kl. 09:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "Vid förfallotiden"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 minuter före"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 minuter före"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 minuter före"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 timme före"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 dag före"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "Låg"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "Hög"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "Upprepas"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "Varje {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}, {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every}, sista dagen"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}, dag {day}"

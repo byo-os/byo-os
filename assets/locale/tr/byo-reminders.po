@@ -1,0 +1,522 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "Yeni Anımsatıcı"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "Yeni Alt Görev"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "Yeni Liste"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "Anımsatıcı"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Tamamlananlar"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Bayraklı"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "Ayrıntıları Göster"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "Son Tarih"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "Öncelik"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "Şuraya Taşı"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "Anımsatıcıyı İçeri Girintile"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "Anımsatıcının Girintisini Azalt"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Liste"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "Simge"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "Listeyi Sil"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "Elle Sırala"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "Son Tarihe Göre Sırala"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "Önceliğe Göre Sırala"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "Başlığa Göre Sırala"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "Tamamlananları Göster"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "Zamanlananlar"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "Bu Akşam"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "Bir Hafta Sonra"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "Tarih Yok"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "Mavi"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "Turkuaz"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "Yeşil"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "Altın"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "Turuncu"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "Kırmızı"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "Pembe"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "Mor"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "İş"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "Okul"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "Alışveriş"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "Yemek"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "Hediyeler"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "Doğum Günleri"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "Seyahat"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "Kitaplar"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "Spor"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "Sağlık"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "Evcil Hayvanlar"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "Bahçe"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "Onarımlar"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "Para"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "Yıldız"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "Anımsatıcılar"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "Bayrak Ekle"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "Düşük öncelik"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "Orta öncelik"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "Yüksek öncelik"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "Metin olarak tutuldu"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "Tarihleri Kullan"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "Metin Olarak Tut"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "Takvim servisi çalışmıyor"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "Bugün için Anımsatıcı Yok"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "Tamamlanan Anımsatıcı Yok"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "Bayraklı Anımsatıcı Yok"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "Zamanlanan Anımsatıcı Yok"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "Anımsatıcı Yok"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "Anımsatıcı"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "Notlar"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "Son tarih"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "Yineleme"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "Son tekrar"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Tarih veya “{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "Anımsat"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "Etiketler"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "ev, bahçe"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "Bağlantı"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "Alt Görev Ekle"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "Takvim servisi çalışmıyor veya Anımsatıcılar’ın onu kullanma izni yok."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "Bu listeyi değiştirme izniniz yok."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "Son tarih: {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "Son tarih: {date}, {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "Takvimler"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "İlk liste"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "Saat 07:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "Saat 08:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "Saat 09:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "Saat 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "Saat 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "Saat 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "Varsayılan görünüş"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "Tamamlanan anımsatıcıları göster"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "Yeni anımsatıcılar"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "Varsayılan liste"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "Liste seçili değilse"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "Anımsatma zamanı"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "Tarihi olan ama saati olmayan anımsatıcılar için"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "Gecikmiş"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "Bilinmeyen tarih"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "Her gün"
+msgstr[1] "{count} günde bir"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "Hafta içi her gün"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "Her hafta"
+msgstr[1] "{count} haftada bir"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "2 haftada bir"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "Her ay"
+msgstr[1] "{count} ayda bir"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "Her yıl"
+msgstr[1] "{count} yılda bir"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "Aynı gün 09:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "Aynı gün 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 gün önce 09:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 hafta önce 09:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "Son tarihte"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 dakika önce"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 dakika önce"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 dakika önce"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 saat önce"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 gün önce"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "Düşük"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "Yüksek"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "Yineleniyor"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "Her {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every}, {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every}, son gün"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every}, ayın {day}. günü"

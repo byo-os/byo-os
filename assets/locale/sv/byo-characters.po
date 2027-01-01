@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Smileyar och känslor"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Människor och kropp"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Djur och natur"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Mat och dryck"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Resor och platser"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Aktiviteter"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Föremål"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Symboler och skyltar"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Flaggor"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Pilar"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Matematik"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "Valuta"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Skiljetecken"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Siffror"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Bokstavsliknande symboler"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Former"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Stjärnor och ornament"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Tekniska"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Linjer och block"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Spel"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Punktskrift"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Fonetik"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Kombinerande accenter"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Mellanslag och osynliga tecken"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Senast använda"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Vanliga symboler"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Kontrolltecken"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Privat användning"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Surrogat (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Icke-tecken"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Ej tilldelat"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Versal"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Gemen"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Titelversal"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Modifierande bokstav"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Bokstav"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Tecken utan egen bredd"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Tecken med egen bredd"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Omslutande tecken"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Siffra"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Bokstavstal"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Annat tal"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Förbindande skiljetecken"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Streck"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Inledande parentes"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Avslutande parentes"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Inledande citattecken"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Avslutande citattecken"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Matematisk symbol"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Modifierande symbol"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Symbol"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "Mellanslag"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Radavskiljare"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Styckeavskiljare"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Formateringstecken"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Emoji: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Tecken"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Öppna i Teckentabell"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Gul"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Mellanljus"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Mellanmörk"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Dina favoriter visas här"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Tecken som du använder visas här"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Ta bort från favoriter"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Lägg till i favoriter"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Hudton"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Visa i block"

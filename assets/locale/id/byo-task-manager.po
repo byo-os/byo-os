@@ -1,0 +1,609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Keluar…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Paksa Keluar…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Proses"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Kinerja"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Energi"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Tugas"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Sebagai Daftar"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Sebagai Pohon"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Grafik untuk Setiap Inti"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Bersihkan Tugas Terbaru"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Pengguna"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Daya"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Rata-rata"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Wake-up/dtk"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Dampak energi"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Pengelola Tugas"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Halaman"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "Tampilan"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Tidak merespons"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} dipilih"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} proses"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Memori {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "Paksa Keluar dari “{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "Keluar dari “{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "Paksa Keluar dari {count} proses?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "Keluar dari {count} proses?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Anda mungkin diminta menyimpan perubahan terlebih dahulu."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Perubahan yang belum disimpan akan hilang."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Ini bagian dari BYO/OS. Sebagian besar bagian dimulai ulang secara otomatis, tetapi menutup beberapa di antaranya, seperti compositor, akan menutup semua aplikasi. Perubahan yang belum disimpan akan hilang."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Paksa Keluar"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "ID proses"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Proses induk"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Dimulai"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "Berjalan selama"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Dibaca dari disk"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Ditulis ke disk"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Dapat dijalankan"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Perintah"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Folder kerja"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Soket"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Inti"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Prosesor logis"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "Cache L{level}"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Inti kinerja"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Inti efisiensi"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "Inti {name}"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "Cache L1 per inti"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "Cache L2"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "Cache L3"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Di cache"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Dialokasikan"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Disk virtual"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Hard disk"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "Tidak dapat keluar dari “{name}”"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "Anda tidak memiliki izin untuk menghentikan proses ini."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Prosesnya tidak dapat ditemukan."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Pemakaian"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Kecepatan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "Thread"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Waktu aktif"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Pemakaian (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Pemakaian per inti (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "Digunakan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Swap"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Dibaca (garis penuh), ditulis (garis putus-putus)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Waktu aktif (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Waktu aktif"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "Dibaca"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "Ditulis"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Kapasitas"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Dibaca sejak dinyalakan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Ditulis sejak dinyalakan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Diterima (garis penuh), dikirim (garis putus-putus)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Antarmuka"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Alamat"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "Alamat MAC"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Total diterima"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Total dikirim"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "Diterima"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "Terkirim"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Daya baterai (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Daya baterai"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Daya pengisian"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Keseluruhan"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Setiap inti"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Mencegah tidur"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Daya sistem"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "Daya prosesor"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Memori (dibagi dengan CPU)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Suhu"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "Diukur oleh macOS, hanya untuk proses Anda sendiri."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "Diperkirakan dari penggunaan prosesor dan grafis serta jumlah wake-up. 100 sama dengan satu inti dengan beban penuh."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "Daya total tidak tersedia. Hanya administrator yang dapat membacanya di komputer ini."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "Daya total tidak tersedia. Komputer ini tidak melaporkannya saat ini."
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Model"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Tegangan"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "Kesehatan"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Jumlah siklus"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "Menggunakan baterai"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Tersambung ke listrik, tidak mengisi daya"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "Mengisi daya"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Penuh"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, {time} hingga penuh"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} tersisa"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Tersedia"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Kosong"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Setiap detik"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "Setiap 2 detik"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "Setiap 5 detik"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "Setiap 10 detik"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "Buka dengan"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Perbarui proses"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Tanya sebelum keluar dari aplikasi dan proses"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "Latar Belakang"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/dtk"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} dari {total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "Menunggu"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Gagal"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Berakhir"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Tidak Ada Tugas"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "Unduhan, penyalinan, dan tugas panjang lainnya muncul di sini selama berjalan."
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state} pukul {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/dtk"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} dtk"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} mnt"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} jam {minutes} mnt"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} hr {hours} jam"

@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "Копіювати кодову позицію"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "Копіювати для HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "Копіювати назву"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "Додати в обране"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "Показати в блоці"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "Кодова позиція"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "Блок"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "Писемність"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "Категорія"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "Версія емодзі"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "Керівна послідовність"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "Таблиця символів"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "Інформація"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "Емодзі"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "Символи"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "Писемності"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "Блоки"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} символ"
+msgstr[1] "{count} символи"
+msgstr[2] "{count} символів"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "Категорії"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Прибрати з обраного"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Додати в обране"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "Назва, код або символ"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "Виберіть символ, щоб побачити подробиці"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "Також відомий як"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "Ключові слова"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "Пов’язані"

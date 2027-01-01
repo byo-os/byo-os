@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "{site} toestaan om je camera te gebruiken?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "{site} toestaan om je microfoon te gebruiken?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "{site} toestaan om je locatie te gebruiken?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "{site} toestaan om meldingen te tonen?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "{site} toestaan om een beperkte functie te gebruiken?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "Bericht van {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Log in bij {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Deze pagina verlaten?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "{site} toestaan om een andere app te openen?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "{site} toestaan om het klembord te lezen?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Kies een kleur"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Kies een tijd"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Kies een maand"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Kies een week"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Kies een datum"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Deze pagina is gecrasht"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Wachtwoorden"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Wat je invoert, is niet versleuteld. Anderen op het netwerk kunnen het lezen."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Je wijzigingen worden mogelijk niet bewaard."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Dit heeft geen gevolgen voor andere pagina’s."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Blijf"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "Verlaat"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Gedownload van {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Van {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Ondersteunde bestanden"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "De webengine is onverwacht gestopt."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Deze pagina kan niet worden weergegeven"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Deze website verwijst door naar {site}, die hier niet kan worden geopend."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Zoek op het web naar ‘{words}’"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Website"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "De browserengine is meerdere keren gecrasht."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Dit adres kan hier niet worden geopend."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Open link in Browser"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Kopieer link"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Bewaar link als…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Bewaar afbeelding als…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Kopieer afbeelding"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Geen suggesties gevonden"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Leer spelling"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Negeer spelling"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Selecteer de tekst waarvoor je Schrijfhulp wilt gebruiken."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Er is geen tekst geselecteerd"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Kopieer nieuwe tekst"

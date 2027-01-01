@@ -1,0 +1,699 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "भेजने के लिए कुछ नहीं है।"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "ये फ़ाइलें इस कंप्यूटर पर नहीं हैं।"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "टेक्स्ट बहुत लंबा है। पहले इसे फ़ाइल के रूप में सेव करें।"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "पहले दूसरे सवाल का जवाब दें।"
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "लिंक वाला कोई भी व्यक्ति आपको {count} दिन तक फ़ाइलें भेज सकता है। वे मिली हुई फ़ाइलों के आपके फ़ोल्डर में जाती हैं।"
+msgstr[1] "लिंक वाला कोई भी व्यक्ति आपको {count} दिन तक फ़ाइलें भेज सकता है। वे मिली हुई फ़ाइलों के आपके फ़ोल्डर में जाती हैं।"
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "आपको फ़ाइलें भेजने के लिए लिंक बनाएँ?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "आपको क्या चाहिए?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "अधिकतम {count} बार"
+msgstr[1] "अधिकतम {count} बार"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "लिंक वाला कोई भी व्यक्ति इसे {count} दिन तक पा सकता है, {times}।"
+msgstr[1] "लिंक वाला कोई भी व्यक्ति इसे {count} दिन तक पा सकता है, {times}।"
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "आप मोबाइल डेटा का उपयोग कर रहे हैं।"
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "सिर्फ़ इस नेटवर्क में"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "लिंक बनाएँ"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "लिंक नहीं बनाया जा सका"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "बहुत ज़्यादा लिंक हैं। पहले उनमें से किसी एक को शेयर करना बंद करें।"
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "आपके लिए फ़ाइलें"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "लिंक के लिए अपलोड हो रहा है"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "लिंक अभी तैयार नहीं है।"
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "लिंक का उपयोग अभी नहीं किया जा सकता"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "आपको फ़ाइलें भेजने का लिंक तैयार है"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "जिसके पास यह है, वह ब्राउज़र से आपको फ़ाइलें भेज सकता है।"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "जिसके पास यह है, वह इसे ब्राउज़र से खोल सकता है।"
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "यह सिर्फ़ इस नेटवर्क में काम करता है, जब तक यह कंप्यूटर चालू है।"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "लिंक कॉपी करें"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "शेयर करना बंद करें"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "कोई"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "फ़ाइल ट्रांसफ़र"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "आपके लिंक से फ़ाइलें"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} ने कुछ ऐसा भेजा जिसे पढ़ा नहीं जा सका।"
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "सर्वर की प्रतीक्षा हो रही है"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "आपके सर्वर पर इसके लिए पर्याप्त जगह नहीं है।"
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "लिंक की अवधि समाप्त हो गई है।"
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "आपके सर्वर ने इसे अस्वीकार किया।"
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "फ़ाइलें बदली जा रही हैं। यह पूरा होने पर फिर से कोशिश करें।"
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "फ़ाइलें अब मौजूद नहीं हैं।"
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "फ़ाइलें नहीं पढ़ी जा सकतीं: {error}।"
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "इसमें भेजने लायक़ कुछ नहीं है।"
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "यह एक लिंक के लिए बहुत ज़्यादा है।"
+
+#: services/transfer/src/links.rs
+msgid "These are too many files for a link."
+msgstr "एक लिंक के लिए ये फ़ाइलें बहुत ज़्यादा हैं।"
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "फ़ाइलें बदल दी गईं। नया लिंक बनाएँ।"
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "लिंक ख़राब है।"
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "फ़ाइलें अब नहीं पढ़ी जा सकतीं।"
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "फ़ाइलें सेव नहीं की जा सकतीं: {error}।"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "आपको भेजी गई फ़ाइलों के लिए पर्याप्त जगह नहीं है।"
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "दूसरे इस कंप्यूटर से कनेक्ट नहीं कर सकते: {error}।"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "यह डिवाइस अब आस-पास नहीं है।"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These are too many files. Put them in a folder first."
+msgstr "ये फ़ाइलें बहुत ज़्यादा हैं। पहले उन्हें एक फ़ोल्डर में डालें।"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "“{device}” को बिना एन्क्रिप्शन के भेजें?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "उस डिवाइस पर LocalSend में एन्क्रिप्शन बंद है। आप जो भेजते हैं, उसे इस नेटवर्क में दूसरे लोग पढ़ सकते हैं।"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "फिर भी भेजें"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "कुछ भी नहीं भेजा गया"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "“{device}” को"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "LocalSend से “{device}” को"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "“{device}” पर स्वीकार किए जाने की प्रतीक्षा हो रही है"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "“{device}” को PIN चाहिए"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "“{device}” ने अस्वीकार किया।"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "“{device}” का PIN डालें"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "उस डिवाइस पर LocalSend सिर्फ़ PIN के साथ फ़ाइलें लेता है।"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "यह इस नेटवर्क के किसी डिवाइस के LocalSend से आ रहा है, जिसका नाम कुछ भी रखा जा सकता है। इसे सिर्फ़ तभी स्वीकार करें जब आपको इसका इंतज़ार हो।"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "स्वीकार करें"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "अस्वीकार करें"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "LocalSend से, “{device}” की ओर से"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "{name} की ओर से टेक्स्ट"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "{name} की ओर से फ़ाइलें"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "दूसरे डिवाइस ने भेजना बंद कर दिया।"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "इस कंप्यूटर पर पर्याप्त जगह नहीं है।"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "फ़ाइलें सेव नहीं की जा सकीं: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "फ़ाइलें नहीं पढ़ी जा सकीं।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "इसमें कोई फ़ाइल नहीं है।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend एक साथ इतनी फ़ाइलें नहीं भेज सकता। पहले उन्हें कंप्रेस करें।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "दूसरा डिवाइस अन्य फ़ाइलों में व्यस्त है।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "दूसरा डिवाइस फ़िलहाल कुछ नहीं ले रहा है।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "दूसरे डिवाइस में समस्या आई।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "दूसरे डिवाइस ने कुछ अजीब जवाब दिया।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "“{file}” भेजे जाते समय बदल गई।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "“{file}” को नहीं पढ़ा जा सका।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "एक फ़ाइल वैसी नहीं पहुँची जैसी भेजी गई थी।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "दूसरा डिवाइस एक फ़ाइल सेव नहीं कर सका।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "दूसरे डिवाइस ने जवाब नहीं दिया।"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "कनेक्शन टूट गया।"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "दूसरा डिवाइस एक सप्ताह तक उपलब्ध नहीं था।"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "ऐसा कुछ नहीं है जिसे भेजा जा सके।"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "“{file}” अब मौजूद नहीं है।"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "आपको “{file}” पढ़ने की अनुमति नहीं है।"
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "फ़ाइलें दूसरे डिवाइस पर सेव नहीं की जा सकीं।"
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "लिंक खोलें"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "यह डिवाइस अब लिंक नहीं है।"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "यह साफ़ नहीं है कि ये फ़ाइलें किसलिए हैं।"
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "अज्ञात डिवाइस"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} ने अस्वीकार किया।"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "“{device}” की प्रतीक्षा हो रही है, जो ऑफ़लाइन है"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "{name} के स्वीकार करने की प्रतीक्षा हो रही है"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "“{device}” पर पॉज़ किया गया"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "“{device}” पर पर्याप्त जगह नहीं है"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "मोबाइल डेटा पर पॉज़ किया गया। फिर भी उसका उपयोग करने के लिए फिर से शुरू करें।"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” की प्रतीक्षा हो रही है"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "इस कंप्यूटर पर पर्याप्त जगह नहीं है"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "फ़ाइलें सेव नहीं की जा सकीं।"
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "{name} को"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "{name} से"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "“{device}” से संख्याओं की तुलना करें"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "अगर दूसरा डिवाइस कोई और संख्या दिखाता है, तो वहाँ इसे स्वीकार न करें।"
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "भेजना रद्द करें"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "{name} की ओर से लिंक"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "{count} आइटम नहीं भेजा जा सका।"
+msgstr[1] "{count} आइटम नहीं भेजे जा सके।"
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "मेहमान"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "मेहमान ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} आइटम, {size}"
+msgstr[1] "{count} आइटम, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "यह आपके संपर्कों में नहीं है। इसे सिर्फ़ तभी स्वीकार करें जब दूसरा डिवाइस वही संख्या दिखाए।"
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "“{device}” से भेजा गया।"
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "{name} से हमेशा स्वीकार करें"
+
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "टेक्स्ट"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "लिंक"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "फ़ाइलें"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} आइटम"
+msgstr[1] "{count} आइटम"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "टेक्स्ट भेजा जा रहा है"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "लिंक भेजा जा रहा है"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "फ़ाइलें भेजी जा रही हैं"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "भेजा जा रहा है: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "{count} आइटम भेजा जा रहा है"
+msgstr[1] "{count} आइटम भेजे जा रहे हैं"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "टेक्स्ट भेजा गया"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "लिंक भेजा गया"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "फ़ाइलें भेजी गईं"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "भेजा गया: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "{count} आइटम भेजा गया"
+msgstr[1] "{count} आइटम भेजे गए"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "टेक्स्ट नहीं भेजा जा सका"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "लिंक नहीं भेजा जा सका"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "फ़ाइलें नहीं भेजी जा सकीं"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "नहीं भेजा जा सका: “{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "{count} आइटम नहीं भेजा जा सका"
+msgstr[1] "{count} आइटम नहीं भेजे जा सके"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "टेक्स्ट प्राप्त हो रहा है"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "लिंक प्राप्त हो रहा है"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "फ़ाइलें प्राप्त करना"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "“{name}” प्राप्त हो रहा है"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "{count} आइटम प्राप्त हो रहा है"
+msgstr[1] "{count} आइटम प्राप्त हो रहे हैं"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "टेक्स्ट प्राप्त नहीं किया जा सका"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "लिंक प्राप्त नहीं किया जा सका"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "फ़ाइलें प्राप्त नहीं की जा सकीं"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "“{name}” को प्राप्त नहीं किया जा सका"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "{count} आइटम प्राप्त नहीं किया जा सका"
+msgstr[1] "{count} आइटम प्राप्त नहीं किए जा सके"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "{from} से टेक्स्ट स्वीकार करें?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "{from} से लिंक स्वीकार करें?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "{from} से फ़ाइलें स्वीकार करें?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "{from} से “{name}” को स्वीकार करें?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "{from} से {count} आइटम स्वीकार करें?"
+msgstr[1] "{from} से {count} आइटम स्वीकार करें?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "“{name}” अब “{folder}” में है।"
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} आइटम “{folder}” में है।"
+msgstr[1] "{count} आइटम “{folder}” में हैं।"
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "फ़ाइलें “{folder}” में हैं।"
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from} ने “{name}” को “{folder}” में भेजा।"
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from} ने {count} आइटम “{folder}” में भेजा।"
+msgstr[1] "{from} ने {count} आइटम “{folder}” में भेजे।"
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from} ने फ़ाइलें “{folder}” में भेजीं।"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "“{name}” का लिंक बनाएँ?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "{count} आइटम का लिंक बनाएँ?"
+msgstr[1] "{count} आइटम का लिंक बनाएँ?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "इस टेक्स्ट का लिंक बनाएँ?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "“{name}” का लिंक तैयार है"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "{count} आइटम का लिंक तैयार है"
+msgstr[1] "{count} आइटम का लिंक तैयार है"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "आपके टेक्स्ट का लिंक तैयार है"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "{count} आइटम नहीं पढ़ा जा सका और नहीं भेजा गया।"
+msgstr[1] "{count} आइटम नहीं पढ़े जा सके और नहीं भेजे गए।"

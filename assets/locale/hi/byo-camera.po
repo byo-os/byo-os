@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "मेहमान पास खोलें"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "सेटिंग्ज़ में यह डिवाइस जोड़ें"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "टेक्स्ट कॉपी करें"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 सेकंड"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 सेकंड"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "पिछली तस्वीर खोलें"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "कैमरा"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "तस्वीर लें"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "तस्वीर"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "वीडियो"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "अगला कैमरा"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "प्रीव्यू को मिरर करें"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "ग्रिड दिखाएँ"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "टाइमर"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "कैमरा"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "फ़्लैश"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "टाइमर"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "इफ़ेक्ट"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "सेव हो रहा है…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "शुरू हो रहा है…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "कैमरा उपलब्ध नहीं"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS अभी इस डिवाइस के कैमरे का उपयोग नहीं कर सकता।"
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "तस्वीरें और वीडियो लेने के लिए कैमरा कनेक्ट करें।"
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "कोई कैमरा नहीं मिला"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "टाइमर रद्द करें"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "रिकॉर्डिंग रोकें"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "वीडियो रिकॉर्ड करें"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "रिकॉर्डिंग शुरू नहीं की जा सकी: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "लिंक नहीं खोला जा सका: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "सेटिंग्ज़ नहीं खोली जा सकीं: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "फ़ाइल नहीं खोली जा सकी: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "“फ़ाइलें” ऐप नहीं खोला जा सका: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "तस्वीर सेव नहीं की जा सकी। {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "एक वीडियो में रुकावट आई थी और उसे रिकवर किया गया है।"
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "“{folder}” में नहीं लिखा जा सकता: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "डिफ़ॉल्ट माइक्रोफ़ोन"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "यहाँ सेव करें"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "प्रीव्यू को मिरर करें"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "पीछे के कैमरे कभी मिरर नहीं किए जाते।"
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "प्रीव्यू जैसा सेव करें"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "तस्वीरें और वीडियो भी मिरर किए जाते हैं।"
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "ग्रिड दिखाएँ"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "वीडियो सेव नहीं किया जा सका: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "रिकॉर्डिंग जल्दी समाप्त हो गई। {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "ध्वनि अब रिकॉर्ड नहीं हो रही है। {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "वीडियो बिना ध्वनि के रिकॉर्ड हो रहा है। {error}"

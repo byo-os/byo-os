@@ -1,0 +1,186 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "Skicka mejl"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "Tid"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "Krypterad DNS"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "{protocol}-port {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "Vill du tillåta att ett okänt program ansluter till {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "Vill du tillåta att ”{name}” ansluter till {to}?"
+
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "En gång"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "Fram till omstart"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "Endast anslutningar till {to}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "Tillåts om du inte svarar"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "Nekas om du inte svarar"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} förfrågan till"
+msgstr[1] "{count} förfrågningar till"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "Neka"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld svarar inte."
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "Ett administratörslösenord krävs."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld känner inte till tjänsten."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "Porten är inte giltig."
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld kan inte göra detta."
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "Systemet använder inte systemd."
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "Okänt fel"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "Använd Systeminställningar för att ändra brandväggen."
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "OpenSnitch är inte installerat."
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "Det gick inte att öppna Systeminställningar."
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "Zonen finns inte."
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "Regeln finns inte längre."
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "”{typed}” är inte en känd tjänst eller port."
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "En annan installation pågår."
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch körs inte."
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "Anslutningen finns inte längre i listan."
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "Regeln ”{name}” blockerar detta. Stäng av den först."
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "till {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "till nätverket {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "på port {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "med {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "för kommandot ”{data}”"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "för användaren {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "via {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "till värdar som matchar {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "på listan {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "Vidarebefordrad: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ufw är inte installerat."
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw kan inte göra detta."
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "Systemet kan inte fråga efter ett lösenord här."

@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "De service ‘{name}’ is herstart."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "De service ‘{name}’ is niet meer actief."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "Een deel van het bureaublad is onverwacht gestopt"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "Meld…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "‘{name}’ is onverwacht gestopt"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "Open opnieuw"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "‘{name}’ kon niet worden geopend"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "Toon details"

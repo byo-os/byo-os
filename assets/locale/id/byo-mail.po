@@ -1,0 +1,455 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Port harus berupa angka."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Email"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Akun tidak ada."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Ini bukan alamat email yang valid."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Tidak ada server yang ditemukan untuk alamat ini."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Akun ini sudah ditambahkan."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Masukkan kata sandi."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Tidak dapat menulis ke disk: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Beberapa data akun tidak dapat dihapus: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Pesan yang diteruskan"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Dari"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Subjek"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Kepada"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Cc"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} menulis:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "Pada {date}, {who} menulis:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Sebelum aplikasi lain dapat menyambung, Anda harus menyalakan IMAP di pengaturan pada situs web penyedia."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google memerlukan kata sandi aplikasi, bukan kata sandi biasa Anda. Untuk membuatnya, Anda memerlukan Verifikasi 2 Langkah."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple memerlukan kata sandi khusus aplikasi, bukan kata sandi biasa Anda."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft hanya menerima aplikasi yang terdaftar padanya, dan tidak menerima kata sandi dari aplikasi lain. Email tidak terdaftar."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo memerlukan kata sandi aplikasi, bukan kata sandi biasa Anda. Buat di pengaturan akun Anda."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL memerlukan kata sandi aplikasi, bukan kata sandi biasa Anda. Buat di pengaturan akun Anda."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail memerlukan kata sandi aplikasi, bukan kata sandi biasa Anda. Buat di pengaturannya."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online memerlukan kata sandi terpisah untuk aplikasi email, yang dapat Anda atur di pusat pelanggan."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Aplikasi lain hanya dapat menyambung melalui Proton Mail Bridge. Jika berjalan di komputer ini, masukkan server dan kata sandi yang ditampilkannya."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Penyedia ini mungkin tidak mengizinkan masuk dengan kata sandi."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” bukan alamat email yang valid."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Masukkan setidaknya satu penerima."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Total lampiran tidak boleh lebih dari 50 MB."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Draf tidak ada."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "“{file}” tidak dapat dibaca: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "Sambungan terputus sebelum server mengonfirmasi pesan ini, jadi pesan mungkin sudah terkirim. Periksa folder Terkirim atau tanyakan kepada penerima sebelum mengirimnya lagi."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Hanya file yang dapat dilampirkan."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} tidak menawarkan enkripsi di port {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Server menutup sambungan."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "server tidak mengizinkan masuk dengan kata sandi"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Folder tidak ada."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Pesan ini tidak ada lagi."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Tidak ada file yang ditentukan."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "File tidak ada."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Jalur harus diawali dengan garis miring."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "File ini dapat berjalan sebagai program, jadi hanya dapat disimpan, tidak dibuka."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "File tidak dapat disimpan: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Tandai sebagai Dibaca"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Tandai sebagai Belum Dibaca"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Beri Bendera"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Hapus Bendera"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Penanda harus “seen” atau “flagged”."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "Arsip"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Pindahkan ke Sampah"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "Pindahkan"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Pesan tidak dapat dipindahkan antarakun."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Pesan ini sudah ada di tong sampah."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Hanya Tong Sampah dan Sampah yang dapat dikosongkan."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Tidak ada yang dapat diurungkan."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Tidak ada teks pencarian yang ditentukan."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Tidak ada akun."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Pesan ini terlalu besar untuk ditampilkan."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Server tidak dapat dijangkau saat ini."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Nama pengguna atau kata sandi salah."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Sertifikat server tidak dipercaya."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Kata sandi Anda terkunci."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Tidak ada kata sandi yang disimpan untuk akun ini."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Pesan ini sedang dipindahkan."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Pesan ini tidak ada lagi di server."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "Folder “{name}” tidak dapat dibuat di server: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Tanpa Subjek)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "Mengunduh “{subject}”"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Perubahan tidak dapat dibuat di server"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} pesan baru"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Balas"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Pesan tidak dapat diarsipkan"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "Mengirim “{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Nama server tidak valid."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Port tidak valid."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Tanpa enkripsi, hanya server di komputer ini yang dapat digunakan."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Server menolak nama pengguna atau kata sandi: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "Sertifikat {server} tidak dipercaya: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Server merespons: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Server mengirim respons tak terduga: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Server tidak merespons."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Server menolak sambungan."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "sertifikat telah kedaluwarsa, atau jam komputer ini salah"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "sertifikat belum berlaku, atau jam komputer ini salah"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "sertifikat untuk server lain"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "sertifikat telah dicabut"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "sertifikat tidak ditandatangani oleh otoritas yang dipercaya komputer ini. Seseorang mungkin sedang mencegat sambungan"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "sertifikat tidak valid"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} tidak dapat ditemukan."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} tidak menawarkan sambungan terenkripsi di port {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Pesan ini terlalu besar. Server menerima pesan hingga {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Server tidak mendukung karakter khusus dalam alamat."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Salah satu alamat tidak valid."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Kotak Masuk"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Draf"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "Terkirim"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Sampah"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Semua Email"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Folder telah berubah di server."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Draf ini tidak ada lagi."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Tidak ada akun untuk mengirim."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Pesan ini sudah sedang dikirim."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Pesan ini sedang dikirim."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "“{name}” tidak dapat dilampirkan: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Pesan ini sudah dikirim."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "“{subject}” tidak dapat dikirim"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Akun yang digunakan untuk menulisnya tidak ada lagi."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Pesan telah dikirim, tetapi tidak dapat ditambahkan ke folder Terkirim: {reason}"

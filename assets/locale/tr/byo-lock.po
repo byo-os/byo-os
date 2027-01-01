@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Oturum Aç"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Kilidini Aç"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Kullanıcı seçin"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Kullanıcı Değiştir"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Başka Bir Kullanıcı…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Klavyeyi Gizle"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Klavyeyi Göster"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Uyut"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Sistemi Kapat"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Oturum açılamadı"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Oturum başlatılamadı"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Ekran kilitlenemiyor"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Bu bilgisayarda parolalar denetlenemiyor."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Kilitle"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Parola yanlış"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Bu bilgisayarda parolalar denetlenemiyor"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Bu bilgisayarda parolalar denetlenemiyor ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Çok fazla deneme yapıldı. Daha sonra yeniden deneyin."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Kimlik doğrulanamadı ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Kilidi açmak için yukarı kaydırın"

@@ -1,0 +1,456 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "पोर्ट एक संख्या होना चाहिए।"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "मेल"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "खाता मौजूद नहीं है।"
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "यह मान्य ईमेल पता नहीं है।"
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "इस पते के लिए कोई सर्वर नहीं मिला।"
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "यह खाता पहले ही जोड़ा जा चुका है।"
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "पासवर्ड डालें।"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "डिस्क पर नहीं लिखा जा सका: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "खाते का कुछ डेटा डिलीट नहीं किया जा सका: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "फ़ॉरवर्ड किया गया संदेश"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "प्रेषक"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "विषय"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "प्रति"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Cc"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} ने लिखा:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date} को {who} ने लिखा:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "दूसरे ऐप के कनेक्ट होने से पहले आपको प्रदाता की वेबसाइट की सेटिंग्ज़ में IMAP चालू करना होगा।"
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google को आपके सामान्य पासवर्ड के बजाय ऐप पासवर्ड चाहिए। इसे बनाने के लिए 2-Step Verification ज़रूरी है।"
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple को आपके सामान्य पासवर्ड के बजाय ऐप के लिए ख़ास पासवर्ड चाहिए।"
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft सिर्फ़ अपने यहाँ रजिस्टर किए गए ऐप स्वीकार करता है, और दूसरों से कोई पासवर्ड नहीं। “मेल” रजिस्टर नहीं है।"
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo को आपके सामान्य पासवर्ड के बजाय ऐप पासवर्ड चाहिए। इसे अपने खाते की सेटिंग्ज़ में बनाएँ।"
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL को आपके सामान्य पासवर्ड के बजाय ऐप पासवर्ड चाहिए। इसे अपने खाते की सेटिंग्ज़ में बनाएँ।"
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail को आपके सामान्य पासवर्ड के बजाय ऐप पासवर्ड चाहिए। इसे उसकी सेटिंग्ज़ में बनाएँ।"
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online को ईमेल ऐप के लिए अपना अलग पासवर्ड चाहिए, जिसे आप ग्राहक केंद्र में सेट कर सकते हैं।"
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "दूसरे ऐप सिर्फ़ Proton Mail Bridge के ज़रिए कनेक्ट कर सकते हैं। अगर वह इस कंप्यूटर पर चल रहा है, तो उसके दिखाए गए सर्वर और पासवर्ड डालें।"
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "हो सकता है कि यह प्रदाता पासवर्ड से साइन इन करने की अनुमति न दे।"
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” मान्य ईमेल पता नहीं है।"
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "कम से कम एक प्राप्तकर्ता डालें।"
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "अटैचमेंट कुल मिलाकर 50 MB से बड़े नहीं हो सकते।"
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "ड्राफ़्ट मौजूद नहीं है।"
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "“{file}” को नहीं पढ़ा जा सकता: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "सर्वर के इस संदेश की पुष्टि करने से पहले कनेक्शन टूट गया, इसलिए हो सकता है कि यह भेजा जा चुका हो। इसे फिर से भेजने से पहले “भेजे गए” फ़ोल्डर देखें या प्राप्तकर्ता से पूछें।"
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "सिर्फ़ फ़ाइलें अटैच की जा सकती हैं।"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} पोर्ट {port} पर एन्क्रिप्शन की सुविधा नहीं देता।"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "सर्वर ने कनेक्शन बंद कर दिया।"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "यह पासवर्ड से साइन इन करने की अनुमति नहीं देता"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "फ़ोल्डर मौजूद नहीं है।"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "यह संदेश अब मौजूद नहीं है।"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "कोई फ़ाइल नहीं बताई गई।"
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "फ़ाइल मौजूद नहीं है।"
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "पाथ स्लैश से शुरू होना चाहिए।"
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "यह फ़ाइल प्रोग्राम के रूप में चल सकती है, इसलिए इसे सिर्फ़ सेव किया जा सकता है, खोला नहीं जा सकता।"
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "फ़ाइल सेव नहीं की जा सकी: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "पढ़ा हुआ चिह्नित करें"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "बिना पढ़ा चिह्नित करें"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "फ़्लैग करें"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "फ़्लैग हटाएँ"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "फ़्लैग “seen” या “flagged” होना चाहिए।"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "आर्काइव करें"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "जंक में ले जाएँ"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "ले जाएँ"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "संदेशों को एक खाते से दूसरे में नहीं ले जाया जा सकता।"
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "यह संदेश पहले से रद्दी में है।"
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "सिर्फ़ “रद्दी” और “जंक” को ख़ाली किया जा सकता है।"
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "पूर्ववत करने के लिए कुछ नहीं है।"
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "खोजने के लिए कोई टेक्स्ट नहीं दिया गया।"
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "कोई खाता नहीं है।"
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "यह संदेश दिखाने के लिए बहुत बड़ा है।"
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "सर्वर से अभी संपर्क नहीं हो सकता।"
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "यूज़र नाम या पासवर्ड ग़लत है।"
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "सर्वर का सर्टिफ़िकेट भरोसेमंद नहीं है।"
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "आपके पासवर्ड लॉक हैं।"
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "इस खाते का कोई पासवर्ड सेव नहीं है।"
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "यह संदेश ले जाया जा रहा है।"
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "यह संदेश अब सर्वर पर नहीं है।"
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "फ़ोल्डर “{name}” सर्वर पर नहीं बनाया जा सका: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(कोई विषय नहीं)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "“{subject}” को डाउनलोड किया जा रहा है"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "सर्वर पर एक बदलाव नहीं किया जा सका"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} नया संदेश"
+msgstr[1] "{count} नए संदेश"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "जवाब दें"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "संदेश आर्काइव नहीं किया जा सका"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "भेजा जा रहा है: “{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "सर्वर का नाम मान्य नहीं है।"
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "पोर्ट मान्य नहीं है।"
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "एन्क्रिप्शन के बिना सिर्फ़ इसी कंप्यूटर के सर्वर का उपयोग किया जा सकता है।"
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "सर्वर ने यूज़र नाम या पासवर्ड अस्वीकार किया: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server} का सर्टिफ़िकेट भरोसेमंद नहीं है: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "सर्वर का जवाब: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "सर्वर ने अनपेक्षित जवाब भेजा: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "सर्वर जवाब नहीं दे रहा है।"
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "सर्वर ने कनेक्शन अस्वीकार किया।"
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "इसकी अवधि ख़त्म हो गई है, या इस कंप्यूटर की घड़ी ग़लत है"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "यह अभी मान्य नहीं है, या इस कंप्यूटर की घड़ी ग़लत है"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "यह किसी दूसरे सर्वर के लिए है"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "इसे रद्द किया जा चुका है"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "इस पर ऐसी किसी संस्था के हस्ताक्षर नहीं हैं जिस पर यह कंप्यूटर भरोसा करता है। हो सकता है कि कोई कनेक्शन को बीच में रोक रहा हो"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "यह मान्य नहीं है"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} नहीं मिला।"
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} पोर्ट {port} पर एन्क्रिप्ट किए गए कनेक्शन की सुविधा नहीं देता।"
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "यह संदेश बहुत बड़ा है। सर्वर {limit} MB तक के संदेश स्वीकार करता है।"
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "सर्वर पतों में विशेष वर्णों को सपोर्ट नहीं करता।"
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "इनमें से एक पता मान्य नहीं है।"
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "इनबॉक्स"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "ड्राफ़्ट"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "भेजा गया"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "जंक"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "सभी मेल"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "सर्वर पर फ़ोल्डर बदल गया है।"
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "यह ड्राफ़्ट अब मौजूद नहीं है।"
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "भेजने के लिए कोई खाता नहीं है।"
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "यह संदेश पहले से भेजा जा रहा है।"
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "यह संदेश भेजा जा रहा है।"
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "“{name}” को अटैच नहीं किया जा सका: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "यह संदेश पहले ही भेजा जा चुका है।"
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "“{subject}” को नहीं भेजा जा सका"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "जिस खाते से यह लिखा गया था, वह अब मौजूद नहीं है।"
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "संदेश भेजा गया, लेकिन उसे “भेजे गए” फ़ोल्डर में नहीं जोड़ा जा सका: {reason}"

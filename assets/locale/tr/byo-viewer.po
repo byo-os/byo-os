@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "“{name}” dosyasındaki değişiklikler kaydedilsin mi?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "Kaydetmezseniz işaretlemeleriniz kaybolur."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "“{name}” değiştirilsin mi?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "Kırpma alanının dışındaki her şey silinecek. Bu işlemi geri alamazsınız."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "Kopyasını Kaydet…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "Gezinme"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "Sayfa {number, number}/{count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number}/{count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "Büyütme Düzeyi"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "Büyüt veya küçült"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "İşaretleme"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "Kenar Çubuğu"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "Kırp…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "Görüntüler ve belgeler"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "İşaretlemeyi Sil"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "Saydamlık Izgarası"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "Dolu Şekiller"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "Yeni İmza…"
+
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "İlk"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "Son"
+
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "Görüntüleyici"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "Görüntülemek için resim veya belge açın"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "Kopyasını Kaydet"
+
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} kopyası"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "Kopya, “{name}” ile aynı dosya türünde olmalıdır."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "Kopya kaydedilemedi"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "İşaretleme servisi çalışmıyor."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "Dosya kaydedilemedi"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "Kırp"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "Görüntü kaydedilemedi"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "Sığdır"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "Gerçek boyut"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "Varsayılan büyütme"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "Belge sayfalarını kenar çubuğunda göster"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "Saydam görüntülerin arkasında ızgara göster"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "Seç"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "Kalem"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "Vurgulayıcı"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "Silgi"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "Çizgi"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "Ok"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "Dikdörtgen"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "Oval"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/viewer/src/tools.rs
+msgid "Note"
+msgstr "Not"
+
+#: apps/viewer/src/tools.rs
+msgid "Number"
+msgstr "Sayı"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "İmza"
+
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "Bulanıklaştır"
+
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "Pikselleştir"
+
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "Karart"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "Kılcal"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "İnce"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Orta"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "Kalın"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "Çok kalın"
+
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "Çizim"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "Şekiller"
+
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "Sansürleme"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "Çizgi Genişliği"

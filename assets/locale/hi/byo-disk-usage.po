@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "नया स्कैन"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "फ़ोल्डर स्कैन करें…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "फिर से स्कैन करें"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "स्कैन करना रोकें"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "चुने गए फ़ोल्डर को फिर से स्कैन करें"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "पाथ कॉपी करें"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "सूची और मानचित्र"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "सिर्फ़ मानचित्र"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "सिर्फ़ सूची"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "ऊपर का फ़ोल्डर चुनें"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "साइडबार टॉगल करें"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "डिस्क उपयोग"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "प्रकार"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "फ़ाइलों का मानचित्र"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "दृश्य"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "वॉल्यूम"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "कोई वॉल्यूम नहीं मिला"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "होम"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "स्कैन करें"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "दूसरा फ़ोल्डर"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{total} में से {free} उपलब्ध"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "“{name}” को स्कैन किया जा रहा है"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "“{name}” को पढ़ा नहीं जा सका।"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "कुछ फ़ोल्डर पढ़े नहीं जा सके, इसलिए उनका आकार इसमें नहीं है।"
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "स्कैन रोक दिया गया, इसलिए आकार अधूरे हैं।"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "पढ़ा नहीं जा सकता"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "दूसरा वॉल्यूम"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "कहीं और गिना गया"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "क्लाउड में"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "स्कैन नहीं किया गया"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "लिंक"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "{path} में छोटी फ़ाइलें"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "रद्दी में डालना पूर्ववत करें"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "फिर से रद्दी में डालें"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "“{name}” को रीस्टोर नहीं किया जा सका"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "“{name}” को रद्दी में नहीं डाला जा सका"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "ऑडियो"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "आर्काइव और डिस्क इमेज"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "ऐप्लिकेशन"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "सोर्स कोड"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "डेटा"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” को नहीं खोला जा सकता"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "इसके नाम में ऐसे वर्ण हैं जो सपोर्ट नहीं किए जाते।"
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "“{name}” को रद्दी में डाला गया। इसकी जगह ख़ाली करने के लिए रद्दी ख़ाली करें।"
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "इस प्रकार की फ़ाइल के लिए कोई ऐप नहीं है।"
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "आइटम नहीं खोला जा सका"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "आकार"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "डिस्क पर आकार"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "फ़ाइल का आकार"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "दूसरे वॉल्यूम शामिल करें"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "अगले स्कैन से लागू होता है"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

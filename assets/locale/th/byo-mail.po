@@ -1,0 +1,455 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "พอร์ตต้องเป็นตัวเลข"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "เมล"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "ไม่มีบัญชีนี้"
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "นี่ไม่ใช่ที่อยู่อีเมลที่ถูกต้อง"
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "ไม่พบเซิร์ฟเวอร์สำหรับที่อยู่นี้"
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "เพิ่มบัญชีนี้ไว้แล้ว"
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "ป้อนรหัสผ่าน"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "เขียนลงดิสก์ไม่ได้: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "ลบข้อมูลบางส่วนของบัญชีไม่ได้: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "ข้อความที่ส่งต่อ"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "จาก"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "หัวเรื่อง"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "ถึง"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "สำเนา"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} เขียนว่า:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "เมื่อ {date} {who} เขียนว่า:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "ก่อนที่แอปอื่นจะเชื่อมต่อได้ คุณต้องเปิดใช้ IMAP ในการตั้งค่าบนเว็บไซต์ของผู้ให้บริการ"
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google ต้องใช้รหัสผ่านสำหรับแอปแทนรหัสผ่านปกติของคุณ หากต้องการสร้าง คุณต้องเปิดการยืนยันแบบ 2 ขั้นตอน"
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple ต้องใช้รหัสผ่านเฉพาะแอปแทนรหัสผ่านปกติของคุณ"
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft ยอมรับเฉพาะแอปที่ลงทะเบียนไว้ และไม่รับรหัสผ่านจากแอปอื่น เมลไม่ได้ลงทะเบียนไว้"
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo ต้องใช้รหัสผ่านสำหรับแอปแทนรหัสผ่านปกติของคุณ สร้างได้ในการตั้งค่าบัญชี"
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL ต้องใช้รหัสผ่านสำหรับแอปแทนรหัสผ่านปกติของคุณ สร้างได้ในการตั้งค่าบัญชี"
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail ต้องใช้รหัสผ่านสำหรับแอปแทนรหัสผ่านปกติของคุณ สร้างได้ในการตั้งค่าของ Fastmail"
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online ต้องใช้รหัสผ่านแยกต่างหากสำหรับแอปอีเมล ซึ่งคุณตั้งได้ในศูนย์บริการลูกค้า"
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "แอปอื่นเชื่อมต่อได้ผ่าน Proton Mail Bridge เท่านั้น หาก Bridge ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้ ให้ป้อนเซิร์ฟเวอร์และรหัสผ่านที่แสดง"
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "ผู้ให้บริการนี้อาจไม่อนุญาตให้ลงชื่อเข้าด้วยรหัสผ่าน"
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” ไม่ใช่ที่อยู่อีเมลที่ถูกต้อง"
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "ป้อนผู้รับอย่างน้อยหนึ่งคน"
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "ไฟล์แนบรวมกันต้องไม่เกิน 50 MB"
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "ไม่มีฉบับร่างนี้"
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "อ่าน “{file}” ไม่ได้: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "การเชื่อมต่อขาดหายก่อนที่เซิร์ฟเวอร์จะยืนยันข้อความนี้ ข้อความจึงอาจส่งไปแล้ว ตรวจสอบโฟลเดอร์ “ส่งแล้ว” หรือถามผู้รับก่อนส่งอีกครั้ง"
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "แนบได้เฉพาะไฟล์เท่านั้น"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} ไม่มีการเข้ารหัสบนพอร์ต {port}"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "เซิร์ฟเวอร์ปิดการเชื่อมต่อ"
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "ไม่อนุญาตให้ลงชื่อเข้าด้วยรหัสผ่าน"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "ไม่มีโฟลเดอร์นี้"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "ไม่มีข้อความนี้แล้ว"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "ไม่ได้ระบุไฟล์"
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "ไม่มีไฟล์นี้"
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "เส้นทางต้องขึ้นต้นด้วยเครื่องหมายทับ"
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "ไฟล์นี้ทำงานเป็นโปรแกรมได้ จึงบันทึกได้เท่านั้น แต่เปิดไม่ได้"
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "บันทึกไฟล์ไม่ได้: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "ทำเครื่องหมายว่าอ่านแล้ว"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "ทำเครื่องหมายว่ายังไม่ได้อ่าน"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "ติดธง"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "เอาธงออก"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "สถานะต้องเป็น “seen” หรือ “flagged”"
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "เก็บถาวร"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "ย้ายไปที่อีเมลขยะ"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "ย้าย"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "ย้ายข้อความระหว่างบัญชีไม่ได้"
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "ข้อความนี้อยู่ในถังขยะแล้ว"
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "ล้างได้เฉพาะถังขยะและอีเมลขยะเท่านั้น"
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "ไม่มีอะไรให้เลิกทำ"
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "ไม่ได้ระบุข้อความค้นหา"
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "ไม่มีบัญชี"
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "ข้อความนี้มีขนาดใหญ่เกินกว่าจะแสดงได้"
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "ติดต่อเซิร์ฟเวอร์ในขณะนี้ไม่ได้"
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "ใบรับรองของเซิร์ฟเวอร์ไม่น่าเชื่อถือ"
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "รหัสผ่านของคุณล็อกอยู่"
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "ไม่ได้บันทึกรหัสผ่านไว้สำหรับบัญชีนี้"
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "กำลังย้ายข้อความนี้อยู่"
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "ไม่มีข้อความนี้บนเซิร์ฟเวอร์แล้ว"
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "สร้างโฟลเดอร์ “{name}” บนเซิร์ฟเวอร์ไม่ได้: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(ไม่มีหัวเรื่อง)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "กำลังดาวน์โหลด “{subject}”"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "ทำการเปลี่ยนแปลงบนเซิร์ฟเวอร์ไม่ได้"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "ข้อความใหม่ {count} ข้อความ"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "เก็บถาวรข้อความไม่ได้"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "กำลังส่ง “{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "ชื่อเซิร์ฟเวอร์ไม่ถูกต้อง"
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "พอร์ตไม่ถูกต้อง"
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "หากไม่เข้ารหัส จะใช้ได้เฉพาะเซิร์ฟเวอร์บนคอมพิวเตอร์เครื่องนี้เท่านั้น"
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "เซิร์ฟเวอร์ปฏิเสธชื่อผู้ใช้หรือรหัสผ่าน: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "ใบรับรองของ {server} ไม่น่าเชื่อถือ: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "เซิร์ฟเวอร์ตอบว่า: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "เซิร์ฟเวอร์ส่งคำตอบที่ไม่คาดคิด: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "เซิร์ฟเวอร์ไม่ตอบสนอง"
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "เซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ"
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "ใบรับรองหมดอายุแล้ว หรือนาฬิกาของคอมพิวเตอร์เครื่องนี้ไม่ถูกต้อง"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "ใบรับรองยังไม่เริ่มมีผล หรือนาฬิกาของคอมพิวเตอร์เครื่องนี้ไม่ถูกต้อง"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "เป็นใบรับรองของเซิร์ฟเวอร์อื่น"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "ใบรับรองถูกเพิกถอนแล้ว"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "ใบรับรองไม่ได้ลงนามโดยหน่วยงานที่คอมพิวเตอร์เครื่องนี้เชื่อถือ อาจมีผู้ดักการเชื่อมต่อ"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "ใบรับรองไม่ถูกต้อง"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "ไม่พบ {server}"
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} ไม่มีการเชื่อมต่อแบบเข้ารหัสบนพอร์ต {port}"
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "ข้อความนี้มีขนาดใหญ่เกินไป เซิร์ฟเวอร์รับข้อความขนาดไม่เกิน {limit} MB"
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "เซิร์ฟเวอร์ไม่รองรับอักขระพิเศษในที่อยู่"
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "มีที่อยู่ที่ไม่ถูกต้อง"
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "กล่องขาเข้า"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "ฉบับร่าง"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "อีเมลขยะ"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "เมลทั้งหมด"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "โฟลเดอร์บนเซิร์ฟเวอร์เปลี่ยนไปแล้ว"
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "ไม่มีฉบับร่างนี้แล้ว"
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "ไม่มีบัญชีสำหรับส่ง"
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "กำลังส่งข้อความนี้อยู่แล้ว"
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "กำลังส่งข้อความนี้อยู่"
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "แนบ “{name}” ไม่ได้: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "ข้อความนี้ส่งไปแล้ว"
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "ส่ง “{subject}” ไม่ได้"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "ไม่มีบัญชีที่ใช้เขียนข้อความนี้แล้ว"
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "ส่งข้อความแล้ว แต่เพิ่มลงในโฟลเดอร์ “ส่งแล้ว” ไม่ได้: {reason}"

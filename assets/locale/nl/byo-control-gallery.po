@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Stel een vraag…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Toon laatste actie"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Niet beschikbaar"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Appel"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Banaan"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Kers"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Galerij van regelaars"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "Ga"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Fruit"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Aan of uit"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Aankruisvakken"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Gemengd"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Schakelaar"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Staat aan het begin aan."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Nog een schakelaar"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Een van meerdere"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Pop-upmenu"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Segmenten"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Keuzerondjes"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Nog niets gekozen"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Kies een vrucht"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Getallen"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Schuifknop"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Stepper"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Voortgang"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Niemand weet hoe lang"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Gewoon"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Belangrijkste"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Zonder rand"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Met een pictogram"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Soorten"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Grootten"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Extra groot"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Zo groot als de beschikbare ruimte"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Bel"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Velden"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Wat tekst"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "Leeg"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Je naam"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Niemand kan dit wijzigen"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Meerdere regels"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Eén regel\n"
+"En nog een"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Nog een pagina"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Onderdeel {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Waarschuwingen en bladen"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Er is iets misgegaan"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Eén knop"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Een gevaarlijke vraag"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Verwijder en Annuleer"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Bewaren"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Drie knoppen"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Een vraag om een naam"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Met een veld"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Een blad"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Met eigen velden en knoppen"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Toon…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Lunch"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Hele dag"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Regelaars"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Knoppen"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Lijsten"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Dialoogvensters"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Het bestand kon niet worden geopend."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Je hebt geen toestemming om het te lezen."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "‘Plan’ verwijderen?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "De wijzigingen in ‘Plan’ bewaren?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Anders gaan ze verloren."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Naam van de nieuwe map"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Nieuwe activiteit"

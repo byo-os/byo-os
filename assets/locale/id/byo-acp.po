@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "Masukkan nama"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "Perintah tidak lengkap atau memiliki tanda kutip yang tidak ditutup"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "“{line}” bukan variabel yang valid. Gunakan bentuk NAMA=nilai."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "“{name}” bukan nama variabel yang valid"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "“{name}” tampak seperti rahasia, tetapi variabel disimpan dalam file yang tidak dienkripsi. Masuklah dengan agen itu sendiri."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "Registri tidak memiliki agen"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "Ini memerlukan curl, yang belum diinstal"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "Daftar terlalu besar"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "Jangan pernah: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "Selalu: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "Jalankan {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "Baca {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "Ubah {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "Selalu Izinkan"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "Jangan Pernah Izinkan"
+
+#: libs/acp/src/asks.rs
+msgid "Input"
+msgstr "Input"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "“{title}” harus diisi"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "“{title}” terlalu pendek"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "“{title}” terlalu panjang"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "“{title}” bukan angka yang valid"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "“{title}” harus setidaknya {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "“{title}” harus paling banyak {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "Pilih setidaknya {least} untuk “{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "Pilih paling banyak {most} untuk “{title}”"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "Gambar yang ditempelkan"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "Sesi Baru"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "Agen terhenti karena layanan tempatnya berjalan berakhir."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} terhenti"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "Daftar agen tidak dapat disimpan"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "Agen"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "Agen ini tidak ada lagi dalam daftar."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} belum diinstal."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} belum diinstal. Untuk mendapatkannya, kunjungi {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "Folder “{folder}” tidak ada."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "Pesan sebelumnya tidak dapat ditampilkan"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "Agen ini tidak dapat melanjutkan sesi sebelumnya."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "Agen ini tidak mendukung gambar."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "Sesi sebelumnya tidak dapat didaftar"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} berhenti bekerja"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "Agen tidak dapat dimulai: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "Sudah keluar dari akun"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "Tidak dapat keluar dari akun"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} meminta Anda masuk"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "Agen menggunakan protokol versi {version}, tetapi aplikasi ini hanya mendukung versi {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "Agen menggunakan versi protokol yang tidak diketahui, tetapi aplikasi ini hanya mendukung versi {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "Agen mencapai batas outputnya"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "Agen mencapai batas permintaannya"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "Agen menolak untuk melanjutkan"
+
+#: libs/acp/src/link.rs
+msgid "Stopped"
+msgstr "Dihentikan"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} tidak dapat menyelesaikannya"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} selesai"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "Agen ini tidak mendukungnya."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "Tidak ada sesi sebelumnya"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "Agen telah dimulai ulang"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "Proses masuk gagal atau dibatalkan"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} menunggu jawaban Anda"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "Terjadi kesalahan"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "Agen berhenti."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "Program agen tidak dapat ditemukan."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "Agen berhenti dengan status {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "Agen berhenti tiba-tiba dengan sinyal {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "Agen berhenti tiba-tiba."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "Agen berhenti: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "sebuah pesan terlalu panjang"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "Respons agen tidak dapat dibaca: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(Audio, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "Gambar"

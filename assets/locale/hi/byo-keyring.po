@@ -1,0 +1,326 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "वेबसाइट शेयर करें…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "नया पासवर्ड"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "नया वॉल्ट…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "KeePass फ़ाइल खोलें…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "पासवर्ड इंपोर्ट करें…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "वॉल्ट का पासवर्ड बदलें…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "लॉक करें"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "यूज़र का नाम कॉपी करें"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "पासवर्ड कॉपी करें"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "कोड कॉपी करें"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "वेबसाइट खोलें"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "पासवर्ड"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "कोड वाले"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "कमज़ोर या दोहराए गए"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "डिलीट किए गए"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "अपने पासवर्ड एक जगह रखें"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "आपके पासवर्ड इस कंप्यूटर पर एक एन्क्रिप्ट की गई फ़ाइल में रहते हैं, जिसे सिर्फ़ आप अनलॉक कर सकते हैं। KeePass फ़ाइलों को सपोर्ट करने वाले दूसरे ऐप भी इसका उपयोग कर सकते हैं।"
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "वॉल्ट बनाएँ"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "मौजूदा फ़ाइल खोलें…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” लॉक है"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "अनलॉक करें"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "कोई पासवर्ड नहीं"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "कोई पासवर्ड नहीं चुना गया"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "इस पासवर्ड का अनुमान लगाना आसान है। इसे वेबसाइट पर या ऐप में बदलें, फिर यहाँ अपडेट करें।"
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "आप इस पासवर्ड का उपयोग कहीं और भी करते हैं। अगर यह किसी को पता चल जाए, तो ये सभी खाते ख़तरे में हैं।"
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "यूज़र का नाम"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "नोट्स"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "आप इसे 30 सेकंड तक पेस्ट कर सकते हैं।"
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "{time} को बदला गया"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "कोड"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} से॰"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "पासवर्ड संपादित करें"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "जनरेट करें"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "जैसे, {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "जैसे, ऑफ़िस"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "वेबसाइट या ऐप"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "या ईमेल पता"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "सेटअप कुंजी"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "वेबसाइट इसे अपने QR कोड के साथ दिखाती है"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "समूह"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "गोपनीय"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "मान"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "फ़ील्ड जोड़ें"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "गोपनीय फ़ील्ड जोड़ें"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "डिलीट करना पूर्ववत करें"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "फिर से डिलीट करें"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "यह पासवर्ड हमेशा के लिए डिलीट करें?"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "आपके कुछ बदलाव सेव नहीं हुए हैं"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "पहले अपने बदलाव सेव या रद्द करें।"
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "CSV फ़ाइलें"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "पासवर्ड इंपोर्ट करें"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "KeePass फ़ाइल खोलें"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "पासवर्ड {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "पासवर्ड सेवा नहीं चल रही है, या “पासवर्ड” ऐप को उसका उपयोग करने की अनुमति नहीं है।"
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "आइटम अब मौजूद नहीं है।"
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "आइटम में यह जानकारी नहीं है।"
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "वॉल्ट अब मौजूद नहीं है।"
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "कार्रवाई पूरी नहीं की जा सकी"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "{count} पासवर्ड इंपोर्ट किया गया"
+msgstr[1] "{count} पासवर्ड इंपोर्ट किए गए"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "मूल फ़ाइल डिलीट करें। उसमें मौजूद पासवर्ड कोई भी पढ़ सकता है।"
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 मिनट"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 मिनट"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 मिनट"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 मिनट"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 घंटा"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 वर्ण"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 वर्ण"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 वर्ण"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 वर्ण"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 वर्ण"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "इतने समय बाद अपने-आप लॉक करें"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "नए पासवर्ड"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "लंबाई"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "चिह्न शामिल करें"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "मिलते-जुलते वर्णों से बचें"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "जैसे 0 और O"

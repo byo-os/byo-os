@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "Kopieer codepunt"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "Kopieer voor HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "Kopieer naam"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "Favoriet"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "Toon in blok"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "Codepunt"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "Blok"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "Schrift"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "Categorie"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "Emoji-versie"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "Escapereeks"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "Speciale tekens"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "Symbolen"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "Schriften"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "Blokken"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} teken"
+msgstr[1] "{count} tekens"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "Categorieën"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Verwijder uit favorieten"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Voeg toe aan favorieten"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "Naam, code of teken"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "Selecteer een teken om details te zien"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "Ook bekend als"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "Trefwoorden"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "Verwant"

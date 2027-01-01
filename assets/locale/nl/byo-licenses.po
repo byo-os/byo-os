@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "Code"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Lettertypen en afbeeldingen"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Gegevens"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "Optionele software"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian-pakketten"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine-pakketten"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (standaardtekst)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "Gebruikt om {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "het bestand is onvolledig"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "het bestand is te groot"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Open website"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Kopieer licentietekst"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Overzicht"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Wis alle filters"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} pakket"
+msgstr[1] "{count} pakketten"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Alles"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Deze computer"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} pakket, laden…"
+msgstr[1] "{count} pakketten, laden…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Website"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "Toon {count} pakket"
+msgstr[1] "Toon {count} pakketten"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Wis alles"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "De lijst met onderdelen van BYO/OS ontbreekt."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "De lijst met onderdelen van BYO/OS aanmaken…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Kan de lijst niet aanmaken: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Maak lijst aan"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Voer byo-licenses-collect uit in de bronmap om deze aan te maken."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Licentie onbekend"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "Waarschijnlijk {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "Er is op deze computer geen licentie-informatie gevonden."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Er zijn geen pakketten die aan de filters voldoen."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Dit pakket bevat geen licentietekst."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "Het licentiebestand kan niet worden gelezen."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} pakket gebruikt deze tekst."
+msgstr[1] "{count} pakketten gebruiken deze tekst."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Alleen het begin wordt getoond, omdat de tekst heel lang is."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "Gebruikt in alle BYO/OS-programma’s"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Gebruikt in {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Gebruikt in {programs} en nog {count}"
+msgstr[1] "Gebruikt in {programs} en nog {count} andere"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Auteursrecht"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "en nog {count}"
+msgstr[1] "en nog {count}"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "van {count} rechthebbende"
+msgstr[1] "van {count} rechthebbenden"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Grootste rechthebbenden"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "Over"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Versie {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "Over {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Opensourcevermeldingen"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Licenties"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "Kan {program} niet starten: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Er is geen reden opgegeven."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Geen enkele app kan deze website openen"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Kan het bestand niet tonen"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Geen enkele app kan mappen openen."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "De licentielijst aanmaken"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Kan het onderdeel niet openen"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Rechthebbenden"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Meer…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Gebruikt in"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Publiek domein"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Permissief"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Zwakke copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Sterke copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Geen voorwaarden"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Weinig voorwaarden, zoals het behouden van vermeldingen"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Wijzigingen moeten open source blijven"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Werken die het bevatten, moeten open source blijven"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Onbekende of aangepaste voorwaarden"

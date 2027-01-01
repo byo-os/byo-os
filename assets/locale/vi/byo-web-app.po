@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Không thể cập nhật ứng dụng"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Không thể xóa dữ liệu của ứng dụng: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Không thể mở mục này trong ứng dụng"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "Có quá nhiều văn bản bên trong."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Mở trong trình duyệt"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Gỡ bỏ ứng dụng…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Tải lại trang"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Hiển thị nút điều hướng"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Ẩn thanh tiêu đề"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Mở trang web khác tại đây"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Quay lại và tiến"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Tìm trong trang"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Không tìm thấy"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} không thuộc {name} nên đã được mở trong trình duyệt."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} tiếp tục tại {site}, có thể để đăng nhập."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Mở tại đây"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} nhận một bản sao của những gì bạn mở bằng ứng dụng này."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Không hỏi lại"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "Đổi tên “{name}” thành “{new}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "Thay đổi biểu tượng của “{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} muốn thay đổi tên và biểu tượng của ứng dụng này."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} muốn thay đổi tên của ứng dụng này."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} có biểu tượng mới cho ứng dụng này."
+
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Thay đổi"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Không thay đổi"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "Trang web không bị ảnh hưởng và bạn có thể cài đặt lại ứng dụng từ trình duyệt. Dữ liệu của ứng dụng bao gồm, chẳng hạn, trạng thái đăng nhập của bạn."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Xóa cả dữ liệu của ứng dụng"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "Kết nối với trang web không được mã hóa."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Không thể liên lạc với trang web."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "Trang web mất quá nhiều thời gian để phản hồi."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "Trang web không gửi dữ liệu được yêu cầu."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "Trang web đã gửi phản hồi không hợp lệ."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Chỉ trang web mới có thể được cài đặt làm ứng dụng."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Chỉ trang web được mã hóa (https) mới có thể được cài đặt làm ứng dụng."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "Mở “{file}” trong “{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "Mở {count} mục trong “{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "Không thể mở “{file}”"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "Không thể mở {count} mục"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "Bạn có thể mở tối đa {count} tệp cùng lúc."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "Không thể đọc “{name}”: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "Ứng dụng web có thể mở tối đa {most} MB cùng lúc."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "Từ {site}"

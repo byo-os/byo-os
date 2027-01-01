@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Pemindaian Baru"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Pindai Folder…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Pindai Lagi"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Hentikan Pemindaian"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Pindai Lagi Folder yang Dipilih"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Salin Jalur"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Daftar dan Peta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Hanya Peta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Hanya Daftar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Pilih Folder Induk"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Tampilkan atau Sembunyikan Bar Samping"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Penggunaan Disk"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Jenis"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Peta file"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "Tampilan"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Volume"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Volume tidak ditemukan"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Folder"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Rumah"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Pindai"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Folder lain"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} tersedia dari {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Memindai “{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "“{name}” tidak dapat dibaca."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Beberapa folder tidak dapat dibaca, jadi ukurannya tidak disertakan."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Pemindaian dihentikan, jadi ukuran tidak lengkap."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Tidak dapat dibaca"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Volume lain"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Dihitung di tempat lain"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "Di cloud"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Tidak dipindai"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "Tautan"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "File kecil di {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Urungkan Pindahkan ke Tong Sampah"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Ulangi Pindahkan ke Tong Sampah"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Tidak dapat memulihkan “{name}”"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Tidak dapat memindahkan “{name}” ke Tong Sampah"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Arsip dan image disk"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Aplikasi"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Kode sumber"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Data"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” tidak dapat dibuka"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Namanya berisi karakter yang tidak didukung."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Pilih Folder"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "“{name}” dipindahkan ke Tong Sampah. Kosongkan Tong Sampah untuk mengosongkan ruangnya."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Tidak ada aplikasi untuk jenis file ini."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Tidak dapat membuka item"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Ukuran"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Ukuran di disk"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Ukuran file"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Sertakan volume lain"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Berlaku untuk pemindaian berikutnya"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} file"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

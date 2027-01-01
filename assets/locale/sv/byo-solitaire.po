@@ -1,0 +1,227 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Gul"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Mellanljus"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Mellanmörk"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "Slott"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Romber"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Fiskar"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Löv"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Natt"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Robot"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Vågor"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Spel"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Ny giv"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Starta om det här spelet"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Kortbaksidor …"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Dra från talongen"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Flytta alla till grundhögarna"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "Tips"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Statusfält"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Visa kontur vid dragning"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Så här spelar du"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Patiens"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Ångra och gör om"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Flytta till grundhögarna"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Kortbaksidor"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Poäng: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Tid: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Kortbaksidor"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Hudton"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Tidsbonus: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Tid: {count} sekund"
+msgstr[1] "Tid: {count} sekunder"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Du vann"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Ge igen"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Flytta alla kort till de fyra grundhögarna längst upp till höger, varje färg i ordning från ess till kung."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "I de sju kolumnerna lägger du ett kort på ett som är ett steg högre och av motsatt färg. Du kan flytta flera kort tillsammans om de ligger i ordning. Endast en kung kan läggas i en tom kolumn."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Klicka på talongen för att dra kort. Dubbelklicka på ett kort för att flytta det till dess grundhög, eller högerklicka var som helst för att flytta alla kort som passar."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Standardpoäng: 10 poäng för ett kort som flyttas till en grundhög och 5 för att flytta ett från talongen till en kolumn eller vända ett. Att ta tillbaka ett kort från en grundhög kostar 15, och var 10:e sekund kostar 2. Extra genomgångar av talongen kostar 100 efter den första om du drar ett kort och 20 efter den tredje om du drar tre. Du får en tidsbonus om du vinner."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Vegas-poäng: ett spel kostar $52 och varje kort på en grundhög ger $5. Du får bara gå igenom talongen en gång, eller tre gånger om du drar tre kort."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Tangentbord: använd piltangenterna för att markera kort, och uppil för att markera fler i en kolumn. Tryck på mellanslag eller retur för att ta upp eller lägga ned dem, på D för att dra, på F för att flytta ett kort till dess grundhög, på A för att flytta alla och på H för ett tips."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "Det finns inga fler drag. Ge igen eller ångra ett drag."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "De här korten kan inte läggas där."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "Börjar gälla med nästa spel"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Dra från talongen"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "Ett kort"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "Tre kort"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Poängräkning"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "Standard"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Spel på tid"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Ackumulerade Vegas-poäng"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Följer med från spel till spel"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Vänd kort automatiskt"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "När de friläggs"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Visa statusfältet"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Visa kontur vid dragning"

@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "बायाँ आधा"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "दायाँ आधा"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "ऊपरी आधा"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "निचला आधा"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "ऊपर बाएँ"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "ऊपर दाएँ"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "नीचे बाएँ"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "नीचे दाएँ"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "बायाँ तिहाई"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "बीच का तिहाई"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "दायाँ तिहाई"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "बाएँ दो तिहाई"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "दाएँ दो तिहाई"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "{app} का परिचय"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "कंसोल"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "{app} को छिपाएँ"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "{app} को बंद करें"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "मिनिमाइज़ करें"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "भरें"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "स्थानांतरित करें और आकार बदलें"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "पिछले आकार पर लौटें"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "शैली मिलाकर पेस्ट करें"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "ढूँढें और बदलें…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "बोलना शुरू करें"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "बोलना रोकें"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "डिक्टेशन शुरू करें"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "पिछला टैब दिखाएँ"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "अगला टैब दिखाएँ"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "सभी टैब दिखाएँ"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "टैब को नई विंडो में ले जाएँ"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "सभी विंडो मर्ज करें"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "इमोजी और चिह्न"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "{app} सहायता"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "स्पेस में ले जाएँ"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "नया स्पेस"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "{screen} पर ले जाएँ"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "सभी को सामने लाएँ"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "विंडो"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (मिनिमाइज़ की गई)"

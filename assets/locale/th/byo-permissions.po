@@ -1,0 +1,251 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "อนุญาตให้ “{name}” เปลี่ยนกฎไฟร์วอลล์หรือไม่"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "คำขออีก {count} รายการ"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "เพิ่ม {count} กฎ"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "เอาออก {count} กฎ"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "เปลี่ยนลำดับของกฎ"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "ไม่ได้ติดตั้ง polkit-agent-helper-1 ซึ่งเป็นส่วนหนึ่งของ polkit"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "การตรวจสอบสิทธิ์ล้มเหลว: polkit ตอบกลับอย่างไม่คาดคิด"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "การตรวจสอบสิทธิ์ล้มเหลว: polkit หยุดทำงานกะทันหัน"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "การตรวจสอบสิทธิ์ล้มเหลว"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "ต้องตรวจสอบสิทธิ์"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "กำลังตรวจสอบสิทธิ์…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "ป้อนรหัสผ่านของ {name}"
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "เลือกผู้ใช้แล้วป้อนรหัสผ่านของผู้ใช้นั้น"
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "ตรวจสอบสิทธิ์"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "ร้องขอโดยโปรแกรมที่ไม่รู้จัก"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "ร้องขอโดย {program}"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "คำสั่ง: {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action} จาก {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "กระบวนการ {number} ซึ่งเป็นของผู้ใช้อื่นหรือสิ้นสุดไปแล้ว"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "แอปนี้จะเห็นทุกอย่างบนหน้าจอ รวมถึงแอปอื่นๆ"
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "แอปนี้จะพิมพ์และคลิกในแอปอื่นได้เสมือนเป็นคุณ"
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "แอปนี้จะเปิดกล้องเพื่ออ่านคิวอาร์โค้ดได้ โดยจะได้รับข้อความในโค้ด แต่ไม่ได้รับภาพ"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงข้อมูลของทุกคนในสมุดที่อยู่ได้"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "แอปนี้จะอ่านเมลทั้งหมดและส่งเมลในนามของคุณได้"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "แอปนี้จะอ่านข้อความทั้งหมดและส่งข้อความในนามของคุณได้"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงเตือนความจำทั้งหมดได้"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงกิจกรรมทั้งหมดได้"
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "แอปนี้จะให้ผู้ให้บริการที่คุณเลือกไว้ในการตั้งค่าเขียนข้อความใหม่ แปล และสรุปข้อความได้"
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "แอปนี้จะอ่านรหัสผ่านทั้งหมดได้ขณะที่ปลดล็อกอยู่"
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "แอปนี้จะแสดงการแจ้งเตือนได้ขณะที่คุณใช้แอปอื่น"
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "แอปนี้จะตอบสนองต่อปุ่มบางปุ่มได้ขณะที่คุณใช้แอปอื่น"
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "แอปนี้จะอ่านสิ่งที่คุณคัดลอกไว้ได้ แม้คุณจะไม่ได้วาง"
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "แอปนี้จะเห็นชื่อของเครือข่ายและอุปกรณ์ ซึ่งอาจเปิดเผยตำแหน่งที่ตั้งของคุณ"
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "แอปนี้จะอ่านและเปลี่ยนแปลงทุกอย่างในโฟลเดอร์บ้านและบนดิสก์อื่นๆ ได้"
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "แอปนี้จะส่งข้อมูลใดก็ได้ที่เข้าถึงได้ผ่านเครือข่าย"
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "อนุญาตทุกอย่าง รวมถึงการพิมพ์ในแอปอื่นและการดูหน้าจอของคุณ"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "อนุญาตให้อ่านรหัสผ่านขณะที่ปลดล็อกอยู่"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "อนุญาตให้อ่านหรือจำลองการพิมพ์และการคลิกของคุณ"
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "อนุญาตให้เห็นสิ่งที่อยู่บนหน้าจอ"
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "อนุญาตให้อ่านสิ่งที่คุณคัดลอกไว้"
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "อนุญาตให้เริ่ม ออกจาก หรือเปลี่ยนแปลงโปรแกรมอื่น"
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "อนุญาตให้เปลี่ยนสิ่งที่ผู้อื่นเชื่อมต่อได้บนคอมพิวเตอร์เครื่องนี้"
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "มีผลกับมากกว่าหนึ่งโปรแกรม"
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "บางส่วนของเดสก์ท็อปอาจหยุดทำงาน"
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "อนุญาตให้ “{name}” {question} หรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "อนุญาตให้ “{name}” ดูและบันทึกวิดีโอหน้าจอของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "อนุญาตให้ “{name}” ควบคุมแอปอื่นหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "อนุญาตให้ “{name}” ใช้กล้องเพื่อสแกนโค้ดหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "อนุญาตให้ “{name}” ใช้รายชื่อติดต่อของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "อนุญาตให้ “{name}” ใช้เมลของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "อนุญาตให้ “{name}” ใช้ข้อความของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "อนุญาตให้ “{name}” ใช้เตือนความจำของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "อนุญาตให้ “{name}” ใช้ปฏิทินของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "อนุญาตให้ “{name}” ใช้เครื่องมือการเขียนหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "อนุญาตให้ “{name}” อ่านรหัสผ่านของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "อนุญาตให้ “{name}” ส่งการแจ้งเตือนถึงคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "อนุญาตให้ “{name}” ใช้ปุ่มลัดทั่วทั้งระบบหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "อนุญาตให้ “{name}” อ่านคลิปบอร์ดของคุณหรือไม่"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "อนุญาตให้ “{name}” ค้นหาเครือข่ายและอุปกรณ์ใกล้เคียงหรือไม่"

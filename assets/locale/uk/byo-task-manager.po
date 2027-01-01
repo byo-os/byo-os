@@ -1,0 +1,617 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Завершити…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Примусово завершити…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "Програми"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Процеси"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Продуктивність"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Енергія"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Завдання"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Списком"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Деревом"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Графік для кожного ядра"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Очистити недавні завдання"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "Процесор"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Користувач"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Живлення"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Середнє"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Пробуджень/с"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Вплив на енергоспоживання"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Диспетчер завдань"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Сторінки"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "Вигляд"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number} %"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Не відповідає"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "Вибрано {count}"
+msgstr[1] "Вибрано {count}"
+msgstr[2] "Вибрано {count}"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} процес"
+msgstr[1] "{count} процеси"
+msgstr[2] "{count} процесів"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "Процесор {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Пам’ять {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "Примусово завершити «{name}»?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "Завершити «{name}»?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "Примусово завершити {count} процес?"
+msgstr[1] "Примусово завершити {count} процеси?"
+msgstr[2] "Примусово завершити {count} процесів?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "Завершити {count} процес?"
+msgstr[1] "Завершити {count} процеси?"
+msgstr[2] "Завершити {count} процесів?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Можливо, спершу вам запропонують зберегти зміни."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Незбережені зміни буде втрачено."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Це частина BYO/OS. Більшість частин перезапускаються автоматично, але завершення деяких із них, наприклад композитора, закриває всі програми. Незбережені зміни буде втрачено."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Примусово завершити"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "Ідентифікатор процесу"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Батьківський процес"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Запущено"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "Час роботи"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Прочитано з диска"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Записано на диск"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Виконуваний"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Команда"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Робоча папка"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} КБ"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} МБ"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Сокети"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Ядра"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Логічні процесори"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "Кеш L{level}"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Продуктивні ядра"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Енергоощадні ядра"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "Ядра: {name}"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "Кеш L1 на ядро"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "Кеш L2"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "Кеш L3"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Кешовано"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Виділено"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Віртуальний диск"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Жорсткий диск"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "Не вдалося завершити «{name}»"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "У вас немає дозволу завершити цей процес."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Процес не знайдено."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} ГГц"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "Графічний процесор"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Завантаженість"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Швидкість"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "Потоки"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Час роботи"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Завантаженість (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Завантаженість кожного ядра (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "Використовується"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Підкачка"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Читання (суцільна), запис (пунктир)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Час активності (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Час активності"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "Прочитано"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "Запис"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Ємність"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Прочитано від запуску"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Записано від запуску"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Отримано (суцільна), надіслано (пунктир)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Інтерфейс"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Адреси"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC-адреса"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Усього отримано"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Усього надіслано"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "Отримано"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "Надіслано"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Заряд (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Заряд"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Потужність заряджання"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Загалом"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Кожне ядро"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Запобігає сну"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Потужність системи"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "Потужність процесора"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Пам’ять (спільна з процесором)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Температура"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "Виміряно macOS, лише для ваших власних процесів."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "Приблизно обчислено за використанням процесора й графіки та пробудженнями. 100 відповідає одному ядру за повного навантаження."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "Загальна потужність недоступна. На цьому комп’ютері її можуть зчитувати лише адміністратори."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "Загальна потужність недоступна. Цей комп’ютер зараз її не повідомляє."
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Модель"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Напруга"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} В"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "Стан здоров’я"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Кількість циклів"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "Від акумулятора"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Під’єднано до мережі, не заряджається"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "Заряджається"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Заряджено"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} мВт"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} Вт"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, {time} до повного заряду"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, залишилося {time}"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Доступно"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Вільно"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Щосекунди"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "Кожні 2 секунди"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "Кожні 5 секунд"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "Кожні 10 секунд"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "Відкрити в програмі"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Оновлювати процеси"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Запитувати перед завершенням програм і процесів"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "Тло"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/с"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} із {total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "Очікує"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Помилка"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Скасовано"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Завершено"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Немає завдань"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "Тут з’являються завантаження, копіювання та інші тривалі завдання, поки вони виконуються."
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state}, {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/с"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} с"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} хв"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} год {minutes} хв"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} д {hours} год"

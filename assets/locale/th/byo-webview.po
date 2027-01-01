@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "อนุญาตให้ {site} ใช้กล้องของคุณหรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "อนุญาตให้ {site} ใช้ไมโครโฟนของคุณหรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "อนุญาตให้ {site} ใช้ตำแหน่งที่ตั้งของคุณหรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "อนุญาตให้ {site} แสดงการแจ้งเตือนหรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "อนุญาตให้ {site} ใช้คุณสมบัติที่ถูกจำกัดหรือไม่"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} แจ้งว่า"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "ลงชื่อเข้า {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "ออกจากหน้านี้หรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "อนุญาตให้ {site} เปิดแอปอื่นหรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "อนุญาตให้ {site} อ่านคลิปบอร์ดหรือไม่"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "เลือกสี"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "เลือกเวลา"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "เลือกเดือน"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "เลือกสัปดาห์"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "เลือกวันที่"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "หน้านี้หยุดทำงาน"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "รหัสผ่าน"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "สิ่งที่คุณป้อนไม่ได้เข้ารหัส ผู้อื่นบนเครือข่ายอ่านได้"
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "การเปลี่ยนแปลงที่คุณทำอาจไม่ได้รับการบันทึก"
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "หน้าอื่นไม่ได้รับผลกระทบ"
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "อยู่ต่อ"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "ออก"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "ดาวน์โหลดจาก {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "จาก {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "ไฟล์ที่รองรับ"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "เอนจินของเว็บหยุดทำงานกะทันหัน"
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "แสดงหน้านี้ไม่ได้"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "เว็บไซต์นี้เปลี่ยนเส้นทางไปที่ {site} ซึ่งเปิดที่นี่ไม่ได้"
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "ค้นหา “{words}” บนเว็บ"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "เอนจินของเบราว์เซอร์หยุดทำงานหลายครั้ง"
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "เปิดที่อยู่นี้ที่นี่ไม่ได้"
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "เปิดลิงก์ในเบราว์เซอร์"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "คัดลอกลิงก์"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "บันทึกลิงก์เป็น…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "บันทึกรูปภาพเป็น…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "คัดลอกรูปภาพ"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "ไม่พบคำที่ใกล้เคียง"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "เรียนรู้การสะกดคำ"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "ละเว้นการสะกดคำ"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "เลือกข้อความที่ต้องการใช้เครื่องมือการเขียน"
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "ไม่ได้เลือกข้อความ"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "คัดลอกข้อความใหม่"

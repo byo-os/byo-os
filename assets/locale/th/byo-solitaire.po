@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "สีเหลือง"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "สว่างปานกลาง"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "เข้มปานกลาง"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "ปราสาท"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "ข้าวหลามตัด"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "ปลา"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "ใบไม้"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "กลางคืน"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "หุ่นยนต์"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "คลื่น"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "เกม"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "แจกไพ่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "เริ่มเกมนี้ใหม่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "ลายหลังไพ่…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "จั่วจากกองไพ่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "ย้ายทั้งหมดไปที่กองฐาน"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "คำใบ้"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "แถบสถานะ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "ลากแบบเส้นขอบ"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "วิธีเล่น"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "โซลิแทร์"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "เลิกทำและทำกลับมาใหม่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "ย้ายไปที่กองฐาน"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "ลายหลังไพ่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "คะแนน: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "เวลา: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "ลายหลังไพ่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "สีผิว"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "โบนัสเวลา: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "เวลา: {count} วินาที"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "คุณชนะ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "แจกไพ่ใหม่"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "ย้ายไพ่ทั้งหมดไปที่กองฐานสี่กองทางขวาบน โดยเรียงแต่ละดอกตามลำดับจากเอซถึงคิง"
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "ในเจ็ดแถว ให้วางไพ่บนไพ่ที่มีแต้มสูงกว่าหนึ่งแต้มและเป็นสีตรงข้าม คุณย้ายไพ่หลายใบพร้อมกันได้หากเรียงลำดับกันอยู่ มีเพียงคิงเท่านั้นที่วางในแถวว่างได้"
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "กดกองจั่วเพื่อจั่วไพ่ คลิกสองครั้งที่ไพ่เพื่อย้ายไปที่กองฐาน หรือคลิกขวาที่ใดก็ได้เพื่อย้ายไพ่ทั้งหมดที่วางได้"
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "การให้คะแนนแบบมาตรฐาน: ได้ 10 คะแนนเมื่อย้ายไพ่ไปที่กองฐาน และ 5 คะแนนเมื่อย้ายไพ่จากกองจั่วไปที่แถวหรือหงายไพ่ การนำไพ่กลับจากกองฐานเสีย 15 คะแนน และเสีย 2 คะแนนทุก 10 วินาที การวนกองจั่วเพิ่มเสีย 100 คะแนนหลังจากรอบแรกหากจั่วครั้งละหนึ่งใบ และ 20 คะแนนหลังจากรอบที่สามหากจั่วครั้งละสามใบ คุณจะได้โบนัสเวลาหากชนะ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "การให้คะแนนแบบเวกัส: แต่ละเกมมีค่าใช้จ่าย $52 และไพ่แต่ละใบบนกองฐานได้ $5 คุณวนกองจั่วได้เพียงรอบเดียว หรือสามรอบหากจั่วครั้งละสามใบ"
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "แป้นพิมพ์: ใช้ปุ่มลูกศรเพื่อเลือกไพ่ และกดลูกศรขึ้นเพื่อเลือกไพ่ในแถวเพิ่ม กด Space หรือ Enter เพื่อหยิบหรือวางไพ่ กด D เพื่อจั่ว กด F เพื่อย้ายไพ่ไปที่กองฐาน กด A เพื่อย้ายทั้งหมด และกด H เพื่อดูคำใบ้"
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "ไม่มีทางเดินแล้ว แจกไพ่ใหม่หรือเลิกทำการเดินล่าสุด"
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "วางไพ่เหล่านี้ตรงนั้นไม่ได้"
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "เริ่มตั้งแต่เกมถัดไป"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "จั่วจากกองไพ่"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "หนึ่งใบ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "สามใบ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "การให้คะแนน"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "เวกัส"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "เกมแบบจับเวลา"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "คะแนนเวกัสสะสม"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "ยกคะแนนไปเกมถัดไป"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "หงายไพ่โดยอัตโนมัติ"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "เมื่อไม่มีไพ่อื่นทับ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "แสดงแถบสถานะ"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "ลากแบบเส้นขอบ"

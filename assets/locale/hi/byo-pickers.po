@@ -1,0 +1,916 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "चुनें"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "पेन"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "हाइलाइटर"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "इरेज़र"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "रेखा"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "तीर"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "आयत"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "अंडाकार"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "नोट"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "संख्या"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "हस्ताक्षर"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "धुँधला करें"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "पिक्सलेट करें"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "काला करें"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "बाल जैसी"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "पतली"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "मध्यम"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "मोटी"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "बहुत मोटी"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "यह फ़ाइल नहीं खोली जा सकती: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "इमेज सिर्फ़ PNG, JPEG या WebP के रूप में सेव की जा सकती हैं"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "ऐनिमेटेड इमेज सिर्फ़ कॉपी के रूप में सेव की जा सकती हैं"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "फ़ाइल सेव नहीं की जा सकती: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "ड्रॉइंग"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "आकृतियाँ"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "जानकारी छिपाना"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "रेखा की चौड़ाई"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "भरी हुई आकृतियाँ"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "नया हस्ताक्षर…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "यहाँ हस्ताक्षर करें"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "कोई फ़ाइल खुली नहीं है"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "पाथ पूरा होना चाहिए"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "व्हील"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "स्लाइडर"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "पैलेट"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "इमेज"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "क्रेयॉन"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "स्लेटी"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "अधिक"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "ह्यू और सैचुरेशन"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "स्पेक्ट्रम"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "इमेज खोलें…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "नहीं खोला जा सकता"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "कोई क्रेयॉन चुनें"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "क्रेयॉन का नया डिब्बा शुरू करें?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "सभी ऐप में सारे क्रेयॉन फिर से पूरी लंबाई के हो जाएँगे।"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "नया डिब्बा"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "रंग पैलेट में जोड़ें"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "रंग"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "कोई रंग नहीं"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "स्क्रीन से रंग चुनें"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "पिछला रंग"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "रंग सेव करें"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "नया पैलेट"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "पैलेट का नाम बदलें"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "पैलेट डिलीट करें"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "क्रेयॉन का नया डिब्बा…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "मेरे रंग"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "इमेज चुनें"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "चुनें"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "रंग चुनें"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "रंग दिखाएँ…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "दमकल"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "लाल शिमला मिर्च"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "अलाव"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "ख़ुबानी का जैम"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "गेंदा"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "टैक्सी"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "नींबू का छिलका"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "नाशपाती का छिलका"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "हरा सेब"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "टेनिस कोर्ट"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "गुलाब का फल"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "रसभरी"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "फ़्लैमिंगो"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "सैमन मछली"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "आड़ू का रोआँ"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "कस्टर्ड"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "नींबू सोडा"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "बसंत की पत्ती"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "पुदीने की चाय"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "चीड़ की पत्ती"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "चुकंदर"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "फ़्यूशिया की झाड़ी"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "बबल गम"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "ऑर्किड"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "विस्टेरिया"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "लैवेंडर का खेत"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "बैंगनी शाम"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "अंगूर सोडा"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "बैंगन"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "आलूबुख़ारे का केक"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "आधी रात की ट्रेन"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "स्कूल यूनिफ़ॉर्म"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "ब्लूप्रिंट"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "कॉर्नफ़्लावर"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "स्विमिंग पूल"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "साफ़ आसमान"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "ग्लेशियर"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "बंदरगाह की धुंध"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "लैगून"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "मोर"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "टॉफ़ी"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "टेराकोटा"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "दालचीनी"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "कोको पाउडर"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "कॉफ़ी बीन"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "बिस्किट"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "रेत का महल"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "तिनके की टोपी"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "ख़ाकी तंबू"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "जैतून का मर्तबान"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "ब्लैकबोर्ड"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "कोयले का तहख़ाना"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "गीली स्लेट"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "पेंसिल का सिक्का"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "बारिश का बादल"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "टीन का डिब्बा"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "कंकड़"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "चीनी मिट्टी"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "ताज़ी बर्फ़"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "मोमबत्ती का मोम"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "मनचाहा"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "मूल"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "वर्ग"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "कोई हालिया इमेज नहीं"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "हॉरिज़ॉन्टल फ़्लिप करें"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "वर्टिकल फ़्लिप करें"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "सीधा करें"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "खुल रहा है…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "सेव हो रहा है…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "दूसरी चुनें…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "इमेज सेव नहीं की जा सकती: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "प्रिंट करने के लिए कुछ नहीं"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "फ़ाइल नहीं खोली जा सकती: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "यह पेज मौजूद नहीं है"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "यह इमेज मौजूद नहीं है"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "रद्द किया गया"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "साधारण"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "पेस्टल"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "सेव किए गए"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "पेज तैयार नहीं किया जा सकता: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "यह पेज नहीं दिखाया जा सकता"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "PDF दिखाने के लिए “pdftoppm” ज़रूरी है, जो Poppler का हिस्सा है"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "यह दस्तावेज़ नहीं खोला जा सकता"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "यह मान्य PDF नहीं है"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "यह दस्तावेज़ पासवर्ड से सुरक्षित है"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "इस दस्तावेज़ में पेज {number} नहीं है"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "पर्याप्त मेमोरी नहीं है"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "यह दस्तावेज़ ऐसी सुविधा का उपयोग करता है जो सपोर्ट नहीं की जाती"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "यह दस्तावेज़ ख़राब है"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "फ़ाइल मौजूद नहीं है"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "यह फ़ाइल इमेज नहीं है, या बहुत बड़ी है"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "इमेज नहीं खोली जा सकती: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "इमेज का यह फ़ॉर्मैट सपोर्ट नहीं किया जाता"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "पेज नंबर डालें, जैसे 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "{count, number} में से शीट {number, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "पिछली शीट"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "अगली शीट"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "प्रिंटर"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "PDF के रूप में सेव करें"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "कोई प्रिंटर नहीं मिला"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "प्रीसेट"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "कॉपी"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "कॉपी को क्रम से लगाएँ"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "पेज"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "पेज {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "रेंज"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "साइड"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "एक तरफ़"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "दोनों तरफ़, लंबा किनारा"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "दोनों तरफ़, छोटा किनारा"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "काग़ज़"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "ओरिएंटेशन"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "पोर्ट्रेट"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "लैंडस्केप"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "हर शीट पर"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} पेज"
+msgstr[1] "{count} पेज"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "स्केल"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "काग़ज़ के अनुसार फ़िट करें"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "ब्लैक ऐंड व्हाइट"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "प्रीसेट का नाम"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "प्रीसेट के रूप में सेव करें…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "प्रीसेट डिलीट करें"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "PDF के रूप में सेव करें…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "दस्तावेज़"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "प्रिंट जॉब तैयार नहीं किया जा सकता: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "“{name}” को प्रिंट किया जा रहा है"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” को सेव किया जा रहा है"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "दूसरे डिवाइस के प्रिंटर का उपयोग अभी नहीं किया जा सकता"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "प्रिंटर को भेजा गया"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "प्रिंट सेवा जवाब नहीं दे रही है"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "प्रिंट सेवा ने जॉब स्वीकार नहीं किया"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "कोई कैमरा नहीं मिला।"
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "कोड स्कैनर"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "अगला कैमरा"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "लिफ़ाफ़ा नं॰ 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "“{part}” पेज या पेजों की रेंज नहीं है"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "सिर्फ़ {count} पेज है"
+msgstr[1] "सिर्फ़ {count} पेज हैं"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "रेंज में बहुत ज़्यादा पेज हैं"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "रेंज में कोई पेज नहीं है"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "लाल"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "हरा"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "नीला"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "ह्यू"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "सैचुरेशन"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "ब्राइटनेस"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "सियान"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "मैजेंटा"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "पीला"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "काला"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "अपारदर्शिता"

@@ -1,0 +1,261 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "Bạn có muốn lưu các thay đổi cho “{name}” không?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Your annotations will be lost if you don’t save them."
+msgstr "Các chú thích của bạn sẽ bị mất nếu bạn không lưu."
+
+#: apps/viewer/src/dialogs.rs
+msgid "Replace “{name}”?"
+msgstr "Thay thế “{name}”?"
+
+#: apps/viewer/src/dialogs.rs
+msgid "Everything outside the crop will be deleted. You can’t undo this action."
+msgstr "Mọi thứ bên ngoài vùng cắt xén sẽ bị xóa. Bạn không thể hoàn tác tác vụ này."
+
+#: apps/viewer/src/dialogs.rs
+#: apps/viewer/src/main.rs
+msgid "Save a Copy…"
+msgstr "Lưu bản sao…"
+
+#: apps/viewer/src/drawing.rs
+msgid "Navigation"
+msgstr "Điều hướng"
+
+#: apps/viewer/src/drawing.rs
+msgid "Page {number, number} of {count, number}"
+msgstr "Trang {number, number}/{count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "{number, number} of {count, number}"
+msgstr "{number, number}/{count, number}"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom Level"
+msgstr "Mức thu phóng"
+
+#: apps/viewer/src/drawing.rs
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Markup"
+msgstr "Đánh dấu"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Sidebar"
+msgstr "Thanh bên"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Crop…"
+msgstr "Cắt xén…"
+
+#: apps/viewer/src/drawing.rs
+#: apps/viewer/src/main.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/viewer/src/main.rs
+msgid "Images and documents"
+msgstr "Hình ảnh và tài liệu"
+
+#: apps/viewer/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Delete Annotation"
+msgstr "Xóa chú thích"
+
+#: apps/viewer/src/main.rs
+msgid "Transparency Grid"
+msgstr "Lưới trong suốt"
+
+#: apps/viewer/src/main.rs
+#: apps/viewer/src/tools.rs
+msgid "Filled Shapes"
+msgstr "Hình tô màu"
+
+#: apps/viewer/src/main.rs
+msgid "New Signature…"
+msgstr "Chữ ký mới…"
+
+#: apps/viewer/src/main.rs
+msgid "First"
+msgstr "Đầu tiên"
+
+#: apps/viewer/src/main.rs
+msgid "Last"
+msgstr "Cuối cùng"
+
+#: apps/viewer/src/main.rs
+msgid "Viewer"
+msgstr "Trình xem"
+
+#: apps/viewer/src/main.rs
+msgid "Open pictures or documents to view them"
+msgstr "Mở hình hoặc tài liệu để xem"
+
+#: apps/viewer/src/main.rs
+msgid "Save a Copy"
+msgstr "Lưu bản sao"
+
+#: apps/viewer/src/main.rs
+msgid "{name} copy"
+msgstr "{name} bản sao"
+
+#: apps/viewer/src/marking.rs
+msgid "The copy must be the same type of file as “{name}”."
+msgstr "Bản sao phải cùng loại tệp với “{name}”."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the copy"
+msgstr "Không thể lưu bản sao"
+
+#: apps/viewer/src/marking.rs
+msgid "The markup service isn’t running."
+msgstr "Dịch vụ đánh dấu không chạy."
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the file"
+msgstr "Không thể lưu tệp"
+
+#: apps/viewer/src/marking.rs
+msgid "Crop"
+msgstr "Cắt xén"
+
+#: apps/viewer/src/marking.rs
+msgid "Couldn’t save the image"
+msgstr "Không thể lưu hình ảnh"
+
+#: apps/viewer/src/settings.rs
+msgid "Zoom to fit"
+msgstr "Thu phóng cho vừa"
+
+#: apps/viewer/src/settings.rs
+msgid "Actual size"
+msgstr "Kích cỡ thực"
+
+#: apps/viewer/src/settings.rs
+msgid "Default zoom"
+msgstr "Thu phóng mặc định"
+
+#: apps/viewer/src/settings.rs
+msgid "Show document pages in the sidebar"
+msgstr "Hiển thị các trang tài liệu trong thanh bên"
+
+#: apps/viewer/src/settings.rs
+msgid "Show a grid behind transparent images"
+msgstr "Hiển thị lưới phía sau hình ảnh trong suốt"
+
+#: apps/viewer/src/tools.rs
+msgid "Select"
+msgstr "Chọn"
+
+#: apps/viewer/src/tools.rs
+msgid "Pen"
+msgstr "Bút"
+
+#: apps/viewer/src/tools.rs
+msgid "Highlighter"
+msgstr "Bút tô sáng"
+
+#: apps/viewer/src/tools.rs
+msgid "Eraser"
+msgstr "Tẩy"
+
+#: apps/viewer/src/tools.rs
+msgid "Line"
+msgstr "Đường thẳng"
+
+#: apps/viewer/src/tools.rs
+msgid "Arrow"
+msgstr "Mũi tên"
+
+#: apps/viewer/src/tools.rs
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+#: apps/viewer/src/tools.rs
+msgid "Oval"
+msgstr "Hình bầu dục"
+
+#: apps/viewer/src/tools.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/viewer/src/tools.rs
+msgid "Note"
+msgstr "Ghi chú"
+
+#: apps/viewer/src/tools.rs
+msgid "Number"
+msgstr "Số"
+
+#: apps/viewer/src/tools.rs
+msgid "Signature"
+msgstr "Chữ ký"
+
+#: apps/viewer/src/tools.rs
+msgid "Blur"
+msgstr "Làm mờ"
+
+#: apps/viewer/src/tools.rs
+msgid "Pixelate"
+msgstr "Làm vỡ hạt"
+
+#: apps/viewer/src/tools.rs
+msgid "Black Out"
+msgstr "Bôi đen"
+
+#: apps/viewer/src/tools.rs
+msgid "Hairline"
+msgstr "Cực mảnh"
+
+#: apps/viewer/src/tools.rs
+msgid "Thin"
+msgstr "Mảnh"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Vừa"
+
+#. How wide a line is
+#: apps/viewer/src/tools.rs
+msgid "Thick"
+msgstr "Dày"
+
+#: apps/viewer/src/tools.rs
+msgid "Very thick"
+msgstr "Rất dày"
+
+#: apps/viewer/src/tools.rs
+msgid "Drawing"
+msgstr "Vẽ"
+
+#: apps/viewer/src/tools.rs
+msgid "Shapes"
+msgstr "Hình khối"
+
+#: apps/viewer/src/tools.rs
+msgid "Redaction"
+msgstr "Che nội dung"
+
+#: apps/viewer/src/tools.rs
+msgid "Line Width"
+msgstr "Độ dày đường kẻ"

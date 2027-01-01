@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "Không tìm thấy gợi ý"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "Học chính tả"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "Thường"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "Chèn"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "Thay thế"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "Trực quan"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "Trực quan theo dòng"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "Sao chép văn bản mới"

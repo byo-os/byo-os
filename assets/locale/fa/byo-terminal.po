@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "هم‌رسانی متن انتخاب‌شده…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "پوسته"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "ورود امن صفحه‌کلید"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "بزرگ‌تر"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "کوچک‌تر"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "اندازهٔ پیش‌فرض"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "نمایش زبانهٔ قبلی"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "نمایش زبانهٔ بعدی"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "نمایش همهٔ زبانه‌ها"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "ورود امن"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "پایانه"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "پنجرهٔ جدید روی"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "پنجره در حالی که «{one}» در حال اجراست بسته شود؟"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "با بستن، از این برنامه خارج می‌شوید."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "پنجره در حالی که {count} برنامه در حال اجراست بسته شود؟"
+msgstr[1] "پنجره در حالی که {count} برنامه در حال اجراست بسته شود؟"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "با بستن، از این برنامه‌ها خارج می‌شوید: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "از کار افتاد: {reason}. برای بستن، کلیدی را بزنید."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "کنسولی در دسترس نیست: {error}. برای بستن، کلیدی را بزنید."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "در انتظار عبارت عبور…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "در انتظار «{name}». برای باز کردن پایانه، روی «{name}» اجازهٔ دسترسی بدهید."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "در حال اتصال به «{name}»…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "برای اتصال دوباره، Return را بزنید."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "نمی‌توان ssh را اجرا کرد: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "نمی‌توان {name} را اجرا کرد: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "برای بستن، کلیدی را بزنید"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "اتصال به «{name}» قطع شد."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "فرایند با کد {code} پایان یافت. برای بستن، کلیدی را بزنید."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "فرایند پایان یافت. برای بستن، کلیدی را بزنید."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "در پایانه"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "اتصال به «{name}» برقرار نشد."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "۱٬۰۰۰ خط"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "۵٬۰۰۰ خط"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "۱۰٬۰۰۰ خط"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "تاریخچهٔ پیمایش"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "خروجی‌ای که می‌توانید تا آن به عقب پیمایش کنید"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "پنجره‌های جدید باز شوند در"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "پوشهٔ خانه"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "پوسته"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "برای زبانه‌های جدید اعمال می‌شود"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "تأیید پیش از بستن"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "وقتی برنامه‌ای هنوز در حال اجراست"

@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "Hylla"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "Göm hylla"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "Släpp objekt här"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "Ta bort ”{name}”"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "Dra alla"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "Bild"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "Kontakt"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "Text"
+
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "Objekt"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} objekt"
+msgstr[1] "{count} objekt"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} fil"
+msgstr[1] "{count} filer"

@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} file"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "Tidak ada konten"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "Dibagikan"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "File tidak dapat dibaca"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "Terjadi kesalahan: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "Tidak ada aplikasi yang diinstal yang dapat melakukan ini."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "Aplikasi tidak dapat dibuka: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "Simpan {count} File"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "Simpan di Sini"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "Menyimpan “{name}”"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "Menyimpan {count} file"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” tidak dapat disimpan"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} file tidak dapat disimpan"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "Gambar desktop tidak dapat diubah"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "“{action}” tidak dapat diselesaikan"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "Tidak dapat berbagi dengan “{name}”"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "Di Sekitar"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, Tidak Terenkripsi"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "Edit Tindakan…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "Seret item untuk menyusunnya ulang"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "Edit Tindakan"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "Kirim ke"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "Kontak…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "Semua Aplikasi…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "Buka dengan"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "Tampilkan yang baru digunakan lebih dahulu"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "Tindakan"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "Untuk menambahkan lagi, letakkan file di ~/.config/byo-os/share"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "Nama atau alamat email"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "Salin Tautan"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "Bagikan Folder…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "Kirim dengan Tautan…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "Simpan ke File…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "Atur sebagai Gambar Desktop"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "Teks terlalu panjang."

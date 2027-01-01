@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "Kode"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Font dan Gambar"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Data"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "Perangkat Lunak Opsional"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Paket Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Paket Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (teks standar)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "Digunakan untuk {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "file tidak lengkap"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "file terlalu besar"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Buka Situs Web"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Salin Teks Lisensi"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Bersihkan Semua Filter"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} paket"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Semuanya"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Komputer Ini"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} paket, memuat…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Situs web"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "Tampilkan {count} paket"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Bersihkan Semua"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "Daftar komponen BYO/OS tidak ada."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "Membuat daftar komponen BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Tidak dapat membuat daftar: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Buat Daftar"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Untuk membuatnya, jalankan byo-licenses-collect di folder sumber."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Lisensi tidak diketahui"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "Kemungkinan {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "Informasi lisensi tidak ditemukan di komputer ini."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Tidak ada paket yang cocok dengan filter."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Paket ini tidak menyertakan teks lisensi."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "File lisensi tidak dapat dibaca."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} paket menggunakan teks ini."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Hanya bagian awal yang ditampilkan karena teksnya sangat panjang."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "Digunakan di semua program BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Digunakan di {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Digunakan di {programs} dan {count} lainnya"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Hak cipta"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "dan {count} lainnya"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "oleh {count} pemegang hak cipta"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Pemegang hak cipta teratas"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "Tentang"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Versi {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "Tentang {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Kredit Sumber Terbuka"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Lisensi"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "Tidak dapat memulai {program}: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Tidak ada alasan yang diberikan."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Tidak ada aplikasi yang dapat membuka situs web ini"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Tidak dapat menampilkan file"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Tidak ada aplikasi yang dapat membuka folder."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Membuat daftar lisensi"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Tidak dapat membuka item"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Pemegang hak cipta"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Lainnya…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Digunakan di"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Domain publik"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Permisif"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Copyleft lemah"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Copyleft kuat"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Tanpa syarat"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Sedikit syarat, seperti mempertahankan pemberitahuan hak cipta"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Perubahan harus tetap bersumber terbuka"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Karya yang menyertakannya harus tetap bersumber terbuka"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Ketentuan tidak dikenal atau khusus"

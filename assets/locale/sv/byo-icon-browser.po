@@ -1,0 +1,340 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Symboler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Symboltema"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Filtyper"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Appar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Pilar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Kommunikation"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Redigering"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Filer och mappar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "Hälsa"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Medier"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Pengar och shopping"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Natur"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "Personer"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Transport"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Väder"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Bokstäver och siffror"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Former"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Enfärgade"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Gränssnittselement"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Ansikten"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Typsnitt"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D-modeller"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Appdokument"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Mappar och enheter"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Särskilda mappar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Skivor och kort"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Alla symboler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "Saknas i {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Öppna mapp …"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Öppna bild …"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Spara bild …"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Kopiera namn"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Kopiera som kommando"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Kopiera bild"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Större symboler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Mindre symboler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Symboler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} symbol"
+msgstr[1] "{count} symboler"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Öppna mapp"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Visa {count} symbol"
+msgstr[1] "Visa {count} symboler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Symboltjänsten (byo-icons) är inte tillgänglig."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Inga symboler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Ingen symbol har markerats"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Vanliga storlekar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "Användning"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Källa"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Motsvarande symboler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "Exportera"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Bildfil"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "Finns inte i ”{theme}”, visas från ”{other}”"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "Finns inte i ”{theme}”, visas från ett annat tema"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Accentfärg på accentbakgrund"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Accentfärg"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Sökväg"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Kommando"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "valfri"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Tillhandahålls av appen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Finns inte i något tema, ritas av systemet"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Symbol"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Storlekar i pixlar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Ingår i"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Saknas i"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Kallas även"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Inte tillgängligt"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Symbolbläddrare"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Spara bild"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Öppna bild"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Det gick inte att öppna mappen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Inga bilder hittades"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Mappen är mycket stor"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Endast {count} bild visas."
+msgstr[1] "Endast {count} bilder visas."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Det gick inte att visa filen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Ingen app kan öppna mappar."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Det gick inte att spara bilden"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Det gick inte att dela bilden"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Det gick inte att skapa bilden"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Symboltjänsten tillhandahöll ingen bild."

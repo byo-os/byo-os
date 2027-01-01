@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "Raf"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "Rafı Gizle"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "Ögeleri buraya bırakın"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "“{name}” Ögesini Çıkar"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "Tümünü Sürükle"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "Görüntü"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "Kişi"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "Metin"
+
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "Öge"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} öge"
+msgstr[1] "{count} öge"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} dosya"
+msgstr[1] "{count} dosya"

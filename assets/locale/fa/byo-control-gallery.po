@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "پرسیدن سؤال…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "نمایش آخرین عمل"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "در دسترس نیست"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "سیب"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "موز"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "گیلاس"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "نگارخانهٔ کنترل‌ها"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "برو"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "میوه"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "روشن یا خاموش"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "کادرهای انتخاب"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "ترکیبی"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "غیرفعال"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "کلید روشن و خاموش"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "در آغاز روشن است."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "کلیدی دیگر"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "یکی از چند گزینه"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "منوی بازشو"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "بخش‌ها"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "دکمه‌های رادیویی"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "هنوز چیزی انتخاب نشده است"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "میوه‌ای انتخاب کنید"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "عددها"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "لغزنده"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "دکمهٔ افزایش و کاهش"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "پیشرفت"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "مدت نامعلوم"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "معمولی"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "مهم‌ترین"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "بدون حاشیه"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "با نماد"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "انواع"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "اندازه‌ها"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "خیلی بزرگ"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "به بزرگی جای خود"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "حبابی"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "کادرها"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "مقداری متن"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "خالی"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "نام شما"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "کسی نمی‌تواند آن را تغییر دهد"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "چند خط"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"یک خط\n"
+"و خطی دیگر"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "صفحه‌ای دیگر"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "مورد {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "هشدارها و برگه‌ها"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "مشکلی پیش آمد"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "یک دکمه"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "پرسشی خطرناک"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "حذف و لغو"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "ذخیره کردن"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "سه دکمه"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "پرسیدن نام"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "با کادر"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "برگه"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "با کادرها و دکمه‌های خودش"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "نمایش…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "ناهار"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "تمام روز"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "کنترل‌ها"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "دکمه‌ها"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "فهرست‌ها"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "کادرهای گفتگو"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "پرونده باز نشد."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "اجازهٔ خواندن آن را ندارید."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "«برنامه» حذف شود؟"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "این کار قابل واگرد نیست."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "تغییرات «برنامه» ذخیره شوند؟"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "در غیر این صورت از دست می‌روند."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "نام پوشهٔ جدید"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "رویداد جدید"

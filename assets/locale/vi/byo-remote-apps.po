@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "Thêm máy tính…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "Chạy lệnh…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "Gỡ bỏ máy tính…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Máy tính"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "Làm mới ứng dụng"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "Cài đặt trình hỗ trợ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "Dùng thiết bị đã liên kết trong terminal"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "Ứng dụng từ xa"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "Thêm máy tính"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "Chạy lệnh"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "Không phản hồi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Đang kết nối lại…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "Mất kết nối"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "Không thể kết nối"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "Dịch vụ ứng dụng từ xa không chạy"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "Không có máy tính"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "Thêm máy tính để dùng ứng dụng và tệp của máy đó qua SSH."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "Không có ứng dụng"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "Chỉ hiển thị các ứng dụng hoạt động với BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "Thiết bị đã liên kết"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} ms"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "Kết nối lại"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "Đang cài đặt trình hỗ trợ…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "Trình hỗ trợ chưa được cài đặt trên máy tính này"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "Trình hỗ trợ trên máy tính này có phiên bản khác"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "Cập nhật…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "Trình hỗ trợ liệt kê các ứng dụng ở đó và giữ chúng chạy khi mất kết nối."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "Trình hỗ trợ"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "Ứng dụng đang mở"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "Đang mở…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "Mất kết nối. Ứng dụng vẫn đang chạy trên máy tính kia."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "Không còn chạy"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "Mở lại"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "{count} ứng dụng khác không hoạt động với BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "Gỡ bỏ khỏi Trình khởi chạy"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "Thêm vào Trình khởi chạy"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "Tùy chọn"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "Cổng"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "Thiết bị của người khác"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "Đang cài đặt trình hỗ trợ"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "Không có kết nối với máy tính này."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "Mục này không còn tồn tại."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "Không có ứng dụng nào mở được mục này."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "Dịch vụ ứng dụng từ xa không phản hồi."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "Không thể thay đổi Trình khởi chạy"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Không thể cài đặt trình hỗ trợ trên “{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "Không thể gỡ bỏ máy tính này"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "Không thể chạy lệnh"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "Không thể thay đổi cấu hình SSH của bạn"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "Không thể ngắt kết nối"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "Không thể làm mới danh sách"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "Không thể hiển thị các tệp"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "Chạy lệnh trên “{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "Lệnh phải là một ứng dụng hoạt động với BYO/OS. Ứng dụng thoát khi mất kết nối."
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "Chạy"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "Các ứng dụng của máy tính này cũng bị gỡ bỏ khỏi Trình khởi chạy và Dock trên máy tính đang dùng. Không có gì thay đổi trên máy tính kia."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "Cài đặt trình hỗ trợ trên “{name}”?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper được sao chép vào ~/.local/bin trên máy tính đó. Trình hỗ trợ liệt kê các ứng dụng ở đó và giữ chúng chạy khi mất kết nối. Nếu chưa có trình hỗ trợ cho hệ thống của máy, trình hỗ trợ được dựng trước."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "Một dòng được thêm vào ~/.ssh/config để các lệnh như “ssh laptop” hoạt động trong mọi terminal. Thiết bị được bao gồm sau khi bạn đã kết nối với thiết bị đó ở đây."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "Dùng thiết bị đã liên kết trong terminal?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "Không thể dừng ứng dụng"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "Không thể mở ứng dụng"

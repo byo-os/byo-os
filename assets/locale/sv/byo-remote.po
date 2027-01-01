@@ -1,0 +1,395 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Fjärrappar"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "”{name}” är inloggad på den här datorn"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Den kan använda en terminal och alla dina filer. Du kan ändra detta i Inställningar."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "Anslutningen bröts."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Den andra datorn svarar inte."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Den andra datorn uppger inte vilket system den har."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Hjälpprogrammet kan inte byggas här för ”{system}”."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} Det kan inte heller byggas på den andra datorn, eftersom Rust inte är installerat där."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Hjälpprogrammet byggdes på den andra datorn, men det går inte att köra där."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Hjälpprogrammet kunde inte läsas: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "Hjälpprogrammet för {system} går inte att köra på den andra datorn."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Hjälpprogrammet kunde inte kopieras. Kontrollera att det finns tillräckligt med utrymme på den andra datorn."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Hjälpprogrammet kopierades till ~/.local/bin, men det går inte att köra där."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Källkoden kunde inte kopieras till den andra datorn."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Hjälpprogrammet kunde inte byggas på den andra datorn."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Den andra datorn tillåter inte filer i ~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "den skickade en ogiltig nyckel"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "Hjälpprogrammet för macOS kan bara byggas på en Mac."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "Rust krävs för att bygga hjälpprogrammet för {system}, men är inte installerat på den här datorn."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Källkoden kunde inte skrivas: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust på den här datorn kan inte bygga för {system}, eftersom målet {target} inte är installerat."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Rust-målet {target} kunde inte hämtas."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "Hjälpprogrammet för {system} kunde inte byggas på den här datorn."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Hjälpprogrammet kunde inte sparas: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "anslutningen avslutas direkt"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Hjälpprogrammet där har en annan version."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Hjälpprogrammet är inte installerat där."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "det avslutades tillsammans med anslutningen"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "de två datorerna är inte överens om vad som skickades"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "Det går inte att öppna ”{name}”"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Appen lades inte till på den här datorn i tid."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Väntar på ditt svar …"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "Anslut igen för att logga in på nytt."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "Väntar på att ”{name}” ska vara online"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Det går inte att ansluta till ”{name}”"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "Ingen app på ”{computer}” som fungerar med BYO/OS kan öppna filen."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "Installerar hjälpprogrammet på ”{name}”"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "Hjälpprogrammet för ”{name}” kan byggas på den här datorn. För detta hämtar rustup Rust-målet {target} från Rust-projektet."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "Vill du hämta det som Rust behöver för att bygga för {system}?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} Rust är installerat på ”{name}”, så det kan byggas där. Källkoden kopieras till den datorn och tas bort efteråt."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Vill du bygga hjälpprogrammet på ”{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Bygg"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Det går inte att installera hjälpprogrammet på ”{name}”"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Listan med datorer kunde inte sparas: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Hjälpprogrammet installeras redan."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config kunde inte ändras: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "Ange en adress som office.example.com eller ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Porten måste vara ett tal från 1 till 65535."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Dess dator har tagits bort från Fjärrappar."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "Det går inte att öppna ”{app}” på ”{computer}”"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Installera hjälpprogram"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Uppdatera hjälpprogram"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Det här är den första anslutningen till datorn. Kontrollera att fingeravtrycket för dess {kind}-nyckel är detsamma som på ”{name}”, annars kan någon avlyssna anslutningen.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "Litar du på ”{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Lita på"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "Ange lösenordet för ”{name}”"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "Den här nyckeln på datorn används för att logga in på ”{name}”."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "Ange lösenfrasen för ”{file}”"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "”{name}” kräver mer information"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "Vill du tillåta detta för ”{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "Vill du öppna en länk från ”{app}” på ”{computer}”?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Den öppnas i en app på din dator:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Vad som rapporterades"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Väntar på bekräftelse …"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Den andra datorn skickade ett oväntat svar"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Fjärrdator"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "Inte ansluten till ”{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH är inte installerat på den här datorn"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "Det går inte att hitta en dator som heter ”{address}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "”{name}” nekade anslutningen. Kontrollera att en SSH-server körs där."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "”{name}” svarar inte"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "”{name}” kan inte nås från det här nätverket"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Värdnyckeln för ”{name}” har ändrats. Någon kan avlyssna anslutningen, eller så har datorn ställts in på nytt. Om du väntade dig detta tar du bort den gamla nyckeln från ~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Identiteten för ”{name}” bekräftades inte"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "”{name}” godkände inte användarnamnet, lösenordet eller nyckeln"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "”{name}” är offline eller i vila"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "”{name}” tillåter inte detta. Du kan ändra det där, i Inställningar, med ”Terminal, appar och filer”."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "Ingen svarade på ”{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "”{name}” är låst"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "Fjärrappar är inte tillgängligt på ”{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "”{name}” har ingen SSH-server. Installera OpenSSH Server där, i Inställningar > Komponenter."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "SSH-servern på ”{name}” kan inte starta"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Enheter är inte tillgängliga på den här datorn just nu"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux på x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux på 64-bitars ARM"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux på 32-bitars ARM"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS på Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS på Apple Silicon"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Förbereder …"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Kopierar …"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "Hämtar Rust-målet för {system} …"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "Bygger för {system} …"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Bygger på den andra datorn …"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "”{name}” kunde inte startas: {error}."

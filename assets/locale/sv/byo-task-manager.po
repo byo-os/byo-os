@@ -1,0 +1,613 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Avsluta …"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Tvångsavsluta …"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "Appar"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Processer"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Prestanda"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Energi"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Uppgifter"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Som lista"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Som träd"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Diagram för varje kärna"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Rensa senaste uppgifter"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Användare"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Ström"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Genomsnitt"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Väckningar/s"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Energipåverkan"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Aktivitetshanterare"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Sidor"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "Visning"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number} %"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Svarar inte"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} markerat"
+msgstr[1] "{count} markerade"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} process"
+msgstr[1] "{count} processer"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Minne {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "Vill du tvångsavsluta ”{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "Vill du avsluta ”{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "Vill du tvångsavsluta {count} process?"
+msgstr[1] "Vill du tvångsavsluta {count} processer?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "Vill du avsluta {count} process?"
+msgstr[1] "Vill du avsluta {count} processer?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Du kanske tillfrågas om du vill spara ändringarna först."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Ändringar som inte har sparats går förlorade."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Detta är en del av BYO/OS. De flesta delar startas om automatiskt, men när vissa av dem avslutas, till exempel kompositören, stängs alla appar. Ändringar som inte har sparats går förlorade."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Tvångsavsluta"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "Process-ID"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Överordnad process"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Startades"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "Har körts i"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Läst från skiva"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Skrivet till skiva"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Körbar"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Kommando"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Arbetsmapp"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Socketar"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Kärnor"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Logiska processorer"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "L{level}-cache"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Prestandakärnor"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Effektivitetskärnor"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "Kärnor: {name}"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "L1-cache per kärna"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "L2-cache"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "L3-cache"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Cachat"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Tilldelat"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Virtuell skiva"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Hårddisk"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "Det gick inte att avsluta ”{name}”"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "Du har inte behörighet att avsluta processen."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Processen hittades inte."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Skiva"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Belastning"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Hastighet"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "Trådar"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Drifttid"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Belastning (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Belastning per kärna (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "Används"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Växlingsutrymme"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Läst (heldragen), skrivet (streckad)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Aktiv tid (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Aktiv tid"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "Läst"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "Skrivet"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Kapacitet"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Läst sedan start"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Skrivet sedan start"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Mottaget (heldragen), skickat (streckad)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Gränssnitt"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Adresser"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "MAC-adress"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Totalt mottaget"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Totalt skickat"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "Mottaget"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "Skickat"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Laddning (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Laddning"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Laddningseffekt"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Totalt"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Varje kärna"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Förhindrar vila"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Systemets effekt"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "Processorns effekt"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Minne (delas med CPU)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "Mäts av macOS, endast för dina egna processer."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "Uppskattas utifrån processor- och grafikanvändning samt väckningar. 100 motsvarar en kärna vid full belastning."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "Total effekt är inte tillgänglig. Endast administratörer kan läsa av den på den här datorn."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "Total effekt är inte tillgänglig. Datorn rapporterar den inte just nu."
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Modell"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Spänning"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "Hälsa"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Antal laddningscykler"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "På batteri"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Inkopplad, laddar inte"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "Laddar"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Full"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, fulladdat om {time}"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} återstår"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Tillgängligt"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Ledigt"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Varje sekund"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "Varannan sekund"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "Var 5:e sekund"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "Var 10:e sekund"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "Öppna med"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Uppdatera processer"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Fråga innan appar och processer avslutas"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "Bakgrund"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/s"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} av {total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "Väntar"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Misslyckades"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Avbruten"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Avslutad"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Inga uppgifter"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "Hämtningar, kopieringar och andra långa uppgifter visas här medan de pågår."
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state} {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} s"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} tim {minutes} min"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} d {hours} tim"

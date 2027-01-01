@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/text/src/menu.rs
+msgid "No Guesses Found"
+msgstr "ไม่พบคำที่ใกล้เคียง"
+
+#: services/text/src/menu.rs
+msgid "Learn Spelling"
+msgstr "เรียนรู้การสะกดคำ"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Normal"
+msgstr "ปกติ"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Insert"
+msgstr "แทรก"
+
+#. These are the modes of the editor Vim.
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Replace"
+msgstr "แทนที่"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual"
+msgstr "เลือก"
+
+#: services/text/src/vim.rs
+msgctxt "vim"
+msgid "Visual line"
+msgstr "เลือกบรรทัด"
+
+#: services/text/src/writing.rs
+msgid "Copy New Text"
+msgstr "คัดลอกข้อความใหม่"

@@ -1,0 +1,3121 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Files"
+msgstr "เปิดไฟล์"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the files"
+msgstr "เปิดไฟล์ไม่ได้"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Terminal"
+msgstr "เปิดเทอร์มินัล"
+
+#: services/devices/pages/src/actions.rs
+msgid "Terminal"
+msgstr "เทอร์มินัล"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the terminal"
+msgstr "เปิดเทอร์มินัลไม่ได้"
+
+#: services/devices/pages/src/actions.rs
+msgid "Open Apps"
+msgstr "เปิดแอป"
+
+#: services/devices/pages/src/actions.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t open the apps"
+msgstr "เปิดแอปไม่ได้"
+
+#: services/devices/pages/src/actions.rs
+msgid "Show Screen"
+msgstr "แสดงหน้าจอ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Screen"
+msgstr "หน้าจอ"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t show the screen"
+msgstr "แสดงหน้าจอไม่ได้"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t send the files"
+msgstr "ส่งไฟล์ไม่ได้"
+
+#: services/devices/pages/src/actions.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "ใช้เป็นแทร็คแพดและแป้นพิมพ์"
+
+#: services/devices/pages/src/actions.rs
+msgid "Trackpad"
+msgstr "แทร็คแพด"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t control this device"
+msgstr "ควบคุมอุปกรณ์นี้ไม่ได้"
+
+#: services/devices/pages/src/actions.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Ring"
+msgstr "ส่งเสียง"
+
+#: services/devices/pages/src/actions.rs
+msgid "Can’t ring this device"
+msgstr "ทำให้อุปกรณ์นี้ส่งเสียงไม่ได้"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t unlock this device"
+msgstr "ปลดล็อกอุปกรณ์นี้ไม่ได้"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change who can send you files"
+msgstr "เปลี่ยนผู้ที่ส่งไฟล์ถึงคุณได้ไม่สำเร็จ"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your Name"
+msgstr "ชื่อของคุณ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. To sign in again, you need another device or a way to recover your account."
+msgstr "ไฟล์จะยังอยู่บนอุปกรณ์ หากต้องการลงชื่อเข้าอีกครั้ง คุณต้องมีอุปกรณ์เครื่องอื่นหรือวิธีกู้คืนบัญชี"
+
+#: services/devices/pages/src/acts.rs
+msgid "Files stay on it. This is your only device, so you can only sign in again by recovering your account."
+msgstr "ไฟล์จะยังอยู่บนอุปกรณ์ นี่เป็นอุปกรณ์เครื่องเดียวของคุณ คุณจึงลงชื่อเข้าอีกครั้งได้ด้วยการกู้คืนบัญชีเท่านั้น"
+
+#: services/devices/pages/src/acts.rs
+msgid "This is your only device, and recovery isn’t set up. Your account is lost if you sign out. Files stay on this device."
+msgstr "นี่เป็นอุปกรณ์เครื่องเดียวของคุณ และยังไม่ได้ตั้งค่าการกู้คืน หากลงชื่อออก คุณจะเสียบัญชีไป ไฟล์จะยังอยู่บนอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/acts.rs
+msgid "Sign out on this device?"
+msgstr "ลงชื่อออกบนอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete your account?"
+msgstr "ลบบัญชีของคุณหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices are no longer connected with each other, or with the people that you know. A server forgets everything about you. Files on your devices stay. You can’t undo this."
+msgstr "อุปกรณ์ของคุณจะไม่เชื่อมต่อกันหรือเชื่อมต่อกับคนที่คุณรู้จักอีกต่อไป เซิร์ฟเวอร์จะลบทุกอย่างเกี่ยวกับคุณ ไฟล์บนอุปกรณ์ของคุณจะยังอยู่ คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: services/devices/pages/src/acts.rs
+msgid "Delete Account"
+msgstr "ลบบัญชี"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the email address and password?"
+msgstr "เอาที่อยู่อีเมลและรหัสผ่านออกหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can’t recover your account with them any more. The server forgets both."
+msgstr "คุณจะใช้ข้อมูลนี้กู้คืนบัญชีไม่ได้อีก เซิร์ฟเวอร์จะลบทั้งสองอย่าง"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t set the passphrase"
+msgstr "ตั้งวลีรหัสผ่านไม่ได้"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the passphrase for remote access?"
+msgstr "เอาวลีรหัสผ่านสำหรับการเข้าถึงระยะไกลออกหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "You can then only allow a device to control another one at that one itself."
+msgstr "หลังจากนั้นคุณจะอนุญาตให้อุปกรณ์หนึ่งควบคุมอีกเครื่องได้จากตัวเครื่องนั้นเองเท่านั้น"
+
+#: services/devices/pages/src/acts.rs
+msgid "Stop using this server?"
+msgstr "เลิกใช้เซิร์ฟเวอร์นี้หรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices only find each other in the same network then. Trusted people alone may not be enough to recover your account."
+msgstr "หลังจากนั้นอุปกรณ์ของคุณจะพบกันได้เฉพาะในเครือข่ายเดียวกัน บุคคลที่เชื่อถือได้เพียงอย่างเดียวอาจไม่พอสำหรับกู้คืนบัญชีของคุณ"
+
+#: services/devices/pages/src/acts.rs
+msgid "Refuse the new device?"
+msgstr "ปฏิเสธอุปกรณ์ใหม่หรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can’t use your account then. Do this if you haven’t lost a device, or don’t know who this is."
+msgstr "อุปกรณ์นั้นจะใช้บัญชีของคุณไม่ได้ เลือกตัวเลือกนี้หากคุณไม่ได้ทำอุปกรณ์หาย หรือไม่รู้ว่านี่คือใคร"
+
+#: services/devices/pages/src/acts.rs
+#: services/devices/pages/src/rare.rs
+msgid "Refuse"
+msgstr "ปฏิเสธ"
+
+#: services/devices/pages/src/acts.rs
+msgid "New List"
+msgstr "รายการใหม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Group"
+msgstr "กลุ่มใหม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "New Team"
+msgstr "ทีมใหม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Group"
+msgstr "เปลี่ยนชื่อกลุ่ม"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename Device"
+msgstr "เปลี่ยนชื่ออุปกรณ์"
+
+#: services/devices/pages/src/acts.rs
+msgid "Rename This Device"
+msgstr "เปลี่ยนชื่ออุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/acts.rs
+msgid "This person can’t connect to your devices or see when you’re online, and isn’t told. What they have already received stays with them."
+msgstr "บุคคลนี้จะเชื่อมต่อกับอุปกรณ์ของคุณหรือเห็นว่าคุณออนไลน์อยู่ไม่ได้ และจะไม่ได้รับแจ้ง สิ่งที่ได้รับไปแล้วจะยังอยู่กับบุคคลนี้"
+
+#: services/devices/pages/src/acts.rs
+msgid "Block “{title}”?"
+msgstr "ปิดกั้น “{title}” หรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Block"
+msgstr "บล็อก"
+
+#: services/devices/pages/src/acts.rs
+msgid "Can’t change sharing"
+msgstr "เปลี่ยนการแชร์ไม่ได้"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your other devices, or to the people that you know. Files aren’t changed."
+msgstr "อุปกรณ์นี้จะเชื่อมต่อกับอุปกรณ์เครื่องอื่นของคุณหรือคนที่คุณรู้จักไม่ได้อีก ไฟล์จะไม่เปลี่ยนแปลง"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove this device from your account?"
+msgstr "เอาอุปกรณ์เครื่องนี้ออกจากบัญชีของคุณหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "It gets nothing from this device then. Your other devices decide by themselves, so do the same on them."
+msgstr "อุปกรณ์นั้นจะไม่ได้รับอะไรจากอุปกรณ์เครื่องนี้ อุปกรณ์เครื่องอื่นของคุณตัดสินใจเอง คุณจึงต้องทำแบบเดียวกันบนเครื่องเหล่านั้น"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}” from your devices?"
+msgstr "เอา “{name}” ออกจากอุปกรณ์ของคุณหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "It can no longer connect to your devices, or use your account. Files that are already on it stay there. To add it again, you have to pair it."
+msgstr "อุปกรณ์นี้จะเชื่อมต่อกับอุปกรณ์ของคุณหรือใช้บัญชีของคุณไม่ได้อีก ไฟล์ที่อยู่ในเครื่องแล้วจะยังอยู่ หากต้องการเพิ่มอีกครั้ง คุณต้องจับคู่ใหม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Your devices can no longer connect to those of this person. Shared folders are no longer shared, but copies stay with both of you."
+msgstr "อุปกรณ์ของคุณจะเชื่อมต่อกับอุปกรณ์ของบุคคลนี้ไม่ได้อีก โฟลเดอร์ที่แชร์จะเลิกแชร์ แต่สำเนาจะยังอยู่กับทั้งสองฝ่าย"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove “{name}”?"
+msgstr "เอา “{name}” ออกหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "The people in it stay connected, but can no longer do what only this list allowed."
+msgstr "คนในรายการนี้จะยังเชื่อมต่ออยู่ แต่จะทำสิ่งที่มีเฉพาะรายการนี้อนุญาตไม่ได้อีก"
+
+#: services/devices/pages/src/acts.rs
+msgid "Remove the list “{name}”?"
+msgstr "เอารายการ “{name}” ออกหรือไม่"
+
+#: services/devices/pages/src/acts.rs
+msgid "Send to “{name}”"
+msgstr "ส่งไปที่ “{name}”"
+
+#: services/devices/pages/src/answers.rs
+msgid "This address can’t be used. Check it, then try again."
+msgstr "ใช้ที่อยู่นี้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/answers.rs
+msgid "These words are incorrect. Check them, then try again."
+msgstr "คำเหล่านี้ไม่ถูกต้อง ตรวจสอบแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/answers.rs
+msgid "This server has no account for this recovery kit. Check its address, then try again."
+msgstr "เซิร์ฟเวอร์นี้ไม่มีบัญชีสำหรับชุดกู้คืนนี้ ตรวจสอบที่อยู่แล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/answers.rs
+msgid "One of these addresses can’t be found. Check them, then try again."
+msgstr "ไม่พบที่อยู่บางรายการ ตรวจสอบแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t make a recovery kit"
+msgstr "สร้างชุดกู้คืนไม่ได้"
+
+#: services/devices/pages/src/answers.rs
+msgid "If nobody else helps, they may have to wait until they can use their account."
+msgstr "หากไม่มีคนอื่นช่วย บุคคลนี้อาจต้องรอก่อนจึงจะใช้บัญชีได้"
+
+#: services/devices/pages/src/answers.rs
+msgid "You’ve helped “{name}”"
+msgstr "คุณช่วย “{name}” แล้ว"
+
+#: services/devices/pages/src/answers.rs
+msgid "The code has expired. Sign in again."
+msgstr "รหัสหมดอายุแล้ว ลงชื่อเข้าอีกครั้ง"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t choose this person for recovery"
+msgstr "เลือกบุคคลนี้สำหรับการกู้คืนไม่ได้"
+
+#: services/devices/pages/src/answers.rs
+#: services/devices/pages/src/recovery.rs
+msgid "The service gave an answer that this app doesn’t understand."
+msgstr "บริการส่งคำตอบที่แอปนี้ไม่เข้าใจ"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t change what is allowed"
+msgstr "เปลี่ยนสิ่งที่อนุญาตไม่ได้"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t open this"
+msgstr "เปิดรายการนี้ไม่ได้"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t make this change"
+msgstr "ทำการเปลี่ยนแปลงนี้ไม่ได้"
+
+#: services/devices/pages/src/answers.rs
+msgid "Can’t allow these things without asking. Clear the checkboxes, then try again."
+msgstr "อนุญาตสิ่งเหล่านี้โดยไม่ถามไม่ได้ ล้างช่องทำเครื่องหมายแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/begin.rs
+msgid "Test Server"
+msgstr "ทดสอบเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/begin.rs
+msgid "Other…"
+msgstr "อื่นๆ…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/devices.rs
+msgid "Local Account"
+msgstr "บัญชีในเครื่อง"
+
+#: services/devices/pages/src/begin.rs
+msgid "Provider"
+msgstr "ผู้ให้บริการ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Address of the provider"
+msgstr "ที่อยู่ของผู้ให้บริการ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Step {step} of {count}"
+msgstr "ขั้นตอนที่ {step} จาก {count}"
+
+#: services/devices/pages/src/begin.rs
+msgid "e.g. ana"
+msgstr "เช่น ana"
+
+#: services/devices/pages/src/begin.rs
+msgid "Only letters from a to z, digits, dots, and dashes"
+msgstr "ใช้ได้เฉพาะตัวอักษร a ถึง z ตัวเลข จุด และขีดกลาง"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your devices only find each other in the same network."
+msgstr "อุปกรณ์ของคุณจะพบกันได้เฉพาะในเครือข่ายเดียวกัน"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Invitation"
+msgstr "คำเชิญ"
+
+#: services/devices/pages/src/begin.rs
+msgid "New accounts need one here. Ask whoever runs it."
+msgstr "บัญชีใหม่ต้องมีคำเชิญที่นี่ ขอได้จากผู้ที่ดูแลเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/begin.rs
+msgid "Create Account"
+msgstr "สร้างบัญชี"
+
+#: services/devices/pages/src/begin.rs
+msgid "Choose how you get back in if you lose all of your devices."
+msgstr "เลือกวิธีกลับเข้าใช้งานหากคุณทำอุปกรณ์หายทั้งหมด"
+
+#: services/devices/pages/src/begin.rs
+msgid "You also get a code by email."
+msgstr "คุณจะได้รับรหัสทางอีเมลด้วย"
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up…"
+msgstr "ตั้งค่า…"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Email and password"
+msgstr "อีเมลและรหัสผ่าน"
+
+#: services/devices/pages/src/begin.rs
+msgid "A page or file for a safe place"
+msgstr "หน้ากระดาษหรือไฟล์สำหรับเก็บในที่ปลอดภัย"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/paper.rs
+#: services/devices/pages/src/recovery.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Recovery Kit"
+msgstr "ชุดกู้คืน"
+
+#: services/devices/pages/src/begin.rs
+msgid "Someone confirms that it’s you"
+msgstr "มีคนยืนยันว่าเป็นคุณ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Trusted person"
+msgstr "บุคคลที่เชื่อถือได้"
+
+#: services/devices/pages/src/begin.rs
+msgid "Recovery"
+msgstr "การกู้คืน"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share files, the clipboard, and notifications between them."
+msgstr "แชร์ไฟล์ คลิปบอร์ด และการแจ้งเตือนระหว่างอุปกรณ์"
+
+#: services/devices/pages/src/begin.rs
+msgid "Without a second device, your account is lost if you lose this one."
+msgstr "หากไม่มีอุปกรณ์เครื่องที่สอง คุณจะเสียบัญชีไปเมื่อทำเครื่องนี้หาย"
+
+#: services/devices/pages/src/begin.rs
+msgid "Have it turned on and with you"
+msgstr "เปิดเครื่องและเตรียมไว้ใกล้ตัว"
+
+#: services/devices/pages/src/begin.rs
+msgid "Another device"
+msgstr "อุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/account.rs
+msgid "Add Device…"
+msgstr "เพิ่มอุปกรณ์…"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your Devices"
+msgstr "อุปกรณ์ของคุณ"
+
+#: services/devices/pages/src/begin.rs
+msgid "Share folders and calendars, and help each other."
+msgstr "แชร์โฟลเดอร์และปฏิทิน และช่วยเหลือกัน"
+
+#: services/devices/pages/src/begin.rs
+msgid "Set Up Family"
+msgstr "ตั้งค่าครอบครัว"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/family.rs
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/groups.rs
+msgid "Family"
+msgstr "ครอบครัว"
+
+#: services/devices/pages/src/begin.rs
+msgid "An adult"
+msgstr "ผู้ใหญ่"
+
+#: services/devices/pages/src/begin.rs
+msgid "Has their own account"
+msgstr "มีบัญชีของตัวเอง"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+msgid "A child"
+msgstr "เด็ก"
+
+#: services/devices/pages/src/begin.rs
+msgid "Adults approve who they get to know"
+msgstr "ผู้ใหญ่จะอนุมัติว่าเด็กทำความรู้จักกับใครได้"
+
+#: services/devices/pages/src/begin.rs
+msgid "Your account already has:"
+msgstr "บัญชีของคุณมีอยู่แล้ว:"
+
+#: services/devices/pages/src/begin.rs
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "People"
+msgstr "คน"
+
+#: services/devices/pages/src/begin.rs
+msgid "You’re Signed In"
+msgstr "คุณลงชื่อเข้าแล้ว"
+
+#: services/devices/pages/src/begin.rs
+msgid "One moment…"
+msgstr "รอสักครู่…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A new device wants to use your account"
+msgstr "อุปกรณ์ใหม่ต้องการใช้บัญชีของคุณ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now. It can use your account from {time}."
+msgstr "ปฏิเสธ เว้นแต่คุณกำลังทำสิ่งนี้เองอยู่ในขณะนี้ อุปกรณ์นี้จะใช้บัญชีของคุณได้ตั้งแต่ {time}"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse it, unless you are doing this yourself right now."
+msgstr "ปฏิเสธ เว้นแต่คุณกำลังทำสิ่งนี้เองอยู่ในขณะนี้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Refuse…"
+msgstr "ปฏิเสธ…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changes to recovery"
+msgstr "การเปลี่ยนแปลงการกู้คืน"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Trusted people"
+msgstr "บุคคลที่เชื่อถือได้"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Something else"
+msgstr "อย่างอื่น"
+
+#. The word is in “It counts from tomorrow”.
+#: services/devices/pages/src/draw/account.rs
+msgid "tomorrow"
+msgstr "พรุ่งนี้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on this device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "เปลี่ยนบนอุปกรณ์เครื่องนี้ มีผลตั้งแต่ {time} ปฏิเสธหากไม่ใช่คุณ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on “{device}”. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "เปลี่ยนบน “{device}” มีผลตั้งแต่ {time} ปฏิเสธหากไม่ใช่คุณ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Changed on another device. It counts from {time}. Refuse it if this wasn’t you."
+msgstr "เปลี่ยนบนอุปกรณ์เครื่องอื่น มีผลตั้งแต่ {time} ปฏิเสธหากไม่ใช่คุณ"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Sign-In and Recovery"
+msgstr "การลงชื่อเข้าและการกู้คืน"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Shared Between My Devices"
+msgstr "แชร์ระหว่างอุปกรณ์ของฉัน"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "Shared Folders"
+msgstr "โฟลเดอร์ที่แชร์"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/grants.rs
+msgid "What Adults Decide"
+msgstr "สิ่งที่ผู้ใหญ่ตัดสินใจ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "My devices"
+msgstr "อุปกรณ์ของฉัน"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/words.rs
+msgid "This device"
+msgstr "อุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Sign Out…"
+msgstr "ลงชื่อออก…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "This is your only device. If you lose it, you can’t recover your account without a trusted person, a password, or a Recovery Kit."
+msgstr "นี่เป็นอุปกรณ์เครื่องเดียวของคุณ หากทำหาย คุณจะกู้คืนบัญชีไม่ได้หากไม่มีบุคคลที่เชื่อถือได้ รหัสผ่าน หรือชุดกู้คืน"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Delete Account…"
+msgstr "ลบบัญชี…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ways to recover your account"
+msgstr "วิธีกู้คืนบัญชีของคุณ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not available without a server"
+msgstr "ใช้ไม่ได้หากไม่มีเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "If you lose all of your devices, you can’t recover your account."
+msgstr "หากทำอุปกรณ์หายทั้งหมด คุณจะกู้คืนบัญชีไม่ได้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Set…"
+msgstr "ตั้งค่า…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "On. Anyone who has this page can use your account."
+msgstr "เปิดอยู่ ใครก็ตามที่มีหน้านี้จะใช้บัญชีของคุณได้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "They can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "บุคคลเหล่านี้ยืนยันได้ว่าเป็นคุณ แต่จะดูไฟล์หรือใช้บัญชีของคุณไม่ได้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No waiting"
+msgstr "ไม่ต้องรอ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} week"
+msgid_plural "{count} weeks"
+msgstr[0] "{count} สัปดาห์"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} วัน"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery."
+msgstr "ระยะเวลาที่อุปกรณ์ของคุณปฏิเสธการกู้คืนได้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "How long your devices can refuse a recovery. Your server always uses this time."
+msgstr "ระยะเวลาที่อุปกรณ์ของคุณปฏิเสธการกู้คืนได้ เซิร์ฟเวอร์ของคุณใช้ระยะเวลานี้เสมอ"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Waiting time"
+msgstr "ระยะเวลารอ"
+
+#. {duration} is such as “1 week”, and {time} is when that is the new waiting time.
+#: services/devices/pages/src/draw/account.rs
+msgid "“{duration}” from {time}"
+msgstr "“{duration}” ตั้งแต่ {time}"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "A shorter time only counts once the current one has passed."
+msgstr "ระยะเวลาที่สั้นลงจะมีผลเมื่อระยะเวลาปัจจุบันผ่านไปแล้วเท่านั้น"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Cancel Change"
+msgstr "ยกเลิกการเปลี่ยนแปลง"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "No server"
+msgstr "ไม่มีเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/draw/account.rs
+#: services/devices/pages/src/sheets.rs
+#: services/devices/pages/src/words.rs
+msgid "Server"
+msgstr "เซิร์ฟเวอร์"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Use a Server…"
+msgstr "ใช้เซิร์ฟเวอร์…"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Even someone who gets a device into your account can’t control the others without it. It is never sent to a server."
+msgstr "แม้มีคนนำอุปกรณ์เข้ามาในบัญชีของคุณได้ ก็จะควบคุมเครื่องอื่นไม่ได้หากไม่มีวลีนี้ ระบบไม่เคยส่งวลีนี้ไปยังเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Remote access"
+msgstr "การเข้าถึงระยะไกล"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Set"
+msgstr "ตั้งไว้แล้ว"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Not set"
+msgstr "ไม่ได้ตั้งไว้"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Passphrase"
+msgstr "วลีรหัสผ่าน"
+
+#: services/devices/pages/src/draw/account.rs
+msgid "Ask for it"
+msgstr "เวลาที่ให้ถาม"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Can’t find out what is allowed. The service gave no answer that this app understands."
+msgstr "ตรวจสอบสิ่งที่อนุญาตไม่ได้ บริการไม่ได้ส่งคำตอบที่แอปนี้เข้าใจ"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What my devices may do here"
+msgstr "สิ่งที่อุปกรณ์ของฉันทำได้ที่นี่"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What “{name}” may do here"
+msgstr "สิ่งที่ “{name}” ทำได้ที่นี่"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "What members can do on my devices"
+msgstr "สิ่งที่สมาชิกทำได้บนอุปกรณ์ของฉัน"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "New choices last"
+msgstr "ตัวเลือกใหม่มีผลนาน"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Until changed"
+msgstr "จนกว่าจะเปลี่ยน"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 hour"
+msgstr "1 ชั่วโมง"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 day"
+msgstr "1 วัน"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "1 week"
+msgstr "1 สัปดาห์"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "30 days"
+msgstr "30 วัน"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Only you decide this. The others don’t see it."
+msgstr "คุณเท่านั้นที่ตัดสินใจเรื่องนี้ คนอื่นจะไม่เห็น"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Who this is for"
+msgstr "ใช้กับใคร"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Different for Children…"
+msgstr "ต่างกันสำหรับเด็ก…"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Members"
+msgstr "สมาชิก"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Children"
+msgstr "เด็ก"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "For All My Devices"
+msgstr "สำหรับอุปกรณ์ทั้งหมดของฉัน"
+
+#: services/devices/pages/src/draw/allowed.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/words.rs
+msgid "Until {time}"
+msgstr "จนถึง {time}"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used recently"
+msgstr "ใช้เมื่อเร็วๆ นี้"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Managed this device"
+msgstr "จัดการอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Used something else"
+msgstr "ใช้อย่างอื่น"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Not allowed"
+msgstr "ไม่อนุญาต"
+
+#: services/devices/pages/src/draw/allowed.rs
+msgid "Allow…"
+msgstr "อนุญาต…"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Guest passes"
+msgstr "บัตรผ่านผู้ใช้รับเชิญ"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Waiting for a Trusted Person"
+msgstr "กำลังรอบุคคลที่เชื่อถือได้"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "They have to enter digits that you tell them."
+msgstr "บุคคลนี้ต้องป้อนตัวเลขที่คุณบอก"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Show Digits…"
+msgstr "แสดงตัวเลข…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Another Way…"
+msgstr "ใช้วิธีอื่น…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You Can Use Your Account From {time}"
+msgstr "คุณใช้บัญชีได้ตั้งแต่ {time}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "This Device Was Removed"
+msgstr "อุปกรณ์เครื่องนี้ถูกเอาออกแล้ว"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Use Your Devices Together"
+msgstr "ใช้อุปกรณ์ของคุณร่วมกัน"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can sign in again."
+msgstr "คุณลงชื่อเข้าอีกครั้งได้"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Works everywhere, and can be recovered"
+msgstr "ใช้ได้ทุกที่ และกู้คืนได้"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Cloud Account"
+msgstr "บัญชีคลาวด์"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Only in the same network, without a server"
+msgstr "ใช้ได้ในเครือข่ายเดียวกันเท่านั้น โดยไม่ต้องมีเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Set Up for a Child…"
+msgstr "ตั้งค่าสำหรับเด็ก…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost"
+msgstr "สูญหาย"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not confirmed"
+msgstr "ยังไม่ได้ยืนยัน"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Not rejoined"
+msgstr "ยังไม่ได้เข้าร่วมอีกครั้ง"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you have confirmed it here."
+msgstr "อุปกรณ์นี้จะไม่ได้รับอะไรจากอุปกรณ์เครื่องนี้จนกว่าคุณจะยืนยันที่นี่"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Review…"
+msgstr "ตรวจสอบ…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm it there. Until then, it doesn’t share anything with this one."
+msgstr "ยืนยันบนอุปกรณ์นั้น ระหว่างนี้จะไม่มีการแชร์อะไรกับเครื่องนี้"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Remove This Device…"
+msgstr "เอาอุปกรณ์เครื่องนี้ออก…"
+
+#. {list} is what a guest may do there, such as “Play and Print”.
+#: services/devices/pages/src/draw/devices.rs
+msgid "You’re a guest here: {list}"
+msgstr "คุณเป็นผู้ใช้รับเชิญที่นี่: {list}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Belongs to {name}"
+msgstr "เป็นของ {name}"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Also used by {names}"
+msgstr "{names} ก็ใช้ด้วย"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It gets nothing from this device until you confirm it here, at this device. If this wasn’t you, someone else is in your account. Remove it."
+msgstr "อุปกรณ์นี้จะไม่ได้รับอะไรจากเครื่องนี้จนกว่าคุณจะยืนยันที่นี่บนอุปกรณ์เครื่องนี้ หากไม่ใช่คุณ แสดงว่ามีคนอื่นอยู่ในบัญชีของคุณ ให้เอาออก"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Confirm…"
+msgstr "ยืนยัน…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Locked, because it’s lost"
+msgstr "ล็อกอยู่เนื่องจากสูญหาย"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "It’s locked as soon as it is online"
+msgstr "จะล็อกทันทีที่ออนไลน์"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "I Found It"
+msgstr "ฉันพบแล้ว"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "“{device}” hasn’t rejoined"
+msgstr "“{device}” ยังไม่ได้เข้าร่วมอีกครั้ง"
+
+#: services/devices/pages/src/draw/devices.rs
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/grants.rs
+msgid "Permissions"
+msgstr "สิทธิ์"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Lost Device…"
+msgstr "อุปกรณ์หาย…"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "You can manage this device"
+msgstr "คุณจัดการอุปกรณ์นี้ได้"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "What you do is in a log that its users can read."
+msgstr "สิ่งที่คุณทำจะอยู่ในบันทึกการทำงานที่ผู้ใช้อุปกรณ์นี้อ่านได้"
+
+#. The title of a list of what it can do. The device asks before everything else.
+#: services/devices/pages/src/draw/devices.rs
+msgid "Without asking, “{device}” can"
+msgstr "สิ่งที่ “{device}” ทำได้โดยไม่ต้องถาม"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "Otherwise, this device asks first."
+msgstr "นอกเหนือจากนี้ อุปกรณ์เครื่องนี้จะถามก่อน"
+
+#: services/devices/pages/src/draw/devices.rs
+msgid "More…"
+msgstr "เพิ่มเติม…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that you manage"
+msgstr "อุปกรณ์ที่คุณจัดการ"
+
+#. {names} are people who use a device, and {state} is such as “Online”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{names}. {state}"
+msgstr "{names} {state}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Devices that this group knows"
+msgstr "อุปกรณ์ที่กลุ่มนี้รู้จัก"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Of the others, members only see that there are more."
+msgstr "สำหรับเครื่องอื่นๆ สมาชิกจะเห็นเพียงว่ามีมากกว่านี้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What members can do"
+msgstr "สิ่งที่สมาชิกทำได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Only you can see this list."
+msgstr "คุณเท่านั้นที่เห็นรายการนี้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You’re invited to “{name}”"
+msgstr "คุณได้รับเชิญให้เข้าร่วม “{name}”"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Share folders and calendars, and set limits for children."
+msgstr "แชร์โฟลเดอร์และปฏิทิน และกำหนดขีดจำกัดสำหรับเด็ก"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Add Member…"
+msgstr "เพิ่มสมาชิก…"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Invited"
+msgstr "เชิญแล้ว"
+
+#. {role} is such as “Adult”. It was checked that it’s really this person.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{role}, verified"
+msgstr "{role} ยืนยันแล้ว"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone sees the same members"
+msgstr "ทุกคนเห็นสมาชิกเหมือนกัน"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You"
+msgstr "คุณ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Everyone in it sees who else is. What the others can do on your devices is still up to you."
+msgstr "ทุกคนในกลุ่มเห็นว่ามีใครอยู่บ้าง คุณยังเป็นผู้กำหนดว่าคนอื่นทำอะไรบนอุปกรณ์ของคุณได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The others see which devices you have."
+msgstr "คนอื่นจะเห็นว่าคุณมีอุปกรณ์ใดบ้าง"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You choose which of your devices the others know."
+msgstr "คุณเลือกได้ว่าจะให้คนอื่นรู้จักอุปกรณ์เครื่องใดของคุณ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "As a child, adults in it decide who you get to know outside of it, and you need one of them to leave."
+msgstr "เนื่องจากคุณเป็นเด็ก ผู้ใหญ่ในครอบครัวจะตัดสินใจว่าคุณทำความรู้จักกับใครนอกครอบครัวได้ และคุณต้องขอผู้ใหญ่หากต้องการออก"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You always see in Settings what they have decided. Nobody can secretly see your screen, files, or messages."
+msgstr "คุณดูได้เสมอในการตั้งค่าว่าผู้ใหญ่ตัดสินใจอะไรไว้ ไม่มีใครแอบดูหน้าจอ ไฟล์ หรือข้อความของคุณได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You help to decide who the children in it get to know."
+msgstr "คุณช่วยตัดสินใจว่าเด็กในครอบครัวทำความรู้จักกับใครได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "You can leave at any time."
+msgstr "คุณออกได้ทุกเมื่อ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Someone"
+msgstr "มีคน"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Decline"
+msgstr "ปฏิเสธ"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Join"
+msgstr "เข้าร่วม"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept"
+msgstr "ยอมรับ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Create Setup Code…"
+msgstr "สร้างรหัสตั้งค่า…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Family…"
+msgstr "ออกจากครอบครัว…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Team…"
+msgstr "ออกจากทีม…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Leave Group…"
+msgstr "ออกจากกลุ่ม…"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "To leave, make someone else an organizer first."
+msgstr "หากต้องการออก ให้ตั้งคนอื่นเป็นผู้จัดการก่อน"
+
+#: services/devices/pages/src/draw/groups.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Requests"
+msgstr "คำขอ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees what you decide."
+msgstr "เด็กจะเห็นสิ่งที่คุณตัดสินใจ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Update BYO/OS to allow this."
+msgstr "อัปเดต BYO/OS เพื่ออนุญาตสิ่งนี้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Decided"
+msgstr "ตัดสินใจแล้ว"
+
+#. {what} is such as “Join other groups”, and {time} such as “5 minutes ago” or “on 3 May 2026”.
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by {name}, {time}."
+msgstr "{what} อนุญาตโดย {name} {time}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by {name}, {time}."
+msgstr "{what} ไม่อนุญาตโดย {name} {time}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed by you, {time}."
+msgstr "{what} คุณอนุญาต {time}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed by you, {time}."
+msgstr "{what} คุณไม่อนุญาต {time}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Allowed, {time}."
+msgstr "{what} อนุญาตแล้ว {time}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "{what}. Not allowed, {time}."
+msgstr "{what} ไม่อนุญาต {time}"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What “{name}” can do"
+msgstr "สิ่งที่ “{name}” ทำได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "The child sees all of this. If the child is in two families, the stricter answer counts. Someone who can reinstall the device can get around it."
+msgstr "เด็กจะเห็นทั้งหมดนี้ หากเด็กอยู่ในสองครอบครัว จะใช้คำตอบที่เข้มงวดกว่า ผู้ที่ติดตั้งระบบของอุปกรณ์ใหม่ได้จะเลี่ยงข้อกำหนดนี้ได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults who decide"
+msgstr "ผู้ใหญ่ที่ตัดสินใจ"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "What you can do"
+msgstr "สิ่งที่คุณทำได้"
+
+#: services/devices/pages/src/draw/groups.rs
+msgid "Adults can also help you recover your account. They can’t see your screen, files, or messages without this device showing it while it happens."
+msgstr "ผู้ใหญ่ยังช่วยคุณกู้คืนบัญชีได้ด้วย แต่จะดูหน้าจอ ไฟล์ หรือข้อความของคุณไม่ได้โดยที่อุปกรณ์เครื่องนี้ไม่แสดงให้เห็นในขณะนั้น"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Whoever has your code"
+msgstr "ผู้ที่มีรหัสของคุณ"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/draw/people.rs
+msgid "Waiting for an answer"
+msgstr "กำลังรอคำตอบ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can make administrator changes"
+msgstr "ทำการเปลี่ยนแปลงระดับผู้ดูแลระบบได้"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees and controls this device"
+msgstr "ดูและควบคุมอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Sees your screen"
+msgstr "ดูหน้าจอของคุณ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Someone sees your screen, for as long as you want."
+msgstr "มีคนดูหน้าจอของคุณได้นานเท่าที่คุณต้องการ"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help with this device"
+msgstr "ความช่วยเหลือสำหรับอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Get Help…"
+msgstr "ขอความช่วยเหลือ…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help someone else"
+msgstr "ช่วยเหลือคนอื่น"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Help Someone…"
+msgstr "ช่วยเหลือผู้อื่น…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "New Team…"
+msgstr "ทีมใหม่…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "They can change settings, install apps, and restart this device, also when nobody is here."
+msgstr "ผู้ดูแลระบบจะเปลี่ยนการตั้งค่า ติดตั้งแอป และเริ่มระบบของอุปกรณ์เครื่องนี้ใหม่ได้ แม้ไม่มีใครอยู่ที่นี่"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Who can manage this device"
+msgstr "ผู้ที่จัดการอุปกรณ์เครื่องนี้ได้"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Your device"
+msgstr "อุปกรณ์ของคุณ"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Administrators of this team"
+msgstr "ผู้ดูแลระบบของทีมนี้"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Nobody"
+msgstr "ไม่มีใคร"
+
+#: services/devices/pages/src/draw/help.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Someone else"
+msgstr "คนอื่น"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Enter Setup Code…"
+msgstr "ป้อนรหัสตั้งค่า…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Allow Management By…"
+msgstr "อนุญาตให้จัดการโดย…"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "What administrators did here"
+msgstr "สิ่งที่ผู้ดูแลระบบทำที่นี่"
+
+#: services/devices/pages/src/draw/help.rs
+msgid "Can’t show this"
+msgstr "แสดงรายการนี้ไม่ได้"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Once for each device"
+msgstr "หนึ่งครั้งสำหรับอุปกรณ์แต่ละเครื่อง"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "After 30 days"
+msgstr "หลังจาก 30 วัน"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Every time"
+msgstr "ทุกครั้ง"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Only at the computer itself"
+msgstr "ที่ตัวคอมพิวเตอร์เท่านั้น"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "The service for connected devices isn’t running"
+msgstr "บริการสำหรับอุปกรณ์ที่เชื่อมต่อไม่ได้ทำงานอยู่"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Pause sharing with this device"
+msgstr "พักการแชร์กับอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "It appears offline to all others, which can still share with each other"
+msgstr "เครื่องนี้จะปรากฏเป็นออฟไลน์สำหรับเครื่องอื่นทั้งหมด ซึ่งยังแชร์ระหว่างกันได้"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "For files from someone who isn’t one of your contacts. You’re always asked."
+msgstr "สำหรับไฟล์จากผู้ที่ไม่ได้อยู่ในรายชื่อติดต่อของคุณ ระบบจะถามคุณเสมอ"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Allow for 10 Minutes"
+msgstr "อนุญาต 10 นาที"
+
+#: services/devices/pages/src/draw/mod.rs
+msgid "Receive from anyone nearby"
+msgstr "รับจากทุกคนที่อยู่ใกล้เคียง"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect"
+msgstr "ต้องการเชื่อมต่อ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Needs help"
+msgstr "ต้องการความช่วยเหลือ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Recovered"
+msgstr "กู้คืนแล้ว"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New role"
+msgstr "บทบาทใหม่"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Asked"
+msgstr "ถามแล้ว"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Verified"
+msgstr "ยืนยันแล้ว"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Groups"
+msgstr "กลุ่ม"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Blocked"
+msgstr "ปิดกั้นไว้"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Guest Pass…"
+msgstr "บัตรผ่านผู้ใช้รับเชิญใหม่…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New List…"
+msgstr "รายการใหม่…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "New Group…"
+msgstr "กลุ่มใหม่…"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person…"
+msgstr "เพิ่มบุคคล…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "End"
+msgstr "สิ้นสุด"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other device…"
+msgstr "กำลังรออุปกรณ์อีกเครื่อง…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This is the new device of a child."
+msgstr "นี่เป็นอุปกรณ์ใหม่ของเด็ก"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This person wants to connect with you."
+msgstr "บุคคลนี้ต้องการเชื่อมต่อกับคุณ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "This device wants to be added to your devices."
+msgstr "อุปกรณ์นี้ต้องการให้เพิ่มลงในอุปกรณ์ของคุณ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Continue…"
+msgstr "ดำเนินการต่อ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Accept only if you know who this is. They can then see when you’re online, write to you, and ask to send you files."
+msgstr "ยอมรับเฉพาะเมื่อคุณรู้ว่าเป็นใคร หลังจากนั้นบุคคลนี้จะเห็นว่าคุณออนไลน์เมื่อใด เขียนถึงคุณ และขอส่งไฟล์ถึงคุณได้"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to connect with you"
+msgstr "ต้องการเชื่อมต่อกับคุณ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Block…"
+msgstr "ปิดกั้น…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Wants to recover their account"
+msgstr "ต้องการกู้คืนบัญชี"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You’ve confirmed that it’s them. Their other devices can still refuse it."
+msgstr "คุณยืนยันตัวตนให้แล้ว แต่อุปกรณ์เครื่องอื่นของบุคคลนี้ยังปฏิเสธได้"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "They have chosen you to confirm that it’s them."
+msgstr "บุคคลนี้เลือกให้คุณเป็นผู้ยืนยันตัวตน"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Help…"
+msgstr "ช่วยเหลือ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "The account of “{name}” was recovered"
+msgstr "กู้คืนบัญชีของ “{name}” แล้ว"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare the numbers with “{name}” again, in person or in a call. Until then, you’re asked about everything."
+msgstr "เปรียบเทียบตัวเลขกับ “{name}” อีกครั้ง โดยพบกันหรือโทรหากัน ระหว่างนี้ระบบจะถามคุณทุกเรื่อง"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Compare Numbers…"
+msgstr "เปรียบเทียบตัวเลข…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Unblock"
+msgstr "เลิกปิดกั้น"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Custom Permissions"
+msgstr "สิทธิ์แบบกำหนดเอง"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Messages and files only"
+msgstr "ข้อความและไฟล์เท่านั้น"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Also shared folders and printers"
+msgstr "รวมโฟลเดอร์ที่แชร์และเครื่องพิมพ์ด้วย"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Make sure that these are really their devices. You both have to be there, or in a call."
+msgstr "ตรวจสอบให้แน่ใจว่าเป็นอุปกรณ์ของบุคคลนี้จริงๆ ทั้งสองฝ่ายต้องอยู่ด้วยกันหรืออยู่ในสายสนทนา"
+
+#: services/devices/pages/src/draw/people.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Not verified"
+msgstr "ยังไม่ได้ยืนยัน"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "No contact chosen"
+msgstr "ไม่ได้เลือกรายชื่อติดต่อ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Name and photo are from a contact"
+msgstr "ชื่อและรูปถ่ายมาจากรายชื่อติดต่อ"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Choose Contact…"
+msgstr "เลือกรายชื่อติดต่อ…"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "You can help to recover this account"
+msgstr "คุณช่วยกู้คืนบัญชีนี้ได้"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "If {name} loses all devices, tell them the address of their account ({theirs}) and yours ({yours})."
+msgstr "หาก {name} ทำอุปกรณ์หายทั้งหมด ให้บอกที่อยู่ของบัญชีนั้น ({theirs}) และของคุณ ({yours})"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Only you can see these lists."
+msgstr "คุณเท่านั้นที่เห็นรายการเหล่านี้"
+
+#: services/devices/pages/src/draw/people.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t change when the passphrase is asked for"
+msgstr "เปลี่ยนเวลาที่จะถามวลีรหัสผ่านไม่ได้"
+
+#: services/devices/pages/src/events.rs
+msgid "Can’t stop the session"
+msgstr "หยุดเซสชันไม่ได้"
+
+#: services/devices/pages/src/family.rs
+msgid "Organizer"
+msgstr "ผู้จัดการ"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also invite and remove people, and change roles."
+msgstr "เชิญและเอาคนออก รวมถึงเปลี่ยนบทบาทได้ด้วย"
+
+#: services/devices/pages/src/family.rs
+msgid "Adult"
+msgstr "ผู้ใหญ่"
+
+#: services/devices/pages/src/family.rs
+msgid "Has their own account, and helps to decide for the children."
+msgstr "มีบัญชีของตัวเอง และช่วยตัดสินใจแทนเด็ก"
+
+#: services/devices/pages/src/family.rs
+msgid "Child"
+msgstr "เด็ก"
+
+#: services/devices/pages/src/family.rs
+msgid "Adults approve who they get to know, and who can send them files or see their screen. The child sees these rules."
+msgstr "ผู้ใหญ่จะอนุมัติว่าเด็กทำความรู้จักกับใครได้ และใครส่งไฟล์ให้หรือดูหน้าจอได้ เด็กจะเห็นกฎเหล่านี้"
+
+#: services/devices/pages/src/family.rs
+msgid "Administrator"
+msgstr "ผู้ดูแลระบบ"
+
+#: services/devices/pages/src/family.rs
+msgid "Can also manage devices that allow it."
+msgstr "จัดการอุปกรณ์ที่อนุญาตได้ด้วย"
+
+#: services/devices/pages/src/family.rs
+msgid "Member"
+msgstr "สมาชิก"
+
+#: services/devices/pages/src/family.rs
+msgid "Uses what the team shares."
+msgstr "ใช้สิ่งที่ทีมแชร์"
+
+#: services/devices/pages/src/family.rs
+msgid "Group"
+msgstr "กลุ่ม"
+
+#: services/devices/pages/src/family.rs
+msgid "Team"
+msgstr "ทีม"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an organizer} team {{name} invites you to the team “{group}” as an organizer} other {{name} invites you to the group “{group}” as an organizer}}"
+msgstr "{kind, select, family {{name} เชิญคุณเข้าร่วมครอบครัว “{group}” ในฐานะผู้จัดการ} team {{name} เชิญคุณเข้าร่วมทีม “{group}” ในฐานะผู้จัดการ} other {{name} เชิญคุณเข้าร่วมกลุ่ม “{group}” ในฐานะผู้จัดการ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an adult} team {{name} invites you to the team “{group}” as an adult} other {{name} invites you to the group “{group}” as an adult}}"
+msgstr "{kind, select, family {{name} เชิญคุณเข้าร่วมครอบครัว “{group}” ในฐานะผู้ใหญ่} team {{name} เชิญคุณเข้าร่วมทีม “{group}” ในฐานะผู้ใหญ่} other {{name} เชิญคุณเข้าร่วมกลุ่ม “{group}” ในฐานะผู้ใหญ่}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a child} team {{name} invites you to the team “{group}” as a child} other {{name} invites you to the group “{group}” as a child}}"
+msgstr "{kind, select, family {{name} เชิญคุณเข้าร่วมครอบครัว “{group}” ในฐานะเด็ก} team {{name} เชิญคุณเข้าร่วมทีม “{group}” ในฐานะเด็ก} other {{name} เชิญคุณเข้าร่วมกลุ่ม “{group}” ในฐานะเด็ก}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as an administrator} team {{name} invites you to the team “{group}” as an administrator} other {{name} invites you to the group “{group}” as an administrator}}"
+msgstr "{kind, select, family {{name} เชิญคุณเข้าร่วมครอบครัว “{group}” ในฐานะผู้ดูแลระบบ} team {{name} เชิญคุณเข้าร่วมทีม “{group}” ในฐานะผู้ดูแลระบบ} other {{name} เชิญคุณเข้าร่วมกลุ่ม “{group}” ในฐานะผู้ดูแลระบบ}}"
+
+#: services/devices/pages/src/family.rs
+msgid "{kind, select, family {{name} invites you to the family “{group}” as a member} team {{name} invites you to the team “{group}” as a member} other {{name} invites you to the group “{group}” as a member}}"
+msgstr "{kind, select, family {{name} เชิญคุณเข้าร่วมครอบครัว “{group}” ในฐานะสมาชิก} team {{name} เชิญคุณเข้าร่วมทีม “{group}” ในฐานะสมาชิก} other {{name} เชิญคุณเข้าร่วมกลุ่ม “{group}” ในฐานะสมาชิก}}"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an organizer"
+msgstr "ผู้จัดการต้องการให้คุณเป็นผู้จัดการ"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an adult"
+msgstr "ผู้จัดการต้องการให้คุณเป็นผู้ใหญ่"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a child"
+msgstr "ผู้จัดการต้องการให้คุณเป็นเด็ก"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be an administrator"
+msgstr "ผู้จัดการต้องการให้คุณเป็นผู้ดูแลระบบ"
+
+#: services/devices/pages/src/family.rs
+msgid "An organizer wants you to be a member"
+msgstr "ผู้จัดการต้องการให้คุณเป็นสมาชิก"
+
+#: services/devices/pages/src/family.rs
+msgid "Get to know people outside the family"
+msgstr "ทำความรู้จักกับคนนอกครอบครัว"
+
+#: services/devices/pages/src/family.rs
+msgid "Join other groups"
+msgstr "เข้าร่วมกลุ่มอื่น"
+
+#: services/devices/pages/src/family.rs
+msgid "Leave the family"
+msgstr "ออกจากครอบครัว"
+
+#: services/devices/pages/src/family.rs
+msgid "Get files from people outside the family"
+msgstr "รับไฟล์จากคนนอกครอบครัว"
+
+#: services/devices/pages/src/family.rs
+msgid "Show their screen to people outside the family"
+msgstr "แสดงหน้าจอให้คนนอกครอบครัวดู"
+
+#: services/devices/pages/src/family.rs
+msgid "Let people outside the family control their devices"
+msgstr "ให้คนนอกครอบครัวควบคุมอุปกรณ์"
+
+#: services/devices/pages/src/family.rs
+msgid "Ask an adult"
+msgstr "ถามผู้ใหญ่"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to add “{name}”"
+msgstr "“{child}” ต้องการเพิ่ม “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to join “{name}”"
+msgstr "“{child}” ต้องการเข้าร่วม “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}” ต้องการออกจาก “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to get files from “{name}”"
+msgstr "“{child}” ต้องการรับไฟล์จาก “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to show their screen to “{name}”"
+msgstr "“{child}” ต้องการแสดงหน้าจอให้ “{name}” ดู"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants to let their devices be controlled by “{name}”"
+msgstr "“{child}” ต้องการให้ “{name}” ควบคุมอุปกรณ์"
+
+#: services/devices/pages/src/family.rs
+msgid "“{child}” wants something that this version doesn’t know: “{name}”"
+msgstr "“{child}” ต้องการสิ่งที่เวอร์ชันนี้ไม่รู้จัก: “{name}”"
+
+#: services/devices/pages/src/family.rs
+msgid "Something that this version doesn’t know"
+msgstr "สิ่งที่เวอร์ชันนี้ไม่รู้จัก"
+
+#: services/devices/pages/src/features.rs
+msgid "Ask the first time"
+msgstr "ถามครั้งแรก"
+
+#: services/devices/pages/src/features.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Ask"
+msgstr "ถาม"
+
+#: services/devices/pages/src/features.rs
+msgid "Everyday"
+msgstr "ทั่วไป"
+
+#: services/devices/pages/src/features.rs
+msgid "See when I’m online"
+msgstr "ดูว่าฉันออนไลน์เมื่อใด"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw that you’re online"
+msgstr "เห็นว่าคุณออนไลน์อยู่"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me files, links, and text"
+msgstr "ส่งไฟล์ ลิงก์ และข้อความถึงฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you something"
+msgstr "ส่งบางอย่างถึงคุณ"
+
+#: services/devices/pages/src/features.rs
+msgid "Send me messages"
+msgstr "ส่งข้อความถึงฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Sent you a message"
+msgstr "ส่งข้อความถึงคุณ"
+
+#: services/devices/pages/src/features.rs
+msgid "Shared clipboard"
+msgstr "คลิปบอร์ดร่วม"
+
+#: services/devices/pages/src/features.rs
+msgid "Passwords are never shared."
+msgstr "รหัสผ่านจะไม่ถูกแชร์"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the clipboard"
+msgstr "ใช้คลิปบอร์ด"
+
+#: services/devices/pages/src/features.rs
+msgid "Continue on other devices"
+msgstr "ทำต่อบนอุปกรณ์เครื่องอื่น"
+
+#: services/devices/pages/src/features.rs
+msgid "What you are working on can be continued on them."
+msgstr "สิ่งที่คุณกำลังทำอยู่จะทำต่อบนอุปกรณ์เหล่านั้นได้"
+
+#: services/devices/pages/src/features.rs
+msgid "Continued in an app"
+msgstr "ทำต่อในแอป"
+
+#: services/devices/pages/src/features.rs
+msgid "Show and answer my notifications"
+msgstr "แสดงและตอบการแจ้งเตือนของฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Showed notifications"
+msgstr "แสดงการแจ้งเตือน"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronize settings and themes"
+msgstr "ซิงค์การตั้งค่าและธีม"
+
+#: services/devices/pages/src/features.rs
+msgid "Synchronized settings"
+msgstr "ซิงค์การตั้งค่าแล้ว"
+
+#: services/devices/pages/src/features.rs
+msgid "Files and printing"
+msgstr "ไฟล์และการพิมพ์"
+
+#: services/devices/pages/src/features.rs
+msgid "Open shared folders"
+msgstr "เปิดโฟลเดอร์ที่แชร์"
+
+#: services/devices/pages/src/features.rs
+msgid "Only folders that you share with them"
+msgstr "เฉพาะโฟลเดอร์ที่คุณแชร์ให้เท่านั้น"
+
+#: services/devices/pages/src/features.rs
+msgid "Opened a shared folder"
+msgstr "เปิดโฟลเดอร์ที่แชร์แล้ว"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep shared folders on their devices"
+msgstr "เก็บโฟลเดอร์ที่แชร์ไว้บนอุปกรณ์ของตัวเอง"
+
+#: services/devices/pages/src/features.rs
+msgid "Updated a copy of a shared folder"
+msgstr "อัปเดตสำเนาของโฟลเดอร์ที่แชร์"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my printers"
+msgstr "ใช้เครื่องพิมพ์ของฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Printed"
+msgstr "พิมพ์แล้ว"
+
+#: services/devices/pages/src/features.rs
+msgid "Keep encrypted backups here"
+msgstr "เก็บข้อมูลสำรองที่เข้ารหัสไว้ที่นี่"
+
+#: services/devices/pages/src/features.rs
+msgid "You can’t see what is in them."
+msgstr "คุณจะดูสิ่งที่อยู่ข้างในไม่ได้"
+
+#: services/devices/pages/src/features.rs
+msgid "Stored a backup"
+msgstr "จัดเก็บข้อมูลสำรองแล้ว"
+
+#: services/devices/pages/src/features.rs
+msgid "Search my files"
+msgstr "ค้นหาไฟล์ของฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Searched your files"
+msgstr "ค้นหาไฟล์ของคุณ"
+
+#: services/devices/pages/src/features.rs
+msgid "Sound and video"
+msgstr "เสียงและวิดีโอ"
+
+#: services/devices/pages/src/features.rs
+msgid "See and control what is playing"
+msgstr "ดูและควบคุมสิ่งที่กำลังเล่น"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled what is playing"
+msgstr "ควบคุมสิ่งที่กำลังเล่น"
+
+#: services/devices/pages/src/features.rs
+msgid "Play sound and videos here"
+msgstr "เล่นเสียงและวิดีโอที่นี่"
+
+#: services/devices/pages/src/features.rs
+msgid "Played something here"
+msgstr "เล่นบางอย่างที่นี่"
+
+#: services/devices/pages/src/features.rs
+msgid "Screen and control"
+msgstr "หน้าจอและการควบคุม"
+
+#: services/devices/pages/src/features.rs
+msgid "See my screen"
+msgstr "ดูหน้าจอของฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Saw your screen"
+msgstr "ดูหน้าจอของคุณ"
+
+#: services/devices/pages/src/features.rs
+msgid "Control the pointer and keyboard"
+msgstr "ควบคุมตัวชี้และแป้นพิมพ์"
+
+#: services/devices/pages/src/features.rs
+msgid "Controlled the pointer and keyboard"
+msgstr "ควบคุมตัวชี้และแป้นพิมพ์แล้ว"
+
+#: services/devices/pages/src/features.rs
+msgid "Use an app together with me"
+msgstr "ใช้แอปร่วมกับฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an app with you"
+msgstr "ใช้แอปร่วมกับคุณ"
+
+#: services/devices/pages/src/features.rs
+msgid "Use the terminal, apps, and all files"
+msgstr "ใช้เทอร์มินัล แอป และไฟล์ทั้งหมด"
+
+#: services/devices/pages/src/features.rs
+msgid "This allows everything that you can do yourself."
+msgstr "ตัวเลือกนี้อนุญาตทุกอย่างที่คุณทำเองได้"
+
+#: services/devices/pages/src/features.rs
+msgid "Used the terminal, apps, or files"
+msgstr "ใช้เทอร์มินัล แอป หรือไฟล์"
+
+#: services/devices/pages/src/features.rs
+msgid "Use my agents"
+msgstr "ใช้เอเจนต์ของฉัน"
+
+#: services/devices/pages/src/features.rs
+msgid "Used an agent"
+msgstr "ใช้เอเจนต์"
+
+#. {answer} is what counts if nobody chooses anything, such as “Ask”.
+#: services/devices/pages/src/features.rs
+msgid "{answer} (default)"
+msgstr "{answer} (ค่าเริ่มต้น)"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow children in “{name}” to do this?"
+msgstr "อนุญาตให้เด็กใน “{name}” ทำสิ่งนี้เสมอหรือไม่"
+
+#: services/devices/pages/src/grants.rs
+msgid "Always allow “{name}” to do this?"
+msgstr "อนุญาตให้ “{name}” ทำสิ่งนี้เสมอหรือไม่"
+
+#. {feature} is such as “Use my agents”.
+#: services/devices/pages/src/grants.rs
+msgid "“{feature}” is allowed without asking you, also while you aren’t at this device."
+msgstr "ระบบจะอนุญาต “{feature}” โดยไม่ถามคุณ แม้คุณไม่ได้อยู่ที่อุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/grants.rs
+#: services/devices/pages/src/rare.rs
+msgid "Always Allow"
+msgstr "อนุญาตเสมอ"
+
+#: services/devices/pages/src/grants.rs
+msgid "Account"
+msgstr "บัญชี"
+
+#: services/devices/pages/src/grants.rs
+msgid "People and Groups"
+msgstr "คนและกลุ่ม"
+
+#: services/devices/pages/src/grants.rs
+msgid "Help and Management"
+msgstr "ความช่วยเหลือและการจัดการ"
+
+#: services/devices/pages/src/grants.rs
+msgid "This Device"
+msgstr "อุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” a child in the family?} team {Make “{name}” a child in the team?} other {Make “{name}” a child in the group?}}"
+msgstr "{kind, select, family {ตั้ง “{name}” เป็นเด็กในครอบครัวหรือไม่} team {ตั้ง “{name}” เป็นเด็กในทีมหรือไม่} other {ตั้ง “{name}” เป็นเด็กในกลุ่มหรือไม่}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "Adults then decide who “{name}” gets to know. “{name}” has to accept this first."
+msgstr "หลังจากนั้นผู้ใหญ่จะตัดสินใจว่า “{name}” ทำความรู้จักกับใครได้ โดย “{name}” ต้องยอมรับก่อน"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an administrator of the family?} team {Make “{name}” an administrator of the team?} other {Make “{name}” an administrator of the group?}}"
+msgstr "{kind, select, family {ตั้ง “{name}” เป็นผู้ดูแลระบบของครอบครัวหรือไม่} team {ตั้ง “{name}” เป็นผู้ดูแลระบบของทีมหรือไม่} other {ตั้ง “{name}” เป็นผู้ดูแลระบบของกลุ่มหรือไม่}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then manage devices that allow it, and give out codes for new ones."
+msgstr "หลังจากนั้น “{name}” จะจัดการอุปกรณ์ที่อนุญาต และออกรหัสสำหรับอุปกรณ์ใหม่ได้"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Make “{name}” an organizer of the family?} team {Make “{name}” an organizer of the team?} other {Make “{name}” an organizer of the group?}}"
+msgstr "{kind, select, family {ตั้ง “{name}” เป็นผู้จัดการของครอบครัวหรือไม่} team {ตั้ง “{name}” เป็นผู้จัดการของทีมหรือไม่} other {ตั้ง “{name}” เป็นผู้จัดการของกลุ่มหรือไม่}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "“{name}” can then invite and remove people, and change roles, also yours."
+msgstr "หลังจากนั้น “{name}” จะเชิญและเอาคนออก รวมถึงเปลี่ยนบทบาทได้ แม้แต่บทบาทของคุณ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Change Role"
+msgstr "เปลี่ยนบทบาท"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the role"
+msgstr "เปลี่ยนบทบาทไม่ได้"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Remove “{name}” from the family?} team {Remove “{name}” from the team?} other {Remove “{name}” from the group?}}"
+msgstr "{kind, select, family {เอา “{name}” ออกจากครอบครัวหรือไม่} team {เอา “{name}” ออกจากทีมหรือไม่} other {เอา “{name}” ออกจากกลุ่มหรือไม่}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "This counts for everyone in it. “{name}” can no longer open what it shares, but stays one of your contacts."
+msgstr "การเปลี่ยนแปลงนี้มีผลกับทุกคนในกลุ่ม “{name}” จะเปิดสิ่งที่กลุ่มแชร์ไม่ได้อีก แต่ยังอยู่ในรายชื่อติดต่อของคุณ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t join this group"
+msgstr "เข้าร่วมกลุ่มนี้ไม่ได้"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t decline the invitation"
+msgstr "ปฏิเสธคำเชิญไม่ได้"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t refuse this role"
+msgstr "ปฏิเสธบทบาทนี้ไม่ได้"
+
+#: services/devices/pages/src/groups.rs
+msgid "{kind, select, family {Leave the family “{name}”?} team {Leave the team “{name}”?} other {Leave the group “{name}”?}}"
+msgstr "{kind, select, family {ออกจากครอบครัว “{name}” หรือไม่} team {ออกจากทีม “{name}” หรือไม่} other {ออกจากกลุ่ม “{name}” หรือไม่}}"
+
+#: services/devices/pages/src/groups.rs
+msgid "An adult has to allow this first."
+msgstr "ผู้ใหญ่ต้องอนุญาตสิ่งนี้ก่อน"
+
+#: services/devices/pages/src/groups.rs
+msgid "You can no longer open what it shares. The others stay your contacts. To come back, someone has to invite you."
+msgstr "คุณจะเปิดสิ่งที่กลุ่มแชร์ไม่ได้อีก คนอื่นจะยังอยู่ในรายชื่อติดต่อของคุณ หากต้องการกลับมา ต้องมีคนเชิญคุณ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Leave"
+msgstr "ออก"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t answer this"
+msgstr "ตอบรายการนี้ไม่ได้"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change what this child can do"
+msgstr "เปลี่ยนสิ่งที่เด็กคนนี้ทำได้ไม่สำเร็จ"
+
+#: services/devices/pages/src/groups.rs
+msgid "Can’t change the lists"
+msgstr "เปลี่ยนรายการไม่ได้"
+
+#: services/devices/pages/src/management.rs
+msgid "Don’t allow “{name}” to manage this device any more?"
+msgstr "เลิกอนุญาตให้ “{name}” จัดการอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/pages/src/management.rs
+msgid "What was changed stays as it is."
+msgstr "สิ่งที่เปลี่ยนไปแล้วจะยังเป็นเหมือนเดิม"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on “{device}”"
+msgstr "ติดตั้งแอปบน “{device}”"
+
+#: services/devices/pages/src/management.rs
+msgid "Install an app on {count} device"
+msgid_plural "Install an app on {count} devices"
+msgstr[0] "ติดตั้งแอปบนอุปกรณ์ {count} เครื่อง"
+
+#: services/devices/pages/src/management.rs
+msgid "Name of the app"
+msgstr "ชื่อของแอป"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart “{device}”?"
+msgstr "เริ่มระบบของ “{device}” ใหม่หรือไม่"
+
+#: services/devices/pages/src/management.rs
+msgid "Restart {count} device?"
+msgid_plural "Restart {count} devices?"
+msgstr[0] "เริ่มระบบของอุปกรณ์ {count} เครื่องใหม่หรือไม่"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on “{device}”?"
+msgstr "ติดตั้งรายการอัปเดตบน “{device}” หรือไม่"
+
+#: services/devices/pages/src/management.rs
+msgid "Install updates on {count} device?"
+msgid_plural "Install updates on {count} devices?"
+msgstr[0] "ติดตั้งรายการอัปเดตบนอุปกรณ์ {count} เครื่องหรือไม่"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Device"
+msgstr "อุปกรณ์ไม่มีชื่อ"
+
+#: services/devices/pages/src/model.rs
+#: services/devices/pages/src/sheets.rs
+msgid "Unnamed Person"
+msgstr "บุคคลไม่มีชื่อ"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Group"
+msgstr "กลุ่มไม่มีชื่อ"
+
+#: services/devices/pages/src/model.rs
+msgid "someone without a name"
+msgstr "ผู้ที่ไม่มีชื่อ"
+
+#: services/devices/pages/src/model.rs
+msgid "Friends"
+msgstr "เพื่อน"
+
+#: services/devices/pages/src/model.rs
+msgid "Unnamed Administrator"
+msgstr "ผู้ดูแลระบบไม่มีชื่อ"
+
+#: services/devices/pages/src/pairing.rs
+#: services/devices/pages/src/recovery.rs
+msgid "This code is for something else."
+msgstr "รหัสนี้ใช้สำหรับอย่างอื่น"
+
+#: services/devices/pages/src/paper.rs
+msgid "With this page, you can recover your BYO/OS account if you lose all of your devices."
+msgstr "คุณใช้หน้านี้กู้คืนบัญชี BYO/OS ได้หากทำอุปกรณ์หายทั้งหมด"
+
+#: services/devices/pages/src/paper.rs
+msgid "On a new device, open Settings, and choose \"Set Up Account\" and \"Sign In…\"."
+msgstr "บนอุปกรณ์ใหม่ ให้เปิดการตั้งค่า แล้วเลือก “ตั้งค่าบัญชี” และ “ลงชื่อเข้า…”"
+
+#: services/devices/pages/src/paper.rs
+msgid "Anyone who has this page can use your account. Keep it in a safe place, never"
+msgstr "ใครก็ตามที่มีหน้านี้จะใช้บัญชีของคุณได้ เก็บไว้ในที่ปลอดภัย และอย่า"
+
+#: services/devices/pages/src/paper.rs
+msgid "enter what is on it on a website, and never tell it to anyone."
+msgstr "ป้อนข้อมูลในหน้านี้บนเว็บไซต์ หรือบอกข้อมูลนี้กับใคร"
+
+#: services/devices/pages/src/paper.rs
+msgid "The same as words:"
+msgstr "ข้อมูลเดียวกันในรูปแบบคำ:"
+
+#: services/devices/pages/src/paper.rs
+msgid "Server of the account:"
+msgstr "เซิร์ฟเวอร์ของบัญชี:"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t choose this contact"
+msgstr "เลือกรายชื่อติดต่อนี้ไม่ได้"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t accept the request"
+msgstr "ยอมรับคำขอไม่ได้"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t decline the request"
+msgstr "ปฏิเสธคำขอไม่ได้"
+
+#: services/devices/pages/src/people.rs
+msgid "Can’t unblock this person"
+msgstr "เลิกปิดกั้นบุคคลนี้ไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this device"
+msgstr "เปลี่ยนชื่ออุปกรณ์นี้ไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this device"
+msgstr "เอาอุปกรณ์นี้ออกไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove this person"
+msgstr "เอาบุคคลนี้ออกไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t block this person"
+msgstr "ปิดกั้นบุคคลนี้ไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t change your name"
+msgstr "เปลี่ยนชื่อของคุณไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t sign out"
+msgstr "ลงชื่อออกไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the group"
+msgstr "สร้างกลุ่มไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t create the list"
+msgstr "สร้างรายการไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this group"
+msgstr "เปลี่ยนชื่อกลุ่มนี้ไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t rename this"
+msgstr "เปลี่ยนชื่อรายการนี้ไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the list"
+msgstr "เอารายการออกไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t leave this group"
+msgstr "ออกจากกลุ่มนี้ไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t remove the server"
+msgstr "เอาเซิร์ฟเวอร์ออกไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t end management"
+msgstr "สิ้นสุดการจัดการไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the change"
+msgstr "ปฏิเสธการเปลี่ยนแปลงไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t delete your account"
+msgstr "ลบบัญชีของคุณไม่ได้"
+
+#: services/devices/pages/src/questions.rs
+msgid "Can’t refuse the new device"
+msgstr "ปฏิเสธอุปกรณ์ใหม่ไม่ได้"
+
+#: services/devices/pages/src/rare.rs
+msgid "Replace “{name}” with this device?"
+msgstr "แทนที่ “{name}” ด้วยอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{name}” is no longer one of your devices. Files that are on it stay there."
+msgstr "“{name}” จะไม่ใช่อุปกรณ์ของคุณอีกต่อไป ไฟล์ที่อยู่ในเครื่องจะยังอยู่ที่นั่น"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change this"
+msgstr "เปลี่ยนรายการนี้ไม่ได้"
+
+#: services/devices/pages/src/rare.rs
+msgid "Removed Device"
+msgstr "อุปกรณ์ที่เอาออกแล้ว"
+
+#: services/devices/pages/src/rare.rs
+msgid "Allow “{name}” to do this?"
+msgstr "อนุญาตให้ “{name}” ทำสิ่งนี้หรือไม่"
+
+#: services/devices/pages/src/rare.rs
+msgid "This version doesn’t know what it wanted"
+msgstr "เวอร์ชันนี้ไม่รู้ว่าอุปกรณ์นั้นต้องการอะไร"
+
+#: services/devices/pages/src/rare.rs
+msgid "“{what}”. If you’re asked again, you can decide each time."
+msgstr "“{what}” หากระบบถามคุณอีกครั้ง คุณตัดสินใจได้ทุกครั้ง"
+
+#: services/devices/pages/src/rare.rs
+msgid "Ask Me Again"
+msgstr "ถามฉันอีกครั้ง"
+
+#: services/devices/pages/src/rare.rs
+msgid "Everything stays as it was before. If you didn’t change this yourself, someone else may be using one of your devices."
+msgstr "ทุกอย่างจะยังเหมือนเดิม หากคุณไม่ได้เปลี่ยนแปลงสิ่งนี้เอง อาจมีคนอื่นกำลังใช้อุปกรณ์ของคุณอยู่"
+
+#: services/devices/pages/src/rare.rs
+msgid "Refuse this change?"
+msgstr "ปฏิเสธการเปลี่ยนแปลงนี้หรือไม่"
+
+#: services/devices/pages/src/rare.rs
+msgid "Can’t change what this group knows"
+msgstr "เปลี่ยนสิ่งที่กลุ่มนี้รู้ไม่ได้"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Save Recovery Kit"
+msgstr "บันทึกชุดกู้คืน"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t print the recovery kit"
+msgstr "พิมพ์ชุดกู้คืนไม่ได้"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file isn’t a recovery kit, or was changed. Enter the words instead."
+msgstr "ไฟล์นี้ไม่ใช่ชุดกู้คืนหรือถูกแก้ไข ให้ป้อนคำแทน"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This file doesn’t say where your account is. Enter the address of your server."
+msgstr "ไฟล์นี้ไม่ได้ระบุว่าบัญชีของคุณอยู่ที่ไหน ป้อนที่อยู่ของเซิร์ฟเวอร์ของคุณ"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t choose this person"
+msgstr "เลือกบุคคลนี้ไม่ได้"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t change the waiting time"
+msgstr "เปลี่ยนระยะเวลารอไม่ได้"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Can’t save the recovery kit"
+msgstr "บันทึกชุดกู้คืนไม่ได้"
+
+#: services/devices/pages/src/recovery.rs
+msgid "Choose a folder on this device."
+msgstr "เลือกโฟลเดอร์บนอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/recovery.rs
+msgid "This code doesn’t say where your account is. Enter the words and the address of your server."
+msgstr "รหัสนี้ไม่ได้ระบุว่าบัญชีของคุณอยู่ที่ไหน ป้อนคำและที่อยู่ของเซิร์ฟเวอร์ของคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Play videos and music here"
+msgstr "เล่นวิดีโอและเพลงที่นี่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Send files to this device"
+msgstr "ส่งไฟล์ไปที่อุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your name"
+msgstr "ชื่อของคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ana Silva"
+msgstr "เช่น สมชาย ใจดี"
+
+#: services/devices/pages/src/sheets.rs
+msgid "People you connect with see this name."
+msgstr "คนที่คุณเชื่อมต่อด้วยจะเห็นชื่อนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Another Device"
+msgstr "อุปกรณ์เครื่องอื่น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter a code that it shows"
+msgstr "ป้อนรหัสที่แสดงบนอุปกรณ์นั้น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Then confirm on a device or by email"
+msgstr "แล้วยืนยันบนอุปกรณ์หรือทางอีเมล"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you’ve lost all of your devices"
+msgstr "หากคุณทำอุปกรณ์หายทั้งหมด"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of your account"
+msgstr "ที่อยู่ของบัญชีของคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Turn on one of your other devices. It asks you to confirm."
+msgstr "เปิดอุปกรณ์เครื่องอื่นของคุณหนึ่งเครื่อง แล้วอุปกรณ์นั้นจะขอให้คุณยืนยัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm if both show the same numbers:"
+msgstr "ยืนยันเฉพาะเมื่อทั้งสองเครื่องแสดงตัวเลขเดียวกัน:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the other device."
+msgstr "ยืนยันบนอุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Match"
+msgstr "ตัวเลขตรงกัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on Another Device"
+msgstr "ยืนยันบนอุปกรณ์เครื่องอื่น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "I’ve Lost Them…"
+msgstr "ฉันทำอุปกรณ์หาย…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code that was sent to your email address. If you still have other devices, you have to confirm this one on each of them."
+msgstr "ป้อนรหัสที่ส่งไปยังที่อยู่อีเมลของคุณ หากคุณยังมีอุปกรณ์เครื่องอื่น คุณต้องยืนยันเครื่องนี้บนทุกเครื่อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code"
+msgstr "รหัส"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Check Your Email"
+msgstr "ตรวจสอบอีเมลของคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can use your account from {time}."
+msgstr "คุณใช้บัญชีได้ตั้งแต่ {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recover Account"
+msgstr "กู้คืนบัญชี"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, you can sign in with these on a new one, and enter a code that comes by email."
+msgstr "หากคุณทำอุปกรณ์หายทั้งหมด คุณจะใช้ข้อมูลนี้ลงชื่อเข้าบนเครื่องใหม่ แล้วป้อนรหัสที่ได้รับทางอีเมลได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email address"
+msgstr "ที่อยู่อีเมล"
+
+#: services/devices/pages/src/sheets.rs
+msgid "New password"
+msgstr "รหัสผ่านใหม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Repeat the password"
+msgstr "ป้อนรหัสผ่านซ้ำ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The passwords are different."
+msgstr "รหัสผ่านไม่ตรงกัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Email and Password"
+msgstr "อีเมลและรหัสผ่าน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Password"
+msgstr "ตั้งรหัสผ่าน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the page in front of the camera."
+msgstr "ถือหน้ากระดาษไว้หน้ากล้อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Recovering…"
+msgstr "กำลังกู้คืน…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Words…"
+msgstr "ป้อนคำ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open the file that you saved, or enter what is on the page."
+msgstr "เปิดไฟล์ที่คุณบันทึกไว้ หรือป้อนข้อมูลที่อยู่บนหน้ากระดาษ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "24 words"
+msgstr "คำ 24 คำ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Server of the account"
+msgstr "เซิร์ฟเวอร์ของบัญชี"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Open File…"
+msgstr "เปิดไฟล์…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Have the child’s device in front of you."
+msgstr "เตรียมอุปกรณ์ของเด็กไว้ตรงหน้าคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Name of the child"
+msgstr "ชื่อของเด็ก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "e.g. Ben"
+msgstr "เช่น เบน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Child’s Name"
+msgstr "ชื่อของเด็ก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Someone wants to recover the account of “{name}”. Call them on a number that you know, or meet them."
+msgstr "มีคนต้องการกู้คืนบัญชีของ “{name}” โทรหาบุคคลนี้ตามหมายเลขที่คุณรู้จัก หรือไปพบด้วยตัวเอง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if you’re sure that it’s them. Messages can be from someone else, who could then use the account."
+msgstr "ดำเนินการต่อเฉพาะเมื่อคุณแน่ใจว่าเป็นบุคคลนี้ ข้อความอาจมาจากคนอื่น ซึ่งจะใช้บัญชีนั้นได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The six digits that they tell you"
+msgstr "ตัวเลขหกหลักที่บุคคลนี้บอกคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Is This “{name}”?"
+msgstr "นี่คือ “{name}” ใช่หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It’s Them"
+msgstr "ใช่ เป็นบุคคลนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person opens Settings, chooses General, Help and Management, and Get Help…, and tells you the code. You see their screen once they have agreed."
+msgstr "อีกฝ่ายเปิดการตั้งค่า เลือก ทั่วไป, ความช่วยเหลือและการจัดการ แล้ว ขอความช่วยเหลือ… จากนั้นบอกรหัสให้คุณ คุณจะเห็นหน้าจอเมื่ออีกฝ่ายยินยอมแล้ว"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Help Someone"
+msgstr "ช่วยเหลือผู้อื่น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for the other person to allow it…"
+msgstr "กำลังรอให้อีกฝ่ายอนุญาต…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An administrator of your team has this code. They can then change settings, install apps, and restart this device, also when nobody is here."
+msgstr "ผู้ดูแลระบบของทีมคุณมีรหัสนี้ หลังจากนั้นผู้ดูแลระบบจะเปลี่ยนการตั้งค่า ติดตั้งแอป และเริ่มระบบของอุปกรณ์เครื่องนี้ใหม่ได้ แม้ไม่มีใครอยู่ที่นี่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Setup Code"
+msgstr "ป้อนรหัสตั้งค่า"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your devices also find each other elsewhere. The server sees their network addresses, which of them connect, when, and how much they send. It can’t read what they send, or add a device, unless whoever runs it guesses a password that you have set for your account."
+msgstr "อุปกรณ์ของคุณจะพบกันได้จากที่อื่นด้วย เซิร์ฟเวอร์จะเห็นที่อยู่เครือข่ายของอุปกรณ์ รวมถึงเครื่องใดเชื่อมต่อกัน เมื่อใด และส่งข้อมูลมากเท่าใด แต่จะอ่านสิ่งที่ส่งหรือเพิ่มอุปกรณ์ไม่ได้ เว้นแต่ผู้ดูแลเซิร์ฟเวอร์จะเดารหัสผ่านที่คุณตั้งไว้สำหรับบัญชีได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the server"
+msgstr "ที่อยู่ของเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The name and photo of the contact are shown for this person. It doesn’t change what they can do."
+msgstr "ชื่อและรูปถ่ายของรายชื่อติดต่อจะแสดงสำหรับบุคคลนี้ โดยไม่เปลี่ยนสิ่งที่บุคคลนี้ทำได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Contact"
+msgstr "รายชื่อติดต่อ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose"
+msgstr "เลือก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "No contacts found"
+msgstr "ไม่พบรายชื่อติดต่อ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose Contact"
+msgstr "เลือกรายชื่อติดต่อ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever runs the server could try to guess the password. Choose a long one that you don’t use anywhere else."
+msgstr "ผู้ดูแลเซิร์ฟเวอร์อาจพยายามเดารหัสผ่าน เลือกรหัสผ่านยาวๆ ที่คุณไม่ได้ใช้ที่อื่น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Your other devices are told, and can refuse this until then."
+msgstr "อุปกรณ์เครื่องอื่นของคุณจะได้รับแจ้ง และปฏิเสธได้จนถึงเวลานั้น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The page or file that you’ve kept"
+msgstr "หน้ากระดาษหรือไฟล์ที่คุณเก็บไว้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Trusted Person"
+msgstr "บุคคลที่เชื่อถือได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They confirm that it’s you"
+msgstr "บุคคลเหล่านี้ยืนยันว่าเป็นคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Call a person you trust, or meet them, and tell them these digits, not in a message. They open Settings, choose People and Groups, and then you."
+msgstr "โทรหาหรือไปพบบุคคลที่คุณเชื่อถือ แล้วบอกตัวเลขเหล่านี้ อย่าส่งเป็นข้อความ บุคคลนั้นต้องเปิดการตั้งค่า เลือก “คนและกลุ่ม” แล้วเลือกคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You may have to wait after that. Your other devices are told, and can refuse it."
+msgstr "หลังจากนั้นคุณอาจต้องรอ อุปกรณ์เครื่องอื่นของคุณจะได้รับแจ้งและปฏิเสธได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The person you trust finds both addresses in Settings: they choose People and Groups, and then you."
+msgstr "บุคคลที่คุณเชื่อถือจะพบที่อยู่ทั้งสองในการตั้งค่า โดยเลือก “คนและกลุ่ม” แล้วเลือกคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Address of the person you trust"
+msgstr "ที่อยู่ของบุคคลที่คุณเชื่อถือ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for one of their devices to answer…"
+msgstr "กำลังรอให้อุปกรณ์ของบุคคลนี้ตอบ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "If you lose all of your devices, they can confirm that it’s you. They can’t see your files, or use your account."
+msgstr "หากคุณทำอุปกรณ์หายทั้งหมด บุคคลเหล่านี้ยืนยันได้ว่าเป็นคุณ แต่จะดูไฟล์หรือใช้บัญชีของคุณไม่ได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two of them together, or one of them and whoever runs your server, can recover your account, so they could also use it without you. Choose people that you trust."
+msgstr "บุคคลเหล่านี้สองคนร่วมกัน หรือหนึ่งคนกับผู้ดูแลเซิร์ฟเวอร์ของคุณ กู้คืนบัญชีของคุณได้ จึงใช้บัญชีโดยไม่มีคุณได้ด้วย เลือกคนที่คุณไว้ใจ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person to choose them here."
+msgstr "เพิ่มบุคคลเพื่อเลือกที่นี่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Adult in “{family}”"
+msgstr "ผู้ใหญ่ใน “{family}”"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Choose a Trusted Person"
+msgstr "เลือกบุคคลที่เชื่อถือได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "A child without an account"
+msgstr "เด็กที่ไม่มีบัญชี"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Can help me recover my account"
+msgstr "ช่วยฉันกู้คืนบัญชีได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Two trusted people together, or one and whoever runs your server, can recover your account."
+msgstr "บุคคลที่เชื่อถือได้สองคนร่วมกัน หรือหนึ่งคนกับผู้ดูแลเซิร์ฟเวอร์ของคุณ กู้คืนบัญชีของคุณได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Member"
+msgstr "เพิ่มสมาชิก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Tell this code only to someone you know. Nobody from a bank, a store, or a software company calls to ask for this."
+msgstr "บอกรหัสนี้กับคนที่คุณรู้จักเท่านั้น ธนาคาร ร้านค้า หรือบริษัทซอฟต์แวร์จะไม่โทรมาขอรหัสนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They go to Settings > General > Help and Management, and choose Help Someone."
+msgstr "ให้ผู้ช่วยเหลือไปที่ การตั้งค่า > ทั่วไป > ความช่วยเหลือและการจัดการ แล้วเลือก “ช่วยเหลือผู้อื่น”"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Creating a code…"
+msgstr "กำลังสร้างรหัส…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Or ask"
+msgstr "หรือถาม"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Get Help"
+msgstr "ขอความช่วยเหลือ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the device, go to Settings > General > Help and Management, and choose Enter Setup Code. Your team’s administrators can then manage it. The code can be used for a week, on one device."
+msgstr "บนอุปกรณ์นั้น ให้ไปที่ การตั้งค่า > ทั่วไป > ความช่วยเหลือและการจัดการ แล้วเลือก “ป้อนรหัสตั้งค่า” หลังจากนั้นผู้ดูแลระบบของทีมคุณจะจัดการอุปกรณ์ได้ รหัสนี้ใช้ได้หนึ่งสัปดาห์กับอุปกรณ์หนึ่งเครื่อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Setup Code"
+msgstr "รหัสตั้งค่า"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever you choose can change settings, install apps, and restart this device, also when nobody is here. You see what they did, and can end this at any time."
+msgstr "ผู้ที่คุณเลือกจะเปลี่ยนการตั้งค่า ติดตั้งแอป และเริ่มระบบของอุปกรณ์เครื่องนี้ใหม่ได้ แม้ไม่มีใครอยู่ที่นี่ คุณจะเห็นสิ่งที่ผู้นั้นทำ และสิ้นสุดการจัดการได้ทุกเมื่อ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add a person or another device first."
+msgstr "เพิ่มบุคคลหรืออุปกรณ์เครื่องอื่นก่อน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Allow Management"
+msgstr "อนุญาตการจัดการ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device gets the shared folders and backups of the old one, and may do what that was allowed. The old one is removed. Some things are asked again."
+msgstr "อุปกรณ์เครื่องนี้จะได้รับโฟลเดอร์ที่แชร์และข้อมูลสำรองของเครื่องเก่า และทำสิ่งที่เครื่องเก่าได้รับอนุญาตได้ เครื่องเก่าจะถูกเอาออก ระบบจะถามบางเรื่องอีกครั้ง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Which one does this device replace?"
+msgstr "อุปกรณ์เครื่องนี้แทนที่เครื่องใด"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Replace a Device"
+msgstr "แทนที่อุปกรณ์"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lost Device"
+msgstr "อุปกรณ์ที่สูญหาย"
+
+#. The title of a window about a device that someone has lost
+#: services/devices/pages/src/sheets.rs
+msgid "Lost “{device}”"
+msgstr "“{device}” สูญหาย"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Message on its lock screen"
+msgstr "ข้อความบนหน้าจอล็อก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Phone number or message"
+msgstr "หมายเลขโทรศัพท์หรือข้อความ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "It isn’t online, and is locked as soon as it is."
+msgstr "อุปกรณ์ไม่ได้ออนไลน์ และจะล็อกทันทีที่ออนไลน์"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Remove from Account…"
+msgstr "เอาออกจากบัญชี…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Lock"
+msgstr "ล็อก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Whoever has the pass can do this without being asked who they are. They don’t become one of your contacts."
+msgstr "ผู้ที่มีบัตรผ่านนี้จะทำสิ่งเหล่านี้ได้โดยไม่ต้องระบุตัวตน และจะไม่ได้อยู่ในรายชื่อติดต่อของคุณ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until"
+msgstr "ใช้ได้จนถึง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of today"
+msgstr "สิ้นสุดวันนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "End of tomorrow"
+msgstr "สิ้นสุดวันพรุ่งนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Guest Pass"
+msgstr "บัตรผ่านผู้ใช้รับเชิญ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The guest opens Devices, chooses Add Device…, and scans this code, or enters it as text. Everyone who has it can use it."
+msgstr "ผู้ใช้รับเชิญต้องเปิดอุปกรณ์ เลือก “เพิ่มอุปกรณ์…” แล้วสแกนรหัสนี้หรือป้อนเป็นข้อความ ทุกคนที่มีรหัสจะใช้ได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Valid until {time}"
+msgstr "ใช้ได้จนถึง {time}"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Copy as Text"
+msgstr "คัดลอกเป็นข้อความ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Waiting for an answer…"
+msgstr "กำลังรอคำตอบ…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use files, apps and the terminal"
+msgstr "ใช้ไฟล์ แอป และเทอร์มินัล"
+
+#: services/devices/pages/src/sheets.rs
+msgid "See this screen"
+msgstr "ดูหน้าจอนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Control this device"
+msgstr "ควบคุมอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, “{device}” can:"
+msgstr "สิ่งที่ “{device}” ทำได้โดยไม่ต้องถาม:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Without asking, the other device can:"
+msgstr "สิ่งที่อุปกรณ์อีกเครื่องทำได้โดยไม่ต้องถาม:"
+
+#: services/devices/pages/src/sheets.rs
+msgid "You can change this later in Settings."
+msgstr "คุณเปลี่ยนได้ภายหลังในการตั้งค่า"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your child’s device, open Settings, and choose Set Up Account and Set Up for a Child…. Then enter this code."
+msgstr "บนอุปกรณ์ของเด็ก ให้เปิดการตั้งค่า แล้วเลือก “ตั้งค่าบัญชี” และ “ตั้งค่าสำหรับเด็ก…” จากนั้นป้อนรหัสนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On your own device, add a child in Settings > Family. Then enter the code that you get."
+msgstr "บนอุปกรณ์ของคุณเอง ให้เพิ่มเด็กใน การตั้งค่า > ครอบครัว จากนั้นป้อนรหัสที่ได้รับ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The other person chooses Add Person… and Enter Code… in Settings > People and Groups."
+msgstr "อีกฝ่ายต้องเลือก “เพิ่มบุคคล…” และ “ป้อนรหัส…” ใน การตั้งค่า > คนและกลุ่ม"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter the code or the address of the other person."
+msgstr "ป้อนรหัสหรือที่อยู่ของอีกฝ่าย"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On the other device, open Settings, and choose Set Up Account, Sign In…, and Another Device. Never give this code to someone else."
+msgstr "บนอุปกรณ์อีกเครื่อง ให้เปิดการตั้งค่า แล้วเลือก “ตั้งค่าบัญชี” “ลงชื่อเข้า…” และ “อุปกรณ์เครื่องอื่น” อย่าให้รหัสนี้กับผู้อื่น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "On a device with your account, choose Add Device… in Settings > Account. Then enter the code that it shows."
+msgstr "บนอุปกรณ์ที่มีบัญชีของคุณ ให้เลือก “เพิ่มอุปกรณ์…” ใน การตั้งค่า > บัญชี จากนั้นป้อนรหัสที่แสดง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Both devices have to be in the same network."
+msgstr "อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายเดียวกัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "With different providers, both devices have to be in the same network."
+msgstr "หากใช้ผู้ให้บริการต่างกัน อุปกรณ์ทั้งสองต้องอยู่ในเครือข่ายเดียวกัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Compare Numbers"
+msgstr "เปรียบเทียบตัวเลข"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up a Child’s Device"
+msgstr "ตั้งค่าอุปกรณ์ของเด็ก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Person"
+msgstr "เพิ่มบุคคล"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add Device"
+msgstr "เพิ่มอุปกรณ์"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter your name on the other device."
+msgstr "ป้อนชื่อของคุณบนอุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Answer the question that this device shows in another window."
+msgstr "ตอบคำถามที่อุปกรณ์เครื่องนี้แสดงในอีกหน้าต่าง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Their code or address"
+msgstr "รหัสหรือที่อยู่ของอีกฝ่าย"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Code from the other device"
+msgstr "รหัสจากอุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Looking for the other device… Both have to be on, and in the same network."
+msgstr "กำลังค้นหาอุปกรณ์อีกเครื่อง… ทั้งสองเครื่องต้องเปิดอยู่และอยู่ในเครือข่ายเดียวกัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Show a Code Instead"
+msgstr "แสดงรหัสแทน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Enter Code…"
+msgstr "ป้อนรหัส…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan Code…"
+msgstr "สแกนรหัส…"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Hold the code of the other device in front of the camera."
+msgstr "ถือรหัสของอุปกรณ์อีกเครื่องไว้หน้ากล้อง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "QR code"
+msgstr "คิวอาร์โค้ด"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Scan this code there, or copy it as text."
+msgstr "สแกนรหัสนี้ที่เครื่องนั้น หรือคัดลอกเป็นข้อความ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Nearby devices"
+msgstr "อุปกรณ์ใกล้เคียง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "An adult has to confirm this on their device."
+msgstr "ผู้ใหญ่ต้องยืนยันสิ่งนี้บนอุปกรณ์ของตัวเอง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm on the child’s device."
+msgstr "ยืนยันบนอุปกรณ์ของเด็ก"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” has to confirm this, too."
+msgstr "“{name}” ต้องยืนยันสิ่งนี้ด้วย"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up this device for a child?"
+msgstr "ตั้งค่าอุปกรณ์เครื่องนี้สำหรับเด็กหรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "“{name}” and the other adults in the family decide who the child gets to know. The child sees all of that."
+msgstr "“{name}” และผู้ใหญ่คนอื่นในครอบครัวจะตัดสินใจว่าเด็กทำความรู้จักกับใครได้ เด็กจะเห็นทั้งหมดนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set Up"
+msgstr "ตั้งค่า"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add this device to “{name}”?"
+msgstr "เพิ่มอุปกรณ์เครื่องนี้ลงใน “{name}” หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if that is you. Your other devices can then use its clipboard and send files to it."
+msgstr "ดำเนินการต่อเฉพาะเมื่อนั่นคือคุณ หลังจากนั้นอุปกรณ์เครื่องอื่นของคุณจะใช้คลิปบอร์ดของเครื่องนี้และส่งไฟล์มาได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This device can then do what the pass allows on the other one, until it ends. The other device sees the name of this one."
+msgstr "หลังจากนั้นอุปกรณ์เครื่องนี้จะทำสิ่งที่บัตรผ่านอนุญาตบนอีกเครื่องได้จนกว่าจะสิ้นสุด อุปกรณ์อีกเครื่องจะเห็นชื่อของเครื่องนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use this guest pass?"
+msgstr "ใช้บัตรผ่านผู้ใช้รับเชิญนี้หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Use Pass"
+msgstr "ใช้บัตรผ่าน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass has ended. Ask for a new one."
+msgstr "บัตรผ่านผู้ใช้รับเชิญนี้สิ้นสุดแล้ว ขอบัตรใหม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Too many devices have used this guest pass. Ask for a new one."
+msgstr "มีอุปกรณ์ใช้บัตรผ่านผู้ใช้รับเชิญนี้มากเกินไปแล้ว ขอบัตรใหม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This guest pass can’t be used any more. Ask for a new one."
+msgstr "ใช้บัตรผ่านผู้ใช้รับเชิญนี้ไม่ได้อีกแล้ว ขอบัตรใหม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This took too long. Try again."
+msgstr "ใช้เวลานานเกินไป ลองอีกครั้ง"
+
+#: services/devices/pages/src/sheets.rs
+msgid "This code was used already."
+msgstr "รหัสนี้ถูกใช้ไปแล้ว"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The code was entered incorrectly too many times. This is a new one."
+msgstr "ป้อนรหัสผิดหลายครั้งเกินไป นี่เป็นรหัสใหม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to the other account?"
+msgstr "ย้ายอุปกรณ์เครื่องนี้ไปยังอีกบัญชีหรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move this device to {name}’s account?"
+msgstr "ย้ายอุปกรณ์เครื่องนี้ไปยังบัญชีของ {name} หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only continue if the other device is yours, too. For someone else’s, choose “Add Person” instead."
+msgstr "ดำเนินการต่อเฉพาะเมื่ออุปกรณ์อีกเครื่องเป็นของคุณด้วย หากเป็นของผู้อื่น ให้เลือก “เพิ่มบุคคล” แทน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The people, groups, and shared folders that you have here come along. The account that this device has now ends if no other device uses it."
+msgstr "คน กลุ่ม และโฟลเดอร์ที่แชร์ซึ่งคุณมีที่นี่จะย้ายไปด้วย บัญชีปัจจุบันของอุปกรณ์เครื่องนี้จะสิ้นสุดหากไม่มีอุปกรณ์เครื่องอื่นใช้อยู่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Move"
+msgstr "ไม่ย้าย"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Move"
+msgstr "ย้าย"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Does “{name}” see the same numbers? Ask in person or in a call, not in a message."
+msgstr "“{name}” เห็นตัวเลขเดียวกันหรือไม่ ถามต่อหน้าหรือทางโทรศัพท์ อย่าถามทางข้อความ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Do both devices show these numbers?"
+msgstr "อุปกรณ์ทั้งสองแสดงตัวเลขเหล่านี้หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Numbers Don’t Match"
+msgstr "ตัวเลขไม่ตรงกัน"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can install apps and updates, and restart it. The child sees this."
+msgstr "ผู้ใหญ่จะติดตั้งแอปและรายการอัปเดต และเริ่มระบบใหม่ได้ เด็กจะเห็นสิ่งนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Let adults manage this device"
+msgstr "ให้ผู้ใหญ่จัดการอุปกรณ์เครื่องนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for a child?"
+msgstr "ตั้งค่า “{name}” สำหรับเด็กหรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Set up “{name}” for “{child}”?"
+msgstr "ตั้งค่า “{name}” สำหรับ “{child}” หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "The child gets an account of their own, and sees what adults decide. Someone who can reinstall the device can get around these rules."
+msgstr "เด็กจะมีบัญชีของตัวเอง และเห็นสิ่งที่ผู้ใหญ่ตัดสินใจ ผู้ที่ติดตั้งระบบของอุปกรณ์ใหม่ได้จะเลี่ยงกฎเหล่านี้ได้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Set Up"
+msgstr "ไม่ตั้งค่า"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Connect with “{name}”?"
+msgstr "เชื่อมต่อกับ “{name}” หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "They can see when you’re online, write to you, and ask to send you files. Everything else is asked first, or isn’t allowed."
+msgstr "บุคคลนี้จะเห็นว่าคุณออนไลน์เมื่อใด เขียนถึงคุณ และขอส่งไฟล์ถึงคุณได้ เรื่องอื่นทั้งหมดจะถามก่อนหรือไม่อนุญาต"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Connect"
+msgstr "ไม่เชื่อมต่อ"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Add “{name}” to your devices?"
+msgstr "เพิ่ม “{name}” ลงในอุปกรณ์ของคุณหรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only add a device that is yours, and in front of you."
+msgstr "เพิ่มเฉพาะอุปกรณ์ที่เป็นของคุณและอยู่ตรงหน้าคุณเท่านั้น"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Don’t Add"
+msgstr "ไม่เพิ่ม"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Only confirm it if you have added it yourself. It then gets your messages, clipboard and shared settings from this device."
+msgstr "ยืนยันเฉพาะเมื่อคุณเป็นผู้เพิ่มเอง หลังจากนั้นอุปกรณ์นั้นจะได้รับข้อความ คลิปบอร์ด และการตั้งค่าที่แชร์ของคุณจากเครื่องนี้"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm “{name}”?"
+msgstr "ยืนยัน “{name}” หรือไม่"
+
+#: services/devices/pages/src/sheets.rs
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+#: services/devices/pages/src/state.rs
+msgid "Nobody has approved this in time. Sign in again."
+msgstr "ไม่มีใครอนุมัติภายในเวลาที่กำหนด ลงชื่อเข้าอีกครั้ง"
+
+#: services/devices/pages/src/steps.rs
+msgid "Enter an address such as devices.example.org."
+msgstr "ป้อนที่อยู่ เช่น devices.example.org"
+
+#: services/devices/pages/src/steps.rs
+msgid "Open Recovery Kit"
+msgstr "เปิดชุดกู้คืน"
+
+#: services/devices/pages/src/steps.rs
+msgid "Remove “{device}” from your account?"
+msgstr "เอา “{device}” ออกจากบัญชีของคุณหรือไม่"
+
+#: services/devices/pages/src/steps.rs
+msgid "It can’t connect to your devices any more, and loses everything that is synchronized. You can’t ring or lock this device afterwards."
+msgstr "อุปกรณ์นี้จะเชื่อมต่อกับอุปกรณ์ของคุณไม่ได้อีก และจะสูญเสียทุกอย่างที่ซิงค์ไว้ หลังจากนั้นคุณจะสั่งให้ส่งเสียงหรือล็อกไม่ได้"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Status"
+msgstr "แสดงสถานะ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Show Logs"
+msgstr "แสดงบันทึกการทำงาน"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Logs"
+msgstr "บันทึกการทำงาน"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Updates"
+msgstr "ติดตั้งรายการอัปเดต"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Apps may close, and the device may have to be restarted afterward."
+msgstr "แอปอาจปิด และอาจต้องเริ่มระบบของอุปกรณ์ใหม่หลังจากนั้น"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Pages…"
+msgstr "ติดตั้งแอป…"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Install Pages"
+msgstr "ติดตั้งแอป"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Lock Screen"
+msgstr "ล็อกหน้าจอ"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: services/devices/pages/src/tasks.rs
+msgid "Whoever uses the device can lose what isn’t saved."
+msgstr "ผู้ที่กำลังใช้อุปกรณ์อาจสูญเสียสิ่งที่ยังไม่ได้บันทึก"
+
+#: services/devices/pages/src/words.rs
+msgid "Laptop"
+msgstr "แล็ปท็อป"
+
+#: services/devices/pages/src/words.rs
+msgid "Desktop computer"
+msgstr "คอมพิวเตอร์ตั้งโต๊ะ"
+
+#: services/devices/pages/src/words.rs
+msgid "Tablet"
+msgstr "แท็บเล็ต"
+
+#: services/devices/pages/src/words.rs
+msgid "TV"
+msgstr "ทีวี"
+
+#: services/devices/pages/src/words.rs
+msgid "a long time ago"
+msgstr "นานมาแล้ว"
+
+#. When something was, such as after “Last seen”
+#: services/devices/pages/src/words.rs
+msgid "on {date}"
+msgstr "เมื่อ {date}"
+
+#: services/devices/pages/src/words.rs
+msgid "As a guest"
+msgstr "ในฐานะผู้ใช้รับเชิญ"
+
+#: services/devices/pages/src/words.rs
+msgid "Online"
+msgstr "ออนไลน์"
+
+#: services/devices/pages/src/words.rs
+msgid "Asleep"
+msgstr "พักเครื่องอยู่"
+
+#. “Last seen 5 minutes ago” or “Last seen on 3 May 2026”
+#: services/devices/pages/src/words.rs
+msgid "Last seen {time}"
+msgstr "เห็นล่าสุด {time}"
+
+#: services/devices/pages/src/words.rs
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+#: services/devices/pages/src/words.rs
+msgid "Local network only"
+msgstr "เครือข่ายในพื้นที่เท่านั้น"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect without a valid invitation"
+msgstr "เชื่อมต่อไม่ได้หากไม่มีคำเชิญที่ใช้ได้"
+
+#: services/devices/pages/src/words.rs
+msgid "Can’t connect"
+msgstr "เชื่อมต่อไม่ได้"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with email and password"
+msgstr "เพิ่ม “{device}” ด้วยอีเมลและรหัสผ่านแล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with the help of a trusted person"
+msgstr "เพิ่ม “{device}” ด้วยความช่วยเหลือจากบุคคลที่เชื่อถือได้แล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added with a recovery kit"
+msgstr "เพิ่ม “{device}” ด้วยชุดกู้คืนแล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "“{device}” was added without your other devices"
+msgstr "เพิ่ม “{device}” โดยไม่ใช้อุปกรณ์เครื่องอื่นของคุณแล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "Something went wrong. Try again."
+msgstr "เกิดข้อผิดพลาด ลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device didn’t allow this."
+msgstr "อุปกรณ์อีกเครื่องไม่อนุญาต"
+
+#: services/devices/pages/src/words.rs
+msgid "The service for this isn’t running."
+msgstr "บริการสำหรับสิ่งนี้ไม่ได้ทำงานอยู่"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is locked. Unlock it, then try again."
+msgstr "อุปกรณ์อีกเครื่องล็อกอยู่ ปลดล็อกแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is busy. Try again in a moment."
+msgstr "อุปกรณ์อีกเครื่องไม่ว่าง ลองอีกครั้งในอีกสักครู่"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device can’t be reached. Make sure that it is on and connected to a network."
+msgstr "ติดต่ออุปกรณ์อีกเครื่องไม่ได้ ตรวจสอบให้แน่ใจว่าเครื่องเปิดอยู่และเชื่อมต่อกับเครือข่าย"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device is asleep."
+msgstr "อุปกรณ์อีกเครื่องพักเครื่องอยู่"
+
+#: services/devices/pages/src/words.rs
+msgid "The code has expired. Create a new one on the other device."
+msgstr "รหัสหมดอายุแล้ว สร้างรหัสใหม่บนอุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/words.rs
+msgid "This code was used already. Create a new one on the other device."
+msgstr "รหัสนี้ถูกใช้ไปแล้ว สร้างรหัสใหม่บนอุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is incorrect. Check it, then try again."
+msgstr "รหัสนี้ไม่ถูกต้อง ตรวจสอบแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "The code was entered incorrectly too many times. Create a new one on the other device."
+msgstr "ป้อนรหัสผิดหลายครั้งเกินไป สร้างรหัสใหม่บนอุปกรณ์อีกเครื่อง"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is for something else. Codes for your own devices and for people are different."
+msgstr "รหัสนี้ใช้สำหรับอย่างอื่น รหัสสำหรับอุปกรณ์ของคุณเองและสำหรับบุคคลไม่เหมือนกัน"
+
+#: services/devices/pages/src/words.rs
+msgid "The numbers didn’t match, so nothing was connected. Someone in this network may be interfering."
+msgstr "ตัวเลขไม่ตรงกัน จึงไม่มีการเชื่อมต่อ อาจมีผู้แทรกแซงในเครือข่ายนี้"
+
+#: services/devices/pages/src/words.rs
+msgid "This was canceled on the other device."
+msgstr "อุปกรณ์อีกเครื่องยกเลิกแล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "The connection was lost. Try again."
+msgstr "การเชื่อมต่อขาดหาย ลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "This device was reported as lost."
+msgstr "อุปกรณ์เครื่องนี้ถูกแจ้งว่าสูญหาย"
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody answered. Try again."
+msgstr "ไม่มีใครตอบ ลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "You’re already connected with this device."
+msgstr "คุณเชื่อมต่อกับอุปกรณ์นี้อยู่แล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "This code is from this device. Enter it on the other one."
+msgstr "รหัสนี้มาจากอุปกรณ์เครื่องนี้ ให้ป้อนบนอีกเครื่อง"
+
+#: services/devices/pages/src/words.rs
+msgid "Both devices have an account already. Open Devices on one of them, and choose “Remove This Device…”, then try again."
+msgstr "อุปกรณ์ทั้งสองมีบัญชีอยู่แล้ว เปิด “อุปกรณ์” บนเครื่องใดเครื่องหนึ่ง เลือก “เอาอุปกรณ์เครื่องนี้ออก…” แล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "Neither device has an account yet. Try again, and enter your name on one of them."
+msgstr "อุปกรณ์ทั้งสองยังไม่มีบัญชี ลองอีกครั้ง แล้วป้อนชื่อของคุณบนเครื่องใดเครื่องหนึ่ง"
+
+#: services/devices/pages/src/words.rs
+msgid "Short codes only work in the same network without a server. Use the QR code or its text."
+msgstr "รหัสสั้นใช้ได้เฉพาะในเครือข่ายเดียวกันหากไม่มีเซิร์ฟเวอร์ ใช้คิวอาร์โค้ดหรือข้อความของโค้ดแทน"
+
+#: services/devices/pages/src/words.rs
+msgid "This device isn’t ready for this yet. Try again in a moment."
+msgstr "อุปกรณ์เครื่องนี้ยังไม่พร้อม ลองอีกครั้งในอีกสักครู่"
+
+#: services/devices/pages/src/words.rs
+msgid "This is no longer available."
+msgstr "รายการนี้ไม่มีให้ใช้แล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "This is too large to be sent."
+msgstr "รายการนี้มีขนาดใหญ่เกินกว่าจะส่งได้"
+
+#: services/devices/pages/src/words.rs
+msgid "The server has no more room for this."
+msgstr "เซิร์ฟเวอร์ไม่มีพื้นที่เหลือสำหรับสิ่งนี้"
+
+#: services/devices/pages/src/words.rs
+msgid "This name can’t be used. Choose another one."
+msgstr "ใช้ชื่อนี้ไม่ได้ เลือกชื่ออื่น"
+
+#: services/devices/pages/src/words.rs
+msgid "Someone else has this name. Choose another one."
+msgstr "มีผู้อื่นใช้ชื่อนี้แล้ว เลือกชื่ออื่น"
+
+#: services/devices/pages/src/words.rs
+msgid "This server requires an invitation. Ask the person who runs it for one."
+msgstr "เซิร์ฟเวอร์นี้ต้องมีคำเชิญ ขอคำเชิญได้จากผู้ดูแลเซิร์ฟเวอร์"
+
+#: services/devices/pages/src/words.rs
+msgid "Nobody has this address. Check it, then try again."
+msgstr "ไม่มีใครใช้ที่อยู่นี้ ตรวจสอบแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "This address leads to someone else than before. Ask the person whether that is right."
+msgstr "ที่อยู่นี้นำไปยังคนอื่นที่ไม่ใช่คนเดิม ถามบุคคลนั้นว่าถูกต้องหรือไม่"
+
+#: services/devices/pages/src/words.rs
+msgid "This person hasn’t chosen you as a trusted person."
+msgstr "บุคคลนี้ไม่ได้เลือกคุณเป็นบุคคลที่เชื่อถือได้"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device hasn’t confirmed this one. Confirm it there, then try again."
+msgstr "อุปกรณ์อีกเครื่องยังไม่ได้ยืนยันเครื่องนี้ ยืนยันที่เครื่องนั้นแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "Set a passphrase for remote access first."
+msgstr "ตั้งวลีรหัสผ่านสำหรับการเข้าถึงระยะไกลก่อน"
+
+#: services/devices/pages/src/words.rs
+msgid "The person there isn’t an administrator of that device."
+msgstr "ผู้ใช้ที่นั่นไม่ใช่ผู้ดูแลระบบของอุปกรณ์นั้น"
+
+#: services/devices/pages/src/words.rs
+msgid "This device doesn’t allow you to manage it."
+msgstr "อุปกรณ์นี้ไม่อนุญาตให้คุณจัดการ"
+
+#: services/devices/pages/src/words.rs
+msgid "The rules of your family or group don’t allow this."
+msgstr "กฎของครอบครัวหรือกลุ่มของคุณไม่อนุญาต"
+
+#: services/devices/pages/src/words.rs
+msgid "An adult has to allow this first. They have been asked."
+msgstr "ผู้ใหญ่ต้องอนุญาตสิ่งนี้ก่อน ระบบส่งคำถามไปแล้ว"
+
+#: services/devices/pages/src/words.rs
+msgid "This password is too easy to guess. Choose a longer one."
+msgstr "รหัสผ่านนี้เดาง่ายเกินไป เลือกรหัสผ่านที่ยาวขึ้น"
+
+#: services/devices/pages/src/words.rs
+msgid "The address or password is incorrect. Check both, then try again."
+msgstr "ที่อยู่หรือรหัสผ่านไม่ถูกต้อง ตรวจสอบทั้งสองอย่างแล้วลองอีกครั้ง"
+
+#: services/devices/pages/src/words.rs
+msgid "This server doesn’t let anyone sign in with a password."
+msgstr "เซิร์ฟเวอร์นี้ไม่ให้ลงชื่อเข้าด้วยรหัสผ่าน"
+
+#: services/devices/pages/src/words.rs
+msgid "You’re the only organizer. Make someone else an organizer first."
+msgstr "คุณเป็นผู้จัดการคนเดียว ตั้งคนอื่นเป็นผู้จัดการก่อน"
+
+#: services/devices/pages/src/words.rs
+msgid "One of your devices has refused this."
+msgstr "อุปกรณ์เครื่องหนึ่งของคุณปฏิเสธคำขอนี้"
+
+#: services/devices/pages/src/words.rs
+msgid "No app can open this."
+msgstr "ไม่มีแอปที่เปิดรายการนี้ได้"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device isn’t responding."
+msgstr "อุปกรณ์อีกเครื่องไม่ตอบสนอง"
+
+#: services/devices/pages/src/words.rs
+msgid "The other device has a different version of BYO/OS. Update both, then try again."
+msgstr "อุปกรณ์อีกเครื่องมี BYO/OS คนละเวอร์ชัน อัปเดตทั้งสองเครื่องแล้วลองอีกครั้ง"

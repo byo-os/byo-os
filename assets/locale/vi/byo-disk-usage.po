@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Lượt quét mới"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Quét thư mục…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Quét lại"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Dừng quét"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Quét lại thư mục đã chọn"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Sao chép đường dẫn"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Danh sách và sơ đồ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Chỉ sơ đồ"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Chỉ danh sách"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Chọn thư mục chứa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Bật/tắt thanh bên"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Dung lượng đĩa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Loại"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Sơ đồ tệp"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "Xem"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Vùng đĩa"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Không tìm thấy vùng đĩa nào"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Thư mục"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Thư mục chính"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Quét"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Thư mục khác"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "Còn trống {free}/{total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Đang quét “{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "Không thể đọc “{name}”."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Không thể đọc một số thư mục nên kích cỡ của chúng không được tính."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Việc quét đã bị dừng nên kích cỡ chưa đầy đủ."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Không thể đọc"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Vùng đĩa khác"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Đã tính ở nơi khác"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "Trên đám mây"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Chưa quét"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "Liên kết"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Các tệp nhỏ trong {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Hoàn tác chuyển vào Thùng rác"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Làm lại chuyển vào Thùng rác"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Không thể khôi phục “{name}”"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Không thể chuyển “{name}” vào Thùng rác"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Âm thanh"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Tệp nén và ảnh đĩa"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Ứng dụng"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Mã nguồn"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Dữ liệu"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "Không thể mở “{name}”"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Tên của mục này chứa các ký tự không được hỗ trợ."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Chọn thư mục"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "Đã chuyển “{name}” vào Thùng rác. Hãy dọn sạch Thùng rác để giải phóng dung lượng."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Không có ứng dụng nào cho loại tệp này."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Không thể mở mục"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Kích cỡ"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Kích cỡ trên đĩa"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Kích cỡ tệp"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Bao gồm các vùng đĩa khác"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Áp dụng cho lần quét tiếp theo"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} tệp"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

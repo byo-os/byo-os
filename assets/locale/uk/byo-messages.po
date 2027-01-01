@@ -1,0 +1,158 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Не вдалося зберегти повідомлення на цьому пристрої."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Цей пристрій ще не під’єднано до облікового запису."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "У цій групі ще немає нікого іншого."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Ви більше не в цій групі."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "«{person}»: контакт заблоковано вами."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "«{person}»: немає серед ваших контактів."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Такої розмови немає."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "Повідомлення порожнє."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "Повідомлення може містити до {count} файлу."
+msgstr[1] "Повідомлення може містити до {count} файлів."
+msgstr[2] "Повідомлення може містити до {count} файлів."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Змінювати можна лише власні повідомлення."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Цього повідомлення більше немає."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Це не може бути реакцією."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Колишня розмова"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Цей контакт заблоковано."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Цієї людини більше немає серед ваших контактів."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "«{device}» не приймає повідомлення."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "Інший пристрій не прийняв повідомлення."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "Повідомлення не вдалося доставити протягом 30 днів."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "Повідомлення задовге. Натомість надішліть його як файл."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Повідомлення видалено"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файли"
+msgstr[2] "{count} файлів"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Не вдалося змінити розмову: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "Не вдалося виконати пошук у повідомленнях."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "«{device}» більше не пропонує цей файл."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "Інший пристрій більше не пропонує цей файл."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "Раніше: {count} повідомлення"
+msgstr[1] "Раніше: {count} повідомлення"
+msgstr[2] "Раніше: {count} повідомлень"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Чат"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Відповісти"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Позначити прочитаним"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "Не вдалося прочитати «{name}»."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "«{name}» не є файлом. Стискайте папки, щоб надсилати їх."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Пристрій без назви"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Людина без імені"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Група без назви"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Колишній учасник"

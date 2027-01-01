@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "इंस्टॉलेशन रद्द किया गया।"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "पैकेज इंस्टॉल नहीं किया गया, क्योंकि आपका सिस्टम उसके हस्ताक्षर पर भरोसा नहीं करता।"
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "इस पैकेज के लिए आपको एक लाइसेंस स्वीकार करना होगा। इसे टर्मिनल में इंस्टॉल करें।"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit ने एक अज्ञात त्रुटि बताई।"
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "पैकेज इंस्टॉल नहीं किया गया, क्योंकि उससे “{name}” हट जाता।"
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "पैकेज के स्रोत पढ़े जा रहे हैं"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "डाउनलोड हो रहा है"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "इंस्टॉल हो रहा है"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "निर्भरताएँ तय की जा रही हैं"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "हस्ताक्षर जाँचे जा रहे हैं"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "दूसरे इंस्टॉलेशन के पूरा होने की प्रतीक्षा हो रही है"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "आपके पासवर्ड की प्रतीक्षा हो रही है"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} पैकेज"
+msgstr[1] "{count} पैकेज"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} पैकेज, {size}"
+msgstr[1] "{count} पैकेज, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit जवाब नहीं दे रहा है: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit अचानक बंद हो गया।"
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+msgstr "“{name}” आपके सिस्टम के पैकेज स्रोतों में नहीं मिला। स्रोतों को रीफ़्रेश करें, फिर दोबारा कोशिश करें।"
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "सिस्टम D-Bus से कनेक्ट नहीं किया जा सकता: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "कोई ऐप"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "पासवर्ड"

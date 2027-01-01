@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Sökvägen måste vara absolut"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "Inget typsnitt angavs"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Typsnittet är inte installerat"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Sans-serif"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Serif"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Fast bredd"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Handstil"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Symboler"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Systemets typsnitt"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Systemets typsnitt med fast bredd"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Alla typsnitt"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Senast använda"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} kursiv"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Normal"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Kursiv"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Fet"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Fet kursiv"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Inga typsnitt"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Filen är ofullständig"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Filen är inte ett typsnitt"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Filen innehåller inga typsnitt, eller för många"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Webbtypsnitt (WOFF) kan inte installeras. Använd typsnittets TTF- eller OTF-version"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Filen är för stor"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Typsnittet är skadat eller stöds inte"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Typsnittet har inga tecken"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Typsnittet har inga tecken som kan skrivas"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Typsnittet har inget namn"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Ett av typsnitten i filen är skadat"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "Filen innehåller inte det här typsnittet"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Filnamnet innehåller tecken som inte stöds"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "”{name}” finns redan"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "”{name}” finns inte längre i papperskorgen"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Filen har inget namn"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Filer med namn som börjar med en punkt kan inte installeras"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "”{font}” är ett systemtypsnitt och kan inte ändras"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "”{name}” flyttades inte till papperskorgen"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "”{file}” är en symbolisk länk och kan inte flyttas"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Typsnitt läses fortfarande in"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "För många förfrågningar samtidigt. Försök igen om en stund"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "Inga filer angavs"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "Sökvägarna måste vara absoluta"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Endast {count} filer kan installeras samtidigt"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Installerar typsnitt"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Typsnitt"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Välj"

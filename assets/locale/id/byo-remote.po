@@ -1,0 +1,395 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Aplikasi Jarak Jauh"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "“{name}” masuk di komputer ini"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Perangkat itu dapat menggunakan terminal dan semua file Anda. Anda dapat mengubahnya di Pengaturan."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "Sambungan terputus."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Komputer lain tidak merespons."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Komputer lain tidak memberi tahu sistem apa yang dimilikinya."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Pembantu untuk “{system}” tidak dapat dibuat di sini."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} Pembantu juga tidak dapat dibuat di komputer lain, karena Rust belum diinstal di sana."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Pembantu telah dibuat di komputer lain, tetapi tidak dapat berjalan di sana."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Pembantu tidak dapat dibaca: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "Pembantu untuk {system} tidak dapat berjalan di komputer lain."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Pembantu tidak dapat disalin. Pastikan ruang di komputer lain cukup."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Pembantu telah disalin ke ~/.local/bin, tetapi tidak dapat berjalan di sana."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Kode sumber tidak dapat disalin ke komputer lain."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Pembantu tidak dapat dibuat di komputer lain."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Komputer lain tidak mengizinkan file di ~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "kunci yang dikirim tidak valid"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "Pembantu untuk macOS hanya dapat dibuat di Mac."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "Rust belum diinstal di komputer ini, padahal diperlukan untuk membuat pembantu untuk {system}."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Kode sumber tidak dapat ditulis: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust di komputer ini tidak dapat membuat untuk {system}, karena target {target} belum diinstal."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Target Rust {target} tidak dapat diunduh."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "Pembantu untuk {system} tidak dapat dibuat di komputer ini."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Pembantu tidak dapat disimpan: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "sambungan langsung berakhir"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Versi pembantu di sana berbeda."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Pembantu belum diinstal di sana."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "berakhir bersama sambungan"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "kedua komputer tidak sepakat tentang apa yang dikirim"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "Tidak dapat membuka “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Aplikasi tidak ditambahkan ke komputer ini tepat waktu."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Menunggu jawaban Anda…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "Sambungkan lagi untuk masuk kembali."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "Menunggu “{name}” daring"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Tidak dapat menyambung ke “{name}”"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "Tidak ada aplikasi di “{computer}” yang berfungsi dengan BYO/OS yang dapat membuka file ini."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "Menginstal pembantu di “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "Pembantu untuk “{name}” dapat dibuat di komputer ini. Untuk itu, rustup mengunduh target Rust {target} dari proyek Rust."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "Unduh apa yang diperlukan Rust untuk membuat bagi {system}?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} Rust sudah diinstal di “{name}”, jadi pembantu dapat dibuat di sana. Kode sumbernya disalin ke komputer itu, dan dihapus setelahnya."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Buat pembantu di “{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Buat"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Tidak dapat menginstal pembantu di “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Daftar komputer tidak dapat disimpan: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Pembantu sudah sedang diinstal."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "~/.ssh/config tidak dapat diubah: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "Masukkan alamat seperti office.example.com atau ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Port harus berupa angka dari 1 hingga 65535."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Komputernya telah dihapus dari Aplikasi Jarak Jauh."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "Tidak dapat membuka “{app}” di “{computer}”"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Instal Pembantu"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Perbarui Pembantu"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Ini sambungan pertama ke komputer ini. Pastikan sidik jari kunci {kind} sama dengan yang ada di “{name}”, karena seseorang bisa saja menyadap sambungan ini.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "Percayai “{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Percayai"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "Masukkan kata sandi untuk “{name}”"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "Kunci di komputer Anda ini digunakan untuk masuk ke “{name}”."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "Masukkan frasa sandi untuk “{file}”"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” memerlukan informasi lebih lanjut"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "Izinkan ini untuk “{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "Buka tautan dari “{app}” di “{computer}”?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Tautan dibuka di aplikasi di komputer Anda:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Yang dilaporkan"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Menunggu konfirmasi…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Komputer lain mengirim jawaban yang tidak terduga"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Komputer jarak jauh"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "Tidak tersambung ke “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH belum diinstal di komputer ini"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "Tidak dapat menemukan komputer bernama “{address}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "“{name}” menolak sambungan. Pastikan server SSH berjalan di sana."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” tidak merespons"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "“{name}” tidak dapat dijangkau dari jaringan ini"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Kunci host “{name}” telah berubah. Seseorang mungkin menyadap sambungan, atau komputer itu telah disiapkan ulang. Jika Anda memang mengharapkannya, hapus kunci lamanya dari ~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Identitas “{name}” tidak dikonfirmasi"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” menolak nama pengguna, kata sandi, atau kunci"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "“{name}” sedang luring atau tidur"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "“{name}” tidak mengizinkan ini. Anda dapat mengubahnya di sana, di Pengaturan, dengan “Terminal, Aplikasi, dan File”."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "Tidak ada yang menjawab di “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” terkunci"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "Aplikasi Jarak Jauh tidak tersedia di “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "“{name}” tidak memiliki server SSH. Instal OpenSSH Server di sana, di Pengaturan > Komponen."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "Server SSH “{name}” tidak dapat dimulai"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Perangkat tidak tersedia di komputer ini saat ini"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux di x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux di ARM 64-bit"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux di ARM 32-bit"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS di Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS di Apple silicon"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Menyiapkan…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Menyalin…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "Mengunduh target Rust untuk {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "Membuat untuk {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Membuat di komputer lain…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "“{name}” tidak dapat dimulai: {error}."

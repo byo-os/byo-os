@@ -1,0 +1,257 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "Дозволити «{name}» змінити правила брандмауера?"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "Ще {count} запит"
+msgstr[1] "Ще {count} запити"
+msgstr[2] "Ще {count} запитів"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "Додати {count} правило"
+msgstr[1] "Додати {count} правила"
+msgstr[2] "Додати {count} правил"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "Прибрати {count} правило"
+msgstr[1] "Прибрати {count} правила"
+msgstr[2] "Прибрати {count} правил"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "Змінити порядок правил"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "polkit-agent-helper-1, що належить до polkit, не встановлено."
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "Помилка автентифікації: неочікувана відповідь polkit"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "Помилка автентифікації: polkit неочікувано завершив роботу"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "Неправильний пароль"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "Помилка автентифікації"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "Потрібна автентифікація"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "Автентифікація…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "Введіть пароль користувача {name}."
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "Виберіть користувача та введіть його пароль."
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "Автентифікувати"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "Запит від невідомої програми"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "Запит від програми {program}"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "Команда: {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action}, від {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "процес {number}, який належить комусь іншому або вже завершився"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Програма бачитиме все на вашому екрані, зокрема інші програми."
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Програма зможе вводити текст і натискати в інших програмах так, ніби це робите ви."
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "Програма зможе вмикати камеру, щоб зчитувати QR-коди. Вона отримує текст кодів, але не зображення."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Програма зможе читати й змінювати дані всіх людей у ваших адресних книгах."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Програма зможе читати всю вашу пошту та надсилати листи від вашого імені."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Програма зможе читати всі ваші повідомлення та надсилати повідомлення від вашого імені."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "Програма зможе читати й змінювати всі ваші нагадування."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "Програма зможе читати й змінювати всі ваші події."
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Програма зможе переписувати, перекладати й стисло переказувати текст через постачальника, якого вибрано в Параметрах."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Програма зможе читати всі ваші паролі, поки їх розблоковано."
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Програма зможе показувати сповіщення, коли ви користуєтеся іншими програмами."
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Програма зможе реагувати на певні клавіші, коли ви користуєтеся іншими програмами."
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Програма зможе читати скопійоване, навіть якщо ви його не вставляєте."
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Програма бачитиме їхні назви, а за ними можна визначити ваше місцезнаходження."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Програма зможе читати й змінювати все у вашій домашній папці та на інших дисках."
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Програма зможе надсилати мережею будь-які дані, до яких має доступ."
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Дозволяє все, зокрема вводити текст в інших програмах і бачити ваш екран."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Дозволяє читати ваші паролі, поки їх розблоковано."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Дозволяє зчитувати або імітувати введення та натискання."
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Дозволяє бачити вміст вашого екрана."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Дозволяє читати скопійоване."
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Дозволяє запускати, завершувати або змінювати інші програми."
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Дозволяє змінювати, до чого інші можуть під’єднуватися на цьому комп’ютері."
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Стосується кількох програм."
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Частини робочого стола можуть перестати працювати."
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "Дозволити програмі «{name}» {question}?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "Дозволити програмі «{name}» бачити й записувати ваш екран?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "Дозволити програмі «{name}» керувати іншими програмами?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "Дозволити програмі «{name}» сканувати коди камерою?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "Дозволити програмі «{name}» доступ до ваших контактів?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "Дозволити програмі «{name}» доступ до вашої пошти?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "Дозволити програмі «{name}» доступ до ваших повідомлень?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "Дозволити програмі «{name}» доступ до ваших нагадувань?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "Дозволити програмі «{name}» доступ до ваших календарів?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "Дозволити програмі «{name}» користуватися засобами для письма?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "Дозволити програмі «{name}» читати ваші паролі?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "Дозволити програмі «{name}» надсилати вам сповіщення?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "Дозволити програмі «{name}» використовувати глобальні клавіатурні скорочення?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "Дозволити програмі «{name}» читати ваш буфер обміну?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "Дозволити програмі «{name}» шукати мережі та пристрої поблизу?"

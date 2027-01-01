@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "Minimera"
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "Maximerat"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "Vänster halva"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "Höger halva"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "Övre halvan"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "Nedre halvan"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "Flytta till föregående arbetsyta"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "Flytta till nästa arbetsyta"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "Flytta till ny arbetsyta"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "Visa alla fönster"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "Menyrad"
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr "Redigerat"
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr "Fjärrskärm"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "Återansluter …"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "Appen körs fortfarande på den datorn."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "Återanslut"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "Anslutningen till ”{name}” bröts"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "Öppna igen"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "Appen körs inte längre på ”{name}”"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "Flytta till {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "Skrivbord {number}"

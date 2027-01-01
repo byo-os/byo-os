@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Ліва половина"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Права половина"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Верхня половина"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Нижня половина"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Угорі ліворуч"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Угорі праворуч"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Унизу ліворуч"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Унизу праворуч"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Ліва третина"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Середня третина"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Права третина"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Ліві дві третини"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Праві дві третини"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "Про {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Консоль"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Сховати {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Завершити {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Згорнути"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "Заповнити"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Переміщення та розмір"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Повернути попередній розмір"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Вставити й узгодити стиль"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Знайти й замінити…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Почати читання вголос"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Зупинити читання вголос"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Почати диктування"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Показати попередню вкладку"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Показати наступну вкладку"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Показати всі вкладки"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Перемістити вкладку в нове вікно"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Об’єднати всі вікна"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Емодзі та символи"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "Довідка: {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Перемістити у простір"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Новий простір"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Перемістити на {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Усі на передній план"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Вікно"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (згорнуто)"

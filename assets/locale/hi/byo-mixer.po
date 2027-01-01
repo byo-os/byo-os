@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "मॉनिटर"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "ध्वनि"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "वॉल्यूम बढ़ाएँ"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "वॉल्यूम घटाएँ"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "मिक्सर"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "स्विचबोर्ड"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "चैनल दिखाएँ"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "ऑडियो मिक्सर"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "मोड"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "ध्वनि सेवा जवाब नहीं दे रही है।"
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "“ऑडियो मिक्सर” के लिए PipeWire ज़रूरी है।"
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "ध्वनि उपलब्ध नहीं है"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "ऐप"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "माइक्रोफ़ोन का उपयोग करने वाले ऐप"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "अनम्यूट करें"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "आउटपुट"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "इनपुट"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "कोई आउटपुट डिवाइस नहीं"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "कोई इनपुट डिवाइस नहीं"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "इस डिवाइस में वॉल्यूम कंट्रोल नहीं है"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "डिफ़ॉल्ट ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "कई डिवाइस"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "macOS पर अलग-अलग ऐप का वॉल्यूम और डिवाइस बदलना अभी सपोर्ट नहीं किया जाता।"
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "कोई ऐप ऑडियो नहीं चला रहा है"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} स्ट्रीम"
+msgstr[1] "{count} स्ट्रीम"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "स्रोत"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "गंतव्य"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "मोनो"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "सबवूफ़र"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "पीछे बाएँ"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "पीछे दाएँ"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "साइड में बाएँ"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "साइड में दाएँ"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "चैनल {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "स्तर दिखाएँ"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "इनपुट स्तर दिखाएँ"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "“ऑडियो मिक्सर” खुला रहने तक माइक्रोफ़ोन चालू रखता है"

@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "ทั้งวัน"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "กิจกรรม"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "ไม่มีกิจกรรม"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "เปิดปฏิทิน"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} ชม."
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "อีก {time} จึงจะเต็ม"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "กำลังชาร์จ"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "ชาร์จเต็มแล้ว"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "เสียบปลั๊กอยู่ ไม่ได้ชาร์จ"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "เหลืออีก {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "กำลังใช้แบตเตอรี่"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "กำลังเชื่อมต่อกับ {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "บลูทูธ"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "ห้ามรบกวน"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "ประหยัดพลังงาน"
+
+#: apps/panel/src/controls.rs
+msgid "Balanced"
+msgstr "สมดุล"
+
+#: apps/panel/src/controls.rs
+msgid "Performance"
+msgstr "ประสิทธิภาพ"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "กล้องกำลังถูกใช้งาน"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}” กำลังถูกใช้งาน"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "ไม่มีการแจ้งเตือน"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "ไม่ได้เล่นอยู่"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "แอปพลิเคชัน"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "เมนู"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "เมนูของ {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "โหมดมืด"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "เรียบง่าย"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "หมุน"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "แนวนอน"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "ภาพหน้าจอ"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "บันทึกเสียง"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "เริ่มระบบใหม่…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "ปิดเครื่อง…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "ออกจากระบบ…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "เกี่ยวกับคอมพิวเตอร์เครื่องนี้"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "บังคับออก…"
+
+#: apps/panel/src/system.rs
+msgid "Lock Screen"
+msgstr "ล็อกหน้าจอ"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "เริ่มระบบคอมพิวเตอร์ใหม่หรือไม่"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "แอปทั้งหมดจะปิด การเปลี่ยนแปลงที่ยังไม่ได้บันทึกจะหายไป"
+
+#: apps/panel/src/system.rs
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "ปิดเครื่องคอมพิวเตอร์หรือไม่"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "ออกจากระบบหรือไม่"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "ออกจากระบบ"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "บังคับออก"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "หากแอปไม่ตอบสนอง ให้เลือกแอปนั้นแล้วเลือก “บังคับออก”"
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (ไม่ตอบสนอง)"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} จาก {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} จาก {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "พักอยู่"
+
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "กำลังรอ"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/วินาที"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "ไม่มีงาน"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "เปิดตัวจัดการงาน"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "กำลังเล่น"
+
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "งาน"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "พื้นที่ทำงาน"
+
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "หน้าต่าง"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "การตั้งค่าด่วน"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "สภาพอากาศ"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "คลิปบอร์ด"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "วิธีป้อนข้อมูล"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "เปิดสภาพอากาศ"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "ต่ำสุด {low} สูงสุด {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "อัปเดตเมื่อ {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "แสดงหน้าต่างทั้งหมด"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "แสดงหน้าต่างของแอปนี้"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "แสดงเดสก์ท็อป"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "พื้นที่ทำงานใหม่"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"

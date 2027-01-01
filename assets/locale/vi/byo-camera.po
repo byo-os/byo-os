@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Mở thẻ khách"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Thêm thiết bị này trong Cài đặt"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Sao chép văn bản"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 giây"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 giây"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Mở hình gần nhất"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Chụp ảnh"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Ảnh"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Camera tiếp theo"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Lật gương bản xem trước"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Hiển thị lưới"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Hẹn giờ"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Đèn flash"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Hẹn giờ"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Hiệu ứng"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Đang lưu…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Camera không khả dụng"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS chưa thể dùng camera của thiết bị này."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Kết nối camera để chụp ảnh và quay video."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Không tìm thấy camera"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Ghi"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Hủy hẹn giờ"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Dừng ghi"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Quay video"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Không thể bắt đầu ghi: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Không thể mở liên kết: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Không thể mở Cài đặt: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Không thể mở tệp: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Không thể mở Tệp: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Không thể lưu ảnh. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Một video đã bị gián đoạn và được khôi phục."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Không thể ghi vào “{folder}”: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Micrô mặc định"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Lưu vào"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Micrô"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Lật gương bản xem trước"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Camera ở mặt sau không bao giờ bị lật gương."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Lưu như bản xem trước"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Ảnh và video cũng được lật gương."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Hiển thị lưới"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Không thể lưu video: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Việc ghi đã kết thúc sớm. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Âm thanh không còn được ghi. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Video đang được ghi không có âm thanh. {error}"

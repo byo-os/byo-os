@@ -1,0 +1,522 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts…"
+msgstr "Установити шрифти…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Opened Fonts"
+msgstr "Установити відкриті шрифти"
+
+#: apps/font-book/src/draw.rs
+msgid "Copy Character"
+msgstr "Копіювати символ"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable or Enable"
+msgstr "Вимкнути або ввімкнути"
+
+#: apps/font-book/src/draw.rs
+msgid "Specimen"
+msgstr "Зразок"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangrams"
+msgstr "Панграми"
+
+#: apps/font-book/src/draw.rs
+msgid "Characters"
+msgstr "Символи"
+
+#: apps/font-book/src/draw.rs
+msgid "Font Info"
+msgstr "Інформація про шрифт"
+
+#: apps/font-book/src/draw.rs
+msgid "Next Pangram"
+msgstr "Наступна панграма"
+
+#: apps/font-book/src/draw.rs
+msgid "All Fonts"
+msgstr "Усі шрифти"
+
+#: apps/font-book/src/draw.rs
+msgid "My Fonts"
+msgstr "Мої шрифти"
+
+#: apps/font-book/src/draw.rs
+msgid "Recently Added"
+msgstr "Нещодавно додані"
+
+#: apps/font-book/src/draw.rs
+msgid "Sans Serif"
+msgstr "Без зарубок"
+
+#: apps/font-book/src/draw.rs
+msgid "Serif"
+msgstr "Із зарубками"
+
+#: apps/font-book/src/draw.rs
+msgid "Monospaced"
+msgstr "Моноширинні"
+
+#: apps/font-book/src/draw.rs
+msgid "Handwriting"
+msgstr "Рукописні"
+
+#: apps/font-book/src/draw.rs
+msgid "Symbols"
+msgstr "Символи"
+
+#: apps/font-book/src/draw.rs
+msgid "Aa"
+msgstr "Аа"
+
+#: apps/font-book/src/draw.rs
+msgid "Pangram"
+msgstr "Панграма"
+
+#: apps/font-book/src/draw.rs
+msgid "Alphabet"
+msgstr "Абетка"
+
+#: apps/font-book/src/draw.rs
+msgid "Custom text"
+msgstr "Власний текст"
+
+#: apps/font-book/src/draw.rs
+msgid "Info"
+msgstr "Інформація"
+
+#: apps/font-book/src/draw.rs
+#: apps/font-book/src/lib.rs
+msgid "Font Book"
+msgstr "Каталог шрифтів"
+
+#: apps/font-book/src/draw.rs
+msgid "Install Fonts"
+msgstr "Установлення шрифтів"
+
+#: apps/font-book/src/draw.rs
+msgid "Fonts"
+msgstr "Шрифти"
+
+#: apps/font-book/src/draw.rs
+msgid "Move “{font}” to the Trash?"
+msgstr "Перемістити «{font}» у Смітник?"
+
+#: apps/font-book/src/draw.rs
+msgid "All of its styles will be moved to the Trash, and apps can’t use this font anymore."
+msgstr "Усі його стилі буде переміщено у Смітник, і програми більше не зможуть користуватися цим шрифтом."
+
+#: apps/font-book/src/draw.rs
+msgid "View"
+msgstr "Вигляд"
+
+#: apps/font-book/src/draw.rs
+msgid "Smaller"
+msgstr "Менший"
+
+#: apps/font-book/src/draw.rs
+msgid "Larger"
+msgstr "Більший"
+
+#: apps/font-book/src/draw.rs
+msgid "Enable"
+msgstr "Увімкнути"
+
+#: apps/font-book/src/draw.rs
+msgid "Disable"
+msgstr "Вимкнути"
+
+#: apps/font-book/src/draw.rs
+msgid "Languages"
+msgstr "Мови"
+
+#: apps/font-book/src/draw.rs
+msgid "Sample"
+msgstr "Зразок"
+
+#: apps/font-book/src/draw.rs
+msgid "Enter sample text"
+msgstr "Введіть текст зразка"
+
+#: apps/font-book/src/draw.rs
+msgid "Disabled"
+msgstr "Вимкнено"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} style"
+msgid_plural "{count} styles"
+msgstr[0] "{count} стиль"
+msgstr[1] "{count} стилі"
+msgstr[2] "{count} стилів"
+
+#: apps/font-book/src/draw.rs
+msgid "Emoji"
+msgstr "Емодзі"
+
+#. A font whose weight and so on can be changed freely
+#: apps/font-book/src/draw.rs
+msgid "variable"
+msgstr "варіативний"
+
+#: apps/font-book/src/draw.rs
+msgid "disabled in all apps"
+msgstr "вимкнено в усіх програмах"
+
+#: apps/font-book/src/draw.rs
+msgid "This font is installed"
+msgstr "Цей шрифт установлено"
+
+#: apps/font-book/src/draw.rs
+msgid "This font isn’t installed"
+msgstr "Цей шрифт не встановлено"
+
+#: apps/font-book/src/draw.rs
+msgid "Installing…"
+msgstr "Установлення…"
+
+#: apps/font-book/src/draw.rs
+msgid "Install {count} File"
+msgid_plural "Install {count} Files"
+msgstr[0] "Установити {count} файл"
+msgstr[1] "Установити {count} файли"
+msgstr[2] "Установити {count} файлів"
+
+#: apps/font-book/src/draw.rs
+msgid "No Fonts"
+msgstr "Немає шрифтів"
+
+#: apps/font-book/src/draw.rs
+msgid "Select a font to preview it"
+msgstr "Виберіть шрифт для попереднього перегляду"
+
+#: apps/font-book/src/draw.rs
+msgid "Digits and punctuation"
+msgstr "Цифри та пунктуація"
+
+#: apps/font-book/src/draw.rs
+msgid "Sizes"
+msgstr "Розміри"
+
+#: apps/font-book/src/draw.rs
+msgid "Styles"
+msgstr "Стилі"
+
+#: apps/font-book/src/draw.rs
+msgid "Default sample"
+msgstr "Типовий зразок"
+
+#: apps/font-book/src/draw.rs
+msgid "Search by name, code or character"
+msgstr "Пошук за назвою, кодом або символом"
+
+#: apps/font-book/src/draw.rs
+msgid "Loading characters…"
+msgstr "Завантаження символів…"
+
+#: apps/font-book/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} символ"
+msgstr[1] "{count} символи"
+msgstr[2] "{count} символів"
+
+#: apps/font-book/src/draw.rs
+msgid "Unnamed character"
+msgstr "Символ без назви"
+
+#: apps/font-book/src/draw.rs
+msgid "Glyphs"
+msgstr "Гліфи"
+
+#: apps/font-book/src/draw.rs
+msgid "Undo Move to Trash"
+msgstr "Відмінити переміщення у Смітник"
+
+#: apps/font-book/src/draw.rs
+msgid "Redo Move to Trash"
+msgstr "Повторити переміщення у Смітник"
+
+#: apps/font-book/src/fonts.rs
+msgid "The fonts can’t be loaded"
+msgstr "Не вдалося завантажити шрифти"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer"
+msgstr "Дизайнер"
+
+#: apps/font-book/src/fonts.rs
+msgid "Designer website"
+msgstr "Вебсайт дизайнера"
+
+#: apps/font-book/src/fonts.rs
+msgid "Manufacturer"
+msgstr "Виробник"
+
+#: apps/font-book/src/fonts.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/font-book/src/fonts.rs
+msgid "Copyright"
+msgstr "Авторське право"
+
+#: apps/font-book/src/fonts.rs
+msgid "License"
+msgstr "Ліцензія"
+
+#: apps/font-book/src/fonts.rs
+msgid "License website"
+msgstr "Вебсайт ліцензії"
+
+#: apps/font-book/src/fonts.rs
+msgid "Latin"
+msgstr "Латиниця"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Greek"
+msgstr "Грецька"
+
+#: apps/font-book/src/fonts.rs
+msgid "Cyrillic"
+msgstr "Кирилиця"
+
+#: apps/font-book/src/fonts.rs
+msgid "Armenian"
+msgstr "Вірменська"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Hebrew"
+msgstr "Іврит"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Arabic"
+msgstr "Арабська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Syriac"
+msgstr "Сирійська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Thaana"
+msgstr "Тана"
+
+#: apps/font-book/src/fonts.rs
+msgid "Devanagari"
+msgstr "Деванагарі"
+
+#: apps/font-book/src/fonts.rs
+msgid "Bengali"
+msgstr "Бенгальська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Gurmukhi"
+msgstr "Гурмукхі"
+
+#: apps/font-book/src/fonts.rs
+msgid "Gujarati"
+msgstr "Гуджараті"
+
+#: apps/font-book/src/fonts.rs
+msgid "Odia"
+msgstr "Орія"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tamil"
+msgstr "Тамільська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Telugu"
+msgstr "Телугу"
+
+#: apps/font-book/src/fonts.rs
+msgid "Kannada"
+msgstr "Каннада"
+
+#: apps/font-book/src/fonts.rs
+msgid "Malayalam"
+msgstr "Малаялам"
+
+#: apps/font-book/src/fonts.rs
+msgid "Sinhala"
+msgstr "Сингальська"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Thai"
+msgstr "Тайська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Lao"
+msgstr "Лаоська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Tibetan"
+msgstr "Тибетська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Burmese"
+msgstr "Бірманська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Georgian"
+msgstr "Грузинська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Ethiopic"
+msgstr "Ефіопська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Cherokee"
+msgstr "Черокі"
+
+#: apps/font-book/src/fonts.rs
+msgid "Khmer"
+msgstr "Кхмерська"
+
+#: apps/font-book/src/fonts.rs
+msgid "Mongolian"
+msgstr "Монгольська"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Japanese"
+msgstr "Японська"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Korean"
+msgstr "Корейська"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, simplified"
+msgstr "Китайська, спрощена"
+
+#: apps/font-book/src/fonts.rs
+#: apps/font-book/src/texts.rs
+msgid "Chinese, traditional"
+msgstr "Китайська, традиційна"
+
+#: apps/font-book/src/fonts.rs
+msgid "Yi"
+msgstr "Ї"
+
+#: apps/font-book/src/texts.rs
+msgid "English: fox"
+msgstr "Англійська: лис"
+
+#: apps/font-book/src/texts.rs
+msgid "English: sphinx"
+msgstr "Англійська: сфінкс"
+
+#: apps/font-book/src/texts.rs
+msgid "English: jugs"
+msgstr "Англійська: глеки"
+
+#: apps/font-book/src/texts.rs
+msgid "German: boxers"
+msgstr "Німецька: боксери"
+
+#: apps/font-book/src/texts.rs
+msgid "German: dwarf"
+msgstr "Німецька: гном"
+
+#: apps/font-book/src/texts.rs
+msgid "French: whisky"
+msgstr "Французька: віскі"
+
+#: apps/font-book/src/texts.rs
+msgid "French: kiwis"
+msgstr "Французька: ківі"
+
+#: apps/font-book/src/texts.rs
+msgid "Spanish"
+msgstr "Іспанська"
+
+#: apps/font-book/src/texts.rs
+msgid "Portuguese"
+msgstr "Португальська"
+
+#: apps/font-book/src/texts.rs
+msgid "Italian"
+msgstr "Італійська"
+
+#: apps/font-book/src/texts.rs
+msgid "Dutch"
+msgstr "Нідерландська"
+
+#: apps/font-book/src/texts.rs
+msgid "Danish"
+msgstr "Данська"
+
+#: apps/font-book/src/texts.rs
+msgid "Swedish"
+msgstr "Шведська"
+
+#: apps/font-book/src/texts.rs
+msgid "Finnish"
+msgstr "Фінська"
+
+#: apps/font-book/src/texts.rs
+msgid "Icelandic"
+msgstr "Ісландська"
+
+#: apps/font-book/src/texts.rs
+msgid "Polish"
+msgstr "Польська"
+
+#: apps/font-book/src/texts.rs
+msgid "Czech"
+msgstr "Чеська"
+
+#: apps/font-book/src/texts.rs
+msgid "Slovak"
+msgstr "Словацька"
+
+#: apps/font-book/src/texts.rs
+msgid "Hungarian"
+msgstr "Угорська"
+
+#: apps/font-book/src/texts.rs
+msgid "Croatian"
+msgstr "Хорватська"
+
+#: apps/font-book/src/texts.rs
+msgid "Turkish"
+msgstr "Турецька"
+
+#: apps/font-book/src/texts.rs
+msgid "Lithuanian"
+msgstr "Литовська"
+
+#: apps/font-book/src/texts.rs
+msgid "Esperanto"
+msgstr "Есперанто"
+
+#: apps/font-book/src/texts.rs
+msgid "Russian"
+msgstr "Російська"
+
+#: apps/font-book/src/texts.rs
+msgid "Ukrainian"
+msgstr "Українська"
+
+#: apps/font-book/src/texts.rs
+msgid "Bulgarian"
+msgstr "Болгарська"
+
+#: apps/font-book/src/texts.rs
+msgid "Hindi"
+msgstr "Гінді"

@@ -1,0 +1,251 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/permissions/src/draw.rs
+msgid "Allow “{name}” to change your firewall rules?"
+msgstr "Izinkan “{name}” mengubah aturan firewall Anda?"
+
+#: services/permissions/src/draw.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "{count} permintaan lagi"
+
+#: services/permissions/src/draw.rs
+msgid "Add {count} rule"
+msgid_plural "Add {count} rules"
+msgstr[0] "Tambahkan {count} aturan"
+
+#: services/permissions/src/draw.rs
+msgid "Remove {count} rule"
+msgid_plural "Remove {count} rules"
+msgstr[0] "Buang {count} aturan"
+
+#: services/permissions/src/draw.rs
+msgid "Change the order of rules"
+msgstr "Ubah urutan aturan"
+
+#: services/permissions/src/helper.rs
+msgid "polkit-agent-helper-1 isn’t installed, which belongs to polkit."
+msgstr "polkit-agent-helper-1, bagian dari polkit, belum diinstal."
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: unexpected response from polkit"
+msgstr "Autentikasi gagal: respons tak terduga dari polkit"
+
+#: services/permissions/src/helper.rs
+msgid "Authentication failed: polkit quit unexpectedly"
+msgstr "Autentikasi gagal: polkit berhenti tiba-tiba"
+
+#: services/permissions/src/login.rs
+msgid "Incorrect password"
+msgstr "Kata sandi salah"
+
+#: services/permissions/src/login.rs
+msgid "Authentication failed"
+msgstr "Autentikasi gagal"
+
+#: services/permissions/src/login.rs
+msgid "Authentication is required"
+msgstr "Autentikasi diperlukan"
+
+#: services/permissions/src/login.rs
+msgid "Authenticating…"
+msgstr "Mengautentikasi…"
+
+#: services/permissions/src/login.rs
+msgid "Enter the password for {name}."
+msgstr "Masukkan kata sandi untuk {name}."
+
+#: services/permissions/src/login.rs
+msgid "Choose a user and enter their password."
+msgstr "Pilih pengguna dan masukkan kata sandinya."
+
+#: services/permissions/src/login.rs
+msgid "Authenticate"
+msgstr "Autentikasi"
+
+#: services/permissions/src/login.rs
+msgid "Requested by an unknown program"
+msgstr "Diminta oleh program yang tidak diketahui"
+
+#: services/permissions/src/login.rs
+msgid "Requested by {program}"
+msgstr "Diminta oleh {program}"
+
+#: services/permissions/src/login.rs
+msgid "Command: {command}"
+msgstr "Perintah: {command}"
+
+#: services/permissions/src/login.rs
+msgid "{action}, from {vendor}"
+msgstr "{action}, dari {vendor}"
+
+#: services/permissions/src/polkit.rs
+msgid "process {number}, which belongs to someone else or has ended"
+msgstr "proses {number}, yang dimiliki orang lain atau telah berakhir"
+
+#: services/permissions/src/words.rs
+msgid "It can see everything on your screen, including other apps."
+msgstr "Aplikasi ini dapat melihat semua yang ada di layar Anda, termasuk aplikasi lain."
+
+#: services/permissions/src/words.rs
+msgid "It can type and click in other apps as if it were you."
+msgstr "Aplikasi ini dapat mengetik dan mengklik di aplikasi lain seolah-olah itu Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can turn on the camera to read QR codes. It gets the text of the codes, but no pictures."
+msgstr "Aplikasi ini dapat menyalakan kamera untuk membaca kode QR. Yang diterimanya hanya teks kode, bukan gambar."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everyone in your address books."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua orang di buku alamat Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your mail and send mail in your name."
+msgstr "Aplikasi ini dapat membaca semua email Anda dan mengirim email atas nama Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your messages and send messages in your name."
+msgstr "Aplikasi ini dapat membaca semua pesan Anda dan mengirim pesan atas nama Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your reminders."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua pengingat Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change all of your events."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua acara Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can have text rewritten, translated and summarized by the provider you’ve chosen in Settings."
+msgstr "Aplikasi ini dapat meminta teks ditulis ulang, diterjemahkan, dan diringkas oleh penyedia yang Anda pilih di Pengaturan."
+
+#: services/permissions/src/words.rs
+msgid "It can read all of your passwords while they’re unlocked."
+msgstr "Aplikasi ini dapat membaca semua kata sandi Anda selama tidak terkunci."
+
+#: services/permissions/src/words.rs
+msgid "It can show notifications while you use other apps."
+msgstr "Aplikasi ini dapat menampilkan pemberitahuan saat Anda menggunakan aplikasi lain."
+
+#: services/permissions/src/words.rs
+msgid "It can respond to certain keys while you use other apps."
+msgstr "Aplikasi ini dapat merespons tombol tertentu saat Anda menggunakan aplikasi lain."
+
+#: services/permissions/src/words.rs
+msgid "It can read what you’ve copied, even if you don’t paste it."
+msgstr "Aplikasi ini dapat membaca apa yang telah Anda salin, meskipun Anda tidak menempelkannya."
+
+#: services/permissions/src/words.rs
+msgid "It can see their names, which can reveal your location."
+msgstr "Aplikasi ini dapat melihat namanya, yang dapat mengungkapkan lokasi Anda."
+
+#: services/permissions/src/words.rs
+msgid "It can read and change everything in your home folder and on other disks."
+msgstr "Aplikasi ini dapat membaca dan mengubah semua yang ada di folder rumah Anda dan di disk lain."
+
+#: services/permissions/src/words.rs
+msgid "It can send any data it has access to over the network."
+msgstr "Aplikasi ini dapat mengirim data apa pun yang dapat diaksesnya melalui jaringan."
+
+#: services/permissions/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Mengizinkan semuanya, termasuk mengetik di aplikasi lain dan melihat layar Anda."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Mengizinkan pembacaan kata sandi Anda selama tidak terkunci."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Mengizinkan pembacaan atau simulasi ketikan dan klik Anda."
+
+#: services/permissions/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Mengizinkan melihat apa yang ada di layar Anda."
+
+#: services/permissions/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Mengizinkan pembacaan apa yang telah Anda salin."
+
+#: services/permissions/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Mengizinkan memulai, menghentikan, atau mengubah program lain."
+
+#: services/permissions/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Mengizinkan perubahan pada apa yang dapat disambungi orang lain di komputer ini."
+
+#: services/permissions/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Berlaku untuk lebih dari satu program."
+
+#: services/permissions/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Beberapa bagian desktop mungkin berhenti berfungsi."
+
+#. {question} is the rest of the sentence, such as “control other apps”
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to {question}?"
+msgstr "Izinkan “{name}” {question}?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to see and record your screen?"
+msgstr "Izinkan “{name}” melihat dan merekam layar Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to control other apps?"
+msgstr "Izinkan “{name}” mengendalikan aplikasi lain?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use the camera to scan codes?"
+msgstr "Izinkan “{name}” menggunakan kamera untuk memindai kode?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your contacts?"
+msgstr "Izinkan “{name}” menggunakan kontak Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your mail?"
+msgstr "Izinkan “{name}” menggunakan email Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your messages?"
+msgstr "Izinkan “{name}” menggunakan pesan Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your reminders?"
+msgstr "Izinkan “{name}” menggunakan pengingat Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use your calendars?"
+msgstr "Izinkan “{name}” menggunakan kalender Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use Writing Tools?"
+msgstr "Izinkan “{name}” menggunakan Alat Penulisan?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your passwords?"
+msgstr "Izinkan “{name}” membaca kata sandi Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to send you notifications?"
+msgstr "Izinkan “{name}” mengirimi Anda pemberitahuan?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to use global keyboard shortcuts?"
+msgstr "Izinkan “{name}” menggunakan pintasan papan ketik global?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to read your clipboard?"
+msgstr "Izinkan “{name}” membaca papan klip Anda?"
+
+#: services/permissions/src/words.rs
+msgid "Allow “{name}” to find nearby networks and devices?"
+msgstr "Izinkan “{name}” menemukan jaringan dan perangkat di sekitar?"

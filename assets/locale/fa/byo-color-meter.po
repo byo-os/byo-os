@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "رونوشت رنگ به صورت متن"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "رونوشت رنگ به صورت تصویر"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "پاک کردن رنگ‌های نگه‌داشته‌شده"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "رنگ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "نگه داشتن رنگ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "نمایش رنگ‌ها"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "کنتراست"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "قفل کردن مکان"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "قفل کردن X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "قفل کردن Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "ناحیهٔ بزرگ‌تر"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "ناحیهٔ کوچک‌تر"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "۰ تا ۱"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "رنگ‌سنج"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "ناحیهٔ پیرامون اشاره‌گر"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "نگه داشتن"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "۱ پیکسل"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} پیکسل"
+
+#: apps/color-meter/src/draw.rs
+msgid "Aperture"
+msgstr "ناحیهٔ نمونه‌برداری"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "قالب"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "رنگ‌ها"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "برای نگه داشتن رنگ، «نگه داشتن» را انتخاب کنید"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "برای نگه داشتن رنگ، کلید فاصله را بزنید"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "رونوشت رنگ"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "برای مقایسهٔ کنتراست، دو رنگ را نگه دارید"
+
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "پس‌زمینه"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "جابه‌جایی رنگ‌ها"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "صفحه قفل است"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "اجازهٔ دیدن صفحه وجود ندارد"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "نمی‌توان صفحه را خواند"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "رنگ‌های صفحه در دسترس نیستند"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}، {y} (قفل‌شده)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (قفل‌شده)، {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "عالی برای متن"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "خوب برای متن"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "فقط متن بزرگ"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "بیش از حد کم برای متن"

@@ -1,0 +1,353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "ไม่มีชื่อ"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "ถนน"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "ที่อยู่บรรทัดที่ 2"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "รหัสไปรษณีย์"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "เมือง"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "ประเทศ"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "คำนำหน้าชื่อ"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "ชื่อ"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "ชื่อกลาง"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "นามสกุล"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "คำต่อท้ายชื่อ"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "ชื่อเล่น"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "บริษัท"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "แผนก"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "ตำแหน่งงาน"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "รายชื่อติดต่อใหม่"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "กลุ่มใหม่"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "ส่งออกทั้งหมด…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "การ์ด"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "ส่งอีเมล"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "กลุ่ม"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "ผสานที่เลือก"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "แสดงรายการที่ซ้ำกัน"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "เปลี่ยนชื่อกลุ่ม"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "ลบกลุ่ม"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "จัดเรียงตามนามสกุล"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "จัดเรียงตามชื่อ"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "ส่งอีเมลถึงทุกคน"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "รายชื่อติดต่อ"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "รายชื่อติดต่อทั้งหมด"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "สมุดที่อยู่"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "รายการที่ซ้ำกัน"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "ผสานทั้งหมด"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} การ์ด"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "ผสาน"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "บริการรายชื่อติดต่อไม่ได้ทำงานอยู่"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "ไม่ได้เลือกรายชื่อติดต่อ"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "ไม่มีรายชื่อติดต่อ"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} รายชื่อติดต่อ"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "มือถือ"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "บ้าน"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "ที่ทำงาน"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "มือถือที่ทำงาน"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "หลัก"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "แฟกซ์"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "แฟกซ์บ้าน"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "แฟกซ์ที่ทำงาน"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "เพจเจอร์"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "รถยนต์"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "โทร"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "เมล"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "แผนที่"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "ส่งข้อความ"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "อายุ {count} ปี"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "วันเกิด"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "รายชื่อติดต่อใหม่"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "แก้ไขรายชื่อติดต่อ"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "ช่องเพิ่มเติม"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} หรือ {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "เลือกรูปถ่าย…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "เอารูปถ่ายออก"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "ป้ายกำกับ"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "บริการรายชื่อติดต่อไม่ได้ทำงานอยู่ หรือรายชื่อติดต่อไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "คุณไม่มีสิทธิ์ทำการเปลี่ยนแปลงนี้"
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "สมุดที่อยู่"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "จัดระเบียบข้อมูล"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "ไม่มีแอปที่เปิดลิงก์ได้ หรือรายชื่อติดต่อไม่ได้รับอนุญาตให้เปิดแอปอื่น"
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "เปิดรายการนี้ไม่ได้"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "บันทึกรายชื่อติดต่อไม่ได้"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "เปลี่ยนชื่อกลุ่มไม่ได้"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "กลุ่มใหม่ {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "บริการที่เปิดไฟล์และลิงก์ไม่ได้ทำงานอยู่"
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "สมุดที่อยู่แรก"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "จัดเรียงตาม"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "สมุดที่อยู่เริ่มต้น"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "สำหรับรายชื่อติดต่อใหม่ หากไม่ได้เลือกสมุดที่อยู่"

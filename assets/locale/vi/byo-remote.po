@@ -1,0 +1,395 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "Ứng dụng từ xa"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "“{name}” đã đăng nhập trên máy tính này"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "Thiết bị này có thể dùng terminal và tất cả các tệp của bạn. Bạn có thể thay đổi điều này trong Cài đặt."
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "Đã mất kết nối."
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "Máy tính kia không phản hồi."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "Máy tính kia không cho biết đang dùng hệ thống nào."
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "Không thể dựng trình hỗ trợ cho “{system}” ở đây."
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} Cũng không thể dựng trên máy tính kia vì Rust chưa được cài đặt ở đó."
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "Trình hỗ trợ đã được dựng trên máy tính kia nhưng không chạy được ở đó."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "Không thể đọc trình hỗ trợ: {error}."
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "Trình hỗ trợ cho {system} không chạy được trên máy tính kia."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "Không thể sao chép trình hỗ trợ. Hãy chắc chắn rằng máy tính kia có đủ dung lượng."
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "Trình hỗ trợ đã được sao chép vào ~/.local/bin nhưng không chạy được ở đó."
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "Không thể sao chép mã nguồn sang máy tính kia."
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "Không thể dựng trình hỗ trợ trên máy tính kia."
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "Máy tính kia không cho phép tệp trong ~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "máy đó đã gửi một khóa không hợp lệ"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "Trình hỗ trợ cho macOS chỉ có thể được dựng trên máy Mac."
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "Rust, thành phần cần để dựng trình hỗ trợ cho {system}, chưa được cài đặt trên máy tính này."
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "Không thể ghi mã nguồn: {error}."
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust trên máy tính này không thể dựng cho {system} vì target {target} chưa được cài đặt."
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "Không thể tải về target {target} của Rust."
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "Không thể dựng trình hỗ trợ cho {system} trên máy tính này."
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "Không thể lưu trình hỗ trợ: {error}."
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "kết nối kết thúc ngay lập tức"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "Trình hỗ trợ ở đó có phiên bản khác."
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "Trình hỗ trợ chưa được cài đặt ở đó."
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "đã kết thúc cùng với kết nối"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "hai máy tính không thống nhất về những gì đã được gửi"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "Không thể mở “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "Ứng dụng không được thêm vào máy tính này kịp thời."
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "Đang đợi câu trả lời của bạn…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "Hãy kết nối lại để đăng nhập lại."
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "Đang đợi “{name}” trực tuyến"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Không thể kết nối với “{name}”"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "Không có ứng dụng nào trên “{computer}” hoạt động với BYO/OS mở được tệp này."
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "Đang cài đặt trình hỗ trợ trên “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "Có thể dựng trình hỗ trợ cho “{name}” trên máy tính này. Để làm việc đó, rustup tải về target {target} từ dự án Rust."
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "Tải về những gì Rust cần để dựng cho {system}?"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} Rust đã được cài đặt trên “{name}” nên có thể dựng trình hỗ trợ ở đó. Mã nguồn được sao chép sang máy tính đó và được gỡ bỏ sau khi xong."
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "Dựng trình hỗ trợ trên “{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "Dựng"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Không thể cài đặt trình hỗ trợ trên “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "Không thể lưu danh sách máy tính: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "Trình hỗ trợ đang được cài đặt."
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "Không thể thay đổi ~/.ssh/config: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "Nhập địa chỉ, chẳng hạn office.example.com hoặc ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "Cổng phải là một số từ 1 đến 65535."
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "Máy tính của mục này đã bị gỡ bỏ khỏi Ứng dụng từ xa."
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "Không thể mở “{app}” trên “{computer}”"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "Cài đặt trình hỗ trợ"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "Cập nhật trình hỗ trợ"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"Đây là lần kết nối đầu tiên với máy tính này. Hãy chắc chắn rằng vân tay của khóa {kind} giống với vân tay trên “{name}”, nếu không có thể ai đó đang chặn kết nối.\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "Tin cậy “{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "Tin cậy"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "Nhập mật khẩu cho “{name}”"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "Khóa này trên máy tính của bạn được dùng để đăng nhập vào “{name}”."
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "Nhập cụm mật khẩu cho “{file}”"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” yêu cầu thêm thông tin"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "Cho phép việc này đối với “{name}”?"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "Mở liên kết từ “{app}” trên “{computer}”?"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"Liên kết mở trong một ứng dụng trên máy tính của bạn:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "Nội dung được báo cáo"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "Đang đợi xác nhận…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "Máy tính kia đã gửi một phản hồi không mong đợi"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "Máy tính từ xa"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "Chưa kết nối với “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH chưa được cài đặt trên máy tính này"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "Không tìm thấy máy tính có tên “{address}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "“{name}” đã từ chối kết nối. Hãy chắc chắn rằng có máy chủ SSH đang chạy ở đó."
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” không phản hồi"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "Không thể liên lạc với “{name}” từ mạng này"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Khóa máy chủ của “{name}” đã thay đổi. Có thể ai đó đang chặn kết nối hoặc máy tính đã được thiết lập lại. Nếu bạn biết trước điều này, hãy gỡ bỏ khóa cũ khỏi ~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Danh tính của “{name}” chưa được xác nhận"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” đã từ chối tên người dùng, mật khẩu hoặc khóa"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "“{name}” đang ngoại tuyến hoặc đang ngủ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "“{name}” không cho phép việc này. Bạn có thể thay đổi ở đó, trong Cài đặt, tại “Terminal, ứng dụng và tệp”."
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "Không có ai trả lời trên “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” đã bị khóa"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "Ứng dụng từ xa không khả dụng trên “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "“{name}” không có máy chủ SSH. Hãy cài đặt OpenSSH Server ở đó, trong Cài đặt > Thành phần."
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "Máy chủ SSH của “{name}” không thể khởi động"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "Tính năng thiết bị hiện không khả dụng trên máy tính này"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux trên x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux trên ARM 64 bit"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux trên ARM 32 bit"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS trên Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS trên Apple silicon"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "Đang chuẩn bị…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "Đang sao chép…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "Đang tải về target Rust cho {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "Đang dựng cho {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "Đang dựng trên máy tính kia…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "Không thể khởi động “{name}”: {error}."

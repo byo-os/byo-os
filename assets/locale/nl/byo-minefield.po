@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "Beginner"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "Gevorderd"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "Expert"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Spel"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "Nieuw spel"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "Vraagtekens"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "Beste tijden…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "Speluitleg"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "Mijnenveld"
+
+#: apps/minefield/src/draw.rs
+msgid "Level"
+msgstr "Niveau"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "Beste tijden"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "Aangepast veld"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} seconde. Voer je naam in."
+msgstr[1] "{level}: {count} seconden. Voer je naam in."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "Nieuwe beste tijd"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "Anoniem"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "Hoogte"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "Breedte"
+
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "Mijnen"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} seconde"
+msgstr[1] "{count} seconden"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "Maak alle vakjes zonder mijn open. Een getal geeft aan hoeveel mijnen er in de acht vakjes eromheen liggen. Het eerste vakje is altijd veilig."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "Klik op een vakje om het open te maken. Klik met de rechtermuisknop om een vlag te zetten op een vakje waar je een mijn vermoedt, en nogmaals voor een vraagteken of niets. Houd op een trackpad Ctrl of ⌘ ingedrukt en klik."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "Als er om een getal evenveel vlaggen staan, druk je er beide muisknoppen op in, klik je erop met de middelste muisknop, met Shift ingedrukt of dubbel, om alle andere vakjes eromheen open te maken. Als een vlag verkeerd staat, verlies je."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "Tik op een touchscreen op een vakje om het open te maken, tik op een getal om de vakjes eromheen open te maken en houd een vakje ingedrukt om er een vlag op te zetten."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "De linkerteller toont op hoeveel mijnen nog geen vlag staat en de rechter de verstreken seconden. Druk op het gezicht om een nieuw spel te starten."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "Toetsenbord: gebruik de pijltoetsen om te bewegen. Druk op de spatiebalk of Enter om een vakje of alle vakjes rond een getal open te maken, op F om een vlag te zetten en op F2 om een nieuw spel te starten."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "Vraagtekens"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "Voor vakjes waar je niet zeker van bent"

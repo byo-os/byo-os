@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "کد"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "قلم‌ها و تصویرها"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "داده"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "نرم‌افزارهای اختیاری"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "بسته‌های Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "بسته‌های Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (متن استاندارد)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "مورد استفاده برای {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "پرونده ناقص است"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "پرونده بیش از حد بزرگ است"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "باز کردن وبگاه"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "رونوشت متن پروانه"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "پاک کردن همهٔ پالایه‌ها"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} بسته"
+msgstr[1] "{count} بسته"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "همه‌چیز"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "این رایانه"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} بسته، در حال بارگیری…"
+msgstr[1] "{count} بسته، در حال بارگیری…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "نمایش {count} بسته"
+msgstr[1] "نمایش {count} بسته"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "پاک کردن همه"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "فهرست مؤلفه‌های BYO/OS موجود نیست."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "در حال ایجاد فهرست مؤلفه‌های BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "فهرست ایجاد نشد: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "ایجاد فهرست"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "برای ایجاد آن، byo-licenses-collect را در پوشهٔ منبع اجرا کنید."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "پروانهٔ ناشناخته"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "احتمالاً {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "اطلاعات پروانه‌ای روی این رایانه یافت نشد."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "بسته‌ای با پالایه‌ها مطابقت ندارد."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "این بسته متن پروانه ندارد."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "نمی‌توان پروندهٔ پروانه را خواند."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} بسته از این متن استفاده می‌کند."
+msgstr[1] "{count} بسته از این متن استفاده می‌کنند."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "فقط ابتدای متن نمایش داده می‌شود، چون بسیار طولانی است."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "مورد استفاده در همهٔ برنامه‌های BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "مورد استفاده در {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "مورد استفاده در {programs} و {count} برنامهٔ دیگر"
+msgstr[1] "مورد استفاده در {programs} و {count} برنامهٔ دیگر"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "حق نشر"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "و {count} مورد دیگر"
+msgstr[1] "و {count} مورد دیگر"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "از {count} دارندهٔ حق نشر"
+msgstr[1] "از {count} دارندهٔ حق نشر"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "دارندگان اصلی حق نشر"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "درباره"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "نسخهٔ {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "دربارهٔ {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "پدیدآورندگان متن‌باز"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "پروانه‌ها"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "{program} شروع نشد: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "دلیلی ذکر نشده است."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "برنامه‌ای نیست که بتواند این وبگاه را باز کند"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "پرونده نمایش داده نشد"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "برنامه‌ای نیست که بتواند پوشه‌ها را باز کند."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "در حال ایجاد فهرست پروانه‌ها"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "این مورد باز نشد"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "دارندگان حق نشر"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "بیشتر…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "مورد استفاده در"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "مالکیت عمومی"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "آسان‌گیر"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "کپی‌لفت ضعیف"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "کپی‌لفت قوی"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "بدون شرط"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "شرط‌های اندک، مانند نگه داشتن اطلاعیه‌ها"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "تغییرات باید متن‌باز بمانند"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "آثاری که آن را در بر دارند باید متن‌باز بمانند"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "شرایط ناشناخته یا سفارشی"

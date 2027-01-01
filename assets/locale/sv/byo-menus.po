@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Vänster halva"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Höger halva"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Övre halvan"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Nedre halvan"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Längst upp till vänster"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Längst upp till höger"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Längst ned till vänster"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Längst ned till höger"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Vänster tredjedel"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Mittersta tredjedelen"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Höger tredjedel"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Vänstra två tredjedelarna"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Högra två tredjedelarna"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "Om {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Konsol"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Göm {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Avsluta {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Minimera"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "Fyll"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Flytta och ändra storlek"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Återgå till föregående storlek"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Klistra in och matcha stil"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Sök och ersätt …"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Börja läsa upp"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Sluta läsa upp"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Starta diktering"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Visa föregående flik"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Visa nästa flik"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Visa alla flikar"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Flytta flik till nytt fönster"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Slå ihop alla fönster"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emojier och symboler"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "Hjälp för {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Flytta till arbetsyta"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Ny arbetsyta"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Flytta till {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Lägg alla överst"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Fönster"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (minimerat)"

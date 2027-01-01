@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "Danh sách phát"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "Phương tiện"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "Phiên bản libmpv này không được hỗ trợ: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "Không thể khởi động libmpv."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "Phiên bản libmpv này không thể vẽ vào bộ nhớ."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "Track {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "Đây không phải là tệp hoặc địa chỉ hợp lệ."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "Không thể phát tệp này: {error}"

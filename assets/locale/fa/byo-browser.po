@@ -1,0 +1,412 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "مرورگر"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "گذرواژه‌ای برای {site} ذخیره نشده است"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "ابتدا کادر نام کاربری یا گذرواژه را انتخاب کنید"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "باز کردن وبگاه"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "جستجو با {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "موتور مرورگر چند بار از کار افتاد."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "صفحه‌های وب و تصویرها"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "همهٔ پرونده‌ها"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "«{name}» اکنون به صورت برنامه نصب شده است"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "برای برداشتن آن، بازش کنید و از منوی «پرونده» این گزینه را انتخاب کنید: برداشتن برنامه…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "نمی‌توان برنامه را نصب کرد: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "خدمت گذرواژه در دسترس نیست"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "پنجرهٔ خصوصی جدید"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "باز کردن نشانی…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "باز کردن پرونده…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "باز کردن دوبارهٔ زبانهٔ بسته‌شده"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "نصب به صورت برنامه…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "چسباندن با سبک مقصد"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "پر کردن گذرواژه…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "بارگذاری دوبارهٔ صفحه"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "بارگذاری دوبارهٔ اجباری"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "توقف بارگذاری"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "نمایش زبانه‌ها در نوار کناری"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "بی‌صدا کردن زبانه"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "نمایش کد منبع صفحه"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "تاریخچه"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "نمایش همهٔ تاریخچه"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "باز کردن زبانه‌های دفعهٔ پیش"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "پاک کردن تاریخچه"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "نشانک‌ها"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "نشانک‌گذاری این صفحه"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "نمایش زبانهٔ قبلی"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "نمایش زبانهٔ بعدی"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "نمایش همهٔ زبانه‌ها"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "سنجاق کردن زبانه"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "بازگشت و جلو"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "برداشتن نشانک"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "نشانک"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "خصوصی: جستجو یا وارد کردن نشانی"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "جستجو یا وارد کردن نشانی"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "یافتن در صفحه"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "یافت نشد"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} از {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "نمی‌توان صفحه‌ها را نمایش داد"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "خصوصی"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "تاریخچه و کوکی‌های شما نگه داشته نمی‌شوند. وبگاه‌ها، کارفرما و ارائه‌دهندهٔ اینترنت شما همچنان می‌توانند ببینند به کجا سر می‌زنید."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "نشانک‌ها و وبگاه‌های پربازدید شما در اینجا نمایش داده می‌شوند"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "نشانک‌ها"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "پربازدیدها"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "باز کردن زبانهٔ دفعهٔ پیش"
+msgstr[1] "باز کردن {count} زبانهٔ دفعهٔ پیش"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "تاریخچه"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "تاریخچه‌ای یافت نشد"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "نصب به صورت برنامه"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "در حال بررسی {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "این برنامه از قبل نصب است. نام، نماد و جزئیات دیگر آن به‌روزرسانی می‌شوند."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "برنامه پنجره و نماد خودش را خواهد داشت."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "این وبگاه به عنوان برنامه طراحی نشده است، اما همچنان می‌تواند پنجره و نماد خودش را داشته باشد."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "شاید لازم باشد دوباره وارد حساب شوید، چون برنامه‌ها داده‌ای با مرورگر هم‌رسانی نمی‌کنند."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "باز کردن پیوند در زبانهٔ جدید"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "باز کردن پیوند در پنجرهٔ جدید"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "باز کردن پیوند در پنجرهٔ خصوصی"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "رونوشت پیوند"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "ذخیرهٔ پیوند با نام…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "باز کردن تصویر در زبانهٔ جدید"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "ذخیرهٔ تصویر با نام…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "رونوشت تصویر"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "باصدا"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "توقف تکرار"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "تکرار"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "پنهان کردن کنترل‌ها"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "نمایش کنترل‌ها"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "باز کردن در زبانهٔ جدید"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "جستجوی «{words}» در وب"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "جستجوی معنی متن انتخاب‌شده"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "شروع خواندن"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "توقف خواندن"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "شروع دیکته"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "زبانهٔ جدید"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "زبانه‌های دفعهٔ پیش"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "صفحهٔ خانگی"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "هماهنگ با میزکار"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "استاندارد"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "جابه‌جا کردن صفحه"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "نمایش پیکان"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "باز کردن هنگام شروع"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "نمایش زبانه‌ها در نوار کناری"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "کشیدن انگشت برای بازگشت یا رفتن به جلو"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "ذخیرهٔ بارگیری‌ها در"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "پوشهٔ بارگیری‌ها"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "موتور جستجو"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "نمایش پیشنهادهای جستجو"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "آنچه را تایپ می‌کنید به موتور جستجو می‌فرستد"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "وبگاه‌ها"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "مسدود کردن پنجره‌های بازشو"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "فعال کردن JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "بسیاری از وبگاه‌ها بدون آن کار نمی‌کنند"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "دکمه‌ها و کادرهای متن"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "به وبگاه‌ها امکان می‌دهد زمینهٔ شما را تشخیص دهند، مگر در پنجره‌های خصوصی"

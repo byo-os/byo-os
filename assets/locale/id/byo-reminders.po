@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "Pengingat Baru"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "Subtugas Baru"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "Daftar Baru"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "Pengingat"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "Selesai"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "Diberi Bendera"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "Tampilkan Detail"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "Tenggat"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "Prioritas"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "Pindahkan ke"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "Indentasi Pengingat"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "Kurangi Indentasi Pengingat"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "Daftar"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "Ikon"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "Hapus Daftar"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "Urutkan Manual"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "Urutkan Menurut Tenggat"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "Urutkan Menurut Prioritas"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "Urutkan Menurut Judul"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "Tampilkan yang Selesai"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "Terjadwal"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "Malam Ini"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "Dalam Seminggu"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "Tanpa Tanggal"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "Biru"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "Pirus"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "Hijau"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "Emas"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "Oranye"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "Merah"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "Merah Muda"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "Ungu"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "Rumah"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "Kerja"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "Sekolah"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "Belanja"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "Makanan"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "Hadiah"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "Ulang Tahun"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "Perjalanan"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "Buku"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "Olahraga"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "Kesehatan"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "Hewan Peliharaan"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "Kebun"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "Perbaikan"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "Uang"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "Bintang"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "Pengingat"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "Beri Bendera"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "Prioritas rendah"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "Prioritas sedang"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "Prioritas tinggi"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "Disimpan sebagai teks"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "Gunakan Tanggal"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "Simpan sebagai Teks"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "Layanan kalender tidak berjalan"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "Tidak Ada Pengingat untuk Hari Ini"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "Tidak Ada Pengingat yang Selesai"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "Tidak Ada Pengingat yang Diberi Bendera"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "Tidak Ada Pengingat Terjadwal"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "Tidak Ada Pengingat"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "Pengingat"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "Tenggat"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "Ulangi"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "Hingga"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Tanggal atau “{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "Ingatkan"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "Tag"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "rumah, kebun"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "Tautan"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "Tambah Subtugas"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "Layanan kalender tidak berjalan, atau Pengingat tidak diizinkan menggunakannya."
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "Anda tidak memiliki izin untuk mengubah daftar ini."
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "Tenggat {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "Tenggat {date}, {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "Kalender"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "Daftar pertama"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "Pukul 07.00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "Pukul 08.00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "Pukul 09.00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "Pukul 10.00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "Pukul 12.00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "Pukul 18.00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "Tampilan default"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "Tampilkan pengingat yang selesai"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "Pengingat baru"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "Daftar default"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "Jika tidak ada daftar yang dipilih"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "Ingatkan saya"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "Untuk pengingat dengan tanggal tetapi tanpa jam"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "Terlambat"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "Tanggal tidak diketahui"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "Setiap {count} hari"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "Setiap hari kerja"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "Setiap {count} minggu"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Setiap 2 minggu"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "Setiap {count} bulan"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "Setiap {count} tahun"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "Pada hari itu pukul 09.00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "Pada hari itu pukul 18.00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 hari sebelumnya pukul 09.00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 minggu sebelumnya pukul 09.00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "Saat tenggat"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 menit sebelumnya"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 menit sebelumnya"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 menit sebelumnya"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 jam sebelumnya"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 hari sebelumnya"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "Rendah"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "Tinggi"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} pukul {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "Berulang"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "Setiap {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every} pada {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every} pada hari terakhir"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every} pada tanggal {day}"

@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "Vill du tillåta att {site} använder kameran?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "Vill du tillåta att {site} använder mikrofonen?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "Vill du tillåta att {site} använder din plats?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "Vill du tillåta att {site} visar notiser?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "Vill du tillåta att {site} använder en begränsad funktion?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} säger"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Logga in på {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Vill du lämna sidan?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "Vill du tillåta att {site} öppnar en annan app?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "Vill du tillåta att {site} läser urklipp?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Välj en färg"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Välj en tid"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Välj en månad"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Välj en vecka"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Välj ett datum"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Sidan kraschade"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Lösenord"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Det du anger är inte krypterat. Andra på nätverket kan läsa det."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Ändringar som du har gjort kanske inte sparas."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Andra sidor påverkas inte."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Användarnamn"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Stanna kvar"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "Lämna"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Hämtad från {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Från {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Filer som stöds"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Webbmotorn avslutades oväntat."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Sidan kan inte visas"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Webbplatsen omdirigerar till {site}, som inte kan öppnas här."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Sök efter ”{words}” på webben"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Webbplats"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Webbläsarmotorn kraschade flera gånger."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Adressen kan inte öppnas här."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Öppna länk i webbläsaren"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Spara länk som …"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Spara bild som …"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Kopiera bild"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Inga förslag hittades"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Lär in stavning"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Ignorera stavning"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Markera texten som du vill använda skrivverktyg på."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Ingen text har markerats"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Kopiera ny text"

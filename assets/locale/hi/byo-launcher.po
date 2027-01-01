@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — {device} से"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — फ़ोन से"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "सभी ऐप"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "इंटरनेट"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "ऑफ़िस"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "ग्राफ़िक्स"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "ऑडियो और वीडियो"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "डेवलपमेंट"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "गेम"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "शिक्षा"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "यूटिलिटी"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "पिन किए गए"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "होम"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "“फ़ाइलें” ऐप में खोलें"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "ऐप {app} की खुली विंडो"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "समूह हटाएँ"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Dock से हटाएँ"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Dock में जोड़ें"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "सभी विंडो दिखाएँ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "कंसोल दिखाएँ"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Dock या टास्कबार में रखें"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Dock में रखें"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "टास्कबार में रखें"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "डेस्कटॉप दिखाएँ"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "बाईं ओर रखें"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "नीचे रखें"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "दाईं ओर रखें"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "ऊपर रखें"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "अपने-आप छिपाएँ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "बैकग्राउंड दिखाएँ"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "ऐप आइकन में मिनिमाइज़ करें"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "टास्कबार से हटाएँ"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "फ़ाइलें डेस्कटॉप पर दिखाएँ"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "आइकन"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "कोई पिन किया गया ऐप नहीं"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "मिनिमाइज़ करें"

@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr "پررنگ و زنده"
+
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr "گرم"
+
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr "سرد"
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr "تک‌رنگ"
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr "قهوه‌ای"
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg اجرا نشد: {error}"
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr "این دوربین دیگر در دسترس نیست."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr "دوربین پاسخ نمی‌دهد."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr "دوربین دیگر در دسترس نیست."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr "«{name}» به GStreamer همراه با افزایهٔ PipeWire آن نیاز دارد. هر دو را با مدیر بستهٔ سامانهٔ خود نصب کنید."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr "«{name}» روشن نشد."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr "حساب شما اجازهٔ استفاده از دوربین را ندارد. مدیر می‌تواند آن را به گروه «video» اضافه کند."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr "برنامهٔ دیگری از «{name}» استفاده می‌کند."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr "«{name}» روشن نشد: {error}"
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr "«{name}» قالب پشتیبانی‌شده‌ای ندارد."

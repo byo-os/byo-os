@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "มือใหม่"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "ปานกลาง"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "เชี่ยวชาญ"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "เกม"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "เกมใหม่"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "เครื่องหมายคำถาม"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "เวลาที่ดีที่สุด…"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "วิธีเล่น"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "ทุ่งระเบิด"
+
+#: apps/minefield/src/draw.rs
+msgid "Level"
+msgstr "ระดับ"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "เวลาที่ดีที่สุด"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "กระดานที่กำหนดเอง"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} วินาที ป้อนชื่อของคุณ"
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "เวลาที่ดีที่สุดใหม่"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "ไม่ระบุชื่อ"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "ความสูง"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "ความกว้าง"
+
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "ทุ่นระเบิด"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} วินาที"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "เปิดช่องทั้งหมดที่ไม่มีทุ่นระเบิด ตัวเลขแสดงจำนวนทุ่นระเบิดในแปดช่องที่อยู่รอบๆ ช่องแรกปลอดภัยเสมอ"
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "กดช่องเพื่อเปิด คลิกขวาเพื่อปักธงในช่องที่คุณคิดว่ามีทุ่นระเบิด และคลิกอีกครั้งเพื่อใส่เครื่องหมายคำถามหรือล้าง บนแทร็คแพด ให้กด Ctrl หรือ ⌘ ค้างไว้แล้วคลิก"
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "หากมีธงรอบตัวเลขครบตามจำนวนนั้น ให้กดปุ่มเมาส์ทั้งสองปุ่ม คลิกปุ่มกลาง กด Shift แล้วคลิก หรือคลิกสองครั้งที่ตัวเลขเพื่อเปิดช่องอื่นทั้งหมดรอบๆ หากปักธงผิด คุณจะแพ้"
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "บนหน้าจอสัมผัส ให้กดช่องเพื่อเปิด กดตัวเลขเพื่อเปิดช่องรอบๆ และกดช่องค้างไว้เพื่อปักธง"
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "ตัวนับทางซ้ายแสดงจำนวนทุ่นระเบิดที่ยังไม่ได้ปักธง และทางขวาแสดงจำนวนวินาทีที่ผ่านไป กดที่ใบหน้าเพื่อเริ่มเกมใหม่"
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "แป้นพิมพ์: ใช้ปุ่มลูกศรเพื่อเลื่อน กด Space หรือ Enter เพื่อเปิดช่องหรือเปิดทุกช่องรอบตัวเลข กด F เพื่อปักธง และกด F2 เพื่อเริ่มเกมใหม่"
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "เครื่องหมายคำถาม"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "สำหรับช่องที่คุณไม่แน่ใจ"

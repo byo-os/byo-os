@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "Історія"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "Фрази"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Переклад"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Перекладач"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "Поміняти мови місцями"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "Копіювати переклад"
+
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Додати в обране"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "Видалити з історії"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "Очистити історію…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Параметри засобів для письма…"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "Переклади"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (визначено)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "Визначити мову"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "Перекласти з"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "Перекласти на"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "Введіть текст"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "Переклад"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Зупинити читання вголос"
+
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "Читати вголос"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Прибрати з обраного"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Додати в обране"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "Переклад триває…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "Щоб перекладати, виберіть постачальника для засобів для письма."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "Текст, який ви перекладаєте, надсилається до {who}."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "Цієї моделі немає на цьому комп’ютері."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "Відкрити Параметри…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "Переклад недоступний."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "Це не файл."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "Розмір перевищує 1 МБ."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "Це не звичайний текст."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "Не вдалося відкрити «{name}»: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "Очистити історію?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Обране буде збережено."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "Очистити історію"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/translate/src/words.rs
+msgid "Basics"
+msgstr "Основи"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "Добрий день."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "До побачення."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "Будь ласка."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "Щиро дякую."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "Перепрошую."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "Вибачте, будь ласка."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "Я не розумію."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "Ви розмовляєте українською?"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "Не могли б ви повторити це повільніше?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "Пересування"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "Де залізничний вокзал?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "Як дістатися до аеропорту?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "Мені потрібен квиток до центру міста."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "Коли відправляється наступний автобус?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "Відвезіть мене, будь ласка, за цією адресою."
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "Я не можу знайти дорогу. Ви мені допоможете?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "Їжа та напої"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "Столик на двох, будь ласка."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "Можна меню, будь ласка?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "У мене алергія на горіхи."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "Я не їм м’яса."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "Склянку води, будь ласка."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "Рахунок, будь ласка."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "Покупки"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "Скільки це коштує?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "Можна заплатити карткою?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "У вас є більший розмір?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "Дякую, я просто дивлюся."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "Проживання"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "У мене заброньовано номер."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "У вас є вільний номер на цю ніч?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "О котрій годині сніданок?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Який пароль до Wi-Fi?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "Надзвичайні ситуації"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "Допоможіть!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "Викличте, будь ласка, швидку."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "Мені потрібен лікар."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "Де найближча аптека?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "У мене вкрали сумку."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "Викличте, будь ласка, поліцію."

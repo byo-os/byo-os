@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Oynatma"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Çal veya Duraklat"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 Saniye İleri Atla"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 Saniye Geri Atla"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Daha Hızlı"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Daha Yavaş"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Normal Hız"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Yineleme"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Oynatma Listesi"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Oynatmak için video veya müzik açın"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Ses"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Altyazılar"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Sesi Artır"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Sesi Azalt"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Oynatıcı"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Videolar ve müzik"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Sonraki dosyayı otomatik olarak oynat"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Pencereyi videoya göre boyutlandır"

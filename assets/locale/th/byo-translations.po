@@ -1,0 +1,557 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "ไม่มีไฟล์นี้"
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "คุณไม่มีสิทธิ์"
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "ดิสก์เต็ม"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "นี่ไม่ใช่ไฟล์ปกติ"
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "ไฟล์ไม่ใช่ข้อความ UTF-8 แปลงด้วย msgconv ก่อน"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "นี่ไม่ใช่ไฟล์คำแปล"
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "สร้างใหม่จากแม่แบบ…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "เปิดล่าสุด"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "ย้อนกลับเป็นเวอร์ชันที่บันทึกไว้"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "อัปเดตจากแม่แบบ…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "อัปเดตจากซอร์สโค้ด…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "ภาษาและรูปพหูพจน์…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "เลือกอภิธานศัพท์…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "คัดลอกต้นฉบับ"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "ล้างคำแปล"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "ต้องตรวจสอบ"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "ยังไม่ได้แปล"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "มีปัญหา"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "จัดเรียงตามลำดับในไฟล์"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "จัดเรียงโดยให้ที่ยังไม่ได้แปลขึ้นก่อน"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "จัดเรียงตามตัวอักษร"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "อนุมัติและไปต่อ"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "รายการถัดไปที่ยังไม่เสร็จ"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "รายการก่อนหน้าที่ยังไม่เสร็จ"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "การแปล"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "ใช้คำแนะนำที่หนึ่ง"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "ใช้คำแนะนำที่สอง"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "ใช้คำแนะนำที่สาม"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "แนะนำคำแปล"
+
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "พิสูจน์อักษร"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "แปลรายการที่ยังไม่ได้แปล"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "หยุดแปล"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "ส่งต่อให้เอเจนต์…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "การตั้งค่าเครื่องมือการเขียน…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "คำแปล"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — แก้ไขแล้ว"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "ล้างเมนู"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "ไม่มีคำแปลเปิดอยู่"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "เปิดไฟล์ PO หรือเริ่มการแปลจากแม่แบบ"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{number} จาก {count}"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "ลำดับในไฟล์"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "ที่ยังไม่ได้แปลขึ้นก่อน"
+
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "ตามตัวอักษร"
+
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "จัดเรียง"
+
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "แปลแล้ว"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "ข้อความ"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "กำลังแปล {number} จาก {count}…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "แปลแล้ว {number} จาก {count}"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "ไม่ได้เลือกข้อความ"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "ไฟล์นี้เป็นแม่แบบ สร้างคำแปลจากแม่แบบเพื่อแปลข้อความ"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "สร้างคำแปลใหม่…"
+
+#: apps/translations/src/draw.rs
+msgid "Original"
+msgstr "ต้นฉบับ"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "พหูพจน์"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "ต้นฉบับก่อนหน้า"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "บริบท: {context}"
+
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "อีก {count} รายการ"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "แทรกในคำแปล"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "คำแปลสำหรับ {numbers}"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "คำแปล"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "อภิธานศัพท์ใช้ “{translation}” สำหรับ “{term}”"
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "กำลังแปล…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "คำแนะนำ"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "ไฟล์นี้"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "แสดงคำแปลไม่ได้"
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "ยังไม่ได้แปล"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "ความคิดเห็นของผู้แปล"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "ความคิดเห็นสำหรับผู้แปลคนอื่น"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "คำแปลใหม่"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "ภาษาและรูปพหูพจน์"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "รูปพหูพจน์ที่ตัวเลขแต่ละตัวใช้ ตามรูปแบบการเขียนของ Gettext"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "รูปพหูพจน์"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "แม่แบบ"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "บันทึกไฟล์ไม่ได้"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "คุณต้องการบันทึกการเปลี่ยนแปลงใน “{name}” หรือไม่"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "การเปลี่ยนแปลงจะหายไปหากคุณไม่บันทึก"
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก และโปรแกรมอื่นก็เปลี่ยนแปลงไฟล์นี้ด้วย"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}” มีการเปลี่ยนแปลง"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "ละทิ้งการเปลี่ยนแปลงของฉัน"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "เก็บการเปลี่ยนแปลงของฉัน"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "ย้อนกลับ “{name}” เป็นเวอร์ชันที่บันทึกไว้หรือไม่"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "การเปลี่ยนแปลงทั้งหมดหลังจากนั้นจะหายไป"
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "ย้อนกลับ"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "เครื่องมือการเขียนใช้งานไม่ได้"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "ตรวจสอบการตั้งค่าเครื่องมือการเขียน"
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "เปิดการตั้งค่า"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "เปิดคำแปล"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "เลือกแม่แบบ"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "บันทึกคำแปล"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "เลือกโฟลเดอร์ของโปรแกรม"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "เลือกอภิธานศัพท์"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "อภิธานศัพท์"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "อ่านอภิธานศัพท์ไม่ได้"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "อภิธานศัพท์คือไฟล์ TOML ที่มีรายการคำศัพท์"
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "ไม่พบข้อความ"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "ต้องเป็นโฟลเดอร์ของโปรแกรม Rust ที่มีข้อความใน tr!"
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "อ่านโฟลเดอร์ไม่ได้"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "ข้อความใหม่ {count} รายการ"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "ข้อความคล้ายกันที่ต้องตรวจสอบ {count} รายการ"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "เอาข้อความออก {count} รายการ"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "คำแปลเป็นปัจจุบันแล้ว"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "อัปเดตคำแปลแล้ว"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "ยังไม่ได้แปล {count} ข้อความ"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "เลือกภาษา"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "รูปพหูพจน์ไม่ถูกต้อง"
+
+#: apps/translations/src/settings.rs
+msgid "Translator"
+msgstr "เครื่องมือแปลภาษา"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "ระบบจะบันทึกชื่อและอีเมลของคุณในไฟล์ที่มีช่องสำหรับผู้แปลคนล่าสุด"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "แนะนำจากไฟล์อื่น"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "ค้นหาข้อความที่คล้ายกันในไฟล์ภาษาเดียวกันที่อยู่ใกล้กับไฟล์ที่เปิดอยู่"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "กำลังแปล “{name}”"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "แปลไม่ได้ {count} ข้อความ"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "คำตอบไม่ได้คงส่วนที่โปรแกรมใส่ลงในข้อความไว้"
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "แปลข้อความไม่ได้"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "แปลไฟล์ {path} เป็น{language}"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "มี {count} ข้อความในไฟล์ที่ยังไม่เสร็จ ได้แก่ ข้อความที่ไม่มีคำแปลและข้อความที่ทำเครื่องหมายเป็น fuzzy"
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "คงอาร์กิวเมนต์ในวงเล็บปีกกาและข้อความอื่นทั้งหมดไว้ตามเดิม"
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "ใช้คำศัพท์และสำนวนของอภิธานศัพท์ {path}"
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "ตรวจสอบผลลัพธ์ด้วยคำสั่งนี้: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "ทำเครื่องหมายข้อความที่คุณไม่แน่ใจเป็น fuzzy"
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "เปิดแอปเอเจนต์ไม่ได้"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "ตรวจสอบว่าติดตั้งแอปเอเจนต์ไว้แล้ว"
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "จำนวนรูปพหูพจน์คือ {found} แต่ควรเป็น {expected}"
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "วงเล็บปีกกาไม่ตรงกัน"
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} ไม่มีอยู่ในต้นฉบับ"
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "ไม่มี {name}"
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "มีช่องว่างเกินที่ต้นหรือท้ายข้อความ"
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "ต้นฉบับมีช่องว่างที่ต้นหรือท้ายข้อความ"
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "“…” ที่ท้ายข้อความไม่ตรงกับต้นฉบับ"
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "ใช้ “…” แทนจุดสามจุด"
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "ต้นฉบับไม่ได้ลงท้ายด้วยมหัพภาค"
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "จำนวนบรรทัดไม่ตรงกับต้นฉบับ"
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "มีอักขระที่มองไม่เห็น"

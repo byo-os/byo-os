@@ -1,0 +1,195 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "อัปเดตแอปไม่ได้"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "ลบข้อมูลของแอปไม่ได้: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "เปิดรายการนี้ในแอปไม่ได้"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "มีข้อความมากเกินไป"
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "เปิดในเบราว์เซอร์"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "เอาแอปออก…"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "โหลดหน้าใหม่"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "แสดงปุ่มนำทาง"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "ซ่อนแถบชื่อ"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "เปิดเว็บไซต์อื่นที่นี่"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "กลับและไปข้างหน้า"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "ค้นหาในหน้า"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "ไม่พบ"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} จาก {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} ไม่ได้เป็นส่วนหนึ่งของ {name} จึงเปิดในเบราว์เซอร์แทน"
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} ไปต่อที่ {site} ซึ่งอาจเป็นการลงชื่อเข้า"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "เปิดที่นี่"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} จะได้รับสำเนาของสิ่งที่คุณเปิดด้วยแอปนี้"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "ไม่ต้องถามอีก"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "เปลี่ยนชื่อ “{name}” เป็น “{new}” หรือไม่"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "เปลี่ยนไอคอนของ “{name}” หรือไม่"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} ต้องการเปลี่ยนชื่อและไอคอนของแอปนี้"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} ต้องการเปลี่ยนชื่อของแอปนี้"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} มีไอคอนใหม่สำหรับแอปนี้"
+
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "เปลี่ยน"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "ไม่เปลี่ยน"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "เว็บไซต์จะไม่ได้รับผลกระทบ และคุณติดตั้งแอปอีกครั้งจากเบราว์เซอร์ได้ ข้อมูลของแอปรวมถึงสถานะการลงชื่อเข้าของคุณ เป็นต้น"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "เอา “{name}” ออกหรือไม่"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "ลบข้อมูลของแอปด้วย"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "การเชื่อมต่อกับเว็บไซต์ไม่ได้เข้ารหัส"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "ติดต่อเว็บไซต์ไม่ได้"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "เว็บไซต์ใช้เวลาตอบสนองนานเกินไป"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "เว็บไซต์ไม่ได้ส่งข้อมูลที่ขอ"
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "เว็บไซต์ส่งคำตอบที่ไม่ถูกต้อง"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "ติดตั้งเป็นแอปได้เฉพาะเว็บไซต์เท่านั้น"
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "ติดตั้งเป็นแอปได้เฉพาะเว็บไซต์ที่เข้ารหัส (https) เท่านั้น"
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "เปิด “{file}” ใน “{app}” หรือไม่"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "เปิด {count} รายการใน “{app}” หรือไม่"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "เปิด “{file}” ไม่ได้"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "เปิด {count} รายการไม่ได้"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "คุณเปิดพร้อมกันได้สูงสุด {count} ไฟล์"
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "อ่าน “{name}” ไม่ได้: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "เว็บแอปเปิดพร้อมกันได้สูงสุด {most} MB"
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "จาก {site}"

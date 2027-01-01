@@ -1,0 +1,993 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Open schijfkopie…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Nieuwe schijfkopie van selectie…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Schijf"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Koppel aan"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Ontgrendel…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Verwijder"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Eerste hulp"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Partitioneer"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Wis…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Zet terug vanaf schijfkopie…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Schijfhulpprogramma"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Ontgrendel"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Koppel los"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Wis"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Zet terug"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Deze schijf begint defect te raken. Kopieer je bestanden naar een andere schijf en vervang deze schijf daarna."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "De schijven konden niet worden gelezen"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Geen schijven"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "op {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "In gebruik door het systeem. Kan niet worden gewist."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "In gebruik door {by, select, swap {het systeem als swapruimte} pool {een ZFS-pool} group {een volumegroep} raid {een RAID} btrfs {een Btrfs-bestandssysteem op meerdere schijven} other {een ander apparaat}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Versleuteld"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, versleuteld"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Er is geen ruimte voor partities op deze schijf."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Deze schijf is leeg of heeft een onbekende structuur. Wis de schijf om die te gebruiken."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Vrije ruimte"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Gebruikt"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Beschikbaar"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Solid-state drive"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Harde schijf"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "Geverifieerd"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Raakt defect"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Capaciteit"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Partitietabel"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Partities"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Verbinding"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART-status"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Serienummer"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Niet aangekoppeld"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Koppelpunt"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "Bestandssysteem"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Schijf"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Selecteer een partitie of vrije ruimte om die te wijzigen."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Er wordt niets gewijzigd totdat je ‘Pas toe’ kiest."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Geplande wijzigingen"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Maak laatste wijziging ongedaan"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Voeg partitie toe…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Wijzig grootte…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Wis schijf"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Wis volume"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Voeg partitie toe"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Wis ‘{name}’"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "Maximaal {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Ontgrendel ‘{name}’"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Voer het wachtwoord van dit volume in."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Wijzig naam van ‘{name}’"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Voer een grootte in van {least} tot {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Wijzig grootte van ‘{name}’"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Wijzig grootte"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "De schijf is losgekoppeld of in de tussentijd gewijzigd. Er is niets gewijzigd. Controleer de schijf en probeer het opnieuw."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Je computer is vanaf deze schijf opgestart."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Het systeem heeft dit volume nodig."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Deze schijf is alleen-lezen."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Selecteer eerst een volume."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Dit wordt niet ondersteund voor dit volume."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Deze schijf kan niet veilig worden verwijderd."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Deze schijf heeft geen partitietabel. Wis de schijf om er een aan te maken."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Ontgrendel dit volume eerst."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Dit volume heeft geen bestandssysteem dat kan worden aangekoppeld."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Dit volume is al aangekoppeld."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Dit volume is niet aangekoppeld."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Dit volume is niet vergrendeld."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Selecteer eerst een schijf of partitie."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "De schijfkopie kan niet op ‘{disk}’ zelf staan. Kies een bestand op een andere schijf."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "‘{name}’ bestaat niet meer."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "Je hebt geen toestemming om ‘{name}’ te openen."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "‘{name}’ kon niet worden gelezen: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "‘{name}’ is geen bestand."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "‘{name}’ is leeg."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "‘{name}’ is gecomprimeerd. Pak het eerst uit en zet de schijfkopie daarna terug."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "‘{name}’ is een virtuele schijf van {program}. Alleen onbewerkte schijfkopieën kunnen worden teruggezet, zoals .iso- en .img-bestanden."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "‘{name}’ is een schijfkopie van Apple. Alleen onbewerkte schijfkopieën kunnen worden teruggezet, zoals .iso- en .img-bestanden."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Het lezen is beëindigd na {done} van {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Het lezen is mislukt na {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Er is niet genoeg vrije ruimte voor de schijfkopie."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Het schrijven is mislukt: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI-systeempartitie"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS-opstartpartitie"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Gereserveerde partitie van Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Windows-herstelpartitie"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Bootloaderpartitie"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Swap"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD-kaart"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Schijfkopie"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Versleuteld volume"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM-volume"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID-volume"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Slechte sectoren"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Temperatuur"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} uur"
+msgstr[1] "{count} uur"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Bedrijfstijd"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "De schijfservice is niet actief."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Het wachtwoord is niet ingevoerd."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Je hebt geen toestemming om dit te doen."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "De schijf is in gebruik. Stop apps die er bestanden op hebben geopend en probeer het opnieuw."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "De schijf is al aangekoppeld."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "De schijf is niet aangekoppeld."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "De schijf reageert niet."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "De schijfservice heeft de schijf niet geopend: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "De schijf is losgekoppeld."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Mogelijk is het wachtwoord onjuist."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Deze schijf heeft geen partitietabel."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Het bestandssysteem bevat fouten die niet konden worden hersteld. Er is geen grootte gewijzigd."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Het bestand kon niet worden gelezen: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS-container"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot-systeemcontainer"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Herstelcontainer"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Opstartpartitie"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Partitietabel"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "‘{name}’ kon niet worden gestart: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "‘{name}’ is onverwacht gestopt."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Het antwoord van ‘{name}’ kon niet worden gelezen."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "‘authopen’ heeft geen uitvoer."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "‘authopen’ heeft geen invoer."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Deze schijfkopie bevat niets wat kan worden geopend."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS heeft niet alles naar de schijf geschreven."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Annuleren…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Pas eerst de geplande wijzigingen toe of annuleer ze."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "De geplande wijzigingen zijn vervallen omdat de schijf is gewijzigd."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "Eerste hulp heeft fouten op ‘{name}’ gevonden."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "De schijfkopie kon niet worden geopend. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Wacht tot de huidige bewerking op deze schijf klaar is."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "‘{name}’ openen"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "De programma’s om bestandssystemen aan te maken zijn niet geïnstalleerd."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Voer een grootte in, zoals 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Dit is geen grootte."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Deze grootte is niet mogelijk."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Schijfkopieën"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Open schijfkopie"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Zet terug vanaf schijfkopie"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Maak schijfkopie"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Nieuwe schijfkopie…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID-partitietabel"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Namen op {format} mogen maximaal {count} teken hebben."
+msgstr[1] "Namen op {format} mogen maximaal {count} tekens hebben."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Namen op {format} mogen geen ‘{character}’ bevatten."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Namen mogen niet met ‘-’ of ‘%’ beginnen."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "‘{name}’ is in gebruik door {by, select, swap {het systeem als swapruimte} pool {een ZFS-pool} group {een volumegroep} raid {een RAID} btrfs {een Btrfs-bestandssysteem op meerdere schijven} other {een ander apparaat}}."
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Intern"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "Extern"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Schijfkopieën"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Virtueel"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Deze partitie bestaat niet meer."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Verwijder deze nieuwe partitie en voeg er een met een andere grootte toe."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Alleen van partities met een bestandssysteem kan de grootte worden gewijzigd."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "De grootte van {format}-partities wijzigen wordt op deze computer niet ondersteund."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Koppel dit volume eerst aan om te bepalen hoe klein het kan zijn."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Er is geen vrije ruimte om de grootte van deze partitie te wijzigen."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Alleen partities kunnen worden verwijderd."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "De grootte moet tussen {least} en {most} liggen."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Een schijf met een Master Boot Record kan maximaal 4 partities hebben."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Er is niet genoeg vrije ruimte voor deze partitie."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Deze schijf heeft een uitgebreide partitie. Dat wordt nog niet ondersteund."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "Voor {format} is een GUID-partitietabel nodig."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "Voor {format} is minstens {size} nodig."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} kan maximaal {size} groot zijn."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "Het systeem heeft ‘{name}’ nodig."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "serienummer {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "versleuteld"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} gebruikt"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "en nog {count} volume"
+msgstr[1] "en nog {count} volumes"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Op {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Aangekoppelde volumes worden eerst losgekoppeld."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Alles erop wordt verwijderd."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Dit wordt verwijderd, met alle bestanden erop:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "‘{title}’ wissen?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Alles op ‘{title}’ vervangen door ‘{image}’?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Alle bestanden op verwijderde partities gaan verloren."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Maak eerst een reservekopie van je bestanden. Koppel de schijf niet los en zet de computer niet uit totdat dit klaar is."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Wijzigingen op ‘{title}’ toepassen?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "Eerste hulp controleert het bestandssysteem op fouten. Het volume is mogelijk niet beschikbaar totdat dit klaar is."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "Eerste hulp controleert het bestandssysteem op fouten."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Eerste hulp uitvoeren op ‘{title}’?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Voer uit"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "Eerste hulp heeft fouten in het bestandssysteem gevonden. Bij het repareren kunnen beschadigde bestanden worden verwijderd. Als je bestanden op dit volume nodig hebt, kopieer die dan eerst naar een andere schijf."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "‘{title}’ repareren?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Repareer"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Verwijder ‘{name}’ ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Voeg een partitie toe ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Voeg ‘{name}’ toe ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Wijzig grootte van ‘{name}’ van {old} in {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "‘{name}’ verwijderen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Een partitie toevoegen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "‘{name}’ toevoegen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Grootte van ‘{name}’ wijzigen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "‘{title}’ aankoppelen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "‘{title}’ loskoppelen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "‘{title}’ ontgrendelen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "‘{title}’ veilig verwijderen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "‘{title}’ controleren"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "‘{title}’ repareren"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Naam van ‘{title}’ wijzigen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "‘{title}’ wissen"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "‘{title}’ partitioneren"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Schijfkopie van ‘{title}’ maken"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "‘{title}’ terugzetten"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Het terugzetten van ‘{title}’ is geannuleerd. De schijf moet worden gewist voordat die kan worden gebruikt."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "‘{title}’ is gerepareerd."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "‘{title}’ lijkt in orde te zijn."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "‘{title}’ kon niet worden gerepareerd. Kopieer je bestanden naar een andere schijf en wis het volume daarna."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "De schijfkopie van ‘{title}’ is gemaakt."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "‘{title}’ is teruggezet."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "‘{title}’ kon niet worden aangekoppeld."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "‘{title}’ kon niet worden losgekoppeld."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "‘{title}’ kon niet worden ontgrendeld."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "‘{title}’ kon niet veilig worden verwijderd."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "‘{title}’ kon niet worden gecontroleerd."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "‘{title}’ kon niet worden gerepareerd."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "De naam van ‘{title}’ kon niet worden gewijzigd."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "‘{title}’ kon niet worden gewist."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "‘{title}’ kon niet worden gepartitioneerd."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "De schijfkopie van ‘{title}’ kon niet worden gemaakt."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "‘{title}’ kon niet worden teruggezet."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "De service die schijven beheert, is niet geïnstalleerd."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "‘{name}’ loskoppelen"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "‘{name}’ is nog in gebruik. Stop apps die het gebruiken en probeer het opnieuw."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Het bestandssysteem controleren"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Het bestandssysteem repareren"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Wissen"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "Lezen"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "De schijfkopie is {size}. Dat is groter dan ‘{name}’ ({space})."
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "Schrijven"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Afronden"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Slechts {done} van {count} wijziging is aangebracht."
+msgstr[1] "Slechts {done} van {count} wijzigingen zijn aangebracht."
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Openen"

@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Невідомий автор"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Зображення дня"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Краєвиди"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Вода"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Небо та космос"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Ссавці"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Птахи"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Міста"
+
+#: services/wallpapers/src/commons.rs
+msgid "Architecture"
+msgstr "Архітектура"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Ніч"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who}: сервер недосяжний"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who}: сервер зайнятий. Спробуйте ще раз пізніше."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} відхиляє запит. Спробуйте ще раз завтра."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who}: неприпустима відповідь"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} не має інших зображень, які підходять для цього екрана"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Онлайн-джерело не вибрано"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "Це зображення більше не є шпалерами"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Не вдалося зберегти зображення: {error}"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Зображення"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title}, автор: {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Суспільне надбання"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Невідомий художник"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Квіти"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Тварини"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Імпресіонізм"

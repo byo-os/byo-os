@@ -1,0 +1,413 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Браузер"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "Для {site} немає збережених паролів"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Спершу виберіть поле імені користувача або пароля"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Відкрити вебсайт"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "Шукати в {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Рушій браузера кілька разів аварійно завершив роботу."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Вебсторінки та зображення"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "«{name}» тепер установлено як програму"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Щоб прибрати її, відкрийте її та виберіть Файл > Прибрати програму…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Не вдалося встановити програму: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Служба паролів недоступна"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Нове приватне вікно"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Відкрити адресу…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Відкрити файл…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Знову відкрити закриту вкладку"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Установити як програму…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Вставити й узгодити стиль"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Заповнити пароль…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Перезавантажити сторінку"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Перезавантажити без кешу"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Зупинити завантаження"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Показувати вкладки на бічній панелі"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Вимкнути звук вкладки"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Показати код сторінки"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Історія"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Показати всю історію"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Знову відкрити вкладки з минулого разу"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Очистити історію"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Додати сторінку в закладки"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Показати попередню вкладку"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Показати наступну вкладку"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Показати всі вкладки"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Пришпилити вкладку"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Назад і вперед"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Прибрати закладку"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Закладка"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Приватне: введіть запит або адресу"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Введіть запит або адресу"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Знайти на сторінці"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Не знайдено"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} із {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Сторінки не можна показати"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Приватне"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "Історія та файли cookie не зберігаються. Вебсайти, роботодавець та інтернет-постачальник усе одно можуть бачити, що ви відвідуєте."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Тут з’являтимуться ваші закладки та вебсайти, які ви часто відвідуєте"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Часто відвідувані"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Знову відкрити {count} вкладку з минулого разу"
+msgstr[1] "Знову відкрити {count} вкладки з минулого разу"
+msgstr[2] "Знову відкрити {count} вкладок із минулого разу"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Історія"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "В історії нічого не знайдено"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Установити як програму"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "Перевірка {site}…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Цю програму вже встановлено. Її назву, іконку та інші дані буде оновлено."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "Програма отримає власне вікно та іконку."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Цей вебсайт не створено як програму, але він усе одно може отримати власне вікно та іконку."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Можливо, доведеться увійти знову, бо програми не мають спільних даних із браузером."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Відкрити посилання в новій вкладці"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Відкрити посилання в новому вікні"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Відкрити посилання в приватному вікні"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Копіювати посилання"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Зберегти посилання як…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Відкрити зображення в новій вкладці"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Зберегти зображення як…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Копіювати зображення"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Увімкнути звук"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Не повторювати"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Повторення"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Сховати елементи керування"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Показати елементи керування"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Відкрити в новій вкладці"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "Шукати в інтернеті «{words}»"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Шукати значення вибраного"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Почати читання вголос"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Зупинити читання вголос"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Почати диктування"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Нова вкладка"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Вкладки з минулого разу"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Домашня сторінка"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Як на робочому столі"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "Стандартно"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Зсувати сторінку"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Показувати стрілку"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Під час запуску відкривати"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Показувати вкладки на бічній панелі"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Проведення, щоб перейти назад або вперед"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Зберігати завантаження в"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Папка завантажень"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Пошукова система"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Показувати пошукові підказки"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Надсилає пошуковій системі те, що ви вводите"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Вебсайти"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Блокувати спливні вікна"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "Увімкнути JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Без цього багато вебсайтів не працює"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Кнопки й текстові поля"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Дозволяє вебсайтам визначати вашу тему, крім приватних вікон"

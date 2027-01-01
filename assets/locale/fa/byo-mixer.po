@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "پایش صدا"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "صدا"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "افزایش بلندی صدا"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "کاهش بلندی صدا"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "میزان‌کننده"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "تابلوی اتصال"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "نمایش کانال‌ها"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "میزان‌کنندهٔ صدا"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "حالت"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "خدمت صدا پاسخ نمی‌دهد."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "میزان‌کنندهٔ صدا به PipeWire نیاز دارد."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "صدا در دسترس نیست"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "برنامه‌ها"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "برنامه‌هایی که از میکروفون استفاده می‌کنند"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "باصدا"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "بلندی صدا"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "خروجی"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "ورودی"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "دستگاه خروجی‌ای نیست"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "دستگاه ورودی‌ای نیست"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "این دستگاه کنترل بلندی صدا ندارد"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "پیش‌فرض ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "چند دستگاه"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "تغییر بلندی صدا و دستگاه هر برنامه هنوز در macOS پشتیبانی نمی‌شود."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "برنامه‌ای صدا پخش نمی‌کند"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} جریان"
+msgstr[1] "{count} جریان"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "منبع‌ها"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "مقصدها"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "تک‌رنگ"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "ساب‌ووفر"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "عقب چپ"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "عقب راست"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "پهلوی چپ"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "پهلوی راست"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "کانال {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "نمایش سطح صدا"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "نمایش سطح ورودی"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "تا وقتی میزان‌کنندهٔ صدا باز است میکروفون را روشن می‌کند"

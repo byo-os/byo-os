@@ -1,0 +1,340 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Symbolen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Pictogramthema"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Bestandstypen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Pijlen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "Communicatie"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Wijzigen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Bestanden en mappen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "Gezondheid"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "Wonen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Media"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Geld en winkelen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Natuur"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "Mensen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Vervoer"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Weer"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Letters en cijfers"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Vormen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Eén kleur"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Interface-elementen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Gezichten"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Afbeeldingen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Lettertypen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D-modellen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Appdocumenten"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Mappen en apparaten"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Speciale mappen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Schijven en kaarten"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Alle pictogrammen"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "Niet in {theme}"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Open map…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Open afbeelding…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Bewaar afbeelding…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Kopieer naam"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Kopieer als commando"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Kopieer afbeelding"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Grotere pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Kleinere pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} pictogram"
+msgstr[1] "{count} pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Open map"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "Toon {count} pictogram"
+msgstr[1] "Toon {count} pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "De pictogramservice (byo-icons) is niet beschikbaar."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Geen pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Geen pictogram geselecteerd"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Gangbare grootten"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "Gebruik"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Bron"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Gelijkwaardige pictogrammen"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "Exporteer"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Afbeeldingsbestand"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "Niet in ‘{theme}’, getoond uit ‘{other}’"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "Niet in ‘{theme}’, getoond uit een ander thema"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Accentkleur op accentachtergrond"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Accentkleur"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Pad"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Commando"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "elke"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Afkomstig van de app"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Niet in een thema, getekend door het systeem"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Pictogram"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Grootten in pixels"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "Aanwezig in"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "Ontbreekt in"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Heet ook"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Niet beschikbaar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Pictogrammenbrowser"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Bewaar afbeelding"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Open afbeelding"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Kan de map niet openen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Geen afbeeldingen gevonden"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Deze map is heel groot"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Er wordt maar {count} afbeelding getoond."
+msgstr[1] "Er worden maar {count} afbeeldingen getoond."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Kan het bestand niet tonen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Geen enkele app kan mappen openen."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Kan de afbeelding niet bewaren"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Kan de afbeelding niet delen"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Kan de afbeelding niet maken"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "De pictogramservice heeft geen afbeelding geleverd."

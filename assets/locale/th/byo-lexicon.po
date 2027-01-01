@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Available"
+msgstr "พร้อมใช้งาน"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "แสดงน้อยลง"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "แสดงทั้งหมด"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "รายการดาวน์โหลดอื่น"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "จัดการส่วนประกอบ…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "ภาษาเพิ่มเติม"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "พจนานุกรม"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "พจนานุกรม"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "กลับและไปข้างหน้า"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "บริการพจนานุกรมไม่ได้ทำงานอยู่"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "พิมพ์คำเพื่อค้นหาความหมาย"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/lexicon/src/draw.rs
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "เอา “{name}” ออกหรือไม่"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "ไฟล์ของพจนานุกรมจะถูกลบ"
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "เอา “{name}” ออกไม่ได้: {error}"

@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "شکلک‌ها و احساسات"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "افراد و بدن"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "حیوانات و طبیعت"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "خوراکی و نوشیدنی"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "سفر و مکان‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "فعالیت‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "اشیا"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "نمادها و نشانه‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "پرچم‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "پیکان‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "ریاضی"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "واحد پول"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "نشانه‌گذاری"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "عددها"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "نمادهای شبه‌حرف"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "شکل‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "ستاره‌ها و تزئینات"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "فنی"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "خط‌ها و بلوک‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "بازی‌ها"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "بریل"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "آوانگاری"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "علامت‌های ترکیبی"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "فاصله‌ها و نویسه‌های نامرئی"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "اخیراً استفاده‌شده"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "نمادهای رایج"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "نویسهٔ کنترلی"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "استفادهٔ خصوصی"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "جانشین (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "غیرنویسه"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "تخصیص‌نیافته"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "حرف بزرگ"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "حرف کوچک"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "حرف عنوانی"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "حرف تغییردهنده"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "حرف"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "علامت بدون فاصله"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "علامت فاصله‌دار"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "علامت دربرگیرنده"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "رقم"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "عدد حرفی"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "عدد دیگر"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "نشانهٔ پیونددهنده"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "خط تیره"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "کروشهٔ باز"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "کروشهٔ بسته"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "گیومهٔ باز"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "گیومهٔ بسته"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "نماد ریاضی"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "نماد تغییردهنده"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "نماد"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "فاصله"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "جداکنندهٔ خط"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "جداکنندهٔ پاراگراف"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "نویسهٔ قالب‌بندی"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "اموجی: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "نویسه‌ها"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "باز کردن در جدول نویسه‌ها"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "زرد"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "روشن متوسط"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "تیرهٔ متوسط"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "برگزیده‌های شما در اینجا ظاهر می‌شوند"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "نویسه‌هایی که استفاده می‌کنید در اینجا ظاهر می‌شوند"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "برداشتن از برگزیده‌ها"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "افزودن به برگزیده‌ها"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "رنگ پوست"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "نمایش در بلوک"

@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "کمینه کردن"
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "بیشینه‌شده"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "نیمهٔ چپ"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "نیمهٔ راست"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "نیمهٔ بالا"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "نیمهٔ پایین"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "انتقال به فضای کاری قبلی"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "انتقال به فضای کاری بعدی"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "انتقال به فضای کاری جدید"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "نمایش همهٔ پنجره‌ها"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "نوار منو"
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr "ویرایش‌شده"
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr "راه دور"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "در حال اتصال دوباره…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "برنامه همچنان روی آن رایانه در حال اجراست."
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "اتصال دوباره"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "اتصال به «{name}» قطع شد"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "باز کردن دوباره"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "برنامه دیگر روی «{name}» در حال اجرا نیست"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "انتقال به {screen}"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "میزکار {number}"

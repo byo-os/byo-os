@@ -1,0 +1,271 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "Tambah Komputer…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "Jalankan Perintah…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "Hapus Komputer…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Komputer"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "Segarkan Aplikasi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "Instal Pembantu…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "Gunakan Perangkat Tertaut di Terminal"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "Aplikasi Jarak Jauh"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "Tambah Komputer"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "Jalankan Perintah"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "Tidak merespons"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Menyambungkan lagi…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "Sambungan terputus"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "Tidak dapat menyambung"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "Layanan aplikasi jarak jauh tidak berjalan"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "Tidak Ada Komputer"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "Tambahkan komputer untuk menggunakan aplikasi dan filenya melalui SSH."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "Tidak Ada Aplikasi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "Hanya aplikasi yang berfungsi dengan BYO/OS yang ditampilkan."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "Perangkat tertaut"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} md"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "Sambungkan Lagi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "Menginstal pembantu…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "Pembantu belum diinstal di komputer ini"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "Versi pembantu di komputer ini berbeda"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "Perbarui…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "Pembantu menampilkan daftar aplikasi di sana, dan menjaganya tetap berjalan saat sambungan terputus."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "Pembantu"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "Aplikasi yang terbuka"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "Membuka…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "Sambungan terputus. Aplikasi masih berjalan di komputer lain."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "Tidak berjalan lagi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "Buka Lagi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "{count} aplikasi lain tidak berfungsi dengan BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "Hapus dari Peluncur"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "Tambah ke Peluncur"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "Opsional"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "Port"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "Perangkat orang lain"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "Menginstal Pembantu"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "Tidak ada sambungan ke komputer ini."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "Komputer itu tidak ada lagi."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "Tidak ada aplikasi yang dapat membuka item ini."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "Layanan aplikasi jarak jauh tidak merespons."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "Tidak dapat mengubah peluncur"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Tidak dapat menginstal pembantu di “{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "Tidak dapat menghapus komputer ini"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "Tidak dapat menjalankan perintah"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "Tidak dapat mengubah konfigurasi SSH Anda"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "Tidak dapat memutuskan sambungan"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "Tidak dapat menyegarkan daftar"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "Tidak dapat menampilkan file"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "Jalankan perintah di “{name}”"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "Perintah harus berupa aplikasi yang berfungsi dengan BYO/OS. Aplikasi ditutup saat sambungan terputus."
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "Jalankan"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "Aplikasinya juga dihapus dari peluncur dan dock komputer ini. Tidak ada yang berubah di komputer lain."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "Instal pembantu di “{name}”?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper disalin ke ~/.local/bin di komputer itu. Pembantu menampilkan daftar aplikasi di sana, dan menjaganya tetap berjalan saat sambungan terputus. Jika belum ada untuk sistemnya, pembantu dibuat terlebih dahulu."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "Satu baris ditambahkan ke ~/.ssh/config, agar perintah seperti “ssh laptop” berfungsi di terminal mana pun. Perangkat disertakan setelah Anda menyambung ke perangkat itu di sini."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "Gunakan perangkat tertaut di terminal?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "Tidak dapat menghentikannya"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "Tidak dapat membuka aplikasi"

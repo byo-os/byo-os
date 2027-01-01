@@ -1,0 +1,412 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Webbläsare"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "Inga lösenord har sparats för {site}"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Markera fältet för användarnamn eller lösenord först"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Öppna webbplats"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "Sök med {engine}"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Webbläsarmotorn kraschade flera gånger."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Webbsidor och bilder"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "”{name}” är nu installerad som en app"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Om du vill ta bort den öppnar du den och väljer Arkiv > Ta bort app …"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Det går inte att installera appen: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Lösenordstjänsten är inte tillgänglig"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Nytt privat fönster"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Öppna adress …"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Öppna fil …"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Öppna stängd flik igen"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Installera som app …"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Klistra in och matcha stil"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Fyll i lösenord …"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Ladda om sidan"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Tvinga omladdning"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Stoppa inläsningen"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Visa flikar i sidofältet"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Stäng av ljudet för fliken"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Visa sidans källkod"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Historik"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Visa hela historiken"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Öppna flikar från förra gången igen"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Rensa historiken"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Bokmärken"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Skapa bokmärke för sidan"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Visa föregående flik"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Visa nästa flik"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Visa alla flikar"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Fäst flik"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Bakåt och framåt"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Ta bort bokmärke"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Bokmärke"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Privat: sök eller ange adress"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Sök eller ange adress"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Sök på sidan"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Hittades inte"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} av {total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Sidor kan inte visas"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Privat"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "Historik och cookies sparas inte. Webbplatser, din arbetsgivare och din internetleverantör kan fortfarande se vad du besöker."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Bokmärken och webbplatser som du ofta besöker visas här"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Bokmärken"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Ofta besökta"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Öppna flik från förra gången igen"
+msgstr[1] "Öppna {count} flikar från förra gången igen"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Historik"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "Ingen historik hittades"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Installera som app"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "Kontrollerar {site} …"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Appen är redan installerad. Namn, symbol och andra uppgifter uppdateras."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "Appen får ett eget fönster och en egen symbol."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Webbplatsen är inte gjord som en app men kan ändå få ett eget fönster och en egen symbol."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Du kan behöva logga in igen eftersom appar inte delar data med webbläsaren."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Öppna länk i ny flik"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Öppna länk i nytt fönster"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Öppna länk i privat fönster"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Spara länk som …"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Öppna bild i ny flik"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Spara bild som …"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Kopiera bild"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Slå på ljudet"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Sluta upprepa"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Upprepa"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Göm reglage"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Visa reglage"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Öppna i ny flik"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "Sök efter ”{words}” på webben"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Slå upp markeringen"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Börja läsa upp"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Sluta läsa upp"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Starta diktering"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Ny flik"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Flikar från förra gången"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Startsida"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Samma som skrivbordet"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "Standard"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Flytta sidan"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Visa en pil"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Öppna vid start"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Visa flikar i sidofältet"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Svep för att gå bakåt eller framåt"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "Spara hämtade filer i"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "Mappen Hämtade filer"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Sökmotor"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Visa sökförslag"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Skickar det du skriver till sökmotorn"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Webbplatser"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Blockera popupfönster"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "Aktivera JavaScript"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Många webbplatser fungerar inte utan det"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Knappar och textfält"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Låter webbplatser känna av temat, utom i privata fönster"

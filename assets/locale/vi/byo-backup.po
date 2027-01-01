@@ -1,0 +1,252 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Đĩa"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic chưa được cài đặt."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Phiên bản restic đã cài đặt quá cũ. Cần phiên bản 0.17 trở lên."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "Không có bản sao lưu nào ở vị trí này."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Bản sao lưu đang được một chương trình khác sử dụng."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Mật khẩu không khớp với bản sao lưu này."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Không đủ dung lượng."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Việc sao lưu đã bị dừng."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Mục này không có trong bản sao lưu."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic gặp lỗi."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic gặp lỗi: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "không thể đọc mật khẩu"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Bản sao lưu"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Đang dừng…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "Đang chờ “{name}”…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Đang chuẩn bị…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Đang sao lưu (bước {number}/{total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Đang sao lưu…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Đang gỡ bỏ các bản sao lưu cũ…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Đang kiểm tra bản sao lưu…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "Đang chờ “{name}”"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” chưa được kết nối."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Đang chờ mạng"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Đang chờ mạng không tính phí theo dung lượng"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Đang chờ bộ đổi nguồn"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Tính năng sao lưu tự động đã tắt."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Việc sao lưu đã tạm dừng."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Các mục khác"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "Đang sao lưu vào “{name}”"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Thiết bị của tôi"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Không thể đọc mật khẩu của các bản sao lưu."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "Không có bản sao lưu nào vào “{name}” trong {count} ngày"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "Không thể sao lưu vào “{name}”"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "{count} bản sao lưu trước đây trên “{name}” đã biến mất"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Chúng đã bị xóa ở đó. Trong vòng 30 ngày, có thể khôi phục chúng trên thiết bị lưu trữ."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "Chúng không phải do Bản sao lưu xóa."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Thiết bị không còn tồn tại."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Chỉ có thể chọn mật khẩu trước khi thiết lập bản sao lưu đầu tiên."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Không thể lưu mật khẩu: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Thư mục không tồn tại."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "Đã sao lưu vào “{name}”."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Mục này không có trong bản sao lưu."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Đang khôi phục tệp"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Đang khôi phục các tệp của bạn"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "Đang khôi phục “{name}”"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Người này không kết nối với bạn."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "Đã có dung lượng lưu trữ cho “{name}”."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Dung lượng lưu trữ phải ít nhất là 1 GB."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Sao lưu"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Bộ nhớ đệm"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Tệp dựng và gói"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "Thành phần đã tải về"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Trò chơi từ Steam"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Container"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Máy ảo"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}” không cung cấp dung lượng lưu trữ cho thiết bị này."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}” chứa một bản sao lưu khác với dự kiến."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "Bản sao lưu trên “{name}” bị hỏng."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Mật khẩu phải có ít nhất {least} ký tự."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "kho lưu trữ đã trả lời {status}"

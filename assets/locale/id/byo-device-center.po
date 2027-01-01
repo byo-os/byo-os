@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Tambah Perangkat…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Tambah Orang…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Perangkat"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Buka File"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Buka Terminal"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Buka Aplikasi"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Tampilkan Layar"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Gunakan sebagai Trackpad dan Papan Ketik"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Bunyikan"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Perangkat Hilang…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Perangkat Ini"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Belum dikonfirmasi"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Hilang"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Perangkat Saya"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Dibagikan dengan Saya"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "Di Sekitar"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Akun…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Tambah Perangkat"

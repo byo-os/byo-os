@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/solitaire/src/backs.rs
+msgid "Yellow"
+msgstr "Vàng"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-light"
+msgstr "Sáng vừa"
+
+#: apps/solitaire/src/backs.rs
+msgid "Medium-dark"
+msgstr "Tối vừa"
+
+#: apps/solitaire/src/backs.rs
+msgid "Castle"
+msgstr "Lâu đài"
+
+#: apps/solitaire/src/backs.rs
+msgid "Diamonds"
+msgstr "Hình thoi"
+
+#: apps/solitaire/src/backs.rs
+msgid "Fish"
+msgstr "Cá"
+
+#: apps/solitaire/src/backs.rs
+msgid "Leaves"
+msgstr "Lá"
+
+#: apps/solitaire/src/backs.rs
+msgid "Night"
+msgstr "Đêm"
+
+#: apps/solitaire/src/backs.rs
+msgid "Robot"
+msgstr "Rô-bốt"
+
+#: apps/solitaire/src/backs.rs
+msgid "Waves"
+msgstr "Sóng"
+
+#: apps/solitaire/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Trò chơi"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal"
+msgstr "Chia bài"
+
+#: apps/solitaire/src/draw.rs
+msgid "Restart This Game"
+msgstr "Chơi lại ván này"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs…"
+msgstr "Mặt sau lá bài…"
+
+#: apps/solitaire/src/draw.rs
+msgid "Draw from Stock"
+msgstr "Rút từ chồng bài"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move All to Foundations"
+msgstr "Chuyển tất cả vào ô đích"
+
+#: apps/solitaire/src/draw.rs
+msgid "Hint"
+msgstr "Gợi ý"
+
+#: apps/solitaire/src/draw.rs
+msgid "Status Bar"
+msgstr "Thanh trạng thái"
+
+#: apps/solitaire/src/draw.rs
+msgid "Outline Dragging"
+msgstr "Kéo bằng đường viền"
+
+#: apps/solitaire/src/draw.rs
+msgid "How to Play"
+msgstr "Cách chơi"
+
+#: apps/solitaire/src/draw.rs
+#: apps/solitaire/src/lib.rs
+msgid "Solitaire"
+msgstr "Solitaire"
+
+#: apps/solitaire/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Hoàn tác và làm lại"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move to Foundations"
+msgstr "Chuyển vào ô đích"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card Backs"
+msgstr "Mặt sau lá bài"
+
+#: apps/solitaire/src/draw.rs
+msgid "Score: {score}"
+msgstr "Điểm: {score}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {seconds}"
+msgstr "Thời gian: {seconds}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Card backs"
+msgstr "Mặt sau lá bài"
+
+#: apps/solitaire/src/draw.rs
+msgid "Skin tone"
+msgstr "Màu da"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time bonus: {points}"
+msgstr "Điểm thưởng thời gian: {points}"
+
+#: apps/solitaire/src/draw.rs
+msgid "Time: {count} second"
+msgid_plural "Time: {count} seconds"
+msgstr[0] "Thời gian: {count} giây"
+
+#: apps/solitaire/src/draw.rs
+msgid "You Won"
+msgstr "Bạn đã thắng"
+
+#: apps/solitaire/src/draw.rs
+msgid "Deal Again"
+msgstr "Chia bài lại"
+
+#: apps/solitaire/src/draw.rs
+msgid "Move all cards to the four foundations at the upper right, each suit in order from ace to king."
+msgstr "Chuyển tất cả các lá bài vào bốn ô đích ở trên cùng bên phải, mỗi chất theo thứ tự từ át đến K."
+
+#: apps/solitaire/src/draw.rs
+msgid "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can move several cards together if they’re in order. Only a king can go to an empty column."
+msgstr "Trong bảy cột, đặt một lá bài lên lá cao hơn một bậc và khác màu. Bạn có thể di chuyển nhiều lá cùng lúc nếu chúng đúng thứ tự. Chỉ lá K mới có thể chuyển vào cột trống."
+
+#: apps/solitaire/src/draw.rs
+msgid "Press the stock to draw cards. Double-click a card to move it to its foundation, or right-click anywhere to move all cards that fit."
+msgstr "Nhấn vào chồng bài để rút bài. Bấm đúp vào một lá để chuyển lá đó vào ô đích hoặc bấm chuột phải vào bất kỳ đâu để chuyển tất cả các lá phù hợp."
+
+#: apps/solitaire/src/draw.rs
+msgid "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third if you draw three. You get a time bonus if you win."
+msgstr "Cách tính điểm tiêu chuẩn: 10 điểm khi chuyển một lá vào ô đích và 5 điểm khi chuyển một lá từ chồng bài vào cột hoặc lật một lá. Lấy một lá ra khỏi ô đích bị trừ 15 điểm và cứ 10 giây bị trừ 2 điểm. Nếu bạn rút một lá mỗi lần, mỗi lượt qua chồng bài sau lượt đầu tiên bị trừ 100 điểm; nếu rút ba lá, mỗi lượt sau lượt thứ ba bị trừ 20 điểm. Bạn được thưởng điểm thời gian nếu thắng."
+
+#: apps/solitaire/src/draw.rs
+msgid "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock only once, or three times if you draw three cards."
+msgstr "Cách tính điểm Vegas: mỗi ván tốn 52 $ và mỗi lá trên ô đích được 5 $. Bạn chỉ có thể đi qua chồng bài một lần, hoặc ba lần nếu rút ba lá."
+
+#: apps/solitaire/src/draw.rs
+msgid "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint."
+msgstr "Bàn phím: dùng các phím mũi tên để chọn lá bài và phím Lên để chọn thêm trong cột. Nhấn phím cách hoặc Enter để nhấc hoặc đặt bài, D để rút bài, F để chuyển một lá vào ô đích, A để chuyển tất cả và H để xem gợi ý."
+
+#: apps/solitaire/src/lib.rs
+msgid "No moves left. Deal again, or undo a move."
+msgstr "Không còn nước đi nào. Hãy chia bài lại hoặc hoàn tác một nước đi."
+
+#: apps/solitaire/src/lib.rs
+msgid "These cards can’t go there."
+msgstr "Không thể đặt các lá bài này ở đó."
+
+#: apps/solitaire/src/settings.rs
+msgid "Starting with the next game"
+msgstr "Bắt đầu từ ván tiếp theo"
+
+#: apps/solitaire/src/settings.rs
+msgid "Draw from stock"
+msgstr "Rút từ chồng bài"
+
+#: apps/solitaire/src/settings.rs
+msgid "One card"
+msgstr "Một lá"
+
+#: apps/solitaire/src/settings.rs
+msgid "Three cards"
+msgstr "Ba lá"
+
+#: apps/solitaire/src/settings.rs
+msgid "Scoring"
+msgstr "Tính điểm"
+
+#: apps/solitaire/src/settings.rs
+msgid "Standard"
+msgstr "Tiêu chuẩn"
+
+#: apps/solitaire/src/settings.rs
+msgid "Vegas"
+msgstr "Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Timed game"
+msgstr "Tính thời gian"
+
+#: apps/solitaire/src/settings.rs
+msgid "Cumulative Vegas score"
+msgstr "Cộng dồn điểm Vegas"
+
+#: apps/solitaire/src/settings.rs
+msgid "Carries over from game to game"
+msgstr "Điểm được chuyển từ ván này sang ván khác"
+
+#: apps/solitaire/src/settings.rs
+msgid "Turn over cards automatically"
+msgstr "Tự động lật bài"
+
+#: apps/solitaire/src/settings.rs
+msgid "When they’re uncovered"
+msgstr "Khi lá bài không còn bị che"
+
+#: apps/solitaire/src/settings.rs
+msgid "Show the status bar"
+msgstr "Hiển thị thanh trạng thái"
+
+#: apps/solitaire/src/settings.rs
+msgid "Outline dragging"
+msgstr "Kéo bằng đường viền"

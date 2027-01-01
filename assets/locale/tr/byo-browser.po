@@ -1,0 +1,412 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/browser/src/browser/engine.rs
+#: apps/browser/src/browser/filling.rs
+#: apps/browser/src/browser.rs
+#: apps/browser/src/draw.rs
+msgid "Browser"
+msgstr "Tarayıcı"
+
+#: apps/browser/src/browser/filling.rs
+msgid "No passwords saved for {site}"
+msgstr "{site} için kaydedilmiş parola yok"
+
+#: apps/browser/src/browser/filling.rs
+msgid "Select the user name or password field first"
+msgstr "Önce kullanıcı adı veya parola alanını seçin"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Open website"
+msgstr "Web sitesini aç"
+
+#: apps/browser/src/browser/suggest.rs
+msgid "Search with {engine}"
+msgstr "{engine} ile ara"
+
+#: apps/browser/src/browser.rs
+msgid "The browser engine crashed several times."
+msgstr "Tarayıcı motoru birkaç kez çöktü."
+
+#: apps/browser/src/browser.rs
+msgid "Web pages and images"
+msgstr "Web sayfaları ve görüntüler"
+
+#: apps/browser/src/browser.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/browser/src/browser.rs
+msgid "“{name}” is now installed as an app"
+msgstr "“{name}” artık uygulama olarak yüklü"
+
+#: apps/browser/src/browser.rs
+msgid "To remove it, open it and choose File > Remove App…"
+msgstr "Kaldırmak için uygulamayı açıp şu komutu seçin: Dosya > Uygulamayı Kaldır…"
+
+#: apps/browser/src/browser.rs
+msgid "The app can’t be installed: {error}"
+msgstr "Uygulama yüklenemiyor: {error}"
+
+#: apps/browser/src/browser.rs
+msgid "The password service isn’t available"
+msgstr "Parola servisi kullanılamıyor"
+
+#: apps/browser/src/draw.rs
+msgid "New Private Window"
+msgstr "Yeni Gizli Pencere"
+
+#: apps/browser/src/draw.rs
+msgid "Open Location…"
+msgstr "Konum Aç…"
+
+#: apps/browser/src/draw.rs
+msgid "Open File…"
+msgstr "Dosya Aç…"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Closed Tab"
+msgstr "Kapatılan Sekmeyi Yeniden Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App…"
+msgstr "Uygulama Olarak Yükle…"
+
+#: apps/browser/src/draw.rs
+msgid "Paste and Match Style"
+msgstr "Yapıştır ve Stili Eşleştir"
+
+#: apps/browser/src/draw.rs
+msgid "Fill Password…"
+msgstr "Parolayı Doldur…"
+
+#: apps/browser/src/draw.rs
+msgid "Reload Page"
+msgstr "Sayfayı Yeniden Yükle"
+
+#: apps/browser/src/draw.rs
+msgid "Force Reload"
+msgstr "Yeniden Yüklemeye Zorla"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Loading"
+msgstr "Yüklemeyi Durdur"
+
+#: apps/browser/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/browser/src/draw.rs
+msgid "Show Tabs in Sidebar"
+msgstr "Sekmeleri Kenar Çubuğunda Göster"
+
+#: apps/browser/src/draw.rs
+msgid "Mute Tab"
+msgstr "Sekmenin Sesini Kapat"
+
+#: apps/browser/src/draw.rs
+msgid "Show Page Source"
+msgstr "Sayfa Kaynağını Göster"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Geçmiş"
+
+#: apps/browser/src/draw.rs
+msgid "Show All History"
+msgstr "Tüm Geçmişi Göster"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tabs from Last Time"
+msgstr "Son Seferki Sekmeleri Yeniden Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Clear History"
+msgstr "Geçmişi Temizle"
+
+#: apps/browser/src/draw.rs
+msgctxt "menu"
+msgid "Bookmarks"
+msgstr "Yer İmleri"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark This Page"
+msgstr "Bu Sayfaya Yer İmi Ekle"
+
+#: apps/browser/src/draw.rs
+msgid "Show Previous Tab"
+msgstr "Önceki Sekmeyi Göster"
+
+#: apps/browser/src/draw.rs
+msgid "Show Next Tab"
+msgstr "Sonraki Sekmeyi Göster"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/phone.rs
+msgid "Show All Tabs"
+msgstr "Tüm Sekmeleri Göster"
+
+#: apps/browser/src/draw.rs
+msgid "Pin Tab"
+msgstr "Sekmeyi Sabitle"
+
+#: apps/browser/src/draw.rs
+msgid "Back and Forward"
+msgstr "Geri ve İleri"
+
+#: apps/browser/src/draw.rs
+msgid "Remove Bookmark"
+msgstr "Yer İmini Çıkar"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmark"
+msgstr "Yer İmi Ekle"
+
+#: apps/browser/src/draw.rs
+msgid "Private: search or enter address"
+msgstr "Gizli: arayın veya adres girin"
+
+#: apps/browser/src/draw.rs
+msgid "Search or enter address"
+msgstr "Arayın veya adres girin"
+
+#: apps/browser/src/draw.rs
+msgid "Find in page"
+msgstr "Sayfada bul"
+
+#: apps/browser/src/draw.rs
+msgid "Not found"
+msgstr "Bulunamadı"
+
+#: apps/browser/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/browser/src/draw.rs
+msgid "Pages can’t be displayed"
+msgstr "Sayfalar görüntülenemiyor"
+
+#: apps/browser/src/draw.rs
+msgid "Private"
+msgstr "Gizli"
+
+#: apps/browser/src/draw.rs
+msgid "Your history and cookies aren’t kept. Websites, your employer and your internet provider can still see what you visit."
+msgstr "Geçmişiniz ve çerezleriniz tutulmaz. Web siteleri, işvereniniz ve internet sağlayıcınız hangi siteleri ziyaret ettiğinizi yine de görebilir."
+
+#: apps/browser/src/draw.rs
+msgid "Your bookmarks and frequently visited websites appear here"
+msgstr "Yer imleriniz ve sık ziyaret ettiğiniz web siteleri burada görünür"
+
+#: apps/browser/src/draw.rs
+msgid "Bookmarks"
+msgstr "Yer İmleri"
+
+#: apps/browser/src/draw.rs
+msgid "Frequently Visited"
+msgstr "Sık Ziyaret Edilenler"
+
+#: apps/browser/src/draw.rs
+msgid "Reopen Tab from Last Time"
+msgid_plural "Reopen {count} Tabs from Last Time"
+msgstr[0] "Son Seferki Sekmeyi Yeniden Aç"
+msgstr[1] "Son Seferki {count} Sekmeyi Yeniden Aç"
+
+#: apps/browser/src/draw.rs
+#: apps/browser/src/tab.rs
+msgid "History"
+msgstr "Geçmiş"
+
+#: apps/browser/src/draw.rs
+msgid "No history found"
+msgstr "Geçmiş bulunamadı"
+
+#: apps/browser/src/draw.rs
+msgid "Install as App"
+msgstr "Uygulama Olarak Yükle"
+
+#: apps/browser/src/draw.rs
+msgid "Checking {site}…"
+msgstr "{site} denetleniyor…"
+
+#: apps/browser/src/draw.rs
+msgid "This app is already installed. Its name, icon and other details will be updated."
+msgstr "Bu uygulama zaten yüklü. Adı, simgesi ve diğer ayrıntıları güncellenecek."
+
+#: apps/browser/src/draw.rs
+msgid "The app gets its own window and icon."
+msgstr "Uygulamanın kendi penceresi ve simgesi olur."
+
+#: apps/browser/src/draw.rs
+msgid "This website isn’t designed as an app, but it can still get its own window and icon."
+msgstr "Bu web sitesi uygulama olarak tasarlanmamış ama yine de kendi penceresi ve simgesi olabilir."
+
+#: apps/browser/src/draw.rs
+msgid "You may have to sign in again, as apps don’t share data with the browser."
+msgstr "Uygulamalar tarayıcıyla veri paylaşmadığı için yeniden giriş yapmanız gerekebilir."
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Tab"
+msgstr "Bağlantıyı Yeni Sekmede Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in New Window"
+msgstr "Bağlantıyı Yeni Pencerede Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Open Link in Private Window"
+msgstr "Bağlantıyı Gizli Pencerede Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#: apps/browser/src/draw.rs
+msgid "Save Link As…"
+msgstr "Bağlantıyı Farklı Kaydet…"
+
+#: apps/browser/src/draw.rs
+msgid "Open Image in New Tab"
+msgstr "Görüntüyü Yeni Sekmede Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Save Image As…"
+msgstr "Görüntüyü Farklı Kaydet…"
+
+#: apps/browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Görüntüyü Kopyala"
+
+#: apps/browser/src/draw.rs
+msgid "Unmute"
+msgstr "Sesi Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Repeating"
+msgstr "Yinelemeyi Durdur"
+
+#: apps/browser/src/draw.rs
+msgid "Repeat"
+msgstr "Yineleme"
+
+#: apps/browser/src/draw.rs
+msgid "Hide Controls"
+msgstr "Denetimleri Gizle"
+
+#: apps/browser/src/draw.rs
+msgid "Show Controls"
+msgstr "Denetimleri Göster"
+
+#: apps/browser/src/draw.rs
+msgid "Open in New Tab"
+msgstr "Yeni Sekmede Aç"
+
+#: apps/browser/src/draw.rs
+msgid "Search the Web for “{words}”"
+msgstr "“{words}” için Web’de Ara"
+
+#: apps/browser/src/draw.rs
+msgid "Look Up Selection"
+msgstr "Seçim için Sözlüğe Bak"
+
+#: apps/browser/src/draw.rs
+msgid "Start Speaking"
+msgstr "Seslendirmeyi Başlat"
+
+#: apps/browser/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Seslendirmeyi Durdur"
+
+#: apps/browser/src/draw.rs
+msgid "Start Dictation"
+msgstr "Dikteyi Başlat"
+
+#: apps/browser/src/settings.rs
+msgid "New tab"
+msgstr "Yeni sekme"
+
+#: apps/browser/src/settings.rs
+msgid "Tabs from last time"
+msgstr "Son seferki sekmeler"
+
+#: apps/browser/src/settings.rs
+msgid "Homepage"
+msgstr "Ana sayfa"
+
+#: apps/browser/src/settings.rs
+msgid "Match the desktop"
+msgstr "Masaüstüne uy"
+
+#: apps/browser/src/settings.rs
+msgid "Standard"
+msgstr "Standart"
+
+#: apps/browser/src/settings.rs
+msgid "Move the page"
+msgstr "Sayfayı hareket ettir"
+
+#: apps/browser/src/settings.rs
+msgid "Show an arrow"
+msgstr "Ok göster"
+
+#: apps/browser/src/settings.rs
+msgid "On startup, open"
+msgstr "Başlangıçta aç"
+
+#: apps/browser/src/settings.rs
+msgid "Show tabs in the sidebar"
+msgstr "Sekmeleri kenar çubuğunda göster"
+
+#: apps/browser/src/settings.rs
+msgid "Swipe to go back or forward"
+msgstr "Geri veya ileri gitmek için kaydır"
+
+#: apps/browser/src/settings.rs
+msgid "Save downloads to"
+msgstr "İndirilenleri kaydetme yeri"
+
+#: apps/browser/src/settings.rs
+msgid "Downloads folder"
+msgstr "İndirilenler klasörü"
+
+#: apps/browser/src/settings.rs
+msgid "Search engine"
+msgstr "Arama motoru"
+
+#: apps/browser/src/settings.rs
+msgid "Show search suggestions"
+msgstr "Arama önerilerini göster"
+
+#: apps/browser/src/settings.rs
+msgid "Sends what you type to the search engine"
+msgstr "Yazdıklarınızı arama motoruna gönderir"
+
+#: apps/browser/src/settings.rs
+msgid "Websites"
+msgstr "Web siteleri"
+
+#: apps/browser/src/settings.rs
+msgid "Block pop-up windows"
+msgstr "Açılır pencereleri engelle"
+
+#: apps/browser/src/settings.rs
+msgid "Enable JavaScript"
+msgstr "JavaScript’i etkinleştir"
+
+#: apps/browser/src/settings.rs
+msgid "Many websites don’t work without it"
+msgstr "Birçok web sitesi bu olmadan çalışmaz"
+
+#: apps/browser/src/settings.rs
+msgid "Buttons and text fields"
+msgstr "Düğmeler ve metin alanları"
+
+#: apps/browser/src/settings.rs
+msgid "Lets websites detect your theme, except in private windows"
+msgstr "Gizli pencereler dışında web sitelerinin temanızı algılamasını sağlar"

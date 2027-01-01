@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "Riwayat"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "Frasa"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Terjemahan"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Terjemahkan"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "Tukar Bahasa"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "Salin Terjemahan"
+
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Favorit"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "Hapus dari Riwayat"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "Bersihkan Riwayat…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Pengaturan Alat Penulisan…"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "Terjemahan"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (Terdeteksi)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "Deteksi Bahasa"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "Terjemahkan dari"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "Terjemahkan ke"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "Masukkan teks"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "Terjemahan"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Berhenti Berbicara"
+
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "Ucapkan"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Hapus dari Favorit"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Tambah ke Favorit"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "Menerjemahkan…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "Untuk menerjemahkan, pilih penyedia untuk Alat Penulisan."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "Teks yang Anda terjemahkan dikirim ke {who}."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "Model ini tidak ada di komputer ini."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "Buka Pengaturan…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "Penerjemahan tidak tersedia."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "Ini bukan file."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "Ukurannya lebih dari 1 MB."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "Ini bukan teks biasa."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "“{name}” tidak dapat dibuka: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "Bersihkan riwayat?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Favorit tetap disimpan."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "Bersihkan Riwayat"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "Semua file"
+
+#: apps/translate/src/words.rs
+msgid "Basics"
+msgstr "Dasar-dasar"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "Halo."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "Selamat tinggal."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "Tolong."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "Terima kasih banyak."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "Permisi."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "Saya minta maaf."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "Saya tidak mengerti."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "Apakah Anda bisa berbahasa Indonesia?"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "Bisakah Anda mengulanginya lebih pelan?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "Bepergian"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "Di mana stasiun kereta?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "Bagaimana cara ke bandara?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "Saya ingin membeli tiket ke pusat kota."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "Kapan bus berikutnya berangkat?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "Tolong antarkan saya ke alamat ini."
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "Saya tersesat. Bisakah Anda membantu saya?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "Makanan dan Minuman"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "Meja untuk dua orang."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "Boleh saya lihat menunya?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "Saya alergi kacang."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "Saya tidak makan daging."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "Minta segelas air putih."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "Minta bonnya."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "Belanja"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "Berapa harganya?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "Bisa bayar pakai kartu?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "Apakah ada ukuran yang lebih besar?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "Saya hanya lihat-lihat, terima kasih."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "Menginap"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "Saya sudah memesan kamar."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "Apakah ada kamar untuk malam ini?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "Sarapan jam berapa?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Apa kata sandi Wi-Fi-nya?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "Keadaan Darurat"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "Tolong!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "Tolong panggil ambulans."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "Saya perlu dokter."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "Di mana apotek terdekat?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "Tas saya dicuri."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "Tolong panggil polisi."

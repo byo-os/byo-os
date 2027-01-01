@@ -1,0 +1,564 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/translations/src/doc.rs
+msgid "The file doesn’t exist."
+msgstr "फ़ाइल मौजूद नहीं है।"
+
+#: apps/translations/src/doc.rs
+msgid "You don’t have permission."
+msgstr "आपके पास अनुमति नहीं है।"
+
+#: apps/translations/src/doc.rs
+msgid "The disk is full."
+msgstr "डिस्क भर गई है।"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "यह सामान्य फ़ाइल नहीं है।"
+
+#: apps/translations/src/doc.rs
+msgid "The file is too large."
+msgstr "फ़ाइल बहुत बड़ी है।"
+
+#: apps/translations/src/doc.rs
+msgid "The file isn’t UTF-8 text. Convert it with msgconv first."
+msgstr "फ़ाइल UTF-8 टेक्स्ट नहीं है। पहले इसे msgconv से कन्वर्ट करें।"
+
+#: apps/translations/src/doc.rs
+msgid "This isn’t a file with translations."
+msgstr "यह अनुवादों की फ़ाइल नहीं है।"
+
+#: apps/translations/src/draw.rs
+msgid "New from Template…"
+msgstr "टेम्पलेट से नया…"
+
+#: apps/translations/src/draw.rs
+msgid "Open Recent"
+msgstr "हालिया खोलें"
+
+#: apps/translations/src/draw.rs
+msgid "Revert to Saved"
+msgstr "सेव किए गए संस्करण पर लौटाएँ"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Template…"
+msgstr "टेम्पलेट से अपडेट करें…"
+
+#: apps/translations/src/draw.rs
+msgid "Update from Source Code…"
+msgstr "सोर्स कोड से अपडेट करें…"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms…"
+msgstr "भाषा और बहुवचन रूप…"
+
+#: apps/translations/src/draw.rs
+msgid "Choose Glossary…"
+msgstr "शब्दावली चुनें…"
+
+#: apps/translations/src/draw.rs
+msgid "Copy Original"
+msgstr "मूल कॉपी करें"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Translation"
+msgstr "अनुवाद साफ़ करें"
+
+#: apps/translations/src/draw.rs
+msgid "Needs Work"
+msgstr "सुधार बाक़ी"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated"
+msgstr "अनुवाद बाक़ी"
+
+#: apps/translations/src/draw.rs
+msgid "With Problems"
+msgstr "समस्या वाले"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Order in File"
+msgstr "फ़ाइल के क्रम में रखें"
+
+#: apps/translations/src/draw.rs
+msgid "Sort by Untranslated First"
+msgstr "बिना अनुवाद वाले पहले रखें"
+
+#: apps/translations/src/draw.rs
+msgid "Sort Alphabetically"
+msgstr "वर्णक्रम में रखें"
+
+#: apps/translations/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/translations/src/draw.rs
+msgid "Approve and Continue"
+msgstr "मंज़ूर करें और आगे बढ़ें"
+
+#: apps/translations/src/draw.rs
+msgid "Next Unfinished"
+msgstr "अगला अधूरा"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Unfinished"
+msgstr "पिछला अधूरा"
+
+#: apps/translations/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "अनुवाद"
+
+#: apps/translations/src/draw.rs
+msgid "Use First Suggestion"
+msgstr "पहले सुझाव का उपयोग करें"
+
+#: apps/translations/src/draw.rs
+msgid "Use Second Suggestion"
+msgstr "दूसरे सुझाव का उपयोग करें"
+
+#: apps/translations/src/draw.rs
+msgid "Use Third Suggestion"
+msgstr "तीसरे सुझाव का उपयोग करें"
+
+#: apps/translations/src/draw.rs
+msgid "Suggest Translation"
+msgstr "अनुवाद सुझाएँ"
+
+#: apps/translations/src/draw.rs
+msgid "Proofread"
+msgstr "प्रूफ़रीड करें"
+
+#: apps/translations/src/draw.rs
+msgid "Translate Untranslated"
+msgstr "बाक़ी का अनुवाद करें"
+
+#: apps/translations/src/draw.rs
+msgid "Stop Translating"
+msgstr "अनुवाद करना रोकें"
+
+#: apps/translations/src/draw.rs
+msgid "Hand Over to Agent…"
+msgstr "एजेंट को सौंपें…"
+
+#: apps/translations/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "लेखन टूल सेटिंग्ज़…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/lib.rs
+msgid "Translations"
+msgstr "अनुवाद"
+
+#: apps/translations/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — संपादित"
+
+#: apps/translations/src/draw.rs
+msgid "Clear Menu"
+msgstr "मेन्यू साफ़ करें"
+
+#: apps/translations/src/draw.rs
+msgid "No Translation Open"
+msgstr "कोई अनुवाद खुला नहीं"
+
+#: apps/translations/src/draw.rs
+msgid "Open a PO file, or start a translation from a template."
+msgstr "PO फ़ाइल खोलें, या किसी टेम्पलेट से अनुवाद शुरू करें।"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count}"
+msgstr "{count} में से {number}"
+
+#: apps/translations/src/draw.rs
+msgid "Order in File"
+msgstr "फ़ाइल का क्रम"
+
+#: apps/translations/src/draw.rs
+msgid "Untranslated First"
+msgstr "बिना अनुवाद वाले पहले"
+
+#: apps/translations/src/draw.rs
+msgid "Alphabetical"
+msgstr "वर्णक्रम"
+
+#: apps/translations/src/draw.rs
+msgid "Sort"
+msgstr "क्रमबद्ध करें"
+
+#: apps/translations/src/draw.rs
+msgid "Translated"
+msgstr "अनुवादित"
+
+#: apps/translations/src/draw.rs
+msgid "Texts"
+msgstr "टेक्स्ट"
+
+#: apps/translations/src/draw.rs
+msgid "Translating {number} of {count}…"
+msgstr "{count} में से {number} का अनुवाद हो रहा है…"
+
+#: apps/translations/src/draw.rs
+msgid "{number} of {count} translated"
+msgstr "{count} में से {number} का अनुवाद हुआ"
+
+#: apps/translations/src/draw.rs
+msgid "No Text Selected"
+msgstr "कोई टेक्स्ट नहीं चुना गया"
+
+#: apps/translations/src/draw.rs
+msgid "This is a template. Create a translation from it to translate its texts."
+msgstr "यह टेम्पलेट है। इसके टेक्स्ट का अनुवाद करने के लिए इससे अनुवाद बनाएँ।"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation…"
+msgstr "नया अनुवाद…"
+
+#: apps/translations/src/draw.rs
+msgid "Original"
+msgstr "मूल"
+
+#: apps/translations/src/draw.rs
+msgid "Plural"
+msgstr "बहुवचन"
+
+#: apps/translations/src/draw.rs
+msgid "Previous Original"
+msgstr "पिछला मूल"
+
+#: apps/translations/src/draw.rs
+msgid "Context: {context}"
+msgstr "संदर्भ: {context}"
+
+#: apps/translations/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} और"
+msgstr[1] "{count} और"
+
+#: apps/translations/src/draw.rs
+msgid "Insert into the translation"
+msgstr "अनुवाद में डालें"
+
+#: apps/translations/src/draw.rs
+msgid "Translation for {numbers}"
+msgstr "{numbers} के लिए अनुवाद"
+
+#: apps/translations/src/draw.rs
+msgid "Translation"
+msgstr "अनुवाद"
+
+#: apps/translations/src/draw.rs
+msgid "The glossary has “{translation}” for “{term}”."
+msgstr "शब्दावली में “{term}” के लिए “{translation}” है।"
+
+#: apps/translations/src/draw.rs
+msgid "Translating…"
+msgstr "अनुवाद हो रहा है…"
+
+#: apps/translations/src/draw.rs
+#: apps/translations/src/settings.rs
+msgid "Suggestions"
+msgstr "सुझाव"
+
+#: apps/translations/src/draw.rs
+msgid "This file"
+msgstr "यह फ़ाइल"
+
+#: apps/translations/src/draw.rs
+msgid "The translation can’t be shown."
+msgstr "अनुवाद नहीं दिखाया जा सकता।"
+
+#: apps/translations/src/draw.rs
+msgid "Not translated yet"
+msgstr "अभी अनुवाद नहीं हुआ"
+
+#: apps/translations/src/draw.rs
+msgid "Translator’s Comment"
+msgstr "अनुवादक की टिप्पणी"
+
+#: apps/translations/src/draw.rs
+msgid "A comment for other translators"
+msgstr "दूसरे अनुवादकों के लिए टिप्पणी"
+
+#: apps/translations/src/draw.rs
+msgid "New Translation"
+msgstr "नया अनुवाद"
+
+#: apps/translations/src/draw.rs
+msgid "Language and Plural Forms"
+msgstr "भाषा और बहुवचन रूप"
+
+#: apps/translations/src/draw.rs
+msgid "Which plural form each number has, as Gettext writes it"
+msgstr "हर संख्या का कौन-सा बहुवचन रूप है, जैसे Gettext इसे लिखता है"
+
+#: apps/translations/src/draw.rs
+msgid "Plural Forms"
+msgstr "बहुवचन रूप"
+
+#: apps/translations/src/lib.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/translations/src/lib.rs
+msgid "Templates"
+msgstr "टेम्पलेट"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” को नहीं खोला जा सकता"
+
+#: apps/translations/src/lib.rs
+msgid "The file can’t be saved"
+msgstr "फ़ाइल सेव नहीं की जा सकती"
+
+#: apps/translations/src/lib.rs
+msgid "Do you want to save the changes to “{name}”?"
+msgstr "क्या आप “{name}” में किए गए बदलाव सेव करना चाहते हैं?"
+
+#: apps/translations/src/lib.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "सेव न करने पर आपके बदलाव खो जाएँगे।"
+
+#: apps/translations/src/lib.rs
+msgid "You have unsaved changes, and another program has changed the file, too."
+msgstr "आपके कुछ बदलाव सेव नहीं हुए हैं, और किसी दूसरे प्रोग्राम ने भी फ़ाइल बदली है।"
+
+#: apps/translations/src/lib.rs
+msgid "“{name}” has been changed"
+msgstr "“{name}” को बदल दिया गया है"
+
+#: apps/translations/src/lib.rs
+msgid "Discard My Changes"
+msgstr "मेरे बदलाव छोड़ दें"
+
+#: apps/translations/src/lib.rs
+msgid "Keep My Changes"
+msgstr "मेरे बदलाव रखें"
+
+#: apps/translations/src/lib.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” को सेव किए गए संस्करण पर लौटाएँ?"
+
+#: apps/translations/src/lib.rs
+msgid "All changes since then will be lost."
+msgstr "उसके बाद के सभी बदलाव खो जाएँगे।"
+
+#: apps/translations/src/lib.rs
+msgid "Revert"
+msgstr "मूल रूप में लौटाएँ"
+
+#: apps/translations/src/lib.rs
+msgid "Writing Tools aren’t available"
+msgstr "लेखन टूल उपलब्ध नहीं हैं"
+
+#: apps/translations/src/lib.rs
+msgid "Check the Writing Tools settings."
+msgstr "लेखन टूल की सेटिंग्ज़ देखें।"
+
+#: apps/translations/src/lib.rs
+msgid "Open Settings"
+msgstr "सेटिंग्ज़ खोलें"
+
+#: apps/translations/src/lib.rs
+msgid "Open Translation"
+msgstr "अनुवाद खोलें"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Template"
+msgstr "टेम्पलेट चुनें"
+
+#: apps/translations/src/lib.rs
+msgid "Save Translation"
+msgstr "अनुवाद सेव करें"
+
+#: apps/translations/src/lib.rs
+msgid "Choose the Folder of the Program"
+msgstr "प्रोग्राम का फ़ोल्डर चुनें"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a Glossary"
+msgstr "शब्दावली चुनें"
+
+#: apps/translations/src/lib.rs
+msgid "Glossaries"
+msgstr "शब्दावलियाँ"
+
+#: apps/translations/src/lib.rs
+msgid "The glossary can’t be read"
+msgstr "शब्दावली नहीं पढ़ी जा सकती"
+
+#: apps/translations/src/lib.rs
+msgid "A glossary is a TOML file with a list of terms."
+msgstr "शब्दावली शब्दों की सूची वाली TOML फ़ाइल होती है।"
+
+#: apps/translations/src/lib.rs
+msgid "No texts found"
+msgstr "कोई टेक्स्ट नहीं मिला"
+
+#: apps/translations/src/lib.rs
+msgid "The folder has to be that of a Rust program with texts in tr!."
+msgstr "फ़ोल्डर किसी ऐसे Rust प्रोग्राम का होना चाहिए जिसके टेक्स्ट इसमें हों: tr!."
+
+#: apps/translations/src/lib.rs
+msgid "The folder can’t be read"
+msgstr "फ़ोल्डर नहीं पढ़ा जा सकता"
+
+#: apps/translations/src/lib.rs
+msgid "{count} new text"
+msgid_plural "{count} new texts"
+msgstr[0] "{count} नया टेक्स्ट"
+msgstr[1] "{count} नए टेक्स्ट"
+
+#: apps/translations/src/lib.rs
+msgid "{count} similar text, which needs work"
+msgid_plural "{count} similar texts, which need work"
+msgstr[0] "{count} मिलता-जुलता टेक्स्ट, जिसमें सुधार बाक़ी है"
+msgstr[1] "{count} मिलते-जुलते टेक्स्ट, जिनमें सुधार बाक़ी है"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text removed"
+msgid_plural "{count} texts removed"
+msgstr[0] "{count} टेक्स्ट हटाया गया"
+msgstr[1] "{count} टेक्स्ट हटाए गए"
+
+#: apps/translations/src/lib.rs
+msgid "The translation is up to date"
+msgstr "अनुवाद अप-टू-डेट है"
+
+#: apps/translations/src/lib.rs
+msgid "The translation has been updated"
+msgstr "अनुवाद अपडेट किया गया है"
+
+#: apps/translations/src/lib.rs
+msgid "{count} text is untranslated"
+msgid_plural "{count} texts are untranslated"
+msgstr[0] "{count} टेक्स्ट का अनुवाद बाक़ी है"
+msgstr[1] "{count} टेक्स्ट का अनुवाद बाक़ी है"
+
+#: apps/translations/src/lib.rs
+msgid "Choose a language"
+msgstr "भाषा चुनें"
+
+#: apps/translations/src/lib.rs
+msgid "The plural forms aren’t valid"
+msgstr "बहुवचन रूप मान्य नहीं हैं"
+
+#: apps/translations/src/settings.rs
+msgid "Translator"
+msgstr "अनुवाद ऐप"
+
+#: apps/translations/src/settings.rs
+msgid "Your name and email are saved in files that have a field for the last translator"
+msgstr "आपका नाम और ईमेल उन फ़ाइलों में सेव होते हैं जिनमें पिछले अनुवादक का फ़ील्ड है"
+
+#: apps/translations/src/settings.rs
+msgid "Suggest from other files"
+msgstr "दूसरी फ़ाइलों से सुझाव दें"
+
+#: apps/translations/src/settings.rs
+msgid "Looks for similar texts in files of the same language near the open one"
+msgstr "खुली फ़ाइल के पास उसी भाषा की फ़ाइलों में मिलते-जुलते टेक्स्ट ढूँढता है"
+
+#: apps/translations/src/tools.rs
+msgid "Translating “{name}”"
+msgstr "“{name}” का अनुवाद हो रहा है"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text couldn’t be translated"
+msgid_plural "{count} texts couldn’t be translated"
+msgstr[0] "{count} टेक्स्ट का अनुवाद नहीं किया जा सका"
+msgstr[1] "{count} टेक्स्ट का अनुवाद नहीं किया जा सका"
+
+#: apps/translations/src/tools.rs
+msgid "The answers didn’t keep what the program puts into the text."
+msgstr "जवाबों में वह नहीं रहा जो प्रोग्राम टेक्स्ट में डालता है।"
+
+#: apps/translations/src/tools.rs
+msgid "The text couldn’t be translated"
+msgstr "टेक्स्ट का अनुवाद नहीं किया जा सका"
+
+#: apps/translations/src/tools.rs
+msgid "Translate the file {path} into {language}."
+msgstr "फ़ाइल {path} का अनुवाद {language} में करें।"
+
+#: apps/translations/src/tools.rs
+msgid "{count} text in it is not done yet: those without a translation, and those marked as fuzzy."
+msgid_plural "{count} texts in it are not done yet: those without a translation, and those marked as fuzzy."
+msgstr[0] "इसमें {count} टेक्स्ट अभी बाक़ी है: वे जिनका अनुवाद नहीं है, और वे जो “fuzzy” चिह्नित हैं।"
+msgstr[1] "इसमें {count} टेक्स्ट अभी बाक़ी हैं: वे जिनका अनुवाद नहीं है, और वे जो “fuzzy” चिह्नित हैं।"
+
+#: apps/translations/src/tools.rs
+msgid "Keep arguments in braces and all other texts as they are."
+msgstr "ब्रेसेज़ में दिए आर्ग्युमेंट और बाक़ी सभी टेक्स्ट को वैसा ही रखें।"
+
+#: apps/translations/src/tools.rs
+msgid "Use the terms and the style of the glossary {path}."
+msgstr "शब्दावली {path} के शब्दों और शैली का उपयोग करें।"
+
+#: apps/translations/src/tools.rs
+msgid "Check the result with this command: {command}"
+msgstr "इस कमांड से नतीजा जाँचें: {command}"
+
+#: apps/translations/src/tools.rs
+msgid "Mark what you aren’t sure about as fuzzy."
+msgstr "जिसके बारे में आप पक्का नहीं हैं, उसे “fuzzy” चिह्नित करें।"
+
+#: apps/translations/src/tools.rs
+msgid "Agents can’t be opened"
+msgstr "“एजेंट” ऐप नहीं खोला जा सकता"
+
+#: apps/translations/src/tools.rs
+msgid "Make sure that the app Agents is installed."
+msgstr "पक्का करें कि “एजेंट” ऐप इंस्टॉल है।"
+
+#: apps/translations/src/words.rs
+msgid "The number of plural forms is {found} instead of {expected}."
+msgstr "बहुवचन रूपों की संख्या {expected} के बजाय {found} है।"
+
+#: apps/translations/src/words.rs
+msgid "The braces don’t match."
+msgstr "ब्रेसेज़ मेल नहीं खाते।"
+
+#: apps/translations/src/words.rs
+msgid "{name} isn’t in the original."
+msgstr "{name} मूल में नहीं है।"
+
+#: apps/translations/src/words.rs
+msgid "{name} is missing."
+msgstr "{name} ग़ायब है।"
+
+#: apps/translations/src/words.rs
+msgid "There’s an extra space at the start or end."
+msgstr "शुरुआत या अंत में एक अतिरिक्त स्पेस है।"
+
+#: apps/translations/src/words.rs
+msgid "The original has a space at the start or end."
+msgstr "मूल की शुरुआत या अंत में स्पेस है।"
+
+#: apps/translations/src/words.rs
+msgid "“…” at the end doesn’t match the original."
+msgstr "अंत का “…” मूल से मेल नहीं खाता।"
+
+#: apps/translations/src/words.rs
+msgid "Use “…” instead of three periods."
+msgstr "तीन बिंदुओं के बजाय “…” का उपयोग करें।"
+
+#: apps/translations/src/words.rs
+msgid "The original doesn’t end with a period."
+msgstr "मूल के अंत में पूर्ण विराम नहीं है।"
+
+#: apps/translations/src/words.rs
+msgid "The number of lines doesn’t match the original."
+msgstr "पंक्तियों की संख्या मूल से मेल नहीं खाती।"
+
+#: apps/translations/src/words.rs
+msgid "There’s an invisible character."
+msgstr "इसमें एक अदृश्य वर्ण है।"

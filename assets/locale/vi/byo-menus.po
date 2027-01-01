@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/menus/src/lib.rs
+msgid "Left Half"
+msgstr "Nửa trái"
+
+#: services/menus/src/lib.rs
+msgid "Right Half"
+msgstr "Nửa phải"
+
+#: services/menus/src/lib.rs
+msgid "Top Half"
+msgstr "Nửa trên"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Half"
+msgstr "Nửa dưới"
+
+#: services/menus/src/lib.rs
+msgid "Top Left"
+msgstr "Trên cùng bên trái"
+
+#: services/menus/src/lib.rs
+msgid "Top Right"
+msgstr "Trên cùng bên phải"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Left"
+msgstr "Dưới cùng bên trái"
+
+#: services/menus/src/lib.rs
+msgid "Bottom Right"
+msgstr "Dưới cùng bên phải"
+
+#: services/menus/src/lib.rs
+msgid "Left Third"
+msgstr "Một phần ba bên trái"
+
+#: services/menus/src/lib.rs
+msgid "Center Third"
+msgstr "Một phần ba ở giữa"
+
+#: services/menus/src/lib.rs
+msgid "Right Third"
+msgstr "Một phần ba bên phải"
+
+#: services/menus/src/lib.rs
+msgid "Left Two Thirds"
+msgstr "Hai phần ba bên trái"
+
+#: services/menus/src/lib.rs
+msgid "Right Two Thirds"
+msgstr "Hai phần ba bên phải"
+
+#: services/menus/src/lib.rs
+msgid "About {app}"
+msgstr "Giới thiệu về {app}"
+
+#: services/menus/src/lib.rs
+msgid "Console"
+msgstr "Console"
+
+#: services/menus/src/lib.rs
+msgid "Hide {app}"
+msgstr "Ẩn {app}"
+
+#: services/menus/src/lib.rs
+msgid "Quit {app}"
+msgstr "Thoát {app}"
+
+#: services/menus/src/lib.rs
+msgid "Minimize"
+msgstr "Thu nhỏ"
+
+#: services/menus/src/lib.rs
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: services/menus/src/lib.rs
+msgid "Fill"
+msgstr "Lấp đầy"
+
+#: services/menus/src/lib.rs
+msgid "Move & Resize"
+msgstr "Di chuyển và đổi kích cỡ"
+
+#: services/menus/src/lib.rs
+msgid "Return to Previous Size"
+msgstr "Trở về kích cỡ trước"
+
+#: services/menus/src/lib.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: services/menus/src/standard.rs
+msgid "Paste and Match Style"
+msgstr "Dán và khớp kiểu"
+
+#: services/menus/src/standard.rs
+msgid "Find and Replace…"
+msgstr "Tìm và thay thế…"
+
+#: services/menus/src/standard.rs
+msgid "Start Speaking"
+msgstr "Bắt đầu đọc"
+
+#: services/menus/src/standard.rs
+msgid "Stop Speaking"
+msgstr "Dừng đọc"
+
+#: services/menus/src/standard.rs
+msgid "Start Dictation"
+msgstr "Bắt đầu đọc chính tả"
+
+#: services/menus/src/standard.rs
+msgid "Show Previous Tab"
+msgstr "Hiển thị tab trước"
+
+#: services/menus/src/standard.rs
+msgid "Show Next Tab"
+msgstr "Hiển thị tab tiếp theo"
+
+#: services/menus/src/standard.rs
+msgid "Show All Tabs"
+msgstr "Hiển thị tất cả tab"
+
+#: services/menus/src/standard.rs
+msgid "Move Tab to New Window"
+msgstr "Chuyển tab sang cửa sổ mới"
+
+#: services/menus/src/standard.rs
+msgid "Merge All Windows"
+msgstr "Gộp tất cả cửa sổ"
+
+#: services/menus/src/standard.rs
+msgid "Emoji & Symbols"
+msgstr "Emoji và ký hiệu"
+
+#. {app} is the name of an app, whose page of help this opens
+#: services/menus/src/standard.rs
+msgid "{app} Help"
+msgstr "Trợ giúp {app}"
+
+#: services/menus/src/standard.rs
+msgid "Move to Space"
+msgstr "Di chuyển đến không gian"
+
+#: services/menus/src/standard.rs
+msgid "New Space"
+msgstr "Không gian mới"
+
+#: services/menus/src/standard.rs
+msgid "Move to {screen}"
+msgstr "Di chuyển đến {screen}"
+
+#: services/menus/src/standard.rs
+msgid "Bring All to Front"
+msgstr "Đưa tất cả lên trước"
+
+#: services/menus/src/standard.rs
+msgid "Window"
+msgstr "Cửa sổ"
+
+#: services/menus/src/standard.rs
+msgid "{title} (minimized)"
+msgstr "{title} (đã thu nhỏ)"

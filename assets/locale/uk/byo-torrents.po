@@ -1,0 +1,515 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent…"
+msgstr "Відкрити торент…"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link…"
+msgstr "Додати посилання…"
+
+#: apps/torrents/src/draw.rs
+msgid "Pause All"
+msgstr "Призупинити все"
+
+#: apps/torrents/src/draw.rs
+msgid "Resume All"
+msgstr "Продовжити все"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Torrent"
+msgstr "Торент"
+
+#: apps/torrents/src/draw.rs
+msgid "Start Now"
+msgstr "Почати зараз"
+
+#: apps/torrents/src/draw.rs
+msgid "Copy Link"
+msgstr "Копіювати посилання"
+
+#: apps/torrents/src/draw.rs
+msgid "Verify Files"
+msgstr "Перевірити файли"
+
+#: apps/torrents/src/draw.rs
+msgid "Ask Trackers for More Peers"
+msgstr "Запитати в трекерів більше пірів"
+
+#: apps/torrents/src/draw.rs
+msgctxt "menu"
+msgid "Queue"
+msgstr "Черга"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Top"
+msgstr "Перемістити на початок"
+
+#: apps/torrents/src/draw.rs
+msgid "Move to Bottom"
+msgstr "Перемістити в кінець"
+
+#: apps/torrents/src/draw.rs
+msgid "Peers"
+msgstr "Піри"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers"
+msgstr "Трекери"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Torrents"
+msgstr "Торенти"
+
+#: apps/torrents/src/draw.rs
+msgid "Open Torrent"
+msgstr "Відкриття торента"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Link"
+msgstr "Додати посилання"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down} · Up {up}"
+msgstr "Завант. {down} · Вивант. {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link."
+msgstr "Відкрийте торент-файл або посилання."
+
+#: apps/torrents/src/draw.rs
+msgid "Open a torrent file or link, or drop files here."
+msgstr "Відкрийте торент-файл чи посилання або перетягніть сюди файли."
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrents"
+msgstr "Немає торентів"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running"
+msgstr "Transmission не працює"
+
+#: apps/torrents/src/draw.rs
+msgid "Starting Transmission…"
+msgstr "Запуск Transmission…"
+
+#: apps/torrents/src/draw.rs
+msgid "No Torrent Selected"
+msgstr "Торент не вибрано"
+
+#: apps/torrents/src/draw.rs
+msgid "The file list will appear once a peer has sent it."
+msgstr "Список файлів з’явиться, коли його надішле один із пірів."
+
+#: apps/torrents/src/draw.rs
+msgid "{number} of {count} file, {size}"
+msgid_plural "{number} of {count} files, {size}"
+msgstr[0] "{number} із {count} файлу, {size}"
+msgstr[1] "{number} із {count} файлів, {size}"
+msgstr[2] "{number} із {count} файлів, {size}"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/main.rs
+msgid "Downloaded"
+msgstr "Завантажено"
+
+#: apps/torrents/src/draw.rs
+msgid "Uploaded"
+msgstr "Вивантажено"
+
+#: apps/torrents/src/draw.rs
+msgid "{size}, ratio {ratio}"
+msgstr "{size}, рейтинг {ratio}"
+
+#: apps/torrents/src/draw.rs
+msgid "Speed"
+msgstr "Швидкість"
+
+#: apps/torrents/src/draw.rs
+msgid "Down {down}, up {up}"
+msgstr "Завантаження {down}, вивантаження {up}"
+
+#: apps/torrents/src/draw.rs
+msgid "{connected} connected, {sending} sending, {receiving} receiving"
+msgstr "під’єднано: {connected}, надсилають: {sending}, отримують: {receiving}"
+
+#: apps/torrents/src/draw.rs
+msgid "{size} of {total}"
+msgstr "{size} із {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Yes, peers are only found through its trackers"
+msgstr "Так, пірів можна знайти лише через його трекери"
+
+#: apps/torrents/src/draw.rs
+msgid "Private"
+msgstr "Приватне"
+
+#: apps/torrents/src/draw.rs
+msgid "Comment"
+msgstr "Коментар"
+
+#: apps/torrents/src/draw.rs
+msgid "{count} piece of {size}"
+msgid_plural "{count} pieces of {size}"
+msgstr[0] "{count} частина по {size}"
+msgstr[1] "{count} частини по {size}"
+msgstr[2] "{count} частин по {size}"
+
+#. a program for torrents
+#: apps/torrents/src/draw.rs
+msgid "Client"
+msgstr "Клієнт"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "share"
+msgid "Done"
+msgstr "Готово"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Down"
+msgstr "Завантаження"
+
+#. how much of a torrent someone else has
+#: apps/torrents/src/draw.rs
+msgctxt "speed"
+msgid "Up"
+msgstr "Вивантаження"
+
+#: apps/torrents/src/draw.rs
+msgid "This torrent has no trackers. Peers are found through other peers instead."
+msgstr "Цей торент не має трекерів. Натомість піри знаходяться через інших пірів."
+
+#: apps/torrents/src/draw.rs
+msgid "No information yet"
+msgstr "Ще немає інформації"
+
+#: apps/torrents/src/draw.rs
+msgid "Complete: {seeds} · Downloading: {others}"
+msgstr "Мають усе: {seeds} · Завантажують: {others}"
+
+#: apps/torrents/src/draw.rs
+msgid "{progress} of {total}"
+msgstr "{progress} із {total}"
+
+#: apps/torrents/src/draw.rs
+msgid "Add Torrent"
+msgstr "Додати торент"
+
+#: apps/torrents/src/draw.rs
+#: apps/torrents/src/settings.rs
+msgid "Save to"
+msgstr "Зберігати в"
+
+#: apps/torrents/src/draw.rs
+msgid "Trackers: {names}"
+msgstr "Трекери: {names}"
+
+#: apps/torrents/src/draw.rs
+msgid "The size and file list are only available once other peers have sent them. You can then choose files. Others can see your IP address while you download or share."
+msgstr "Розмір і список файлів стануть доступні, лише коли їх надішлють інші піри. Тоді ви зможете вибрати файли. Поки ви завантажуєте або роздаєте, інші можуть бачити вашу IP-адресу."
+
+#: apps/torrents/src/draw.rs
+msgid "Others can see your IP address while you download or share."
+msgstr "Поки ви завантажуєте або роздаєте, інші можуть бачити вашу IP-адресу."
+
+#: apps/torrents/src/draw.rs
+msgid "Start immediately"
+msgstr "Почати негайно"
+
+#: apps/torrents/src/draw.rs
+msgid "Transmission isn’t running yet. The torrent will be added once it starts."
+msgstr "Transmission ще не працює. Торент буде додано, щойно вона запуститься."
+
+#: apps/torrents/src/draw.rs
+msgid "Download this torrent?"
+msgstr "Завантажити цей торент?"
+
+#: apps/torrents/src/draw.rs
+msgid "This isn’t a magnet link. Magnet links start with “magnet:”."
+msgstr "Це не magnet-посилання. Magnet-посилання починаються з «magnet:»."
+
+#: apps/torrents/src/draw.rs
+msgid "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then open it here."
+msgstr "Введіть посилання, яке починається з «magnet:». Щоб додати торент-файл, спершу завантажте його, а потім відкрийте тут."
+
+#: apps/torrents/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Прибрати «{name}»?"
+
+#: apps/torrents/src/draw.rs
+msgid "The torrent will be removed from the list."
+msgstr "Торент буде прибрано зі списку."
+
+#: apps/torrents/src/draw.rs
+msgid "Move downloaded files to the trash"
+msgstr "Перемістити завантажені файли у Смітник"
+
+#: apps/torrents/src/engine.rs
+msgid "No reason was given."
+msgstr "Причини не вказано."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t start Transmission: {error}"
+msgstr "Не вдалося запустити Transmission: {error}"
+
+#: apps/torrents/src/engine.rs
+msgid "Transmission quit unexpectedly."
+msgstr "Transmission неочікувано завершила роботу."
+
+#: apps/torrents/src/engine.rs
+msgid "“{name}” was stopped because it contains file names that point outside its folder."
+msgstr "«{name}» зупинено, бо він містить назви файлів, які вказують за межі його папки."
+
+#: apps/torrents/src/engine.rs
+msgid "Couldn’t move “{path}” to the trash: {error}"
+msgstr "Не вдалося перемістити «{path}» у Смітник: {error}"
+
+#: apps/torrents/src/main.rs
+msgid "“{name}” is already in the list."
+msgstr "«{name}» уже є у списку."
+
+#: apps/torrents/src/main.rs
+msgid "Torrent error"
+msgstr "Помилка торента"
+
+#: apps/torrents/src/main.rs
+msgid "From {count} peer"
+msgid_plural "From {count} peers"
+msgstr[0] "Від {count} піра"
+msgstr[1] "Від {count} пірів"
+msgstr[2] "Від {count} пірів"
+
+#: apps/torrents/src/main.rs
+msgid "Too many torrents are being added at once."
+msgstr "Одночасно додається забагато торентів."
+
+#: apps/torrents/src/main.rs
+msgid "This isn’t a magnet link."
+msgstr "Це не magnet-посилання."
+
+#: apps/torrents/src/main.rs
+msgid "Open Torrents"
+msgstr "Відкриття торентів"
+
+#: apps/torrents/src/main.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/torrents/src/main.rs
+msgid "Choose Folder"
+msgstr "Вибір папки"
+
+#: apps/torrents/src/main.rs
+msgid "Couldn’t open the file: {error}"
+msgstr "Не вдалося відкрити файл: {error}"
+
+#: apps/torrents/src/model.rs
+msgid "Verifying, {progress}"
+msgstr "Перевірка, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Completed, {size}"
+msgstr "Завершено, {size}"
+
+#. {progress} is such as “1.2 of 3 GB”
+#: apps/torrents/src/model.rs
+msgid "Paused, {progress}"
+msgstr "Призупинено, {progress}"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting to seed"
+msgstr "Очікування роздавання"
+
+#: apps/torrents/src/model.rs
+msgid "Waiting in queue"
+msgstr "Очікування в черзі"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, ratio {ratio}"
+msgstr "Роздавання, рейтинг {ratio}"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding, {speed} to {count} peer"
+msgid_plural "Seeding, {speed} to {count} peers"
+msgstr[0] "Роздавання, {speed}, {count} пір"
+msgstr[1] "Роздавання, {speed}, {count} піри"
+msgstr[2] "Роздавання, {speed}, {count} пірів"
+
+#: apps/torrents/src/model.rs
+msgid "Getting the file list from {count} peer"
+msgid_plural "Getting the file list from {count} peers"
+msgstr[0] "Отримання списку файлів від {count} піра"
+msgstr[1] "Отримання списку файлів від {count} пірів"
+msgstr[2] "Отримання списку файлів від {count} пірів"
+
+#: apps/torrents/src/model.rs
+msgid "No peers available"
+msgstr "Немає доступних пірів"
+
+#: apps/torrents/src/model.rs
+msgid "Downloading"
+msgstr "Завантаження"
+
+#: apps/torrents/src/model.rs
+msgid "Seeding"
+msgstr "Роздавання"
+
+#: apps/torrents/src/model.rs
+msgid "Completed"
+msgstr "Виконано"
+
+#: apps/torrents/src/model.rs
+msgid "Errors"
+msgstr "Помилки"
+
+#: apps/torrents/src/model.rs
+msgid "{size}/s"
+msgstr "{size}/с"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission isn’t responding: {error}"
+msgstr "Transmission не відповідає: {error}"
+
+#: apps/torrents/src/rpc.rs
+msgid "Transmission returned error {number}."
+msgstr "Transmission повернула помилку {number}."
+
+#: apps/torrents/src/settings.rs
+msgid "No limit"
+msgstr "Без обмежень"
+
+#: apps/torrents/src/settings.rs
+msgid "100 KB/s"
+msgstr "100 КБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 КБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "10 MB/s"
+msgstr "10 МБ/с"
+
+#: apps/torrents/src/settings.rs
+msgid "Half the size"
+msgstr "Половини розміру"
+
+#: apps/torrents/src/settings.rs
+msgid "The same size"
+msgstr "Такого самого розміру"
+
+#: apps/torrents/src/settings.rs
+msgid "Twice the size"
+msgstr "Подвійного розміру"
+
+#: apps/torrents/src/settings.rs
+msgid "5 times the size"
+msgstr "5-кратного розміру"
+
+#: apps/torrents/src/settings.rs
+msgid "Downloads folder"
+msgstr "Папка завантажень"
+
+#: apps/torrents/src/settings.rs
+msgid "Notify when a download finishes"
+msgstr "Сповіщати про завершення завантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Limits"
+msgstr "Обмеження"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum download speed"
+msgstr "Максимальна швидкість завантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Maximum upload speed"
+msgstr "Максимальна швидкість вивантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Stop seeding after uploading"
+msgstr "Зупиняти роздавання після вивантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Compared to the download size"
+msgstr "Порівняно з розміром завантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous downloads"
+msgstr "Одночасні завантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Simultaneous uploads"
+msgstr "Одночасні вивантаження"
+
+#: apps/torrents/src/settings.rs
+msgid "Open a port automatically"
+msgstr "Відкривати порт автоматично"
+
+#: apps/torrents/src/settings.rs
+msgid "Asks your router to allow incoming connections for faster transfers"
+msgstr "Просить ваш маршрутизатор дозволити вхідні з’єднання, щоб прискорити передавання"
+
+#: apps/torrents/src/settings.rs
+msgid "Find peers without trackers"
+msgstr "Знаходити пірів без трекерів"
+
+#: apps/torrents/src/settings.rs
+msgid "Uses DHT and similar methods. Most magnet links require it."
+msgstr "Використовує DHT і подібні методи. Цього потребує більшість magnet-посилань."
+
+#: apps/torrents/src/settings.rs
+msgid "Require encryption"
+msgstr "Вимагати шифрування"
+
+#: apps/torrents/src/settings.rs
+msgid "Helps if your provider slows down BitTorrent. It hides nothing from other peers."
+msgstr "Допомагає, якщо ваш провайдер сповільнює BitTorrent. Від інших пірів це нічого не приховує."
+
+#: apps/torrents/src/source.rs
+msgid "Couldn’t open “{name}”: {error}"
+msgstr "Не вдалося відкрити «{name}»: {error}"
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent."
+msgstr "«{name}» не є торентом."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” isn’t a torrent or is damaged."
+msgstr "«{name}» не є торентом або пошкоджений."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” contains file names that point outside its folder, so it can’t be used."
+msgstr "«{name}» містить назви файлів, які вказують за межі його папки, тому його неможливо використати."
+
+#: apps/torrents/src/source.rs
+msgid "“{name}” uses only BitTorrent v2, which Transmission doesn’t support."
+msgstr "«{name}» використовує лише BitTorrent v2, який Transmission не підтримує."
+
+#: apps/torrents/src/source.rs
+msgid "Torrent {number}"
+msgstr "Торент {number}"

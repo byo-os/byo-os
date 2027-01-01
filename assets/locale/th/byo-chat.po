@@ -1,0 +1,382 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "การสนทนาใหม่…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "แนบไฟล์…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "แก้ไขข้อความล่าสุด"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "การสนทนา"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "แสดงรายละเอียด"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "การสนทนาถัดไป"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "การสนทนาก่อนหน้า"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "เลื่อนไปท้ายสุด"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "แชท"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "การสนทนาใหม่"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "สมาชิก {count} คน"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "ไม่มีการสนทนา"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "ฉบับร่าง: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "คุณ"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "ข้อความจะส่งถึงทุกคนในกลุ่มนี้"
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "ทักทาย {person}"
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "ไม่มีข้อความ"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "แสดงข้อความไม่ได้เนื่องจากบริการข้อความไม่ได้ทำงานอยู่"
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "ไม่พร้อมใช้งาน"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "ไม่ได้เลือกการสนทนา"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "เขียนถึงคนและกลุ่มของคุณ"
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "เพิ่มบุคคล…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "เพิ่มบุคคลเพื่อเขียนข้อความถึง"
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "ใหม่"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "ลบข้อความแล้ว"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "ข้อความใช้งานไม่ได้"
+
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "แก้ไขแล้ว"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "กำลังส่ง…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "ไม่ได้บันทึก"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "ไม่ได้อยู่บนอุปกรณ์เครื่องนี้"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "ข้อความใหม่ {count} ข้อความ"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "คุณไม่ได้อยู่ในกลุ่มนี้แล้ว"
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "คุณเขียนถึง {person} ไม่ได้แล้ว"
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "แก้ไขข้อความ"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "ตอบกลับ {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "ส่งข้อความถึง {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "แนบไฟล์"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "การแสดงความรู้สึก"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "ส่งถึง"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "ไม่มีคน"
+
+#: apps/chat/src/draw.rs
+msgid "Start"
+msgstr "เริ่ม"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "เก็บไว้ที่ด้านบนของรายการ"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "ปิดการแจ้งเตือนของการสนทนานี้"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "สมาชิก"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "แสดงกลุ่มในการตั้งค่า"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "แสดงในการตั้งค่า"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "รูปภาพและไฟล์"
+
+#: apps/chat/src/draw.rs
+msgid "None yet"
+msgstr "ยังไม่มี"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "เปลี่ยนแปลงข้อความไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "ส่งข้อความไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "บีบอัดโฟลเดอร์เพื่อส่ง"
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "หนึ่งข้อความมีไฟล์ได้ไม่เกิน 20 ไฟล์"
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "แนบได้ไม่ครบทุกรายการ"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "เปิดรายการไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "เปิดแอปไฟล์ไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "เปิดอุปกรณ์ไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "บันทึกไฟล์ไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "เพิ่มการแสดงความรู้สึก…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "ส่งอีกครั้ง"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "ระบบจะขอให้อุปกรณ์ของทุกคนในกลุ่มนี้ลบข้อความด้วย อาจมีคนอ่านแล้ว คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "ระบบจะขอให้อุปกรณ์ของอีกฝ่ายลบข้อความด้วย อีกฝ่ายอาจอ่านแล้ว คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "ลบข้อความนี้หรือไม่"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "เพิ่มการแสดงความรู้สึกไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "เปลี่ยนแปลงการสนทนาไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "ลบข้อความไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "เปิดเสียง"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "ทำเครื่องหมายว่าอ่านแล้ว"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "บริการสำหรับสิ่งนี้ไม่ตอบสนอง"
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "วางรูปภาพไม่ได้"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "บันทึกไม่ได้: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "คุณ: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} และอีก {count} คน"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} กำลังเขียน…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} กำลังเขียน…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "กำลังรออุปกรณ์เครื่องอื่น"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "กำลังรอ {people}"
+
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "ส่งไม่ถึง {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "ส่งไม่ถึง"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgid "Read"
+msgstr "อ่านแล้ว"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "{people} อ่านแล้ว"
+
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "ส่งถึงแล้ว"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "ส่งการแจ้งว่าอ่านแล้ว"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "หากปิดตัวเลือกนี้ คุณจะไม่เห็นการแจ้งว่าอ่านแล้วของผู้อื่น"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "แสดงให้ผู้อื่นเห็นเมื่อคุณกำลังเขียน"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "หากปิดตัวเลือกนี้ คุณจะไม่เห็นเมื่อผู้อื่นกำลังเขียน"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "แสดงการแจ้งเตือน"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "บันทึกรูปภาพโดยอัตโนมัติ"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "ไม่เกินรูปละ 20 MB"

@@ -1,0 +1,697 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "Tìm kiếm podcast trực tuyến?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "Tìm kiếm sách nói miễn phí trực tuyến?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "Nội dung tìm kiếm “{text}” và địa chỉ IP của bạn được gửi đến api.podcastindex.org, máy chủ của Podcast Index LLC, một danh mục podcast miễn phí. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "Nội dung tìm kiếm “{text}” và địa chỉ IP của bạn được gửi đến librivox.org, nơi các tình nguyện viên đọc những cuốn sách thuộc phạm vi công cộng tại Hoa Kỳ. Không có gì được gửi cho đến khi bạn đồng ý."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "Nếu bạn đồng ý, máy chủ này cũng nhận các tìm kiếm sau này của bạn. Yêu cầu có kèm tên của ứng dụng này. Không có gì được gửi trong khi bạn nhập. Thông tin về podcast bạn theo dõi và nội dung bạn nghe không được gửi."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "Nếu bạn đồng ý, máy chủ này cũng nhận các tìm kiếm sau này của bạn. Yêu cầu có kèm tên của ứng dụng này. Không có gì được gửi trong khi bạn nhập. Khi bạn tải một cuốn sách về, các tệp đến từ máy chủ của Internet Archive (archive.org), nơi cũng nhận địa chỉ IP của bạn."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "Không thể liên lạc với máy chủ."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "Tệp không còn trên máy chủ."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "Không thể lưu tệp. Có thể không đủ dung lượng."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "Máy chủ mất quá nhiều thời gian."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "Tệp quá lớn."
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "Kết nối đã bị gián đoạn."
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "Podcast"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "Mới nhất"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "Tiếp theo"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "Sách nói"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Following"
+msgstr "Đang theo dõi"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "Mở sách nói…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "Theo dõi một podcast"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "Tiến 30 giây"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "Lùi 15 giây"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep"
+msgstr "Ngủ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "Ngủ: {minutes} phút"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "Ngủ: khi kết thúc"
+
+#: apps/podcasts/src/draw.rs
+msgid "Position"
+msgstr "Vị trí"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "Hiển thị {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "Đang phát"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "Hiển thị chi tiết"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "Không có kết quả cho “{text}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "Không có gì được gửi."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "Nguồn tin này không có tập nào."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "Trang web này có nhiều nguồn tin."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "Đang tải “{title}”…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "Sách này không có tệp nào."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "Đang tải về “{title}”"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "Không thể nhập các podcast"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "Tệp này không có danh sách podcast."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "Đã nhập {count} podcast"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "Không thể xuất các podcast"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "Không thể lưu tệp."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "Các bản tải về có thể dùng tối đa {limit} GB. Bạn có thể thay đổi mức này trong Cài đặt."
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "Không đủ dung lượng cho bản tải về này"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "Không thể lưu sách nói"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "Không thể đổi tên thư mục của sách."
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "Được cho phép"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "Không thể lưu các thay đổi của bạn"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "Có thể không đủ dung lượng trên đĩa."
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "Nhập podcast"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "Xuất podcast"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "Mở sách nói"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "Bỏ theo dõi “{podcast}”?"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "Các bản tải về và vị trí đang nghe trong các tập sẽ bị gỡ bỏ."
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "Bỏ theo dõi"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "Theo dõi một podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "Tìm sách nói miễn phí…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "Nhập podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "Xuất podcast…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Phát lại"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "Chương trước"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "Chương hoặc tập tiếp theo"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "Chậm hơn"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "Nhanh hơn"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "Hẹn giờ ngủ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "Thêm dấu trang"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "Đi tới mục đang phát"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "Ẩn các tập đã phát"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} phút"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "Hết chương"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "Hết sách"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "Hết tập"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "Phát tiếp theo"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "Gỡ bỏ khỏi Tiếp theo"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "Thêm vào Tiếp theo"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "Gỡ bỏ bản tải về"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "Hủy tải về"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "Đánh dấu là chưa phát"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "Đánh dấu là đã phát"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "Đi tới podcast"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "Mở trang web"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "Đánh dấu tất cả là đã phát"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "Bỏ theo dõi…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "Đánh dấu là chưa nghe xong"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "Đánh dấu là đã nghe xong"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "Gỡ bỏ khỏi Sách nói"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} đã nhận quá nhiều yêu cầu. Hãy thử lại sau."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} không thể tìm kiếm (lỗi {number})."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} mất quá nhiều thời gian để phản hồi."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "Không thể liên lạc với {name}."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "Không thể đọc phản hồi của Podcast Index."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "Không thể đọc phản hồi của LibriVox."
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "Tập"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "Sách nói"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "Sách nói miễn phí"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "còn {duration}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "Đã phát"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number}/{count} tệp"
+
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "Đang chờ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "Đã tạm dừng · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} mới"
+
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "Đã hoàn tất"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "Đã tải về"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "Không có tập"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "Đặt sách nói vào thư mục “{folder}” hoặc mở từ nơi khác."
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "Không có sách nói"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "Không có bản tải về"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "Không có podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "Các tập mới của podcast bạn theo dõi xuất hiện tại đây."
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "Tìm sách nói miễn phí"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "Thêm các tập từ menu của chúng. Các tập được phát lần lượt."
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "Không có gì tiếp theo"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "Tập này không còn khả dụng"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "Không có chương"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "Không có ghi chú"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "Chương {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "Không có bản chép lời"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "Sách nói này không còn khả dụng"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "Dấu trang {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "Gỡ bỏ dấu trang"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Chương"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} tệp"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "Tên sách hoặc tác giả"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "Tìm kiếm trên LibriVox"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox có các sách nói miễn phí do tình nguyện viên đọc. Tên sách được tìm theo phần đầu, tác giả được tìm theo họ."
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "Địa chỉ hoặc tên"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "Địa chỉ hoặc tên của podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "Nhập địa chỉ của podcast hoặc trang web của podcast, hoặc nhập tên để tìm kiếm trên Podcast Index."
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "Kết quả"
+
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "Theo dõi"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "Các bản ghi đến từ LibriVox và Internet Archive."
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "Không thể phát nội dung này."
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "Hỏi trước"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Mỗi 30 phút"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "Mỗi giờ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "6 giờ một lần"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "Hằng ngày"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "Thủ công"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "Tập mới nhất của mỗi podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "3 tập mới nhất của mỗi podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "5 tập mới nhất của mỗi podcast"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "Không giới hạn"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "Kiểm tra tập mới"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "Tiếp tục với danh sách Tiếp theo"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "Tự động tải về"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "Gỡ bỏ các bản tải về đã phát"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "Giới hạn dung lượng"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "Các tập đã phát được gỡ bỏ trước"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "Thư mục sách nói"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "Thư mục sách nói trong thư mục chính"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "Tìm kiếm podcast trực tuyến"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "Gửi nội dung tìm kiếm của bạn đến Podcast Index"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "Tìm kiếm sách nói miễn phí trực tuyến"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "Gửi nội dung tìm kiếm của bạn đến LibriVox"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} giờ"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} giờ {minutes} phút"

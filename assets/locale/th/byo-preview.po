@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/preview/src/lib.rs
+msgid "This file no longer exists"
+msgstr "ไม่มีไฟล์นี้แล้ว"
+
+#: services/preview/src/lib.rs
+msgid "You don’t have permission to open this file"
+msgstr "คุณไม่มีสิทธิ์เปิดไฟล์นี้"
+
+#: services/preview/src/lib.rs
+msgid "This file can’t be opened"
+msgstr "เปิดไฟล์นี้ไม่ได้"
+
+#: services/preview/src/lib.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} รายการ"
+
+#: services/preview/src/lib.rs
+msgid "Stored in the cloud. Open to download."
+msgstr "จัดเก็บอยู่ในคลาวด์ เปิดเพื่อดาวน์โหลด"
+
+#: services/preview/src/lib.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} ไบต์"

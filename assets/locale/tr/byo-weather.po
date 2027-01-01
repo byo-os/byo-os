@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "Sunucu değişti. Yeniden deneyin."
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "Sunucuya ulaşılamıyor."
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "Sunucu geçersiz bir yanıt gönderdi."
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "Sunucu isteği reddetti."
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "Sunucu bir hata bildirdi."
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "Hiç yer yok."
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "Böyle bir yer yok."
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "Geri alınacak bir şey yok."
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "Koordinatlar geçerli değil."
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "Ad eksik."
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "Arama metni eksik."
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "Hava durumu verileri: MET Norway"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "Çoğunlukla açık"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "Parçalı bulutlu"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "Bulutlu"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "Sis"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "Yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "Yağmur ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "Sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "Gök gürültülü sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "Hafif yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "Hafif yağmur ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "Hafif sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "Gök gürültülü hafif sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "Şiddetli yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "Şiddetli yağmur ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "Şiddetli sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "Gök gürültülü şiddetli sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "Karla karışık yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "Karla karışık yağmur ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "Karla karışık sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "Gök gürültülü, karla karışık sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "Hafif karla karışık yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "Hafif karla karışık yağmur ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "Hafif karla karışık sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "Gök gürültülü, hafif karla karışık sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "Şiddetli karla karışık yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "Şiddetli karla karışık yağmur ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "Şiddetli karla karışık sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "Gök gürültülü, şiddetli karla karışık sağanak yağmur"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "Kar"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "Kar ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "Sağanak kar"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "Gök gürültülü sağanak kar"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "Hafif kar"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "Hafif kar ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "Hafif sağanak kar"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "Gök gürültülü hafif sağanak kar"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "Yoğun kar"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "Yoğun kar ve gök gürültüsü"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "Yoğun sağanak kar"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "Gök gürültülü yoğun sağanak kar"

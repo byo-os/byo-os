@@ -1,0 +1,755 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "Aturan Baru…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "Terapkan Perubahan"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "Kembalikan Perubahan"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "Cari program"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "Aturan Baru"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Urungkan dan Ulangi"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "Kembalikan"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "Tidak merespons"
+
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "Aktivitas"
+
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "Uji"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "Sambungan Masuk"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "Sambungan Aplikasi"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "Aturan Aplikasi"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "Tutup"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "Perubahan Anda berlaku setelah Anda mengizinkannya."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "Menunggu konfirmasi…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "“log-only” aktif di system.toml. Aturan diperiksa dan ditampilkan di Aktivitas, tetapi tidak diberlakukan."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "Tidak ada yang diblokir"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "Sesi dimulai dengan --safe. Aturan Anda berlaku lagi setelah sistem dimulai secara normal."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "Aturan Anda dimatikan"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "Beberapa aturan Anda tidak dapat dibaca dan tidak digunakan"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "Tidak Ada Aturan"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "Tidak Ada Aktivitas"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "Tindakan yang diblokir aturan muncul di sini."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "Tidak ada hasil untuk “{query}”"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "Aturan Anda"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "Aturan Anda untuk profil “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "Berlaku untuk semua program dengan profil ini"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "Aturan untuk program ini"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "Dari system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "Profil “{name}”"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+msgid "Running"
+msgstr "Berjalan"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "Tidak berjalan"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "Di system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "Profil yang ditetapkan menurut nama: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "Mencakup profil {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "Tidak digunakan oleh program apa pun"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "Digunakan oleh {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "Aturan yang lebih tinggi dalam daftar diutamakan."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "Desktop bergantung pada program ini, jadi aturan Anda tidak dapat menolak apa pun untuknya."
+
+#: apps/rules/src/draw.rs
+msgid "Deny"
+msgstr "Tolak"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "Untuk semua program bernama {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "Tidak berpengaruh pada program ini"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "Lainnya"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "Aturan baru untuk semua program bernama {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "Aturan untuk semua program bernama {name}"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "Aturan baru untuk “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "Aturan untuk “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "Aturan baru untuk semua program dengan profil “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "Aturan untuk semua program dengan profil “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "Program yang sudah berjalan harus dibuka ulang untuk aturan ini."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "Hanya berlaku untuk {program}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "Diizinkan"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "Hanya dicatat"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "Diblokir"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "Tolak…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "Izinkan…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "Aturan: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "Tampilkan Aturan"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "Sertakan tindakan yang diizinkan"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "Menampilkan aturan yang menentukan suatu tindakan. Perubahan Anda yang belum diterapkan disertakan."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "Menampilkan aturan yang menentukan suatu tindakan."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Program"
+
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Tindakan"
+
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "Penerima"
+
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "Apa pun"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "Gunakan * untuk semua"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "Edit Aturan"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "Aturan"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "Jenis aturan"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "Firewall"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "Protokol Desktop"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "Tidak Berjalan"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "Profil"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "Aturan tidak dapat dibaca"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "Buka Firewall dari peluncur atau dock. Firewall tidak diizinkan melihat aturan jika dimulai dari terminal."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "Orchestrator tidak merespons."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "Aturan tidak dapat dimuat"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "Aturan tidak dapat menggambarkan tindakan ini dengan tepat."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "Hanya system.toml yang dapat mengizinkan ini."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "Terapkan perubahan Anda sebelum menutup?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "Perubahan Anda pada aturan akan hilang jika tidak diterapkan."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "Jangan Terapkan"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "Pengujian tidak dapat dijalankan"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "Orchestrator melaporkan: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "Meminta izin"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "Tidak diizinkan"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "Izinkan Layanan atau Port"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "Layanan firewall jaringan tidak berjalan."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "Buka Firewall dari peluncur atau dock, lalu coba lagi."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "Masukkan nama layanan, atau port seperti 8080/tcp."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "Hapus aturan untuk SSH?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "Anda mungkin tidak dapat lagi menyambung ke komputer ini dari komputer lain."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "Hapus aturan untuk “{program}”?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "Anda akan ditanya lagi saat diperlukan berikutnya."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "Perubahan tidak dapat dilakukan"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "Menginstal {name}…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "Firewall Tidak Tersedia"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "Aturan firewall tidak dapat dimuat"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "Dikelola oleh {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "Sambungan masuk lainnya"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "Untuk jaringan yang tidak ditetapkan ke zona lain"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "Zona default"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "Blokir semua sambungan masuk"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "Mode siluman"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "Buka Pengaturan Sistem…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "Aturan"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "Diizinkan di zona “{zone}”"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "Kata sandi administrator diperlukan."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "Tidak Ada Aplikasi"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "Izinkan Layanan atau Port…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "Untuk semua jaringan"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "Di zona “{zone}”"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "Layanan atau port"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh atau 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch Mati"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "Nyalakan untuk mengontrol ke mana aplikasi menyambung."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "Keluar dari aplikasi OpenSnitch untuk melihat sambungan dan aturannya di sini."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch Terbuka"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "Konfigurasinya berisi alamat komputer lain."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch Dikelola dari Jarak Jauh"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "Tidak Ada Sambungan"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "Sambungan yang dibuat aplikasi muncul di sini."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "Jawaban Anda atas pertanyaan tentang sambungan muncul di sini."
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "Selalu Tolak"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "Selalu Izinkan"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "Tidak ada aturan"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "Aplikasi apa pun"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "Hingga dimulai ulang"
+
+#. this becomes the {what} in “Remove {what}”
+#: apps/rules/src/network_draw.rs
+msgid "the rule for “{app}”"
+msgstr "aturan untuk “{app}”"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Mengizinkan semuanya, termasuk mengetik di aplikasi lain dan melihat layar Anda."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Mengizinkan pembacaan kata sandi Anda selama tidak terkunci."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Mengizinkan pembacaan atau simulasi ketikan dan klik Anda."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Mengizinkan melihat apa yang ada di layar Anda."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Mengizinkan pembacaan apa yang telah Anda salin."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Mengizinkan memulai, menghentikan, atau mengubah program lain."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Mengizinkan perubahan pada apa yang dapat disambungi orang lain di komputer ini."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Berlaku untuk lebih dari satu program."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Beberapa bagian desktop mungkin berhenti berfungsi."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "Membuat objek"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "Tipe objek"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "Melihat objek"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "Merender objek"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "Mengirim peristiwa"
+
+#: apps/rules/src/words.rs
+msgid "Event"
+msgstr "Acara"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "Membaca peristiwa"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "Mengirim permintaan"
+
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "Permintaan"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "Menjawab permintaan"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "Memulai program"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "Menghentikan program"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "Mengatur variabel lingkungan"
+
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "Variabel"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "Semuanya"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {Membuat objek dari semua tipe} other {Membuat objek {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {Melihat objek dari semua tipe} other {Melihat objek {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {Merender objek dari semua tipe} other {Merender objek {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Mengirim semua peristiwa} other {Mengirim peristiwa {names}}} ke {objects, select, all {semua tipe} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Membaca semua peristiwa} other {Membaca peristiwa {names}}} dari {objects, select, all {semua tipe} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Mengirim semua permintaan} other {Mengirim permintaan {names}}} ke {objects, select, all {semua tipe} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Menjawab semua permintaan} other {Menjawab permintaan {names}}} untuk {objects, select, all {semua tipe} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {Memulai semua program} other {Memulai {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {Menghentikan semua program} other {Menghentikan {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {Mengatur semua variabel lingkungan} other {Mengatur {objects}}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action} di semua program"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action} di {programs}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "Aturan ini tidak valid: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "Perubahan tidak diizinkan"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "Perubahan lain sedang menunggu konfirmasi."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "Aturan telah berubah sementara itu. Periksa perubahan Anda, lalu terapkan lagi."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "File berisi aturan Anda tidak dapat ditulis."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "Perubahan harus dikonfirmasi, tetapi byo-permissions tidak berjalan."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "Perubahan tidak dapat diterapkan"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "Program selalu dapat mengirim ini ke objeknya sendiri."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "Ditentukan oleh izin “{name}” di Pengaturan."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "Ditentukan oleh “{rule}”, yang dimiliki system.toml untuk program ini."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "Ditentukan oleh “{rule}” di profil “{name}”."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "Ditentukan oleh aturan Anda “{rule}”."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "Tidak ada aturan yang mencakup ini."

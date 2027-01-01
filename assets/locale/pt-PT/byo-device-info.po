@@ -1,0 +1,1042 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Guardar relatório…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Guardar relatório com nomes, endereços e números de série…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Copiar secção"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Secção anterior"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Secção seguinte"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Informações do dispositivo"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Resultados da pesquisa"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} resultado"
+msgstr[1] "{count} resultados"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Secções"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "A recolher informações…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Nenhuma informação disponível"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Este computador"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Software de suporte"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Máquina virtual"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Portátil"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "Tudo-em-um"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Servidor"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Placa única"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Modelo"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Processador"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "Gráficos"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Placa-mãe"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Número de série"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Sistema"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Sistema operativo"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Kernel"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Tempo de atividade"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Família {family}, modelo {model}, revisão {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Fabricante"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Arquitetura"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Microcódigo"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Processadores"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Núcleos"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Threads"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Frequência máxima"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Frequência mínima"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Regulador"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Funcionalidades"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Suportado"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} de dados"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} de instruções"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Caches"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "Ficheiros em cache"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "A aguardar escrita"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Partilhada"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "Instalado"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Módulo {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Velocidade"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Número da peça"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Controlador"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Versão do controlador"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Em utilização"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Memória em utilização"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Barramento"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Monitor integrado"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} polegadas ({width} × {height} cm)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Resolução nativa"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Fabrico"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Ligado a"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Sistema"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Pastas pessoais"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Arranque"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Cartão de memória"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Unidade ótica"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Disco virtual"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Disco amovível"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Disco rígido"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Partição {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Ponte"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN ou máquina virtual"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Virtual"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Endereços"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Router"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Sinal"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "Recebidos"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "Enviada"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "Endereço MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "Servidores DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Adaptador {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Interface"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Chips"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Dispositivo desconhecido"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Energia"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "Versão USB"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Porta"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Fabricante da placa"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "Ligação"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Ecrã tátil"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Comando de jogos"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Rato"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Botões"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Integrado"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Integrado (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Integrado (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "Ligação"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Fonte de alimentação ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Ligada à corrente, não está a carregar"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "A carregar"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "A descarregar"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Carregada"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Bateria ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Nível"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Estado de saúde"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Capacidade com carga completa"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Número de ciclos"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Tensão"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Tecnologia"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Temperatura {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} rpm"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Ventoinha {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Potência {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Tensão {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Corrente {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Temperaturas"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Compilação do kernel"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Pacotes"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Processador ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "Gráficos ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Disco ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Placa-mãe ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+msgstr[1] "{count} bytes"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Atividade"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Carga média (1, 5, 15 min)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Utilização dos núcleos"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Núcleo {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Utilização"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Disponível"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Swap em utilização"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Amovível, só de leitura"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Amovível"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Só de leitura"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "Formato"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Ponto de montagem"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Identificador do modelo"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Número do modelo"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID do hardware"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Desempenho"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Eficiência"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Nível {number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Frequência"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "Núcleos de {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 de instruções"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 de dados"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Módulo"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Ligado, monitor principal"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Resolução"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Escala para"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Disco"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Interno"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Externo"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Localização"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Canal"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Sinal e ruído"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Segurança"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Adaptador"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Chip"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "esquerda {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "direita {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "caixa {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Saída e entrada"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Saída"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Entrada"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "Predefinido para"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Canais de saída"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Canais de entrada"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Taxa de amostragem"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Ranhura"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Velocidade da ligação"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Largura da ligação"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Rato ou trackpad"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Toque ou caneta"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Estado"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Fonte de alimentação"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Disco de arranque"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Proteção da integridade do sistema"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Utilizador"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} restantes"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "A recolher informações sobre este computador"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Guardar relatório"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Texto"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Não foi possível guardar o relatório"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Descrição geral"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Monitores"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Dispositivos de entrada"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Sensores"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Software"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} de {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dia"
+msgstr[1] "{count} dias"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} hora"
+msgstr[1] "{count} horas"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} minuto"
+msgstr[1] "{count} minutos"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Menos de um minuto"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Informações do dispositivo, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Versão {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (recomendado)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Escala"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Silenciado"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Ligação Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Ligação Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "Ligação VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "Ligação {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Intensidade do sinal"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Encriptado"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Estado atual"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "Tempo até à carga completa"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Tempo restante"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Baixo consumo"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Alto desempenho"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Perfil de energia"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Componentes do ambiente de trabalho"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Não responde"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "Em execução"

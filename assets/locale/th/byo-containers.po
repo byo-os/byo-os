@@ -1,0 +1,912 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/containers/src/apple.rs
+msgid "The response of “container” couldn’t be read."
+msgstr "อ่านคำตอบของ “container” ไม่ได้"
+
+#: apps/containers/src/apple.rs
+msgid "macOS, one virtual machine for each container"
+msgstr "macOS หนึ่งเครื่องเสมือนต่อหนึ่งคอนเทนเนอร์"
+
+#: apps/containers/src/apple.rs
+msgid "This container doesn’t exist anymore."
+msgstr "ไม่มีคอนเทนเนอร์นี้แล้ว"
+
+#: apps/containers/src/apple.rs
+msgid "This engine can’t pause containers."
+msgstr "เอนจินนี้พักคอนเทนเนอร์ไม่ได้"
+
+#: apps/containers/src/apple.rs
+#: apps/containers/src/docker.rs
+msgid "This container has no shell."
+msgstr "คอนเทนเนอร์นี้ไม่มีเชลล์"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t responding."
+msgstr "เอนจินไม่ตอบสนอง"
+
+#: apps/containers/src/backend.rs
+msgid "The connection to the engine was lost: {error}"
+msgstr "การเชื่อมต่อกับเอนจินขาดหาย: {error}"
+
+#: apps/containers/src/backend.rs
+msgid "The engine isn’t running."
+msgstr "เอนจินไม่ได้ทำงานอยู่"
+
+#: apps/containers/src/backend.rs
+msgid "You don’t have permission to use the engine."
+msgstr "คุณไม่มีสิทธิ์ใช้เอนจิน"
+
+#: apps/containers/src/backend.rs
+#: apps/containers/src/model.rs
+msgid "Stopped"
+msgstr "หยุดแล้ว"
+
+#: apps/containers/src/compose.rs
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/compose.rs
+msgid "Install the package “docker-compose” to use Compose projects."
+msgstr "ติดตั้งแพ็กเกจ “docker-compose” เพื่อใช้โปรเจกต์ Compose"
+
+#: apps/containers/src/docker.rs
+msgid "Ended because it ran out of memory"
+msgstr "สิ้นสุดเนื่องจากหน่วยความจำไม่พอ"
+
+#: apps/containers/src/docker.rs
+msgid "The engine returned error {status}."
+msgstr "เอนจินแจ้งข้อผิดพลาด {status}"
+
+#: apps/containers/src/docker.rs
+msgid "This socket doesn’t belong to a container engine."
+msgstr "ซ็อกเก็ตนี้ไม่ใช่ของเอนจินคอนเทนเนอร์"
+
+#: apps/containers/src/docker.rs
+msgid "The engine’s response couldn’t be read."
+msgstr "อ่านคำตอบของเอนจินไม่ได้"
+
+#: apps/containers/src/draw.rs
+msgid "Run Image…"
+msgstr "เรียกใช้อิมเมจ…"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image…"
+msgstr "ดึงอิมเมจ…"
+
+#: apps/containers/src/draw.rs
+msgid "Open Compose File…"
+msgstr "เปิดไฟล์ Compose…"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume…"
+msgstr "โวลุ่มใหม่…"
+
+#: apps/containers/src/draw.rs
+msgid "New Network…"
+msgstr "เครือข่ายใหม่…"
+
+#: apps/containers/src/draw.rs
+msgid "Clean Up…"
+msgstr "ล้างข้อมูล…"
+
+#: apps/containers/src/draw.rs
+msgid "Copy Name"
+msgstr "คัดลอกชื่อ"
+
+#: apps/containers/src/draw.rs
+msgid "Copy ID"
+msgstr "คัดลอก ID"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Container"
+msgstr "คอนเทนเนอร์"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Start"
+msgstr "เริ่ม"
+
+#: apps/containers/src/draw.rs
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: apps/containers/src/draw.rs
+msgid "Force Stop"
+msgstr "บังคับหยุด"
+
+#: apps/containers/src/draw.rs
+msgid "Show Logs"
+msgstr "แสดงบันทึกการทำงาน"
+
+#: apps/containers/src/draw.rs
+msgid "Open Terminal"
+msgstr "เปิดเทอร์มินัล"
+
+#: apps/containers/src/draw.rs
+msgid "Open in Browser"
+msgstr "เปิดในเบราว์เซอร์"
+
+#: apps/containers/src/draw.rs
+msgctxt "menu"
+msgid "Compose"
+msgstr "Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Up"
+msgstr "Compose Up"
+
+#: apps/containers/src/draw.rs
+msgid "Compose Down"
+msgstr "Compose Down"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/main.rs
+msgid "Containers"
+msgstr "คอนเทนเนอร์"
+
+#: apps/containers/src/draw.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Volumes"
+msgstr "โวลุ่ม"
+
+#: apps/containers/src/draw.rs
+msgid "Networks"
+msgstr "เครือข่าย"
+
+#: apps/containers/src/draw.rs
+msgid "Look for Engines"
+msgstr "ค้นหาเอนจิน"
+
+#: apps/containers/src/draw.rs
+msgid "Info"
+msgstr "ข้อมูล"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Logs"
+msgstr "บันทึกการทำงาน"
+
+#: apps/containers/src/draw.rs
+msgid "Terminal"
+msgstr "เทอร์มินัล"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/model.rs
+msgid "Running"
+msgstr "กำลังทำงาน"
+
+#: apps/containers/src/draw.rs
+msgid "Not running"
+msgstr "ไม่ได้ทำงานอยู่"
+
+#: apps/containers/src/draw.rs
+msgid "Unavailable"
+msgstr "ไม่พร้อมใช้งาน"
+
+#: apps/containers/src/draw.rs
+msgid "Not supported"
+msgstr "ไม่รองรับ"
+
+#: apps/containers/src/draw.rs
+msgid "Engines"
+msgstr "เอนจิน"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/settings.rs
+msgid "Engine"
+msgstr "เอนจิน"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run Image"
+msgstr "เรียกใช้อิมเมจ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Run"
+msgstr "เรียกใช้"
+
+#: apps/containers/src/draw.rs
+msgid "Pull Image"
+msgstr "ดึงอิมเมจ"
+
+#: apps/containers/src/draw.rs
+msgid "New Volume"
+msgstr "โวลุ่มใหม่"
+
+#: apps/containers/src/draw.rs
+msgid "New Network"
+msgstr "เครือข่ายใหม่"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Clean Up"
+msgstr "ล้างข้อมูล"
+
+#: apps/containers/src/draw.rs
+msgid "Starting {name}…"
+msgstr "กำลังเริ่ม {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "This can take a few minutes."
+msgstr "อาจใช้เวลาสองสามนาที"
+
+#: apps/containers/src/draw.rs
+msgid "Start {name}"
+msgstr "เริ่ม {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Looking for container engines…"
+msgstr "กำลังค้นหาเอนจินคอนเทนเนอร์…"
+
+#: apps/containers/src/draw.rs
+msgid "No container engine is running"
+msgstr "ไม่มีเอนจินคอนเทนเนอร์ที่ทำงานอยู่"
+
+#: apps/containers/src/draw.rs
+msgid "Connecting to {name}…"
+msgstr "กำลังเชื่อมต่อกับ {name}…"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t running"
+msgstr "{name} ไม่ได้ทำงานอยู่"
+
+#: apps/containers/src/draw.rs
+msgid "You don’t have permission to use {name}"
+msgstr "คุณไม่มีสิทธิ์ใช้ {name}"
+
+#: apps/containers/src/draw.rs
+msgid "Only administrators and members of the group “docker” can use it. Members of this group have full access to this computer. After you’ve been added, log out and back in."
+msgstr "เฉพาะผู้ดูแลระบบและสมาชิกของกลุ่ม “docker” เท่านั้นที่ใช้ได้ สมาชิกของกลุ่มนี้เข้าถึงคอมพิวเตอร์เครื่องนี้ได้ทั้งหมด หลังจากที่คุณถูกเพิ่มเข้ากลุ่มแล้ว ให้ออกจากระบบแล้วเข้าสู่ระบบใหม่"
+
+#: apps/containers/src/draw.rs
+msgid "{name} isn’t available"
+msgstr "{name} ไม่พร้อมใช้งาน"
+
+#: apps/containers/src/draw.rs
+msgctxt "date"
+msgid "Created"
+msgstr "สร้างเมื่อ"
+
+#: apps/containers/src/draw.rs
+msgid "Used by"
+msgstr "ใช้โดย"
+
+#: apps/containers/src/draw.rs
+msgid "State"
+msgstr "สถานะ"
+
+#: apps/containers/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Driver"
+msgstr "ไดรเวอร์"
+
+#: apps/containers/src/draw.rs
+msgid "Subnet"
+msgstr "ซับเน็ต"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Image"
+msgstr "รูปภาพ"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Ports"
+msgstr "พอร์ต"
+
+#: apps/containers/src/draw.rs
+msgid "No Images"
+msgstr "ไม่มีอิมเมจ"
+
+#: apps/containers/src/draw.rs
+msgid "Pull an image to download it."
+msgstr "ดึงอิมเมจเพื่อดาวน์โหลด"
+
+#: apps/containers/src/draw.rs
+msgid "No Volumes"
+msgstr "ไม่มีโวลุ่ม"
+
+#: apps/containers/src/draw.rs
+msgid "Volumes keep the data of containers."
+msgstr "โวลุ่มใช้เก็บข้อมูลของคอนเทนเนอร์"
+
+#: apps/containers/src/draw.rs
+msgid "No Networks"
+msgstr "ไม่มีเครือข่าย"
+
+#: apps/containers/src/draw.rs
+msgid "No Containers"
+msgstr "ไม่มีคอนเทนเนอร์"
+
+#: apps/containers/src/draw.rs
+msgid "Run an image to create one."
+msgstr "เรียกใช้อิมเมจเพื่อสร้างคอนเทนเนอร์"
+
+#: apps/containers/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed ({id})"
+msgstr "ไม่มีชื่อ ({id})"
+
+#. a network with this driver that has no connection to others
+#: apps/containers/src/draw.rs
+msgid "{driver}, internal"
+msgstr "{driver}, ภายใน"
+
+#: apps/containers/src/draw.rs
+msgid "{running} of {total} running"
+msgstr "ทำงานอยู่ {running} จาก {total}"
+
+#: apps/containers/src/draw.rs
+msgid "Working…"
+msgstr "กำลังทำงาน…"
+
+#: apps/containers/src/draw.rs
+msgid "CPU {cpu}"
+msgstr "CPU {cpu}"
+
+#: apps/containers/src/draw.rs
+msgid "Memory {size}"
+msgstr "หน่วยความจำ {size}"
+
+#: apps/containers/src/draw.rs
+msgid "Copy All"
+msgstr "คัดลอกทั้งหมด"
+
+#: apps/containers/src/draw.rs
+msgid "Scroll to Bottom"
+msgstr "เลื่อนไปท้ายสุด"
+
+#: apps/containers/src/draw.rs
+msgid "The container isn’t running."
+msgstr "คอนเทนเนอร์ไม่ได้ทำงานอยู่"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Unless stopped"
+msgstr "เว้นแต่จะหยุดไว้"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "On failure"
+msgstr "เมื่อล้มเหลว"
+
+#. when a program ended, and the number that it ended with
+#: apps/containers/src/draw.rs
+msgid "{ago}, with code {code}"
+msgstr "{ago} ด้วยรหัส {code}"
+
+#: apps/containers/src/draw.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Command"
+msgstr "คำสั่ง"
+
+#: apps/containers/src/draw.rs
+msgid "Working directory"
+msgstr "ไดเรกทอรีทำงาน"
+
+#: apps/containers/src/draw.rs
+msgid "User"
+msgstr "ผู้ใช้"
+
+#: apps/containers/src/draw.rs
+msgid "Started"
+msgstr "เริ่มเมื่อ"
+
+#: apps/containers/src/draw.rs
+msgid "Ended"
+msgstr "สิ้นสุดแล้ว"
+
+#: apps/containers/src/draw.rs
+msgctxt "noun"
+msgid "Restart"
+msgstr "การเริ่มใหม่"
+
+#: apps/containers/src/draw.rs
+msgid "Restarted"
+msgstr "เริ่มใหม่แล้ว"
+
+#: apps/containers/src/draw.rs
+msgid "{count} time"
+msgid_plural "{count} times"
+msgstr[0] "{count} ครั้ง"
+
+#: apps/containers/src/draw.rs
+msgid "Memory limit"
+msgstr "ขีดจำกัดหน่วยความจำ"
+
+#: apps/containers/src/draw.rs
+msgid "CPU limit"
+msgstr "ขีดจำกัด CPU"
+
+#: apps/containers/src/draw.rs
+msgid "{count} CPU"
+msgid_plural "{count} CPUs"
+msgstr[0] "{count} CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Privileged"
+msgstr "สิทธิ์พิเศษ"
+
+#: apps/containers/src/draw.rs
+msgid "Yes, the container has full access to the host"
+msgstr "ใช่ คอนเทนเนอร์เข้าถึงโฮสต์ได้ทั้งหมด"
+
+#: apps/containers/src/draw.rs
+msgid "Compose project"
+msgstr "โปรเจกต์ Compose"
+
+#: apps/containers/src/draw.rs
+msgid "Only for other containers"
+msgstr "สำหรับคอนเทนเนอร์อื่นเท่านั้น"
+
+#: apps/containers/src/draw.rs
+msgid "Only on this computer"
+msgstr "บนคอมพิวเตอร์เครื่องนี้เท่านั้น"
+
+#: apps/containers/src/draw.rs
+msgid "Mounts"
+msgstr "เมานท์"
+
+#: apps/containers/src/draw.rs
+msgid "Unnamed volume ({id})"
+msgstr "โวลุ่มไม่มีชื่อ ({id})"
+
+#: apps/containers/src/draw.rs
+msgid "Volume “{name}”"
+msgstr "โวลุ่ม “{name}”"
+
+#: apps/containers/src/draw.rs
+msgid "In memory"
+msgstr "ในหน่วยความจำ"
+
+#. {source} is a folder or volume
+#: apps/containers/src/draw.rs
+msgid "{source}, read-only"
+msgstr "{source}, อ่านอย่างเดียว"
+
+#: apps/containers/src/draw.rs
+msgid "Empty"
+msgstr "ว่าง"
+
+#: apps/containers/src/draw.rs
+#: apps/containers/src/sheets.rs
+msgid "Environment"
+msgstr "สภาพแวดล้อม"
+
+#: apps/containers/src/draw.rs
+msgid "Hide Values"
+msgstr "ซ่อนค่า"
+
+#: apps/containers/src/draw.rs
+msgid "Show Values"
+msgstr "แสดงค่า"
+
+#: apps/containers/src/draw.rs
+msgid "System"
+msgstr "ระบบ"
+
+#: apps/containers/src/draw.rs
+msgid "CPUs"
+msgstr "CPU"
+
+#: apps/containers/src/draw.rs
+msgid "Connection"
+msgstr "การเชื่อมต่อ"
+
+#: apps/containers/src/draw.rs
+msgid "Data"
+msgstr "ข้อมูล"
+
+#: apps/containers/src/draw.rs
+msgid "Run…"
+msgstr "เรียกใช้…"
+
+#: apps/containers/src/engines.rs
+msgid "The address of this computer isn’t valid."
+msgstr "ที่อยู่ของคอมพิวเตอร์เครื่องนี้ไม่ถูกต้อง"
+
+#: apps/containers/src/engines.rs
+msgid "Connections with TLS aren’t supported. Use ssh instead."
+msgstr "ไม่รองรับการเชื่อมต่อด้วย TLS ให้ใช้ ssh แทน"
+
+#: apps/containers/src/engines.rs
+msgid "This kind of connection isn’t supported."
+msgstr "ไม่รองรับการเชื่อมต่อประเภทนี้"
+
+#: apps/containers/src/engines.rs
+msgid "Nothing to start"
+msgstr "ไม่มีสิ่งที่จะเริ่ม"
+
+#: apps/containers/src/form.rs
+msgid "Names have at least 2 characters: letters, digits, “_”, “.” and “-”. They start with a letter or digit."
+msgstr "ชื่อต้องมีอย่างน้อย 2 อักขระ: ตัวอักษร ตัวเลข “_”, “.” และ “-” โดยขึ้นต้นด้วยตัวอักษรหรือตัวเลข"
+
+#: apps/containers/src/form.rs
+msgid "Enter the name of an image."
+msgstr "ป้อนชื่อของอิมเมจ"
+
+#: apps/containers/src/form.rs
+msgid "“{image}” isn’t a valid image name."
+msgstr "“{image}” ไม่ใช่ชื่ออิมเมจที่ถูกต้อง"
+
+#: apps/containers/src/form.rs
+msgid "Variable {number} isn’t valid. Enter one per line, such as NAME=value."
+msgstr "ตัวแปรที่ {number} ไม่ถูกต้อง ป้อนบรรทัดละหนึ่งตัวแปร เช่น NAME=value"
+
+#: apps/containers/src/form.rs
+msgid "A quotation mark in the command isn’t closed."
+msgstr "มีเครื่องหมายคำพูดในคำสั่งที่ไม่ได้ปิด"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid port. Enter ports such as 8080:80."
+msgstr "“{text}” ไม่ใช่พอร์ตที่ถูกต้อง ป้อนพอร์ต เช่น 8080:80"
+
+#: apps/containers/src/form.rs
+msgid "“{text}” isn’t a valid volume. Enter volumes such as data:/data or ~/Sites:/srv."
+msgstr "“{text}” ไม่ใช่โวลุ่มที่ถูกต้อง ป้อนโวลุ่ม เช่น data:/data หรือ ~/Sites:/srv."
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t create a folder for the connection: {error}"
+msgstr "สร้างโฟลเดอร์สำหรับการเชื่อมต่อไม่ได้: {error}"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t start ssh: {error}"
+msgstr "เริ่ม ssh ไม่ได้: {error}"
+
+#: apps/containers/src/link.rs
+msgid "The connection was closed."
+msgstr "การเชื่อมต่อถูกปิด"
+
+#: apps/containers/src/link.rs
+msgid "Couldn’t connect to “{host}”: {error}"
+msgstr "เชื่อมต่อกับ “{host}” ไม่ได้: {error}"
+
+#: apps/containers/src/link.rs
+msgid "“{host}” isn’t responding."
+msgstr "“{host}” ไม่ตอบสนอง"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "เริ่ม “{name}” ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t stop “{name}”: {error}"
+msgstr "หยุด “{name}” ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t restart “{name}”: {error}"
+msgstr "เริ่ม “{name}” ใหม่ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pause “{name}”: {error}"
+msgstr "พัก “{name}” ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t resume “{name}”: {error}"
+msgstr "ทำ “{name}” ต่อไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t delete “{name}”: {error}"
+msgstr "ลบ “{name}” ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start {name}: {error}"
+msgstr "เริ่ม {name} ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Pulling “{name}”"
+msgstr "กำลังดึง “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” is running."
+msgstr "“{name}” ทำงานอยู่"
+
+#: apps/containers/src/main.rs
+msgid "“{name}” was pulled."
+msgstr "ดึง “{name}” แล้ว"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t pull “{name}”"
+msgstr "ดึง “{name}” ไม่ได้"
+
+#: apps/containers/src/main.rs
+msgid "Starting the container…"
+msgstr "กำลังเริ่มคอนเทนเนอร์…"
+
+#: apps/containers/src/main.rs
+msgid "Starting “{name}”"
+msgstr "กำลังเริ่ม “{name}”"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t start “{name}”"
+msgstr "เริ่ม “{name}” ไม่ได้"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t create “{name}”: {error}"
+msgstr "สร้าง “{name}” ไม่ได้: {error}"
+
+#: apps/containers/src/main.rs
+msgid "Open Compose File"
+msgstr "เปิดไฟล์ Compose"
+
+#: apps/containers/src/main.rs
+msgid "Compose files"
+msgstr "ไฟล์ Compose"
+
+#: apps/containers/src/main.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/containers/src/main.rs
+msgid "The Compose files of “{project}” weren’t found."
+msgstr "ไม่พบไฟล์ Compose ของ “{project}”"
+
+#: apps/containers/src/main.rs
+msgid "This engine can’t open Compose files."
+msgstr "เอนจินนี้เปิดไฟล์ Compose ไม่ได้"
+
+#: apps/containers/src/main.rs
+msgid "Couldn’t open the browser: {error}"
+msgstr "เปิดเบราว์เซอร์ไม่ได้: {error}"
+
+#: apps/containers/src/model.rs
+msgid "Unhealthy"
+msgstr "ผิดปกติ"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Starting"
+msgstr "กำลังเริ่ม"
+
+#: apps/containers/src/model.rs
+msgid "Restarting"
+msgstr "กำลังเริ่มใหม่"
+
+#: apps/containers/src/model.rs
+msgctxt "state"
+msgid "Created"
+msgstr "สร้างแล้ว"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Deleting…"
+msgstr "กำลังลบ…"
+
+#: apps/containers/src/model.rs
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+#: apps/containers/src/model.rs
+msgid "Exited ({code})"
+msgstr "ออกแล้ว ({code})"
+
+#: apps/containers/src/model.rs
+msgid "Untagged ({id})"
+msgstr "ไม่มีแท็ก ({id})"
+
+#: apps/containers/src/model.rs
+#: apps/containers/src/sheets.rs
+msgid "Build cache"
+msgstr "แคชบิลด์"
+
+#: apps/containers/src/settings.rs
+msgid "Lines to load"
+msgstr "บรรทัดที่จะโหลด"
+
+#: apps/containers/src/settings.rs
+msgid "Show timestamps"
+msgstr "แสดงเวลาบันทึก"
+
+#: apps/containers/src/settings.rs
+msgid "Font size"
+msgstr "ขนาดฟอนต์"
+
+#: apps/containers/src/sheets.rs
+msgid "Stopped containers"
+msgstr "คอนเทนเนอร์ที่หยุดแล้ว"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused images"
+msgstr "อิมเมจที่ไม่ได้ใช้"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused volumes"
+msgstr "โวลุ่มที่ไม่ได้ใช้"
+
+#: apps/containers/src/sheets.rs
+msgid "Unused networks"
+msgstr "เครือข่ายที่ไม่ได้ใช้"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} container"
+msgid_plural "{count} containers"
+msgstr[0] "{count} คอนเทนเนอร์"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} image"
+msgid_plural "{count} images"
+msgstr[0] "{count} อิมเมจ"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} volume"
+msgid_plural "{count} volumes"
+msgstr[0] "{count} โวลุ่ม"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} network"
+msgid_plural "{count} networks"
+msgstr[0] "{count} เครือข่าย"
+
+#: apps/containers/src/sheets.rs
+msgid "the build cache"
+msgstr "แคชบิลด์"
+
+#: apps/containers/src/sheets.rs
+msgid "Nothing was deleted."
+msgstr "ไม่มีสิ่งใดถูกลบ"
+
+#. {items} is a list such as “2 containers and 1 volume”
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}."
+msgstr "ลบ {items} แล้ว"
+
+#: apps/containers/src/sheets.rs
+msgid "Deleted {items}, {size} in total."
+msgstr "ลบ {items} แล้ว รวม {size}"
+
+#: apps/containers/src/sheets.rs
+msgid "{count} item couldn’t be deleted. {error}"
+msgid_plural "{count} items couldn’t be deleted. {error}"
+msgstr[0] "ลบไม่ได้ {count} รายการ {error}"
+
+#: apps/containers/src/sheets.rs
+msgid "This isn’t a valid image name."
+msgstr "ชื่ออิมเมจนี้ไม่ถูกต้อง"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull an image"
+msgstr "ดึงอิมเมจ"
+
+#: apps/containers/src/sheets.rs
+msgid "Pull"
+msgstr "ดึง"
+
+#: apps/containers/src/sheets.rs
+msgid "New volume"
+msgstr "โวลุ่มใหม่"
+
+#: apps/containers/src/sheets.rs
+msgid "New network"
+msgstr "เครือข่ายใหม่"
+
+#: apps/containers/src/sheets.rs
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/containers/src/sheets.rs
+msgid "The container is running and will be stopped."
+msgstr "คอนเทนเนอร์ทำงานอยู่และจะถูกหยุด"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the container will be lost."
+msgstr "การเปลี่ยนแปลงภายในคอนเทนเนอร์จะหายไป"
+
+#: apps/containers/src/sheets.rs
+msgid "The volume {names} will be kept."
+msgid_plural "The volumes {names} will be kept."
+msgstr[0] "โวลุ่ม {names} จะยังคงอยู่"
+
+#: apps/containers/src/sheets.rs
+msgid "Also delete its unnamed volume and the data in it"
+msgid_plural "Also delete its {count} unnamed volumes and the data in them"
+msgstr[0] "ลบโวลุ่มไม่มีชื่อ {count} โวลุ่มและข้อมูลในนั้นด้วย"
+
+#. {names} are other names of the same image
+#: apps/containers/src/sheets.rs
+msgid "The image will also be deleted as {names}."
+msgstr "อิมเมจจะถูกลบในชื่อ {names} ด้วย"
+
+#: apps/containers/src/sheets.rs
+msgid "All data in the volume will be deleted."
+msgstr "ข้อมูลทั้งหมดในโวลุ่มจะถูกลบ"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete “{name}”?"
+msgstr "ลบ “{name}” หรือไม่"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}."
+msgstr "การดำเนินการนี้จะหยุดและลบคอนเทนเนอร์ {containers}"
+
+#: apps/containers/src/sheets.rs
+msgid "This stops and deletes the containers {containers}, and the network {networks}."
+msgid_plural "This stops and deletes the containers {containers}, and the networks {networks}."
+msgstr[0] "การดำเนินการนี้จะหยุดและลบคอนเทนเนอร์ {containers} รวมถึงเครือข่าย {networks}"
+
+#: apps/containers/src/sheets.rs
+msgid "Changes made inside the containers will be lost. Volumes will be kept."
+msgstr "การเปลี่ยนแปลงภายในคอนเทนเนอร์จะหายไป โวลุ่มจะยังคงอยู่"
+
+#: apps/containers/src/sheets.rs
+msgid "Delete the containers of “{project}”?"
+msgstr "ลบคอนเทนเนอร์ของ “{project}” หรือไม่"
+
+#: apps/containers/src/sheets.rs
+msgid "Compose creates and starts everything in these files, which can give containers access to your computer:"
+msgstr "Compose จะสร้างและเริ่มทุกอย่างในไฟล์เหล่านี้ ซึ่งอาจทำให้คอนเทนเนอร์เข้าถึงคอมพิวเตอร์ของคุณได้:"
+
+#: apps/containers/src/sheets.rs
+msgid "Start “{name}”?"
+msgstr "เริ่ม “{name}” หรือไม่"
+
+#: apps/containers/src/sheets.rs
+msgid "Chosen by the engine"
+msgstr "เลือกโดยเอนจิน"
+
+#: apps/containers/src/sheets.rs
+msgid "The one of the image"
+msgstr "ตามอิมเมจ"
+
+#: apps/containers/src/sheets.rs
+msgid "Allow connections from other devices"
+msgstr "อนุญาตการเชื่อมต่อจากอุปกรณ์เครื่องอื่น"
+
+#: apps/containers/src/sheets.rs
+msgid "One per line"
+msgstr "บรรทัดละหนึ่งรายการ"
+
+#: apps/containers/src/sheets.rs
+msgid "Restart automatically"
+msgstr "เริ่มใหม่โดยอัตโนมัติ"
+
+#: apps/containers/src/sheets.rs
+msgid "Looking for unused items…"
+msgstr "กำลังค้นหารายการที่ไม่ได้ใช้…"
+
+#: apps/containers/src/sheets.rs
+msgid "There are no unused items."
+msgstr "ไม่มีรายการที่ไม่ได้ใช้"
+
+#: apps/containers/src/sheets.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "และอีก {count} รายการ"
+
+#: apps/containers/src/terminal.rs
+msgid "No log entries"
+msgstr "ไม่มีบันทึกการทำงาน"
+
+#: apps/containers/src/terminal.rs
+msgid "The session has ended."
+msgstr "เซสชันสิ้นสุดแล้ว"
+
+#: apps/containers/src/terminal.rs
+msgid "Press Enter to start a new session."
+msgstr "กด Enter เพื่อเริ่มเซสชันใหม่"
+
+#: apps/containers/src/tool.rs
+msgid "Unknown error"
+msgstr "ข้อผิดพลาดที่ไม่รู้จัก"

@@ -1,0 +1,564 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "नया सत्र…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "उसी फ़ोल्डर में नया सत्र"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "पुराने सत्र दिखाएँ"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "फ़ाइलें अटैच करें…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "सूची से हटाएँ"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "पिछला जवाब कॉपी करें"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "बातचीत कॉपी करें"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "इमेज या फ़ाइलें पेस्ट करें"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "सत्र ढूँढें…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "सत्र"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "प्रतीक्षा वाले सत्र पर जाएँ"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "अगला सत्र"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "पिछला सत्र"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "अंत तक स्क्रोल करें"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "एजेंट"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "एजेंट जोड़ें…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "रजिस्ट्री से जोड़ें…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "एजेंट प्रबंधित करें"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "विचार दिखाएँ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "एजेंट"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "नया सत्र"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{folder} में {agent}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "पुराने सत्र"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "आपकी प्रतीक्षा में"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "काम चल रहा है…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "शुरू हो रहा है…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "साइन इन ज़रूरी"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "समाप्त"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "पुराने दिखाएँ"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "सत्र शुरू करें"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Claude Code और Codex जैसे एजेंट किसी फ़ोल्डर की फ़ाइलों पर काम करते हैं।"
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "एजेंट का काम पूरा होने पर भेजा जाएगा: {first}"
+msgstr[1] "एजेंट का काम पूरा होने पर {count} संदेश भेजे जाएँगे। अगला: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "{name} को संदेश। फ़ाइलें जोड़ने के लिए @ टाइप करें"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "फ़ाइलें अटैच करें"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{total} में से {used}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "कतार में डालें"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "एजेंट जोड़ें"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "रजिस्ट्री से जोड़ें"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "लिंक खोलें"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} डाउनलोड होगा।"
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "या {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} इंस्टॉल नहीं है।"
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "एजेंट चुनें"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "एजेंट इस फ़ोल्डर की फ़ाइलें पढ़ और बदल सकता है, और प्रोग्राम चला सकता है।"
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "कम जानकारी"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "शुरू करें"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "एजेंट"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} प्रतीक्षा कर रहा है। अगर ब्राउज़र विंडो खुली है, तो वहाँ जारी रखें।"
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} साइन इन ख़ुद संभालता है और ज़रूरी चीज़ें ख़ुद रखता है। यह ऐप आपका पासवर्ड या कुंजी कभी नहीं देखता।"
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "यह एजेंट नहीं बताता कि साइन इन कैसे करें। साइन इन करने के लिए इसे एक बार टर्मिनल में चलाएँ।"
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "कोई आर्ग्युमेंट नहीं"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "टर्मिनल में: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "टर्मिनल में: {command}, इनके साथ: {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "कोई भी प्रोग्राम जोड़ें जो stdin और stdout पर Agent Client Protocol को सपोर्ट करता है। उसकी वेबसाइट पर कमांड दिया होना चाहिए।"
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "कमांड, जैसे my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "एनवायरनमेंट वेरिएबल, जैसे NAME=value, हर पंक्ति में एक"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "रजिस्ट्री से…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agent Client Protocol रजिस्ट्री के एजेंट। इन्हें दूसरे लोग बनाते हैं, और BYO/OS में किसी ने इनकी समीक्षा नहीं की है। शुरू करने पर ये डाउनलोड होते हैं।"
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "सूची लोड हो रही है…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "सूची लोड नहीं की जा सकती: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "शुरू करने पर डाउनलोड होता है"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "इंस्टॉल है"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "इंस्टॉल नहीं है"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "यह लिंक एजेंट ने लिखा है। यह यहाँ ले जाता है:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "यह लिंक एजेंट ने लिखा है। यह वेबसाइट नहीं है, इसलिए आप इसे सिर्फ़ कॉपी कर सकते हैं:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "एजेंट की सेवा नहीं चल रही है"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "फ़ोल्डर चुनें"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "यह फ़ोल्डर मौजूद नहीं है"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "यह नहीं किया जा सका"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "एजेंट की सेवा ने जवाब नहीं दिया।"
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "एजेंट के लिए फ़ोल्डर चुनें"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "पिछली बार उपयोग किया गया"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "नए सत्र"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "एजेंट"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "एजेंट के विचार दिखाएँ"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "एजेंट का काम पूरा होने या उसके प्रतीक्षा में होने पर सूचना दें"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "सिर्फ़ जब उसका सत्र दिख न रहा हो"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} और पंक्ति"
+msgstr[1] "{count} और पंक्तियाँ"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "यह इमेज नहीं दिखाई जा सकती ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "नई, {count} पंक्ति"
+msgstr[1] "नई, {count} पंक्तियाँ"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "पंक्ति {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} और पंक्ति यहाँ नहीं दिखाई गई है"
+msgstr[1] "{count} और पंक्तियाँ यहाँ नहीं दिखाई गई हैं"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "टर्मिनल का आउटपुट अब उपलब्ध नहीं है"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "पूरा हुआ"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "स्थिति {code} के साथ समाप्त हुआ"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "सिग्नल {signal} से समाप्त हुआ"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "प्रतीक्षा में"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "चल रहा है"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "विफल"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "रोका गया"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "कुछ"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "{name} के साथ"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "विचार"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} से॰)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} मि॰)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "यह सत्र बंद है"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "यह सत्र अभी शुरू नहीं हुआ है"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "{name} शुरू हो रहा है…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "अगर यह इंस्टॉल नहीं है, तो पहले डाउनलोड होगा, जिसमें कुछ समय लग सकता है।"
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "{name} को रोका जा रहा है…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} को आपके जवाब की प्रतीक्षा है"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} काम कर रहा है…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "जारी रखने के लिए {name} में साइन इन करें"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "रीस्टार्ट करें"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "योजना"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "योजना, {total} में से {done} पूरे"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "{name} को कमांड चलाने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "{name} को कुछ पढ़ने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "{name} को बदलाव करने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "{name} को कुछ डिलीट करने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "{name} को कुछ स्थानांतरित करने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "{name} को कुछ खोजने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "{name} को कोड चलाने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "{name} को नेटवर्क ऐक्सेस करने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "{name} को दूसरे मोड में जाने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "{name} को टूल का उपयोग करने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "{name} को अपने फ़ोल्डर के बाहर की फ़ाइल पढ़ने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "{name} को ऐसी फ़ाइल बदलने की अनुमति दें जो तय करती है कि प्रोग्राम क्या कर सकते हैं?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "{name} को अपने फ़ोल्डर के बाहर की फ़ाइल बदलने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} का एक सवाल है"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "{name} को वेबसाइट खोलने की अनुमति दें?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "कमांड"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "एजेंट का दिया वर्णन"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "लिंक"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, पंक्ति {line} से"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "पंक्तियाँ"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "वेरिएबल"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (वैकल्पिक)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "इस सत्र के लिए “{folder}” में अनुमति दें"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "इस सत्र के लिए फ़ाइल की अनुमति दें"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "इस सत्र के लिए कमांड की अनुमति दें"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "अस्वीकार करें"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "ब्राउज़र में खोलें"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "न खोलें"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} और"
+msgstr[1] "{count} और"

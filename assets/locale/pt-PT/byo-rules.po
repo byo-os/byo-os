@@ -1,0 +1,755 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "Nova regra…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "Aplicar alterações"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "Reverter alterações"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "Pesquisar programas"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "Nova regra"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Anular e refazer"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "Reverter"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "Não responde"
+
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "Atividade"
+
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "Teste"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "Ligações de entrada"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "Ligações das apps"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "Regras das apps"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "Dispensar"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "As suas alterações aplicam-se assim que as permitir."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "A aguardar confirmação…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "“log-only” está ativado em system.toml. As regras são verificadas e mostradas em Atividade, mas não são aplicadas."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "Nada é bloqueado"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "A sessão foi iniciada com --safe. As suas regras voltam a aplicar-se após o próximo início normal."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "As suas regras estão desativadas"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "Não foi possível ler algumas das suas regras, que não são utilizadas"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "Nenhuma regra"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "Nenhuma atividade"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "As ações que as regras bloqueiam aparecem aqui."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "Sem resultados para “{query}”"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "As suas regras"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "As suas regras para o perfil “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "Aplicam-se a todos os programas com este perfil"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "Regras para este programa"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "De system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "Perfil “{name}”"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+msgid "Running"
+msgstr "Em execução"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "Não está em execução"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "Em system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "Perfis atribuídos por nome: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "Inclui os perfis {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "Não é utilizado por nenhum programa"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "Utilizado por {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "As regras mais acima na lista têm precedência."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "O ambiente de trabalho depende deste programa, pelo que as suas regras não lhe podem recusar nada."
+
+#: apps/rules/src/draw.rs
+msgid "Deny"
+msgstr "Recusar"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "Para todos os programas com o nome {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "Não tem efeito neste programa"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "Mais"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "Nova regra para todos os programas com o nome {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "Regra para todos os programas com o nome {name}"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "Nova regra para “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "Regra para “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "Nova regra para todos os programas com o perfil “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "Regra para todos os programas com o perfil “{name}”"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "Para aplicar esta regra, é necessário reabrir os programas que já estão em execução."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "Aplica-se apenas a {program}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "Permitido"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "Apenas registado"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "Bloqueados"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "Recusar…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "Permitir…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "Regra: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "Mostrar regras"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "Incluir ações permitidas"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "Mostra que regra decide sobre uma ação. As suas alterações não aplicadas são incluídas."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "Mostra que regra decide sobre uma ação."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Programa"
+
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Ação"
+
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "Destinatário"
+
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "Qualquer"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "Utilize * para todos"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "Editar regra"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "Regra"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "Tipo de regra"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "Firewall"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "Protocolo do ambiente de trabalho"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "Sem execução"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "Perfis"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "Não foi possível ler as regras"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "Abra a Firewall a partir do Iniciador ou da Dock. Não tem permissão para ver as regras quando é iniciada a partir de um terminal."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "O orquestrador não responde."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "Não foi possível carregar as regras"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "Uma regra não consegue descrever exatamente esta ação."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "Só system.toml pode permitir isto."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "Aplicar as suas alterações antes de fechar?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "As suas alterações às regras perder-se-ão se não as aplicar."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "Não aplicar"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "Não foi possível executar o teste"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "O orquestrador comunicou: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "Pede permissão"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "Não permitido"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "Permitir serviço ou porta"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "O serviço da firewall de rede não está em execução."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "Abra a Firewall a partir do Iniciador ou da Dock e tente novamente."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "Introduza o nome de um serviço ou uma porta, por exemplo, 8080/tcp."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "Remover a regra para SSH?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "Pode deixar de conseguir ligar-se a este computador a partir de outro."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "Eliminar “{name}”?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "Eliminar a regra para “{program}”?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "É-lhe perguntado novamente da próxima vez que for relevante."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "Não foi possível fazer a alteração"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "A instalar {name}…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "Firewall não disponível"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "Não foi possível carregar as regras da firewall"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "Gerido por {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "Outras ligações de entrada"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "Para redes que não estão atribuídas a outra zona"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "Zona predefinida"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "Bloquear todas as ligações de entrada"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "Modo furtivo"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "Abrir Definições do Sistema…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "Apps"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "Regras"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "Permitido na zona “{zone}”"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "É necessária uma palavra-passe de administrador."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "Nenhuma app"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "Permitir serviço ou porta…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "Para todas as redes"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "Na zona “{zone}”"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "Serviço ou porta"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh ou 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "O OpenSnitch está desativado"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "Ative-o para controlar a que se ligam as apps."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "Encerre a app OpenSnitch para ver aqui as respetivas ligações e regras."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "O OpenSnitch está aberto"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "A respetiva configuração tem o endereço de outro computador."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "O OpenSnitch é gerido remotamente"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "Nenhuma ligação"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "As ligações que as apps estabelecem aparecem aqui."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "As suas respostas a perguntas sobre ligações aparecem aqui."
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "Recusar sempre"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "Permitir sempre"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "Nenhuma regra"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "Qualquer app"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "Até reiniciar"
+
+#. this becomes the {what} in “Remove {what}”
+#: apps/rules/src/network_draw.rs
+msgid "the rule for “{app}”"
+msgstr "a regra para “{app}”"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Permite tudo, incluindo escrever noutras apps e ver o ecrã."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Permite ler as suas palavras-passe enquanto estiverem desbloqueadas."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Permite ler ou simular o que escreve e clica."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Permite ver o que está no ecrã."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Permite ler o que copiou."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Permite iniciar, encerrar ou alterar outros programas."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Permite alterar aquilo a que outros se podem ligar neste computador."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Aplica-se a mais do que um programa."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Algumas partes do ambiente de trabalho podem deixar de funcionar."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "Criar objetos"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "Tipo de objeto"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "Ver objetos"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "Apresentar objetos"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "Enviar eventos"
+
+#: apps/rules/src/words.rs
+msgid "Event"
+msgstr "Evento"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "Ler eventos"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "Enviar pedidos"
+
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "Pedido"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "Responder a pedidos"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "Iniciar programas"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "Encerrar programas"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "Definir variáveis de ambiente"
+
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "Variável"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "Tudo"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {Criar objetos de todos os tipos} other {Criar objetos do tipo {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {Ver objetos de todos os tipos} other {Ver objetos do tipo {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {Apresentar objetos de todos os tipos} other {Apresentar objetos do tipo {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Enviar todos os eventos} other {Enviar eventos {names}}} para {objects, select, all {todos os tipos} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Ler todos os eventos} other {Ler eventos {names}}} de {objects, select, all {todos os tipos} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Enviar todos os pedidos} other {Enviar pedidos {names}}} para {objects, select, all {todos os tipos} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Responder a todos os pedidos} other {Responder a pedidos {names}}} para {objects, select, all {todos os tipos} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {Iniciar todos os programas} other {Iniciar {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {Encerrar todos os programas} other {Encerrar {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {Definir todas as variáveis de ambiente} other {Definir {objects}}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action} em todos os programas"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action} em {programs}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "Esta regra não é válida: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "As alterações não foram permitidas"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "Outra alteração aguarda confirmação."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "Entretanto, as regras foram alteradas. Verifique as suas alterações e aplique-as novamente."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "Não é possível escrever o ficheiro com as suas regras."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "As alterações têm de ser confirmadas, mas o byo-permissions não está em execução."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "Não foi possível aplicar as alterações"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "Os programas podem sempre enviar isto para os seus próprios objetos."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "Decide a permissão “{name}” nas Definições."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "Decidido por “{rule}”, que system.toml tem para este programa."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "Decidido por “{rule}” no perfil “{name}”."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "Decidido pela sua regra “{rule}”."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "Nenhuma regra abrange isto."

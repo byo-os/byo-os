@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "Du är inte inloggad på {name}. Logga in på {name} i Agenter."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} använder en annan version av protokollet."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} avböjde att göra detta."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "Svaret är för långt."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} stoppades innan det var klart."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} är inte installerat."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "Agenten avslutades."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} tog för lång tid på sig."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "Infoga nedanför"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "Beskriv ändringen"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "Arbetar …"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "Inga fel hittades"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "Svaret är tomt"
+
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "Korrekturläs"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "Skriv om"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "Gör mer kortfattad"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "Gör vänligare"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "Gör mer professionell"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "Sammanfatta"
+
+#: services/assistant/src/prompts.rs
+msgid "Translate"
+msgstr "Översätt"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "Beskriv ändringen"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "Modellen körs på Ollamas servrar (ollama.com), inte på den här datorn."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "Det skickas med {name}, via ditt konto hos {company} eller leverantören som du har ställt in där."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "Det skickas till leverantören som {name} är inställt för."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} körs på den här datorn men kan skicka text till andra företag, beroende på modellen och dess inställningar."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "Det skickas via en krypterad anslutning."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "Det skickas utan kryptering, så andra på nätverket kan läsa det."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} svarar inte."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} körs inte på den här datorn, eller så är dess server avstängd."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} har inga modeller på den här datorn. Hämta en i {name} först."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "Modellen ”{wanted}” är inte tillgänglig i {name}. Välj en annan i Inställningar."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "Den kan skicka text till andra företag, beroende på inställningarna."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "Körs på den här datorn."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "Har inga modeller på den här datorn än."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "Text skickas till leverantören som {name} är inställt för."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "Text skickas till {name}."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "Servern kräver en nyckel, vilket inte stöds än."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "Servern svarade med status {status}."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Detta kräver curl, som inte är installerat."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "Svaret var tomt."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "Skrivverktyg är avstängda."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "Texten som du översätter skickas till {name}."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "Detta tillåter också att skrivverktyg skickar text när du väljer ett av dem."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "Skrivverktyg skickar texten som du markerar, eller all text i fältet om inget är markerat, till {name}."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "Text skickas bara när du väljer ett skrivverktyg eller översätter något."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "Välj en modell i en app som Ollama eller LM Studio om du vill behålla texten på den här datorn."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "Vill du skicka text till {name}?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "Skicka text"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "Använd {name} på den här datorn"

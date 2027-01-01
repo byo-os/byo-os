@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/calendar/src/lib.rs
+msgid "The start and end must both be dates or both be times."
+msgstr "آغاز و پایان باید هر دو تاریخ یا هر دو زمان باشند."
+
+#: services/calendar/src/lib.rs
+msgid "The end must be after the start."
+msgstr "پایان باید پس از آغاز باشد."
+
+#: services/calendar/src/lib.rs
+msgid "The due date isn’t valid."
+msgstr "سررسید معتبر نیست."
+
+#: services/calendar/src/lib.rs
+msgid "The priority must be high, medium, low, or none."
+msgstr "اولویت باید زیاد، متوسط، کم یا هیچ‌کدام باشد."
+
+#. {day} is a day such as “Tomorrow” or “Thursday, 24 December”.
+#: services/calendar/src/lib.rs
+msgid "{day} at {time}"
+msgstr "{day} ساعت {time}"
+
+#: services/calendar/src/lib.rs
+msgid "Calendar"
+msgstr "تقویم"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "Reminders"
+msgstr "یادآورها"
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/todo.rs
+msgid "The reminder doesn’t exist."
+msgstr "این یادآور وجود ندارد."
+
+#: services/calendar/src/lib.rs
+#: services/calendar/src/store.rs
+msgid "The event doesn’t exist."
+msgstr "این رویداد وجود ندارد."
+
+#: services/calendar/src/lib.rs
+msgid "Event"
+msgstr "رویداد"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 5 Minutes"
+msgstr "۵ دقیقه تعویق"
+
+#: services/calendar/src/lib.rs
+msgid "Reminder"
+msgstr "یادآور"
+
+#: services/calendar/src/lib.rs
+msgid "Complete"
+msgstr "انجام شد"
+
+#: services/calendar/src/lib.rs
+msgid "Snooze 1 Hour"
+msgstr "۱ ساعت تعویق"
+
+#: services/calendar/src/store.rs
+msgid "The event has no start time."
+msgstr "رویداد زمان آغاز ندارد."
+
+#: services/calendar/src/store.rs
+msgid "There’s no calendar that can be changed."
+msgstr "تقویم قابل تغییری وجود ندارد."
+
+#: services/calendar/src/store.rs
+#: services/calendar/src/todo.rs
+msgid "The file couldn’t be read."
+msgstr "پرونده خوانده نشد."
+
+#: services/calendar/src/store.rs
+msgid "The calendar doesn’t exist."
+msgstr "این تقویم وجود ندارد."
+
+#: services/calendar/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "این پرونده وجود ندارد."
+
+#: services/calendar/src/todo.rs
+msgid "Repeating reminders need a due date."
+msgstr "یادآورهای تکرارشونده به سررسید نیاز دارند."
+
+#: services/calendar/src/todo.rs
+msgid "A reminder can’t be a subtask of itself."
+msgstr "یادآور نمی‌تواند زیروظیفهٔ خودش باشد."
+
+#: services/calendar/src/todo.rs
+msgid "This list also contains events, so it can’t be deleted in Reminders."
+msgstr "این فهرست رویداد هم دارد، بنابراین نمی‌توان آن را در یادآورها حذف کرد."

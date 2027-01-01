@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Gambar, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Gambar"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} dan {count} lainnya"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} lainnya"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "Aplikasi tidak diketahui"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Teks berformat"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "Riwayat Papan Klip"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Cari riwayat papan klip"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "Buka di Jendela"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Tempel sebagai Teks Biasa"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Teks"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Tautan"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Warna"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "Riwayat Papan Klip (Dijeda)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Papan Klip"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Hapus Item yang Tidak Disematkan"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "Riwayat papan klip dijeda. Untuk melanjutkan, pilih Lanjutkan dari menu papan klip di bar menu."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Item yang Anda salin muncul di sini"

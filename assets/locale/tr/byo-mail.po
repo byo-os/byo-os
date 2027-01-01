@@ -1,0 +1,456 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Port bir sayı olmalıdır."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Hesap yok."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Bu geçerli bir e-posta adresi değil."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Bu adres için sunucu bulunamadı."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Bu hesap zaten eklenmiş."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Parolayı girin."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Diske yazılamadı: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Hesabın bazı verileri silinemedi: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "İletilen mesaj"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Kimden"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Konu"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Kime"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Bilgi"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} şunları yazdı:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{who} şunları yazdı ({date}):"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Diğer uygulamaların bağlanabilmesi için önce sağlayıcının web sitesindeki ayarlarda IMAP’i açmanız gerekir."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google, normal parolanız yerine bir uygulama parolası gerektirir. Oluşturmak için 2 Adımlı Doğrulama’yı kullanıyor olmanız gerekir."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple, normal parolanız yerine uygulamaya özel bir parola gerektirir."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft yalnızca kendisine kayıtlı uygulamaları kabul eder, diğerlerinin parolalarını kabul etmez. Mail kayıtlı değil."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo, normal parolanız yerine bir uygulama parolası gerektirir. Hesap ayarlarınızda oluşturun."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL, normal parolanız yerine bir uygulama parolası gerektirir. Hesap ayarlarınızda oluşturun."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail, normal parolanız yerine bir uygulama parolası gerektirir. Ayarlarında oluşturun."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online, e-posta uygulamaları için müşteri merkezinde belirleyebileceğiniz ayrı bir parola gerektirir."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Diğer uygulamalar yalnızca Proton Mail Bridge üzerinden bağlanabilir. Bu bilgisayarda çalışıyorsa gösterdiği sunucuları ve parolayı girin."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Bu sağlayıcı parolayla girişe izin vermiyor olabilir."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” geçerli bir e-posta adresi değil."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "En az bir alıcı girin."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Eklerin toplam boyutu 50 MB’den büyük olamaz."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Taslak yok."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "“{file}” okunamıyor: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "Sunucu bu iletiyi onaylamadan önce bağlantı kesildi, bu yüzden gönderilmiş olabilir. Yeniden göndermeden önce Gönderilenler klasörüne bakın veya alıcıya sorun."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Yalnızca dosyalar eklenebilir."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} sunucusu {port} numaralı portta şifreleme sunmuyor."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Sunucu bağlantıyı kapattı."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "parolayla girişe izin vermiyor"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Klasör yok."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Bu ileti artık yok."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Dosya belirtilmedi."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Dosya yok."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Yol eğik çizgiyle başlamalıdır."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Bu dosya program olarak çalışabildiği için açılamaz, yalnızca kaydedilebilir."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Dosya kaydedilemedi: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Okundu Olarak İşaretle"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Okunmadı Olarak İşaretle"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Bayrak Ekle"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Bayrağı Kaldır"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Bayrak “seen” veya “flagged” olmalıdır."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "Arşivle"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "İstenmeyenlere Taşı"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "Taşı"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "İletiler hesaplar arasında taşınamaz."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Bu ileti zaten çöp sepetinde."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Yalnızca Çöp Sepeti ve İstenmeyen boşaltılabilir."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Geri alınacak bir şey yok."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Aranacak metin belirtilmedi."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Hesap yok."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Bu ileti görüntülenemeyecek kadar büyük."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Sunucuya şu anda ulaşılamıyor."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Kullanıcı adı veya parola yanlış."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Sunucunun sertifikasına güvenilmiyor."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Parolalarınız kilitli."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Bu hesap için kaydedilmiş parola yok."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Bu ileti taşınıyor."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Bu ileti artık sunucuda değil."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "“{name}” klasörü sunucuda oluşturulamadı: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Konu Yok)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "“{subject}” indiriliyor"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Sunucuda bir değişiklik yapılamadı"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} yeni mesaj"
+msgstr[1] "{count} yeni mesaj"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Yanıtla"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "İleti arşivlenemedi"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "“{subject}” gönderiliyor"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Sunucu adı geçerli değil."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Port geçerli değil."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Şifreleme olmadan yalnızca bu bilgisayardaki sunucular kullanılabilir."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Sunucu, kullanıcı adını veya parolayı reddetti: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "{server} sunucusunun sertifikasına güvenilmiyor: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Sunucunun yanıtı: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Sunucu beklenmedik bir yanıt gönderdi: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Sunucu yanıt vermiyor."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Sunucu bağlantıyı reddetti."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "süresi dolmuş veya bu bilgisayarın saati yanlış"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "henüz geçerli değil veya bu bilgisayarın saati yanlış"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "başka bir sunucu için"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "iptal edilmiş"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "bu bilgisayarın güvendiği bir yetkili tarafından imzalanmamış. Birisi bağlantıyı dinliyor olabilir"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "geçerli değil"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} bulunamıyor."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} sunucusu {port} numaralı portta şifreli bağlantı sunmuyor."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Bu ileti çok büyük. Sunucu en fazla {limit} MB boyutundaki iletileri kabul ediyor."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Sunucu, adreslerdeki özel karakterleri desteklemiyor."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Adreslerden biri geçerli değil."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Taslaklar"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "Gönderildi"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "İstenmeyen"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Tüm İletiler"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Klasör sunucuda değişti."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Bu taslak artık yok."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "İleti gönderilebilecek hesap yok."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Bu ileti zaten gönderiliyor."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Bu ileti gönderiliyor."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "“{name}” eklenemedi: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Bu ileti zaten gönderildi."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "“{subject}” gönderilemedi"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Yazıldığı hesap artık yok."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "İleti gönderildi ama Gönderilenler klasörüne eklenemedi: {reason}"

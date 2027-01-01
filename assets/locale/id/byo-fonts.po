@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Jalur harus absolut"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "Font tidak ditentukan"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Font ini belum diinstal"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Sans serif"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Serif"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Monospasi"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Tulisan Tangan"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Simbol"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Font sistem"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Monospasi sistem"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Semua font"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Baru digunakan"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} Miring"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Reguler"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Miring"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Tebal"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Tebal Miring"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Tidak ada font"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "File tidak lengkap"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "File ini bukan font"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "File tidak berisi font, atau terlalu banyak"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Font web (WOFF) tidak dapat diinstal. Gunakan versi TTF atau OTF dari font ini"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "File terlalu besar"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Font rusak atau tidak didukung"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Font tidak memiliki karakter"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Font tidak memiliki karakter yang dapat diketik"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Font tidak memiliki nama"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Salah satu font dalam file ini rusak"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "File tidak berisi font ini"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Nama file berisi karakter yang tidak didukung"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” sudah ada"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” tidak ada lagi di Tong Sampah"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "File tidak memiliki nama"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "File yang namanya diawali dengan titik tidak dapat diinstal"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” adalah font sistem dan tidak dapat diubah"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "“{name}” tidak dipindahkan ke Tong Sampah"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” adalah tautan simbolis dan tidak dapat dipindahkan"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Font masih dimuat"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Terlalu banyak permintaan sekaligus. Coba lagi sebentar lagi"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "File tidak ditentukan"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "Jalur harus absolut"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Hanya {count} file yang dapat diinstal sekaligus"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Menginstal font"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Font"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Pilih"

@@ -1,0 +1,914 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Chọn"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Bút"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Bút tô sáng"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Tẩy"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Đường thẳng"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Mũi tên"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Hình chữ nhật"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Hình bầu dục"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "Ghi chú"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "Số"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Chữ ký"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Làm mờ"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Làm vỡ hạt"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Bôi đen"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Cực mảnh"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Mảnh"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Vừa"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Dày"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Rất dày"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Không thể mở tệp này: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Hình ảnh chỉ có thể được lưu dưới dạng PNG, JPEG hoặc WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Hình ảnh động chỉ có thể được lưu thành bản sao"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Không thể lưu tệp: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Vẽ"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Hình khối"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Che nội dung"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Độ dày đường kẻ"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Hình tô màu"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Chữ ký mới…"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Ký tại đây"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Không có tệp nào đang mở"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Đường dẫn phải là đường dẫn tuyệt đối"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Vòng màu"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Thanh trượt"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Bảng màu"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Hình ảnh"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Bút sáp màu"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "Xám"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Thêm"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Sắc độ và độ bão hòa"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Quang phổ"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Mở hình ảnh…"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Không thể mở"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Chọn một bút sáp màu"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Bắt đầu một hộp bút sáp màu mới?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Tất cả bút sáp màu sẽ dài như mới, trong mọi ứng dụng."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Hộp mới"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Thêm màu vào bảng màu"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Màu"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Không có màu"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Lấy màu từ màn hình"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Màu trước"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Lưu màu"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Bảng màu mới"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Đổi tên bảng màu"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Xóa bảng màu"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Hộp bút sáp màu mới…"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Màu của tôi"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Chọn ảnh đĩa"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Chọn màu"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Hiển thị màu…"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Xe cứu hỏa"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Ớt bột"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Lửa trại"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Mứt mơ"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Cúc vạn thọ"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Xe taxi"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Vỏ chanh vàng"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Vỏ lê"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Táo xanh"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Sân quần vợt"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Quả tầm xuân"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Mâm xôi"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Hồng hạc"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Đàn cá hồi"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Lông tơ quả đào"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Sữa trứng"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Soda chanh"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Lá xuân"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "Trà bạc hà"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Lá thông"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Củ dền"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Giậu hoa vân anh"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Kẹo cao su"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Hoa lan"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Hoa tử đằng"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Cánh đồng oải hương"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Hoàng hôn tím"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Soda nho"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Cà tím"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Bánh mận"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Chuyến tàu đêm"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Đồng phục học sinh"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Bản vẽ kỹ thuật"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Hoa thanh cúc"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Hồ bơi"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Trời quang"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Sông băng"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Sương mù bến cảng"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Đầm phá"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Chim công"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Kẹo bơ cứng"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Đất nung"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Thanh quế"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Bột ca cao"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Hạt cà phê"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Bánh quy"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Lâu đài cát"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Mũ rơm"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Lều kaki"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Hũ ô liu"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Bảng đen"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Hầm than"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Đá phiến ướt"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Ruột bút chì"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Mây mưa"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Lon thiếc"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Sỏi"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Sứ"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Tuyết mới"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Sáp nến"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Tự do"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Gốc"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Vuông"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Thư mục"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Không có hình ảnh gần đây"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Lật ngang"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Lật dọc"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Làm thẳng"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Đang mở…"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Đang lưu…"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "Chọn hình khác…"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "Không thể lưu hình ảnh: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Không có gì để in"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Không thể mở tệp: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Trang này không tồn tại"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Hình ảnh này không tồn tại"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Đã hủy"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "Cơ bản"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Pastel"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Đã lưu"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "Không thể chuẩn bị trang: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Không thể hiển thị trang này"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "Để hiển thị PDF cần có “pdftoppm”, một phần của Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Không thể mở tài liệu này"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Đây không phải là PDF hợp lệ"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Tài liệu này được bảo vệ bằng mật khẩu"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "Tài liệu này không có trang {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Không đủ bộ nhớ"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "Tài liệu này dùng một tính năng không được hỗ trợ"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Tài liệu này bị hỏng"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Tệp không tồn tại"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Tệp này không phải là hình ảnh hoặc quá lớn"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "Không thể mở hình ảnh: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Định dạng hình ảnh này không được hỗ trợ"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Nhập số trang, chẳng hạn 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "Tờ {number, number}/{count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Tờ trước"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Tờ tiếp theo"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Máy in"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "Lưu dưới dạng PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Không tìm thấy máy in nào"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Thiết lập sẵn"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Số bản"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "In theo bộ"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Trang"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "Trang {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Phạm vi"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Mặt in"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Một mặt"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Hai mặt, lật theo cạnh dài"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Hai mặt, lật theo cạnh ngắn"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Giấy"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "Hướng"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Dọc"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Ngang"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "Trên mỗi tờ"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} trang"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Tỷ lệ"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "Vừa với giấy"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Đen trắng"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Tên thiết lập sẵn"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Lưu thành thiết lập sẵn…"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Xóa thiết lập sẵn"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "Lưu dưới dạng PDF…"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Tài liệu"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "Không thể chuẩn bị lệnh in: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "Đang in “{name}”"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "Đang lưu “{name}”"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Hiện không thể dùng máy in của các thiết bị khác"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Đã gửi đến máy in"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "Dịch vụ in không phản hồi"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "Dịch vụ in không chấp nhận lệnh in"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Không tìm thấy camera."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Trình quét mã"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Camera tiếp theo"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "Phong bì số 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "“{part}” không phải là trang hoặc phạm vi trang"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Chỉ có {count} trang"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "Phạm vi có quá nhiều trang"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "Phạm vi không có trang nào"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Đỏ"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Xanh lá"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Sắc độ"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Độ bão hòa"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Độ sáng"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Lục lam"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Hồng sẫm"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Vàng"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Đen"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Độ mờ đục"

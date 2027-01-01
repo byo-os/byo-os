@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "บริการ “{name}” เริ่มการทำงานใหม่แล้ว"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "บริการ “{name}” ไม่ได้ทำงานแล้ว"
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "บางส่วนของเดสก์ท็อปหยุดทำงานกะทันหัน"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "รายงาน…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” หยุดทำงานกะทันหัน"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "เปิดใหม่"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "แสดงรายละเอียด"

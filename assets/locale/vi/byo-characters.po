@@ -1,0 +1,277 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/characters/src/categories.rs
+msgid "Smileys and Emotion"
+msgstr "Mặt cười và cảm xúc"
+
+#: services/characters/src/categories.rs
+msgid "People and Body"
+msgstr "Người và cơ thể"
+
+#: services/characters/src/categories.rs
+msgid "Animals and Nature"
+msgstr "Động vật và thiên nhiên"
+
+#: services/characters/src/categories.rs
+msgid "Food and Drink"
+msgstr "Đồ ăn và thức uống"
+
+#: services/characters/src/categories.rs
+msgid "Travel and Places"
+msgstr "Du lịch và địa điểm"
+
+#: services/characters/src/categories.rs
+msgid "Activities"
+msgstr "Hoạt động"
+
+#: services/characters/src/categories.rs
+msgid "Objects"
+msgstr "Đồ vật"
+
+#: services/characters/src/categories.rs
+msgid "Symbols and Signs"
+msgstr "Ký hiệu và biển báo"
+
+#: services/characters/src/categories.rs
+msgid "Flags"
+msgstr "Cờ"
+
+#: services/characters/src/categories.rs
+msgid "Arrows"
+msgstr "Mũi tên"
+
+#: services/characters/src/categories.rs
+msgid "Math"
+msgstr "Toán học"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#: services/characters/src/categories.rs
+#: services/characters/src/details.rs
+msgid "Punctuation"
+msgstr "Dấu câu"
+
+#: services/characters/src/categories.rs
+msgid "Numbers"
+msgstr "Số"
+
+#: services/characters/src/categories.rs
+msgid "Letterlike Symbols"
+msgstr "Ký hiệu dạng chữ"
+
+#: services/characters/src/categories.rs
+msgid "Shapes"
+msgstr "Hình khối"
+
+#: services/characters/src/categories.rs
+msgid "Stars and Ornaments"
+msgstr "Ngôi sao và họa tiết"
+
+#: services/characters/src/categories.rs
+msgid "Technical"
+msgstr "Kỹ thuật"
+
+#: services/characters/src/categories.rs
+msgid "Lines and Blocks"
+msgstr "Đường kẻ và khối"
+
+#: services/characters/src/categories.rs
+msgid "Games"
+msgstr "Trò chơi"
+
+#: services/characters/src/categories.rs
+msgid "Braille"
+msgstr "Chữ nổi Braille"
+
+#: services/characters/src/categories.rs
+msgid "Phonetics"
+msgstr "Ngữ âm"
+
+#: services/characters/src/categories.rs
+msgid "Combining Accents"
+msgstr "Dấu kết hợp"
+
+#: services/characters/src/categories.rs
+msgid "Spaces and Invisible Characters"
+msgstr "Khoảng trắng và ký tự ẩn"
+
+#: services/characters/src/categories.rs
+msgid "Recently Used"
+msgstr "Dùng gần đây"
+
+#: services/characters/src/categories.rs
+msgid "Common Symbols"
+msgstr "Ký hiệu thông dụng"
+
+#: services/characters/src/details.rs
+msgid "Control character"
+msgstr "Ký tự điều khiển"
+
+#: services/characters/src/details.rs
+msgid "Private use"
+msgstr "Dùng riêng"
+
+#: services/characters/src/details.rs
+msgid "Surrogate (UTF-16)"
+msgstr "Thay thế (UTF-16)"
+
+#: services/characters/src/details.rs
+msgid "Noncharacter"
+msgstr "Không phải ký tự"
+
+#: services/characters/src/details.rs
+msgid "Unassigned"
+msgstr "Chưa gán"
+
+#: services/characters/src/details.rs
+msgid "Uppercase letter"
+msgstr "Chữ hoa"
+
+#: services/characters/src/details.rs
+msgid "Lowercase letter"
+msgstr "Chữ thường"
+
+#: services/characters/src/details.rs
+msgid "Titlecase letter"
+msgstr "Chữ hoa đầu từ"
+
+#: services/characters/src/details.rs
+msgid "Modifier letter"
+msgstr "Chữ bổ nghĩa"
+
+#: services/characters/src/details.rs
+msgid "Letter"
+msgstr "Chữ cái"
+
+#: services/characters/src/details.rs
+msgid "Nonspacing mark"
+msgstr "Dấu không chiếm chỗ"
+
+#: services/characters/src/details.rs
+msgid "Spacing mark"
+msgstr "Dấu chiếm chỗ"
+
+#: services/characters/src/details.rs
+msgid "Enclosing mark"
+msgstr "Dấu bao quanh"
+
+#: services/characters/src/details.rs
+msgid "Digit"
+msgstr "Chữ số"
+
+#: services/characters/src/details.rs
+msgid "Letter number"
+msgstr "Số dạng chữ"
+
+#: services/characters/src/details.rs
+msgid "Other number"
+msgstr "Số khác"
+
+#: services/characters/src/details.rs
+msgid "Connector punctuation"
+msgstr "Dấu câu nối"
+
+#: services/characters/src/details.rs
+msgid "Dash"
+msgstr "Dấu gạch"
+
+#: services/characters/src/details.rs
+msgid "Opening bracket"
+msgstr "Ngoặc mở"
+
+#: services/characters/src/details.rs
+msgid "Closing bracket"
+msgstr "Ngoặc đóng"
+
+#: services/characters/src/details.rs
+msgid "Opening quote"
+msgstr "Dấu ngoặc kép mở"
+
+#: services/characters/src/details.rs
+msgid "Closing quote"
+msgstr "Dấu ngoặc kép đóng"
+
+#: services/characters/src/details.rs
+msgid "Math symbol"
+msgstr "Ký hiệu toán học"
+
+#: services/characters/src/details.rs
+msgid "Modifier symbol"
+msgstr "Ký hiệu bổ nghĩa"
+
+#: services/characters/src/details.rs
+msgid "Symbol"
+msgstr "Ký hiệu"
+
+#: services/characters/src/details.rs
+msgid "Space"
+msgstr "Khoảng trắng"
+
+#: services/characters/src/details.rs
+msgid "Line separator"
+msgstr "Dấu phân cách dòng"
+
+#: services/characters/src/details.rs
+msgid "Paragraph separator"
+msgstr "Dấu phân cách đoạn"
+
+#: services/characters/src/details.rs
+msgid "Format character"
+msgstr "Ký tự định dạng"
+
+#: services/characters/src/details.rs
+msgid "Emoji: {group}"
+msgstr "Emoji: {group}"
+
+#: services/characters/src/picker.rs
+msgid "Characters"
+msgstr "Ký tự"
+
+#: services/characters/src/picker.rs
+msgid "Open in Character Map"
+msgstr "Mở trong Bảng ký tự"
+
+#: services/characters/src/view.rs
+msgid "Yellow"
+msgstr "Vàng"
+
+#: services/characters/src/view.rs
+msgid "Medium Light"
+msgstr "Sáng vừa"
+
+#: services/characters/src/view.rs
+msgid "Medium Dark"
+msgstr "Tối vừa"
+
+#: services/characters/src/view.rs
+msgid "Your favorites appear here"
+msgstr "Mục ưa thích của bạn xuất hiện tại đây"
+
+#: services/characters/src/view.rs
+msgid "Characters you use appear here"
+msgstr "Các ký tự bạn dùng xuất hiện tại đây"
+
+#: services/characters/src/view.rs
+msgid "Remove from Favorites"
+msgstr "Gỡ bỏ khỏi mục ưa thích"
+
+#: services/characters/src/view.rs
+msgid "Add to Favorites"
+msgstr "Thêm vào mục ưa thích"
+
+#: services/characters/src/view.rs
+msgid "Skin Tone"
+msgstr "Màu da"
+
+#: services/characters/src/view.rs
+msgid "Show in Block"
+msgstr "Hiển thị trong khối"

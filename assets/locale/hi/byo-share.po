@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "कोई सामग्री नहीं"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "साझा"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "फ़ाइल नहीं पढ़ी जा सकी"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "एक त्रुटि हुई: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "ऐसा करने वाला कोई ऐप इंस्टॉल नहीं है।"
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "ऐप नहीं खोला जा सका: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "{count} फ़ाइल सेव करें"
+msgstr[1] "{count} फ़ाइलें सेव करें"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "यहाँ सेव करें"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” को सेव किया जा रहा है"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "{count} फ़ाइल सेव हो रही है"
+msgstr[1] "{count} फ़ाइलें सेव हो रही हैं"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” को सेव नहीं किया जा सका"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "{count} फ़ाइल सेव नहीं की जा सकी"
+msgstr[1] "{count} फ़ाइलें सेव नहीं की जा सकीं"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "वॉलपेपर नहीं बदला जा सका"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "“{action}” पूरा नहीं किया जा सका"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "“{name}” के साथ शेयर नहीं किया जा सका"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "आस-पास"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, एन्क्रिप्ट नहीं"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "कार्रवाइयाँ संपादित करें…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "क्रम बदलने के लिए आइटम ड्रैग करें"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "कार्रवाइयाँ संपादित करें"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "इन्हें भेजें"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "संपर्क…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "सभी ऐप…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "इससे खोलें"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "हाल में उपयोग किए गए पहले दिखाएँ"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "ऐप"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "कार्रवाइयाँ"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "और जोड़ने के लिए फ़ाइलें ~/.config/byo-os/share में डालें"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "नाम या ईमेल पता"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "लिंक कॉपी करें"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "फ़ोल्डर शेयर करें…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "लिंक से भेजें…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "“फ़ाइलें” में सेव करें…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "वॉलपेपर के रूप में सेट करें"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "टेक्स्ट बहुत लंबा है।"

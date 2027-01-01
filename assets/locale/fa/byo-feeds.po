@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "سرور در دسترس نبود."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "پاسخ سرور بیش از حد طول کشید."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "خوراک بیش از حد بزرگ است."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "اتصال رمزنگاری نمی‌شد."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "لغو شد."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "پاسخ سرور خوانده نشد."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "این خوراک دیگر وجود ندارد."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "سرور مشغول است. بعداً دوباره تلاش کنید."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "سرور اجازهٔ دسترسی به این را نمی‌دهد."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "چیزی در این نشانی نیست."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "سرور با مشکلی روبه‌رو شد."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "خوراکی در این نشانی نیست."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "این نشانی وبگاه نیست."

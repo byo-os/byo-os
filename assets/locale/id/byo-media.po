@@ -1,0 +1,43 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/media/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: services/media/src/draw.rs
+msgid "Playlist"
+msgstr "Daftar Putar"
+
+#: services/media/src/main.rs
+msgid "Media"
+msgstr "Media"
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv isn’t supported: {error}"
+msgstr "Versi libmpv ini tidak didukung: {error}"
+
+#: services/media/src/mpv.rs
+msgid "Couldn’t start libmpv."
+msgstr "Tidak dapat memulai libmpv."
+
+#: services/media/src/mpv.rs
+msgid "This version of libmpv can’t draw into memory."
+msgstr "Versi libmpv ini tidak dapat menggambar ke memori."
+
+#: services/media/src/view.rs
+msgid "Track {id}"
+msgstr "Trek {id}"
+
+#: services/media/src/view.rs
+msgid "This isn’t a file or a valid address."
+msgstr "Ini bukan file atau alamat yang valid."
+
+#: services/media/src/view.rs
+msgid "This file can’t be played: {error}"
+msgstr "File ini tidak dapat diputar: {error}"

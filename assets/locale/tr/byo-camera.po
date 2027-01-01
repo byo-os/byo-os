@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Konuk İznini Aç"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Bu aygıtı Ayarlar’da ekleyin"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Metni Kopyala"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 Saniye"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 Saniye"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Son Resmi Aç"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Fotoğraf Çek"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Fotoğraf"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Sonraki Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Önizlemeyi Aynala"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Izgarayı Göster"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Flaş"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Zamanlayıcı"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Efekt"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Kaydediliyor…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Başlatılıyor…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Kamera Kullanılamıyor"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS henüz bu aygıtın kamerasını kullanamıyor."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Fotoğraf ve video çekmek için bir kamera bağlayın."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Kamera Bulunamadı"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Ses Kaydet"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Zamanlayıcıdan Vazgeç"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Kaydı Durdur"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Video Çek"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Kayıt başlatılamadı: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Bağlantı açılamadı: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Ayarlar açılamadı: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Dosya açılamadı: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Dosyalar açılamadı: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Fotoğraf kaydedilemedi. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Bir video yarıda kesildi ve kurtarıldı."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "“{folder}” klasörüne yazılamıyor: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Varsayılan mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Kaydetme yeri"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Önizlemeyi aynala"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Arkadaki kameralar hiçbir zaman aynalanmaz."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Önizlendiği gibi kaydet"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Fotoğraflar ve videolar da aynalanır."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Izgarayı göster"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Video kaydedilemedi: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Kayıt erken sona erdi. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Ses artık kaydedilmiyor. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Video sessiz kaydediliyor. {error}"

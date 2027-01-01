@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "Hapus Item yang Tidak Disematkan"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "Bersihkan Riwayat…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "Salin sebagai Teks Biasa"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "Papan Klip"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "Semua item"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "Riwayat papan klip mati. Anda dapat menyalakannya di Pengaturan."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "Dijeda. Item baru tidak ditambahkan."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "Riwayat papan klip tidak tersedia"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard tidak berjalan."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "Tidak Ada Pilihan"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "Item yang Anda salin muncul di sini. Tekan {keys} di aplikasi apa pun untuk menempelkannya."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "Tidak Ada Item"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "Bersihkan riwayat papan klip?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "Semua item akan dihapus, termasuk yang disematkan. Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "Bersihkan Riwayat"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "Simpan riwayat papan klip"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "Mematikan ini menghapus riwayat, termasuk item yang disematkan"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "Langsung tempel item yang dipilih"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "Jika mati, item yang Anda pilih hanya disalin"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "Pintasan papan ketik"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "Contoh: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "Batas"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "Jumlah maksimum"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "Item yang disematkan tidak dihitung"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "Simpan selama"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 hari"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 hari"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 hari"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 tahun"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "Selamanya"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "Ukuran total maksimum"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "Ukuran item maksimum"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "Sertakan gambar"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "Simpan riwayat ke disk"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "File tidak dienkripsi. Jika mati, riwayat dihapus saat Anda keluar dari akun."
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "Aplikasi yang diabaikan"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "ID aplikasi, dipisahkan dengan spasi. Pengelola kata sandi selalu diabaikan."

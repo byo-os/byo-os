@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "رویداد جدید"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "تقویم جدید"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "حذف رویداد"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "روز"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "هفته"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "ماه"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "آبی"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "فیروزه‌ای"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "سبز"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "طلایی"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "نارنجی"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "قرمز"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "صورتی"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "بنفش"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "تقویم"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "پیمایش"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "نما"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "تقویم‌ها"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "رویداد"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "فقط همین"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "موارد آینده"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "مکان"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "تمام روز"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "آغاز"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "پایان"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "تکرار"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "تا"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "تاریخ یا «{example}»"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "هشدار"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "در روز رویداد"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "۱ روز پیش از آن"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "۱ هفته پیش از آن"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "در زمان رویداد"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "۵ دقیقه پیش از آن"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "۱۰ دقیقه پیش از آن"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "۳۰ دقیقه پیش از آن"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "۱ ساعت پیش از آن"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "پیوند"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "رویدادی نیست"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} مورد دیگر"
+msgstr[1] "{count} مورد دیگر"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "خدمت تقویم در حال اجرا نیست، یا برنامهٔ تقویم اجازهٔ استفاده از آن را ندارد."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "اجازهٔ تغییر این تقویم را ندارید."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "این کار کامل نشد"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "دوشنبه"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "شنبه"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "یکشنبه"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "۱۵ دقیقه"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "۳۰ دقیقه"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "۴۵ دقیقه"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "۱ ساعت"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "۱ ساعت و نیم"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "۲ ساعت"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "نمای پیش‌فرض"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "نخستین روز هفته"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "رویدادهای جدید"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "مدت"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "نه برای رویدادهای تمام‌روز"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "هر روز"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "هر روز کاری"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "هر هفته"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "هر ۲ هفته"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "هر ماه"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "هر سال"

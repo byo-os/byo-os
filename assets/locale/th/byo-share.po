@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ไฟล์"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "ไม่มีเนื้อหา"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "ใช้ร่วมกัน"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "อ่านไฟล์ไม่ได้"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "เกิดข้อผิดพลาด: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "ไม่ได้ติดตั้งแอปที่ทำสิ่งนี้ได้"
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "เปิดแอปไม่ได้: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "บันทึก {count} ไฟล์"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "บันทึกที่นี่"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "กำลังบันทึก “{name}”"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "กำลังบันทึก {count} ไฟล์"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "บันทึก “{name}” ไม่ได้"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "บันทึกไม่ได้ {count} ไฟล์"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "เปลี่ยนภาพพื้นหลังไม่ได้"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "ดำเนินการ “{action}” ไม่สำเร็จ"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "แชร์กับ “{name}” ไม่ได้"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "ใกล้เคียง"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, ไม่ได้เข้ารหัส"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "แก้ไขการทำงาน…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "ลากรายการเพื่อจัดเรียงใหม่"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "แก้ไขการทำงาน"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "ส่งถึง"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "รายชื่อติดต่อ…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "แอปทั้งหมด…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "เปิดด้วย"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "แสดงรายการที่ใช้ล่าสุดก่อน"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "การทำงาน"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "หากต้องการเพิ่มอีก ให้ใส่ไฟล์ใน ~/.config/byo-os/share"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "ชื่อหรือที่อยู่อีเมล"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "คัดลอกลิงก์"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "แชร์โฟลเดอร์…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "ส่งด้วยลิงก์…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "บันทึกไปที่ไฟล์…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "ตั้งเป็นภาพพื้นหลัง"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "ข้อความยาวเกินไป"

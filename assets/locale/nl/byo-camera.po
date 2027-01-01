@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Open gastpas"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Voeg dit apparaat toe in Instellingen"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Kopieer tekst"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 seconden"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 seconden"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Open laatste afbeelding"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Maak foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Volgende camera"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Spiegel voorvertoning"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Toon raster"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Flitser"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Effect"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Bewaren…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Starten…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Camera niet beschikbaar"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS kan de camera van dit apparaat nog niet gebruiken."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Sluit een camera aan om foto’s en video’s te maken."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Geen camera gevonden"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Neem op"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Annuleer timer"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Stop opname"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Neem video op"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "De opname kon niet worden gestart: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "De link kon niet worden geopend: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Instellingen kon niet worden geopend: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Het bestand kon niet worden geopend: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Bestanden kon niet worden geopend: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "De foto kon niet worden bewaard. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "Een video is onderbroken en hersteld."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Kan niet naar ‘{folder}’ schrijven: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Standaardmicrofoon"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Bewaar in"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Resolutie"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Microfoon"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Spiegel de voorvertoning"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Camera’s aan de achterkant worden nooit gespiegeld."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Bewaar zoals in voorvertoning"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Foto’s en video’s worden ook gespiegeld."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Toon raster"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "De video kon niet worden bewaard: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "De opname is voortijdig gestopt. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Geluid wordt niet meer opgenomen. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "De video wordt zonder geluid opgenomen. {error}"

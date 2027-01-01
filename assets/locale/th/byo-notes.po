@@ -1,0 +1,316 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/notes/src/draw.rs
+msgid "New Note"
+msgstr "โน้ตใหม่"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "ส่งออกเป็น Markdown…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "ส่งออกเป็นข้อความ…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "เลิกทำการลบ"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "หัวเรื่อง"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "หัวเรื่องย่อย"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "เนื้อความ"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "คำพูดอ้างอิง"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "บล็อกโค้ด"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "รายการสัญลักษณ์หัวข้อย่อย"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "รายการลำดับเลข"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "ตัวหนา"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "ตัวเอียง"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "ขีดเส้นใต้"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "ขีดทับ"
+
+#: apps/notes/src/draw.rs
+msgid "Code"
+msgstr "รหัส"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "เพิ่มลิงก์…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "โน้ต"
+
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "ปักหมุดไว้"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "ย้ายไปที่"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "นำกลับไปที่เดิม"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "จัดเรียงตามวันที่แก้ไข"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "จัดเรียงตามชื่อเรื่อง"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "ลบถาวร"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "สไตล์"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "สไตล์ข้อความ"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "เพิ่มลิงก์"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "ที่ลบล่าสุด"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "โน้ตทั้งหมด"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "ลบทั้งหมด"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "แสดงไม่ได้"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "ไม่มีข้อความเพิ่มเติม"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "ไม่ได้เลือกโน้ต"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "ไฟล์นี้ไม่ใช่ข้อความหรือมีขนาดใหญ่เกินกว่าจะเปิดได้"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "โน้ตนี้จะถูกลบถาวรหลังจากย้ายมาที่นี่ครบ 30 วัน"
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "เริ่มเขียน"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "ที่อยู่ลิงก์"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "เอาลิงก์ออก"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "เปิดโน้ตไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "บันทึกโน้ตไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "โน้ตนี้ถูกเปลี่ยนแปลงจากที่อื่นด้วย"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "ระบบเก็บทั้งสองเวอร์ชันไว้เป็นโน้ตแยกกัน"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "สร้างโน้ตไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "ลบโน้ตนี้ถาวรหรือไม่"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "ลบโน้ตบางรายการไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "นำโน้ตกลับไปที่เดิมไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "สร้างโฟลเดอร์ไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "เปลี่ยนชื่อโฟลเดอร์ไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "ลบโฟลเดอร์ไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "นี่ไม่ใช่ไฟล์ข้อความ"
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "ส่งออกโน้ต"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "ส่งออก"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "ส่งออกโน้ตไม่ได้"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "นำเข้าโน้ต"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "ลบโน้ตทั้งหมดใน “ที่ลบล่าสุด” ถาวรหรือไม่"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "วันที่แก้ไข"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "จัดเรียงตาม"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "โน้ตใหม่"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "โฟลเดอร์เริ่มต้น"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "หากไม่ได้เลือกโฟลเดอร์"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "เริ่มด้วย"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "นี่ไม่ใช่โน้ต"
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "ลบถาวรได้เฉพาะโน้ตที่ลบแล้วเท่านั้น"
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "ลบโฟลเดอร์นี้ไม่ได้"
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "ไม่มีโน้ต"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} โน้ต"

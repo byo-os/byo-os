@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "नई बातचीत…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "फ़ाइलें अटैच करें…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "पिछला संदेश संपादित करें"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "बातचीत"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "विवरण दिखाएँ"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "अगली बातचीत"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "पिछली बातचीत"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "अंत तक स्क्रोल करें"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "चैट"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "नई बातचीत"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} सदस्य"
+msgstr[1] "{count} सदस्य"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "कोई बातचीत नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” के लिए कोई नतीजा नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "ड्राफ़्ट: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "आप"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "संदेश इस समूह के सभी लोगों को जाते हैं।"
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "{person} को नमस्ते कहें।"
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "कोई संदेश नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "संदेश नहीं दिखाए जा सकते, क्योंकि उनकी सेवा नहीं चल रही है।"
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "उपलब्ध नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "कोई बातचीत नहीं चुनी गई"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "अपने लोगों और समूहों को लिखें।"
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "व्यक्ति जोड़ें…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "किसी को लिखने के लिए उन्हें जोड़ें।"
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "नए"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "संदेश डिलीट किया गया"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "संदेश उपलब्ध नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "संपादित"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "भेजा जा रहा है…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "सेव नहीं हुआ"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "इस डिवाइस पर नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} नया संदेश"
+msgstr[1] "{count} नए संदेश"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "आप अब इस समूह में नहीं हैं।"
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "आप अब {person} को नहीं लिख सकते।"
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "संदेश संपादित करें"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "{person} को जवाब दें"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "{name} को संदेश"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "फ़ाइलें अटैच करें"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "रिऐक्शन"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "इन्हें भेजें"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "कोई व्यक्ति नहीं"
+
+#: apps/chat/src/draw.rs
+msgid "Start"
+msgstr "शुरू करें"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "इसे सूची में सबसे ऊपर रखता है"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "इसकी सूचनाएँ बंद करता है"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "सदस्य"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "समूह को सेटिंग्ज़ में दिखाएँ"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "सेटिंग्ज़ में दिखाएँ"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "तस्वीरें और फ़ाइलें"
+
+#: apps/chat/src/draw.rs
+msgid "None yet"
+msgstr "अभी कोई नहीं"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "संदेश नहीं बदला जा सका"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "संदेश नहीं भेजा जा सका"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "फ़ोल्डर भेजने के लिए उसे कंप्रेस करें।"
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "एक संदेश में 20 तक फ़ाइलें हो सकती हैं।"
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "सब कुछ अटैच नहीं किया जा सका"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "आइटम नहीं खोला जा सका"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "“फ़ाइलें” ऐप नहीं खोला जा सका"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "“डिवाइस” ऐप नहीं खोला जा सका"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "फ़ाइल सेव नहीं की जा सकी"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "जवाब दें"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "रिऐक्शन जोड़ें…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "फिर से भेजें"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "इस समूह के सभी लोगों के डिवाइस से भी इसे डिलीट करने को कहा जाता है। हो सकता है कि किसी ने इसे पढ़ लिया हो। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "दूसरे व्यक्ति के डिवाइस से भी इसे डिलीट करने को कहा जाता है। हो सकता है कि उन्होंने इसे पढ़ लिया हो। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "यह संदेश डिलीट करें?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "रिऐक्शन नहीं जोड़ा जा सका"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "बातचीत नहीं बदली जा सकी"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "संदेश डिलीट नहीं किया जा सका"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "अनम्यूट करें"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "पढ़ा हुआ चिह्नित करें"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "इसकी सेवा जवाब नहीं दे रही है।"
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "तस्वीर पेस्ट नहीं की जा सकी"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "इसे सेव नहीं किया जा सका: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "आप: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} और {count} अन्य"
+msgstr[1] "{first}, {second} और {count} अन्य"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} लिख रहे हैं…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} लिख रहे हैं…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "दूसरे डिवाइस की प्रतीक्षा हो रही है"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "{people} की प्रतीक्षा हो रही है"
+
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "भेजा गया"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "{people} तक नहीं पहुँचा"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "नहीं पहुँचा"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgid "Read"
+msgstr "पढ़ लिया गया"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "{people} ने पढ़ लिया"
+
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "पहुँच गया"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "पढ़े जाने की सूचना भेजें"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "बंद होने पर आपको दूसरों के पढ़ने की सूचना नहीं दिखती"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "दूसरों को दिखाएँ कि आप कब लिख रहे हैं"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "बंद होने पर आपको नहीं दिखता कि दूसरे कब लिख रहे हैं"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "सूचनाएँ दिखाएँ"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "तस्वीरें अपने-आप सेव करें"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "हर एक 20 MB तक"

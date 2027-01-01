@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "Yeni Sohbet…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "Dosya Ekle…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "Son Mesajı Düzenle"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "Sohbet"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "Ayrıntıları Göster"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "Sonraki Sohbet"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "Önceki Sohbet"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "Sona Kaydır"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "Sohbet"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "Yeni Sohbet"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} üye"
+msgstr[1] "{count} üye"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "Sohbet Yok"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "Taslak: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "Siz"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "Mesajlar bu gruptaki herkese gider."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "{person} adlı kişiye merhaba deyin."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "Mesaj Yok"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "Mesaj servisi çalışmadığı için mesajlar gösterilemiyor."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "Kullanılamıyor"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "Sohbet Seçilmedi"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "Tanıdıklarınıza ve gruplarınıza yazın."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "Kişi Ekle…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "Yazışmak için bir kişi ekleyin."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "Yeni"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "Mesaj silindi"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "Mesaj kullanılamıyor"
+
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "Düzenlendi"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "Gönderiliyor…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "Kaydedilmedi"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "Bu aygıtta değil"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} yeni mesaj"
+msgstr[1] "{count} yeni mesaj"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "Artık bu grupta değilsiniz."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "{person} adlı kişiye artık yazamazsınız."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "Mesajı düzenle"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "Yanıtlanan: {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "Mesaj: {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "Dosya Ekle"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "Tepkiler"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "Gönderilecek Kişi"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "Kişi Yok"
+
+#: apps/chat/src/draw.rs
+msgid "Start"
+msgstr "Başlat"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "Listenin en üstünde tutar"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "Bildirimlerini kapatır"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "Üyeler"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "Grubu Ayarlar’da Göster"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "Ayarlar’da Göster"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "Resimler ve Dosyalar"
+
+#: apps/chat/src/draw.rs
+msgid "None yet"
+msgstr "Henüz yok"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "Mesaj değiştirilemedi"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "Mesaj gönderilemedi"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "Klasör göndermek için onu sıkıştırın."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "Bir mesajda en fazla 20 dosya olabilir."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "Her şey eklenemedi"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "Öge açılamadı"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Dosyalar açılamadı"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "Aygıtlar açılamadı"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "Dosya kaydedilemedi"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "Yanıtla"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "Tepki Ekle…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "Yeniden Gönder"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Bu gruptaki herkesin aygıtlarından da mesajı silmesi istenir. Birisi mesajı zaten okumuş olabilir. Bu işlemi geri alamazsınız."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Diğer kişinin aygıtlarından da mesajı silmesi istenir. Mesaj zaten okunmuş olabilir. Bu işlemi geri alamazsınız."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "Bu mesaj silinsin mi?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "Tepki eklenemedi"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "Sohbet değiştirilemedi"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "Mesaj silinemedi"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "Sesi Aç"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "Okundu Olarak İşaretle"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "Bunun servisi yanıt vermiyor."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "Resim yapıştırılamadı"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "Kaydedilemedi: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "Siz: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} ve {count} kişi daha"
+msgstr[1] "{first}, {second} ve {count} kişi daha"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} yazıyor…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} yazıyor…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "Diğer aygıtlar bekleniyor"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "Beklenen kişiler: {people}"
+
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "Gönderildi"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "Şu kişilere teslim edilemedi: {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "Teslim edilemedi"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgid "Read"
+msgstr "Okundu"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "Okuyanlar: {people}"
+
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "Teslim edildi"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "Okundu bilgisi gönder"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "Bu kapalıysa başkalarının okundu bilgilerini göremezsiniz"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "Yazdığınızda başkalarına göster"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "Bu kapalıysa başkalarının yazdığını göremezsiniz"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "Bildirimleri göster"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "Resimleri otomatik olarak kaydet"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "Her biri en fazla 20 MB"

@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "Kiểu máy"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "Bộ xử lý"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "Hệ thống nền"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "Nhân"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "Phiên bản {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "Giới thiệu về máy tính này"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "Thông tin thêm…"

@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/cameras/src/effects.rs
+msgid "Vivid"
+msgstr "Livfull"
+
+#: libs/cameras/src/effects.rs
+msgid "Warm"
+msgstr "Varm"
+
+#: libs/cameras/src/effects.rs
+msgid "Cool"
+msgstr "Kall"
+
+#: libs/cameras/src/effects.rs
+msgid "Mono"
+msgstr "Svartvit"
+
+#: libs/cameras/src/effects.rs
+msgid "Sepia"
+msgstr "Sepia"
+
+#: libs/cameras/src/source/avfoundation.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "Det gick inte att starta ffmpeg: {error}"
+
+#: libs/cameras/src/source/mod.rs
+msgid "This camera is no longer available."
+msgstr "Den här kameran är inte längre tillgänglig."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera isn’t responding."
+msgstr "Kameran svarar inte."
+
+#: libs/cameras/src/source/pipe.rs
+#: libs/cameras/src/source/v4l2.rs
+msgid "The camera is no longer available."
+msgstr "Kameran är inte längre tillgänglig."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” requires GStreamer with its plug-in for PipeWire. Install both with your system’s package manager."
+msgstr "”{name}” kräver GStreamer med insticksmodulen för PipeWire. Installera båda med systemets pakethanterare."
+
+#: libs/cameras/src/source/pipewire.rs
+msgid "“{name}” couldn’t be turned on."
+msgstr "Det gick inte att slå på ”{name}”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "Your account doesn’t have permission to use the camera. An administrator can add it to the group “video”."
+msgstr "Ditt konto har inte behörighet att använda kameran. En administratör kan lägga till det i gruppen ”video”."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” is being used by another app."
+msgstr "”{name}” används av en annan app."
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” couldn’t be turned on: {error}"
+msgstr "Det gick inte att slå på ”{name}”: {error}"
+
+#: libs/cameras/src/source/v4l2.rs
+msgid "“{name}” doesn’t have a supported format."
+msgstr "”{name}” har inget format som stöds."

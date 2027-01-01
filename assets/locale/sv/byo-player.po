@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Uppspelning"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "Spela upp eller pausa"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Hoppa framåt 10 sekunder"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Hoppa bakåt 10 sekunder"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "Snabbare"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "Långsammare"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "Normal hastighet"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "Upprepa"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "Spellista"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "Öppna videor eller musik för att spela upp"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "Ljud"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "Undertexter"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "Höj volymen"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "Sänk volymen"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "Spelare"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "Videor och musik"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "Spela upp nästa fil automatiskt"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "Anpassa fönstrets storlek till videon"

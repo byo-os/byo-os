@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "Layanan “{name}” telah dimulai ulang."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "Layanan “{name}” tidak lagi berjalan."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "Sebuah bagian desktop ditutup tiba-tiba"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "Laporkan…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” ditutup tiba-tiba"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "Buka Lagi"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” tidak dapat dibuka"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "Tampilkan Detail"

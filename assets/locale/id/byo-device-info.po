@@ -1,0 +1,1037 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "Simpan Laporan…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "Simpan Laporan dengan Nama, Alamat, dan Nomor Seri…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "Salin Bagian"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "Bagian Sebelumnya"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "Bagian Berikutnya"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "Info Perangkat"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "Hasil Pencarian"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} hasil"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "Bagian"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "Mengumpulkan informasi…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "Tidak ada informasi"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "Komputer ini"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "Perangkat lunak pendukung"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "Mesin virtual"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "Laptop"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "Tablet"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "All-in-one"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "Server"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "Papan tunggal"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "Model"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "Prosesor"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "Grafis"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "Motherboard"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "Nomor seri"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "Sistem"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "Sistem operasi"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "Kernel"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "Waktu aktif"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "Keluarga {family}, model {model}, stepping {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "Produsen"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "Arsitektur"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "Mikrokode"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "Prosesor"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "Inti"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "Thread"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "Frekuensi maksimum"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "Frekuensi minimum"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "Governor"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "Fitur"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "Didukung"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "Data L{level}"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "Instruksi L{level}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "Cache"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "File di cache"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "Menunggu ditulis"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "Dibagikan"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "Diinstal"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "Modul {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "Kecepatan"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "Nomor komponen"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "Driver"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "Versi driver"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "Digunakan"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "Memori yang digunakan"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "Bus"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "Layar internal"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} inci ({width} × {height} cm)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "Resolusi asli"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "Dibuat"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "Tersambung ke"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Sistem"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "Folder rumah"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "Boot"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "Kartu memori"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "Drive optik"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "Disk virtual"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "Disk lepas pasang"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "Hard disk"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "Partisi {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "Bridge"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN atau mesin virtual"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "Virtual"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "Alamat"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "Router"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "Sinyal"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "Diterima"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "Terkirim"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "Alamat MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "Server DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "Adaptor {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "Antarmuka"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "Chip"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "Perangkat tidak diketahui"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "Daya"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "Versi USB"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "Port"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "Produsen kartu"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "Tautan"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "Trackpad"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "Layar sentuh"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "Pengontrol game"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "Mouse"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "Tombol"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "Internal"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "Internal (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "Internal (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "Sambungan"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "Catu daya ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "Tersambung ke listrik, tidak mengisi daya"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "Mengisi daya"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "Menggunakan baterai"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "Penuh"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "Baterai ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "Level"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "Kesehatan"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "Kapasitas pengisian penuh"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "Jumlah siklus"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "Tegangan"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "Teknologi"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "Suhu {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} rpm"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "Kipas {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "Daya {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "Tegangan {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "Arus {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "Suhu"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "Build kernel"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "Paket"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "Prosesor ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "Grafis ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "Disk ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "Motherboard ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} byte"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "Aktivitas"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "Rata-rata beban (1, 5, 15 mnt)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "Penggunaan inti"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "Inti {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "Penggunaan"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "Tersedia"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "Swap yang digunakan"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "Lepas pasang, hanya baca"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "Lepas pasang"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "Hanya baca"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "Format"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "Titik pemasangan"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "Pengidentifikasi model"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "Nomor model"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID perangkat keras"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "Kinerja"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "Efisiensi"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "Level {number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "Frekuensi"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "Inti {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "Instruksi L1"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "Data L1"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "Modul"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "Nyala, layar utama"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "Resolusi"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "Diskalakan ke"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "Internal"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "Eksternal"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "Lokasi"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "Saluran"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "Sinyal dan derau"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "Keamanan"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "Adaptor"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "Chip"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "kiri {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "kanan {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "wadah {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "Output dan input"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "Output"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "Input"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "Default untuk"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "Saluran output"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "Saluran input"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "Laju sampel"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "Slot"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "Kecepatan tautan"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "Lebar tautan"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "Mouse atau trackpad"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "Sentuh atau pena"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "Kondisi"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "Catu daya"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "Disk awal"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "Perlindungan Integritas Sistem"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "Pengguna"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, {time} tersisa"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "Mengumpulkan informasi tentang komputer ini"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "Simpan Laporan"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "Tidak dapat menyimpan laporan"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "Ikhtisar"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "Layar"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "Perangkat Input"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "Sensor"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "Perangkat Lunak"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} dari {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} hari"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} jam"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} menit"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "Kurang dari satu menit"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "Info Perangkat, {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "Versi {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (Disarankan)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "Skala"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "Dibisukan"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "Sambungan Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "Sambungan Ethernet"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "Sambungan VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "Sambungan {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "Kekuatan sinyal"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "Terenkripsi"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "Status saat ini"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "Waktu hingga penuh"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "Waktu tersisa"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "Daya Rendah"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "Seimbang"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "Kinerja Tinggi"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "Profil daya"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "Komponen desktop"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "Tidak merespons"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "Berjalan"

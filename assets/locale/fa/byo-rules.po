@@ -1,0 +1,755 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "قاعدهٔ جدید…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "اعمال تغییرات"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "برگرداندن تغییرات"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "جستجوی برنامه‌ها"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "قاعدهٔ جدید"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "واگرد و ازنو"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "برگشت به نسخهٔ ذخیره‌شده"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "پاسخ نمی‌دهد"
+
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "فعالیت"
+
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "آزمایش"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "اتصال‌های ورودی"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "اتصال‌های برنامه‌ها"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "قاعده‌های برنامه‌ها"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "نادیده گرفتن"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "تغییرات شما پس از اجازه دادن اعمال می‌شوند."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "در انتظار تأیید…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "«log-only» در system.toml روشن است. قاعده‌ها بررسی و در «فعالیت» نمایش داده می‌شوند، اما اجرا نمی‌شوند."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "چیزی مسدود نمی‌شود"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "نشست با این گزینه شروع شده است: --safe. قاعده‌های شما پس از شروع عادی بعدی دوباره اعمال می‌شوند."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "قاعده‌های شما خاموش هستند"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "برخی از قاعده‌های شما خوانده نشدند و استفاده نمی‌شوند"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "قاعده‌ای نیست"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "فعالیتی نیست"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "کارهایی که قاعده‌ها مسدود می‌کنند در اینجا ظاهر می‌شوند."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "نتیجه‌ای برای «{query}» نیست"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "قاعده‌های شما"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "قاعده‌های شما برای نمایهٔ «{name}»"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "بر همهٔ برنامه‌های دارای این نمایه اعمال می‌شوند"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "قاعده‌های این برنامه"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "از system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "نمایهٔ «{name}»"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+msgid "Running"
+msgstr "در حال اجرا"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "در حال اجرا نیست"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "در system.toml"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "نمایه‌های اختصاص‌یافته بر اساس نام: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "نمایه‌های {include} را در بر دارد"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "برنامه‌ای از آن استفاده نمی‌کند"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "مورد استفادهٔ {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "قاعده‌های بالاتر در فهرست اولویت دارند."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "میزکار به این برنامه وابسته است، بنابراین قاعده‌های شما نمی‌توانند چیزی را از آن منع کنند."
+
+#: apps/rules/src/draw.rs
+msgid "Deny"
+msgstr "اجازه ندادن"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "برای همهٔ برنامه‌های با نام {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "بر این برنامه اثری ندارد"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "بیشتر"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "قاعدهٔ جدید برای همهٔ برنامه‌های با نام {name}"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "قاعده برای همهٔ برنامه‌های با نام {name}"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "قاعدهٔ جدید برای «{name}»"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "قاعده برای «{name}»"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "قاعدهٔ جدید برای همهٔ برنامه‌های دارای نمایهٔ «{name}»"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "قاعده برای همهٔ برنامه‌های دارای نمایهٔ «{name}»"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "برای این قاعده، برنامه‌هایی که از قبل در حال اجرا هستند باید دوباره باز شوند."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "فقط بر {program} اعمال می‌شود"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "مجاز"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "فقط ثبت می‌شود"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "مسدودشده"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "اجازه ندادن…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "اجازه دادن…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "قاعده: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "نمایش قاعده‌ها"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "همراه با کارهای مجاز"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "نشان می‌دهد کدام قاعده دربارهٔ یک کار تصمیم می‌گیرد. تغییرات اعمال‌نشدهٔ شما هم در نظر گرفته می‌شوند."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "نشان می‌دهد کدام قاعده دربارهٔ یک کار تصمیم می‌گیرد."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "برنامه"
+
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "کار"
+
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "گیرنده"
+
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "هر کدام"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "برای همه از * استفاده کنید"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "ویرایش قاعده"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "قاعده"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "نوع قاعده"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "دیوار آتش"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "پروتکل میزکار"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "در حال اجرا نیست"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "نمایه‌ها"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "قاعده‌ها خوانده نشدند"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "دیوار آتش را از راه‌انداز یا داک باز کنید. وقتی از پایانه شروع شود اجازهٔ دیدن قاعده‌ها را ندارد."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "هماهنگ‌کننده پاسخ نمی‌دهد."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "قاعده‌ها بارگذاری نشدند"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "قاعده‌ای نمی‌تواند این کار را دقیقاً توصیف کند."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "فقط system.toml می‌تواند این را مجاز کند."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "تغییرات شما پیش از بستن اعمال شوند؟"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "اگر تغییراتتان در قاعده‌ها را اعمال نکنید، از دست می‌روند."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "اعمال نشود"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "آزمایش اجرا نشد"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "هماهنگ‌کننده گزارش داد: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "اجازه می‌خواهد"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "مجاز نیست"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "اجازه دادن به خدمت یا درگاه"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "خدمت دیوار آتش شبکه در حال اجرا نیست."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "دیوار آتش را از راه‌انداز یا داک باز کنید و دوباره تلاش کنید."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "نام خدمتی را وارد کنید، یا درگاهی مانند 8080/tcp."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "قاعدهٔ SSH برداشته شود؟"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "شاید دیگر نتوانید از رایانهٔ دیگری به این رایانه متصل شوید."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "«{name}» حذف شود؟"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "قاعدهٔ «{program}» حذف شود؟"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "دفعهٔ بعد که لازم باشد دوباره از شما پرسیده می‌شود."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "تغییر انجام نشد"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "در حال نصب {name}…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "دیوار آتش در دسترس نیست"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "قاعده‌های دیوار آتش بارگذاری نشدند"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "مدیریت‌شده توسط {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "اتصال‌های ورودی دیگر"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "برای شبکه‌هایی که به ناحیهٔ دیگری اختصاص نیافته‌اند"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "ناحیهٔ پیش‌فرض"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "مسدود کردن همهٔ اتصال‌های ورودی"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "حالت پنهان‌کاری"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "باز کردن System Settings…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "برنامه‌ها"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "قاعده‌ها"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "مجاز در ناحیهٔ «{zone}»"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "گذرواژهٔ مدیر لازم است."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "برنامه‌ای نیست"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "اجازه دادن به خدمت یا درگاه…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "برای همهٔ شبکه‌ها"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "در ناحیهٔ «{zone}»"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "خدمت یا درگاه"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh یا 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch خاموش است"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "برای کنترل اتصال‌های برنامه‌ها، آن را روشن کنید."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "برای دیدن اتصال‌ها و قاعده‌های OpenSnitch در اینجا، از برنامهٔ آن خارج شوید."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch باز است"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "پیکربندی آن نشانی رایانهٔ دیگری را دارد."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch از راه دور مدیریت می‌شود"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "اتصالی نیست"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "اتصال‌هایی که برنامه‌ها برقرار می‌کنند در اینجا ظاهر می‌شوند."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "پاسخ‌های شما به پرسش‌ها دربارهٔ اتصال‌ها در اینجا ظاهر می‌شوند."
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "هرگز اجازه ندادن"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "همیشه اجازه دادن"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "بدون قاعده"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "هر برنامه‌ای"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app} {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "تا راه‌اندازی دوباره"
+
+#. this becomes the {what} in “Remove {what}”
+#: apps/rules/src/network_draw.rs
+msgid "the rule for “{app}”"
+msgstr "قاعدهٔ «{app}»"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "همه‌چیز را اجازه می‌دهد، از جمله تایپ در برنامه‌های دیگر و دیدن صفحهٔ شما."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "خواندن گذرواژه‌های شما را تا وقتی قفلشان باز است اجازه می‌دهد."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "خواندن یا شبیه‌سازی تایپ و کلیک شما را اجازه می‌دهد."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "دیدن آنچه را روی صفحهٔ شماست اجازه می‌دهد."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "خواندن آنچه را رونوشت گرفته‌اید اجازه می‌دهد."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "باز کردن، بستن یا تغییر برنامه‌های دیگر را اجازه می‌دهد."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "تغییر آنچه را دیگران می‌توانند در این رایانه به آن متصل شوند اجازه می‌دهد."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "برای بیش از یک برنامه اعمال می‌شود."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "ممکن است بخش‌هایی از میزکار از کار بیفتند."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "ایجاد اشیا"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "نوع شیء"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "دیدن اشیا"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "نمایش گرافیکی اشیا"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "فرستادن رویدادها"
+
+#: apps/rules/src/words.rs
+msgid "Event"
+msgstr "رویداد"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "خواندن رویدادها"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "فرستادن درخواست‌ها"
+
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "درخواست"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "پاسخ به درخواست‌ها"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "شروع برنامه‌ها"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "بستن برنامه‌ها"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "تنظیم متغیرهای محیطی"
+
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "متغیر"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "همه‌چیز"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {ایجاد اشیای همهٔ انواع} other {ایجاد اشیای {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {دیدن اشیای همهٔ انواع} other {دیدن اشیای {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {نمایش گرافیکی اشیای همهٔ انواع} other {نمایش گرافیکی اشیای {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {فرستادن همهٔ رویدادها} other {فرستادن رویدادهای {names}}} به {objects, select, all {همهٔ انواع} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {خواندن همهٔ رویدادها} other {خواندن رویدادهای {names}}} از {objects, select, all {همهٔ انواع} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {فرستادن همهٔ درخواست‌ها} other {فرستادن درخواست‌های {names}}} به {objects, select, all {همهٔ انواع} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {پاسخ به همهٔ درخواست‌ها} other {پاسخ به درخواست‌های {names}}} برای {objects, select, all {همهٔ انواع} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {شروع همهٔ برنامه‌ها} other {شروع {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {بستن همهٔ برنامه‌ها} other {بستن {objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {تنظیم همهٔ متغیرهای محیطی} other {تنظیم {objects}}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action} در همهٔ برنامه‌ها"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action} در {programs}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "این قاعده معتبر نیست: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "به تغییرات اجازه داده نشد"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "تغییر دیگری در انتظار تأیید است."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "قاعده‌ها در این فاصله تغییر کرده‌اند. تغییراتتان را بررسی و دوباره اعمال کنید."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "نمی‌توان پروندهٔ قاعده‌های شما را نوشت."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "تغییرات باید تأیید شوند، اما byo-permissions در حال اجرا نیست."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "تغییرات اعمال نشدند"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "برنامه‌ها همیشه می‌توانند این را به اشیای خودشان بفرستند."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "اجازهٔ «{name}» در تنظیمات تعیین می‌کند."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "تعیین‌شده توسط «{rule}» که system.toml برای این برنامه دارد."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "تعیین‌شده توسط «{rule}» در نمایهٔ «{name}»."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "تعیین‌شده توسط قاعدهٔ شما «{rule}»."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "قاعده‌ای برای این وجود ندارد."

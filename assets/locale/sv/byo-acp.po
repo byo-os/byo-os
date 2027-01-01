@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "Ange ett namn"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "Kommandot är ofullständigt eller har ett citattecken som inte är stängt"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "”{line}” är inte en giltig variabel. Använd formen NAMN=värde."
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "”{name}” är inte ett giltigt variabelnamn"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "”{name}” ser ut som en hemlighet, men variabler sparas i en fil som inte är krypterad. Logga in med själva agenten i stället."
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "Registret har inga agenter"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "Detta kräver curl, som inte är installerat"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "Listan är för stor"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "Aldrig: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "Alltid: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "Kör {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "Läs {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "Ändra {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "Tillåt alltid"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "Tillåt aldrig"
+
+#: libs/acp/src/asks.rs
+msgid "Input"
+msgstr "Inmatning"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "”{title}” krävs"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "”{title}” är för kort"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "”{title}” är för långt"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "”{title}” är inte ett giltigt tal"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "”{title}” måste vara minst {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "”{title}” får vara högst {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "Välj minst {least} för ”{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "Välj högst {most} för ”{title}”"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "Inklistrad bild"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "Ny session"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "Agenten avbröts eftersom tjänsten som den kördes i avslutades."
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} avbröts"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "Listan över agenter kan inte sparas"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "Agenter"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "Agenten finns inte längre i listan."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} är inte installerat."
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} är inte installerat. Besök {website} för att skaffa det"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "Mappen ”{folder}” finns inte."
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "Tidigare meddelanden kan inte visas"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "Agenten kan inte fortsätta tidigare sessioner."
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "Agenten stöder inte bilder."
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "Tidigare sessioner kan inte listas"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} slutade fungera"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "Agenten kan inte startas: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "Utloggad"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "Det gick inte att logga ut"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} kräver att du loggar in"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "Agenten använder version {version} av protokollet, men appen stöder bara version {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "Agenten använder en okänd version av protokollet, men appen stöder bara version {supported}."
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "Agenten nådde sin gräns för utdata"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "Agenten nådde sin gräns för förfrågningar"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "Agenten avböjde att fortsätta"
+
+#: libs/acp/src/link.rs
+msgid "Stopped"
+msgstr "Stoppad"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} kunde inte slutföra"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} är klar"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "Agenten stöder inte detta."
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "Inga tidigare sessioner"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "Agenten startades om"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "Inloggningen misslyckades eller avbröts"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} väntar på ditt svar"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "Något gick fel"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "Agenten avslutades."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "Agentens program kan inte hittas."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "Agenten avslutades med status {code}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "Agenten kraschade med signal {signal}."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "Agenten kraschade."
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "Agenten avslutades: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "ett meddelande är för långt"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "Agentens svar kan inte läsas: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(Ljud, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "Läge"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "Bild"

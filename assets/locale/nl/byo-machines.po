@@ -1,0 +1,726 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "De schijf ‘{name}’ ontbreekt."
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "Kan de schijf ‘{name}’ niet openen: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "‘{name}’ is geen schijfkopie in het formaat QCOW2."
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "De schijf ‘{name}’ is afhankelijk van een ander bestand. Dat wordt niet ondersteund."
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "Onbekend schijfformaat"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "Meerdere momentopnamen hebben deze naam. Start de machine om er een te verwijderen."
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "Deze schijfkopie is afhankelijk van bestanden in andere mappen. Dat wordt niet ondersteund."
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "Schijfkopieën in het formaat ‘{format}’ worden niet ondersteund."
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "Er is geen reden opgegeven."
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "Schijfkopieën"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "Schijfkopieën"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "Nieuwe machine…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "Verplaats naar prullenmand…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "Machine"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "Start"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "Zet uit"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "Herstart…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "Stop geforceerd…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "Kies schijfkopie…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "Verwijder schijfkopie"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "Maak momentopname…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "Stuur Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "Toon machine-instellingen"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "Virtuele machines"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "Toon scherm"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "Machine-instellingen"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "Nieuwe machine"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "Zoeken naar machines…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "Geen machine geselecteerd"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "Geen machines"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "Maak een machine aan, of zet hier een schijf of schijfkopie neer."
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "Starten…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "Deze machine kan niet worden geopend"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "Druk op {keys} om het toetsenbord vrij te geven"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "Selecteer het scherm om de machine te gebruiken"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "Deze machine heeft een ander soort processor dan deze computer en is daarom langzaam."
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "Deze machine is langzaam. {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "Installeer QEMU voor {arch} om deze machine te starten."
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "Wijzigingen worden van kracht als de machine opnieuw wordt gestart."
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "Kiest apparaten waarvoor het systeem drivers heeft"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "Systeem"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "Hardware"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "Architectuur"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "Processors"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "Geïnstalleerde systemen starten meestal alleen met de firmware waarmee ze zijn geïnstalleerd."
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "Firmware"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "Scherper op beeldschermen met een hoge resolutie, maar langzamer"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "Volledige resolutie"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, {used} gebruikt"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "Schijf"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "Vergroot…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "Schijfkopie"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "Verwijder"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "Start vanaf de schijfkopie"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "Momentopnamen bevatten de schijf, maar niet wat in het geheugen open is."
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "Momentopnamen"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "Herstel…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "De poort op deze computer, daarna die in de machine. Alleen deze computer kan ze gebruiken."
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "Doorgestuurde poorten"
+
+#: apps/machines/src/draw.rs
+msgid "Sharing"
+msgstr "Delen"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "Vereist ‘spice-vdagent’ in de machine"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "Deze versie van QEMU ondersteunt dit niet."
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "Deel klembord"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "Gedeelde map"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "Sta wijzigingen toe"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "Voer dit in de machine uit om de map in ‘/mnt’ te openen: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "Commando"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "Schijfkopie"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "Schijfkopie"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "Lege schijf"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "Installeert een systeem vanaf een ISO-bestand."
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "Kopieert een schijf met een bestaand systeem. Het origineel blijft ongewijzigd."
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "Maakt een machine zonder systeem aan."
+
+#: apps/machines/src/draw.rs
+msgid "Image"
+msgstr "Schijfkopie"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "Neemt pas ruimte op deze computer in als die wordt gebruikt"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "Schijfgrootte"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 vereist een TPM. Die hebben deze machines niet."
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "Nieuwe virtuele machine"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "‘{name}’ aanmaken…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "Maak momentopname"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "Je kunt de schijf later in deze staat herstellen. Het is het beste om de machine eerst uit te zetten."
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "‘{name}’ herstellen?"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "Alles op de schijf van ‘{name}’ wordt weer zoals het toen was. Latere wijzigingen gaan verloren."
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "Zet terug"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "De momentopname ‘{name}’ verwijderen?"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "‘{name}’ zelf blijft ongewijzigd. Dit kan niet ongedaan worden gemaakt."
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "Vergroot schijf"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "Voer de nieuwe grootte in GB in. Deze kan later niet worden verkleind. Het systeem in de machine moet de partities zelf vergroten."
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "Grootte in GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "Vergroot"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "‘{name}’ geforceerd stoppen?"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "Dit is vergelijkbaar met de stekker eruit trekken. Niet-bewaard werk gaat verloren."
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "Stop geforceerd"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "‘{name}’ herstarten zonder uit te zetten?"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "Niet-bewaard werk gaat verloren."
+
+#: apps/machines/src/draw.rs
+msgid "Restart"
+msgstr "Herstart"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "‘{name}’ naar de prullenmand verplaatsen?"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "Dit geldt ook voor de schijf en alle momentopnamen."
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "‘{name}’ actief houden?"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "{count} machine actief houden?"
+msgstr[1] "{count} machines actief houden?"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "Machines die actief blijven, zijn er nog als je Virtuele machines weer opent."
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Vraag dit niet meer"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "Houd actief"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "Kan ‘{name}’ niet naar de prullenmand verplaatsen: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "Kan de map niet aanmaken: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "Deze is al actief."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "Kan de firmware niet instellen: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "Kan QEMU niet starten: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU reageert niet."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "Kan niet verbinden met QEMU: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "Poort {port} op deze computer is al in gebruik."
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "De schijf is in gebruik door een ander programma."
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "Er is niet genoeg vrij geheugen."
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "Kan de momentopname niet maken: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "Kan de momentopname niet herstellen: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "Kan de momentopname niet verwijderen: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "Kan de schijf niet vergroten: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel of AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "‘{key}’ in ‘{file}’ is ongeldig. Mogelijke waarden: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "‘{key}’ in ‘{file}’ moet de naam van een bestand in dezelfde map zijn."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "‘{key}’ in ‘{file}’ moet een lijst zijn zoals {list}."
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "Kan ‘{file}’ niet lezen: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "Kan ‘{file}’ niet bewaren: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "‘{key}’ in ‘{file}’ moet tekst zijn."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "‘{key}’ in ‘{file}’ moet true of false zijn."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "‘{key}’ in ‘{file}’ moet een getal van {least} tot {most} zijn."
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "‘{key}’ in ‘{file}’ moet een volledig pad zijn."
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "‘{file}’ is ongeldig: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "Machine"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "Kan niet worden geopend"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "Uitzetten…"
+
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "Actief"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "‘{name}’ is niet uitgezet. Als de machine niet reageert, kies je Machine > Stop geforceerd."
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "Sommige machines zijn nog niet uitgezet."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "Kan ‘{name}’ niet starten: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "‘{name}’ is onverwacht gestopt: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "‘{name}’ kon de momentopnamen niet wijzigen: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "‘{name}’ kon de schijfkopie niet plaatsen: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "‘{name}’ kon de schijfkopie niet verwijderen: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "‘{name}’ kon niet worden gepauzeerd: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "‘{name}’ kon niet worden uitgezet: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "Installeer QEMU om een machine aan te maken."
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "Virtuele machine aanmaken"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "Kan de machine niet aanmaken: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "‘{name}’ is geen schijf of schijfkopie."
+
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "Momentopname"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "De nieuwe grootte moet groter zijn dan de huidige."
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "Kies schijfkopie"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "Kies gedeelde map"
+
+#: apps/machines/src/main.rs
+msgid "Choose Image"
+msgstr "Kies schijfkopie"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "Elke poort van deze computer kan maar één keer worden gebruikt."
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "‘{text}’ is ongeldig. Voer poorten in als ‘2222:22’ of ‘5353:53/udp’."
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "Kan de map niet tonen: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "Deze versie van QEMU ondersteunt geen hardwarevirtualisatie."
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "‘{path}’ kan vanwege de naam niet worden gebruikt."
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "De UEFI-firmware voor deze architectuur is niet geïnstalleerd."
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "De schijfkopie ‘{name}’ ontbreekt. Verwijder deze of kies een andere."
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "De gedeelde map ‘{path}’ ontbreekt."
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "Map met machines"
+
+#: apps/machines/src/settings.rs
+msgid "Usual folder"
+msgstr "Gebruikelijke map"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "Venster sluiten met actieve machines"
+
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "Vraag"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "Houdt ze actief"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "Zet ze uit"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "Stuur ⌘ naar machines als"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "Command- of Windows-toets"
+
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "‘{path}’ kan door andere mensen worden geopend"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Deze Mac ondersteunt geen hardwarevirtualisatie."
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "Je hebt geen toestemming om KVM te gebruiken. Voeg je account toe aan de groep ‘kvm’ en log opnieuw in."
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM is niet beschikbaar. Mogelijk staat hardwarevirtualisatie uit in de firmware-instellingen van deze computer."

@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Okänd upphovsperson"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Dagens bild"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Landskap"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Vatten"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Himmel och rymd"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Däggdjur"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Fåglar"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Städer"
+
+#: services/wallpapers/src/commons.rs
+msgid "Architecture"
+msgstr "Arkitektur"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Natt"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} kan inte nås"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} är upptagen. Försök igen senare."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} nekade förfrågan. Försök igen i morgon."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} skickade ett ogiltigt svar"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} har inga andra bilder som passar skärmen"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Ingen onlinekälla har valts"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "Bilden är inte längre bakgrundsbild"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Bilden kunde inte sparas: {error}"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Bild"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} av {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Fri från upphovsrätt"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Okänd konstnär"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Blommor"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Djur"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Impressionism"

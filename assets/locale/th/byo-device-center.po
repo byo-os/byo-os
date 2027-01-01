@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "เพิ่มอุปกรณ์…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "เพิ่มบุคคล…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "อุปกรณ์"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "เปิดไฟล์"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "เปิดเทอร์มินัล"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "เปิดแอป"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "แสดงหน้าจอ"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "ใช้เป็นแทร็คแพดและแป้นพิมพ์"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "ส่งเสียง"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "อุปกรณ์หาย…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "อุปกรณ์เครื่องนี้"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "ยังไม่ได้ยืนยัน"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "สูญหาย"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "อุปกรณ์ของฉัน"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "แชร์กับฉัน"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "ใกล้เคียง"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "บัญชี…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "เพิ่มอุปกรณ์"

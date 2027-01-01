@@ -1,0 +1,456 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "De poort moet een getal zijn."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Het account bestaat niet."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Dit is geen geldig e-mailadres."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Er zijn geen servers gevonden voor dit adres."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Dit account is al toegevoegd."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Voer het wachtwoord in."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Kan niet naar de schijf schrijven: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Sommige gegevens van het account konden niet worden verwijderd: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Doorgestuurd bericht"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Van"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Onderwerp"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Aan"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Cc"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} schreef:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "Op {date} schreef {who}:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Voordat andere apps verbinding kunnen maken, moet je IMAP aanzetten in de instellingen op de website van de aanbieder."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google vereist een app-wachtwoord in plaats van je gewone wachtwoord. Om er een aan te maken, heb je verificatie in twee stappen nodig."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple vereist een appspecifiek wachtwoord in plaats van je gewone wachtwoord."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft accepteert alleen apps die daar zijn geregistreerd, en geen wachtwoorden van andere apps. Mail is niet geregistreerd."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo vereist een app-wachtwoord in plaats van je gewone wachtwoord. Maak er een aan in je accountinstellingen."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL vereist een app-wachtwoord in plaats van je gewone wachtwoord. Maak er een aan in je accountinstellingen."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail vereist een app-wachtwoord in plaats van je gewone wachtwoord. Maak er een aan in de instellingen daarvan."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online vereist een apart wachtwoord voor e-mailapps, dat je in het klantencentrum kunt instellen."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Andere apps kunnen alleen verbinding maken via Proton Mail Bridge. Als dat op deze computer actief is, voer je de servers en het wachtwoord in die het toont."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Bij deze aanbieder kun je mogelijk niet met een wachtwoord inloggen."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "‘{address}’ is geen geldig e-mailadres."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Voer minstens één ontvanger in."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Bijlagen mogen samen niet groter zijn dan 50 MB."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Het concept bestaat niet."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "‘{file}’ kan niet worden gelezen: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "De verbinding is verbroken voordat de server dit bericht bevestigde, dus het is mogelijk wel verstuurd. Kijk in de map ‘Verzonden’ of vraag het de ontvanger voordat je het opnieuw verstuurt."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Alleen bestanden kunnen als bijlage worden toegevoegd."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} biedt geen versleuteling op poort {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "De server heeft de verbinding gesloten."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "inloggen met een wachtwoord is niet toegestaan"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "De map bestaat niet."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Dit bericht bestaat niet meer."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Er is geen bestand opgegeven."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Het bestand bestaat niet."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Het pad moet met een slash beginnen."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Dit bestand kan als programma worden uitgevoerd, dus het kan alleen worden bewaard, niet geopend."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Het bestand kon niet worden bewaard: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Markeer als gelezen"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Markeer als ongelezen"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Voeg vlag toe"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Verwijder vlag"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "De vlag moet ‘seen’ of ‘flagged’ zijn."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "Archief"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Verplaats naar Spam"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "Verplaats"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Berichten kunnen niet tussen accounts worden verplaatst."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Dit bericht staat al in de prullenmand."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Alleen Prullenmand en Spam kunnen worden geleegd."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Er is niets om ongedaan te maken."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Er is geen zoektekst opgegeven."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Er zijn geen accounts."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Dit bericht is te groot om weer te geven."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "De server is nu niet bereikbaar."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Onjuiste gebruikersnaam of onjuist wachtwoord."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Het certificaat van de server wordt niet vertrouwd."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Je wachtwoorden zijn vergrendeld."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Voor dit account is geen wachtwoord bewaard."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Dit bericht wordt verplaatst."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Dit bericht staat niet meer op de server."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "De map ‘{name}’ kon niet op de server worden aangemaakt: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Geen onderwerp)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "‘{subject}’ downloaden"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Een wijziging kon niet op de server worden aangebracht"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nieuw bericht"
+msgstr[1] "{count} nieuwe berichten"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Antwoord"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Het bericht kon niet worden gearchiveerd"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "‘{subject}’ versturen"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "De servernaam is ongeldig."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "De poort is ongeldig."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Zonder versleuteling kunnen alleen servers op deze computer worden gebruikt."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "De server heeft de gebruikersnaam of het wachtwoord geweigerd: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "Het certificaat van {server} wordt niet vertrouwd: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "De server antwoordde: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "De server gaf een onverwacht antwoord: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "De server reageert niet."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "De server heeft de verbinding geweigerd."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "het is verlopen, of de klok van deze computer loopt niet goed"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "het is nog niet geldig, of de klok van deze computer loopt niet goed"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "het is voor een andere server"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "het is ingetrokken"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "het is niet ondertekend door een instantie die deze computer vertrouwt. Mogelijk onderschept iemand de verbinding"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "het is ongeldig"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} kan niet worden gevonden."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} biedt geen versleutelde verbinding op poort {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Dit bericht is te groot. De server accepteert berichten tot {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "De server ondersteunt geen speciale tekens in adressen."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Een van de adressen is ongeldig."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Inkomend"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Concepten"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "Verzonden"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Spam"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Alle mail"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "De map is op de server gewijzigd."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Dit concept bestaat niet meer."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Er is geen account om mee te versturen."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Dit bericht wordt al verstuurd."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Dit bericht wordt verstuurd."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "‘{name}’ kon niet als bijlage worden toegevoegd: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Dit bericht is al verstuurd."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "‘{subject}’ kon niet worden verstuurd"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Het account waarmee het is geschreven, bestaat niet meer."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Het bericht is verstuurd, maar kon niet aan de map ‘Verzonden’ worden toegevoegd: {reason}"

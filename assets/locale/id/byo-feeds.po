@@ -1,0 +1,59 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/feeds/src/fetch.rs
+msgid "The server couldn’t be reached."
+msgstr "Server tidak dapat dihubungi."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server took too long to answer."
+msgstr "Server terlalu lama menjawab."
+
+#: libs/feeds/src/fetch.rs
+msgid "The feed is too large."
+msgstr "Umpan terlalu besar."
+
+#: libs/feeds/src/fetch.rs
+msgid "The connection wouldn’t be encrypted."
+msgstr "Sambungan tidak akan dienkripsi."
+
+#: libs/feeds/src/fetch.rs
+msgid "This was canceled."
+msgstr "Ini dibatalkan."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server’s answer couldn’t be read."
+msgstr "Jawaban server tidak dapat dibaca."
+
+#: libs/feeds/src/fetch.rs
+msgid "This feed no longer exists."
+msgstr "Umpan ini tidak ada lagi."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server is busy. Try again later."
+msgstr "Server sedang sibuk. Coba lagi nanti."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server doesn’t give access to this."
+msgstr "Server tidak memberikan akses ke ini."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is nothing at this address."
+msgstr "Tidak ada apa pun di alamat ini."
+
+#: libs/feeds/src/fetch.rs
+msgid "The server had a problem."
+msgstr "Server mengalami masalah."
+
+#: libs/feeds/src/fetch.rs
+msgid "There is no feed at this address."
+msgstr "Tidak ada umpan di alamat ini."
+
+#: libs/feeds/src/fetch.rs
+msgid "This isn’t an address of a website."
+msgstr "Ini bukan alamat situs web."

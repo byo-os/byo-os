@@ -1,0 +1,427 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Separate session"
+msgstr "Phiên riêng"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "Shared screen"
+msgstr "Màn hình dùng chung"
+
+#: apps/remote-desktop/src/computers.rs
+msgid "The port must be a number from 1 to 65535"
+msgstr "Cổng phải là một số từ 1 đến 65535"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Used as second display"
+msgstr "Được dùng làm màn hình thứ hai"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Shows this screen"
+msgstr "Hiển thị màn hình này"
+
+#: apps/remote-desktop/src/devices.rs
+msgid "Linked device"
+msgstr "Thiết bị đã liên kết"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer…"
+msgstr "Thêm máy tính…"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Máy tính"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Open Separate Session"
+msgstr "Mở phiên riêng"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Show My Screen There"
+msgstr "Hiển thị màn hình của tôi ở đó"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Use as Second Display"
+msgstr "Dùng làm màn hình thứ hai"
+
+#: apps/remote-desktop/src/draw.rs
+msgctxt "menu"
+msgid "Connection"
+msgstr "Kết nối"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect"
+msgstr "Kết nối lại"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Request Control"
+msgstr "Yêu cầu quyền điều khiển"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session…"
+msgstr "Kết thúc phiên…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Match Window Size"
+msgstr "Khớp với kích cỡ cửa sổ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "View Only"
+msgstr "Chỉ xem"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/main.rs
+msgid "Remote Desktop"
+msgstr "Máy tính từ xa"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "No Computers"
+msgstr "Không có máy tính"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add a computer to view and control its screen."
+msgstr "Thêm máy tính để xem và điều khiển màn hình của máy đó."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Add Computer"
+msgstr "Thêm máy tính"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Edit Computer"
+msgstr "Sửa máy tính"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "A desktop of your own on a computer with BYO/OS. Its apps keep running while you’re disconnected."
+msgstr "Một màn hình làm việc riêng trên máy tính có BYO/OS. Các ứng dụng tiếp tục chạy trong khi bạn ngắt kết nối."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen that people see on a computer with BYO/OS. Someone there has to allow it."
+msgstr "Màn hình mà mọi người nhìn thấy trên máy tính có BYO/OS. Cần có người ở đó cho phép."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The screen of a Mac or another computer with a VNC server"
+msgstr "Màn hình của máy Mac hoặc máy tính khác có máy chủ VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Same as address"
+msgstr "Giống địa chỉ"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "VNC port"
+msgstr "Cổng VNC"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "SSH port"
+msgstr "Cổng SSH"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Without SSH, the screen and everything you type are sent unencrypted"
+msgstr "Nếu không có SSH, màn hình và mọi thứ bạn gõ được gửi đi mà không mã hóa"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect through SSH"
+msgstr "Kết nối qua SSH"
+
+#: apps/remote-desktop/src/draw.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only"
+msgstr "Chỉ xem"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The computer will be removed from the list. A session that is running there isn’t ended."
+msgstr "Máy tính sẽ bị gỡ bỏ khỏi danh sách. Phiên đang chạy ở đó không bị kết thúc."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen"
+msgstr "Màn hình"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Screen {number}"
+msgstr "Màn hình {number}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Waiting for it to reconnect…"
+msgstr "Đang đợi máy kết nối lại…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Đang kết nối lại…"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Reconnect Now"
+msgstr "Kết nối lại ngay"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” has a newer version of BYO/OS, so its screen is sent as pictures. For a sharper and faster screen, update BYO/OS on this computer."
+msgstr "“{name}” có phiên bản BYO/OS mới hơn nên màn hình được gửi dưới dạng hình ảnh. Để màn hình sắc nét và nhanh hơn, hãy cập nhật BYO/OS trên máy tính này."
+
+#: apps/remote-desktop/src/draw.rs
+msgid ""
+"You haven’t connected to this computer before, so its identity can’t be verified. Compare the fingerprint with the one that the computer shows.\n"
+"{kind}: {fingerprint}"
+msgstr ""
+"Bạn chưa từng kết nối với máy tính này nên không thể xác minh danh tính của máy. Hãy so sánh vân tay với vân tay mà máy tính đó hiển thị.\n"
+"{kind}: {fingerprint}"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Connect to “{name}”?"
+msgstr "Kết nối với “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the password for “{name}”"
+msgstr "Nhập mật khẩu cho “{name}”"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "The key is saved in {path}."
+msgstr "Khóa được lưu trong {path}."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Enter the passphrase for your SSH key"
+msgstr "Nhập cụm mật khẩu cho khóa SSH của bạn"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” yêu cầu thêm thông tin"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "Continue connecting to “{name}”?"
+msgstr "Tiếp tục kết nối với “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End the session on “{name}”?"
+msgstr "Kết thúc phiên trên “{name}”?"
+
+#: apps/remote-desktop/src/draw.rs
+msgid "All apps in the session will quit, and unsaved changes will be lost. To keep it running, disconnect instead."
+msgstr "Tất cả ứng dụng trong phiên sẽ thoát và các thay đổi chưa lưu sẽ bị mất. Để phiên tiếp tục chạy, hãy ngắt kết nối."
+
+#: apps/remote-desktop/src/draw.rs
+msgid "End Session"
+msgstr "Kết thúc phiên"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers can’t be read because of a mistake in “{path}”."
+msgstr "Không thể đọc danh sách máy tính vì có lỗi trong “{path}”."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The list of computers couldn’t be saved."
+msgstr "Không thể lưu danh sách máy tính."
+
+#: apps/remote-desktop/src/main.rs
+msgid "“{name}” doesn’t let you see its screen."
+msgstr "“{name}” không cho phép bạn xem màn hình."
+
+#: apps/remote-desktop/src/main.rs
+msgid "The device can’t be reached."
+msgstr "Không thể liên lạc với thiết bị."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Another device"
+msgstr "Một thiết bị khác"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Too many screens are open. Close one to connect to another computer."
+msgstr "Có quá nhiều màn hình đang mở. Hãy đóng một màn hình để kết nối với máy tính khác."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Showing My Screen There"
+msgstr "Dừng hiển thị màn hình của tôi ở đó"
+
+#: apps/remote-desktop/src/main.rs
+msgid "Stop Using as Second Display"
+msgstr "Dừng dùng làm màn hình thứ hai"
+
+#: apps/remote-desktop/src/main.rs
+msgid "This screen can’t be shown on “{name}”."
+msgstr "Không thể hiển thị màn hình này trên “{name}”."
+
+#: apps/remote-desktop/src/main.rs
+msgid "Enter the address of the computer"
+msgstr "Nhập địa chỉ của máy tính"
+
+#: apps/remote-desktop/src/main.rs
+msgid "The address can’t contain spaces or special characters"
+msgstr "Địa chỉ không được chứa dấu cách hoặc ký tự đặc biệt"
+
+#: apps/remote-desktop/src/main.rs
+msgid "{person} on {computer}"
+msgstr "{person} trên {computer}"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Share the clipboard"
+msgstr "Chia sẻ bảng nhớ tạm"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Text and images that you copy can be pasted on the other computer while you use its screen, and the other way around"
+msgstr "Văn bản và hình ảnh bạn sao chép có thể được dán trên máy tính kia trong khi bạn dùng màn hình của máy đó và ngược lại"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Show the last screen in the list"
+msgstr "Hiển thị màn hình gần nhất trong danh sách"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Saves a small picture of each screen on this computer"
+msgstr "Lưu một hình nhỏ của mỗi màn hình trên máy tính này"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "This computer"
+msgstr "Máy tính này"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "When another computer requests this screen"
+msgstr "Khi máy tính khác yêu cầu xem màn hình này"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Only people who can log in to this computer over SSH can send requests"
+msgstr "Chỉ những người có thể đăng nhập vào máy tính này qua SSH mới có thể gửi yêu cầu"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Ask"
+msgstr "Yêu cầu"
+
+#: apps/remote-desktop/src/settings.rs
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "OpenSSH chưa được cài đặt trên máy tính này"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "BYO/OS isn’t installed on “{name}”. To use its built-in screen sharing, edit the connection and choose VNC."
+msgstr "BYO/OS chưa được cài đặt trên “{name}”. Để dùng tính năng chia sẻ màn hình có sẵn của máy, hãy sửa kết nối và chọn VNC."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "Can’t find “{name}”. Check the address."
+msgstr "Không tìm thấy “{name}”. Hãy kiểm tra địa chỉ."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure screen sharing is turned on there."
+msgstr "“{name}” đã từ chối kết nối. Hãy chắc chắn rằng tính năng chia sẻ màn hình đã được bật ở đó."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure an SSH server is running there."
+msgstr "“{name}” đã từ chối kết nối. Hãy chắc chắn rằng có máy chủ SSH đang chạy ở đó."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” không phản hồi"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "Không thể liên lạc với “{name}” từ mạng này"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "Khóa máy chủ của “{name}” đã thay đổi. Có thể ai đó đang chặn kết nối hoặc máy tính đã được thiết lập lại. Nếu bạn biết trước điều này, hãy gỡ bỏ khóa cũ khỏi ~/.ssh/known_hosts."
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "Danh tính của “{name}” chưa được xác nhận"
+
+#: apps/remote-desktop/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” đã từ chối tên người dùng, mật khẩu hoặc khóa"
+
+#: apps/remote-desktop/src/ssh.rs
+#: apps/remote-desktop/src/viewer.rs
+msgid "Can’t connect to “{name}”"
+msgstr "Không thể kết nối với “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Uses this device as a display"
+msgstr "Dùng thiết bị này làm màn hình"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Shows its screen here"
+msgstr "Hiển thị màn hình của thiết bị đó tại đây"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Requesting control…"
+msgstr "Đang yêu cầu quyền điều khiển…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Not responding"
+msgstr "Không phản hồi"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "< 1 ms"
+msgstr "< 1 ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "{number} ms"
+msgstr "{number} ms"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "View only · {time}"
+msgstr "Chỉ xem · {time}"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection to “{name}” was lost"
+msgstr "Đã mất kết nối với “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Starting a session…"
+msgstr "Đang bắt đầu phiên…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Đang đợi chấp thuận trên “{name}”…"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” declined the request"
+msgstr "“{name}” đã từ chối yêu cầu"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Nobody is logged in to BYO/OS on “{name}”"
+msgstr "Không có ai đăng nhập vào BYO/OS trên “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Someone else is already viewing the screen of “{name}”"
+msgstr "Có người khác đang xem màn hình của “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "This session was opened on another computer"
+msgstr "Phiên này đã được mở trên một máy tính khác"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session has ended"
+msgstr "Phiên đã kết thúc"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Start New Session"
+msgstr "Bắt đầu phiên mới"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "“{name}” stopped sharing its screen"
+msgstr "“{name}” đã dừng chia sẻ màn hình"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The session on “{name}” couldn’t be started. For details, see ~/.local/share/byo-os/remote/session.log there."
+msgstr "Không thể bắt đầu phiên trên “{name}”. Để biết chi tiết, hãy xem ~/.local/share/byo-os/remote/session.log ở đó."
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "Screen sharing is turned off on “{name}”"
+msgstr "Tính năng chia sẻ màn hình đã tắt trên “{name}”"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "You can only view this screen"
+msgstr "Bạn chỉ có thể xem màn hình này"
+
+#: apps/remote-desktop/src/viewer.rs
+msgid "The connection was canceled"
+msgstr "Kết nối đã bị hủy"

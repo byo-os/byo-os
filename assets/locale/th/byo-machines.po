@@ -1,0 +1,725 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” is missing."
+msgstr "ไม่พบดิสก์ “{name}”"
+
+#: apps/machines/src/disk.rs
+msgid "Couldn’t open the disk “{name}”: {error}"
+msgstr "เปิดดิสก์ “{name}” ไม่ได้: {error}"
+
+#: apps/machines/src/disk.rs
+msgid "“{name}” isn’t a disk image in the QCOW2 format."
+msgstr "“{name}” ไม่ใช่อิมเมจดิสก์ในรูปแบบ QCOW2"
+
+#: apps/machines/src/disk.rs
+msgid "The disk “{name}” depends on another file, which isn’t supported."
+msgstr "ดิสก์ “{name}” ขึ้นอยู่กับไฟล์อื่น ซึ่งไม่รองรับ"
+
+#: apps/machines/src/disk.rs
+msgid "Unknown disk format"
+msgstr "ไม่รู้จักรูปแบบดิสก์"
+
+#: apps/machines/src/disk.rs
+msgid "Several snapshots have this name. Start the machine to delete one of them."
+msgstr "มีสแนปช็อตหลายรายการที่ใช้ชื่อนี้ เริ่มเครื่องเพื่อลบรายการใดรายการหนึ่ง"
+
+#: apps/machines/src/disk.rs
+msgid "This image depends on files in other folders, which isn’t supported."
+msgstr "อิมเมจนี้ขึ้นอยู่กับไฟล์ในโฟลเดอร์อื่น ซึ่งไม่รองรับ"
+
+#: apps/machines/src/disk.rs
+msgid "Images in the format “{format}” aren’t supported."
+msgstr "ไม่รองรับอิมเมจในรูปแบบ “{format}”"
+
+#: apps/machines/src/disk.rs
+msgid "No reason was given."
+msgstr "ไม่ได้ระบุเหตุผล"
+
+#: apps/machines/src/draw.rs
+msgid "Disc images"
+msgstr "อิมเมจแผ่นดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "All files"
+msgstr "ไฟล์ทั้งหมด"
+
+#: apps/machines/src/draw.rs
+msgid "Disk images"
+msgstr "อิมเมจดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine…"
+msgstr "เครื่องใหม่…"
+
+#: apps/machines/src/draw.rs
+msgid "Move to Trash…"
+msgstr "ย้ายไปที่ถังขยะ…"
+
+#: apps/machines/src/draw.rs
+msgctxt "menu"
+msgid "Machine"
+msgstr "เครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "Start"
+msgstr "เริ่ม"
+
+#: apps/machines/src/draw.rs
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "Restart…"
+msgstr "เริ่มระบบใหม่…"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop…"
+msgstr "บังคับหยุด…"
+
+#: apps/machines/src/draw.rs
+msgid "Choose Disc Image…"
+msgstr "เลือกอิมเมจแผ่นดิสก์…"
+
+#: apps/machines/src/draw.rs
+msgid "Eject Disc Image"
+msgstr "เอาอิมเมจแผ่นดิสก์ออก"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot…"
+msgstr "ถ่ายสแนปช็อต…"
+
+#: apps/machines/src/draw.rs
+msgid "Send Ctrl+Alt+Delete"
+msgstr "ส่ง Ctrl+Alt+Delete"
+
+#: apps/machines/src/draw.rs
+msgid "Show Machine Settings"
+msgstr "แสดงการตั้งค่าเครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Virtual Machines"
+msgstr "เครื่องเสมือน"
+
+#: apps/machines/src/draw.rs
+msgid "Show Screen"
+msgstr "แสดงหน้าจอ"
+
+#: apps/machines/src/draw.rs
+msgid "Machine Settings"
+msgstr "การตั้งค่าเครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "New Machine"
+msgstr "เครื่องใหม่"
+
+#: apps/machines/src/draw.rs
+msgid "Looking for machines…"
+msgstr "กำลังค้นหาเครื่อง…"
+
+#: apps/machines/src/draw.rs
+msgid "No Machine Selected"
+msgstr "ไม่ได้เลือกเครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "No Machines"
+msgstr "ไม่มีเครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "Create a machine, or drop a disc or disk image here."
+msgstr "สร้างเครื่อง หรือปล่อยอิมเมจแผ่นดิสก์หรืออิมเมจดิสก์ที่นี่"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Starting…"
+msgstr "กำลังเริ่ม…"
+
+#: apps/machines/src/draw.rs
+msgid "This machine can’t be opened"
+msgstr "เปิดเครื่องนี้ไม่ได้"
+
+#: apps/machines/src/draw.rs
+msgid "Press {keys} to release the keyboard"
+msgstr "กด {keys} เพื่อปล่อยแป้นพิมพ์"
+
+#: apps/machines/src/draw.rs
+msgid "Select the screen to use the machine"
+msgstr "เลือกหน้าจอเพื่อใช้เครื่อง"
+
+#: apps/machines/src/draw.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/machines/src/draw.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#. gigabytes, after a number
+#: apps/machines/src/draw.rs
+msgid "GB"
+msgstr "GB"
+
+#: apps/machines/src/draw.rs
+msgid "This machine has a different kind of processor than this computer, so it will be slow."
+msgstr "เครื่องนี้มีหน่วยประมวลผลคนละประเภทกับคอมพิวเตอร์เครื่องนี้ จึงจะทำงานช้า"
+
+#: apps/machines/src/draw.rs
+msgid "This machine will be slow. {reason}"
+msgstr "เครื่องนี้จะทำงานช้า {reason}"
+
+#: apps/machines/src/draw.rs
+#: apps/machines/src/main.rs
+msgid "Install QEMU for {arch} to run this machine."
+msgstr "ติดตั้ง QEMU สำหรับ {arch} เพื่อเรียกใช้เครื่องนี้"
+
+#: apps/machines/src/draw.rs
+msgid "Changes take effect the next time it starts."
+msgstr "การเปลี่ยนแปลงจะมีผลเมื่อเริ่มเครื่องครั้งถัดไป"
+
+#: apps/machines/src/draw.rs
+msgid "Chooses devices that the system has drivers for"
+msgstr "เลือกอุปกรณ์ที่ระบบมีไดรเวอร์"
+
+#: apps/machines/src/draw.rs
+msgid "System"
+msgstr "ระบบ"
+
+#: apps/machines/src/draw.rs
+msgid "Hardware"
+msgstr "ฮาร์ดแวร์"
+
+#: apps/machines/src/draw.rs
+msgid "Architecture"
+msgstr "สถาปัตยกรรม"
+
+#: apps/machines/src/draw.rs
+msgid "Processors"
+msgstr "หน่วยประมวลผล"
+
+#: apps/machines/src/draw.rs
+msgid "Installed systems usually only start with the one they were installed with."
+msgstr "ระบบที่ติดตั้งแล้วมักเริ่มได้เฉพาะกับแบบที่ใช้ตอนติดตั้ง"
+
+#: apps/machines/src/draw.rs
+msgid "Firmware"
+msgstr "เฟิร์มแวร์"
+
+#: apps/machines/src/draw.rs
+msgid "Sharper on high-resolution displays, but slower"
+msgstr "คมชัดขึ้นบนจอภาพความละเอียดสูง แต่ช้าลง"
+
+#: apps/machines/src/draw.rs
+msgid "Full resolution"
+msgstr "ความละเอียดเต็ม"
+
+#: apps/machines/src/draw.rs
+msgid "{size}, {used} used"
+msgstr "{size}, ใช้ไป {used}"
+
+#: apps/machines/src/draw.rs
+msgid "Disk"
+msgstr "ดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge…"
+msgstr "เพิ่มขนาด…"
+
+#: apps/machines/src/draw.rs
+msgid "Disc image"
+msgstr "อิมเมจแผ่นดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Eject"
+msgstr "เอาออก"
+
+#: apps/machines/src/draw.rs
+msgid "Start from the disc image"
+msgstr "เริ่มจากอิมเมจแผ่นดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots contain the disk, but not what is open in memory."
+msgstr "สแนปช็อตมีข้อมูลในดิสก์ แต่ไม่มีสิ่งที่เปิดอยู่ในหน่วยความจำ"
+
+#: apps/machines/src/draw.rs
+msgid "Snapshots"
+msgstr "สแนปช็อต"
+
+#: apps/machines/src/draw.rs
+msgid "Restore…"
+msgstr "กู้คืน…"
+
+#: apps/machines/src/draw.rs
+msgid "The port on this computer, then the one in the machine. Only this computer can use them."
+msgstr "พอร์ตบนคอมพิวเตอร์เครื่องนี้ ตามด้วยพอร์ตในเครื่องเสมือน ใช้ได้เฉพาะคอมพิวเตอร์เครื่องนี้เท่านั้น"
+
+#: apps/machines/src/draw.rs
+msgid "Forwarded ports"
+msgstr "พอร์ตที่ส่งต่อ"
+
+#: apps/machines/src/draw.rs
+msgid "Sharing"
+msgstr "การแชร์"
+
+#: apps/machines/src/draw.rs
+msgid "Requires “spice-vdagent” in the machine"
+msgstr "ต้องมี “spice-vdagent” ในเครื่องเสมือน"
+
+#: apps/machines/src/draw.rs
+msgid "This version of QEMU doesn’t support it."
+msgstr "QEMU เวอร์ชันนี้ไม่รองรับ"
+
+#: apps/machines/src/draw.rs
+msgid "Share clipboard"
+msgstr "แชร์คลิปบอร์ด"
+
+#: apps/machines/src/draw.rs
+msgid "Shared folder"
+msgstr "โฟลเดอร์ที่แชร์"
+
+#: apps/machines/src/draw.rs
+msgid "Allow changes"
+msgstr "อนุญาตให้เปลี่ยนแปลง"
+
+#: apps/machines/src/draw.rs
+msgid "Run this in the machine to open it in “/mnt”: {command}"
+msgstr "เรียกใช้คำสั่งนี้ในเครื่องเสมือนเพื่อเปิดโฟลเดอร์ใน “/mnt”: {command}"
+
+#: apps/machines/src/draw.rs
+msgid "Command"
+msgstr "คำสั่ง"
+
+#: apps/machines/src/draw.rs
+msgid "Disc Image"
+msgstr "อิมเมจแผ่นดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Disk Image"
+msgstr "อิมเมจดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Empty Disk"
+msgstr "ดิสก์ว่าง"
+
+#: apps/machines/src/draw.rs
+msgid "Installs a system from an ISO file."
+msgstr "ติดตั้งระบบจากไฟล์ ISO"
+
+#: apps/machines/src/draw.rs
+msgid "Copies a disk that already has a system. The original stays as it is."
+msgstr "คัดลอกดิสก์ที่มีระบบอยู่แล้ว ต้นฉบับจะยังคงเดิม"
+
+#: apps/machines/src/draw.rs
+msgid "Creates a machine without a system."
+msgstr "สร้างเครื่องที่ไม่มีระบบ"
+
+#: apps/machines/src/draw.rs
+msgid "Image"
+msgstr "รูปภาพ"
+
+#: apps/machines/src/draw.rs
+msgid "Only takes up space on this computer once it’s used"
+msgstr "ใช้พื้นที่บนคอมพิวเตอร์เครื่องนี้ตามที่ใช้จริงเท่านั้น"
+
+#: apps/machines/src/draw.rs
+msgid "Disk size"
+msgstr "ขนาดดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Windows 11 requires a TPM, which these machines don’t have."
+msgstr "Windows 11 ต้องใช้ TPM ซึ่งเครื่องเหล่านี้ไม่มี"
+
+#: apps/machines/src/draw.rs
+msgid "New Virtual Machine"
+msgstr "เครื่องเสมือนใหม่"
+
+#: apps/machines/src/draw.rs
+msgid "Creating “{name}”…"
+msgstr "กำลังสร้าง “{name}”…"
+
+#: apps/machines/src/draw.rs
+msgid "Take Snapshot"
+msgstr "ถ่ายสแนปช็อต"
+
+#: apps/machines/src/draw.rs
+msgid "You can restore the disk to this state later. It’s best to shut down the machine first."
+msgstr "คุณกู้คืนดิสก์กลับมาเป็นสถานะนี้ได้ภายหลัง ควรปิดเครื่องเสมือนก่อน"
+
+#: apps/machines/src/draw.rs
+msgid "Restore “{name}”?"
+msgstr "กู้คืน “{name}” หรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "Everything on the disk of “{name}” will be as it was then. Later changes will be lost."
+msgstr "ทุกอย่างบนดิสก์ของ “{name}” จะกลับไปเป็นเหมือนตอนนั้น การเปลี่ยนแปลงหลังจากนั้นจะหายไป"
+
+#: apps/machines/src/draw.rs
+msgid "Restore"
+msgstr "กู้คืน"
+
+#: apps/machines/src/draw.rs
+msgid "Delete the snapshot “{name}”?"
+msgstr "ลบสแนปช็อต “{name}” หรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "“{name}” itself stays as it is. You can’t undo this."
+msgstr "“{name}” จะยังคงเดิม คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge Disk"
+msgstr "เพิ่มขนาดดิสก์"
+
+#: apps/machines/src/draw.rs
+msgid "Enter the new size in GB. It can’t be reduced later. The system in the machine has to enlarge its partitions itself."
+msgstr "ป้อนขนาดใหม่เป็น GB ลดขนาดภายหลังไม่ได้ ระบบในเครื่องเสมือนต้องเพิ่มขนาดพาร์ติชันเอง"
+
+#: apps/machines/src/draw.rs
+msgid "Size in GB"
+msgstr "ขนาดเป็น GB"
+
+#: apps/machines/src/draw.rs
+msgid "Enlarge"
+msgstr "เพิ่มขนาด"
+
+#: apps/machines/src/draw.rs
+msgid "Force “{name}” to stop?"
+msgstr "บังคับให้ “{name}” หยุดหรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "This is like unplugging it. Unsaved work will be lost."
+msgstr "วิธีนี้เหมือนกับการถอดปลั๊ก งานที่ยังไม่ได้บันทึกจะหายไป"
+
+#: apps/machines/src/draw.rs
+msgid "Force Stop"
+msgstr "บังคับหยุด"
+
+#: apps/machines/src/draw.rs
+msgid "Restart “{name}” without shutting it down?"
+msgstr "เริ่มระบบ “{name}” ใหม่โดยไม่ปิดเครื่องตามปกติหรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "Unsaved work will be lost."
+msgstr "งานที่ยังไม่ได้บันทึกจะหายไป"
+
+#: apps/machines/src/draw.rs
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: apps/machines/src/draw.rs
+msgid "Move “{name}” to the trash?"
+msgstr "ย้าย “{name}” ไปที่ถังขยะหรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "This includes its disk and all snapshots."
+msgstr "รวมถึงดิสก์และสแนปช็อตทั้งหมดของเครื่องนี้"
+
+#: apps/machines/src/draw.rs
+msgid "Keep “{name}” running?"
+msgstr "ให้ “{name}” ทำงานต่อไปหรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "Keep {count} machine running?"
+msgid_plural "Keep {count} machines running?"
+msgstr[0] "ให้เครื่องเสมือน {count} เครื่องทำงานต่อไปหรือไม่"
+
+#: apps/machines/src/draw.rs
+msgid "Machines that keep running will be here when you open Virtual Machines again."
+msgstr "เครื่องที่ทำงานต่อจะอยู่ที่นี่เมื่อคุณเปิดแอปเครื่องเสมือนอีกครั้ง"
+
+#: apps/machines/src/draw.rs
+msgid "Don’t ask again"
+msgstr "ไม่ต้องถามอีก"
+
+#: apps/machines/src/draw.rs
+msgid "Keep Running"
+msgstr "ให้ทำงานต่อไป"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t move “{name}” to the trash: {error}"
+msgstr "ย้าย “{name}” ไปที่ถังขยะไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t create the folder: {error}"
+msgstr "สร้างโฟลเดอร์ไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "It’s already running."
+msgstr "ทำงานอยู่แล้ว"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t set up the firmware: {error}"
+msgstr "ตั้งค่าเฟิร์มแวร์ไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t start QEMU: {error}"
+msgstr "เริ่ม QEMU ไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "QEMU isn’t responding."
+msgstr "QEMU ไม่ตอบสนอง"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t connect to QEMU: {error}"
+msgstr "เชื่อมต่อกับ QEMU ไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Port {port} on this computer is already in use."
+msgstr "พอร์ต {port} บนคอมพิวเตอร์เครื่องนี้ใช้อยู่แล้ว"
+
+#: apps/machines/src/engine.rs
+msgid "Its disk is in use by another program."
+msgstr "โปรแกรมอื่นกำลังใช้ดิสก์ของเครื่องนี้อยู่"
+
+#: apps/machines/src/engine.rs
+msgid "There isn’t enough free memory."
+msgstr "หน่วยความจำว่างไม่พอ"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t take the snapshot: {error}"
+msgstr "ถ่ายสแนปช็อตไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t restore the snapshot: {error}"
+msgstr "กู้คืนสแนปช็อตไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t delete the snapshot: {error}"
+msgstr "ลบสแนปช็อตไม่ได้: {error}"
+
+#: apps/machines/src/engine.rs
+msgid "Couldn’t enlarge the disk: {error}"
+msgstr "เพิ่มขนาดดิสก์ไม่ได้: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Intel or AMD (x86_64)"
+msgstr "Intel หรือ AMD (x86_64)"
+
+#: apps/machines/src/machine.rs
+msgid "ARM (aarch64)"
+msgstr "ARM (aarch64)"
+
+#. {key} is the name of a setting in a file
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” isn’t valid. Possible values: {values}"
+msgstr "“{key}” ใน “{file}” ไม่ถูกต้อง ค่าที่ใช้ได้: {values}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be the name of a file in the same folder."
+msgstr "“{key}” ใน “{file}” ต้องเป็นชื่อของไฟล์ในโฟลเดอร์เดียวกัน"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a list such as {list}."
+msgstr "“{key}” ใน “{file}” ต้องเป็นรายการ เช่น {list}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t read “{file}”: {error}"
+msgstr "อ่าน “{file}” ไม่ได้: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "Couldn’t save “{file}”: {error}"
+msgstr "บันทึก “{file}” ไม่ได้: {error}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be text."
+msgstr "“{key}” ใน “{file}” ต้องเป็นข้อความ"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be true or false."
+msgstr "“{key}” ใน “{file}” ต้องเป็น true หรือ false"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a number from {least} to {most}."
+msgstr "“{key}” ใน “{file}” ต้องเป็นตัวเลขตั้งแต่ {least} ถึง {most}"
+
+#: apps/machines/src/machine.rs
+msgid "“{key}” in “{file}” must be a whole path."
+msgstr "“{key}” ใน “{file}” ต้องเป็นเส้นทางแบบเต็ม"
+
+#: apps/machines/src/machine.rs
+msgid "“{file}” isn’t valid: {error}"
+msgstr "“{file}” ไม่ถูกต้อง: {error}"
+
+#. the name of a folder for a virtual machine without a name
+#: apps/machines/src/machine.rs
+msgid "Machine"
+msgstr "เครื่องเสมือน"
+
+#: apps/machines/src/main.rs
+msgid "Can’t be opened"
+msgstr "เปิดไม่ได้"
+
+#: apps/machines/src/main.rs
+msgid "Shutting down…"
+msgstr "กำลังปิดเครื่อง…"
+
+#: apps/machines/src/main.rs
+msgid "Running"
+msgstr "กำลังทำงาน"
+
+#. use the names of the menu and of the item in it
+#: apps/machines/src/main.rs
+msgid "“{name}” hasn’t shut down. If it isn’t responding, choose Machine > Force Stop."
+msgstr "“{name}” ยังไม่ปิดเครื่อง หากไม่ตอบสนอง ให้เลือก เครื่อง > บังคับหยุด"
+
+#: apps/machines/src/main.rs
+msgid "Some machines haven’t shut down yet."
+msgstr "บางเครื่องยังไม่ปิด"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t start “{name}”: {error}"
+msgstr "เริ่ม “{name}” ไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” stopped unexpectedly: {error}"
+msgstr "“{name}” หยุดทำงานกะทันหัน: {error}"
+
+#. {name} is a virtual machine
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t change the snapshots: {error}"
+msgstr "“{name}” เปลี่ยนแปลงสแนปช็อตไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t insert the disc image: {error}"
+msgstr "“{name}” ใส่อิมเมจแผ่นดิสก์ไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t eject the disc image: {error}"
+msgstr "“{name}” เอาอิมเมจแผ่นดิสก์ออกไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t pause: {error}"
+msgstr "“{name}” พักไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” couldn’t shut down: {error}"
+msgstr "“{name}” ปิดเครื่องไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "Install QEMU to create a machine."
+msgstr "ติดตั้ง QEMU เพื่อสร้างเครื่อง"
+
+#: apps/machines/src/main.rs
+msgid "Creating Virtual Machine"
+msgstr "กำลังสร้างเครื่องเสมือน"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t create the machine: {error}"
+msgstr "สร้างเครื่องไม่ได้: {error}"
+
+#: apps/machines/src/main.rs
+msgid "“{name}” isn’t a disc or disk image."
+msgstr "“{name}” ไม่ใช่อิมเมจแผ่นดิสก์หรืออิมเมจดิสก์"
+
+#: apps/machines/src/main.rs
+msgid "Snapshot"
+msgstr "สแนปช็อต"
+
+#: apps/machines/src/main.rs
+msgid "The new size must be larger than the current one."
+msgstr "ขนาดใหม่ต้องใหญ่กว่าขนาดปัจจุบัน"
+
+#: apps/machines/src/main.rs
+msgid "Choose Disc Image"
+msgstr "เลือกอิมเมจแผ่นดิสก์"
+
+#: apps/machines/src/main.rs
+msgid "Choose Shared Folder"
+msgstr "เลือกโฟลเดอร์ที่แชร์"
+
+#: apps/machines/src/main.rs
+msgid "Choose Image"
+msgstr "เลือกอิมเมจ"
+
+#: apps/machines/src/main.rs
+msgid "Each port of this computer can only be used once."
+msgstr "แต่ละพอร์ตของคอมพิวเตอร์เครื่องนี้ใช้ได้เพียงครั้งเดียว"
+
+#: apps/machines/src/main.rs
+msgid "“{text}” isn’t valid. Enter ports as in “2222:22” or “5353:53/udp”."
+msgstr "“{text}” ไม่ถูกต้อง ป้อนพอร์ตในรูปแบบ “2222:22” หรือ “5353:53/udp”"
+
+#: apps/machines/src/main.rs
+msgid "Couldn’t show the folder: {error}"
+msgstr "แสดงโฟลเดอร์ไม่ได้: {error}"
+
+#: apps/machines/src/qemu.rs
+msgid "This version of QEMU doesn’t support hardware virtualization."
+msgstr "QEMU เวอร์ชันนี้ไม่รองรับการจำลองเสมือนด้วยฮาร์ดแวร์"
+
+#: apps/machines/src/qemu.rs
+msgid "“{path}” can’t be used, because of its name."
+msgstr "ใช้ “{path}” ไม่ได้เนื่องจากชื่อ"
+
+#: apps/machines/src/qemu.rs
+msgid "The UEFI firmware for this architecture isn’t installed."
+msgstr "ไม่ได้ติดตั้งเฟิร์มแวร์ UEFI สำหรับสถาปัตยกรรมนี้"
+
+#: apps/machines/src/qemu.rs
+msgid "The disc image “{name}” is missing. Eject it or choose another one."
+msgstr "ไม่พบอิมเมจแผ่นดิสก์ “{name}” เอาออกหรือเลือกรายการอื่น"
+
+#: apps/machines/src/qemu.rs
+msgid "The shared folder “{path}” is missing."
+msgstr "ไม่พบโฟลเดอร์ที่แชร์ “{path}”"
+
+#: apps/machines/src/settings.rs
+msgid "Machines folder"
+msgstr "โฟลเดอร์เครื่องเสมือน"
+
+#: apps/machines/src/settings.rs
+msgid "Usual folder"
+msgstr "โฟลเดอร์ปกติ"
+
+#: apps/machines/src/settings.rs
+msgid "Closing the window with running machines"
+msgstr "เมื่อปิดหน้าต่างขณะมีเครื่องทำงานอยู่"
+
+#: apps/machines/src/settings.rs
+msgid "Ask"
+msgstr "ถาม"
+
+#: apps/machines/src/settings.rs
+msgid "Keeps them running"
+msgstr "ให้เครื่องทำงานต่อไป"
+
+#: apps/machines/src/settings.rs
+msgid "Shuts them down"
+msgstr "ปิดเครื่อง"
+
+#: apps/machines/src/settings.rs
+msgid "Send ⌘ to machines as"
+msgstr "ส่ง ⌘ ไปยังเครื่องเสมือนเป็น"
+
+#: apps/machines/src/settings.rs
+msgid "Command or Windows key"
+msgstr "ปุ่ม Command หรือ Windows"
+
+#: apps/machines/src/settings.rs
+msgid "Control"
+msgstr "Control"
+
+#: apps/machines/src/system.rs
+msgid "“{path}” can be opened by other people"
+msgstr "ผู้ใช้อื่นเปิด “{path}” ได้"
+
+#: apps/machines/src/system.rs
+msgid "This Mac doesn’t support hardware virtualization."
+msgstr "Mac เครื่องนี้ไม่รองรับการจำลองเสมือนด้วยฮาร์ดแวร์"
+
+#: apps/machines/src/system.rs
+msgid "You don’t have permission to use KVM. Add your account to the “kvm” group, then log in again."
+msgstr "คุณไม่มีสิทธิ์ใช้ KVM เพิ่มบัญชีของคุณเข้ากลุ่ม “kvm” แล้วเข้าสู่ระบบอีกครั้ง"
+
+#: apps/machines/src/system.rs
+msgid "KVM isn’t available. Hardware virtualization may be turned off in the firmware settings of this computer."
+msgstr "KVM ไม่พร้อมใช้งาน การจำลองเสมือนด้วยฮาร์ดแวร์อาจปิดอยู่ในการตั้งค่าเฟิร์มแวร์ของคอมพิวเตอร์เครื่องนี้"

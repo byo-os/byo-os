@@ -1,0 +1,382 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "Percakapan Baru…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "Lampirkan File…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "Edit Pesan Terakhir"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "Percakapan"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "Tampilkan Detail"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "Percakapan Berikutnya"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "Percakapan Sebelumnya"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "Gulir ke Akhir"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "Obrolan"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "Percakapan Baru"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} anggota"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "Tidak Ada Percakapan"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Tidak ada hasil untuk “{text}”"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "Draf: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "Anda"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "Pesan dikirim ke semua orang di grup ini."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "Sapa {person}."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "Tidak Ada Pesan"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "Pesan tidak dapat ditampilkan, karena layanannya tidak berjalan."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "Tidak Tersedia"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "Tidak Ada Percakapan yang Dipilih"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "Tulis kepada orang dan grup Anda."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "Tambah Orang…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "Tambahkan orang untuk menulis kepadanya."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "Baru"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "Pesan dihapus"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "Pesan tidak tersedia"
+
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "Diedit"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "Mengirim…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "Tidak disimpan"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "Tidak ada di perangkat ini"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} pesan baru"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "Anda tidak lagi berada di grup ini."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "Anda tidak dapat lagi menulis kepada {person}."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "Edit pesan"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "Balas ke {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "Kirim pesan ke {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "Lampirkan File"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "Reaksi"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "Kirim ke"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "Tidak Ada Orang"
+
+#: apps/chat/src/draw.rs
+msgid "Start"
+msgstr "Mulai"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "Menyimpannya di bagian atas daftar"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "Mematikan pemberitahuannya"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "Anggota"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "Tampilkan Grup di Pengaturan"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "Tampilkan di Pengaturan"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "Gambar dan File"
+
+#: apps/chat/src/draw.rs
+msgid "None yet"
+msgstr "Belum ada"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "Pesan tidak dapat diubah"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "Pesan tidak dapat dikirim"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "Kompres folder untuk mengirimnya."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "Sebuah pesan dapat berisi hingga 20 file."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "Tidak semuanya dapat dilampirkan"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "Item tidak dapat dibuka"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "File tidak dapat dibuka"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "Perangkat tidak dapat dibuka"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "File tidak dapat disimpan"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "Balas"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "Tambah Reaksi…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "Kirim Lagi"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Perangkat semua orang di grup ini juga diminta menghapusnya. Seseorang mungkin sudah membacanya. Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Perangkat orang lain juga diminta menghapusnya. Seseorang mungkin sudah membacanya. Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "Hapus pesan ini?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "Reaksi tidak dapat ditambahkan"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "Percakapan tidak dapat diubah"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "Pesan tidak dapat dihapus"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "Bunyikan"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "Tandai sebagai Dibaca"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "Layanannya tidak merespons."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "Gambar tidak dapat ditempelkan"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "Tidak dapat disimpan: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "Anda: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second}, dan {count} lainnya"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} sedang menulis…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} sedang menulis…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "Menunggu perangkat lain"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "Menunggu {people}"
+
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "Terkirim"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "Tidak tersampaikan ke {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "Tidak tersampaikan"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgid "Read"
+msgstr "Dibaca"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "Dibaca oleh {people}"
+
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "Tersampaikan"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "Kirim tanda telah dibaca"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "Jika ini mati, Anda tidak melihat tanda dari orang lain"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "Beri tahu orang lain saat Anda menulis"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "Jika ini mati, Anda tidak melihat saat orang lain menulis"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "Tampilkan pemberitahuan"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "Simpan gambar secara otomatis"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "Masing-masing hingga 20 MB"

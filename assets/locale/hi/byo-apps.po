@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "सेवा “{name}” रीस्टार्ट की गई।"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "सेवा “{name}” अब नहीं चल रही है।"
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "डेस्कटॉप का एक हिस्सा अचानक बंद हो गया"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "रिपोर्ट करें…"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "“{name}” अचानक बंद हो गया"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "फिर से खोलें"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” को नहीं खोला जा सका"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "विवरण दिखाएँ"

@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "USA, internationellt"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Hiragana"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Katakana"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Katakana i halv bredd"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Latinska tecken i full bredd"
+
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Latinskt"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Hangul"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Kinesiska"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "Engelska"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Hämtar ordböcker"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Hämta ordböcker"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Göm tangentbord"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Visa tangentbord"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "Hämtar ordboken för {name}: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "Hämtar ordboken för {name}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "Ordboken för {name} kan inte hämtas: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "Ordboken för {name} är inte installerad"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Japanskt"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Koreanska (2-set)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Koreanska (3-set)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Kinesiska, förenklad (pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Kinesiska, traditionell (pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Kinesiska, traditionell (zhuyin)"

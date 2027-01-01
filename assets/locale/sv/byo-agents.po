@@ -1,0 +1,564 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Ny session …"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Ny session i samma mapp"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Visa tidigare sessioner"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Bifoga filer …"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Ta bort från listan"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Kopiera senaste svaret"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Kopiera konversationen"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Klistra in bild eller filer"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Sök session …"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Session"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Gå till väntande session"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Nästa session"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Föregående session"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Rulla till slutet"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Agent"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Lägg till agent …"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Lägg till från register …"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Hantera agenter"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Visa tankar"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Agenter"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Ny session"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} i {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Tidigare sessioner"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Väntar på dig"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Arbetar …"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Startar …"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Inloggning krävs"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Avslutad"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Visa tidigare"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Starta en session"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Agenter som Claude Code och Codex arbetar med filerna i en mapp."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "Skickas när agenten är klar: {first}"
+msgstr[1] "{count} meddelanden skickas när agenten är klar. Nästa: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Skriv till {name}. Skriv @ för att lägga till filer"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Bifoga filer"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} av {total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "Köa"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Lägg till agent"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Lägg till från register"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Öppna länk"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} kommer att hämtas."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "eller {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} är inte installerat."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Välj en agent"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "Agenten kan läsa och ändra filer i den här mappen och köra program."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Mindre information"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Starta"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "Agenten"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} väntar. Fortsätt i webbläsarfönstret om ett öppnades."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} sköter inloggningen själv och lagrar det som behövs. Den här appen ser aldrig ditt lösenord eller din nyckel."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Agenten anger inte hur du loggar in. Kör den en gång i en terminal för att logga in."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "inga argument"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "I en terminal: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "I en terminal: {command}, med {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Lägg till ett valfritt program som stöder Agent Client Protocol via stdin och stdout. Kommandot bör stå på programmets webbplats."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Kommando, till exempel min-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Miljövariabler, till exempel NAMN=värde, en per rad"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Från register …"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agenter från registret för Agent Client Protocol. De är gjorda av tredje part och ingen på BYO/OS har granskat dem. De hämtas när du startar dem."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Läser in listan …"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Listan kan inte läsas in: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Hämtas vid start"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Installerad"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Inte installerad"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Länken är skriven av agenten. Den leder till:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Länken är skriven av agenten. Den är inte en webbplats, så du kan bara kopiera den:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Tjänsten för agenter körs inte"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Välj en mapp"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Mappen finns inte"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Det gick inte att göra"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Tjänsten för agenter svarade inte."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Välj en mapp för agenten"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Senast använd"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Nya sessioner"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Agent"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Visa agentens tankar"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Meddela när en agent är klar eller väntar"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Endast om dess session inte är synlig"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} rad till"
+msgstr[1] "{count} rader till"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Bilden kan inte visas ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Ny, {count} rad"
+msgstr[1] "Ny, {count} rader"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Rad {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} rad till visas inte här"
+msgstr[1] "{count} rader till visas inte här"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "Terminalens utdata är inte längre tillgängliga"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "Slutförd"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Avslutades med status {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Avslutades av signal {signal}"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Väntar"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Körs"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Misslyckades"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "Stoppad"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Något"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Med {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Tankar"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} s)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} min)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Sessionen är stängd"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Sessionen har inte startat än"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "Startar {name} …"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Om den inte är installerad hämtas den först, vilket kan ta en stund."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "Stoppar {name} …"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} väntar på ditt svar"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} arbetar …"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Logga in på {name} för att fortsätta"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Starta om"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "Plan"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "Plan, {done} av {total} klara"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "Vill du tillåta att {name} kör ett kommando?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "Vill du tillåta att {name} läser något?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "Vill du tillåta att {name} gör ändringar?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "Vill du tillåta att {name} raderar något?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "Vill du tillåta att {name} flyttar något?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "Vill du tillåta att {name} söker efter något?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "Vill du tillåta att {name} kör kod?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "Vill du tillåta att {name} kommer åt nätverket?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "Vill du tillåta att {name} byter till ett annat läge?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "Vill du tillåta att {name} använder ett verktyg?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "Vill du tillåta att {name} läser en fil utanför sin mapp?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "Vill du tillåta att {name} ändrar en fil som styr vad program får göra?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "Vill du tillåta att {name} ändrar en fil utanför sin mapp?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} har en fråga"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "Vill du tillåta att {name} öppnar en webbplats?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Kommando"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Beskrivning från agenten"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Länk"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, från rad {line}"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Rader"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Variabel"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (valfritt)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Tillåt i ”{folder}” för den här sessionen"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Tillåt filen för den här sessionen"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Tillåt kommandot för den här sessionen"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Avböj"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Öppna i webbläsare"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Öppna inte"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} till"
+msgstr[1] "{count} till"

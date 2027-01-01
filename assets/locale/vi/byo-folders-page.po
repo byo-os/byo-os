@@ -1,0 +1,398 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "Có thể xem"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "Có thể thêm"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "Có thể thay đổi"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "Bạn có thể mở thư mục và thêm tệp"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "Bạn có thể mở và thay đổi thư mục"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "Bạn có thể mở thư mục"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "các thiết bị của bạn"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "Với {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "Trên “{device}”"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} xung đột"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "Đang chuẩn bị…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "Đang đợi kết nối"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "Không thành công"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "Bất kỳ ai có liên kết đều có thể gửi tệp"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "Bất kỳ ai có liên kết đều có thể tải về"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "Đã nhận {count} tệp"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "Sao chép liên kết"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "Dừng…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "Dịch vụ thư mục được chia sẻ không chạy"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "Trên thiết bị này"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "Mọi người, các nhóm và những thiết bị khác của bạn có thể mở thư mục hoặc giữ một bản sao luôn được cập nhật."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "Chia sẻ thư mục"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "Trên các thiết bị khác"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "Bạn không thể đọc nội dung bên trong."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "Lưu hộ người khác"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "Dành cho người không có thiết bị đã kết nối. Liên kết mở được trong mọi trình duyệt."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "Liên kết"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "Nhận tệp từ người khác"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "Yêu cầu gửi tệp…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "Ở gần"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "Điện thoại và máy tính có ứng dụng LocalSend trong mạng này có thể gửi tệp. Bạn luôn được hỏi."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "Nhận từ LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "Mọi người bạn đã kết nối đều đã có thư mục này."
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "Chưa được chia sẻ"
+
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "Với"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "Tất cả thư mục được chia sẻ"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "Được chia sẻ với"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "Các tệp có sẵn cả khi không có kết nối và chiếm dung lượng trên thiết bị này."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "Giữ trên thiết bị này"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "Giữ trên thiết bị này"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "Dừng chia sẻ…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "Dừng cập nhật…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "Tạm dừng cập nhật"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "Hai thiết bị dùng một kho mã nguồn cùng lúc có thể làm hỏng kho đó."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Bao gồm kho mã nguồn Git"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "Các tệp này đã được thay đổi trên hai thiết bị cùng lúc. Hãy giữ phiên bản bạn muốn và xóa phiên bản còn lại."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} tệp có hai phiên bản"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "Việc sao chép kho mã nguồn, cơ sở dữ liệu và máy ảo trong khi đang sử dụng sẽ làm hỏng chúng."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} mục chưa được cập nhật"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "Việc cập nhật thư mục có rất nhiều tệp sẽ chậm."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "Nhiều tệp"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "Tệp có hai phiên bản"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "Chưa được cập nhật"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "Không có tệp"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "Người bạn biết có thể lưu hộ một bản sao mà chỉ bạn mới có thể đọc. Hãy lưu phiếu khôi phục vì nếu bạn mất các thiết bị của mình, không ai có thể mở bản sao nếu thiếu phiếu."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "Bản sao được mã hóa (Beta)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "Phiếu khôi phục…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "Yêu cầu lưu hộ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "Không thể chia sẻ thư mục"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "Không thể giữ thư mục trên thiết bị này"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "Không thể hiển thị các tệp"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "Không thể hiển thị phiếu khôi phục"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "Dịch vụ thư mục được chia sẻ không chạy."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "Phiếu khôi phục cho “{name}”"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "Thư mục vẫn được chia sẻ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "Thư mục vẫn được giữ trên thiết bị này"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "Không thể gỡ bỏ bản sao được mã hóa"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "Phiếu khôi phục cho {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "Lưu phiếu khôi phục"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "Không thể lưu phiếu khôi phục"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "Không thể tạm dừng thư mục"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "Không thể thay đổi mục này"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "Dừng chia sẻ {name} bằng liên kết?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "Liên kết sẽ không hoạt động nữa, kể cả với những người đã có liên kết."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "Dừng chia sẻ"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "Chia sẻ thư mục"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "Không thể thêm bản sao được mã hóa"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "Gỡ bỏ bản sao được mã hóa trên “{device}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "Bạn sẽ không thể khôi phục thư mục này từ đó nữa. Các tệp của thư mục trên thiết bị của bạn vẫn được giữ."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "Dừng chia sẻ “{name}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "Thư mục vẫn ở trên thiết bị này. Các bản sao trên thiết bị khác vẫn còn nhưng không được cập nhật nữa."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "Dừng cập nhật “{name}” trên thiết bị này?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "Các tệp vẫn ở trên thiết bị này nhưng không được cập nhật nữa."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "Dừng cập nhật"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "Xóa bản sao được mã hóa cho “{name}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "Nếu chủ sở hữu không có bản sao khác, các tệp sẽ bị mất. Bạn không thể hoàn tác tác vụ này."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "Không thể mở thư mục"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "Một thiết bị đã gỡ bỏ"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "Thiết bị của bạn"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "Không còn kết nối"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (trẻ em)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (người lớn)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (người tổ chức)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (quản trị viên)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (thành viên)"

@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Sistem sesi"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Konuşma motoru artık yüklü değil."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Konuşma motoru ses üretmedi."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Konuşma motoru beklenmedik şekilde kapandı."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Ses çıkış aygıtı bulunamadı."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "{other} ses biçimi desteklenmiyor."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "Konuşma"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Şu dil için ses yok: {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Metin seslendirilemiyor"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Seslendiriliyor"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Daha Yavaş"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Daha Hızlı"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Seslendirmeyi Durdur"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Ses Yükle…"

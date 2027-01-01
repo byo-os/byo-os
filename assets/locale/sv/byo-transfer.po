@@ -1,0 +1,699 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "Det finns inget att skicka."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "Filerna finns inte på den här datorn."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "Texten är för lång. Spara den som en fil först."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "Besvara den andra frågan först."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "Alla med länken kan skicka filer till dig i {count} dag. De hamnar i din mapp för mottagna filer."
+msgstr[1] "Alla med länken kan skicka filer till dig i {count} dagar. De hamnar i din mapp för mottagna filer."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "Vill du skapa en länk för att få filer?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "Vad behöver du?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "upp till {count} gång"
+msgstr[1] "upp till {count} gånger"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "Alla med länken kan hämta det i {count} dag, {times}."
+msgstr[1] "Alla med länken kan hämta det i {count} dagar, {times}."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "Du använder mobildata."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "Endast i det här nätverket"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "Skapa länk"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "Det gick inte att skapa länken"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "Det finns för många länkar. Sluta dela en av dem först."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "Filer till dig"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "Text"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "Skickar upp för en länk"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "Länken är inte klar än."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "Länken kan inte användas just nu"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "Länken för att skicka filer till dig är klar"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "Den som har den kan skicka filer till dig med en webbläsare."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "Den som har den kan öppna den med en webbläsare."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "Den fungerar bara i det här nätverket medan datorn är på."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "Sluta dela"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "Någon"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "Filöverföring"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "Filer från din länk"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} skickade något som inte kunde läsas."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "Väntar på servern"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "Det finns inte tillräckligt med utrymme för detta på din server."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "Länken har gått ut."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "Din server nekade detta."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "Filerna håller på att ändras. Försök igen när det är klart."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "Filerna finns inte längre."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "Filerna kan inte läsas: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "Den innehåller inget som kan skickas."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "Detta är för mycket för en länk."
+
+#: services/transfer/src/links.rs
+msgid "These are too many files for a link."
+msgstr "Detta är för många filer för en länk."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "Filerna har ändrats. Skapa en ny länk."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "Länken är skadad."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "Filerna kan inte läsas längre."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "Filerna kan inte sparas: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "Det finns inte tillräckligt med utrymme för filer som har skickats till dig."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "Andra kan inte ansluta till den här datorn: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "Enheten är inte längre i närheten."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These are too many files. Put them in a folder first."
+msgstr "Detta är för många filer. Lägg dem i en mapp först."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "Vill du skicka till ”{device}” utan kryptering?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "Kryptering är av i LocalSend på den enheten. Andra i nätverket kan läsa det du skickar."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "Skicka ändå"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "Inget skickades"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "Till ”{device}”"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "Till ”{device}” med LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "Väntar på att ”{device}” ska acceptera"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "”{device}” kräver en PIN-kod"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "”{device}” avböjde."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "Ange PIN-koden för ”{device}”"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "LocalSend på den enheten tar bara emot filer med en PIN-kod."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN-kod"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "Det kommer från LocalSend på en enhet i det här nätverket, som kan använda vilket namn som helst. Acceptera det bara om du väntar dig det."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "Acceptera"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "Avböj"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "Från ”{device}” med LocalSend"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "Text från {name}"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "Filer från {name}"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "Den andra enheten slutade skicka."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "Det finns inte tillräckligt med utrymme på den här datorn."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "Filerna kunde inte sparas: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "Filerna kunde inte läsas."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "Det finns inga filer i den."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend kan inte skicka så många filer samtidigt. Komprimera dem först."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "Den andra enheten är upptagen med andra filer."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "Den andra enheten tar inte emot något för tillfället."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "Ett problem uppstod på den andra enheten."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "Den andra enheten gav ett oväntat svar."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "”{file}” ändrades medan den skickades."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "”{file}” kunde inte läsas."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "En fil kom inte fram som den skickades."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "Den andra enheten kunde inte spara en fil."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "Den andra enheten svarade inte."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "Anslutningen bröts."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "Den andra enheten var inte tillgänglig på en vecka."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "Det finns inget som kan skickas."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "”{file}” finns inte längre."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "Du har inte behörighet att läsa ”{file}”."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "Filerna kunde inte sparas på den andra enheten."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "Öppna länk"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Enheten är inte längre ihopkopplad."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "Det är oklart vad filerna är till för."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "Okänd enhet"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} avböjde."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "Väntar på ”{device}”, som är offline"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "Väntar på att {name} ska acceptera"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "Pausad på ”{device}”"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "Det finns inte tillräckligt med utrymme på ”{device}”"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "Pausad vid mobildata. Återuppta för att använda det ändå."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "Väntar på ”{device}”"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "Det finns inte tillräckligt med utrymme på den här datorn"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "Filerna kunde inte sparas."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "Till {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "Från {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "Jämför nummer med ”{device}”"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "Om den andra enheten visar ett annat nummer ska du inte acceptera det där."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "Avbryt sändning"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "Länk från {name}"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "{count} objekt kunde inte skickas."
+msgstr[1] "{count} objekt kunde inte skickas."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "Gäst"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "Gäst ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} objekt, {size}"
+msgstr[1] "{count} objekt, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "Det är inte en av dina kontakter. Acceptera bara detta om den andra enheten visar samma nummer."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "Skickat från ”{device}”."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "Acceptera alltid från {name}"
+
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "text"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "en länk"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "filer"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} objekt"
+msgstr[1] "{count} objekt"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "Skickar text"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "Skickar en länk"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "Skickar filer"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "Skickar ”{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "Skickar {count} objekt"
+msgstr[1] "Skickar {count} objekt"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "Skickade text"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "Skickade en länk"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "Skickade filer"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "Skickade ”{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "Skickade {count} objekt"
+msgstr[1] "Skickade {count} objekt"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "Det gick inte att skicka text"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "Det gick inte att skicka en länk"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "Det gick inte att skicka filer"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "Det gick inte att skicka ”{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "Det gick inte att skicka {count} objekt"
+msgstr[1] "Det gick inte att skicka {count} objekt"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "Tar emot text"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "Tar emot en länk"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "Ta emot filer"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "Tar emot ”{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "Tar emot {count} objekt"
+msgstr[1] "Tar emot {count} objekt"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "Det gick inte att ta emot text"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "Det gick inte att ta emot en länk"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "Det gick inte att ta emot filer"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "Det gick inte att ta emot ”{name}”"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "Det gick inte att ta emot {count} objekt"
+msgstr[1] "Det gick inte att ta emot {count} objekt"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "Vill du acceptera text från {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "Vill du acceptera en länk från {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "Vill du acceptera filer från {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "Vill du acceptera ”{name}” från {from}?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "Vill du acceptera {count} objekt från {from}?"
+msgstr[1] "Vill du acceptera {count} objekt från {from}?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "”{name}” finns i ”{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} objekt finns i ”{folder}”."
+msgstr[1] "{count} objekt finns i ”{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "Filerna finns i ”{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from} skickade ”{name}” till ”{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from} skickade {count} objekt till ”{folder}”."
+msgstr[1] "{from} skickade {count} objekt till ”{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from} skickade filer till ”{folder}”."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "Vill du skapa en länk till ”{name}”?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "Vill du skapa en länk till {count} objekt?"
+msgstr[1] "Vill du skapa en länk till {count} objekt?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "Vill du skapa en länk till texten?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "Länken till ”{name}” är klar"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "Länken till {count} objekt är klar"
+msgstr[1] "Länken till {count} objekt är klar"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "Länken till din text är klar"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "”{name}”"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "{count} objekt kunde inte läsas och skickades inte."
+msgstr[1] "{count} objekt kunde inte läsas och skickades inte."

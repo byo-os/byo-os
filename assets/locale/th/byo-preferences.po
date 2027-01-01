@@ -1,0 +1,4922 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "คอมพิวเตอร์เครื่องนี้"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "รายละเอียดฮาร์ดแวร์"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "ข้อมูลอุปกรณ์"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "ใบอนุญาตซอฟต์แวร์"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "ใบอนุญาต"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "การตั้งค่าขั้นสูง"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "ตัวแก้ไขการกำหนดค่า"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "เพิ่มเติม"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "ติดต่ออุปกรณ์นี้ไม่ได้ ลองอีกครั้งในภายหลัง"
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "แชร์การตั้งค่าในขณะนี้ไม่ได้ ลองอีกครั้ง"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "บัญชี"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "ตั้งค่าบัญชี"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "เชื่อมต่ออุปกรณ์ของคุณ"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "การรับไฟล์"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "วางสิ่งที่คัดลอกบนอุปกรณ์เครื่องอื่นภายในสองนาทีที่ผ่านมา"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "คลิปบอร์ดร่วม"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "สิ่งที่คุณกำลังทำบนอุปกรณ์เครื่องอื่นจะอยู่ที่ท้าย Dock"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "ทำต่อบนอุปกรณ์เครื่องอื่น"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "ตัวควบคุมสื่อ"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "เครื่องพิมพ์"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "แสดงการแจ้งเตือนบนอุปกรณ์เครื่องอื่นของฉัน"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "การตั้งค่าปัจจุบันของอุปกรณ์เครื่องนี้จะถูกเก็บไว้ 30 วัน"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "การตั้งค่าและธีม"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "เลิกทำการเปลี่ยน{setting}"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "ทำการเปลี่ยน{setting}กลับมาใหม่"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "หน้าต่างและปุ่ม"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "ช่องและรายการ"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "แถบชื่อเรื่อง"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "แถบชื่อเรื่องที่ไม่ใช้งาน"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "ชื่อเรื่องที่ไม่ใช้งาน"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "ส่วนที่เลือก"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "ข้อความที่เลือก"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "คำแนะนำเครื่องมือ"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "ชุดสี"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "กำหนดเอง…"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "ไม่ใช้งาน"
+
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "ใช้งานอยู่"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "เลือกอยู่"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "ปุ่ม"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "คำแนะนำเครื่องมือ"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (ขวา)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "ชุดสี"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "ลบ “{name}” หรือไม่"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "บันทึกชุดสี"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "จัดการส่วนประกอบ…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "ติดตั้งแล้ว {count} รายการ"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "พจนานุกรมที่มีให้"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "เสียงพูดที่มีให้"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "โมเดลเสียงพูดที่มีให้"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "ฟอนต์ที่มีให้"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "โปรแกรมที่มีให้"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "ส่วนประกอบ"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "ไม่ได้ติดตั้งไว้"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "กำลังตรวจหาส่วนประกอบ…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "แสดง เพิ่ม และเอาฟอนต์ของคุณออก"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "ฟอนต์"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "เปิดสมุดฟอนต์"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "โปรแกรม พจนานุกรม และเสียงพูดที่แอปใช้"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "เวอร์ชันเก่ากว่า"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what} หากต้องการติดตั้ง ให้เรียกใช้คำสั่งนี้ในเทอร์มินัล: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "แสดงน้อยลง"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "แสดงทั้งหมด"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "มีให้ {count} รายการ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "เว็บเบราว์เซอร์"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "ปฏิทิน"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "เอกสาร PDF"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "ไฟล์ข้อความ"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "ไฟล์เก็บถาวร"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "แอปเริ่มต้นสำหรับ"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "ตั้งเป็นค่าเริ่มต้น"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "เปลี่ยนแอปเริ่มต้นไม่ได้"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "แสดงรายการแอปไม่ได้เนื่องจาก byo-apps ไม่ได้ทำงานอยู่"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "เติมเต็มหน้าจอ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "พอดีกับหน้าจอ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "เรียงต่อกัน"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "เล็กพิเศษ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "ใหญ่พิเศษ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "ใหญ่มาก"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "วันที่แก้ไข"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "วันที่เปิดล่าสุด"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "วันที่เพิ่ม"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "วันที่สร้าง"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "แท็ก"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "แอปพลิเคชัน"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "สีดำ"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "ขาว"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "สีเทา"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "เขียว"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "แดง"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "ภาพพื้นหลัง"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image"
+msgstr "รูปภาพ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "ใช้ค่าเริ่มต้น"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "ภาพเดียวกัน"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "ภาพในโหมดมืด"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "ใช้ภาพเดียวกัน"
+
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "การปรับขนาด"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "สีพื้นหลัง"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "แสดงไฟล์บนเดสก์ท็อป"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "ขนาดไอคอน"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} พิกเซล"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "จัดเรียงตาม"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "เรียงย้อนกลับ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "กดกองซ้อนเพื่อขยายออก"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "จัดกลุ่มเป็นกองซ้อนตาม"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "เลือกภาพพื้นหลัง"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "พจนานุกรม"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "จากโครงการ LibreOffice"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "ภาษาเพิ่มเติม"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "พื้นที่มากขึ้น"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "ใหญ่ขึ้น"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "อัตราส่วน"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "ใช้กับขนาดนี้ไม่ได้ เนื่องจากต้องใช้พิกเซลมากเกินไป"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "ไม่มีผลกับขนาดนี้"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "ทุกอย่างจะถูกวาดให้ใหญ่กว่าแล้วย่อลง เส้นจึงสม่ำเสมอ"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "ข้อความและตัวควบคุมคมชัด เฉพาะสิ่งที่แอปวาดเองเท่านั้นที่จะถูกย่อลง"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "การปรับขนาดแบบเศษส่วน"
+
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "คมชัด"
+
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "สม่ำเสมอ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "Dock"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "สไตล์"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "แถบงาน"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "ไอคอนบนเดสก์ท็อป"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "ตำแหน่ง"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "ซ่อนแถบงานโดยอัตโนมัติ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "หากต้องการแสดงแถบงาน ให้เลื่อนตัวชี้ไปที่ขอบหน้าจอด้านที่มีแถบงาน"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "ซ่อน Dock โดยอัตโนมัติ"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "หากต้องการแสดง Dock ให้เลื่อนตัวชี้ไปที่ขอบหน้าจอด้านที่มี Dock"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "ย่อหน้าต่างลงในไอคอนแอป"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "แสดงพื้นหลัง"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "แสดงตัวอย่างหน้าต่าง"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "หากต้องการดูหน้าต่างของแอป ให้วางตัวชี้ค้างไว้เหนือแอป"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "แถบเมนู"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "เมนูแอป"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "ด้านบนของหน้าจอ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "ในหน้าต่าง"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Floating"
+msgstr "ลอย"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "แสดงเมนูแอปเป็นปุ่ม"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "หากต้องการแสดงแถบเมนู ให้เลื่อนตัวชี้ไปที่ด้านบนของหน้าจอ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "ซ่อนแถบเมนูโดยอัตโนมัติ"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "ในโหมดเต็มหน้าจอ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "แสดงโลโก้แบบมีสี"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "ใช้ในปฏิทินและในปฏิทินของแถบเมนู"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "เมนู"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "สองคอลัมน์"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "แอปทั้งหมด"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "แสดงแอปที่ปักหมุดบนเดสก์ท็อป"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "ไฟล์บนเดสก์ท็อปซ่อนอยู่"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "แอปที่ปักหมุด"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "วันแรกของสัปดาห์"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "วันจันทร์"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "วันอาทิตย์"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "จัดกลุ่มหน้าต่างตามแอป"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "เมื่อแถบงานเต็ม"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "แสดงแอปที่เก็บไว้ในแถบงาน"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "พักอยู่เนื่องจากดิสก์เกือบเต็ม"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "ค้นหาเฉพาะชื่อ เนื่องจากเปิดไฟล์อย่างปลอดภัยบนระบบนี้ไม่ได้"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "ดัชนีเต็ม จึงค้นหาเฉพาะชื่อของไฟล์ใหม่"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ไฟล์"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "จะทำต่อเมื่อคอมพิวเตอร์ว่างมากขึ้น"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "จะทำต่อเมื่อคอมพิวเตอร์กำลังชาร์จ"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "กำลังค้นหาไฟล์…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "เหลืออีก {count} ไฟล์"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "ไม่รองรับความปลอดภัยประเภทนี้"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "ไม่ตอบสนอง"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "การจับคู่ถูกปฏิเสธ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "เชื่อมต่อไม่ได้"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} ชม."
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "บลูทูธ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "ค้นหาอุปกรณ์"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "อุปกรณ์ของฉัน"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "อุปกรณ์ใกล้เคียง"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "แบตเตอรี่ {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "รายละเอียด…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "ปิดเสียงอยู่"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "เปิดเสียง"
+
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "เอาต์พุต"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/system.rs
+msgid "Input"
+msgstr "อินพุต"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "ระดับอินพุต"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "ระดับเสียงและการเชื่อมต่อของแอป"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "เปิดมิกเซอร์เสียง"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "กำลังชาร์จ อีก {time} จึงจะเต็ม"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "กำลังชาร์จ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "ชาร์จเต็มแล้ว"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "เสียบปลั๊กอยู่ ไม่ได้ชาร์จ"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "เหลืออีก {time}"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "กำลังใช้แบตเตอรี่"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "ช้าลง เพื่อให้แบตเตอรี่ใช้ได้นานขึ้น"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "ใช้พลังงานมากขึ้น"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "โหมดพลังงาน"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "ประหยัดพลังงาน"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "สมดุล"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "ประสิทธิภาพสูง"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+#: apps/preferences/src/home.rs
+msgid "English (US)"
+msgstr "อังกฤษ (สหรัฐฯ)"
+
+#: apps/preferences/src/home.rs
+msgid "English (UK)"
+msgstr "อังกฤษ (สหราชอาณาจักร)"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "แสดงแอปแรกๆ ที่เก็บไว้ใน Dock"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "แอปใน Dock"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "ย้ายแอปทั้งหมดกลับที่เดิมและเอาโฟลเดอร์ออก"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "เลย์เอาต์เริ่มต้น"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "รีเซ็ตหน้าจอโฮม"
+
+#: apps/preferences/src/home.rs
+msgid "For phones and touchscreens"
+msgstr "สำหรับโทรศัพท์และหน้าจอสัมผัส"
+
+#: apps/preferences/src/home.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "บนโทรศัพท์ และบนเครื่องอื่นเมื่อคุณเลือกช่องข้อความ"
+
+#: apps/preferences/src/home.rs
+msgid "Layout"
+msgstr "เลย์เอาต์"
+
+#: apps/preferences/src/home.rs
+msgid "Automatic follows the keyboard and language of the system"
+msgstr "“อัตโนมัติ” จะใช้แป้นพิมพ์และภาษาของระบบ"
+
+#: apps/preferences/src/home.rs
+msgid "Add layout"
+msgstr "เพิ่มรูปแบบแป้นพิมพ์"
+
+#: apps/preferences/src/home.rs
+msgid "Key size"
+msgstr "ขนาดปุ่ม"
+
+#: apps/preferences/src/home.rs
+msgid "Auto-capitalization"
+msgstr "พิมพ์ตัวพิมพ์ใหญ่อัตโนมัติ"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Period shortcut"
+msgstr "ปุ่มลัดเครื่องหมายจุด"
+
+#: apps/preferences/src/home.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "กดแป้นเว้นวรรคสองครั้งเพื่อแทรกเครื่องหมายจุด"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Character previews"
+msgstr "แสดงตัวอย่างอักขระ"
+
+#: apps/preferences/src/home.rs
+msgid "A keyboard for the mouse, in a panel that you can move and resize"
+msgstr "แป้นพิมพ์สำหรับใช้กับเมาส์ ในแผงที่คุณย้ายและปรับขนาดได้"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Show keyboard panel"
+msgstr "แสดงแผงแป้นพิมพ์"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Function keys"
+msgstr "ปุ่มฟังก์ชัน"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "รีเซ็ตหน้าจอโฮมหรือไม่"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "แอปทั้งหมดจะกลับไปอยู่ที่เดิมเหมือนตอนแรก และโฟลเดอร์จะถูกเอาออก แอปจะยังติดตั้งอยู่"
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "แป้นพิมพ์จริง"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C เพื่อคัดลอก ⌘Q เพื่อออก ⌘Tab เพื่อสลับแอป"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C เพื่อคัดลอก Alt+F4 เพื่อออก Alt+Tab เพื่อสลับแอป"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "ปุ่มลัด"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "แบบ Cupertino"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "แบบ Redmond"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab จะเลื่อนไปมาระหว่างตัวควบคุมทั้งหมด กด ⌃F7 เพื่อปิด"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab จะเลื่อนไปมาระหว่างช่องข้อความและรายการเท่านั้น กด ⌃F7 เพื่อเปิด"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "การนำทางด้วยแป้นพิมพ์"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K เพื่อตัด ⌃Y เพื่อวาง ⌃Space เพื่อตั้งจุดเริ่มเลือก"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "ช่องบรรทัดเดียวจะเริ่มในโหมดแทรก"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "การแก้ไขข้อความ"
+
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "หลากสี"
+
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "ม่วง"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "ชมพู"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "ส้ม"
+
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "สีเหลือง"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "แถบเลื่อน"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "เมื่อเลื่อน"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "การเลื่อนเลยขอบ"
+
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "เด้ง"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "ยืด"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "เรืองแสง"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "แถบชื่อเรื่อง"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "เฉพาะเมื่อจำเป็น"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "แถบเครื่องมือ"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "ไอคอนเท่านั้น"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "ไอคอนและข้อความ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "ภาพเคลื่อนไหวของหน้าต่าง"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "เฟดและซูม"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "จาง"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "เฟดและเอียง"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "เส้นขอบ"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "เส้นขอบเมื่อย่อหน้าต่าง"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "แถบชื่อเรื่องเคลื่อนที่"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "ปุ่มขยายใหญ่สุด"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "ขยายใหญ่สุด"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "พอดีกับเนื้อหา"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} มีเฉพาะรูปลักษณ์แบบสว่าง"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} มีเฉพาะรูปลักษณ์แบบมืด"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "กำหนดโดย {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "สีเน้น"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "สีเน้นของแอป"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "เปิดแอปใหม่เพื่อดูไอคอนใหม่"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "ไอคอนแอปและไฟล์"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "ไอคอนแถบเครื่องมือ"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "ไอคอนแถบเครื่องมือแบบมีสีสัน"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "รูปทรงไอคอนแอป"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "พื้นหลังไอคอนแอป"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "ตามไอคอน"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "เพิ่มแสงและเงา"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "การลงเงาไอคอนแอป"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "การช่วยการเข้าถึง"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "ขนาดข้อความ"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "เพิ่มความคมชัด"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "ลดการเคลื่อนไหว"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "การตั้งค่าใช้งานไม่ได้เนื่องจาก byo-settings ไม่ได้ทำงานอยู่"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge Flat"
+
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "ต้นฉบับ"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "มุมมน"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "สี่เหลี่ยมโค้งมน"
+
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "วงกลม"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge Monochrome"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "สไตล์ Dock"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "สไตล์ของแอปทั้งหมด"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "สองคอลัมน์"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "ตำแหน่ง Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "สไตล์เมนูแอป"
+
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "ชื่อเรื่อง"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "นาฬิกาและไอคอนแถบเมนู"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "ในแถบเมนู"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "ที่มุม"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "ในแถบงาน"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "พื้นหลังเดสก์ท็อป"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "ภาพพื้นหลังเริ่มต้น"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "ภาพพื้นหลังของธีม"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "เหมือนกันทั้งหมด"
+
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "ต่างกัน"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "ตำแหน่งปุ่ม"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "กล่องโต้ตอบ"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "ติดกับหน้าต่าง"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "หน้าต่างแยก"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "กลางหน้าจอ"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "ตำแหน่งแถบเลื่อน"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "ทั้งสองด้าน"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "ย่อหน้าต่าง, ปิด"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "ปิด, ขยายใหญ่สุด"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "ปุ่มเมนู"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "เมนูเท่านั้น"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "สีและไอคอน"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "เดสก์ท็อปและ Dock"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "เมนู"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "หน้าต่าง"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "การเลื่อน"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "ปรับการตั้งค่าอื่นให้เข้ากับ “{theme}” หรือไม่"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "ปรับการตั้งค่าให้เข้ากับ “{theme}”"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "ปรับทั้งหมด"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "คงการตั้งค่าปัจจุบัน"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "ปรับให้เข้ากับธีม"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "ธีมนี้แนะนำให้ใช้การตั้งค่าอื่นสำหรับ {a}, {b} และอีก {count} รายการ"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "ธีมนี้แนะนำให้ใช้การตั้งค่าอื่นสำหรับ {settings}"
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "ปรับให้เข้ากับธีม"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "แนะนำ: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "กล่องขาเข้า"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "รูปภาพ"
+
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "ใบแจ้งหนี้"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "สูตรอาหาร"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "ท่องเที่ยว"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "โน้ตทั้งหมด"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "ซื้อของ"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "แอปเปิล"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "ขนมปัง"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "กาแฟ"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "น้ำมันมะกอก"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "มะเขือเทศ"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "ไม่ได้อยู่ติดกัน"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "ด้านบน"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "ด้านล่าง"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "ไม่ได้อยู่บนเครือข่ายเดียวกัน"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "ล็อกอยู่"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "ไม่อนุญาตให้ควบคุม"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "ดันตัวชี้ไปที่ขอบจอภาพเพื่อไปยังอุปกรณ์ที่อยู่ติดกัน"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "แป้นพิมพ์และตัวชี้"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "แป้นพิมพ์และตัวชี้ชุดเดียวสำหรับทุกอุปกรณ์"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "ค้นหาเครือข่าย"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "เครือข่ายที่รู้จัก"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "เครือข่ายที่อยู่นอกระยะ"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "เครือข่ายอื่น"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "เครือข่ายที่ซ่อนอยู่"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "เข้าร่วมเครือข่ายอื่น…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "อีเทอร์เน็ต"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard หรือ OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "เพิ่มจากไฟล์"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "อยู่นอกระยะ"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "ไม่ได้เสียบสาย"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "ไม่ปลอดภัย: ผู้อื่นเห็นข้อมูลที่ไม่ได้เข้ารหัสได้"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "ไฟล์นี้ไม่ใช่ไฟล์ WireGuard หรือ OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "เปลี่ยนชื่อไฟล์ก่อน: ใช้ตัวอักษร ตัวเลข และขีดกลางไม่เกิน 15 ตัว ตามด้วย .conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "ไม่ได้ติดตั้งส่วนที่รองรับ VPN ประเภทนี้"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "นำเข้าไฟล์ VPN บนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "นำเข้าไฟล์ไม่ได้"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "การเปิดไฟล์เก็บถาวร"
+
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "แตกไฟล์"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "แสดงเนื้อหา"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "เมื่อปิด จะค้นหาเฉพาะชื่อไฟล์เท่านั้น"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "ค้นหาเนื้อหาของไฟล์"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "ค้นหาในอุปกรณ์เครื่องอื่นของคุณ"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "เฉพาะเมื่ออุปกรณ์ออนไลน์อยู่"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "พักการทำดัชนี"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "ดัชนี"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "สร้างดัชนีใหม่"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "ภาพหน้าจอและการบันทึก"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "การบันทึกจะถูกเก็บไว้บนเดสก์ท็อป"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "บันทึกไปที่"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "คลิปบอร์ด"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "แสดงตัวชี้"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "แสดงภาพย่อแบบลอย"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "ปรากฏที่มุมเป็นเวลาสองสามวินาที กดเพื่อเปิด หรือลากไปยังที่ใดก็ได้"
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "รวมเงาของหน้าต่าง"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "การบันทึก"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "บันทึกเสียงจากคอมพิวเตอร์"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "อัตราเฟรม"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "15 fps"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "30 fps"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "60 fps"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} fps"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "หลังจาก 1 นาที"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "หลังจาก 5 นาที"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "หลังจาก 10 นาที"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "หลังจาก 30 นาที"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "หลังจาก 1 ชั่วโมง"
+
+#: apps/preferences/src/others.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "หลังจาก {count} นาที"
+
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "หน้าจอล็อก"
+
+#: apps/preferences/src/others.rs
+msgid "When the computer isn’t in use"
+msgstr "เมื่อไม่ได้ใช้คอมพิวเตอร์"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "ล็อกโดยอัตโนมัติ"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "ล็อกก่อนพักเครื่อง"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "รหัสผ่าน"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "เมื่อไม่ได้ใช้ตู้นิรภัย"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "เฉพาะการแจ้งเตือนเร่งด่วนเท่านั้นที่จะเด้งขึ้นมา รายการอื่นทั้งหมดจะไปอยู่ในรายการ"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "ห้ามรบกวน"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "แชร์กับระบบโฮสต์"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "หาก BYO/OS ทำงานอยู่ในหน้าต่าง คุณจะคัดลอกและวางระหว่าง BYO/OS กับระบบที่อยู่รอบๆ ได้"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "ประวัติ"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "หากปิดตัวเลือกนี้ ประวัติจะถูกลบ รวมถึงรายการที่ปักหมุด"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "เก็บประวัติคลิปบอร์ด"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "หากปิดอยู่ รายการที่คุณเลือกจะถูกคัดลอกเท่านั้น"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "วางรายการที่เลือกทันที"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "ตัวเลือกเพิ่มเติม"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "รายการ"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "ไม่นับรายการที่ปักหมุด"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "จำนวนสูงสุด"
+
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "เก็บไว้นาน"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "1 วัน"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "7 วัน"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "30 วัน"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "1 ปี"
+
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "ตลอดไป"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} วัน"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "รวมรูปภาพ"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "ไฟล์ไม่ได้เข้ารหัส หากปิดอยู่ ประวัติจะถูกลบเมื่อคุณออกจากระบบ"
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "บันทึกประวัติลงดิสก์"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "ฮาร์ดแวร์"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "ระบบ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "ตั้งค่า ลงชื่อเข้า ลงชื่อออก ล็อกอิน บัญชี อุปกรณ์ ครอบครัว เพื่อน คน กลุ่ม ซิงค์ แชร์ โฟลเดอร์ที่แชร์ กู้คืน ลืมรหัสผ่าน หาย จับคู่ เชื่อมต่อ"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "การลงชื่อเข้าและการกู้คืน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "กู้คืน หาย ลืมรหัสผ่าน อีเมล วลีรหัสผ่าน ชุดกู้คืน คนที่เชื่อถือ เซิร์ฟเวอร์ อุปกรณ์ กลับมา"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "แชร์ระหว่างอุปกรณ์ของฉัน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "ซิงค์ แชร์ คลิปบอร์ด การแจ้งเตือน ทำต่อ การตั้งค่า ธีม เครื่องพิมพ์ สื่อ โทรศัพท์ มือถือ โน้ตบุ๊ก แล็ปท็อป อุปกรณ์อื่น พัก"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "โฟลเดอร์ที่แชร์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "ซิงค์ แชร์ ไฟล์ ลิงก์ คน อุปกรณ์"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "ครอบครัว"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "เด็ก ลูก ผู้ปกครอง การควบคุมโดยผู้ปกครอง ผู้ใหญ่ สมาชิก ผู้จัดการครอบครัว"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "คนและกลุ่ม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "เพื่อน รายชื่อ ผู้ติดต่อ รายการ ทีม ครัวเรือน ปิดกั้น บล็อก ผู้ใช้รับเชิญ สิทธิ์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "ธีม หน้าตา มืด สว่าง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "ภาพพื้นหลัง วอลเปเปอร์ หน้าต่าง แถบเมนู"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "ภาพพื้นหลัง วอลเปเปอร์ ไฟล์ พื้นหลัง"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "Dock และแถบเมนู"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "แผง แถบงาน ทาสก์บาร์ taskbar"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "มุมหน้าจอ ฮอตคอร์เนอร์ hot corners"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "หน้าจอโฮม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "แอป โฟลเดอร์ dock รีเซ็ต"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "เงียบ คำเตือน แจ้งเตือน ข้อความ สิทธิ์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "ไร้สาย ไวไฟ wifi wlan อินเทอร์เน็ต เน็ต เครือข่าย รหัสผ่าน ซ่อน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "อินเทอร์เน็ต เน็ต สายแลน lan ethernet vpn wireguard openvpn ที่อยู่ ip dhcp dns เราเตอร์ พร็อกซี"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "อุปกรณ์ หูฟัง บลูทูธ bluetooth"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "เสียง ออดิโอ audio"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "หน้าจอ จอ จอภาพ มอนิเตอร์ monitor ความละเอียด การจัดเรียง"
+
+#: apps/preferences/src/pages.rs
+msgid "Power"
+msgstr "พลังงาน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "พลังงาน ไฟ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "พิมพ์ ภาษา ปุ่มลัด คีย์บอร์ด"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "แป้นพิมพ์บนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "สัมผัส ทัช เสมือน โทรศัพท์ แท็บเล็ต คีย์บอร์ด"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "แหล่งป้อนข้อมูล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "วิธีป้อนข้อมูล ภาษา รูปแบบแป้นพิมพ์ พิมพ์ ไทย ญี่ปุ่น จีน เกาหลี"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "การสะกดคำ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "พจนานุกรม คำผิด สะกดผิด ข้อความ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "การป้อนตามคำบอก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "เสียง พูด แปลงเสียงพูดเป็นข้อความ พิมพ์ด้วยเสียง ไมโครโฟน ไมค์ whisper การช่วยการเข้าถึง"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "ตัวชี้เมาส์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "เคอร์เซอร์ เมาส์ cursor"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "พิมพ์ ปริ้นท์ ปริ้นเตอร์ คิว งานพิมพ์ เครื่องสแกน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "ระบบ คอมพิวเตอร์"
+
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "เวอร์ชัน คอมพิวเตอร์ หน่วยประมวลผล ซีพียู หน่วยความจำ แรม ใบอนุญาต"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "ภาษาและภูมิภาค"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "ประเทศ รูปแบบ หน่วย เซลเซียส ฟาเรนไฮต์ เมตริก locale"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "วันที่และเวลา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "นาฬิกา เขตเวลา ไทม์โซน 24 ชั่วโมง ปฏิทิน อัตโนมัติ ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "พื้นที่ดิสก์ ว่าง เต็ม โวลุ่ม ความจุ"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "ผู้ใช้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "บัญชี ชื่อ รูปภาพ รูปโปรไฟล์ อวาตาร์"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "ไฟล์และการค้นหา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "ไฟล์เก็บถาวร zip"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "คัดลอก วาง ประวัติ ก๊อปปี้"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "ภาพหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "การบันทึก วิดีโอ จับภาพหน้าจอ แคปหน้าจอ อัดหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools"
+msgstr "เครื่องมือการเขียน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "ai เอไอ โมเดลภาษา ผู้ช่วย พิสูจน์อักษร เขียนใหม่ สรุป แปล ollama lm studio เอเจนต์"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "ความช่วยเหลือและการจัดการ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "ขอความช่วยเหลือ ช่วยเหลือ สนับสนุน ระยะไกล ผู้ดูแลระบบ จัดการ ตั้งค่า รหัส ทีม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "โปรแกรม การตั้งค่า สิทธิ์ แผนที่ เครื่องเล่น ตัวแสดงภาพ เตือนความจำ รายชื่อติดต่อ ทอร์เรนต์ เครื่องเสมือน เอเจนต์ เดสก์ท็อประยะไกล แชร์หน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "แอปเริ่มต้น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "เปิดด้วย เบราว์เซอร์ เมล เพลง รูปภาพ วิดีโอ ข้อความ PDF โฟลเดอร์ ไฟล์เก็บถาวร ปฏิทิน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "ติดตั้ง ถอนการติดตั้ง เอาออก แพ็กเกจ ดาวน์โหลด พื้นที่จัดเก็บ ขนาด เสริม ส่วนขยาย เอนจิน พจนานุกรม เสียงพูด โมเดล คำพูด ป้อนตามคำบอก สะกดคำ ฟอนต์ ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "ความเป็นส่วนตัวและความปลอดภัย"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "สิทธิ์ แอป แซนด์บ็อกซ์ รายชื่อติดต่อ ปฏิทิน การแจ้งเตือน การบันทึก"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "แซนด์บ็อกซ์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "แซนด์บ็อกซ์ sandbox จำกัด ไฟล์ เครือข่าย การเข้าถึง แอป"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "ล็อกหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking passwords security privacy"
+msgstr "ล็อก รหัสผ่าน ความปลอดภัย ความเป็นส่วนตัว"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "ขนาดข้อความ ตัวหนังสือ ความคมชัด การเคลื่อนไหว ซูม ตัวชี้ ใหญ่ขึ้น แป้นพิมพ์ ป้อนตามคำบอก"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "ข้อความที่อ่านออกเสียง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "เสียงพูด พูด อ่านออกเสียง แปลงข้อความเป็นเสียงพูด piper"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "ธีม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "สไตล์ สกิน ย้อนยุค คลาสสิก redmond cupertino paper ให้เข้ากัน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "สี ธีม ชุดสี กำหนดเอง พื้นผิว ปุ่ม ทะเลทราย อิฐ ความคมชัดสูง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "มืด สว่าง สี โหมด ธีม กลางคืน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "ไฮไลต์ สีไฮไลต์"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "ธีมไอคอน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "ไอคอน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "ไอคอน มุมมน สี่เหลี่ยม วงกลม ios android มุม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "ไอคอน สี ขาว ดำ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "ไอคอน แสง เงา ความลึก ไล่สี แบน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "แสดงเสมอ ซ่อน เลื่อน สกรอลล์ ซ้อนทับ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "สุดขอบ เมื่อเลื่อน เด้ง ยางยืด สปริง ยืด เรืองแสง หยุด ไม่มี"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "หน้าต่าง เสมอ หัวหน้าต่าง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "เปิด ปิด ย่อ เอฟเฟกต์ ซูม เฟด กระจก เส้นขอบ แถบชื่อเรื่อง ไม่มี แอนิเมชัน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "ซูม สีเขียว เต็มหน้าจอ เต็มจอ พอดีกับเนื้อหา เติมเต็ม ขนาด หน้าต่าง คลิกสองครั้ง แถบชื่อเรื่อง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "ฟอนต์ ตัวหนังสือ ใหญ่ขึ้น เล็กลง ปรับขนาด ซูม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "มากขึ้น สูง การช่วยการเข้าถึง คอนทราสต์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "ลดแอนิเมชัน ภาพเคลื่อนไหวน้อยลง การช่วยการเข้าถึง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "พื้นหลัง รูปภาพ ภาพ วอลเปเปอร์"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "แหล่งที่มาของภาพพื้นหลัง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "ออนไลน์ เว็บ อินเทอร์เน็ต รูปถ่าย ภาพวาด พิพิธภัณฑ์ wikimedia ภาพประจำวัน"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "หัวข้อของภาพพื้นหลัง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "ทิวทัศน์ วิว สัตว์ เมือง รูปภาพออนไลน์"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "เปลี่ยนภาพพื้นหลังโดยอัตโนมัติ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "ทุกชั่วโมง ทุกวัน ทุกสัปดาห์ ถัดไป หมุนเวียน สไลด์โชว์"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "ภาพพื้นหลังในโหมดมืด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "เมื่อมืด พื้นหลัง รูปภาพ ภาพ กลางคืน"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "การปรับขนาดภาพพื้นหลัง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "ขนาดพื้นหลัง เติมเต็ม พอดี กึ่งกลาง เรียงต่อกัน ยืด"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "สีด้านหลังภาพพื้นหลัง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "รอบๆ ขอบ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "ไอคอน ซ่อน"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "ขนาดไอคอนเดสก์ท็อป"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "ขนาดไอคอนบนเดสก์ท็อป ใหญ่ขึ้น เล็กลง"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "จัดเรียงไฟล์บนเดสก์ท็อป"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "ลำดับ จัด เรียง"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "จัดเรียงไฟล์แบบย้อนกลับ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "กลับกัน จากมากไปน้อย เดสก์ท็อป"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "จัดกลุ่มไฟล์เป็นกองซ้อน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "กองซ้อน เดสก์ท็อป ชนิด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "หน้าจอโฮม จำนวน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "เลย์เอาต์เริ่มต้น ลำดับ โฟลเดอร์ จัดเรียง"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "ตำแหน่งของ Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "ด้าน ซ้าย ขวา ล่าง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "แสดง ซ่อนอัตโนมัติ"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "สไตล์ของ Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "แถบงาน ทาสก์บาร์ แถบ ปุ่ม หน้าต่าง เริ่ม หน้าตา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "ภาพเล็ก ตัวอย่าง เมื่อชี้ที่แอป dock แถบงาน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the of their dock application"
+msgstr "dock แอปพลิเคชัน ย่อ"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "แสดงพื้นหลัง Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "โปร่งใส ไอคอน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "เมนู ตัวเปิดแอป รายการ สองคอลัมน์ เต็มหน้าจอ เริ่ม start"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "ตัวเปิดแอป หน้าจอโฮม ไอคอน แทนไฟล์ ภาพพื้นหลัง"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "รีเซ็ตแอปที่ปักหมุด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "ตัวเปิดแอป ค่าเริ่มต้น โฟลเดอร์ ลำดับ ทั้งหมด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "ตำแหน่งแถบเมนู ทั้งระบบ ในหน้าต่าง ลอย แนวตั้ง แผง ดึงออก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "แถบเมนู แฮมเบอร์เกอร์ ซ่อน ชื่อเรื่อง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "แสดง เต็มหน้าจอ แผง ซ่อนอัตโนมัติ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "มีสี แถบเมนู โลโก้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "ปฏิทิน วันจันทร์ วันอาทิตย์ วันแรกของสัปดาห์"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "ลำดับแอปใน Dock"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "ย้าย จัดเรียง จัดลำดับใหม่ ไอคอน"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "ไอคอนแถบเมนู"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "ถาดระบบ แสดง ซ่อน ลำดับ ย้าย คลิปบอร์ด สภาพอากาศ งาน เสียง แบตเตอรี่"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "ตำแหน่งปุ่มหน้าต่าง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "ปุ่มของหน้าต่าง ด้าน ซ้าย ขวา ปิด ย่อ แถบชื่อเรื่อง"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "แถบท่าทาง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "ด้านล่างของหน้าต่าง สัมผัส ที่จับ นิ้ว ปัด โฮม"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "มุมหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "มุมจอ ภาพรวม แสดงเดสก์ท็อป หน้าต่างทั้งหมด"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "แสดงชั้นพัก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "ลากและปล่อย พัก ลาก ขอบ เขย่า ชั้นวาง"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "ตำแหน่งชั้นพัก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "ลากและปล่อย ด้าน ซ้าย ขวา ขอบหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "การแจ้งเตือน เงียบ โฟกัส"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "ปุ่ม mac pc command control คีย์บอร์ด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab โฟกัส ปุ่ม ตัวควบคุม การช่วยการเข้าถึง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "แก้ไข emacs vim ปุ่ม"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "ตรวจการสะกดคำ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "คำผิด สะกดผิด พจนานุกรม"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "ภาษาสำหรับการสะกดคำ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "พจนานุกรม ตรวจคำ"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "พจนานุกรมการสะกดคำ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "ดาวน์โหลด ติดตั้ง ภาษา hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "แป้นพิมพ์บนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "แสดง สัมผัส เสมือน โทรศัพท์ แท็บเล็ต คีย์บอร์ด"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard layout"
+msgstr "รูปแบบแป้นพิมพ์บนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language qwerty azerty qwertz add"
+msgstr "ภาษา qwerty azerty qwertz เกษมณี ปัตตะโชติ เพิ่ม"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "ขนาดปุ่มบนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "แป้นพิมพ์ คีย์บอร์ด ใหญ่ขึ้น เล็กลง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "ตัวพิมพ์ใหญ่ ประโยค แป้นพิมพ์บนหน้าจอ shift"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "จุด แตะสองครั้ง เว้นวรรคสองครั้ง แป้นพิมพ์บนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "ป๊อปอัป ตัวอักษร ปุ่ม แป้นพิมพ์บนหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "บนหน้าจอ เสมือน เดสก์ท็อป เมาส์ หน้าต่าง การช่วยการเข้าถึง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape แป้นพิมพ์บนหน้าจอ แผง"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "ภาษาสำหรับป้อนข้อมูล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "พิมพ์ วิธีป้อนข้อมูล รูปแบบแป้นพิมพ์ ญี่ปุ่น จีน เกาหลี"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "เรียนรู้จากสิ่งที่คุณเลือก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "จดจำ สิ่งที่เลือก ญี่ปุ่น จีน ป้อนข้อมูล"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "ขนาดตัวชี้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "เมาส์ เคอร์เซอร์ ใหญ่ขึ้น การช่วยการเข้าถึง"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "สีตัวชี้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "เมาส์ เคอร์เซอร์"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "เขย่าตัวชี้เพื่อหาตำแหน่ง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "หาเมาส์ เคอร์เซอร์ ใหญ่ขึ้น"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "ใช้ตัวชี้ของระบบ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "ธีมเคอร์เซอร์ เมาส์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "พูด เสียง รู้จำเสียงพูด เป็นข้อความ ไมโครโฟน พิมพ์ด้วยเสียง whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "ปุ่มลัดการป้อนตามคำบอก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "ปุ่ม เริ่ม control สองครั้ง ไมโครโฟน"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "ภาษาของการป้อนตามคำบอก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "รู้จำเสียงพูด"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "การรู้จำเสียงพูด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "ป้อนตามคำบอก เอนจิน สด สตรีม ออนไลน์ openai เซิร์ฟเวอร์ whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "โมเดลรู้จำเสียงพูดสำหรับการป้อนตามคำบอก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "ความแม่นยำ whisper เร็ว แม่นยำ สมดุล"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "เสียงพูดสำหรับอ่านข้อความ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "อ่านออกเสียง พูด แปลงข้อความเป็นเสียงพูด"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "อัตราการพูด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "ความเร็วเสียงพูด เร็วขึ้น ช้าลง อ่านออกเสียง"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "แสดงตัวควบคุมขณะอ่านออกเสียง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "อ่านออกเสียง พัก หยุด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "ไร้สาย ไวไฟ wifi wlan อินเทอร์เน็ต"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "เข้าร่วมเครือข่ายที่ซ่อนอยู่"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "อื่น wi-fi ไวไฟ ไร้สาย รหัสผ่าน"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "เพิ่ม VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "นำเข้า ไฟล์ wireguard openvpn"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "พิมพ์ ปริ้นท์ คิว เอกสาร"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "ตั้งวันที่และเวลาโดยอัตโนมัติ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp เซิร์ฟเวอร์ อินเทอร์เน็ต นาฬิกา"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "เขตเวลา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "เมือง ไทม์โซน นาฬิกา"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "แสดงวันในสัปดาห์ในแถบเมนู"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "นาฬิกา วันจันทร์"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "แสดงวันที่ในแถบเมนู"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "นาฬิกา วัน"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "แสดงวินาทีในแถบเมนู"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "นาฬิกา เวลา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "12 ชั่วโมง รูปแบบนาฬิกา am pm"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "ภาษา แปล คำแปล locale"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "ภาษาของระบบ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "ภาษา locale คำแปล"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "วันที่แบบสั้น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "รูปแบบ ปี พ.ศ. ค.ศ."
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "ตัวเลข"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "ตัวคั่นทศนิยม จุลภาค จุด หลักพัน"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "สกุลเงิน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "เงิน บาท ยูโร ดอลลาร์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "ประเทศ รูปแบบ locale"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "รูปแบบวันที่"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "วัน เดือน ขึ้นก่อน ลำดับ"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "หน่วยอุณหภูมิ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "เซลเซียส ฟาเรนไฮต์ สภาพอากาศ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "หน่วยวัด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "เมตริก อิมพีเรียล ไมล์ กิโลเมตร"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "ชื่อของคุณ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "ชื่อเต็ม บัญชี ผู้ใช้"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "ดูว่าอะไรใช้พื้นที่"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "การใช้ดิสก์ ว่าง เต็ม"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "ไมโครโฟน ไมค์ ดัง ทดสอบ"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "ระดับเสียงของแอป"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "เสียง มิกเซอร์ การเชื่อมต่อ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "ไร้สาย อุปกรณ์"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "อุปกรณ์เอาต์พุต"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "ลำโพง หูฟัง เสียง"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "อุปกรณ์อินพุต"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "ไมโครโฟน ไมค์ เสียง"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "อัตราส่วนการแสดงผล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "ขนาดทุกอย่าง ใหญ่ขึ้น เล็กลง พื้นที่มากขึ้น ปรับขนาด ซูม ความละเอียด เปอร์เซ็นต์ แนะนำ retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "จอภาพหลัก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "หน้าจอ มอนิเตอร์ ที่มี dock การจัดเรียง ระบุ หมายเลข พื้นที่ทำงาน แยก ใช้ร่วมกัน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "เมาส์ แทร็คแพด แชร์ ควบคุม แล็ปท็อป โน้ตบุ๊ก คอมพิวเตอร์ ติดกัน ขอบ การจัดเรียง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "ใช้เป็น โทรศัพท์ เดสก์ท็อป อัตโนมัติ โหมดแท็บเล็ต มือถือ สัมผัส"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "ขนาดระหว่างกลาง คมชัด สม่ำเสมอ เบลอ"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "ช่วงไดนามิกสูง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr สว่างกว่าสีขาว xdr edr ขอบเขตสีกว้าง วิดีโอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "ชาร์จ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "ความเร็ว ต่ำ ประหยัด ประสิทธิภาพสูง สมดุล เร็ว แบตเตอรี่"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "หน้าจอ จอภาพ แสง"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "เว็บเบราว์เซอร์เริ่มต้น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "เว็บไซต์ อินเทอร์เน็ต"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "แอปอีเมลเริ่มต้น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "สำหรับเมล อีเมล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "คัดลอก วาง อุปกรณ์อื่น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "โทรศัพท์ แล็ปท็อป อนุญาต"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "พักการแชร์กับอุปกรณ์เครื่องนี้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "หยุด ทั้งหมด อุปกรณ์อื่น ออฟไลน์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "เพลง วิดีโอ เล่น พัก อุปกรณ์อื่น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "ทำต่อ dock แอป หน้าต่าง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "ซิงค์ เหมือนกัน ภาพพื้นหลัง หน้าตา อุปกรณ์อื่น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "แชร์ พิมพ์ ปริ้นท์ อุปกรณ์อื่น"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "ไฟล์เก็บถาวร zip แตกไฟล์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "ดูในไฟล์ เนื้อหา ดัชนี"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "ไฟล์บนแล็ปท็อป โทรศัพท์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "หยุด ดัชนี แบตเตอรี่"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "สร้างใหม่ ค้นหา ผลลัพธ์หาย หาไม่เจอ"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "บันทึกภาพหน้าจอไปที่"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "ภาพหน้าจออยู่ที่ไหน โฟลเดอร์ คลิปบอร์ด"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "แสดงตัวชี้ในภาพหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "เมาส์ เคอร์เซอร์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "ภาพเล็กหลังถ่ายภาพหน้าจอ ตัวอย่าง"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "รวมเงาของหน้าต่างในภาพหน้าจอ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "เงา หน้าต่าง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "เสียงของระบบในวิดีโอ"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "อัตราเฟรมของการบันทึก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "ภาพต่อวินาที ในวิดีโอ fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "สิ่งที่คัดลอก"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "วางจากประวัติคลิปบอร์ดทันที"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "สิ่งที่เลือก ทันที"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "ขนาดประวัติคลิปบอร์ด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "เก็บไว้เท่าใด จำนวนรายการ"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "เก็บประวัติคลิปบอร์ดไว้"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "เก็บนานเท่าใด วัน"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "รูปภาพในประวัติคลิปบอร์ด"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "รูปภาพ ภาพ"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "บันทึกประวัติคลิปบอร์ดลงในดิสก์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep the on"
+msgstr "เก็บไว้บนดิสก์"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "แชร์คลิปบอร์ดกับระบบโฮสต์"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "ภายนอก mac หน้าต่าง คัดลอก วาง"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "ผู้ให้บริการเครื่องมือการเขียน"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "ai โมเดลภาษา ใคร ในเครื่อง ollama เอเจนต์ claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "ภาษาในเมนูแปล"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "แปล เพิ่ม ภาษา"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "รับจากทุกคนที่อยู่ใกล้เคียง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "ไฟล์ ส่ง คนแปลกหน้า localsend ไม่รู้จัก"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "ล็อกหน้าจอโดยอัตโนมัติ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "อัตโนมัติ นาที ไม่ได้ใช้งาน เวลา"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "ล็อกหน้าจอก่อนพักเครื่อง"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "พักเครื่อง สลีป sleep"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "ล็อกรหัสผ่านโดยอัตโนมัติ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "อัตโนมัติ นาที พวงกุญแจ เวลา"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "มีอะไรในคอมพิวเตอร์เครื่องนี้ ข้อมูลอุปกรณ์ ฮาร์ดแวร์ ซีพียู หน่วยความจำ สเปก"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "เครดิตโอเพนซอร์ส open source"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "ทั้งหมด ตัวแก้ไขการกำหนดค่า ค่าเริ่มต้น ผู้เชี่ยวชาญ"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "ตัวชี้เมาส์"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "เลื่อนตัวชี้ไปมาอย่างรวดเร็วเพื่อให้ใหญ่ขึ้น"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "เขย่าเพื่อหาตำแหน่ง"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "เปลี่ยนขนาดและสีของตัวชี้เหล่านี้ไม่ได้"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "ใช้เมื่อสักครู่"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "ใช้เมื่อ {count} นาทีที่แล้ว"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "ใช้เมื่อ {count} ชั่วโมงที่แล้ว"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "ใช้เมื่อ {count} วันที่แล้ว"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "ไฟล์"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "เครือข่าย"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "โปรแกรมอื่น"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "แอปจะขอสิทธิ์เหล่านี้เมื่อจำเป็นต้องใช้เป็นครั้งแรก"
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "สิทธิ์"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} แอป"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "ไม่มีแอปที่ขอสิทธิ์นี้"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "แซนด์บ็อกซ์"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "แอปในแซนด์บ็อกซ์จะเข้าถึงได้เฉพาะไฟล์ของตัวเองเท่านั้น เว้นแต่คุณจะอนุญาตให้เข้าถึงอย่างอื่น"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "ถามทุกครั้งที่เปิดแอป"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "ถามครั้งถัดไป"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "ถามอีกครั้ง"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "เข้าถึงได้ทุกอย่างที่คุณเข้าถึงได้"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "ทำงานในแซนด์บ็อกซ์"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "คอมพิวเตอร์เครื่องนี้จำกัดการเข้าถึง{things}ไม่ได้"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "คอมพิวเตอร์เครื่องนี้ไม่รองรับแซนด์บ็อกซ์ แอปจึงเข้าถึงได้ทุกอย่าง"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "มีผลเมื่อเปิดแอปครั้งถัดไป"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "ออกจากแอปเพื่อใช้การเปลี่ยนแปลงนี้"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "ออกจากแอป"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "การนำทาง"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "ตำแหน่งที่แอปแสดงส่วนต่างๆ"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "แถบด้านข้าง"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "ตามแอป"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "แท็บที่ด้านล่าง"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "หน้าแยก"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "ค้นหาแอป"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "การจัดเรียง"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "ลากจอภาพเพื่อจัดเรียง"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "จอภาพ"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "พื้นที่ทำงาน"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "พื้นที่ทำงานที่ใช้ร่วมกันจะสลับพร้อมกันบนทุกจอภาพ"
+
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "แยกกัน"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared"
+msgstr "ใช้ร่วมกัน"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "แสดงหมายเลขและชื่อบนจอภาพแต่ละจอ"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "หมายเลขจอภาพ"
+
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "ระบุ"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "จอภาพแต่ละจอเป็นหนึ่งหน้าต่าง ปิดหน้าต่างเพื่อเอาจอภาพออก"
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "หน้าต่างจอภาพ"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "เพิ่มจอภาพ"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "โทรศัพท์มีหน้าจอโฮม และแอปจะเต็มหน้าจอ"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "ใช้เป็น"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "โทรศัพท์มีหน้าจอโฮม และแอปจะเต็มหน้าจอ โดยไม่ได้จัดเรียงร่วมกับจอภาพอื่น"
+
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "แนวตั้ง"
+
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "แนวนอน"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "แนวกระดาษ"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "การวางแนวของ {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "ส่วนสว่างของวิดีโอและรูปภาพจะสว่างกว่าสีขาว"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "ใช้เมื่อมีวิดีโอหรือรูปภาพที่มีช่วงไดนามิกสูง"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "ส่วนสว่างของวิดีโอและรูปภาพจะไม่สว่างกว่าสีขาว"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "ช่วงไดนามิกสูงบน {display}"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "เข้ารหัสแล้ว ไม่มีรหัสผ่าน"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (ไม่ปลอดภัย)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "อ่อน"
+
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "พอใช้"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "ดี"
+
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "ดีเยี่ยม"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "ที่อยู่ IP ไม่ถูกต้อง"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "ซับเน็ตมาสก์ไม่ถูกต้อง"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "ที่อยู่เราเตอร์ไม่ถูกต้อง"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "เซิร์ฟเวอร์ DNS ต้องเป็นที่อยู่ IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "โดเมนค้นหาไม่ถูกต้อง"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "การกำหนดค่าพร็อกซีต้องขึ้นต้นด้วย http:// หรือ https://"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "ชื่อเครือข่ายต้องมี 1 ถึง 32 อักขระ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "ป้อนชื่อผู้ใช้ของคุณ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "ตรวจสอบชื่อผู้ใช้และรหัสผ่าน"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "ป้อนโดเมนของเซิร์ฟเวอร์ หรือปิด “ตรวจสอบเซิร์ฟเวอร์”"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "คุณไม่มีสิทธิ์เปลี่ยนแปลงเครือข่ายนี้"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "เชื่อมต่อด้วยการตั้งค่านี้ไม่ได้ ระบบใช้การตั้งค่าก่อนหน้าแล้ว"
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "ยืนยันการเปลี่ยนแปลงก่อนหน้าก่อน"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "ใช้การเปลี่ยนแปลงไม่ได้"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "อัตโนมัติ (DHCP)"
+
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "กำหนดเอง"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "กำหนดค่า IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "ที่อยู่ IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "ซับเน็ตมาสก์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "เราเตอร์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "กำหนดค่า IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS และพร็อกซี"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "เซิร์ฟเวอร์ DNS"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "โดเมนค้นหา"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "URL การกำหนดค่าพร็อกซี"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "ชื่อเครือข่าย"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 Personal"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 Enterprise"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "การตรวจสอบสิทธิ์"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "ข้อมูลประจำตัวแบบไม่ระบุชื่อ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "ไม่บังคับ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "ผู้อื่นอาจแอบอ้างเป็นเครือข่ายนี้และได้รหัสผ่านของคุณไป"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "ตรวจสอบเซิร์ฟเวอร์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "โดเมนของเซิร์ฟเวอร์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "เมืองที่ใกล้ที่สุด"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "เลือก"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "เชื่อมต่อโดยอัตโนมัติ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "แอปสามารถใช้ข้อมูลน้อยลงบนเครือข่ายที่คิดค่าบริการตามปริมาณข้อมูล"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "เครือข่ายที่คิดค่าบริการตามปริมาณข้อมูล"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "การเชื่อมต่อ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "สัญญาณ"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "ช่องสัญญาณ"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "ที่อยู่ IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "ที่อยู่ฮาร์ดแวร์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "อินเทอร์เฟซ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "เอา VPN ออก…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "ลืมเครือข่ายนี้…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "เลิกจับคู่…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join"
+msgstr "เข้าร่วม"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set"
+msgstr "ตั้งไว้แล้ว"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "เข้าร่วม “{name}”"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "เข้าร่วมเครือข่ายอื่น"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "เขตเวลา"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "ตั้งวันที่และเวลา"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "ระบบจะกลับไปใช้การตั้งค่าก่อนหน้าใน {seconds} วินาที เว้นแต่คุณจะเก็บการตั้งค่าใหม่ไว้"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "เก็บการตั้งค่าเครือข่ายใหม่ไว้หรือไม่"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "เก็บไว้"
+
+#: apps/preferences/src/sheet.rs
+msgid "Restore"
+msgstr "กู้คืน"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "เข้าร่วมเครือข่ายไม่ได้"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "วันที่หรือเวลาไม่ถูกต้อง"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "เลิกจับคู่"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "หากต้องการใช้อีก คุณต้องจับคู่ใหม่"
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "การตั้งค่าของเครือข่ายนี้จะถูกลบ"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "ลืม"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "คุณจะต้องใช้รหัสผ่านเพื่อเข้าร่วมเครือข่ายนี้อีกครั้ง"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "ชุดหูฟัง"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "หูฟัง"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "ลำโพง"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "เมาส์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "อุปกรณ์ควบคุมเกม"
+
+#: apps/preferences/src/sheet.rs
+msgid "Tablet"
+msgstr "แท็บเล็ต"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "เครื่องพิมพ์"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "กล้อง"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "หน้าก่อนหน้า"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "หน้าถัดไป"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "เป็นมนุษย์สุดประเสริฐเลิศคุณค่า กว่าบรรดาฝูงสัตว์เดรัจฉาน จงฝ่าฟันพัฒนาวิชาการ อย่าล้างผลาญฤๅเข่นฆ่าบีฑาใคร"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "กด Control สองครั้ง"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "กด Alt สองครั้ง"
+
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "แบบสด"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "บริการออนไลน์"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "เร็ว"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "แม่นยำ"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "สิ่งที่คุณพูดจะถูกส่งไปที่ {server}"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "สิ่งที่คุณพูดจะถูกเปลี่ยนเป็นข้อความบนคอมพิวเตอร์เครื่องนี้และไม่ถูกส่งไปที่ใด"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "ใช้ไมโครโฟนเพื่อป้อนตามคำบอก"
+
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "ปุ่มลัด"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "ภาษาของระบบ"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "ตรวจหาโดยอัตโนมัติ"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "ข้อความจะปรากฏขณะที่คุณพูด"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "ต้องมีบัญชีกับบริการนี้"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "ข้อความจะปรากฏขณะที่คุณพูดหากคอมพิวเตอร์เร็วพอ มิฉะนั้นจะปรากฏหลังจากจบแต่ละประโยค"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Model"
+msgstr "รุ่น"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "“เร็ว” ใช้ได้กับภาษาอังกฤษ เยอรมัน และสเปนเท่านั้น ภาษาอื่นจะใช้ “แม่นยำ” เสมอ"
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "เซิร์ฟเวอร์"
+
+#: apps/preferences/src/speech.rs
+msgid "Set Up…"
+msgstr "ตั้งค่า…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "“แม่นยำ” ต้องใช้คอมพิวเตอร์ที่เร็ว"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "เสียงพูด"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "ไม่ได้ติดตั้ง"
+
+#: apps/preferences/src/speech.rs
+msgid "Sample"
+msgstr "ตัวอย่าง"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "ไม่ได้ติดตั้งพจนานุกรมไว้ ดาวน์โหลดได้ที่ด้านล่าง"
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "คำที่ไม่มีในพจนานุกรมจะถูกขีดเส้นใต้"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "ภาษา"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "ระบบจะใช้ภาษาของระบบจนกว่าคุณจะเพิ่มภาษาอื่น"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "เพิ่มภาษา"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "วันที่และเวลา"
+
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "ตั้งค่า…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "นาฬิกาแถบเมนู"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "แสดงวันในสัปดาห์"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "แสดงวันที่"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "แสดงวินาที"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "รูปแบบ"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "ตามภูมิภาค"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "24 ชั่วโมง"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "12 ชั่วโมง"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "รูปแบบเวลา"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "วันเสาร์"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "สำหรับ BYO/OS และแอปที่ใช้ภาษาตาม BYO/OS โดยจะเปลี่ยนทันที"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "เหมือนกับระบบ ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "การเปลี่ยนแปลงจะมีผลเมื่อคุณเข้าสู่ระบบครั้งถัดไป"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "ตามภาษา"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "วันขึ้นก่อน"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "เดือนขึ้นก่อน"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "ตัวเลข"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "เซลเซียส"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "ฟาเรนไฮต์"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "อุณหภูมิ"
+
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "เมตริก"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "สหรัฐฯ"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "สหราชอาณาจักร"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "เครื่องพิมพ์บนเครือข่ายของคุณจะปรากฏโดยอัตโนมัติ"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "ไม่พบเครื่องพิมพ์"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "กำลังพิมพ์"
+
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "พร้อม"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "เอกสารจาก {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "ยกเลิกการพิมพ์"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "บัญชีของฉัน"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "เปลี่ยนรูปภาพ…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "ชื่อเต็ม"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "ผู้ใช้อื่น"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "เปิดการใช้ดิสก์"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "จัดการดิสก์และโวลุ่ม"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "เปิดยูทิลิตี้ดิสก์"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "เปิดการตั้งค่าระบบ"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "ไฟล์ VPN"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "สมัยใหม่"
+
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "เวิร์กสเตชัน"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "อื่นๆ"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme} บางส่วนของไฟล์ธีมนี้ไม่ถูกต้องและถูกละเว้น {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "ปรับการตั้งค่าให้เข้ากับธีม…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "หากพื้นที่ไม่พอ ไอคอนด้านบนจะถูกซ่อนก่อน"
+
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "ลำดับ"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "ใน “{name}”"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "แนะนำคำขณะพิมพ์"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "สำหรับภาษาญี่ปุ่น"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "ช่องว่างแบบเต็มความกว้าง"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "สำหรับภาษาญี่ปุ่น กด Shift ค้างไว้เพื่อพิมพ์ช่องว่างปกติ"
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "สลับเป็นภาษาอังกฤษด้วย Shift"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "กด Shift ปุ่มเดียวขณะพิมพ์ภาษาจีน"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "เครื่องหมายวรรคตอนภาษาจีน"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ แทน ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "พินอินแบบยืดหยุ่น"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "ถือว่าเสียงที่คล้ายกันเป็นเสียงเดียวกัน เช่น z กับ zh หรือ n กับ ng"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "คำที่คุณเคยเลือกจะได้รับการแนะนำก่อน"
+
+#. {languages} is such as “Japanese, Chinese”.
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "จำเป็นสำหรับการพิมพ์ภาษา{languages}"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space จะสลับไปภาษาก่อนหน้า และ ⌃⌥Space จะสลับไปภาษาถัดไป"
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "ภาษาญี่ปุ่นและจีน"
+
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "คำที่เรียนรู้"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "สีเน้น"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "ขนาดข้อความ"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "ไอคอนแอปและไฟล์"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "ไอคอนแถบเครื่องมือ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "รูปทรงไอคอนแอป"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "พื้นหลังไอคอนแอป"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "การลงเงาไอคอนแอป"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "สีไอคอนแถบเครื่องมือ"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "สีเน้นของแอป"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "ความคมชัด"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "การลดการเคลื่อนไหว"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "ขนาดตัวชี้"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "สีตัวชี้"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "เขย่าเพื่อหาตำแหน่ง"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "ตัวชี้"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "แถบเลื่อน"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "ตำแหน่งแถบเลื่อน"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "แถบชื่อเรื่อง"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "สไตล์แถบเครื่องมือ"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "ภาพเคลื่อนไหวของหน้าต่าง"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "ปุ่มขยายใหญ่สุด"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "ตำแหน่งปุ่ม"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "เมนูแอป"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "สไตล์เมนูแอป"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "ตำแหน่งนาฬิกา"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "สไตล์ Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "สไตล์ของแอปทั้งหมด"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "ตำแหน่ง Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "พื้นหลังเดสก์ท็อป"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "การปรับขนาดภาพพื้นหลัง"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "สีเดสก์ท็อป"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "ไฟล์บนเดสก์ท็อป"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "ขนาดไอคอน"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "ลำดับการจัดเรียง"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "กองซ้อน"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "แหล่งที่มาของภาพพื้นหลัง"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "หัวข้อของภาพพื้นหลัง"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "ช่วงเวลาเปลี่ยนภาพพื้นหลัง"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "การปรับขนาดแบบเศษส่วน"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "ช่วงไดนามิกสูง"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "การซ่อน Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "การย่อหน้าต่าง"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "พื้นหลัง Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "แอปในแถบงาน"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "กลุ่มหน้าต่าง"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "ตัวอย่างหน้าต่าง"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "แอปบนเดสก์ท็อป"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "แอปที่ปักหมุด"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "แอปใน Dock"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "ไอคอนแถบเมนู"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "การซ่อนแถบเมนู"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "สีโลโก้"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "นาฬิกา"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "วันที่แบบสั้น"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "รูปแบบเวลา"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "รูปแบบวันที่"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "หน่วยอุณหภูมิ"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "หน่วยวัด"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "วันแรกของสัปดาห์"
+
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "แท็บ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "รูปแบบแป้นพิมพ์"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "ขนาดปุ่ม"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "การพิมพ์ตัวพิมพ์ใหญ่อัตโนมัติ"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "ปุ่มลัดเครื่องหมายจุด"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "การแสดงตัวอย่างอักขระ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "แผงแป้นพิมพ์"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "ปุ่มฟังก์ชัน"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "ปุ่มลัด"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "การแก้ไขข้อความ"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "การนำทางด้วยแป้นพิมพ์"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "ชั้นพัก"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "ตำแหน่งชั้นพัก"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "แถบท่าทาง"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "มุมหน้าจอ"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "ปุ่มลัดการป้อนตามคำบอก"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "ภาษาของการป้อนตามคำบอก"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "การรู้จำเสียงพูด"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "โมเดลรู้จำเสียงพูด"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "เซิร์ฟเวอร์การป้อนตามคำบอก"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "อัตราการพูด"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "ตัวควบคุมการอ่านออกเสียง"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "การเปิดไฟล์เก็บถาวร"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "การค้นหาในอุปกรณ์เครื่องอื่นของคุณ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "การพักการทำดัชนี"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "เวลาล็อก"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "การล็อกก่อนพักเครื่อง"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "เวลาล็อกรหัสผ่าน"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "ตำแหน่งที่เก็บภาพหน้าจอ"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "ตัวชี้ในภาพหน้าจอ"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "ภาพย่อแบบลอย"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "เงาของหน้าต่าง"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "เสียงจากคอมพิวเตอร์"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "อัตราเฟรม"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "ประวัติคลิปบอร์ด"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "การแชร์คลิปบอร์ด"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "แสดงการแจ้งเตือนบนอุปกรณ์เครื่องอื่นของฉัน"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "ตัวควบคุมสื่อ"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "คำแนะนำ"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "ช่องว่างแบบเต็มความกว้าง"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "การสลับด้วย Shift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "เครื่องหมายวรรคตอนภาษาจีน"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "การเรียนรู้"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "ผู้ให้บริการ"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "ระดับความพยายาม"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "ทุกชั่วโมง"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "ทุกวัน"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "ทุกสัปดาห์"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "ด้วยตัวเอง"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "รูปภาพมาจาก {server} ซึ่งเห็นที่อยู่ IP ของคุณได้"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "แหล่งที่มาออนไลน์เห็นที่อยู่ IP ของคุณได้"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "แหล่งที่มา"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Own Image"
+msgstr "ภาพของคุณเอง"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "หัวข้อ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "เปลี่ยนภาพ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "ภาพมืดในโหมดมืด"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "ใช้ภาพต่างกันบนแต่ละจอภาพ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "กำลังดาวน์โหลด…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "ภาพถัดไป"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "ภาพถัดไป"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "หน้าเว็บ"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "ใบอนุญาต"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "หน้าต่างทั้งหมด"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "หน้าต่างของแอป"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "แสดงเดสก์ท็อป"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "ในโหมดเต็มหน้าจอ ปัดขึ้นเพื่อแสดงหน้าต่างทั้งหมด หรือปัดไปด้านข้างเพื่อสลับพื้นที่ทำงาน"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "บนหน้าจอสัมผัส"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "สิ่งที่เกิดขึ้นเมื่อคุณเลื่อนตัวชี้ไปที่มุมหน้าจอ"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "ปล่อยรายการลงบนชั้นพักเพื่อพักไว้ แล้วลากไปใช้ต่อภายหลัง"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "ที่ขอบ หรือเมื่อคุณเขย่าสิ่งที่กำลังลาก"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "เมื่อลากไปที่ขอบ"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "ทุกครั้งที่ลาก"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "น้อยที่สุด"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "ต่ำ"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "ปานกลาง"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "สูง"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "สูงสุด"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "หากต้องการใช้โมเดลบนคอมพิวเตอร์เครื่องนี้ ให้ติดตั้งและเปิดแอป เช่น Ollama (ollama.com) หรือ LM Studio (lmstudio.ai)"
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "พิสูจน์อักษร เขียนใหม่ สรุป และแปลข้อความจากเมนูทางลัดของช่องข้อความ"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "ที่อยู่เซิร์ฟเวอร์"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "เซิร์ฟเวอร์ใดก็ได้ที่มี API แบบเดียวกับ OpenAI"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "กำลังค้นหาโมเดล…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "ผู้ให้บริการนี้ไม่มีรายการโมเดลให้เลือก"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "หากต้องการเลือกโมเดล ให้อนุญาตให้ผู้ให้บริการนี้รับข้อความก่อน"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "อนุญาต…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "ระดับที่สูงขึ้นใช้เวลานานกว่าและมักไม่ได้ดีกว่าสำหรับข้อความสั้น"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "ต่ำสุด"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "ข้อความจะถูกส่งเฉพาะเมื่อคุณเลือกเครื่องมือการเขียนเท่านั้น"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "อนุญาตให้รับข้อความ"

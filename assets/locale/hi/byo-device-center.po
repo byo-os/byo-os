@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "डिवाइस जोड़ें…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "व्यक्ति जोड़ें…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "डिवाइस"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "फ़ाइलें खोलें"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "टर्मिनल खोलें"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "ऐप खोलें"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "स्क्रीन दिखाएँ"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "ट्रैकपैड और कीबोर्ड के रूप में उपयोग करें"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "घंटी बजाएँ"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "खोया हुआ डिवाइस…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "यह डिवाइस"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "पुष्टि नहीं हुई"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "खोया हुआ"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "मेरे डिवाइस"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "मेरे साथ शेयर किए गए"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "आस-पास"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "खाता…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "डिवाइस जोड़ें"

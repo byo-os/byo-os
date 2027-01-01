@@ -1,0 +1,218 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/versions/src/copies.rs
+msgid "It isn’t a file."
+msgstr "Ini bukan file."
+
+#: services/versions/src/draw.rs
+msgid "an unknown author"
+msgstr "penulis tidak dikenal"
+
+#: services/versions/src/draw.rs
+msgid "{name} – Versions"
+msgstr "{name} – Versi"
+
+#: services/versions/src/draw.rs
+msgid "Versions"
+msgstr "Versi"
+
+#: services/versions/src/draw.rs
+msgid "Browse Versions"
+msgstr "Jelajahi Versi"
+
+#: services/versions/src/draw.rs
+msgid "Restore a Copy"
+msgstr "Pulihkan Salinan"
+
+#: services/versions/src/draw.rs
+msgid "Restore"
+msgstr "Pulihkan"
+
+#: services/versions/src/draw.rs
+msgid "Only the last {count} version is shown."
+msgid_plural "Only the last {count} versions are shown."
+msgstr[0] "Hanya {count} versi terakhir yang ditampilkan."
+
+#: services/versions/src/draw.rs
+msgid "Current Version"
+msgstr "Versi Saat Ini"
+
+#: services/versions/src/draw.rs
+msgid "Not committed"
+msgstr "Belum di-commit"
+
+#: services/versions/src/draw.rs
+msgid "No Description"
+msgstr "Tidak Ada Deskripsi"
+
+#: services/versions/src/draw.rs
+msgid "Renamed from “{name}”"
+msgstr "Diganti namanya dari “{name}”"
+
+#. {state} is “Modified”, “Added” and so on, and {name} what the file was called before
+#: services/versions/src/draw.rs
+msgid "{state} from “{name}”"
+msgstr "{state} dari “{name}”"
+
+#: services/versions/src/draw.rs
+msgid "No changes to the content"
+msgstr "Tidak ada perubahan pada konten"
+
+#: services/versions/src/draw.rs
+msgid "The changes in this file can’t be shown."
+msgstr "Perubahan dalam file ini tidak dapat ditampilkan."
+
+#: services/versions/src/draw.rs
+msgid "The file was deleted in this version."
+msgstr "File dihapus dalam versi ini."
+
+#: services/versions/src/draw.rs
+msgid "All items in this folder are new."
+msgstr "Semua item dalam folder ini baru."
+
+#: services/versions/src/draw.rs
+msgid "Changes since the last commit"
+msgstr "Perubahan sejak commit terakhir"
+
+#: services/versions/src/draw.rs
+msgid "Changes"
+msgstr "Perubahan"
+
+#: services/versions/src/draw.rs
+msgid "Line {number}"
+msgstr "Baris {number}"
+
+#: services/versions/src/draw.rs
+msgid "{count} more line isn’t shown"
+msgid_plural "{count} more lines aren’t shown"
+msgstr[0] "{count} baris lagi tidak ditampilkan"
+
+#: services/versions/src/draw.rs
+msgid "No Selection"
+msgstr "Tidak Ada Pilihan"
+
+#: services/versions/src/draw.rs
+msgid "No Changes"
+msgstr "Tidak Ada Perubahan"
+
+#: services/versions/src/draw.rs
+msgid "All changes in “{name}” are committed."
+msgstr "Semua perubahan di “{name}” sudah di-commit."
+
+#: services/versions/src/draw.rs
+msgid "No Versions"
+msgstr "Tidak Ada Versi"
+
+#: services/versions/src/draw.rs
+msgid "“{name}” hasn’t been committed yet."
+msgstr "“{name}” belum di-commit."
+
+#: services/versions/src/draw.rs
+msgid "Versions Aren’t Available"
+msgstr "Versi Tidak Tersedia"
+
+#: services/versions/src/look.rs
+msgid "The file has changed in the meantime. Try again."
+msgstr "File telah berubah sementara itu. Coba lagi."
+
+#: services/versions/src/look.rs
+msgid "You don’t have permission to change this folder."
+msgstr "Anda tidak memiliki izin untuk mengubah folder ini."
+
+#: services/versions/src/look.rs
+msgid "This disk is read-only."
+msgstr "Disk ini hanya baca."
+
+#: services/versions/src/look.rs
+msgid "There isn’t enough space on the disk."
+msgstr "Ruang di disk tidak cukup."
+
+#: services/versions/src/look.rs
+msgid "The folder doesn’t exist anymore."
+msgstr "Folder tidak ada lagi."
+
+#: services/versions/src/look.rs
+msgid "The file can’t be saved: {error}"
+msgstr "File tidak dapat disimpan: {error}"
+
+#: services/versions/src/state.rs
+msgid "Modified"
+msgstr "Diubah"
+
+#: services/versions/src/state.rs
+msgid "Not tracked"
+msgstr "Tidak dilacak"
+
+#: services/versions/src/state.rs
+msgid "Renamed"
+msgstr "Diganti namanya"
+
+#: services/versions/src/state.rs
+msgid "Deleted"
+msgstr "Dihapus"
+
+#: services/versions/src/state.rs
+msgid "Added"
+msgstr "Ditambahkan"
+
+#: services/versions/src/state.rs
+msgid "Conflict"
+msgstr "Konflik"
+
+#: services/versions/src/tools.rs
+msgid "This item isn’t under version control."
+msgstr "Item ini tidak berada dalam kontrol versi."
+
+#: services/versions/src/tools.rs
+msgid "{app} isn’t installed."
+msgstr "{app} belum diinstal."
+
+#: services/versions/src/tools.rs
+msgid "{app} {version} or later is required."
+msgstr "Diperlukan {app} {version} atau yang lebih baru."
+
+#: services/versions/src/tools.rs
+msgid "This folder belongs to another user, so Git doesn’t trust it."
+msgstr "Folder ini milik pengguna lain, jadi Git tidak memercayainya."
+
+#: services/versions/src/tools.rs
+msgid "The version history is taking too long to load."
+msgstr "Riwayat versi memakan waktu terlalu lama untuk dimuat."
+
+#: services/versions/src/tools.rs
+msgid "This version is too large to show."
+msgstr "Versi ini terlalu besar untuk ditampilkan."
+
+#: services/versions/src/tools.rs
+msgid "The content of this version is stored on a server, not on this computer."
+msgstr "Konten versi ini disimpan di server, bukan di komputer ini."
+
+#: services/versions/src/tools.rs
+msgid "The version history can’t be read."
+msgstr "Riwayat versi tidak dapat dibaca."
+
+#: services/versions/src/window.rs
+msgid "Replace “{name}” with an earlier version?"
+msgstr "Ganti “{name}” dengan versi sebelumnya?"
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, whose uncommitted changes will be lost. You can’t undo this action."
+msgstr "Versi oleh {author} dari {day} akan menggantikan versi saat ini, dan perubahannya yang belum di-commit akan hilang. Anda tidak dapat mengurungkan tindakan ini."
+
+#: services/versions/src/window.rs
+msgid "The version by {author} from {day} will replace the current one, which stays in the version history."
+msgstr "Versi oleh {author} dari {day} akan menggantikan versi saat ini, yang tetap ada dalam riwayat versi."
+
+#: services/versions/src/window.rs
+msgid "Restored"
+msgstr "Dipulihkan"
+
+#: services/versions/src/window.rs
+msgid "Saved as “{name}”"
+msgstr "Disimpan sebagai “{name}”"

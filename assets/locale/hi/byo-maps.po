@@ -1,0 +1,923 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "अनुमति है"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "सेटिंग्ज़ में इसके लिए कोई सर्वर सेट नहीं है"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "दिशा-निर्देश लाए जा रहे हैं…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "कुछ भी नहीं भेजा गया"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}, OpenStreetMap Foundation का सर्वर"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}, OpenStreetMap के जर्मन संगठन FOSSGIS का सर्वर। यह अनुरोधों का लॉग रखता है"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "ऑनलाइन खोजें?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "दिशा-निर्देश ऑनलाइन पाएँ?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” को यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” और मोटे तौर पर यह कि आप मानचित्र का कौन-सा हिस्सा देख रहे हैं, यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "यह सटीक स्थान यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "सटीक शुरुआत और मंज़िल यहाँ भेजी जाती हैं: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count} जगह का सटीक स्थान यहाँ भेजा जाता है: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+msgstr[1] "सभी {count} जगहों के सटीक स्थान यहाँ भेजे जाते हैं: {server}। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "अगर आप सहमत होते हैं, तो बाद की खोजें भी इस सर्वर को भेजी जाएँगी, और “यहाँ क्या है?” के लिए सटीक स्थान भी। हर अनुरोध में आपकी भाषाएँ, मानचित्र का हिस्सा पूर्ण डिग्री में, इस ऐप का नाम और आपके कंप्यूटर का IP पता होता है। टाइप करते समय कुछ नहीं भेजा जाता।"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "अगर आप सहमत होते हैं, तो बाद के दिशा-निर्देशों की जगहें भी इस सर्वर को भेजी जाएँगी। हर अनुरोध में आपके यात्रा करने का तरीक़ा, इस ऐप का नाम और आपके कंप्यूटर का IP पता होता है। जगहों के नाम नहीं भेजे जाते।"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "दिशा-निर्देश पाएँ"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "पसंदीदा में जोड़ें"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "हालिया जगहें साफ़ करें"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "लिंक कॉपी करें"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "निर्देशांक कॉपी करें"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "पूरी दुनिया दिखाएँ"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "ज़्यादा झुकाएँ"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "कम झुकाएँ"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "घुमाव और झुकाव रीसेट करें"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "मानचित्र की शैली"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "रुचि की जगहें"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "गहरा मानचित्र"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "इमारतें"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "लेबल"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "रूट उलटा करें"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "स्टॉप जोड़ें"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "नेविगेशन शुरू करें"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "अगला चरण"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "पिछला चरण"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "मौजूदा स्थान"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Standard"
+msgstr "मानक"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Quiet"
+msgstr "शांत"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "क्लासिक"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "कुछ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "स्वचालित"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "मानचित्र"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "साइडबार"
+
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "पसंदीदा"
+
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "दिशा-निर्देश"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "जगह या पता खोजें"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "आपकी पसंदीदा जगहें यहाँ दिखती हैं"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "आपकी खोजी हुई जगहें यहाँ दिखती हैं"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "पसंदीदा से हटाएँ"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgid "From"
+msgstr "प्रेषक"
+
+#: apps/maps/src/draw.rs
+msgid "To"
+msgstr "प्रति"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "स्टॉप"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "{roads} से होकर"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "दिशा-निर्देश: OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "मानचित्र की समस्या की रिपोर्ट करें"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "शुरू करें"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "अभी"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance} में"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance} के बाद"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "इसके बाद: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "{count, number} में से चरण {number}"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "यहाँ से नया रूट बनाएँ"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "नेविगेशन समाप्त करें"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "कम्पास"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "यहाँ क्या है?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "यहाँ से दिशा-निर्देश"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "यहाँ स्टॉप जोड़ें"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "यहाँ तक के दिशा-निर्देश"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "आपका स्थान उपलब्ध नहीं है। चरणों में आगे-पीछे जाने के लिए “आगे” और “वापस” का उपयोग करें।"
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "आपका स्थान सिर्फ़ अनुमानित है"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "आप रूट से हट गए हैं"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "सर्वर ने अमान्य जवाब भेजा"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "आपकी जगहें सेव नहीं की जा सकतीं"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} फ़ीट"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} मी॰"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} मील"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} कि॰मी॰"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} घं॰"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "मानचित्र सर्वर से संपर्क नहीं हो सका"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "मानचित्र सर्वर व्यस्त है"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "मानचित्र सर्वर ने इस ऐप को ऐक्सेस नहीं दिया"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "इस सिस्टम पर आपका स्थान इस ऐप के लिए उपलब्ध नहीं है"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "आपके स्थान का पता नहीं लगाया जा सकता"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "इस ऐप को आपके स्थान का उपयोग करने की अनुमति नहीं है"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "आपका स्थान पता करने के लिए GeoClue ज़रूरी है, जो इंस्टॉल नहीं है या काम नहीं कर रहा है"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "मानक मानचित्र उपलब्ध नहीं है, इसलिए क्लासिक मानचित्र दिखाया गया है"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "फिर {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "आपका स्थान पता किया जा रहा है…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "पैनल का आकार बदलें"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "अनुरोध नहीं भेजा जा सकता"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "किलोमीटर"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "मील"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "मानचित्र खिसकाएँ"
+
+#: apps/maps/src/settings.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "पहले पूछें"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "मानचित्र"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "मानचित्र की शैली"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgstr "OpenFreeMap देख सकता है कि आप कौन-सी जगहें देखते हैं। “क्लासिक” के साथ यह OpenStreetMap Foundation देख सकता है"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "गहरा मानचित्र"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "रुचि की जगहें"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“कुछ” में स्टेशन, अस्पताल और दर्शनीय जगहें दिखती हैं"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "ज़ूम इन करने पर दिखता है"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "दूरियाँ"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "स्क्रोल व्हील"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Ctrl के साथ स्क्रोल करने पर हमेशा ज़ूम होता है"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "कैश का आकार"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "पहले देखी गई जगहें जल्दी लोड होती हैं"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "ऑनलाइन खोज"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "आपकी खोजें सर्वर को भेजता है"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "ऑनलाइन दिशा-निर्देश"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "सटीक स्थान सर्वर को भेजता है"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "हवाई अड्डा"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "हवाई पट्टी"
+
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "स्टेशन"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "बस अड्डा"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "फ़ेरी"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "अस्पताल"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "संग्रहालय"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "क़िला"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "स्मारक"
+
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "दर्शनीय जगह"
+
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "व्यूपॉइंट"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "स्टेडियम"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "थिएटर"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "पहाड़"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "बस स्टॉप"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "ट्राम स्टॉप"
+
+#: apps/maps/src/style.rs
+msgid "Library"
+msgstr "पुस्तकालय"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "सरकारी इमारत"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "पूजा स्थल"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "स्कूल"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "पुलिस"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "फ़ायर स्टेशन"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "दवा की दुकान"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "डॉक्टर"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "सिनेमाघर"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "आर्ट गैलरी"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "होटल"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "रेस्टोरेंट"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "कैफ़े"
+
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "बार"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "किराना"
+
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "दुकान"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "डाकघर"
+
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "बैंक"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "पेट्रोल पंप"
+
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "पार्किंग"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "खेलकूद"
+
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "तैराकी"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "खेल का मैदान"
+
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "गाड़ी"
+
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "साइकिल"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "पैदल"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}, {places} की ओर"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "स्टॉप {stop} पर पहुँचें"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "अपनी मंज़िल पर पहुँचें"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "अपनी मंज़िल पर पहुँचें, बाईं ओर"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "अपनी मंज़िल पर पहुँचें, दाईं ओर"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "फ़ेरी लें"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "फ़ेरी “{road}” लें"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "फ़ेरी से उतरें"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "फ़ेरी से उतरकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "साइकिल लेकर पैदल चलें"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "{road} पर साइकिल लेकर पैदल चलें"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "यू-टर्न लें"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "यू-टर्न लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "सीधे चलते रहें"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "{road} पर सीधे चलते रहें"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "हल्का बाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "हल्का बाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "हल्का दाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "हल्का दाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "तीखा बाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "तीखा बाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "तीखा दाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "तीखा दाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "बाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "बाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "दाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "दाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "{road} से शुरू करें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "गोलचक्कर पर"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "गोलचक्कर {name} पर"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "गोलचक्कर पर निकास {exit} लें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "गोलचक्कर पर निकास {exit} लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "गोलचक्कर {name} पर निकास {exit} लें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "गोलचक्कर {name} पर निकास {exit} लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "गोलचक्कर से बाहर निकलें"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "गोलचक्कर से निकलकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "गोलचक्कर पर बाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "गोलचक्कर पर बाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "गोलचक्कर पर दाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "गोलचक्कर पर दाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "गोलचक्कर पर यू-टर्न लें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "गोलचक्कर पर यू-टर्न लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "गोलचक्कर पर सीधे चलते रहें"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "गोलचक्कर पर सीधे चलते हुए {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Merge"
+msgstr "मर्ज करें"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "{road} में मिल जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "रैंप लें"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "रैंप लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "निकास लें"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "निकास लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "निकास {number} लें"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "निकास {number} लेकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "बाएँ रहें"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "बाएँ रहकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "दाएँ रहें"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "दाएँ रहकर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "चलते रहें"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "{road} पर चलते रहें"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "सड़क के अंत में बाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "सड़क के अंत में बाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "सड़क के अंत में दाएँ मुड़ें"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "सड़क के अंत में दाएँ मुड़कर {road} पर जाएँ"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "कोई रूट नहीं मिला"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "रूट सर्वर के लिए बहुत लंबा है"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "सर्वर का पता एन्क्रिप्ट किया हुआ नहीं है"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "सर्वर से संपर्क नहीं हो सका"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "सर्वर अब इस पते पर नहीं है"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "सर्वर ने इस ऐप को ऐक्सेस नहीं दिया"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "सर्वर व्यस्त है। बाद में फिर से कोशिश करें।"
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "सर्वर ने त्रुटि बताई ({status})"

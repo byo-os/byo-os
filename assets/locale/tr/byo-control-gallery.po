@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Soru Sor…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Son Eylemi Göster"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Kullanılamıyor"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Elma"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Muz"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Kiraz"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Denetim Galerisi"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "Git"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Meyve"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Açık veya kapalı"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Onay kutuları"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Karışık"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Etkin değil"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Anahtar"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Başlangıçta açıktır."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Başka bir anahtar"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Birkaçından biri"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Açılır menü"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Bölümler"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Seçenek düğmeleri"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Henüz bir şey seçilmedi"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Meyve seçin"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Sayılar"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Sürgü"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Artırma ve azaltma düğmeleri"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "İlerleme"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Ne kadar süreceği belli değil"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Sıradan"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "En Önemli"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Kenarlıksız"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Simgeli"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Türler"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Boyutlar"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Çok Büyük"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Bulunduğu yer kadar büyük"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Kabarcık"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Alanlar"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Bir metin"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "Boş"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Adınız"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Bunu kimse değiştiremez"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Birkaç satır"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Bir satır\n"
+"Ve bir satır daha"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Başka bir sayfa"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Öge {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Uyarılar ve sayfalar"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Bir sorun oluştu"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Tek düğme"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Tehlikeli bir soru"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Sil ve Vazgeç"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Kaydetme"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Üç düğme"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Ad soran bir soru"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Alanlı"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Bir sayfa"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Kendi alanları ve düğmeleriyle"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Göster…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Öğle yemeği"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Tüm gün"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Denetimler"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Düğmeler"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Sorgu Kutuları"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Dosya açılamadı."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Dosyayı okuma izniniz yok."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "“Plan” silinsin mi?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "“Plan” dosyasındaki değişiklikler kaydedilsin mi?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Aksi hâlde kaybolurlar."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Yeni klasörün adı"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Yeni Etkinlik"

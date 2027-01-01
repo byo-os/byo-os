@@ -1,0 +1,922 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "อนุญาตแล้ว"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "ไม่ได้ตั้งค่าเซิร์ฟเวอร์สำหรับสิ่งนี้ไว้ในการตั้งค่า"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "กำลังขอเส้นทาง…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "ไม่มีการส่งข้อมูลใดๆ"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host} ซึ่งเป็นเซิร์ฟเวอร์ที่ OpenStreetMap Foundation ดูแล"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host} ซึ่งเป็นเซิร์ฟเวอร์ที่ FOSSGIS สมาคม OpenStreetMap ของเยอรมนีดูแล เซิร์ฟเวอร์นี้บันทึกคำขอไว้"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "ค้นหาออนไลน์หรือไม่"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "ขอเส้นทางออนไลน์หรือไม่"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม “{text}” จะถูกส่งไปยัง {server}"
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม “{text}” และส่วนของแผนที่ที่คุณกำลังดูโดยประมาณจะถูกส่งไปยัง {server}"
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม ตำแหน่งที่แน่นอนนี้จะถูกส่งไปยัง {server}"
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม จุดเริ่มต้นและปลายทางที่แน่นอนจะถูกส่งไปยัง {server}"
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม ตำแหน่งที่แน่นอนของสถานที่ทั้ง {count} แห่งจะถูกส่งไปยัง {server}"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "หากคุณยินยอม การค้นหาครั้งต่อๆ ไปจะถูกส่งไปยังเซิร์ฟเวอร์นี้ด้วย รวมถึงตำแหน่งที่แน่นอนสำหรับ “ที่นี่มีอะไร” คำขอแต่ละครั้งมีภาษาของคุณ ส่วนของแผนที่เป็นองศาเต็ม ชื่อของแอปนี้ และที่อยู่ IP ของคอมพิวเตอร์ ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์"
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "หากคุณยินยอม สถานที่ของเส้นทางครั้งต่อๆ ไปจะถูกส่งไปยังเซิร์ฟเวอร์นี้ด้วย คำขอแต่ละครั้งมีวิธีเดินทาง ชื่อของแอปนี้ และที่อยู่ IP ของคอมพิวเตอร์ ระบบจะไม่ส่งชื่อของสถานที่"
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "ขอเส้นทาง"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "ล้างสถานที่ล่าสุด"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "คัดลอกลิงก์"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "คัดลอกพิกัด"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "แสดงทั้งโลก"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "เอียงมากขึ้น"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "เอียงน้อยลง"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "รีเซ็ตการหมุนและการเอียง"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "สไตล์แผนที่"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "จุดน่าสนใจ"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "แผนที่แบบมืด"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "อาคาร"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "ป้ายชื่อ"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "สลับต้นทางกับปลายทาง"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "เพิ่มจุดแวะ"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "เริ่มนำทาง"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "ขั้นตอนถัดไป"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "ขั้นตอนก่อนหน้า"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "ตำแหน่งปัจจุบัน"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Quiet"
+msgstr "เรียบง่าย"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "คลาสสิก"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "น้อย"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "อัตโนมัติ"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "แผนที่"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "แถบด้านข้าง"
+
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "รายการโปรด"
+
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "เส้นทาง"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "ค้นหาสถานที่หรือที่อยู่"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "สถานที่โปรดของคุณจะปรากฏที่นี่"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "สถานที่ที่คุณค้นหาจะปรากฏที่นี่"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "เอาออกจากรายการโปรด"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgid "From"
+msgstr "จาก"
+
+#: apps/maps/src/draw.rs
+msgid "To"
+msgstr "ถึง"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "จุดแวะ"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "ผ่าน {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "เส้นทางโดย OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "รายงานปัญหาของแผนที่"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "เริ่ม"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "ตอนนี้"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "ในอีก {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "หลังจาก {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "ถัดไป: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "ขั้นตอนที่ {number} จาก {count, number}"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "หาเส้นทางใหม่จากที่นี่"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "สิ้นสุดการนำทาง"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "เข็มทิศ"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "ที่นี่มีอะไร"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "เส้นทางจากที่นี่"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "เพิ่มจุดแวะที่นี่"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "เส้นทางมาที่นี่"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "ตำแหน่งที่ตั้งของคุณใช้งานไม่ได้ ใช้ “ถัดไป” และ “กลับ” เพื่อดูแต่ละขั้นตอน"
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "ตำแหน่งที่ตั้งของคุณเป็นเพียงค่าโดยประมาณ"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "คุณออกนอกเส้นทาง"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "เซิร์ฟเวอร์ส่งคำตอบที่ไม่ถูกต้อง"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "บันทึกสถานที่ของคุณไม่ได้"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ฟุต"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} ม."
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} ไมล์"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} กม."
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} นาที"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ชม."
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ชม. {minutes} นาที"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "ติดต่อเซิร์ฟเวอร์แผนที่ไม่ได้"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "เซิร์ฟเวอร์แผนที่ไม่ว่าง"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "เซิร์ฟเวอร์แผนที่ปฏิเสธการเข้าถึงของแอปนี้"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "แอปนี้ใช้ตำแหน่งที่ตั้งของคุณบนระบบนี้ไม่ได้"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "ระบุตำแหน่งที่ตั้งของคุณไม่ได้"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "แอปนี้ไม่ได้รับอนุญาตให้ใช้ตำแหน่งที่ตั้งของคุณ"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "การหาตำแหน่งที่ตั้งของคุณต้องใช้ GeoClue ซึ่งไม่ได้ติดตั้งหรือไม่ทำงาน"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "แผนที่มาตรฐานใช้งานไม่ได้ จึงแสดงแผนที่คลาสสิกแทน"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "จากนั้น {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "กำลังหาตำแหน่งที่ตั้งของคุณ…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "ปรับขนาดแผง"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "ส่งคำขอไม่ได้"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "กิโลเมตร"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "ไมล์"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "เลื่อนแผนที่"
+
+#: apps/maps/src/settings.rs
+msgid "Zoom"
+msgstr "ซูม"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "ถามก่อน"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "แผนที่"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "สไตล์แผนที่"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgstr "OpenFreeMap เห็นได้ว่าคุณดูสถานที่ใดบ้าง หากใช้แบบคลาสสิก OpenStreetMap Foundation จะเห็นได้"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "แผนที่แบบมืด"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "จุดน่าสนใจ"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“น้อย” จะแสดงสถานี โรงพยาบาล และสถานที่ท่องเที่ยว"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "แสดงเมื่อขยาย"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "ระยะทาง"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "ล้อเลื่อน"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "การเลื่อนพร้อมกด Ctrl จะซูมเสมอ"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "ขนาดแคช"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "สถานที่ที่คุณเคยดูจะโหลดเร็วขึ้น"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "การค้นหาออนไลน์"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "ส่งสิ่งที่คุณค้นหาไปยังเซิร์ฟเวอร์"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "เส้นทางออนไลน์"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "ส่งตำแหน่งที่แน่นอนไปยังเซิร์ฟเวอร์"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "สนามบิน"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "ลานบิน"
+
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "สถานี"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "สถานีขนส่ง"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "เรือข้ามฟาก"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "โรงพยาบาล"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "พิพิธภัณฑ์"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "ปราสาท"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "อนุสาวรีย์"
+
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "สถานที่ท่องเที่ยว"
+
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "จุดชมวิว"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "สนามกีฬา"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "โรงละคร"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "ภูเขา"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "ป้ายรถเมล์"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "ป้ายรถราง"
+
+#: apps/maps/src/style.rs
+msgid "Library"
+msgstr "ห้องสมุด"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "อาคารราชการ"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "ศาสนสถาน"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "โรงเรียน"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "ตำรวจ"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "สถานีดับเพลิง"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "ร้านขายยา"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "แพทย์"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "โรงภาพยนตร์"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "หอศิลป์"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "โรงแรม"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "ร้านอาหาร"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "คาเฟ่"
+
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "บาร์"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "ของชำ"
+
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "ร้านค้า"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "ที่ทำการไปรษณีย์"
+
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "ธนาคาร"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "ปั๊มน้ำมัน"
+
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "ที่จอดรถ"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "กีฬา"
+
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "ว่ายน้ำ"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "สนามเด็กเล่น"
+
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "ขับรถ"
+
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "ปั่นจักรยาน"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "เดิน"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction} มุ่งหน้าไป {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "ถึงจุดแวะที่ {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "ถึงปลายทาง"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "ถึงปลายทางทางซ้าย"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "ถึงปลายทางทางขวา"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "ขึ้นเรือข้ามฟาก"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "ขึ้นเรือข้ามฟาก “{road}”"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "ลงจากเรือข้ามฟาก"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "ลงจากเรือข้ามฟากเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "จูงจักรยาน"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "จูงจักรยานบน {road}"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "กลับรถ"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "กลับรถเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "ตรงไป"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "ตรงไปบน {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "เบี่ยงซ้าย"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "เบี่ยงซ้ายเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "เบี่ยงขวา"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "เบี่ยงขวาเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "เลี้ยวซ้ายหักศอก"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "เลี้ยวซ้ายหักศอกเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "เลี้ยวขวาหักศอก"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "เลี้ยวขวาหักศอกเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "เลี้ยวซ้าย"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "เลี้ยวซ้ายเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "เลี้ยวขวา"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "เลี้ยวขวาเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "เริ่มต้นที่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "ที่วงเวียน"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "ที่วงเวียน {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "ที่วงเวียน ใช้ทางออกที่ {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "ที่วงเวียน ใช้ทางออกที่ {exit} เข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "ที่วงเวียน {name} ใช้ทางออกที่ {exit}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "ที่วงเวียน {name} ใช้ทางออกที่ {exit} เข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "ออกจากวงเวียน"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "ออกจากวงเวียนเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "ที่วงเวียน เลี้ยวซ้าย"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "ที่วงเวียน เลี้ยวซ้ายเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "ที่วงเวียน เลี้ยวขวา"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "ที่วงเวียน เลี้ยวขวาเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "ที่วงเวียน กลับรถ"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "ที่วงเวียน กลับรถเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "ที่วงเวียน ตรงไป"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "ที่วงเวียน ตรงไปเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Merge"
+msgstr "ผสาน"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "เข้าช่องทางรวมสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "ใช้ทางลาด"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "ใช้ทางลาดเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "ใช้ทางออก"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "ใช้ทางออกเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "ใช้ทางออก {number}"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "ใช้ทางออก {number} เข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "ชิดซ้าย"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "ชิดซ้ายเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "ชิดขวา"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "ชิดขวาเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "ไปต่อ"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "ไปต่อบน {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "เมื่อสุดถนน เลี้ยวซ้าย"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "เมื่อสุดถนน เลี้ยวซ้ายเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "เมื่อสุดถนน เลี้ยวขวา"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "เมื่อสุดถนน เลี้ยวขวาเข้าสู่ {road}"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "ไม่พบเส้นทาง"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "เส้นทางยาวเกินไปสำหรับเซิร์ฟเวอร์"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "ที่อยู่เซิร์ฟเวอร์ไม่ได้เข้ารหัส"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "ติดต่อเซิร์ฟเวอร์ไม่ได้"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "เซิร์ฟเวอร์ไม่ได้อยู่ที่ที่อยู่นี้แล้ว"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "เซิร์ฟเวอร์ปฏิเสธการเข้าถึงของแอปนี้"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "เซิร์ฟเวอร์ไม่ว่าง ลองอีกครั้งภายหลัง"
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "เซิร์ฟเวอร์แจ้งข้อผิดพลาด ({status})"

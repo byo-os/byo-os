@@ -1,0 +1,4933 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/preferences/src/about.rs
+msgid "This computer"
+msgstr "این رایانه"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Hardware details"
+msgstr "جزئیات سخت‌افزار"
+
+#: apps/preferences/src/about.rs
+msgid "Device Info"
+msgstr "اطلاعات دستگاه"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Software licenses"
+msgstr "پروانه‌های نرم‌افزار"
+
+#: apps/preferences/src/about.rs
+msgid "Licenses"
+msgstr "پروانه‌ها"
+
+#: apps/preferences/src/about.rs
+#: apps/preferences/src/pages.rs
+msgid "Advanced settings"
+msgstr "تنظیمات پیشرفته"
+
+#: apps/preferences/src/about.rs
+msgid "Config Editor"
+msgstr "ویرایشگر پیکربندی"
+
+#: apps/preferences/src/about.rs
+msgid "More"
+msgstr "بیشتر"
+
+#: apps/preferences/src/account.rs
+msgid "This device can’t be reached. Try again later."
+msgstr "این دستگاه در دسترس نیست. بعداً دوباره تلاش کنید."
+
+#: apps/preferences/src/account.rs
+msgid "Settings can’t be shared right now. Try again."
+msgstr "اکنون نمی‌توان تنظیمات را هم‌رسانی کرد. دوباره تلاش کنید."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Account"
+msgstr "حساب کاربری"
+
+#: apps/preferences/src/account.rs
+msgid "Set Up Account"
+msgstr "راه‌اندازی حساب کاربری"
+
+#: apps/preferences/src/account.rs
+msgid "Connect your devices"
+msgstr "دستگاه‌هایتان را به هم متصل کنید"
+
+#: apps/preferences/src/account.rs
+msgid "Receiving files"
+msgstr "دریافت پرونده‌ها"
+
+#: apps/preferences/src/account.rs
+msgid "Paste what was copied on another device within the last two minutes"
+msgstr "چسباندن آنچه در دو دقیقهٔ گذشته در دستگاه دیگری رونوشت گرفته شده است"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Shared Clipboard"
+msgstr "بریده‌دان مشترک"
+
+#: apps/preferences/src/account.rs
+msgid "What you’re doing on another device is at the end of the dock"
+msgstr "کاری که در دستگاه دیگری انجام می‌دهید در انتهای داک است"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Continue on Other Devices"
+msgstr "ادامه در دستگاه‌های دیگر"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Media controls"
+msgstr "کنترل‌های رسانه"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Printers"
+msgstr "چاپگرها"
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Show notifications on my other devices"
+msgstr "نمایش اعلان‌ها در دستگاه‌های دیگر من"
+
+#: apps/preferences/src/account.rs
+msgid "The settings that this device has now are kept for 30 days."
+msgstr "تنظیمات کنونی این دستگاه به مدت ۳۰ روز نگه داشته می‌شوند."
+
+#: apps/preferences/src/account.rs
+#: apps/preferences/src/pages.rs
+msgid "Settings and themes"
+msgstr "تنظیمات و زمینه‌ها"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Undo Change of {setting}"
+msgstr "واگرد تغییر «{setting}»"
+
+#. {setting} is what someone has changed, such as “Accent Color”.
+#: apps/preferences/src/changes.rs
+msgid "Redo Change of {setting}"
+msgstr "ازنو تغییر «{setting}»"
+
+#: apps/preferences/src/colors.rs
+msgid "Windows and buttons"
+msgstr "پنجره‌ها و دکمه‌ها"
+
+#: apps/preferences/src/colors.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/preferences/src/colors.rs
+msgid "Fields and lists"
+msgstr "کادرها و فهرست‌ها"
+
+#: apps/preferences/src/colors.rs
+msgid "Title bar"
+msgstr "نوار عنوان"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title bar"
+msgstr "نوار عنوان غیرفعال"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive title"
+msgstr "عنوان غیرفعال"
+
+#: apps/preferences/src/colors.rs
+msgid "Selection"
+msgstr "انتخاب"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected text"
+msgstr "متن انتخاب‌شده"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltips"
+msgstr "راهنمای ابزارها"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/pages.rs
+msgid "Color scheme"
+msgstr "طرح رنگ"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Customize…"
+msgstr "سفارشی کردن…"
+
+#: apps/preferences/src/colors.rs
+msgid "Inactive"
+msgstr "غیرفعال"
+
+#: apps/preferences/src/colors.rs
+msgid "Active"
+msgstr "فعال"
+
+#: apps/preferences/src/colors.rs
+msgid "Selected"
+msgstr "انتخاب‌شده"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/matching.rs
+msgid "Button"
+msgstr "دکمه"
+
+#: apps/preferences/src/colors.rs
+msgid "Tooltip"
+msgstr "راهنمای ابزار"
+
+#: apps/preferences/src/colors.rs
+msgid "{color} (Right)"
+msgstr "{color} (راست)"
+
+#: apps/preferences/src/colors.rs
+#: apps/preferences/src/undo.rs
+msgid "Color Scheme"
+msgstr "طرح رنگ"
+
+#: apps/preferences/src/colors.rs
+msgid "Delete “{name}”?"
+msgstr "«{name}» حذف شود؟"
+
+#: apps/preferences/src/colors.rs
+msgid "You can’t undo this action."
+msgstr "این کار قابل واگرد نیست."
+
+#: apps/preferences/src/colors.rs
+msgid "Save Color Scheme"
+msgstr "ذخیرهٔ طرح رنگ"
+
+#: apps/preferences/src/components.rs
+msgid "Manage Components…"
+msgstr "مدیریت مؤلفه‌ها…"
+
+#: apps/preferences/src/components.rs
+msgid "{count} installed"
+msgid_plural "{count} installed"
+msgstr[0] "{count} نصب‌شده"
+msgstr[1] "{count} نصب‌شده"
+
+#: apps/preferences/src/components.rs
+msgid "Available Dictionaries"
+msgstr "واژه‌نامه‌های موجود"
+
+#: apps/preferences/src/components.rs
+msgid "Available Voices"
+msgstr "صداهای موجود"
+
+#: apps/preferences/src/components.rs
+msgid "Available Speech Models"
+msgstr "مدل‌های گفتار موجود"
+
+#: apps/preferences/src/components.rs
+msgid "Available Fonts"
+msgstr "قلم‌های موجود"
+
+#: apps/preferences/src/components.rs
+msgid "Available Programs"
+msgstr "برنامه‌های موجود"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/pages.rs
+msgid "Components"
+msgstr "مؤلفه‌ها"
+
+#: apps/preferences/src/components.rs
+msgid "None installed"
+msgstr "چیزی نصب نیست"
+
+#: apps/preferences/src/components.rs
+msgid "Checking for components…"
+msgstr "در حال بررسی مؤلفه‌ها…"
+
+#: apps/preferences/src/components.rs
+msgid "Shows, adds and removes your fonts"
+msgstr "قلم‌های شما را نمایش می‌دهد، اضافه می‌کند و برمی‌دارد"
+
+#: apps/preferences/src/components.rs
+msgid "Fonts"
+msgstr "قلم‌ها"
+
+#: apps/preferences/src/components.rs
+msgid "Open Font Book"
+msgstr "باز کردن دفتر قلم‌ها"
+
+#: apps/preferences/src/components.rs
+msgid "Programs, dictionaries and voices that apps use"
+msgstr "برنامه‌ها، واژه‌نامه‌ها و صداهایی که برنامه‌ها استفاده می‌کنند"
+
+#: apps/preferences/src/components.rs
+msgid "Older version"
+msgstr "نسخهٔ قدیمی‌تر"
+
+#. {what} is what the program is for, such as “Run containers”.
+#: apps/preferences/src/components.rs
+msgid "{what}. To install it, run this command in a terminal: {command}"
+msgstr "{what}. برای نصب آن، این فرمان را در پایانه اجرا کنید: {command}"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show Fewer"
+msgstr "نمایش کمتر"
+
+#: apps/preferences/src/components.rs
+#: apps/preferences/src/dictionaries.rs
+msgid "Show All"
+msgstr "نمایش همه"
+
+#: apps/preferences/src/components.rs
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} موجود"
+msgstr[1] "{count} موجود"
+
+#: apps/preferences/src/defaults.rs
+msgid "Web browser"
+msgstr "مرورگر وب"
+
+#: apps/preferences/src/defaults.rs
+msgid "Calendar"
+msgstr "تقویم"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/system.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: apps/preferences/src/defaults.rs
+msgid "PDF documents"
+msgstr "سندهای PDF"
+
+#: apps/preferences/src/defaults.rs
+msgid "Text files"
+msgstr "پرونده‌های متنی"
+
+#: apps/preferences/src/defaults.rs
+msgid "Folders"
+msgstr "پوشه‌ها"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/others.rs
+msgid "Archives"
+msgstr "بایگانی‌ها"
+
+#: apps/preferences/src/defaults.rs
+msgid "Default app for"
+msgstr "برنامهٔ پیش‌فرض برای"
+
+#: apps/preferences/src/defaults.rs
+#: apps/preferences/src/system.rs
+msgid "Set as Default"
+msgstr "تنظیم به عنوان پیش‌فرض"
+
+#: apps/preferences/src/defaults.rs
+msgid "The default app couldn’t be changed"
+msgstr "برنامهٔ پیش‌فرض تغییر نکرد"
+
+#: apps/preferences/src/defaults.rs
+msgid "Apps can’t be listed because byo-apps isn’t running"
+msgstr "نمی‌توان برنامه‌ها را فهرست کرد، چون byo-apps در حال اجرا نیست"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fill screen"
+msgstr "پر کردن صفحه"
+
+#: apps/preferences/src/desktop.rs
+msgid "Fit to screen"
+msgstr "هم‌اندازه با صفحه"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tile"
+msgstr "کاشی"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra small"
+msgstr "خیلی کوچک"
+
+#: apps/preferences/src/desktop.rs
+msgid "Extra large"
+msgstr "خیلی بزرگ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Huge"
+msgstr "خیلی بزرگ"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date modified"
+msgstr "تاریخ تغییر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date last opened"
+msgstr "تاریخ آخرین باز شدن"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date added"
+msgstr "تاریخ افزودن"
+
+#: apps/preferences/src/desktop.rs
+msgid "Date created"
+msgstr "تاریخ ایجاد"
+
+#: apps/preferences/src/desktop.rs
+msgid "Tags"
+msgstr "برچسب‌ها"
+
+#: apps/preferences/src/desktop.rs
+msgid "Application"
+msgstr "برنامه"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Black"
+msgstr "سیاه"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "White"
+msgstr "سفید"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Gray"
+msgstr "خاکستری"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Blue"
+msgstr "آبی"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Green"
+msgstr "سبز"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Red"
+msgstr "قرمز"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "کاغذدیواری"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image"
+msgstr "تصویر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Default"
+msgstr "استفاده از پیش‌فرض"
+
+#: apps/preferences/src/desktop.rs
+msgid "Same image"
+msgstr "همان تصویر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Image in Dark Mode"
+msgstr "تصویر در حالت تیره"
+
+#: apps/preferences/src/desktop.rs
+msgid "Use Same Image"
+msgstr "استفاده از همان تصویر"
+
+#: apps/preferences/src/desktop.rs
+msgid "Scaling"
+msgstr "مقیاس‌بندی"
+
+#: apps/preferences/src/desktop.rs
+msgid "Background color"
+msgstr "رنگ پس‌زمینه"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+msgid "Show files on the desktop"
+msgstr "نمایش پرونده‌ها روی میزکار"
+
+#: apps/preferences/src/desktop.rs
+msgid "Icon size"
+msgstr "اندازهٔ نماد"
+
+#: apps/preferences/src/desktop.rs
+msgid "{size} px"
+msgstr "{size} پیکسل"
+
+#: apps/preferences/src/desktop.rs
+msgid "Sort by"
+msgstr "مرتب‌سازی بر اساس"
+
+#: apps/preferences/src/desktop.rs
+msgid "Reverse order"
+msgstr "ترتیب معکوس"
+
+#: apps/preferences/src/desktop.rs
+msgid "Press a stack to expand it"
+msgstr "برای گسترش یک دسته، آن را بزنید"
+
+#: apps/preferences/src/desktop.rs
+msgid "Group into stacks by"
+msgstr "دسته‌بندی بر اساس"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose Wallpaper"
+msgstr "انتخاب کاغذدیواری"
+
+#: apps/preferences/src/dictionaries.rs
+#: apps/preferences/src/typing.rs
+msgid "Dictionaries"
+msgstr "واژه‌نامه‌ها"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "From the LibreOffice project"
+msgstr "از پروژهٔ LibreOffice"
+
+#: apps/preferences/src/dictionaries.rs
+msgid "More languages"
+msgstr "زبان‌های بیشتر"
+
+#: apps/preferences/src/display.rs
+msgid "More space"
+msgstr "فضای بیشتر"
+
+#: apps/preferences/src/display.rs
+msgid "Larger"
+msgstr "بزرگ‌تر"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/undo.rs
+msgid "Scale"
+msgstr "مقیاس"
+
+#: apps/preferences/src/display.rs
+msgid "Not available at this scale, as it requires too many pixels"
+msgstr "در این مقیاس در دسترس نیست، چون به پیکسل‌های بیش از حد زیادی نیاز دارد"
+
+#: apps/preferences/src/display.rs
+msgid "Has no effect at this scale"
+msgstr "در این مقیاس اثری ندارد"
+
+#: apps/preferences/src/display.rs
+msgid "Everything is drawn larger and then scaled down, so lines are uniform"
+msgstr "همه‌چیز بزرگ‌تر ترسیم و سپس کوچک می‌شود، بنابراین خط‌ها یکنواخت هستند"
+
+#: apps/preferences/src/display.rs
+msgid "Text and controls are sharp. Only what apps draw themselves is scaled down."
+msgstr "متن و کنترل‌ها واضح هستند. فقط آنچه برنامه‌ها خودشان ترسیم می‌کنند کوچک می‌شود."
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Fractional scaling"
+msgstr "مقیاس‌بندی کسری"
+
+#: apps/preferences/src/display.rs
+msgid "Sharp"
+msgstr "واضح"
+
+#: apps/preferences/src/display.rs
+msgid "Uniform"
+msgstr "یکنواخت"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Dock"
+msgstr "داک"
+
+#: apps/preferences/src/dock.rs
+msgid "Style"
+msgstr "سبک"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Taskbar"
+msgstr "نوار وظیفه"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Icons on desktop"
+msgstr "نمادها روی میزکار"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/windows.rs
+msgid "Position"
+msgstr "موقعیت"
+
+#: apps/preferences/src/dock.rs
+msgid "Automatically hide the taskbar"
+msgstr "پنهان کردن خودکار نوار وظیفه"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the taskbar, move the pointer to its edge of the screen"
+msgstr "برای نمایش نوار وظیفه، اشاره‌گر را به لبه‌ای از صفحه که نوار در آن است ببرید"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the dock"
+msgstr "پنهان کردن خودکار داک"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the dock, move the pointer to its edge of the screen"
+msgstr "برای نمایش داک، اشاره‌گر را به لبه‌ای از صفحه که داک در آن است ببرید"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Minimize windows into app icon"
+msgstr "کمینه کردن پنجره‌ها در نماد برنامه"
+
+#: apps/preferences/src/dock.rs
+msgid "Show background"
+msgstr "نمایش پس‌زمینه"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show window previews"
+msgstr "نمایش پیش‌نمایش پنجره‌ها"
+
+#: apps/preferences/src/dock.rs
+msgid "To see an app’s windows, hold the pointer over it"
+msgstr "برای دیدن پنجره‌های یک برنامه، اشاره‌گر را روی آن نگه دارید"
+
+#: apps/preferences/src/dock.rs
+msgid "Menu bar"
+msgstr "نوار منو"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App menus"
+msgstr "منوی برنامه‌ها"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Top of screen"
+msgstr "بالای صفحه"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "In windows"
+msgstr "در پنجره‌ها"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Floating"
+msgstr "شناور"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show app menus as a button"
+msgstr "نمایش منوی برنامه‌ها به صورت دکمه"
+
+#: apps/preferences/src/dock.rs
+msgid "To show the menu bar, move the pointer to the top of the screen"
+msgstr "برای نمایش نوار منو، اشاره‌گر را به بالای صفحه ببرید"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Automatically hide the menu bar"
+msgstr "پنهان کردن خودکار نوار منو"
+
+#: apps/preferences/src/dock.rs
+msgid "In full screen"
+msgstr "در حالت تمام‌صفحه"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show logo in color"
+msgstr "نمایش نشان به صورت رنگی"
+
+#: apps/preferences/src/dock.rs
+msgid "Used in Calendar and in the calendar of the menu bar"
+msgstr "در «تقویم» و در تقویم نوار منو استفاده می‌شود"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/matching.rs
+msgid "Menu"
+msgstr "منو"
+
+#: apps/preferences/src/dock.rs
+msgid "Two Columns"
+msgstr "دو ستونی"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/looks.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/mini.rs
+msgid "All Apps"
+msgstr "همهٔ برنامه‌ها"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+msgid "Show pinned apps on the desktop"
+msgstr "نمایش برنامه‌های سنجاق‌شده روی میزکار"
+
+#: apps/preferences/src/dock.rs
+msgid "Files on the desktop are hidden"
+msgstr "پرونده‌های روی میزکار پنهان هستند"
+
+#: apps/preferences/src/dock.rs
+msgid "Pinned apps"
+msgstr "برنامه‌های سنجاق‌شده"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "First day of the week"
+msgstr "نخستین روز هفته"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Monday"
+msgstr "دوشنبه"
+
+#: apps/preferences/src/dock.rs
+#: apps/preferences/src/system.rs
+msgid "Sunday"
+msgstr "یکشنبه"
+
+#: apps/preferences/src/dock.rs
+msgid "Group windows by app"
+msgstr "گروه‌بندی پنجره‌ها بر اساس برنامه"
+
+#: apps/preferences/src/dock.rs
+msgid "When the taskbar is full"
+msgstr "وقتی نوار وظیفه پر است"
+
+#: apps/preferences/src/dock.rs
+msgid "Show apps kept in the taskbar"
+msgstr "نمایش برنامه‌های نگه‌داشته‌شده در نوار وظیفه"
+
+#: apps/preferences/src/finding.rs
+msgid "Paused because the disk is almost full"
+msgstr "مکث شده است، چون دیسک تقریباً پر است"
+
+#: apps/preferences/src/finding.rs
+msgid "Only names are searched, as files can’t be opened safely on this system"
+msgstr "فقط نام‌ها جستجو می‌شوند، چون در این سامانه نمی‌توان پرونده‌ها را به صورت امن باز کرد"
+
+#: apps/preferences/src/finding.rs
+msgid "The index is full, so only the names of new files are searched"
+msgstr "نمایه پر است، بنابراین فقط نام پرونده‌های جدید جستجو می‌شود"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} پرونده"
+msgstr[1] "{count} پرونده"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is less busy"
+msgstr "وقتی رایانه کمتر مشغول باشد ادامه می‌یابد"
+
+#: apps/preferences/src/finding.rs
+msgid "Continues when your computer is charging"
+msgstr "وقتی رایانه در حال شارژ شدن باشد ادامه می‌یابد"
+
+#: apps/preferences/src/finding.rs
+msgid "Looking for files…"
+msgstr "در حال جستجوی پرونده‌ها…"
+
+#: apps/preferences/src/finding.rs
+msgid "{count} file remaining"
+msgid_plural "{count} files remaining"
+msgstr[0] "{count} پرونده باقی مانده"
+msgstr[1] "{count} پرونده باقی مانده"
+
+#: apps/preferences/src/hardware.rs
+msgid "Incorrect password"
+msgstr "گذرواژهٔ نادرست"
+
+#: apps/preferences/src/hardware.rs
+msgid "This type of security isn’t supported"
+msgstr "از این نوع امنیت پشتیبانی نمی‌شود"
+
+#: apps/preferences/src/hardware.rs
+msgid "Not responding"
+msgstr "پاسخ نمی‌دهد"
+
+#: apps/preferences/src/hardware.rs
+msgid "Pairing was declined"
+msgstr "جفت‌سازی رد شد"
+
+#: apps/preferences/src/hardware.rs
+msgid "Couldn’t connect"
+msgstr "اتصال برقرار نشد"
+
+#. A short time in minutes
+#: apps/preferences/src/hardware.rs
+msgid "{minutes} min"
+msgstr "{minutes} دقیقه"
+
+#. A time in hours
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h"
+msgstr "{hours} ساعت"
+
+#. A time in hours and minutes
+#: apps/preferences/src/hardware.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ساعت و {minutes} دقیقه"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Bluetooth"
+msgstr "بلوتوث"
+
+#: apps/preferences/src/hardware.rs
+msgid "Search for Devices"
+msgstr "جستجوی دستگاه‌ها"
+
+#: apps/preferences/src/hardware.rs
+msgid "My devices"
+msgstr "دستگاه‌های من"
+
+#: apps/preferences/src/hardware.rs
+msgid "Nearby devices"
+msgstr "دستگاه‌های نزدیک"
+
+#: apps/preferences/src/hardware.rs
+msgid "Battery {level}"
+msgstr "باتری {level}"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/networks.rs
+msgid "Details…"
+msgstr "جزئیات…"
+
+#: apps/preferences/src/hardware.rs
+msgid "Muted"
+msgstr "بی‌صدا"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume"
+msgstr "بلندی صدا"
+
+#: apps/preferences/src/hardware.rs
+msgid "Unmute"
+msgstr "باصدا"
+
+#: apps/preferences/src/hardware.rs
+msgid "Output"
+msgstr "خروجی"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/system.rs
+msgid "Input"
+msgstr "ورودی"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Input level"
+msgstr "سطح ورودی"
+
+#: apps/preferences/src/hardware.rs
+msgid "Volume and connections of apps"
+msgstr "بلندی صدا و اتصال‌های برنامه‌ها"
+
+#: apps/preferences/src/hardware.rs
+msgid "Open Audio Mixer"
+msgstr "باز کردن میزان‌کنندهٔ صدا"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Apps"
+msgstr "برنامه‌ها"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging, {time} until full"
+msgstr "در حال شارژ، {time} تا شارژ کامل"
+
+#: apps/preferences/src/hardware.rs
+msgid "Charging"
+msgstr "در حال شارژ"
+
+#: apps/preferences/src/hardware.rs
+msgid "Fully charged"
+msgstr "شارژ کامل"
+
+#: apps/preferences/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "متصل به برق، بدون شارژ شدن"
+
+#: apps/preferences/src/hardware.rs
+msgid "{time} remaining"
+msgstr "{time} باقی مانده"
+
+#: apps/preferences/src/hardware.rs
+msgid "On battery power"
+msgstr "کار با باتری"
+
+#: apps/preferences/src/hardware.rs
+msgid "Slower, for longer battery life"
+msgstr "کندتر، برای دوام بیشتر باتری"
+
+#: apps/preferences/src/hardware.rs
+msgid "Uses more energy"
+msgstr "انرژی بیشتری مصرف می‌کند"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Power mode"
+msgstr "حالت برق"
+
+#: apps/preferences/src/hardware.rs
+msgid "Low Power"
+msgstr "کم‌مصرف"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/speech.rs
+msgid "Balanced"
+msgstr "متعادل"
+
+#: apps/preferences/src/hardware.rs
+msgid "High Performance"
+msgstr "کارایی بالا"
+
+#: apps/preferences/src/hardware.rs
+#: apps/preferences/src/pages.rs
+msgid "Brightness"
+msgstr "روشنایی"
+
+#: apps/preferences/src/home.rs
+msgid "English (US)"
+msgstr "انگلیسی (آمریکا)"
+
+#: apps/preferences/src/home.rs
+msgid "English (UK)"
+msgstr "انگلیسی (بریتانیا)"
+
+#: apps/preferences/src/home.rs
+msgid "The first apps kept in the dock are shown"
+msgstr "نخستین برنامه‌های نگه‌داشته‌شده در داک نمایش داده می‌شوند"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Apps in the dock"
+msgstr "برنامه‌های داک"
+
+#: apps/preferences/src/home.rs
+msgid "Moves all apps back and removes folders"
+msgstr "همهٔ برنامه‌ها را به جای نخست برمی‌گرداند و پوشه‌ها را برمی‌دارد"
+
+#: apps/preferences/src/home.rs
+msgid "Default layout"
+msgstr "چیدمان پیش‌فرض"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Reset Home Screen"
+msgstr "بازنشانی صفحهٔ خانه"
+
+#: apps/preferences/src/home.rs
+msgid "For phones and touchscreens"
+msgstr "برای تلفن‌ها و صفحه‌های لمسی"
+
+#: apps/preferences/src/home.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "در تلفن‌ها، و در جاهای دیگر هنگام انتخاب کادر متن"
+
+#: apps/preferences/src/home.rs
+msgid "Layout"
+msgstr "چیدمان"
+
+#: apps/preferences/src/home.rs
+msgid "Automatic follows the keyboard and language of the system"
+msgstr "«خودکار» از صفحه‌کلید و زبان سامانه پیروی می‌کند"
+
+#: apps/preferences/src/home.rs
+msgid "Add layout"
+msgstr "افزودن چیدمان"
+
+#: apps/preferences/src/home.rs
+msgid "Key size"
+msgstr "اندازهٔ کلیدها"
+
+#: apps/preferences/src/home.rs
+msgid "Auto-capitalization"
+msgstr "بزرگ کردن خودکار حرف اول"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Period shortcut"
+msgstr "میان‌بر نقطه"
+
+#: apps/preferences/src/home.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "برای درج نقطه، کلید فاصله را دو بار بزنید"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Character previews"
+msgstr "پیش‌نمایش نویسه‌ها"
+
+#: apps/preferences/src/home.rs
+msgid "A keyboard for the mouse, in a panel that you can move and resize"
+msgstr "صفحه‌کلیدی برای موشی، در پنلی که می‌توانید جابه‌جا کنید و تغییر اندازه دهید"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Show keyboard panel"
+msgstr "نمایش پنل صفحه‌کلید"
+
+#: apps/preferences/src/home.rs
+#: apps/preferences/src/pages.rs
+msgid "Function keys"
+msgstr "کلیدهای عملیاتی"
+
+#: apps/preferences/src/home.rs
+msgid "Reset the home screen?"
+msgstr "صفحهٔ خانه بازنشانی شود؟"
+
+#: apps/preferences/src/home.rs
+msgid "All apps go back to where they were at first, and folders are removed. The apps stay installed."
+msgstr "همهٔ برنامه‌ها به جای نخستشان برمی‌گردند و پوشه‌ها برداشته می‌شوند. برنامه‌ها نصب‌شده می‌مانند."
+
+#: apps/preferences/src/keys.rs
+msgid "Hardware keyboard"
+msgstr "صفحه‌کلید سخت‌افزاری"
+
+#: apps/preferences/src/keys.rs
+msgid "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps"
+msgstr "⌘C برای رونوشت، ⌘Q برای خروج، ⌘Tab برای جابه‌جایی بین برنامه‌ها"
+
+#: apps/preferences/src/keys.rs
+msgid "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps"
+msgstr "Ctrl+C برای رونوشت، Alt+F4 برای خروج، Alt+Tab برای جابه‌جایی بین برنامه‌ها"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Keyboard shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
+
+#: apps/preferences/src/keys.rs
+msgid "Cupertino style"
+msgstr "سبک Cupertino"
+
+#: apps/preferences/src/keys.rs
+msgid "Redmond style"
+msgstr "سبک Redmond"
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves between all controls. Press ⌃F7 to turn this off."
+msgstr "Tab بین همهٔ کنترل‌ها جابه‌جا می‌شود. برای خاموش کردن، ⌃F7 را بزنید."
+
+#: apps/preferences/src/keys.rs
+msgid "Tab moves only between text fields and lists. Press ⌃F7 to turn this on."
+msgstr "Tab فقط بین کادرهای متن و فهرست‌ها جابه‌جا می‌شود. برای روشن کردن، ⌃F7 را بزنید."
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Keyboard navigation"
+msgstr "پیمایش با صفحه‌کلید"
+
+#: apps/preferences/src/keys.rs
+msgid "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark"
+msgstr "⌃K برای بریدن تا پایان خط، ⌃Y برای چسباندن، ⌃Space برای گذاشتن نشانه"
+
+#: apps/preferences/src/keys.rs
+msgid "Single-line fields start in insert mode"
+msgstr "کادرهای تک‌خطی در حالت درج شروع می‌شوند"
+
+#: apps/preferences/src/keys.rs
+#: apps/preferences/src/pages.rs
+msgid "Text editing"
+msgstr "ویرایش متن"
+
+#: apps/preferences/src/keys.rs
+msgid "Standard"
+msgstr "استاندارد"
+
+#: apps/preferences/src/looks.rs
+msgid "Multicolor"
+msgstr "چندرنگ"
+
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "بنفش"
+
+#: apps/preferences/src/looks.rs
+msgid "Pink"
+msgstr "صورتی"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "نارنجی"
+
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "زرد"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Scroll bars"
+msgstr "نوارهای پیمایش"
+
+#: apps/preferences/src/looks.rs
+msgid "When scrolling"
+msgstr "هنگام پیمایش"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Overscroll"
+msgstr "پیمایش فراتر از انتها"
+
+#: apps/preferences/src/looks.rs
+msgid "Bounce"
+msgstr "جهش"
+
+#: apps/preferences/src/looks.rs
+msgid "Stretch"
+msgstr "کشیدگی"
+
+#: apps/preferences/src/looks.rs
+msgid "Glow"
+msgstr "درخشش"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Title bars"
+msgstr "نوارهای عنوان"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/tray.rs
+msgid "Only when needed"
+msgstr "فقط هنگام نیاز"
+
+#: apps/preferences/src/looks.rs
+msgid "Toolbars"
+msgstr "نوارهای ابزار"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons only"
+msgstr "فقط نماد"
+
+#: apps/preferences/src/looks.rs
+msgid "Icons and text"
+msgstr "نماد و متن"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Window animations"
+msgstr "پویانمایی پنجره‌ها"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and zoom"
+msgstr "محو شدن و بزرگ‌نمایی"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade"
+msgstr "رنگ‌پریده"
+
+#: apps/preferences/src/looks.rs
+msgid "Fade and tilt"
+msgstr "محو شدن و کج شدن"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines"
+msgstr "خطوط دور"
+
+#: apps/preferences/src/looks.rs
+msgid "Outlines when minimizing"
+msgstr "خطوط دور هنگام کمینه کردن"
+
+#: apps/preferences/src/looks.rs
+msgid "Moving title bar"
+msgstr "نوار عنوان متحرک"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Maximize button"
+msgstr "دکمهٔ بیشینه کردن"
+
+#: apps/preferences/src/looks.rs
+msgid "Maximize"
+msgstr "بیشینه کردن"
+
+#: apps/preferences/src/looks.rs
+msgid "Fit Content"
+msgstr "هم‌اندازه با محتوا"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a light appearance"
+msgstr "{name} فقط ظاهر روشن دارد"
+
+#. {name} is a theme.
+#: apps/preferences/src/looks.rs
+msgid "{name} only has a dark appearance"
+msgstr "{name} فقط ظاهر تیره دارد"
+
+#: apps/preferences/src/looks.rs
+msgid "Set by {name}"
+msgstr "تعیین‌شده توسط {name}"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accent color"
+msgstr "رنگ تأکیدی"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App accent colors"
+msgstr "رنگ‌های تأکیدی برنامه‌ها"
+
+#: apps/preferences/src/looks.rs
+msgid "Reopen apps to see the new icons"
+msgstr "برای دیدن نمادهای جدید، برنامه‌ها را دوباره باز کنید"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "App and file icons"
+msgstr "نماد برنامه‌ها و پرونده‌ها"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+msgid "Toolbar icons"
+msgstr "نمادهای نوار ابزار"
+
+#: apps/preferences/src/looks.rs
+msgid "Colorful toolbar icons"
+msgstr "نمادهای رنگی نوار ابزار"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shape"
+msgstr "شکل نماد برنامه‌ها"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon background"
+msgstr "پس‌زمینهٔ نماد برنامه‌ها"
+
+#: apps/preferences/src/looks.rs
+msgid "Based on icon"
+msgstr "بر اساس نماد"
+
+#: apps/preferences/src/looks.rs
+msgid "Adds light and shadows"
+msgstr "نور و سایه اضافه می‌کند"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "App icon shading"
+msgstr "سایه‌پردازی نماد برنامه‌ها"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Accessibility"
+msgstr "دسترس‌پذیری"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Text size"
+msgstr "اندازهٔ متن"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Increase contrast"
+msgstr "افزایش کنتراست"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Reduce motion"
+msgstr "کاهش حرکت"
+
+#: apps/preferences/src/main.rs
+msgid "Settings aren’t available because byo-settings isn’t running"
+msgstr "تنظیمات در دسترس نیست، چون byo-settings در حال اجرا نیست"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Flat"
+msgstr "Nudge تخت"
+
+#: apps/preferences/src/matching.rs
+msgid "Original"
+msgstr "پروندهٔ اصلی"
+
+#: apps/preferences/src/matching.rs
+msgid "Rounded"
+msgstr "گوشه‌گرد"
+
+#: apps/preferences/src/matching.rs
+msgid "Squircle"
+msgstr "مربع نرم"
+
+#: apps/preferences/src/matching.rs
+msgid "Circle"
+msgstr "دایره"
+
+#: apps/preferences/src/matching.rs
+msgid "Nudge Monochrome"
+msgstr "Nudge تک‌رنگ"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock style"
+msgstr "سبک داک"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Style of All Apps"
+msgstr "سبک «همهٔ برنامه‌ها»"
+
+#: apps/preferences/src/matching.rs
+msgid "Two columns"
+msgstr "دو ستونی"
+
+#: apps/preferences/src/matching.rs
+msgid "Full screen"
+msgstr "تمام‌صفحه"
+
+#: apps/preferences/src/matching.rs
+msgid "Dock position"
+msgstr "جای داک"
+
+#: apps/preferences/src/matching.rs
+msgid "App menu style"
+msgstr "سبک منوی برنامه‌ها"
+
+#: apps/preferences/src/matching.rs
+msgid "Titles"
+msgstr "عنوان‌ها"
+
+#: apps/preferences/src/matching.rs
+msgid "Clock and menu bar icons"
+msgstr "ساعت و نمادهای نوار منو"
+
+#: apps/preferences/src/matching.rs
+msgid "In the menu bar"
+msgstr "در نوار منو"
+
+#: apps/preferences/src/matching.rs
+msgid "In the corner"
+msgstr "در گوشه"
+
+#: apps/preferences/src/matching.rs
+msgid "In the taskbar"
+msgstr "در نوار وظیفه"
+
+#: apps/preferences/src/matching.rs
+msgid "Desktop background"
+msgstr "پس‌زمینهٔ میزکار"
+
+#: apps/preferences/src/matching.rs
+msgid "Default wallpaper"
+msgstr "کاغذدیواری پیش‌فرض"
+
+#: apps/preferences/src/matching.rs
+msgid "Wallpaper of the theme"
+msgstr "کاغذدیواری زمینه"
+
+#: apps/preferences/src/matching.rs
+msgid "Same for all"
+msgstr "یکسان برای همه"
+
+#: apps/preferences/src/matching.rs
+msgid "Different"
+msgstr "متفاوت"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/windows.rs
+msgid "Button position"
+msgstr "جای دکمه‌ها"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/undo.rs
+msgid "Dialogs"
+msgstr "کادرهای گفتگو"
+
+#: apps/preferences/src/matching.rs
+msgid "Attached to window"
+msgstr "چسبیده به پنجره"
+
+#: apps/preferences/src/matching.rs
+msgid "Separate window"
+msgstr "پنجرهٔ جداگانه"
+
+#: apps/preferences/src/matching.rs
+msgid "Middle of screen"
+msgstr "وسط صفحه"
+
+#: apps/preferences/src/matching.rs
+msgid "Scroll bar position"
+msgstr "جای نوار پیمایش"
+
+#: apps/preferences/src/matching.rs
+msgid "Both sides"
+msgstr "هر دو طرف"
+
+#: apps/preferences/src/matching.rs
+msgid "Minimize, close"
+msgstr "کمینه کردن، بستن"
+
+#: apps/preferences/src/matching.rs
+msgid "Close, maximize"
+msgstr "بستن، بیشینه کردن"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu button"
+msgstr "دکمهٔ منو"
+
+#: apps/preferences/src/matching.rs
+msgid "Menu only"
+msgstr "فقط منو"
+
+#: apps/preferences/src/matching.rs
+msgid "Colors and Icons"
+msgstr "رنگ‌ها و نمادها"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Desktop and Dock"
+msgstr "میزکار و داک"
+
+#: apps/preferences/src/matching.rs
+msgid "Menus"
+msgstr "منوها"
+
+#: apps/preferences/src/matching.rs
+#: apps/preferences/src/pages.rs
+msgid "Windows"
+msgstr "پنجره‌ها"
+
+#: apps/preferences/src/matching.rs
+msgid "Scrolling"
+msgstr "پیمایش"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match other settings to “{theme}”?"
+msgstr "تنظیمات دیگر با «{theme}» هماهنگ شوند؟"
+
+#. {theme} is the name of a theme.
+#: apps/preferences/src/matching.rs
+msgid "Match Settings to “{theme}”"
+msgstr "هماهنگ کردن تنظیمات با «{theme}»"
+
+#: apps/preferences/src/matching.rs
+msgid "Match All"
+msgstr "هماهنگ کردن همه"
+
+#: apps/preferences/src/matching.rs
+msgid "Keep Current Settings"
+msgstr "نگه داشتن تنظیمات کنونی"
+
+#: apps/preferences/src/matching.rs
+msgid "Match Theme"
+msgstr "هماهنگ با زمینه"
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {a}, {b} and {count} other."
+msgid_plural "This theme recommends different settings for {a}, {b} and {count} others."
+msgstr[0] "این زمینه برای {a}، {b} و {count} مورد دیگر تنظیمات متفاوتی پیشنهاد می‌کند."
+msgstr[1] "این زمینه برای {a}، {b} و {count} مورد دیگر تنظیمات متفاوتی پیشنهاد می‌کند."
+
+#: apps/preferences/src/matching.rs
+msgid "This theme recommends different settings for {settings}."
+msgstr "این زمینه برای {settings} تنظیمات متفاوتی پیشنهاد می‌کند."
+
+#: apps/preferences/src/matching.rs
+msgid "Match theme"
+msgstr "هماهنگ با زمینه"
+
+#: apps/preferences/src/matching.rs
+msgid "Recommended: {value}"
+msgstr "پیشنهادی: {value}"
+
+#: apps/preferences/src/mini.rs
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+#: apps/preferences/src/mini.rs
+msgid "Inbox"
+msgstr "صندوق ورودی"
+
+#: apps/preferences/src/mini.rs
+msgid "Photos"
+msgstr "عکس‌ها"
+
+#: apps/preferences/src/mini.rs
+msgid "Home"
+msgstr "خانه"
+
+#: apps/preferences/src/mini.rs
+msgid "Invoices"
+msgstr "صورت‌حساب‌ها"
+
+#: apps/preferences/src/mini.rs
+msgid "Recipes"
+msgstr "دستورهای آشپزی"
+
+#: apps/preferences/src/mini.rs
+msgid "Travel"
+msgstr "سفر"
+
+#: apps/preferences/src/mini.rs
+msgid "All Notes"
+msgstr "همهٔ یادداشت‌ها"
+
+#: apps/preferences/src/mini.rs
+msgid "Shopping"
+msgstr "خرید"
+
+#: apps/preferences/src/mini.rs
+msgid "Apples"
+msgstr "سیب"
+
+#: apps/preferences/src/mini.rs
+msgid "Bread"
+msgstr "نان"
+
+#: apps/preferences/src/mini.rs
+msgid "Coffee"
+msgstr "قهوه"
+
+#: apps/preferences/src/mini.rs
+msgid "Olive oil"
+msgstr "روغن زیتون"
+
+#: apps/preferences/src/mini.rs
+msgid "Tomatoes"
+msgstr "گوجه‌فرنگی"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not Next to It"
+msgstr "کنار آن نیست"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Above"
+msgstr "بالای آن"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Below"
+msgstr "پایین آن"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Not on the same network"
+msgstr "در همین شبکه نیست"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Locked"
+msgstr "قفل‌شده"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Doesn’t allow control"
+msgstr "اجازهٔ کنترل نمی‌دهد"
+
+#: apps/preferences/src/neighbors.rs
+msgid "Push the pointer against the edge of the display to get to a device next to it"
+msgstr "برای رفتن به دستگاه کناری، اشاره‌گر را به لبهٔ نمایشگر فشار دهید"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/undo.rs
+msgid "Keyboard and Pointer"
+msgstr "صفحه‌کلید و اشاره‌گر"
+
+#: apps/preferences/src/neighbors.rs
+#: apps/preferences/src/pages.rs
+msgid "One Keyboard and Pointer for All Devices"
+msgstr "یک صفحه‌کلید و اشاره‌گر برای همهٔ دستگاه‌ها"
+
+#: apps/preferences/src/networks.rs
+msgid "Search networks"
+msgstr "جستجوی شبکه‌ها"
+
+#: apps/preferences/src/networks.rs
+msgid "Known networks"
+msgstr "شبکه‌های شناخته‌شده"
+
+#: apps/preferences/src/networks.rs
+msgid "Networks out of range"
+msgstr "شبکه‌های خارج از محدوده"
+
+#: apps/preferences/src/networks.rs
+msgid "Other networks"
+msgstr "شبکه‌های دیگر"
+
+#: apps/preferences/src/networks.rs
+msgid "Hidden network"
+msgstr "شبکهٔ پنهان"
+
+#: apps/preferences/src/networks.rs
+msgid "Join Other Network…"
+msgstr "پیوستن به شبکهٔ دیگر…"
+
+#: apps/preferences/src/networks.rs
+msgid "Ethernet"
+msgstr "اترنت"
+
+#: apps/preferences/src/networks.rs
+msgid "WireGuard or OpenVPN"
+msgstr "WireGuard یا OpenVPN"
+
+#: apps/preferences/src/networks.rs
+msgid "Add from file"
+msgstr "افزودن از پرونده"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Not in range"
+msgstr "خارج از محدوده"
+
+#: apps/preferences/src/networks.rs
+#: apps/preferences/src/sheet.rs
+msgid "Cable unplugged"
+msgstr "کابل جدا شده است"
+
+#: apps/preferences/src/networks.rs
+msgid "Unsecured: others can see unencrypted data"
+msgstr "ناامن: دیگران می‌توانند داده‌های رمزنگاری‌نشده را ببینند"
+
+#: apps/preferences/src/networks.rs
+msgid "This isn’t a WireGuard or OpenVPN file"
+msgstr "این یک پروندهٔ WireGuard یا OpenVPN نیست"
+
+#: apps/preferences/src/networks.rs
+msgid "Rename the file first: up to 15 letters, digits and dashes, followed by .conf"
+msgstr "ابتدا نام پرونده را تغییر دهید: حداکثر ۱۵ حرف لاتین، رقم و خط تیره، و سپس ‎.conf"
+
+#: apps/preferences/src/networks.rs
+msgid "Support for this type of VPN isn’t installed"
+msgstr "پشتیبانی از این نوع VPN نصب نیست"
+
+#: apps/preferences/src/networks.rs
+msgid "VPN files can’t be imported on this computer"
+msgstr "نمی‌توان پرونده‌های VPN را روی این رایانه درون‌برد کرد"
+
+#: apps/preferences/src/networks.rs
+msgid "Couldn’t import the file"
+msgstr "پرونده درون‌برد نشد"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Opening archives"
+msgstr "باز کردن بایگانی‌ها"
+
+#: apps/preferences/src/others.rs
+msgid "Extract"
+msgstr "استخراج"
+
+#: apps/preferences/src/others.rs
+msgid "Show contents"
+msgstr "محتوا نمایش داده شود"
+
+#: apps/preferences/src/others.rs
+msgid "When off, only file names are searched"
+msgstr "وقتی خاموش باشد، فقط نام پرونده‌ها جستجو می‌شود"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search file contents"
+msgstr "جستجو در محتوای پرونده‌ها"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Search your other devices"
+msgstr "جستجو در دستگاه‌های دیگرتان"
+
+#: apps/preferences/src/others.rs
+msgid "Only while they’re online"
+msgstr "فقط وقتی آنلاین هستند"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Pause indexing"
+msgstr "مکث نمایه‌سازی"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Index"
+msgstr "نمایه"
+
+#: apps/preferences/src/others.rs
+msgid "Rebuild Index"
+msgstr "ساخت دوبارهٔ نمایه"
+
+#: apps/preferences/src/others.rs
+msgid "Screenshots and recordings"
+msgstr "نماگرفت‌ها و ضبط‌ها"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings are saved to the desktop"
+msgstr "ضبط‌ها روی میزکار ذخیره می‌شوند"
+
+#: apps/preferences/src/others.rs
+msgid "Save to"
+msgstr "ذخیره در"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Clipboard"
+msgstr "بریده‌دان"
+
+#: apps/preferences/src/others.rs
+msgid "Show pointer"
+msgstr "نمایش اشاره‌گر"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Show floating thumbnail"
+msgstr "نمایش تصویر کوچک شناور"
+
+#: apps/preferences/src/others.rs
+msgid "Appears in the corner for a few seconds. Press it to open it, or drag it somewhere."
+msgstr "چند ثانیه در گوشه ظاهر می‌شود. آن را بزنید تا باز شود، یا به جایی بکشید."
+
+#: apps/preferences/src/others.rs
+msgid "Include window shadows"
+msgstr "همراه با سایهٔ پنجره‌ها"
+
+#: apps/preferences/src/others.rs
+msgid "Recordings"
+msgstr "ضبط‌ها"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Record computer audio"
+msgstr "ضبط صدای رایانه"
+
+#: apps/preferences/src/others.rs
+msgid "Frame rate"
+msgstr "نرخ فریم"
+
+#: apps/preferences/src/others.rs
+msgid "15 fps"
+msgstr "۱۵ فریم بر ثانیه"
+
+#: apps/preferences/src/others.rs
+msgid "30 fps"
+msgstr "۳۰ فریم بر ثانیه"
+
+#: apps/preferences/src/others.rs
+msgid "60 fps"
+msgstr "۶۰ فریم بر ثانیه"
+
+#. Frames per second
+#: apps/preferences/src/others.rs
+msgid "{rate} fps"
+msgstr "{rate} فریم بر ثانیه"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 minute"
+msgstr "پس از ۱ دقیقه"
+
+#: apps/preferences/src/others.rs
+msgid "After 5 minutes"
+msgstr "پس از ۵ دقیقه"
+
+#: apps/preferences/src/others.rs
+msgid "After 10 minutes"
+msgstr "پس از ۱۰ دقیقه"
+
+#: apps/preferences/src/others.rs
+msgid "After 30 minutes"
+msgstr "پس از ۳۰ دقیقه"
+
+#: apps/preferences/src/others.rs
+msgid "After 1 hour"
+msgstr "پس از ۱ ساعت"
+
+#: apps/preferences/src/others.rs
+msgid "After {count} minute"
+msgid_plural "After {count} minutes"
+msgstr[0] "پس از {count} دقیقه"
+msgstr[1] "پس از {count} دقیقه"
+
+#: apps/preferences/src/others.rs
+msgid "Lock screen"
+msgstr "صفحهٔ قفل"
+
+#: apps/preferences/src/others.rs
+msgid "When the computer isn’t in use"
+msgstr "وقتی رایانه در حال استفاده نیست"
+
+#: apps/preferences/src/others.rs
+msgid "Lock automatically"
+msgstr "قفل شدن خودکار"
+
+#: apps/preferences/src/others.rs
+msgid "Lock before sleep"
+msgstr "قفل شدن پیش از خواب"
+
+#: apps/preferences/src/others.rs
+msgid "Passwords"
+msgstr "گذرواژه‌ها"
+
+#: apps/preferences/src/others.rs
+msgid "When the vault isn’t in use"
+msgstr "وقتی گاوصندوق در حال استفاده نیست"
+
+#: apps/preferences/src/others.rs
+msgid "Only urgent notifications pop up. All others go to the list."
+msgstr "فقط اعلان‌های فوری ظاهر می‌شوند. بقیه به فهرست می‌روند."
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Do Not Disturb"
+msgstr "مزاحم نشوید"
+
+#: apps/preferences/src/others.rs
+msgid "Share with host system"
+msgstr "اشتراک با سامانهٔ میزبان"
+
+#: apps/preferences/src/others.rs
+msgid "If BYO/OS runs in a window, you can copy and paste between it and the system around it"
+msgstr "اگر BYO/OS در یک پنجره اجرا شود، می‌توانید بین آن و سامانهٔ پیرامونش رونوشت بگیرید و بچسبانید"
+
+#: apps/preferences/src/others.rs
+msgid "History"
+msgstr "تاریخچه"
+
+#: apps/preferences/src/others.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "با خاموش کردن این، تاریخچه از جمله موارد سنجاق‌شده حذف می‌شود"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history"
+msgstr "نگه داشتن تاریخچهٔ بریده‌دان"
+
+#: apps/preferences/src/others.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "وقتی خاموش باشد، فقط از موردی که انتخاب می‌کنید رونوشت گرفته می‌شود"
+
+#: apps/preferences/src/others.rs
+msgid "Paste chosen item immediately"
+msgstr "چسباندن فوری مورد انتخاب‌شده"
+
+#: apps/preferences/src/others.rs
+#: apps/preferences/src/system.rs
+msgid "More options"
+msgstr "گزینه‌های بیشتر"
+
+#: apps/preferences/src/others.rs
+msgid "Items"
+msgstr "موارد"
+
+#: apps/preferences/src/others.rs
+msgid "Pinned items aren’t counted"
+msgstr "موارد سنجاق‌شده شمرده نمی‌شوند"
+
+#: apps/preferences/src/others.rs
+msgid "Maximum number"
+msgstr "حداکثر تعداد"
+
+#: apps/preferences/src/others.rs
+msgid "Keep for"
+msgstr "مدت نگهداری"
+
+#: apps/preferences/src/others.rs
+msgid "1 day"
+msgstr "۱ روز"
+
+#: apps/preferences/src/others.rs
+msgid "7 days"
+msgstr "۷ روز"
+
+#: apps/preferences/src/others.rs
+msgid "30 days"
+msgstr "۳۰ روز"
+
+#: apps/preferences/src/others.rs
+msgid "1 year"
+msgstr "۱ سال"
+
+#: apps/preferences/src/others.rs
+msgid "Forever"
+msgstr "برای همیشه"
+
+#: apps/preferences/src/others.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} روز"
+msgstr[1] "{count} روز"
+
+#: apps/preferences/src/others.rs
+msgid "Include images"
+msgstr "همراه با تصویرها"
+
+#: apps/preferences/src/others.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "پرونده‌ها رمزنگاری نمی‌شوند. وقتی خاموش باشد، تاریخچه هنگام خروج از حساب حذف می‌شود."
+
+#: apps/preferences/src/others.rs
+msgid "Save history to disk"
+msgstr "ذخیرهٔ تاریخچه روی دیسک"
+
+#: apps/preferences/src/pages.rs
+msgid "Hardware"
+msgstr "سخت‌افزار"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "System"
+msgstr "سامانه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect"
+msgstr "راه‌اندازی ورود خروج دستگاه خانواده دوستان افراد گروه همگام‌سازی سینک هم‌رسانی اشتراک پوشه بازیابی گذرواژه رمز گم‌شده جفت اتصال حساب"
+
+#: apps/preferences/src/pages.rs
+msgid "Sign-In and Recovery"
+msgstr "ورود و بازیابی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recover lost password email passphrase kit trusted people server devices get back"
+msgstr "بازیابی فراموشی گم‌شده گذرواژه رمز عبور ایمیل عبارت عبور کیت افراد مورد اعتماد سرور دستگاه"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Between My Devices"
+msgstr "مشترک بین دستگاه‌های من"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share clipboard notifications continue settings themes printers media phone laptop other devices pause"
+msgstr "همگام‌سازی سینک هم‌رسانی بریده‌دان کلیپ‌بورد اعلان ادامه تنظیمات زمینه چاپگر پرینتر رسانه تلفن گوشی لپ‌تاپ دستگاه‌های دیگر مکث"
+
+#: apps/preferences/src/pages.rs
+msgid "Shared Folders"
+msgstr "پوشه‌های هم‌رسانده"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync share files link people devices"
+msgstr "همگام‌سازی سینک هم‌رسانی اشتراک پرونده فایل پیوند افراد دستگاه"
+
+#: apps/preferences/src/pages.rs
+msgid "Family"
+msgstr "خانواده"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "children child parental controls adults members organizer"
+msgstr "کودک کودکان فرزند بچه والدین کنترل بزرگسال اعضا خانواده"
+
+#: apps/preferences/src/pages.rs
+msgid "People and Groups"
+msgstr "افراد و گروه‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "friends contacts list lists team household blocked guest pass permissions"
+msgstr "دوستان مخاطبان مخاطبین فهرست لیست گروه خانوار مسدود بلاک مهمان مجوز اجازه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "theme look dark light"
+msgstr "زمینه تم ظاهر تیره روشن دارک"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper windows menu bar"
+msgstr "کاغذدیواری پس‌زمینه پنجره نوار منو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wallpaper files background"
+msgstr "کاغذدیواری پرونده فایل پس‌زمینه"
+
+#: apps/preferences/src/pages.rs
+msgid "Dock and Menu Bar"
+msgstr "داک و نوار منو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "panel taskbar"
+msgstr "پنل نوار وظیفه تسک‌بار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hot corners"
+msgstr "گوشه‌های فعال"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Home Screen"
+msgstr "صفحهٔ خانه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "apps folders dock reset"
+msgstr "برنامه پوشه داک بازنشانی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quiet alerts messages permissions"
+msgstr "سکوت هشدار پیام اجازه اعلان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet network password hidden"
+msgstr "بی‌سیم وایرلس وای‌فای wifi اینترنت شبکه گذرواژه رمز پنهان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "internet ethernet cable vpn wireguard openvpn ip address dhcp dns router proxy"
+msgstr "اینترنت اترنت ethernet کابل سیمی vpn فیلترشکن wireguard openvpn ip نشانی آدرس dhcp dns مسیریاب روتر پراکسی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "devices headphones"
+msgstr "دستگاه هدفون bluetooth"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio"
+msgstr "صدا صوت بلندی ولوم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen screens monitor monitors resolution arrangement"
+msgstr "صفحه نمایشگر مانیتور وضوح رزولوشن چیدمان"
+
+#: apps/preferences/src/pages.rs
+msgid "Power"
+msgstr "برق"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "energy"
+msgstr "انرژی برق باتری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "typing languages shortcuts"
+msgstr "تایپ کیبورد زبان میان‌بر"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "On-Screen Keyboard"
+msgstr "صفحه‌کلید روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "touch virtual phone tablet"
+msgstr "لمسی مجازی تلفن گوشی رایانهٔ لوحی تبلت"
+
+#: apps/preferences/src/pages.rs
+msgid "Input Sources"
+msgstr "منابع ورودی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "input methods languages layout typing japanese chinese korean"
+msgstr "روش ورودی زبان چیدمان کیبورد تایپ ژاپنی چینی کره‌ای فارسی"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Spelling"
+msgstr "املا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictionaries dictionary mistakes text"
+msgstr "واژه‌نامه دیکشنری غلط اشتباه متن"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Dictation"
+msgstr "دیکته"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice speak speech to text microphone whisper accessibility"
+msgstr "صدا گفتار حرف زدن گفتار به متن میکروفون whisper دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgid "Mouse Pointer"
+msgstr "اشاره‌گر موشی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "cursor cursors"
+msgstr "نشانگر ماوس موس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print printing queue jobs scanner"
+msgstr "چاپ پرینت پرینتر صف کارها پویشگر اسکنر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "system computer"
+msgstr "سیستم سامانه رایانه کامپیوتر"
+
+#: apps/preferences/src/pages.rs
+msgid "About"
+msgstr "درباره"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "version computer processor memory licenses"
+msgstr "نسخه رایانه کامپیوتر پردازنده حافظه رم پروانه مجوز"
+
+#: apps/preferences/src/pages.rs
+msgid "Language and Region"
+msgstr "زبان و منطقه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats units celsius fahrenheit metric locale"
+msgstr "کشور قالب فرمت واحد سلسیوس فارنهایت متریک محلی"
+
+#: apps/preferences/src/pages.rs
+msgid "Date and Time"
+msgstr "تاریخ و زمان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock timezone time zone 24-hour calendar automatic ntp"
+msgstr "ساعت منطقهٔ زمانی ۲۴ ساعته تقویم خودکار ntp"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk space free full volumes"
+msgstr "دیسک فضا خالی آزاد پر حافظه حجم"
+
+#: apps/preferences/src/pages.rs
+msgid "Users"
+msgstr "کاربران"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accounts name picture avatar"
+msgstr "حساب نام تصویر عکس آواتار"
+
+#: apps/preferences/src/pages.rs
+msgid "Files and Search"
+msgstr "پرونده‌ها و جستجو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "archives"
+msgstr "بایگانی آرشیو زیپ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste history"
+msgstr "کپی رونوشت پیست چسباندن تاریخچه"
+
+#: apps/preferences/src/pages.rs
+msgid "Screenshots"
+msgstr "نماگرفت‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "recordings videos screen capture"
+msgstr "اسکرین‌شات ضبط ویدیو صفحه گرفتن"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools"
+msgstr "ابزارهای نگارش"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model assistant proofread rewrite summarize translate ollama lm studio agents"
+msgstr "هوش مصنوعی ai مدل زبانی دستیار ویراستاری بازنویسی خلاصه ترجمه ollama lm studio عامل"
+
+#: apps/preferences/src/pages.rs
+msgid "Help and Management"
+msgstr "کمک و مدیریت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "get help support remote administrator manage setup code team"
+msgstr "کمک راهنمایی پشتیبانی راه دور ریموت مدیر مدیریت راه‌اندازی کد تیم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"
+msgstr "برنامه تنظیمات اجازه نقشه پخش‌کننده مشاهده‌گر یادآور مخاطب تورنت ماشین مجازی عامل میزکار راه دور هم‌رسانی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgid "Default Apps"
+msgstr "برنامه‌های پیش‌فرض"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open with browser mail music pictures videos text PDF folders archives calendar"
+msgstr "باز کردن با مرورگر ایمیل موسیقی تصویر ویدیو متن PDF پوشه بایگانی تقویم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "install installed uninstall remove dependencies packages downloads downloaded storage space size optional extensions engine dictionary dictionaries voices models speech dictation spelling fonts ffmpeg mpv qemu podman transmission ladybird"
+msgstr "نصب نصب‌شده حذف نصب برداشتن وابستگی بسته بارگیری دانلود فضای ذخیره‌سازی اندازه حجم اختیاری افزونه موتور واژه‌نامه دیکشنری صدا مدل گفتار دیکته املا قلم فونت ffmpeg mpv qemu podman transmission ladybird"
+
+#: apps/preferences/src/pages.rs
+msgid "Privacy and Security"
+msgstr "حریم خصوصی و امنیت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "permissions apps sandbox contacts calendars notifications recording"
+msgstr "اجازه مجوز برنامه سندباکس مخاطب تقویم اعلان ضبط"
+
+#: apps/preferences/src/pages.rs
+msgid "Sandboxes"
+msgstr "سندباکس‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sandbox restrict files network access apps"
+msgstr "سندباکس sandbox محدود پرونده فایل شبکه دسترسی برنامه"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock Screen"
+msgstr "قفل کردن صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locking passwords security privacy"
+msgstr "قفل گذرواژه رمز امنیت حریم خصوصی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "text size contrast motion zoom pointer larger keyboard dictation"
+msgstr "متن اندازه کنتراست حرکت بزرگ‌نمایی زوم اشاره‌گر بزرگ‌تر صفحه‌کلید دیکته"
+
+#: apps/preferences/src/pages.rs
+msgid "Spoken Text"
+msgstr "خواندن متن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "voice voices speak read aloud text to speech piper"
+msgstr "صدا گفتار خواندن بلند متن به گفتار piper tts"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/themes.rs
+#: apps/preferences/src/undo.rs
+msgid "Theme"
+msgstr "زمینه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "style skin retro classic redmond cupertino paper match"
+msgstr "سبک پوسته تم قدیمی کلاسیک redmond cupertino paper هماهنگ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "colors theme combination customize face buttons desert brick high contrast"
+msgstr "رنگ زمینه تم ترکیب سفارشی دکمه کویر آجر کنتراست بالا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dark or light colors mode theme night"
+msgstr "تیره روشن دارک رنگ حالت زمینه تم شب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "highlight"
+msgstr "برجسته هایلایت رنگ انتخاب"
+
+#: apps/preferences/src/pages.rs
+msgid "Icon theme"
+msgstr "زمینهٔ نمادها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons"
+msgstr "نماد آیکون آیکن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles rounded squircle circle ios android squares corners"
+msgstr "نماد آیکون کاشی گرد مربع دایره ios android گوشه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles color white black"
+msgstr "نماد آیکون کاشی رنگ سفید سیاه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons tiles light shadows depth gradient flat"
+msgstr "نماد آیکون کاشی نور سایه عمق شیب رنگ گرادیان تخت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "always show hide scrolling overlay"
+msgstr "همیشه نمایش پنهان پیمایش اسکرول رویی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the end when scrolling bounce rubber band spring stretch glow light stop none"
+msgstr "پایان پیمایش اسکرول جهش کش فنر کشیدگی درخشش نور توقف هیچ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "windows always caption"
+msgstr "پنجره همیشه عنوان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open close minimize effects zoom fade glass outlines title bar none"
+msgstr "باز بسته کمینه جلوه افکت انیمیشن بزرگ‌نمایی محو شیشه خط دور نوار عنوان هیچ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
+msgstr "بزرگ‌نمایی زوم سبز تمام‌صفحه پر کردن اندازه پنجره دوبار کلیک نوار عنوان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font larger smaller scale zoom"
+msgstr "قلم فونت بزرگ‌تر کوچک‌تر مقیاس بزرگ‌نمایی زوم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "more high accessibility"
+msgstr "بیشتر بالا دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "less animations accessibility"
+msgstr "کمتر انیمیشن پویانمایی دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "background picture image"
+msgstr "پس‌زمینه تصویر عکس والپیپر"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper source"
+msgstr "منبع کاغذدیواری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "online web internet photos paintings museum wikimedia picture of the day"
+msgstr "آنلاین وب اینترنت عکس نقاشی موزه ویکی‌مدیا wikimedia تصویر روز"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper topic"
+msgstr "موضوع کاغذدیواری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "landscapes animals cities online images"
+msgstr "منظره طبیعت حیوانات شهر تصویر آنلاین"
+
+#: apps/preferences/src/pages.rs
+msgid "Change wallpaper automatically"
+msgstr "تغییر خودکار کاغذدیواری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "every hour day week next rotate slideshow"
+msgstr "هر ساعت روز هفته بعدی چرخش نمایش اسلاید"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper in Dark Mode"
+msgstr "کاغذدیواری در حالت تیره"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "when everything is dark background picture image"
+msgstr "وقتی همه‌چیز تیره است دارک پس‌زمینه تصویر"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper scaling"
+msgstr "مقیاس کاغذدیواری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of the background fill fit center tile stretch"
+msgstr "اندازه پس‌زمینه پر کردن متناسب وسط کاشی کشیدن"
+
+#: apps/preferences/src/pages.rs
+msgid "Wallpaper background color"
+msgstr "رنگ پس‌زمینهٔ کاغذدیواری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "around"
+msgstr "دور اطراف پیرامون"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "icons hide"
+msgstr "نماد آیکون پنهان"
+
+#: apps/preferences/src/pages.rs
+msgid "Desktop icon size"
+msgstr "اندازهٔ نمادهای میزکار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of icons on the desktop larger smaller"
+msgstr "اندازه نماد آیکون دسکتاپ بزرگ‌تر کوچک‌تر"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files on the desktop"
+msgstr "مرتب‌سازی پرونده‌های میزکار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "order arrange"
+msgstr "ترتیب چیدن مرتب"
+
+#: apps/preferences/src/pages.rs
+msgid "Sort files in reverse order"
+msgstr "مرتب‌سازی پرونده‌ها به ترتیب معکوس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the other way around descending desktop"
+msgstr "برعکس نزولی دسکتاپ میزکار"
+
+#: apps/preferences/src/pages.rs
+msgid "Group files into stacks"
+msgstr "دسته‌بندی پرونده‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stacks of desktop kind"
+msgstr "دسته دسکتاپ میزکار نوع"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "home screen number of"
+msgstr "صفحهٔ خانه تعداد"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "default layout order folders arrange"
+msgstr "پیش‌فرض چیدمان ترتیب پوشه مرتب"
+
+#: apps/preferences/src/pages.rs
+msgid "Position of the dock"
+msgstr "جای داک"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "side left right bottom"
+msgstr "کنار چپ راست پایین"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show autohide"
+msgstr "نمایش پنهان خودکار"
+
+#: apps/preferences/src/pages.rs
+msgid "Style of the dock"
+msgstr "سبک داک"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "taskbar bar buttons windows start look"
+msgstr "نوار وظیفه تسک‌بار دکمه پنجره شروع ظاهر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small pictures of when pointing at apps dock taskbar"
+msgstr "تصویر کوچک پیش‌نمایش اشاره به برنامه داک نوار وظیفه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the of their dock application"
+msgstr "برنامه داک نماد"
+
+#: apps/preferences/src/pages.rs
+msgid "Show dock background"
+msgstr "نمایش پس‌زمینهٔ داک"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the transparent icons"
+msgstr "شفاف نماد"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher menu list two columns full screen start"
+msgstr "راه‌انداز منو فهرست دو ستون تمام‌صفحه شروع استارت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher home screen icons instead of files wallpaper"
+msgstr "راه‌انداز صفحهٔ خانه نماد به جای پرونده کاغذدیواری"
+
+#: apps/preferences/src/pages.rs
+msgid "Reset pinned apps"
+msgstr "بازنشانی برنامه‌های سنجاق‌شده"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "launcher default folders order all"
+msgstr "راه‌انداز پیش‌فرض پوشه ترتیب همه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar position global in windows floating vertical panel tear off"
+msgstr "نوار منو جای سراسری در پنجره شناور عمودی پنل جدا کردن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "menu bar hamburger hide titles"
+msgstr "نوار منو همبرگری پنهان عنوان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show full screen panel autohide"
+msgstr "نمایش تمام‌صفحه پنل پنهان خودکار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "with its colors menu bar"
+msgstr "با رنگ نوار منو لوگو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "calendar monday sunday"
+msgstr "تقویم دوشنبه شنبه یکشنبه"
+
+#: apps/preferences/src/pages.rs
+msgid "Order of apps in the dock"
+msgstr "ترتیب برنامه‌های داک"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "the move arrange rearrange icons"
+msgstr "جابه‌جایی چیدن مرتب نماد"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/tray.rs
+msgid "Menu bar icons"
+msgstr "نمادهای نوار منو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "in the tray show hide order move clipboard weather tasks sound battery"
+msgstr "سینی نمایش پنهان ترتیب جابه‌جایی بریده‌دان آب‌وهوا وظایف صدا باتری"
+
+#: apps/preferences/src/pages.rs
+msgid "Window button position"
+msgstr "جای دکمه‌های پنجره"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "buttons of windows side left right close minimize title bar"
+msgstr "دکمه پنجره چپ راست بستن کمینه نوار عنوان"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Gesture bar"
+msgstr "نوار اشاره"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "at the bottom of windows touch handle finger swipe home"
+msgstr "پایین پنجره لمسی دستگیره انگشت کشیدن خانه"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Hot corners"
+msgstr "گوشه‌های فعال"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the screen overview show desktop all windows"
+msgstr "صفحه نمای کلی نمایش میزکار همهٔ پنجره‌ها"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Show the shelf"
+msgstr "نمایش قفسه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop hold dragging staging edge shake"
+msgstr "کشیدن و رها کردن نگه داشتن موقت لبه تکان دادن"
+
+#: apps/preferences/src/pages.rs
+msgid "Shelf position"
+msgstr "جای قفسه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "drag and drop side left right edge of the screen"
+msgstr "کشیدن و رها کردن چپ راست لبهٔ صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "notifications quiet silent focus"
+msgstr "اعلان سکوت بی‌صدا تمرکز"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys mac pc command control"
+msgstr "کلید مک mac pc command control"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "tab focus buttons controls accessibility"
+msgstr "tab تمرکز دکمه کنترل دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "editing emacs vim keys"
+msgstr "ویرایش emacs vim کلید"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/spelling.rs
+msgid "Check spelling"
+msgstr "بررسی املا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mistakes dictionary"
+msgstr "غلط اشتباه واژه‌نامه دیکشنری"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling languages"
+msgstr "زبان‌های املا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the dictionary"
+msgstr "واژه‌نامه دیکشنری"
+
+#: apps/preferences/src/pages.rs
+msgid "Spelling dictionaries"
+msgstr "واژه‌نامه‌های املا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for the download install languages hunspell"
+msgstr "بارگیری دانلود نصب زبان hunspell"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard"
+msgstr "صفحه‌کلید روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "show touch virtual phone tablet"
+msgstr "نمایش لمسی مجازی تلفن گوشی تبلت"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen keyboard layout"
+msgstr "چیدمان صفحه‌کلید روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "language qwerty azerty qwertz add"
+msgstr "زبان qwerty azerty qwertz افزودن فارسی"
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen key size"
+msgstr "اندازهٔ کلیدهای صفحه‌کلید روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keyboard larger smaller"
+msgstr "کیبورد بزرگ‌تر کوچک‌تر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "capital letters sentences on-screen keyboard shift"
+msgstr "حروف بزرگ جمله صفحه‌کلید روی صفحه shift"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full stop double tap space twice on-screen keyboard"
+msgstr "نقطه دو بار فاصله صفحه‌کلید روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pop up letters keys on-screen keyboard"
+msgstr "بازشو حرف کلید صفحه‌کلید روی صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen virtual desktop mouse window accessibility"
+msgstr "مجازی دسکتاپ موشی ماوس پنجره دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "f1 f12 escape on-screen keyboard panel"
+msgstr "f1 f12 escape صفحه‌کلید روی صفحه پنل"
+
+#: apps/preferences/src/pages.rs
+msgid "Input languages"
+msgstr "زبان‌های ورودی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for typing input method layout japanese chinese korean"
+msgstr "تایپ روش ورودی چیدمان ژاپنی چینی کره‌ای"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/typing.rs
+msgid "Learn from your choices"
+msgstr "یادگیری از انتخاب‌های شما"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "remember what is chosen japanese chinese input"
+msgstr "به یاد سپردن انتخاب ژاپنی چینی ورودی"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Pointer size"
+msgstr "اندازهٔ اشاره‌گر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor larger accessibility"
+msgstr "ماوس نشانگر بزرگ‌تر دسترس‌پذیری"
+
+#: apps/preferences/src/pages.rs
+msgid "Pointer color"
+msgstr "رنگ اشاره‌گر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the mouse cursor"
+msgstr "ماوس نشانگر"
+
+#: apps/preferences/src/pages.rs
+msgid "Shake pointer to locate"
+msgstr "تکان دادن اشاره‌گر برای یافتن آن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "to find the mouse cursor larger"
+msgstr "پیدا کردن ماوس نشانگر بزرگ‌تر"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/pointer.rs
+msgid "Use system pointers"
+msgstr "استفاده از اشاره‌گرهای سامانه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of the cursor theme mouse"
+msgstr "زمینهٔ نشانگر ماوس"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speak voice speech recognition to text microphone typing whisper"
+msgstr "حرف زدن صدا تشخیص گفتار به متن میکروفون تایپ whisper"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation shortcut"
+msgstr "میان‌بر دیکته"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keys start control twice microphone"
+msgstr "کلید شروع control دو بار میکروفون"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation language"
+msgstr "زبان دیکته"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "of speech recognition"
+msgstr "تشخیص گفتار"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speech recognition"
+msgstr "تشخیص گفتار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dictation engine live streaming online openai server whisper sherpa"
+msgstr "دیکته موتور زنده آنلاین openai سرور whisper sherpa"
+
+#: apps/preferences/src/pages.rs
+msgid "Dictation recognition model"
+msgstr "مدل تشخیص دیکته"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "accuracy whisper fast accurate balanced"
+msgstr "دقت whisper سریع دقیق متعادل"
+
+#: apps/preferences/src/pages.rs
+msgid "Voice for spoken text"
+msgstr "صدای خواندن متن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud speak text to speech"
+msgstr "خواندن بلند متن به گفتار tts"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Speaking rate"
+msgstr "سرعت خواندن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed of the voice faster slower read aloud"
+msgstr "سرعت صدا تندتر کندتر خواندن بلند"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/speech.rs
+msgid "Show controls while speaking"
+msgstr "نمایش کنترل‌ها هنگام خواندن"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "read aloud pause stop"
+msgstr "خواندن بلند مکث توقف"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless wlan internet"
+msgstr "بی‌سیم وایرلس wifi اینترنت"
+
+#: apps/preferences/src/pages.rs
+msgid "Join a hidden network"
+msgstr "پیوستن به شبکهٔ پنهان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "other wi-fi wireless password"
+msgstr "دیگر وای‌فای بی‌سیم گذرواژه رمز"
+
+#: apps/preferences/src/pages.rs
+msgid "Add a VPN"
+msgstr "افزودن VPN"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "import wireguard openvpn file"
+msgstr "درون‌برد wireguard openvpn پرونده فایل"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "print queue documents"
+msgstr "چاپ پرینت صف سند"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Set date and time automatically"
+msgstr "تنظیم خودکار تاریخ و زمان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ntp server internet clock"
+msgstr "ntp سرور اینترنت ساعت"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Time zone"
+msgstr "منطقهٔ زمانی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "city timezone clock"
+msgstr "شهر ساعت timezone"
+
+#: apps/preferences/src/pages.rs
+msgid "Show day of the week in menu bar"
+msgstr "نمایش روز هفته در نوار منو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock monday"
+msgstr "ساعت شنبه"
+
+#: apps/preferences/src/pages.rs
+msgid "Show date in menu bar"
+msgstr "نمایش تاریخ در نوار منو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock day"
+msgstr "ساعت روز"
+
+#: apps/preferences/src/pages.rs
+msgid "Show seconds in menu bar"
+msgstr "نمایش ثانیه در نوار منو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "clock time"
+msgstr "ساعت زمان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "12-hour clock format am pm"
+msgstr "ساعت ۱۲ ساعته قالب ق.ظ ب.ظ صبح عصر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation translate"
+msgstr "محلی ترجمه language"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Language of the system"
+msgstr "زبان سامانه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "locale translation"
+msgstr "محلی ترجمه"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Short dates"
+msgstr "تاریخ‌های کوتاه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "format year"
+msgstr "قالب سال"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Numbers"
+msgstr "عددها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "decimal separator comma point thousands"
+msgstr "ممیز جداکننده ویرگول نقطه هزارگان"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Currency"
+msgstr "واحد پول"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "money euro dollar"
+msgstr "پول ریال تومان یورو دلار"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "country formats locale"
+msgstr "کشور قالب محلی"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Date format"
+msgstr "قالب تاریخ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "day month first order"
+msgstr "روز ماه ترتیب"
+
+#: apps/preferences/src/pages.rs
+msgid "Temperature unit"
+msgstr "واحد دما"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "celsius fahrenheit weather"
+msgstr "سلسیوس سانتی‌گراد فارنهایت آب‌وهوا"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "Measurement units"
+msgstr "واحدهای اندازه‌گیری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "metric imperial miles kilometers"
+msgstr "متریک امپریال مایل کیلومتر"
+
+#: apps/preferences/src/pages.rs
+msgid "Your name"
+msgstr "نام شما"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "full account user"
+msgstr "کامل حساب کاربر"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/system.rs
+msgid "See what takes up space"
+msgstr "ببینید چه چیزی فضا گرفته است"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "disk usage free full"
+msgstr "مصرف دیسک خالی آزاد پر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone loud test"
+msgstr "میکروفون بلند آزمایش"
+
+#: apps/preferences/src/pages.rs
+msgid "App volume"
+msgstr "بلندی صدای برنامه‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "audio mixer connections"
+msgstr "صدا میکسر اتصال"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "wireless devices"
+msgstr "دستگاه بی‌سیم"
+
+#: apps/preferences/src/pages.rs
+msgid "Output device"
+msgstr "دستگاه خروجی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "loudspeakers and headphones sound"
+msgstr "بلندگو هدفون صدا"
+
+#: apps/preferences/src/pages.rs
+msgid "Input device"
+msgstr "دستگاه ورودی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "microphone sound"
+msgstr "میکروفون صدا"
+
+#: apps/preferences/src/pages.rs
+msgid "Display scale"
+msgstr "مقیاس نمایشگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "size of everything larger smaller more space scaling zoom resolution percent recommended retina hidpi"
+msgstr "اندازهٔ همه‌چیز بزرگ‌تر کوچک‌تر فضای بیشتر مقیاس بزرگ‌نمایی زوم وضوح درصد پیشنهادی retina hidpi"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Main display"
+msgstr "نمایشگر اصلی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screens monitors with the dock arrangement identify number spaces separate shared together"
+msgstr "صفحه مانیتور داک چیدمان شناسایی شماره فضای کاری جدا مشترک با هم"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "mouse trackpad share control laptop computer next to edge arrangement"
+msgstr "موشی ماوس صفحهٔ لمسی اشتراک کنترل لپ‌تاپ رایانه کنار لبه چیدمان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "use as phone desktop automatic mode tablet mobile touch"
+msgstr "استفاده به عنوان تلفن میزکار خودکار حالت تبلت موبایل لمسی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sizes in between sharp even uniform blurry"
+msgstr "اندازهٔ میانی واضح یکنواخت تار"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range"
+msgstr "محدودهٔ دینامیکی بالا"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "hdr brighter than white xdr edr wide gamut colors videos"
+msgstr "hdr روشن‌تر از سفید xdr edr گسترهٔ رنگ ویدیو"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "charge"
+msgstr "شارژ"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "speed low saving high performance balanced fast battery"
+msgstr "سرعت کم‌مصرف صرفه‌جویی کارایی بالا متعادل سریع باتری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen display light"
+msgstr "صفحه نمایشگر نور"
+
+#: apps/preferences/src/pages.rs
+msgid "Default web browser"
+msgstr "مرورگر وب پیش‌فرض"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "websites internet"
+msgstr "وبگاه سایت اینترنت"
+
+#: apps/preferences/src/pages.rs
+msgid "Default email app"
+msgstr "برنامهٔ ایمیل پیش‌فرض"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "for mail"
+msgstr "برای نامه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "copy paste other devices"
+msgstr "کپی رونوشت چسباندن دستگاه‌های دیگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "phone laptop allow"
+msgstr "تلفن گوشی لپ‌تاپ اجازه"
+
+#: apps/preferences/src/pages.rs
+msgid "Pause sharing with this device"
+msgstr "مکث هم‌رسانی با این دستگاه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop all other devices offline"
+msgstr "توقف همه دستگاه‌های دیگر آفلاین"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "music video play pause other devices"
+msgstr "موسیقی ویدیو پخش مکث دستگاه‌های دیگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "go on dock apps windows"
+msgstr "ادامه داک برنامه پنجره"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sync same wallpaper look other devices"
+msgstr "همگام‌سازی سینک یکسان کاغذدیواری ظاهر دستگاه‌های دیگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "share print other devices"
+msgstr "هم‌رسانی چاپ پرینت دستگاه‌های دیگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "an archive zip extract"
+msgstr "بایگانی آرشیو زیپ استخراج"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "look into files content index"
+msgstr "داخل پرونده فایل محتوا نمایه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files on laptop phone"
+msgstr "پرونده فایل لپ‌تاپ تلفن گوشی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "stop index battery"
+msgstr "توقف نمایه باتری"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "rebuild search missing results"
+msgstr "ساخت دوباره جستجو نتیجهٔ گم‌شده"
+
+#: apps/preferences/src/pages.rs
+msgid "Save screenshots to"
+msgstr "ذخیرهٔ نماگرفت‌ها در"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "where screenshots go folder clipboard"
+msgstr "محل نماگرفت اسکرین‌شات پوشه بریده‌دان"
+
+#: apps/preferences/src/pages.rs
+msgid "Show pointer in screenshots"
+msgstr "نمایش اشاره‌گر در نماگرفت‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on mouse cursor"
+msgstr "ماوس نشانگر"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "small picture after a screenshot preview"
+msgstr "تصویر کوچک پس از نماگرفت پیش‌نمایش"
+
+#: apps/preferences/src/pages.rs
+msgid "Include window shadows in screenshots"
+msgstr "سایهٔ پنجره‌ها در نماگرفت‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "shadows of windows on"
+msgstr "سایه پنجره"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the in videos system"
+msgstr "صدا ویدیو سامانه سیستم"
+
+#: apps/preferences/src/pages.rs
+msgid "Recording frame rate"
+msgstr "نرخ فریم ضبط"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures per second in videos fps"
+msgstr "تصویر بر ثانیه ویدیو fps"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is copied"
+msgstr "آنچه رونوشت می‌شود کپی"
+
+#: apps/preferences/src/pages.rs
+msgid "Paste from clipboard history immediately"
+msgstr "چسباندن فوری از تاریخچهٔ بریده‌دان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is chosen at once"
+msgstr "انتخاب بلافاصله"
+
+#: apps/preferences/src/pages.rs
+msgid "Clipboard history size"
+msgstr "اندازهٔ تاریخچهٔ بریده‌دان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how much of the is kept number of items"
+msgstr "چند مورد نگه داشته می‌شود تعداد"
+
+#: apps/preferences/src/pages.rs
+msgid "Keep clipboard history for"
+msgstr "نگه داشتن تاریخچهٔ بریده‌دان به مدت"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "how long is kept days"
+msgstr "چه مدت نگه داشته می‌شود روز"
+
+#: apps/preferences/src/pages.rs
+msgid "Images in clipboard history"
+msgstr "تصویرها در تاریخچهٔ بریده‌دان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "pictures"
+msgstr "تصویر عکس"
+
+#: apps/preferences/src/pages.rs
+msgid "Save clipboard history to disk"
+msgstr "ذخیرهٔ تاریخچهٔ بریده‌دان روی دیسک"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "keep the on"
+msgstr "نگه داشتن"
+
+#: apps/preferences/src/pages.rs
+msgid "Share clipboard with host system"
+msgstr "اشتراک بریده‌دان با سامانهٔ میزبان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "outside mac window copy paste"
+msgstr "بیرون mac پنجره کپی رونوشت چسباندن"
+
+#: apps/preferences/src/pages.rs
+msgid "Writing Tools provider"
+msgstr "ارائه‌دهندهٔ ابزارهای نگارش"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "ai language model who local ollama agent claude codex"
+msgstr "هوش مصنوعی ai مدل زبانی محلی ollama عامل claude codex"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/writing.rs
+msgid "Languages in Translate menu"
+msgstr "زبان‌های منوی ترجمه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "translate add language"
+msgstr "ترجمه افزودن زبان"
+
+#: apps/preferences/src/pages.rs
+msgid "Receive from anyone nearby"
+msgstr "دریافت از هر کسی در نزدیکی"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "files send strangers localsend unknown"
+msgstr "پرونده فایل ارسال غریبه localsend ناشناس"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen automatically"
+msgstr "قفل شدن خودکار صفحه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by itself minutes idle time"
+msgstr "خودبه‌خود دقیقه بی‌کاری زمان"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock the screen before sleep"
+msgstr "قفل شدن صفحه پیش از خواب"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sleeping suspend"
+msgstr "خواب تعلیق"
+
+#: apps/preferences/src/pages.rs
+msgid "Lock passwords automatically"
+msgstr "قفل شدن خودکار گذرواژه‌ها"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "by themselves minutes keyring time"
+msgstr "خودبه‌خود دقیقه keyring زمان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "what is in this computer device info hardware processor memory"
+msgstr "داخل این رایانه اطلاعات دستگاه سخت‌افزار پردازنده حافظه"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "open source credits"
+msgstr "متن‌باز سازندگان"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "all config editor defaults expert"
+msgstr "همه ویرایشگر پیکربندی پیش‌فرض حرفه‌ای"
+
+#: apps/preferences/src/pointer.rs
+msgid "Mouse pointer"
+msgstr "اشاره‌گر موشی"
+
+#: apps/preferences/src/pointer.rs
+msgid "Quickly move the pointer back and forth to make it larger"
+msgstr "برای بزرگ‌تر شدن اشاره‌گر، آن را سریع به دو طرف حرکت دهید"
+
+#: apps/preferences/src/pointer.rs
+msgid "Shake to locate"
+msgstr "تکان دادن برای یافتن"
+
+#: apps/preferences/src/pointer.rs
+msgid "Their size and color can’t be changed"
+msgstr "اندازه و رنگ آن‌ها را نمی‌توان تغییر داد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used just now"
+msgstr "همین حالا استفاده شد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} minute ago"
+msgid_plural "Used {count} minutes ago"
+msgstr[0] "{count} دقیقه پیش استفاده شد"
+msgstr[1] "{count} دقیقه پیش استفاده شد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} hour ago"
+msgid_plural "Used {count} hours ago"
+msgstr[0] "{count} ساعت پیش استفاده شد"
+msgstr[1] "{count} ساعت پیش استفاده شد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Used {count} day ago"
+msgid_plural "Used {count} days ago"
+msgstr[0] "{count} روز پیش استفاده شد"
+msgstr[1] "{count} روز پیش استفاده شد"
+
+#. These are in “This computer can’t restrict access to …”.
+#: apps/preferences/src/privacy.rs
+msgid "files"
+msgstr "پرونده‌ها"
+
+#: apps/preferences/src/privacy.rs
+msgid "networks"
+msgstr "شبکه‌ها"
+
+#: apps/preferences/src/privacy.rs
+msgid "other programs"
+msgstr "برنامه‌های دیگر"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps ask for these when they need them for the first time."
+msgstr "برنامه‌ها این موارد را وقتی نخستین بار به آن‌ها نیاز داشته باشند درخواست می‌کنند."
+
+#: apps/preferences/src/privacy.rs
+msgid "Permissions"
+msgstr "اجازه‌ها"
+
+#: apps/preferences/src/privacy.rs
+msgid "{count} app"
+msgid_plural "{count} apps"
+msgstr[0] "{count} برنامه"
+msgstr[1] "{count} برنامه"
+
+#: apps/preferences/src/privacy.rs
+msgid "No apps have requested this"
+msgstr "برنامه‌ای این را درخواست نکرده است"
+
+#: apps/preferences/src/privacy.rs
+msgid "Sandbox"
+msgstr "سندباکس"
+
+#: apps/preferences/src/privacy.rs
+msgid "Apps in a sandbox can only access their own files, and nothing else unless you allow it."
+msgstr "برنامه‌های درون سندباکس فقط به پرونده‌های خود دسترسی دارند و به چیز دیگری دسترسی ندارند، مگر اینکه اجازه دهید."
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks each time the app opens"
+msgstr "هر بار که برنامه باز شود می‌پرسد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Asks next time"
+msgstr "دفعهٔ بعد می‌پرسد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Ask Again"
+msgstr "پرسش دوباره"
+
+#: apps/preferences/src/privacy.rs
+msgid "Can access everything that you can"
+msgstr "به هر چیزی که شما دسترسی دارید دسترسی دارد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Running in a sandbox"
+msgstr "در سندباکس اجرا می‌شود"
+
+#. {things} is such as “files and networks”.
+#: apps/preferences/src/privacy.rs
+msgid "This computer can’t restrict access to {things}"
+msgstr "این رایانه نمی‌تواند دسترسی به {things} را محدود کند"
+
+#: apps/preferences/src/privacy.rs
+msgid "This computer doesn’t support sandboxes, so the app can access everything"
+msgstr "این رایانه از سندباکس پشتیبانی نمی‌کند، بنابراین برنامه به همه‌چیز دسترسی دارد"
+
+#: apps/preferences/src/privacy.rs
+msgid "Takes effect the next time the app opens"
+msgstr "دفعهٔ بعد که برنامه باز شود اعمال می‌شود"
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit the app to apply this change."
+msgstr "برای اعمال این تغییر، از برنامه خارج شوید."
+
+#: apps/preferences/src/privacy.rs
+msgid "Quit App"
+msgstr "خروج از برنامه"
+
+#: apps/preferences/src/programs.rs
+msgid "Navigation"
+msgstr "پیمایش"
+
+#: apps/preferences/src/programs.rs
+msgid "Where apps show their sections"
+msgstr "جایی که برنامه‌ها بخش‌هایشان را نمایش می‌دهند"
+
+#: apps/preferences/src/programs.rs
+msgid "Sidebars"
+msgstr "نوارهای کناری"
+
+#: apps/preferences/src/programs.rs
+msgid "Based on app"
+msgstr "بر اساس برنامه"
+
+#: apps/preferences/src/programs.rs
+msgid "Tabs at the bottom"
+msgstr "زبانه‌ها در پایین"
+
+#: apps/preferences/src/programs.rs
+msgid "Separate page"
+msgstr "صفحهٔ جداگانه"
+
+#: apps/preferences/src/programs.rs
+msgid "Search apps"
+msgstr "جستجوی برنامه‌ها"
+
+#: apps/preferences/src/screens.rs
+msgid "Arrangement"
+msgstr "چیدمان"
+
+#: apps/preferences/src/screens.rs
+msgid "Drag displays to arrange them"
+msgstr "برای چیدن نمایشگرها، آن‌ها را بکشید"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Displays"
+msgstr "نمایشگرها"
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/undo.rs
+msgid "Workspaces"
+msgstr "فضاهای کاری"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared ones switch on all displays at once"
+msgstr "فضاهای مشترک در همهٔ نمایشگرها هم‌زمان عوض می‌شوند"
+
+#: apps/preferences/src/screens.rs
+msgid "Separate"
+msgstr "جداگانه"
+
+#: apps/preferences/src/screens.rs
+msgid "Shared"
+msgstr "مشترک"
+
+#: apps/preferences/src/screens.rs
+msgid "Shows the number and name of each display on it"
+msgstr "شماره و نام هر نمایشگر را روی آن نشان می‌دهد"
+
+#: apps/preferences/src/screens.rs
+msgid "Display numbers"
+msgstr "شمارهٔ نمایشگرها"
+
+#: apps/preferences/src/screens.rs
+msgid "Identify"
+msgstr "شناسایی"
+
+#: apps/preferences/src/screens.rs
+msgid "Each display is a window. Close it to remove the display."
+msgstr "هر نمایشگر یک پنجره است. برای برداشتن نمایشگر، آن را ببندید."
+
+#: apps/preferences/src/screens.rs
+msgid "Display windows"
+msgstr "پنجره‌های نمایشگر"
+
+#: apps/preferences/src/screens.rs
+msgid "Add Display"
+msgstr "افزودن نمایشگر"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen"
+msgstr "تلفن‌ها صفحهٔ خانه و برنامه‌هایی دارند که صفحه را پر می‌کنند"
+
+#: apps/preferences/src/screens.rs
+msgid "Use as"
+msgstr "استفاده به عنوان"
+
+#: apps/preferences/src/screens.rs
+msgid "Phones have a home screen, and apps that fill the screen. They aren’t arranged with other displays."
+msgstr "تلفن‌ها صفحهٔ خانه و برنامه‌هایی دارند که صفحه را پر می‌کنند. در کنار نمایشگرهای دیگر چیده نمی‌شوند."
+
+#: apps/preferences/src/screens.rs
+msgid "Portrait"
+msgstr "عمودی"
+
+#: apps/preferences/src/screens.rs
+msgid "Landscape"
+msgstr "افقی"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation"
+msgstr "جهت"
+
+#: apps/preferences/src/screens.rs
+msgid "Orientation of {display}"
+msgstr "جهت {display}"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures are brighter than white"
+msgstr "بخش‌های روشن ویدیوها و تصویرها روشن‌تر از سفید هستند"
+
+#: apps/preferences/src/screens.rs
+msgid "Used while there is a video or picture that has it"
+msgstr "وقتی ویدیو یا تصویری با این قابلیت نمایش داده شود، استفاده می‌شود"
+
+#: apps/preferences/src/screens.rs
+msgid "Bright parts of videos and pictures aren’t brighter than white"
+msgstr "بخش‌های روشن ویدیوها و تصویرها روشن‌تر از سفید نیستند"
+
+#: apps/preferences/src/screens.rs
+msgid "High dynamic range on {display}"
+msgstr "محدودهٔ دینامیکی بالا در {display}"
+
+#: apps/preferences/src/sheet.rs
+msgid "Encrypted, no password"
+msgstr "رمزنگاری‌شده، بدون گذرواژه"
+
+#: apps/preferences/src/sheet.rs
+msgid "WEP (insecure)"
+msgstr "WEP (ناامن)"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA Enterprise"
+msgstr "WPA سازمانی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Weak"
+msgstr "ضعیف"
+
+#: apps/preferences/src/sheet.rs
+msgid "Fair"
+msgstr "متوسط"
+
+#: apps/preferences/src/sheet.rs
+msgid "Good"
+msgstr "خوب"
+
+#: apps/preferences/src/sheet.rs
+msgid "Excellent"
+msgstr "عالی"
+
+#: apps/preferences/src/sheet.rs
+msgid "The IP address isn’t valid"
+msgstr "نشانی IP معتبر نیست"
+
+#: apps/preferences/src/sheet.rs
+msgid "The subnet mask isn’t valid"
+msgstr "ماسک زیرشبکه معتبر نیست"
+
+#: apps/preferences/src/sheet.rs
+msgid "The router address isn’t valid"
+msgstr "نشانی مسیریاب معتبر نیست"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers must be IP addresses"
+msgstr "سرورهای DNS باید نشانی IP باشند"
+
+#: apps/preferences/src/sheet.rs
+msgid "A search domain isn’t valid"
+msgstr "یکی از دامنه‌های جستجو معتبر نیست"
+
+#: apps/preferences/src/sheet.rs
+msgid "The proxy configuration must start with http:// or https://"
+msgstr "پیکربندی پراکسی باید با http://‎ یا https://‎ آغاز شود"
+
+#: apps/preferences/src/sheet.rs
+msgid "The network name must have 1 to 32 characters"
+msgstr "نام شبکه باید بین ۱ تا ۳۲ نویسه باشد"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter your user name"
+msgstr "نام کاربری خود را وارد کنید"
+
+#: apps/preferences/src/sheet.rs
+msgid "Check the user name and password"
+msgstr "نام کاربری و گذرواژه را بررسی کنید"
+
+#: apps/preferences/src/sheet.rs
+msgid "Enter the server’s domain, or turn off “Verify server”"
+msgstr "دامنهٔ سرور را وارد کنید، یا «تأیید هویت سرور» را خاموش کنید"
+
+#: apps/preferences/src/sheet.rs
+msgid "You don’t have permission to change this network"
+msgstr "اجازهٔ تغییر این شبکه را ندارید"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t connect with these settings. The previous ones were restored."
+msgstr "اتصال با این تنظیمات برقرار نشد. تنظیمات قبلی بازگردانده شدند."
+
+#: apps/preferences/src/sheet.rs
+msgid "Confirm the previous change first"
+msgstr "ابتدا تغییر قبلی را تأیید کنید"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t apply the changes"
+msgstr "تغییرات اعمال نشدند"
+
+#: apps/preferences/src/sheet.rs
+msgid "Automatic (DHCP)"
+msgstr "خودکار (DHCP)"
+
+#: apps/preferences/src/sheet.rs
+msgid "Manual"
+msgstr "دستی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv4"
+msgstr "پیکربندی IPv4"
+
+#: apps/preferences/src/sheet.rs
+msgid "IP address"
+msgstr "نشانی IP"
+
+#: apps/preferences/src/sheet.rs
+msgid "Subnet mask"
+msgstr "ماسک زیرشبکه"
+
+#: apps/preferences/src/sheet.rs
+msgid "Router"
+msgstr "مسیریاب"
+
+#: apps/preferences/src/sheet.rs
+msgid "Configure IPv6"
+msgstr "پیکربندی IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS and proxy"
+msgstr "DNS و پراکسی"
+
+#: apps/preferences/src/sheet.rs
+msgid "DNS servers"
+msgstr "سرورهای DNS"
+
+#: apps/preferences/src/sheet.rs
+msgid "Search domains"
+msgstr "دامنه‌های جستجو"
+
+#: apps/preferences/src/sheet.rs
+msgid "Proxy configuration URL"
+msgstr "نشانی پیکربندی پراکسی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Network name"
+msgstr "نام شبکه"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2 Personal"
+msgstr "WPA2 شخصی"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA3 Personal"
+msgstr "WPA3 شخصی"
+
+#: apps/preferences/src/sheet.rs
+msgid "WPA2/WPA3 Enterprise"
+msgstr "WPA2/WPA3 سازمانی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Security"
+msgstr "امنیت"
+
+#: apps/preferences/src/sheet.rs
+msgid "Authentication"
+msgstr "احراز هویت"
+
+#: apps/preferences/src/sheet.rs
+msgid "User name"
+msgstr "نام کاربری"
+
+#: apps/preferences/src/sheet.rs
+msgid "Anonymous identity"
+msgstr "هویت ناشناس"
+
+#: apps/preferences/src/sheet.rs
+msgid "Optional"
+msgstr "اختیاری"
+
+#: apps/preferences/src/sheet.rs
+msgid "Others could pretend to be this network and get your password"
+msgstr "دیگران می‌توانند خود را به جای این شبکه جا بزنند و گذرواژهٔ شما را به دست آورند"
+
+#: apps/preferences/src/sheet.rs
+msgid "Verify server"
+msgstr "تأیید هویت سرور"
+
+#: apps/preferences/src/sheet.rs
+msgid "Server domain"
+msgstr "دامنهٔ سرور"
+
+#: apps/preferences/src/sheet.rs
+msgid "Closest city"
+msgstr "نزدیک‌ترین شهر"
+
+#: apps/preferences/src/sheet.rs
+msgid "Choose"
+msgstr "انتخاب"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connect automatically"
+msgstr "اتصال خودکار"
+
+#: apps/preferences/src/sheet.rs
+msgid "Apps can use less data on metered networks"
+msgstr "برنامه‌ها می‌توانند در شبکه‌های حجمی دادهٔ کمتری مصرف کنند"
+
+#: apps/preferences/src/sheet.rs
+msgid "Metered network"
+msgstr "شبکهٔ حجمی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Connection"
+msgstr "اتصال"
+
+#: apps/preferences/src/sheet.rs
+msgid "Signal"
+msgstr "سیگنال"
+
+#. The channel of a wireless network, and its frequency
+#: apps/preferences/src/sheet.rs
+msgid "{channel} ({band} GHz)"
+msgstr "{channel} ({band} GHz)"
+
+#: apps/preferences/src/sheet.rs
+msgid "Channel"
+msgstr "کانال"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Gbit/s"
+msgstr "{speed} Gbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "{speed} Mbit/s"
+msgstr "{speed} Mbit/s"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speed"
+msgstr "سرعت"
+
+#: apps/preferences/src/sheet.rs
+msgid "IPv6 address"
+msgstr "نشانی IPv6"
+
+#: apps/preferences/src/sheet.rs
+msgid "Hardware address"
+msgstr "نشانی سخت‌افزاری"
+
+#: apps/preferences/src/sheet.rs
+msgid "Interface"
+msgstr "رابط"
+
+#: apps/preferences/src/sheet.rs
+msgid "Remove VPN…"
+msgstr "برداشتن VPN…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget This Network…"
+msgstr "فراموش کردن این شبکه…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair…"
+msgstr "لغو جفت‌سازی…"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join"
+msgstr "پیوستن"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set"
+msgstr "تنظیم شده"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join “{name}”"
+msgstr "پیوستن به «{name}»"
+
+#: apps/preferences/src/sheet.rs
+msgid "Join Other Network"
+msgstr "پیوستن به شبکهٔ دیگر"
+
+#: apps/preferences/src/sheet.rs
+msgid "Time Zone"
+msgstr "منطقهٔ زمانی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Set Date and Time"
+msgstr "تنظیم تاریخ و زمان"
+
+#: apps/preferences/src/sheet.rs
+msgid "The previous settings will be restored in {seconds} seconds unless you keep the new ones."
+msgstr "اگر تنظیمات جدید را نگه ندارید، تنظیمات قبلی تا {seconds} ثانیهٔ دیگر بازگردانده می‌شوند."
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep New Network Settings?"
+msgstr "تنظیمات جدید شبکه نگه داشته شوند؟"
+
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "نگه داشتن"
+
+#: apps/preferences/src/sheet.rs
+msgid "Restore"
+msgstr "بازیابی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Couldn’t join the network"
+msgstr "پیوستن به شبکه ممکن نشد"
+
+#: apps/preferences/src/sheet.rs
+msgid "The date or time isn’t valid"
+msgstr "تاریخ یا زمان معتبر نیست"
+
+#: apps/preferences/src/sheet.rs
+msgid "Unpair"
+msgstr "لغو جفت‌سازی"
+
+#: apps/preferences/src/sheet.rs
+msgid "To use it again, you’ll need to pair it again."
+msgstr "برای استفادهٔ دوباره، باید آن را دوباره جفت کنید."
+
+#: apps/preferences/src/sheet.rs
+msgid "Its settings will be deleted."
+msgstr "تنظیمات آن حذف می‌شوند."
+
+#: apps/preferences/src/sheet.rs
+msgid "Forget"
+msgstr "فراموش کردن"
+
+#: apps/preferences/src/sheet.rs
+msgid "You’ll need the password to join this network again."
+msgstr "برای پیوستن دوباره به این شبکه به گذرواژه نیاز خواهید داشت."
+
+#: apps/preferences/src/sheet.rs
+msgid "Headset"
+msgstr "هدست"
+
+#: apps/preferences/src/sheet.rs
+msgid "Headphones"
+msgstr "هدفون"
+
+#: apps/preferences/src/sheet.rs
+msgid "Speaker"
+msgstr "بلندگو"
+
+#: apps/preferences/src/sheet.rs
+msgid "Mouse"
+msgstr "موشی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Game controller"
+msgstr "دستهٔ بازی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Tablet"
+msgstr "رایانهٔ لوحی"
+
+#: apps/preferences/src/sheet.rs
+msgid "Printer"
+msgstr "چاپگر"
+
+#: apps/preferences/src/sheet.rs
+msgid "Camera"
+msgstr "دوربین"
+
+#: apps/preferences/src/side.rs
+msgid "Previous Page"
+msgstr "صفحهٔ قبلی"
+
+#: apps/preferences/src/side.rs
+msgid "Next Page"
+msgstr "صفحهٔ بعدی"
+
+#: apps/preferences/src/speech.rs
+msgid "The quick brown fox jumps over the lazy dog. Then it rests in the shade of an old tree for a while, and thinks about the way home."
+msgstr "روباه قهوه‌ای چابک از روی سگ تنبل می‌پرد. سپس مدتی در سایهٔ درختی کهن‌سال می‌آساید و به راه خانه می‌اندیشد."
+
+#: apps/preferences/src/speech.rs
+msgid "Press Control Twice"
+msgstr "دو بار زدن Control"
+
+#: apps/preferences/src/speech.rs
+msgid "Press Alt Twice"
+msgstr "دو بار زدن Alt"
+
+#: apps/preferences/src/speech.rs
+msgid "Live"
+msgstr "زنده"
+
+#: apps/preferences/src/speech.rs
+msgid "Online Service"
+msgstr "خدمت آنلاین"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast"
+msgstr "سریع"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate"
+msgstr "دقیق"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is sent to {server}"
+msgstr "آنچه می‌گویید به {server} فرستاده می‌شود"
+
+#: apps/preferences/src/speech.rs
+msgid "What you say is turned into text on this computer and isn’t sent anywhere"
+msgstr "آنچه می‌گویید روی همین رایانه به متن تبدیل می‌شود و به جایی فرستاده نمی‌شود"
+
+#: apps/preferences/src/speech.rs
+msgid "Use the microphone for dictation"
+msgstr "استفاده از میکروفون برای دیکته"
+
+#: apps/preferences/src/speech.rs
+msgid "Shortcut"
+msgstr "میان‌بر"
+
+#: apps/preferences/src/speech.rs
+msgid "System Language"
+msgstr "زبان سامانه"
+
+#: apps/preferences/src/speech.rs
+msgid "Detect Automatically"
+msgstr "تشخیص خودکار"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak"
+msgstr "متن هنگام حرف زدن شما ظاهر می‌شود"
+
+#: apps/preferences/src/speech.rs
+msgid "Requires an account with the service"
+msgstr "به حساب کاربری در این خدمت نیاز دارد"
+
+#: apps/preferences/src/speech.rs
+msgid "Text appears while you speak if your computer is fast enough, and after each sentence otherwise"
+msgstr "اگر رایانهٔ شما به اندازهٔ کافی سریع باشد، متن هنگام حرف زدن ظاهر می‌شود؛ در غیر این صورت پس از هر جمله"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Model"
+msgstr "مدل"
+
+#: apps/preferences/src/speech.rs
+msgid "Fast is only for English, German and Spanish. Other languages always use Accurate."
+msgstr "«سریع» فقط برای انگلیسی، آلمانی و اسپانیایی است. زبان‌های دیگر همیشه از «دقیق» استفاده می‌کنند."
+
+#: apps/preferences/src/speech.rs
+msgid "Server"
+msgstr "سرور"
+
+#: apps/preferences/src/speech.rs
+msgid "Set Up…"
+msgstr "راه‌اندازی…"
+
+#: apps/preferences/src/speech.rs
+msgid "Accurate needs a fast computer"
+msgstr "«دقیق» به رایانه‌ای سریع نیاز دارد"
+
+#: apps/preferences/src/speech.rs
+#: apps/preferences/src/undo.rs
+msgid "Voice"
+msgstr "صدا"
+
+#: apps/preferences/src/speech.rs
+msgid "Not Installed"
+msgstr "نصب نیست"
+
+#: apps/preferences/src/speech.rs
+msgid "Sample"
+msgstr "نمونه"
+
+#: apps/preferences/src/spelling.rs
+msgid "No dictionaries are installed. Download one below."
+msgstr "واژه‌نامه‌ای نصب نیست. یکی را از پایین بارگیری کنید."
+
+#: apps/preferences/src/spelling.rs
+msgid "Words that aren’t in a dictionary are underlined"
+msgstr "زیر واژه‌هایی که در واژه‌نامه نباشند خط کشیده می‌شود"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Languages"
+msgstr "زبان‌ها"
+
+#: apps/preferences/src/spelling.rs
+msgid "Your system languages are used until you add others"
+msgstr "تا وقتی زبان دیگری اضافه نکنید، از زبان‌های سامانهٔ شما استفاده می‌شود"
+
+#: apps/preferences/src/spelling.rs
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/writing.rs
+msgid "Add language"
+msgstr "افزودن زبان"
+
+#: apps/preferences/src/system.rs
+msgid "Date and time"
+msgstr "تاریخ و زمان"
+
+#: apps/preferences/src/system.rs
+msgid "Set…"
+msgstr "تنظیم…"
+
+#: apps/preferences/src/system.rs
+msgid "Menu bar clock"
+msgstr "ساعت نوار منو"
+
+#: apps/preferences/src/system.rs
+msgid "Show day of the week"
+msgstr "نمایش روز هفته"
+
+#: apps/preferences/src/system.rs
+msgid "Show date"
+msgstr "نمایش تاریخ"
+
+#: apps/preferences/src/system.rs
+msgid "Show seconds"
+msgstr "نمایش ثانیه"
+
+#: apps/preferences/src/system.rs
+msgid "Formats"
+msgstr "قالب‌ها"
+
+#: apps/preferences/src/system.rs
+msgid "Based on region"
+msgstr "بر اساس منطقه"
+
+#: apps/preferences/src/system.rs
+msgid "24-hour"
+msgstr "۲۴ ساعته"
+
+#: apps/preferences/src/system.rs
+msgid "12-hour"
+msgstr "۱۲ ساعته"
+
+#: apps/preferences/src/system.rs
+msgid "Time format"
+msgstr "قالب زمان"
+
+#: apps/preferences/src/system.rs
+msgid "Saturday"
+msgstr "شنبه"
+
+#: apps/preferences/src/system.rs
+msgid "For BYO/OS and apps that follow it. They change right away"
+msgstr "برای BYO/OS و برنامه‌هایی که از آن پیروی می‌کنند. بلافاصله تغییر می‌کنند"
+
+#: apps/preferences/src/system.rs
+msgid "Same as system ({language})"
+msgstr "مانند سامانه ({language})"
+
+#: apps/preferences/src/system.rs
+msgid "Changes take effect the next time you log in"
+msgstr "تغییرات دفعهٔ بعد که وارد حساب شوید اعمال می‌شوند"
+
+#: apps/preferences/src/system.rs
+msgid "Based on language"
+msgstr "بر اساس زبان"
+
+#: apps/preferences/src/system.rs
+msgid "Day first"
+msgstr "ابتدا روز"
+
+#: apps/preferences/src/system.rs
+msgid "Month first"
+msgstr "ابتدا ماه"
+
+#: apps/preferences/src/system.rs
+#: apps/preferences/src/undo.rs
+msgid "Digits"
+msgstr "رقم‌ها"
+
+#: apps/preferences/src/system.rs
+msgid "Celsius"
+msgstr "سلسیوس"
+
+#: apps/preferences/src/system.rs
+msgid "Fahrenheit"
+msgstr "فارنهایت"
+
+#: apps/preferences/src/system.rs
+msgid "Temperature"
+msgstr "دما"
+
+#: apps/preferences/src/system.rs
+msgid "Metric"
+msgstr "متریک"
+
+#: apps/preferences/src/system.rs
+msgid "US"
+msgstr "آمریکایی"
+
+#: apps/preferences/src/system.rs
+msgid "UK"
+msgstr "بریتانیایی"
+
+#: apps/preferences/src/system.rs
+msgid "Printers on your network appear automatically"
+msgstr "چاپگرهای شبکهٔ شما خودبه‌خود ظاهر می‌شوند"
+
+#: apps/preferences/src/system.rs
+msgid "No printers found"
+msgstr "چاپگری یافت نشد"
+
+#: apps/preferences/src/system.rs
+msgid "Printing"
+msgstr "در حال چاپ"
+
+#: apps/preferences/src/system.rs
+msgid "Ready"
+msgstr "آماده"
+
+#: apps/preferences/src/system.rs
+msgid "Document from {name}"
+msgstr "سند از {name}"
+
+#: apps/preferences/src/system.rs
+msgid "Cancel Printing"
+msgstr "لغو چاپ"
+
+#: apps/preferences/src/system.rs
+msgid "My account"
+msgstr "حساب من"
+
+#: apps/preferences/src/system.rs
+msgid "Change Picture…"
+msgstr "تغییر تصویر…"
+
+#: apps/preferences/src/system.rs
+msgid "Full name"
+msgstr "نام کامل"
+
+#: apps/preferences/src/system.rs
+msgid "Other users"
+msgstr "کاربران دیگر"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Usage"
+msgstr "باز کردن مصرف دیسک"
+
+#: apps/preferences/src/system.rs
+msgid "Manage disks and volumes"
+msgstr "مدیریت دیسک‌ها و حجم‌ها"
+
+#: apps/preferences/src/system.rs
+msgid "Open Disk Utility"
+msgstr "باز کردن ابزار دیسک"
+
+#: apps/preferences/src/system.rs
+msgid "Open System Settings"
+msgstr "باز کردن تنظیمات سامانه"
+
+#: apps/preferences/src/system.rs
+msgid "VPN files"
+msgstr "پرونده‌های VPN"
+
+#: apps/preferences/src/themes.rs
+msgid "Modern"
+msgstr "مدرن"
+
+#: apps/preferences/src/themes.rs
+msgid "Redmond"
+msgstr "Redmond"
+
+#: apps/preferences/src/themes.rs
+msgid "Cupertino"
+msgstr "Cupertino"
+
+#: apps/preferences/src/themes.rs
+msgid "Mountain View"
+msgstr "Mountain View"
+
+#: apps/preferences/src/themes.rs
+msgid "Workstations"
+msgstr "ایستگاه‌های کاری"
+
+#: apps/preferences/src/themes.rs
+msgid "Others"
+msgstr "دیگر"
+
+#. {reason} is what is wrong in the file, in English.
+#: apps/preferences/src/themes.rs
+msgid "{theme}. Parts of this theme’s file are invalid and were ignored. {reason}"
+msgstr "{theme}. بخش‌هایی از پروندهٔ این زمینه نامعتبر بود و نادیده گرفته شد. {reason}"
+
+#: apps/preferences/src/themes.rs
+msgid "Match Settings to Theme…"
+msgstr "هماهنگ کردن تنظیمات با زمینه…"
+
+#: apps/preferences/src/tray.rs
+msgid "If there isn’t enough space, icons at the top are hidden first"
+msgstr "اگر فضای کافی نباشد، نمادهای بالای فهرست زودتر پنهان می‌شوند"
+
+#: apps/preferences/src/tray.rs
+msgid "Order"
+msgstr "ترتیب"
+
+#: apps/preferences/src/tray.rs
+msgid "In “{name}”"
+msgstr "در «{name}»"
+
+#: apps/preferences/src/typing.rs
+msgid "Suggest words while typing"
+msgstr "پیشنهاد واژه هنگام تایپ"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese"
+msgstr "برای ژاپنی"
+
+#: apps/preferences/src/typing.rs
+msgid "Full-width spaces"
+msgstr "فاصله‌های تمام‌عرض"
+
+#: apps/preferences/src/typing.rs
+msgid "For Japanese. Hold Shift to type a regular space."
+msgstr "برای ژاپنی. برای تایپ فاصلهٔ معمولی، Shift را نگه دارید."
+
+#: apps/preferences/src/typing.rs
+msgid "Switch to English with Shift"
+msgstr "جابه‌جایی به انگلیسی با Shift"
+
+#: apps/preferences/src/typing.rs
+msgid "Press Shift alone while typing Chinese"
+msgstr "هنگام تایپ چینی، Shift را به تنهایی بزنید"
+
+#: apps/preferences/src/typing.rs
+msgid "Chinese punctuation"
+msgstr "نشانه‌گذاری چینی"
+
+#: apps/preferences/src/typing.rs
+msgid "，。？ instead of ,.?"
+msgstr "，。？ به جای ,.?"
+
+#: apps/preferences/src/typing.rs
+#: apps/preferences/src/undo.rs
+msgid "Fuzzy Pinyin"
+msgstr "پین‌یین تقریبی"
+
+#: apps/preferences/src/typing.rs
+msgid "Treats similar sounds as the same, such as z and zh, or n and ng"
+msgstr "صداهای مشابه مانند z و zh یا n و ng را یکسان در نظر می‌گیرد"
+
+#: apps/preferences/src/typing.rs
+msgid "Words that you chose before are suggested first"
+msgstr "واژه‌هایی که پیش‌تر انتخاب کرده‌اید زودتر پیشنهاد می‌شوند"
+
+#. {languages} is such as “Japanese, Chinese”.
+#: apps/preferences/src/typing.rs
+msgid "Required for typing {languages}"
+msgstr "لازم برای تایپ {languages}"
+
+#: apps/preferences/src/typing.rs
+msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
+msgstr "⌃Space به زبان قبلی و ⌃⌥Space به زبان بعدی جابه‌جا می‌شود."
+
+#: apps/preferences/src/typing.rs
+msgid "Japanese and Chinese"
+msgstr "ژاپنی و چینی"
+
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "واژه‌های یادگرفته‌شده"
+
+#: apps/preferences/src/undo.rs
+msgid "Accent Color"
+msgstr "رنگ تأکیدی"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Size"
+msgstr "اندازهٔ متن"
+
+#: apps/preferences/src/undo.rs
+msgid "App and File Icons"
+msgstr "نماد برنامه‌ها و پرونده‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icons"
+msgstr "نمادهای نوار ابزار"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shape"
+msgstr "شکل نماد برنامه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Background"
+msgstr "پس‌زمینهٔ نماد برنامه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "App Icon Shading"
+msgstr "سایه‌پردازی نماد برنامه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Icon Colors"
+msgstr "رنگ نمادهای نوار ابزار"
+
+#: apps/preferences/src/undo.rs
+msgid "App Accent Colors"
+msgstr "رنگ‌های تأکیدی برنامه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Contrast"
+msgstr "کنتراست"
+
+#: apps/preferences/src/undo.rs
+msgid "Reduced Motion"
+msgstr "کاهش حرکت"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Size"
+msgstr "اندازهٔ اشاره‌گر"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer Color"
+msgstr "رنگ اشاره‌گر"
+
+#: apps/preferences/src/undo.rs
+msgid "Shake to Locate"
+msgstr "تکان دادن برای یافتن"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointers"
+msgstr "اشاره‌گرها"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bars"
+msgstr "نوارهای پیمایش"
+
+#: apps/preferences/src/undo.rs
+msgid "Scroll Bar Position"
+msgstr "جای نوار پیمایش"
+
+#: apps/preferences/src/undo.rs
+msgid "Title Bars"
+msgstr "نوارهای عنوان"
+
+#: apps/preferences/src/undo.rs
+msgid "Toolbar Style"
+msgstr "سبک نوار ابزار"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Animations"
+msgstr "پویانمایی پنجره‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Maximize Button"
+msgstr "دکمهٔ بیشینه کردن"
+
+#: apps/preferences/src/undo.rs
+msgid "Button Position"
+msgstr "جای دکمه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menus"
+msgstr "منوی برنامه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "App Menu Style"
+msgstr "سبک منوی برنامه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock Position"
+msgstr "جای ساعت"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Style"
+msgstr "سبک داک"
+
+#: apps/preferences/src/undo.rs
+msgid "All Apps Style"
+msgstr "سبک «همهٔ برنامه‌ها»"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Position"
+msgstr "جای داک"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Background"
+msgstr "پس‌زمینهٔ میزکار"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Scaling"
+msgstr "مقیاس کاغذدیواری"
+
+#: apps/preferences/src/undo.rs
+msgid "Desktop Color"
+msgstr "رنگ میزکار"
+
+#: apps/preferences/src/undo.rs
+msgid "Files on the Desktop"
+msgstr "پرونده‌های روی میزکار"
+
+#: apps/preferences/src/undo.rs
+msgid "Icon Size"
+msgstr "اندازهٔ نماد"
+
+#: apps/preferences/src/undo.rs
+msgid "Sort Order"
+msgstr "ترتیب مرتب‌سازی"
+
+#: apps/preferences/src/undo.rs
+msgid "Stacks"
+msgstr "دسته‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Source"
+msgstr "منبع کاغذدیواری"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Topic"
+msgstr "موضوع کاغذدیواری"
+
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper Interval"
+msgstr "فاصلهٔ تغییر کاغذدیواری"
+
+#: apps/preferences/src/undo.rs
+msgid "Fractional Scaling"
+msgstr "مقیاس‌بندی کسری"
+
+#: apps/preferences/src/undo.rs
+msgid "High Dynamic Range"
+msgstr "محدودهٔ دینامیکی بالا"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Hiding"
+msgstr "پنهان شدن داک"
+
+#: apps/preferences/src/undo.rs
+msgid "Minimizing"
+msgstr "کمینه کردن"
+
+#: apps/preferences/src/undo.rs
+msgid "Dock Background"
+msgstr "پس‌زمینهٔ داک"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Taskbar"
+msgstr "برنامه‌های نوار وظیفه"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Groups"
+msgstr "گروه‌های پنجره"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Previews"
+msgstr "پیش‌نمایش پنجره‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps on the Desktop"
+msgstr "برنامه‌های روی میزکار"
+
+#: apps/preferences/src/undo.rs
+msgid "Pinned Apps"
+msgstr "برنامه‌های سنجاق‌شده"
+
+#: apps/preferences/src/undo.rs
+msgid "Apps in Dock"
+msgstr "برنامه‌های داک"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Icons"
+msgstr "نمادهای نوار منو"
+
+#: apps/preferences/src/undo.rs
+msgid "Menu Bar Hiding"
+msgstr "پنهان شدن نوار منو"
+
+#: apps/preferences/src/undo.rs
+msgid "Logo Color"
+msgstr "رنگ نشان"
+
+#: apps/preferences/src/undo.rs
+msgid "Clock"
+msgstr "ساعت"
+
+#: apps/preferences/src/undo.rs
+msgid "Short Dates"
+msgstr "تاریخ‌های کوتاه"
+
+#: apps/preferences/src/undo.rs
+msgid "Time Format"
+msgstr "قالب زمان"
+
+#: apps/preferences/src/undo.rs
+msgid "Date Format"
+msgstr "قالب تاریخ"
+
+#: apps/preferences/src/undo.rs
+msgid "Temperature Unit"
+msgstr "واحد دما"
+
+#: apps/preferences/src/undo.rs
+msgid "Measurement Units"
+msgstr "واحدهای اندازه‌گیری"
+
+#: apps/preferences/src/undo.rs
+msgid "First Day of the Week"
+msgstr "نخستین روز هفته"
+
+#: apps/preferences/src/undo.rs
+msgid "Tabs"
+msgstr "زبانه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Layouts"
+msgstr "چیدمان‌های صفحه‌کلید"
+
+#: apps/preferences/src/undo.rs
+msgid "Key Size"
+msgstr "اندازهٔ کلیدها"
+
+#: apps/preferences/src/undo.rs
+msgid "Auto-Capitalization"
+msgstr "بزرگ کردن خودکار حرف اول"
+
+#: apps/preferences/src/undo.rs
+msgid "Period Shortcut"
+msgstr "میان‌بر نقطه"
+
+#: apps/preferences/src/undo.rs
+msgid "Character Previews"
+msgstr "پیش‌نمایش نویسه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Panel"
+msgstr "پنل صفحه‌کلید"
+
+#: apps/preferences/src/undo.rs
+msgid "Function Keys"
+msgstr "کلیدهای عملیاتی"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Editing"
+msgstr "ویرایش متن"
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Navigation"
+msgstr "پیمایش با صفحه‌کلید"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/windows.rs
+msgid "Shelf"
+msgstr "قفسه"
+
+#: apps/preferences/src/undo.rs
+msgid "Shelf Position"
+msgstr "جای قفسه"
+
+#: apps/preferences/src/undo.rs
+msgid "Gesture Bar"
+msgstr "نوار اشاره"
+
+#: apps/preferences/src/undo.rs
+msgid "Hot Corners"
+msgstr "گوشه‌های فعال"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Shortcut"
+msgstr "میان‌بر دیکته"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Language"
+msgstr "زبان دیکته"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Recognition"
+msgstr "تشخیص گفتار"
+
+#: apps/preferences/src/undo.rs
+msgid "Recognition Model"
+msgstr "مدل تشخیص"
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Server"
+msgstr "سرور دیکته"
+
+#: apps/preferences/src/undo.rs
+msgid "Speaking Rate"
+msgstr "سرعت خواندن"
+
+#: apps/preferences/src/undo.rs
+msgid "Speech Controls"
+msgstr "کنترل‌های خواندن"
+
+#: apps/preferences/src/undo.rs
+msgid "Opening Archives"
+msgstr "باز کردن بایگانی‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Search Your Other Devices"
+msgstr "جستجو در دستگاه‌های دیگرتان"
+
+#: apps/preferences/src/undo.rs
+msgid "Pause Indexing"
+msgstr "مکث نمایه‌سازی"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Time"
+msgstr "زمان قفل شدن"
+
+#: apps/preferences/src/undo.rs
+msgid "Lock Before Sleep"
+msgstr "قفل شدن پیش از خواب"
+
+#: apps/preferences/src/undo.rs
+msgid "Password Lock Time"
+msgstr "زمان قفل شدن گذرواژه‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Screenshot Location"
+msgstr "محل نماگرفت‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Pointer in Screenshots"
+msgstr "اشاره‌گر در نماگرفت‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Floating Thumbnail"
+msgstr "تصویر کوچک شناور"
+
+#: apps/preferences/src/undo.rs
+msgid "Window Shadows"
+msgstr "سایهٔ پنجره‌ها"
+
+#: apps/preferences/src/undo.rs
+msgid "Computer Audio"
+msgstr "صدای رایانه"
+
+#: apps/preferences/src/undo.rs
+msgid "Frame Rate"
+msgstr "نرخ فریم"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard History"
+msgstr "تاریخچهٔ بریده‌دان"
+
+#: apps/preferences/src/undo.rs
+msgid "Clipboard Sharing"
+msgstr "اشتراک بریده‌دان"
+
+#: apps/preferences/src/undo.rs
+msgid "Show Notifications on My Other Devices"
+msgstr "نمایش اعلان‌ها در دستگاه‌های دیگر من"
+
+#: apps/preferences/src/undo.rs
+msgid "Media Controls"
+msgstr "کنترل‌های رسانه"
+
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "پیشنهادها"
+
+#: apps/preferences/src/undo.rs
+msgid "Full-Width Spaces"
+msgstr "فاصله‌های تمام‌عرض"
+
+#: apps/preferences/src/undo.rs
+msgid "Switching with Shift"
+msgstr "جابه‌جایی با Shift"
+
+#: apps/preferences/src/undo.rs
+msgid "Chinese Punctuation"
+msgstr "نشانه‌گذاری چینی"
+
+#: apps/preferences/src/undo.rs
+msgid "Learning"
+msgstr "یادگیری"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Provider"
+msgstr "ارائه‌دهنده"
+
+#: apps/preferences/src/undo.rs
+#: apps/preferences/src/writing.rs
+msgid "Effort"
+msgstr "میزان تلاش"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every hour"
+msgstr "هر ساعت"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every day"
+msgstr "هر روز"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Every week"
+msgstr "هر هفته"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Manually"
+msgstr "دستی"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "تصویرها از {server} می‌آیند، که می‌تواند نشانی IP شما را ببیند"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Online sources can see your IP address"
+msgstr "منبع‌های آنلاین می‌توانند نشانی IP شما را ببینند"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Source"
+msgstr "منبع"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Own Image"
+msgstr "تصویر خودتان"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Topic"
+msgstr "موضوع"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Change image"
+msgstr "تغییر تصویر"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Dark images in Dark Mode"
+msgstr "تصویرهای تیره در حالت تیره"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Different image on each display"
+msgstr "تصویر متفاوت در هر نمایشگر"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "در حال بارگیری…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next image"
+msgstr "تصویر بعدی"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Next Picture"
+msgstr "تصویر بعدی"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "صفحهٔ وب"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "License"
+msgstr "پروانه"
+
+#: apps/preferences/src/windows.rs
+msgid "All windows"
+msgstr "همهٔ پنجره‌ها"
+
+#: apps/preferences/src/windows.rs
+msgid "App windows"
+msgstr "پنجره‌های برنامه"
+
+#: apps/preferences/src/windows.rs
+msgid "Show desktop"
+msgstr "نمایش میزکار"
+
+#: apps/preferences/src/windows.rs
+msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
+msgstr "در حالت تمام‌صفحه، برای نمایش همهٔ پنجره‌ها آن را به بالا بکشید، یا برای تعویض فضای کاری به یک طرف بکشید"
+
+#: apps/preferences/src/windows.rs
+msgid "On touchscreens"
+msgstr "در صفحه‌های لمسی"
+
+#: apps/preferences/src/windows.rs
+msgid "What happens when you move the pointer to a corner of the screen"
+msgstr "آنچه هنگام بردن اشاره‌گر به گوشهٔ صفحه رخ می‌دهد"
+
+#: apps/preferences/src/windows.rs
+msgid "Drop something on the shelf to hold it there, and drag it on later"
+msgstr "چیزی را روی قفسه رها کنید تا آنجا بماند، و بعداً آن را به جای دیگری بکشید"
+
+#: apps/preferences/src/windows.rs
+msgid "At the edge, or when you shake what you’re dragging"
+msgstr "در لبه، یا وقتی آنچه را می‌کشید تکان دهید"
+
+#: apps/preferences/src/windows.rs
+msgid "When dragging to the edge"
+msgstr "هنگام کشیدن به لبه"
+
+#: apps/preferences/src/windows.rs
+msgid "Whenever you drag"
+msgstr "هر بار که چیزی می‌کشید"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Minimal"
+msgstr "حداقل"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Low"
+msgstr "کم"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Medium"
+msgstr "متوسط"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "High"
+msgstr "زیاد"
+
+#: apps/preferences/src/writing.rs
+msgctxt "effort"
+msgid "Max"
+msgstr "حداکثر"
+
+#: apps/preferences/src/writing.rs
+msgid "Ollama Cloud"
+msgstr "Ollama Cloud"
+
+#: apps/preferences/src/writing.rs
+msgid "To use models on this computer, install and open an app such as Ollama (ollama.com) or LM Studio (lmstudio.ai)."
+msgstr "برای استفاده از مدل‌ها روی این رایانه، برنامه‌ای مانند Ollama (ollama.com) یا LM Studio (lmstudio.ai) را نصب و باز کنید."
+
+#: apps/preferences/src/writing.rs
+msgid "Proofread, rewrite, summarize and translate text from the shortcut menu of a text field"
+msgstr "ویراستاری، بازنویسی، خلاصه کردن و ترجمهٔ متن از منوی میان‌بر کادر متن"
+
+#: apps/preferences/src/writing.rs
+msgid "Server Address"
+msgstr "نشانی سرور"
+
+#: apps/preferences/src/writing.rs
+msgid "Any server with an API like that of OpenAI"
+msgstr "هر سروری با API مشابه OpenAI"
+
+#: apps/preferences/src/writing.rs
+msgid "Looking for models…"
+msgstr "در حال جستجوی مدل‌ها…"
+
+#: apps/preferences/src/writing.rs
+msgid "This provider lists no models to choose from"
+msgstr "این ارائه‌دهنده مدلی برای انتخاب فهرست نمی‌کند"
+
+#: apps/preferences/src/writing.rs
+msgid "To choose a model, allow this provider to receive text first"
+msgstr "برای انتخاب مدل، ابتدا به این ارائه‌دهنده اجازهٔ دریافت متن بدهید"
+
+#: apps/preferences/src/writing.rs
+msgid "Allow…"
+msgstr "اجازه دادن…"
+
+#: apps/preferences/src/writing.rs
+msgid "Higher levels take longer and are rarely better for short texts"
+msgstr "سطح‌های بالاتر بیشتر طول می‌کشند و برای متن‌های کوتاه به‌ندرت بهترند"
+
+#: apps/preferences/src/writing.rs
+msgid "Lowest"
+msgstr "پایین‌ترین"
+
+#: apps/preferences/src/writing.rs
+msgid "Text is only sent when you choose a writing tool"
+msgstr "متن فقط وقتی فرستاده می‌شود که یک ابزار نگارش انتخاب کنید"
+
+#: apps/preferences/src/writing.rs
+msgid "Allowed to receive text"
+msgstr "اجازهٔ دریافت متن"

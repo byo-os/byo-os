@@ -1,0 +1,89 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Afbeelding, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Afbeelding"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} en nog {count}"
+msgstr[1] "{name} en nog {count}"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "nog {count}"
+msgstr[1] "nog {count}"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "Onbekende app"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Opgemaakte tekst"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "Klembordgeschiedenis"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Zoek in klembordgeschiedenis"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "Open in venster"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Plak als platte tekst"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Links"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Kleuren"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Afbeeldingen"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "Klembordgeschiedenis (gepauzeerd)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Klembord"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Verwijder niet-vastgezette onderdelen"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "De klembordgeschiedenis is gepauzeerd. Om door te gaan, kies je ‘Hervat’ in het klembordmenu in de menubalk."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Onderdelen die je kopieert, verschijnen hier"

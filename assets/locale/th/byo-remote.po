@@ -1,0 +1,395 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote/src/bin/shell.rs
+msgid "Remote Apps"
+msgstr "แอประยะไกล"
+
+#: services/remote/src/bin/shell.rs
+msgid "“{name}” is signed in on this computer"
+msgstr "“{name}” ลงชื่อเข้าใช้คอมพิวเตอร์เครื่องนี้อยู่"
+
+#: services/remote/src/bin/shell.rs
+msgid "It can use a terminal and all of your files. You can change this in Settings."
+msgstr "อุปกรณ์นี้ใช้เทอร์มินัลและไฟล์ทั้งหมดของคุณได้ คุณเปลี่ยนได้ในการตั้งค่า"
+
+#: services/remote/src/install.rs
+#: services/remote/src/service.rs
+msgid "The connection was lost."
+msgstr "การเชื่อมต่อขาดหาย"
+
+#: services/remote/src/install.rs
+msgid "The other computer isn’t responding."
+msgstr "คอมพิวเตอร์อีกเครื่องไม่ตอบสนอง"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t say which system it has."
+msgstr "คอมพิวเตอร์อีกเครื่องไม่ได้ระบุว่าใช้ระบบใด"
+
+#: services/remote/src/install.rs
+msgid "The helper can’t be built here for “{system}”."
+msgstr "สร้างตัวช่วยสำหรับ “{system}” ที่นี่ไม่ได้"
+
+#: services/remote/src/install.rs
+msgid "{why} It can’t be built on the other computer either, as Rust isn’t installed there."
+msgstr "{why} และสร้างบนคอมพิวเตอร์อีกเครื่องไม่ได้เช่นกัน เนื่องจากไม่ได้ติดตั้ง Rust ไว้ที่นั่น"
+
+#: services/remote/src/install.rs
+msgid "The helper was built on the other computer, but it doesn’t run there."
+msgstr "สร้างตัวช่วยบนคอมพิวเตอร์อีกเครื่องแล้ว แต่ตัวช่วยไม่ทำงานที่นั่น"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be read: {error}."
+msgstr "อ่านตัวช่วยไม่ได้: {error}"
+
+#: services/remote/src/install.rs
+msgid "The helper for {system} doesn’t run on the other computer."
+msgstr "ตัวช่วยสำหรับ {system} ไม่ทำงานบนคอมพิวเตอร์อีกเครื่อง"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be copied. Make sure that there is enough space on the other computer."
+msgstr "คัดลอกตัวช่วยไม่ได้ ตรวจสอบว่าคอมพิวเตอร์อีกเครื่องมีพื้นที่เพียงพอ"
+
+#: services/remote/src/install.rs
+msgid "The helper was copied to ~/.local/bin, but it doesn’t run there."
+msgstr "คัดลอกตัวช่วยไปที่ ~/.local/bin แล้ว แต่ตัวช่วยไม่ทำงานที่นั่น"
+
+#: services/remote/src/install.rs
+msgid "The source couldn’t be copied to the other computer."
+msgstr "คัดลอกซอร์สโค้ดไปยังคอมพิวเตอร์อีกเครื่องไม่ได้"
+
+#: services/remote/src/install.rs
+msgid "The helper couldn’t be built on the other computer."
+msgstr "สร้างตัวช่วยบนคอมพิวเตอร์อีกเครื่องไม่ได้"
+
+#: services/remote/src/install.rs
+msgid "The other computer doesn’t allow files in ~/.local/bin."
+msgstr "คอมพิวเตอร์อีกเครื่องไม่อนุญาตให้มีไฟล์ใน ~/.local/bin."
+
+#: services/remote/src/keys.rs
+msgid "it sent an invalid key"
+msgstr "ได้รับกุญแจที่ไม่ถูกต้อง"
+
+#: services/remote/src/making.rs
+msgid "The helper for macOS can only be built on a Mac."
+msgstr "สร้างตัวช่วยสำหรับ macOS ได้บน Mac เท่านั้น"
+
+#: services/remote/src/making.rs
+msgid "Rust isn’t installed on this computer, which is needed to build the helper for {system}."
+msgstr "ไม่ได้ติดตั้ง Rust บนคอมพิวเตอร์เครื่องนี้ ซึ่งต้องใช้ในการสร้างตัวช่วยสำหรับ {system}"
+
+#: services/remote/src/making.rs
+msgid "The source couldn’t be written: {error}."
+msgstr "เขียนซอร์สโค้ดไม่ได้: {error}"
+
+#: services/remote/src/making.rs
+msgid "Rust on this computer can’t build for {system}, as its target {target} isn’t installed."
+msgstr "Rust บนคอมพิวเตอร์เครื่องนี้สร้างสำหรับ {system} ไม่ได้ เนื่องจากไม่ได้ติดตั้งทาร์เก็ต {target}"
+
+#: services/remote/src/making.rs
+msgid "The Rust target {target} couldn’t be downloaded."
+msgstr "ดาวน์โหลดทาร์เก็ต Rust {target} ไม่ได้"
+
+#: services/remote/src/making.rs
+msgid "The helper for {system} couldn’t be built on this computer."
+msgstr "สร้างตัวช่วยสำหรับ {system} บนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: services/remote/src/making.rs
+msgid "The helper couldn’t be saved: {error}."
+msgstr "บันทึกตัวช่วยไม่ได้: {error}"
+
+#: services/remote/src/run.rs
+msgid "the connection ends at once"
+msgstr "การเชื่อมต่อสิ้นสุดทันที"
+
+#: services/remote/src/run.rs
+msgid "The helper there is a different version."
+msgstr "ตัวช่วยที่นั่นเป็นคนละเวอร์ชัน"
+
+#: services/remote/src/run.rs
+msgid "The helper isn’t installed there."
+msgstr "ไม่ได้ติดตั้งตัวช่วยไว้ที่นั่น"
+
+#: services/remote/src/run.rs
+msgid "it has ended with the connection"
+msgstr "สิ้นสุดไปพร้อมกับการเชื่อมต่อ"
+
+#: services/remote/src/run.rs
+msgid "the two computers don’t agree on what was sent"
+msgstr "คอมพิวเตอร์ทั้งสองเครื่องมีข้อมูลที่ส่งไม่ตรงกัน"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{name}”"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: services/remote/src/service.rs
+msgid "The app wasn’t added to this computer in time."
+msgstr "เพิ่มแอปในคอมพิวเตอร์เครื่องนี้ไม่ทันเวลา"
+
+#: services/remote/src/service.rs
+msgid "Waiting for your answer…"
+msgstr "กำลังรอคำตอบของคุณ…"
+
+#: services/remote/src/service.rs
+msgid "Reconnect to sign in again."
+msgstr "เชื่อมต่อใหม่เพื่อลงชื่อเข้าอีกครั้ง"
+
+#: services/remote/src/service.rs
+msgid "Waiting for “{name}” to be online"
+msgstr "กำลังรอให้ “{name}” ออนไลน์"
+
+#: services/remote/src/service.rs
+#: services/remote/src/ssh.rs
+msgid "Can’t connect to “{name}”"
+msgstr "เชื่อมต่อกับ “{name}” ไม่ได้"
+
+#: services/remote/src/service.rs
+msgid "No app on “{computer}” that works with BYO/OS can open this file."
+msgstr "ไม่มีแอปที่ใช้กับ BYO/OS ได้บน “{computer}” ที่เปิดไฟล์นี้ได้"
+
+#: services/remote/src/service.rs
+msgid "Installing the helper on “{name}”"
+msgstr "กำลังติดตั้งตัวช่วยบน “{name}”"
+
+#: services/remote/src/service.rs
+msgid "The helper for “{name}” can be built on this computer. For that, rustup downloads the Rust target {target} from the Rust project."
+msgstr "สร้างตัวช่วยสำหรับ “{name}” บนคอมพิวเตอร์เครื่องนี้ได้ โดย rustup จะดาวน์โหลดทาร์เก็ต Rust {target} จากโครงการ Rust"
+
+#: services/remote/src/service.rs
+msgid "Download what Rust needs to build for {system}?"
+msgstr "ดาวน์โหลดสิ่งที่ Rust ต้องใช้เพื่อสร้างสำหรับ {system} หรือไม่"
+
+#: services/remote/src/service.rs
+msgid "{why} Rust is installed on “{name}”, so it can be built there. Its source code is copied to that computer, and removed afterwards."
+msgstr "{why} มี Rust ติดตั้งอยู่บน “{name}” จึงสร้างที่นั่นได้ ระบบจะคัดลอกซอร์สโค้ดไปยังคอมพิวเตอร์เครื่องนั้น และเอาออกหลังจากนั้น"
+
+#: services/remote/src/service.rs
+msgid "Build the helper on “{name}”?"
+msgstr "สร้างตัวช่วยบน “{name}” หรือไม่"
+
+#: services/remote/src/service.rs
+msgid "Build"
+msgstr "สร้าง"
+
+#: services/remote/src/service.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "ติดตั้งตัวช่วยบน “{name}” ไม่ได้"
+
+#: services/remote/src/service.rs
+msgid "The list of computers couldn’t be saved: {error}"
+msgstr "บันทึกรายการคอมพิวเตอร์ไม่ได้: {error}"
+
+#: services/remote/src/service.rs
+msgid "The helper is already being installed."
+msgstr "กำลังติดตั้งตัวช่วยอยู่แล้ว"
+
+#: services/remote/src/service.rs
+msgid "~/.ssh/config couldn’t be changed: {error}"
+msgstr "เปลี่ยนแปลง ~/.ssh/config ไม่ได้: {error}"
+
+#: services/remote/src/service.rs
+msgid "Enter an address such as office.example.com or ana@office.example.com."
+msgstr "ป้อนที่อยู่ เช่น office.example.com หรือ ana@office.example.com."
+
+#: services/remote/src/service.rs
+msgid "The port has to be a number from 1 to 65535."
+msgstr "พอร์ตต้องเป็นตัวเลขตั้งแต่ 1 ถึง 65535"
+
+#: services/remote/src/service.rs
+msgid "Its computer was removed from Remote Apps."
+msgstr "คอมพิวเตอร์ของแอปนี้ถูกเอาออกจากแอประยะไกลแล้ว"
+
+#: services/remote/src/service.rs
+msgid "Can’t open “{app}” on “{computer}”"
+msgstr "เปิด “{app}” บน “{computer}” ไม่ได้"
+
+#: services/remote/src/service.rs
+msgid "Install Helper"
+msgstr "ติดตั้งตัวช่วย"
+
+#: services/remote/src/service.rs
+msgid "Update Helper"
+msgstr "อัปเดตตัวช่วย"
+
+#: services/remote/src/service.rs
+msgid ""
+"This is the first connection to this computer. Make sure that the fingerprint of its {kind} key is the same as on “{name}”, or someone could be intercepting the connection.\n"
+"\n"
+"{fingerprint}"
+msgstr ""
+"นี่เป็นการเชื่อมต่อกับคอมพิวเตอร์เครื่องนี้ครั้งแรก ตรวจสอบว่าลายนิ้วมือของกุญแจ {kind} ตรงกับที่แสดงบน “{name}” มิฉะนั้นอาจมีคนดักการเชื่อมต่ออยู่\n"
+"\n"
+"{fingerprint}"
+
+#: services/remote/src/service.rs
+msgid "Trust “{name}”?"
+msgstr "เชื่อถือ “{name}” หรือไม่"
+
+#: services/remote/src/service.rs
+msgid "Trust"
+msgstr "เชื่อถือ"
+
+#: services/remote/src/service.rs
+msgid "Enter the password for “{name}”"
+msgstr "ป้อนรหัสผ่านสำหรับ “{name}”"
+
+#: services/remote/src/service.rs
+msgid "This key on your computer is used to sign in to “{name}”."
+msgstr "กุญแจนี้บนคอมพิวเตอร์ของคุณใช้สำหรับลงชื่อเข้า “{name}”"
+
+#: services/remote/src/service.rs
+msgid "Enter the passphrase for “{file}”"
+msgstr "ป้อนวลีรหัสผ่านสำหรับ “{file}”"
+
+#: services/remote/src/service.rs
+msgid "“{name}” requires more information"
+msgstr "“{name}” ต้องการข้อมูลเพิ่มเติม"
+
+#: services/remote/src/service.rs
+msgid "Allow this for “{name}”?"
+msgstr "อนุญาตสิ่งนี้สำหรับ “{name}” หรือไม่"
+
+#: services/remote/src/service.rs
+msgid "Open a link from “{app}” on “{computer}”?"
+msgstr "เปิดลิงก์จาก “{app}” บน “{computer}” หรือไม่"
+
+#: services/remote/src/service.rs
+msgid ""
+"It opens in an app on your computer:\n"
+"{link}"
+msgstr ""
+"ลิงก์จะเปิดในแอปบนคอมพิวเตอร์ของคุณ:\n"
+"{link}"
+
+#: services/remote/src/service.rs
+msgid "What was reported"
+msgstr "สิ่งที่ได้รับรายงาน"
+
+#: services/remote/src/service.rs
+msgid "Waiting for confirmation…"
+msgstr "กำลังรอการยืนยัน…"
+
+#: services/remote/src/sftp.rs
+msgid "The other computer sent an unexpected answer"
+msgstr "คอมพิวเตอร์อีกเครื่องส่งคำตอบที่ไม่คาดคิด"
+
+#: services/remote/src/source.rs
+msgid "Remote computer"
+msgstr "คอมพิวเตอร์ระยะไกล"
+
+#: services/remote/src/source.rs
+msgid "Not connected to “{name}”"
+msgstr "ไม่ได้เชื่อมต่อกับ “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "OpenSSH isn’t installed on this computer"
+msgstr "ไม่ได้ติดตั้ง OpenSSH บนคอมพิวเตอร์เครื่องนี้"
+
+#: services/remote/src/ssh.rs
+msgid "Can’t find a computer named “{address}”"
+msgstr "ไม่พบคอมพิวเตอร์ชื่อ “{address}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” refused the connection. Make sure that an SSH server is running there."
+msgstr "“{name}” ปฏิเสธการเชื่อมต่อ ตรวจสอบว่ามีเซิร์ฟเวอร์ SSH ทำงานอยู่ที่นั่น"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” isn’t responding"
+msgstr "“{name}” ไม่ตอบสนอง"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” can’t be reached from this network"
+msgstr "ติดต่อ “{name}” จากเครือข่ายนี้ไม่ได้"
+
+#: services/remote/src/ssh.rs
+msgid "The host key of “{name}” has changed. Someone could be intercepting the connection, or the computer was set up again. If you expected this, remove its old key from ~/.ssh/known_hosts."
+msgstr "กุญแจโฮสต์ของ “{name}” เปลี่ยนไปแล้ว อาจมีคนดักการเชื่อมต่อ หรือมีการตั้งค่าคอมพิวเตอร์ใหม่ หากคุณทราบเรื่องนี้อยู่แล้ว ให้เอากุญแจเก่าออกจาก ~/.ssh/known_hosts."
+
+#: services/remote/src/ssh.rs
+msgid "The identity of “{name}” wasn’t confirmed"
+msgstr "ไม่ได้ยืนยันตัวตนของ “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” rejected the user name, password or key"
+msgstr "“{name}” ไม่ยอมรับชื่อผู้ใช้ รหัสผ่าน หรือกุญแจ"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is offline or asleep"
+msgstr "“{name}” ออฟไลน์หรือพักเครื่องอยู่"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” doesn’t allow this. You can change that there, in Settings, with “Terminal, Apps and Files”."
+msgstr "“{name}” ไม่อนุญาต คุณเปลี่ยนได้ในการตั้งค่าที่นั่น ด้วยตัวเลือก “เทอร์มินัล แอป และไฟล์”"
+
+#: services/remote/src/ssh.rs
+msgid "Nobody answered on “{name}”"
+msgstr "ไม่มีใครตอบบน “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” ล็อกอยู่"
+
+#: services/remote/src/ssh.rs
+msgid "Remote Apps isn’t available on “{name}”"
+msgstr "แอประยะไกลไม่พร้อมใช้งานบน “{name}”"
+
+#: services/remote/src/ssh.rs
+msgid "“{name}” has no SSH server. Install OpenSSH Server there, in Settings > Components."
+msgstr "“{name}” ไม่มีเซิร์ฟเวอร์ SSH ติดตั้ง OpenSSH Server ที่นั่นใน การตั้งค่า > ส่วนประกอบ"
+
+#: services/remote/src/ssh.rs
+msgid "The SSH server of “{name}” can’t start"
+msgstr "เซิร์ฟเวอร์ SSH ของ “{name}” เริ่มทำงานไม่ได้"
+
+#: services/remote/src/ssh.rs
+msgid "Devices aren’t available on this computer at the moment"
+msgstr "ขณะนี้อุปกรณ์ใช้งานไม่ได้บนคอมพิวเตอร์เครื่องนี้"
+
+#: services/remote/src/target.rs
+msgid "Linux on x86-64"
+msgstr "Linux บน x86-64"
+
+#: services/remote/src/target.rs
+msgid "Linux on 64-bit ARM"
+msgstr "Linux บน ARM 64 บิต"
+
+#: services/remote/src/target.rs
+msgid "Linux on 32-bit ARM"
+msgstr "Linux บน ARM 32 บิต"
+
+#: services/remote/src/target.rs
+msgid "macOS on Intel"
+msgstr "macOS บน Intel"
+
+#: services/remote/src/target.rs
+msgid "macOS on Apple silicon"
+msgstr "macOS บน Apple silicon"
+
+#: services/remote/src/work.rs
+msgid "Preparing…"
+msgstr "กำลังเตรียม…"
+
+#: services/remote/src/work.rs
+msgid "Copying…"
+msgstr "กำลังคัดลอก…"
+
+#: services/remote/src/work.rs
+msgid "Downloading the Rust target for {system}…"
+msgstr "กำลังดาวน์โหลดทาร์เก็ต Rust สำหรับ {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building for {system}…"
+msgstr "กำลังสร้างสำหรับ {system}…"
+
+#: services/remote/src/work.rs
+msgid "Building on the other computer…"
+msgstr "กำลังสร้างบนคอมพิวเตอร์อีกเครื่อง…"
+
+#: services/remote/src/work.rs
+msgid "“{name}” couldn’t be started: {error}."
+msgstr "เริ่ม “{name}” ไม่ได้: {error}"

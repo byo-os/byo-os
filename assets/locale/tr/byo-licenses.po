@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "Kod"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Fontlar ve Görüntüler"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Veriler"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "İsteğe Bağlı Yazılım"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian Paketleri"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine Paketleri"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (standart metin)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "{to} için kullanılır."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "dosya eksik"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "dosya çok büyük"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Web Sitesini Aç"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Lisans Metnini Kopyala"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Tüm Filtreleri Temizle"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} paket"
+msgstr[1] "{count} paket"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Her Şey"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Bu Bilgisayar"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} paket, yükleniyor…"
+msgstr[1] "{count} paket, yükleniyor…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Web sitesi"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "{count} paketi göster"
+msgstr[1] "{count} paketi göster"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Tümünü Temizle"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "BYO/OS bileşenlerinin listesi eksik."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "BYO/OS bileşenlerinin listesi oluşturuluyor…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Liste oluşturulamadı: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Liste Oluştur"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Oluşturmak için kaynak klasöründe byo-licenses-collect programını çalıştırın."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Lisansı bilinmiyor"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "Büyük olasılıkla {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "Bu bilgisayarda lisans bilgisi bulunamadı."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Filtrelerle eşleşen paket yok."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Bu paket lisans metni içermiyor."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "Lisans dosyası okunamıyor."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} paket bu metni kullanıyor."
+msgstr[1] "{count} paket bu metni kullanıyor."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Metin çok uzun olduğu için yalnızca başı gösteriliyor."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "Tüm BYO/OS programlarında kullanılıyor"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Kullanan programlar: {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Kullanan programlar: {programs} ve {count} tane daha"
+msgstr[1] "Kullanan programlar: {programs} ve {count} tane daha"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Telif hakkı"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ve {count} tane daha"
+msgstr[1] "ve {count} tane daha"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "{count} telif hakkı sahibi"
+msgstr[1] "{count} telif hakkı sahibi"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Başlıca telif hakkı sahipleri"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "Hakkında"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Sürüm {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "{name} Hakkında"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Açık Kaynak Katkıları"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Lisanslar"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "{program} başlatılamadı: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Neden belirtilmedi."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Bu web sitesini açabilecek uygulama yok"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Dosya gösterilemedi"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Klasör açabilecek uygulama yok."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Lisans listesi oluşturuluyor"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Öge açılamadı"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Telif hakkı sahipleri"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Daha Fazla…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Kullanıldığı yerler"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Kamu malı"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Serbest"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Zayıf copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Güçlü copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Koşulsuz"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Bildirimleri koruma gibi az sayıda koşul"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Değişiklikler açık kaynak kalmalıdır"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Onu içeren çalışmalar açık kaynak kalmalıdır"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Bilinmeyen veya özel koşullar"

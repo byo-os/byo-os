@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "Шукати онлайн?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "Отримувати прогнози онлайн?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "Ваш пошуковий запит «{text}» та IP-адреса надсилаються на {host}, сервер OpenStreetMap Foundation. Нічого не буде надіслано без вашої згоди."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Ваш пошуковий запит «{text}» та IP-адреса надсилаються на {host}. Нічого не буде надіслано без вашої згоди."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "Розташування місця «{place}», округлене приблизно до кілометра, та ваша IP-адреса надсилаються на {host}, сервер Норвезького метеорологічного інституту. Нічого не буде надіслано без вашої згоди."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Розташування місця «{place}», округлене приблизно до кілометра, та ваша IP-адреса надсилаються на {host}. Нічого не буде надіслано без вашої згоди."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "Якщо ви погодитеся, цей сервер також отримуватиме ваші наступні запити. Кожен запит містить мови, якими ви читаєте, і назву цієї програми. Під час введення нічого не надсилається."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "Якщо ви погодитеся, прогнози запитуватимуться з цього сервера для кожного місця, поки воно показується тут або у смузі меню, не частіше ніж раз на пів години. Запити містять назву цієї програми. Назви ваших місць не надсилаються, а ваше місцезнаходження не визначається."
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "Отримати прогноз"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "Додати місце"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "Прибрати місце"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "Місце"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "Показувати у смузі меню"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "Погода"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "Служба погоди не працює"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "Немає прогнозу"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "Прогнози надходять з онлайн-сервера. Спершу потрібно це дозволити."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "Отримати прогноз…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "Завантаження прогнозу…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "Відчувається як {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "Мін. {low}, макс. {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} Це прогноз станом на {since}."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "Оновлення прогнозу вимкнено."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "Дозволити…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "Погодинний прогноз"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "Зараз"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "Прогноз за днями"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "Вітер"
+
+#: apps/forecast/src/draw.rs
+msgid "Rain"
+msgstr "Дощ"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "Вологість"
+
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "Тиск"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "УФ-індекс за ясного неба"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "Поточні умови"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "Станом на {since}. Значення округлено та підсумовано за днями."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "Додайте місце, щоб побачити погоду в ньому"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "Додавання місця"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "Введіть назву міста й натисніть Enter. Під час введення нічого не надсилається."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "Львів"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "Місце"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "Результати"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "Служба погоди не працює, або Погоді не дозволено нею користуватися."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "Це більше не дозволено в Параметрах."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Не вдалося завершити дію"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "Наступне оновлення: {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "Дозволено"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "Прогноз актуальний. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "Немає результатів для «{text}»"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "Для цього не налаштовано сервера."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "Нічого не надіслано."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "Погода: {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "Цельсій"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "Вузли"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "Спершу запитувати"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "Одиниці"
+
+#: apps/forecast/src/settings.rs
+msgid "Temperature"
+msgstr "Температура"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "Показувати погоду у смузі меню"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "Після додавання місця"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "Постачальник прогнозів"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "Отримувати прогнози онлайн"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "Надсилає приблизне розташування ваших місць на сервер"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "Шукати місця онлайн"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "Надсилає ваш пошуковий запит на сервер"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "учора, {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "Сервер недосяжний."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "Сервер перевантажений."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "Сервер відхилив запит."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "Сервер надіслав неприпустиму відповідь."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "Немає нового прогнозу."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "км/год"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "миль/год"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "м/с"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "вуз."
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "мм"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "дюйм."
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "гПа"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "Пн"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "ПнСх"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "Сх"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "ПдСх"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "Пд"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "ПдЗх"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "Зх"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "ПнЗх"
+
+#: apps/forecast/src/words.rs
+msgid "Calm"
+msgstr "Штиль"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind}, {from}, пориви до {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind}, {from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, пориви до {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "Немає"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "імовірність {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, імовірність {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "Схід сонця"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "Захід сонця"
+
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "Сонце"
+
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "Не заходить увесь день"
+
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "Не сходить увесь день"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "Час указано за часовим поясом цього комп’ютера, бо часовий пояс місця «{place}» невідомий."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "Указано місцевий час: {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "Сьогодні від {low} до {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "Завтра від {low} до {high}, {text}"

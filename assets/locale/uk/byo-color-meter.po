@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "Копіювати колір як текст"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "Копіювати колір як зображення"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "Очистити зафіксовані кольори"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "Колір"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "Зафіксувати колір"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "Показати кольори"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "Контраст"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "Закріпити позицію"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "Закріпити X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Закріпити Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "Збільшити апертуру"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "Зменшити апертуру"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "Від 0 до 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "Колориметр"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "Ділянка навколо вказівника"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "Зафіксувати"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 піксель"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} пікселів"
+
+#: apps/color-meter/src/draw.rs
+msgid "Aperture"
+msgstr "Апертура"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "Формат"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "Кольори"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "Натисніть «Зафіксувати», щоб зберегти колір"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "Натисніть пробіл, щоб зафіксувати колір"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "Копіювати колір"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "Зафіксуйте два кольори, щоб порівняти їхній контраст"
+
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "Текст"
+
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "Тло"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "Поміняти кольори місцями"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "Екран замкнено"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "Немає дозволу переглядати екран"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "Не вдалося зчитати екран"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "Кольори екрана недоступні"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (закріплено)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (закріплено), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "Відмінно для тексту"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "Добре для тексту"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "Лише для великого тексту"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "Замало для тексту"

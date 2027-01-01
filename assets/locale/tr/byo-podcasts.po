@@ -1,0 +1,702 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "Podcast’ler çevrimiçi aransın mı?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "Ücretsiz sesli kitaplar çevrimiçi aransın mı?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "Arama metniniz “{text}” ve IP adresiniz, ücretsiz bir podcast dizini olan Podcast Index LLC’nin sunucusuna (api.podcastindex.org) gönderilir. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "Arama metniniz “{text}” ve IP adresiniz, gönüllülerin ABD’de kamu malı olan kitapları okuduğu librivox.org sitesine gönderilir. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "Kabul ederseniz bu sunucu sonraki aramalarınızı da alır. İstekler bu uygulamanın adını içerir. Siz yazarken hiçbir şey gönderilmez. Hangi podcast’leri takip ettiğiniz ve ne dinlediğiniz gönderilmez."
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "Kabul ederseniz bu sunucu sonraki aramalarınızı da alır. İstekler bu uygulamanın adını içerir. Siz yazarken hiçbir şey gönderilmez. Bir kitap indirdiğinizde dosyaları Internet Archive (archive.org) sunucularından gelir, IP adresinizi bu sunucular da alır."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "Sunucuya ulaşılamadı."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "Dosya artık sunucuda değil."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "Dosya kaydedilemedi. Yeterli alan olmayabilir."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "Sunucunun yanıtı çok uzun sürdü."
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "Dosya çok büyük."
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "Bağlantı yarıda kesildi."
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "Podcast’ler"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "En Yeniler"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "Sıradakiler"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "Sesli Kitaplar"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Following"
+msgstr "Takip Edilenler"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "Sesli Kitap Aç…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "Podcast Takip Et"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "30 Saniye İleri Atla"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "15 Saniye Geri Atla"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep"
+msgstr "Uyut"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "Uyku: {minutes} dk"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "Uyku: Bitince"
+
+#: apps/podcasts/src/draw.rs
+msgid "Position"
+msgstr "Konum"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "Göster: {title}"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "Şu An Çalan"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "Ayrıntıları Göster"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "Hiçbir şey gönderilmedi."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "Bu akışta bölüm yok."
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "Bu web sitesinde birkaç akış var."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "“{title}” alınıyor…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "Bu kitapta dosya yok."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "“{title}” indiriliyor"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "Podcast’ler içe aktarılamadı"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "Bu dosyada podcast listesi yok."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "{count} podcast içe aktarıldı"
+msgstr[1] "{count} podcast içe aktarıldı"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "Podcast’ler dışa aktarılamadı"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "Dosya kaydedilemedi."
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "İndirilenler en fazla {limit} GB kullanabilir. Bunu Ayarlar’da değiştirebilirsiniz."
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "Bu indirme için yeterli alan yok"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "Sesli kitap kaydedilemedi"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "Klasörü yeniden adlandırılamadı."
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "İzin verildi"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "Değişiklikleriniz kaydedilemedi"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "Diskte yeterli alan olmayabilir."
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "Podcast’leri İçe Aktar"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "Podcast’leri Dışa Aktar"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "Sesli Kitap Aç"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "Tüm dosyalar"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "“{podcast}” takipten çıkarılsın mı?"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "İndirilen bölümleri ve bölümlerde kaldığınız yerler kaldırılır."
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "Takipten Çık"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "Podcast Takip Et…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "Ücretsiz Sesli Kitap Bul…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "Podcast’leri İçe Aktar…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "Podcast’leri Dışa Aktar…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Oynatma"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "Önceki Bölüm"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "Sonraki Bölüm"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "Daha Yavaş"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "Daha Hızlı"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "Hız"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "Uyku Zamanlayıcısı"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "Yer İmi Ekle"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "Şu Anki Ögeye Git"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "Çalınan Bölümleri Gizle"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} Dakika"
+msgstr[1] "{count} Dakika"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "Kısmın Sonu"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "Kitabın Sonu"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "Bölümün Sonu"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "Sonra Çal"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "Sıradakilerden Çıkar"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "Sıradakilere Ekle"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "İndirileni Kaldır"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "İndirmeden Vazgeç"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "Çalınmadı Olarak İşaretle"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "Çalındı Olarak İşaretle"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "Podcast’e Git"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "Web Sitesini Aç"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "Tümünü Çalındı Olarak İşaretle"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "Takipten Çık…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "Bitmedi Olarak İşaretle"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "Bitti Olarak İşaretle"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "Sesli Kitaplardan Çıkar"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} çok fazla istek aldı. Daha sonra yeniden deneyin."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} arama yapamadı (hata {number})."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} yanıt vermekte çok gecikti."
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} sunucusuna ulaşılamadı."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "Podcast Index’in yanıtı okunamadı."
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "LibriVox’un yanıtı okunamadı."
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "Podcast"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "Bölüm"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "Sesli Kitap"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "Ücretsiz Sesli Kitaplar"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "{duration} kaldı"
+
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "Çalındı"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{number}/{count} dosya"
+msgstr[1] "{number}/{count} dosya"
+
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "Bekliyor"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "Duraklatıldı · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} yeni"
+msgstr[1] "{count} yeni"
+
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "Tamamlandı"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "İndirildi"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "Bölüm Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "Sesli kitapları “{folder}” klasörüne koyun veya başka bir yerden açın."
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "Sesli Kitap Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "İndirilen Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "Podcast Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "Takip ettiğiniz podcast’lerin yeni bölümleri burada görünür."
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "Ücretsiz Sesli Kitap Bul"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "Bölümleri kendi menülerinden ekleyin. Sırayla çalınırlar."
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "Sırada Bir Şey Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "Bu bölüm artık kullanılamıyor"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "Kısım Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "Not Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "Kısım {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "Döküm Yok"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "Bu sesli kitap artık kullanılamıyor"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "Yer İmleri"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "Yer imi {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "Yer İmini Çıkar"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "Kısımlar"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} dosya"
+msgstr[1] "{count} dosya"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "Başlık veya yazar"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "LibriVox’ta Ara"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox’ta gönüllülerin okuduğu ücretsiz sesli kitaplar var. Başlıklar ilk sözcükleriyle, yazarlar soyadlarıyla bulunur."
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "Adres veya ad"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "Podcast adresi veya adı"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "Bir podcast’in ya da web sitesinin adresini veya Podcast Index’te aramak için bir ad girin."
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "Takip Et"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "Kayıtlar LibriVox ve Internet Archive kaynaklıdır."
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "Bu çalınamıyor."
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "Önce sor"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30 dakikada bir"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "Saatte bir"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "6 saatte bir"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "Her gün"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "Elle"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "Her podcast’in en yeni bölümü"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "Her podcast’in en yeni 3 bölümü"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "Her podcast’in en yeni 5 bölümü"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "Sınır yok"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "Yeni bölümleri denetle"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "Sıradakilerle devam et"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "Otomatik olarak indir"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "Çalınan indirilenleri kaldır"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "Saklama alanı sınırı"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "Önce çalınan bölümler kaldırılır"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "Sesli kitaplar klasörü"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "Ana klasörünüzdeki Audiobooks"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "Podcast’leri çevrimiçi ara"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "Arama metninizi Podcast Index’e gönderir"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "Ücretsiz sesli kitapları çevrimiçi ara"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "Arama metninizi LibriVox’a gönderir"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} sa"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} sa {minutes} dk"

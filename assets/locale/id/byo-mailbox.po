@@ -1,0 +1,770 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Draf tidak dapat dibuka"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Pesan ini sudah dikirim"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "Email sedang mencoba lagi menambahkannya ke folder Terkirim."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Draf tidak dapat disimpan"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "Layanan email tidak berjalan. Perubahan akan disimpan saat layanan tersedia."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Perubahan tidak dapat disimpan. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Masukkan setidaknya satu penerima."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Mengirim…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "Mengirim “{subject}”…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Email"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Urungkan Pengiriman"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Pesan tidak dapat dikirim"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Lampirkan"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Pesan Baru"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Ambil Email Baru"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Simpan Lampiran…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Tambah Akun…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Akun"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Kosongkan Folder"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Cari di Server"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Pesan"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Edit Draf"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Balas"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Balas ke Semua"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Dibaca"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Diberi Bendera"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Ringkas"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Arsip"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "Sampah"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Bukan Sampah"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Pindahkan ke"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Atur Menurut Percakapan"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Hanya yang Belum Dibaca"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Muat Gambar"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Tampilkan sebagai Teks Biasa"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Tampilkan Semua Penerima"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Muat Ulang Pesan"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Folder"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Teruskan"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Beri Bendera"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Balas dan Teruskan"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Arsipkan dan Hapus"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Semua Kotak Masuk"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Kotak Masuk"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Draf"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Kotak Keluar"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "luring"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "perlu masuk"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Kata Sandi…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "tidak aman"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Tinjau…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "terkunci"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Buka Kunci"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Hasil di server"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Tampilkan Semua"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "Layanan email tidak berjalan, atau Email tidak diizinkan menggunakannya."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Tidak Ada Akun"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Tidak Ada Pesan yang Belum Dibaca"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Tidak Ada Pesan"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Tidak ada penerima"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Kepada: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "Belum Dibaca"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Tanpa subjek"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Menunggu dikirim"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Tidak Ada Pesan yang Dipilih"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} pesan"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Tandai sebagai Belum Dibaca"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Tandai sebagai Dibaca"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Pesan ini tidak dapat dikirim. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Menunggu dikirim. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Batalkan dan Edit"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Cc: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Tampilkan Lebih Sedikit"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "Nama pengirim terlihat seperti alamat email, tetapi pesan ini dikirim dari {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "Alamat {address} berisi karakter yang mirip huruf lain. Pengirimnya mungkin bukan orang yang Anda kira."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Balasan dikirim ke domain yang berbeda dari domain pengirim."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Pesan ini terenkripsi dan tidak dapat ditampilkan."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} gambar jarak jauh tidak dimuat. Memuatnya dapat memberi tahu pengirim bahwa Anda telah membaca pesan ini."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Simpan Semua…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, dapat berjalan sebagai program"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Ini menghapus email dari komputer ini dan dari server. Anda tidak dapat mengurungkan tindakan ini."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Buka tautan ini?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Alamat ini berisi karakter yang tidak biasa. Alamat ini mungkin meniru situs web yang Anda kenal."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Situs web ini tidak dienkripsi. Orang lain di jaringan dapat membaca apa yang Anda masukkan."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Simpan Draf"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Lampirkan File…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Hapus Draf"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Teks Berformat"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Tebal"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Miring"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Garis Bawah"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Daftar Berpoin"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Daftar Bernomor"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Kutipan"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Tambah Tautan…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Hapus Tautan"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Tampilkan Cc dan Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Lampirkan File"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Tambah Tautan"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Gaya Teks"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Daftar"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Sisipkan"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Kepada"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Cc"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Subjek"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Cc, Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Dari"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Melampirkan…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Alamat tautan"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} pesan dihapus"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} pesan diarsipkan"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} pesan dipindahkan"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} pesan dipindahkan ke Sampah"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} pesan dipindahkan ke Kotak Masuk"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "Pesan belum ada di sini"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Email di perangkat ini mungkin belum menerimanya, atau tidak memiliki akunnya."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Tidak dapat mencari di server"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Tidak ada aplikasi yang dapat membuka item ini, atau Email tidak diizinkan membuka aplikasi lain."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Item ini tidak dapat dibuka"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Teks terlalu panjang."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Alat penulisan dimatikan di Pengaturan."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "Layanan untuk alat penulisan tidak berjalan, atau Email tidak diizinkan menggunakannya."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Pesan tidak dapat diringkas"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Lampiran tidak dapat dibuka"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Lampiran tidak dapat disimpan"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "File tidak dapat dilampirkan"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Hapus {count} pesan ini?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Tautan ini tidak dapat dibuka"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Tautan ini tidak mengarah ke situs web."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Layanan yang membuka file dan tautan tidak berjalan."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Simpan di Sini"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Tidak dapat menyambung ke server"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Hapus {count} pesan di folder ini?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Setiap menit"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "Setiap 5 menit"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "Setiap 15 menit"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Setiap 30 menit"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Setiap jam"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 detik"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 detik"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 detik"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Minta"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Periksa email baru"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Untuk server yang tidak mengumumkan email baru"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Pemberitahuan untuk email baru"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Membaca"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Atur menurut percakapan"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Muat gambar jarak jauh"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Pengirim dapat mengetahui saat Anda membaca pesannya"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Menulis"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Jeda urungkan pengiriman"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Akun"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Tidak diubah"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Enkripsi"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Tambah akun"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Periksa server"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Identitas server tidak dapat diverifikasi"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Hapus akun ini?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "Masukkan kata sandi untuk {address}. Kata sandi disimpan di Kata Sandi."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Menghapus…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Tetap Percayai"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "Email mencari server berdasarkan bagian alamat Anda setelah “@”. Anda dapat memeriksanya sebelum kata sandi Anda dikirim."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Ditampilkan kepada penerima"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "Alamat email"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Ini adalah server yang dikenal dari penyedia ini."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "Penyedia mencantumkan server ini."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Domain mencantumkan server ini."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Tidak ada server yang tercantum untuk alamat ini. Ini hanya perkiraan, jadi periksa dengan cermat."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Tanyakan kepada penyedia Anda server mana yang harus dimasukkan."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Kata sandi Anda dikirim ke server ini."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "Buka {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Email masuk"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Email keluar"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Nama pengguna"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Tanpa enkripsi, siapa pun di jaringan dapat membaca email dan kata sandi Anda. Ini hanya diizinkan untuk server di komputer ini."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Sertifikat {server} tidak dipercaya oleh komputer ini. Seseorang mungkin sedang mencegat sambungan dan akan mendapatkan kata sandi Anda. Lanjutkan hanya jika ini server Anda sendiri dan ini sidik jarinya (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Sebelumnya Anda memercayai sertifikat yang berbeda. Kecuali Anda tahu bahwa sertifikat itu telah diganti, jangan lanjutkan."
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "Tanda tangan"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Nama akun"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "Email dari {address} akan dihapus dari komputer ini, termasuk perubahan yang belum sampai ke server. Email di server tetap ada."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Hapus juga kata sandi yang disimpan"

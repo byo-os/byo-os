@@ -1,0 +1,283 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "Nieuwe activiteit"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "Nieuwe agenda"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "Verwijder activiteit"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "Dag"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "Week"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "Maand"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "Schermvullende weergave"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "Blauw"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "Turquoise"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "Groen"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "Goud"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "Oranje"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "Rood"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "Roze"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "Paars"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "Agenda"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "Navigatie"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "Weergave"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "Agenda’s"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "Activiteit"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "Alleen deze"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "Toekomstige"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "Locatie"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "Hele dag"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "Begint"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "Eindigt"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "Herhaal"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "Tot"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "Datum of ‘{example}’"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "Melding"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "Op dag van activiteit"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 dag ervoor"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 week ervoor"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "Op tijdstip van activiteit"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 minuten ervoor"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 minuten ervoor"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 minuten ervoor"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 uur ervoor"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "Link"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "Notities"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "Geen activiteiten"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "nog {count}"
+msgstr[1] "nog {count}"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "De agendaservice is niet actief, of Agenda heeft geen toestemming om deze te gebruiken."
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "Je hebt geen toestemming om deze agenda te wijzigen."
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "De handeling kon niet worden voltooid"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "Maandag"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "Zaterdag"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "Zondag"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 minuten"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 minuten"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 minuten"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 uur"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ uur"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 uur"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "Standaardweergave"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "Eerste dag van de week"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "Nieuwe activiteiten"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "Duur"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "Niet voor activiteiten die de hele dag duren"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "Elke dag"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "Elke werkdag"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "Elke week"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "Elke 2 weken"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "Elke maand"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "Elk jaar"

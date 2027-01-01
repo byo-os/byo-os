@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "Дозволити {site} доступ до камери?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "Дозволити {site} доступ до мікрофона?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "Дозволити {site} доступ до вашого місцезнаходження?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "Дозволити {site} показувати сповіщення?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "Дозволити {site} використовувати обмежену функцію?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "Повідомлення від {site}"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Вхід на {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Залишити цю сторінку?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "Дозволити {site} відкрити іншу програму?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "Дозволити {site} читати буфер обміну?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Виберіть колір"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Виберіть час"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Виберіть місяць"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Виберіть тиждень"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Виберіть дату"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "На цій сторінці стався збій"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Паролі"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Введені дані не шифруються. Їх можуть прочитати інші користувачі мережі."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Внесені зміни можуть не зберегтися."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "На інші сторінки це не впливає."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Ім’я користувача"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Залишитися"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "Вийти"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Завантажено з {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Із {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Підтримувані файли"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Вебрушій неочікувано завершив роботу."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Не вдалося показати цю сторінку"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Цей вебсайт переспрямовує на {site}, який тут не можна відкрити."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Шукати в інтернеті «{words}»"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Рушій браузера кілька разів аварійно завершив роботу."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Цю адресу тут не можна відкрити."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Відкрити посилання в Браузері"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Копіювати посилання"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Зберегти посилання як…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Зберегти зображення як…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Копіювати зображення"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Варіантів не знайдено"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Запам’ятати правопис"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Ігнорувати правопис"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Виберіть текст, до якого потрібно застосувати засоби для письма."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Текст не вибрано"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Копіювати новий текст"

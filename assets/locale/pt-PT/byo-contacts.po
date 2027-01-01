@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/contacts/src/contact.rs
+msgid "Also: {name}"
+msgstr "Também: {name}"
+
+#: services/contacts/src/contact.rs
+msgid "Nickname"
+msgstr "Alcunha"
+
+#: services/contacts/src/contact.rs
+msgid "Company"
+msgstr "Empresa"
+
+#: services/contacts/src/contact.rs
+msgid "Department"
+msgstr "Departamento"
+
+#: services/contacts/src/contact.rs
+msgid "Job"
+msgstr "Profissão"
+
+#: services/contacts/src/contact.rs
+msgid "Birthday: {date}"
+msgstr "Aniversário: {date}"
+
+#: services/contacts/src/main.rs
+msgid "The birthday must look like 1985-04-12 or --04-12."
+msgstr "O aniversário tem de ter o formato 1985-04-12 ou --04-12."
+
+#: services/contacts/src/main.rs
+msgid "This image is too large."
+msgstr "Esta imagem é demasiado grande."
+
+#: services/contacts/src/main.rs
+msgid "This file isn’t a supported image."
+msgstr "Este ficheiro não é uma imagem suportada."
+
+#: services/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Contactos"
+
+#: services/contacts/src/main.rs
+#: services/contacts/src/store.rs
+msgid "The contact doesn’t exist."
+msgstr "O contacto não existe."
+
+#: services/contacts/src/main.rs
+msgid "This contact has no photo."
+msgstr "Este contacto não tem fotografia."
+
+#: services/contacts/src/main.rs
+msgid "The photo couldn’t be read."
+msgstr "Não foi possível ler a fotografia."
+
+#: services/contacts/src/store.rs
+msgid "There’s no address book that can be changed."
+msgstr "Não há nenhum livro de endereços que possa ser alterado."
+
+#: services/contacts/src/store.rs
+msgid "Select at least two contacts to merge."
+msgstr "Selecione pelo menos dois contactos para fundir."
+
+#: services/contacts/src/store.rs
+msgid "The group doesn’t exist."
+msgstr "O grupo não existe."
+
+#: services/contacts/src/store.rs
+msgid "The file doesn’t exist."
+msgstr "O ficheiro não existe."
+
+#: services/contacts/src/store.rs
+msgid "The address book doesn’t exist."
+msgstr "O livro de endereços não existe."

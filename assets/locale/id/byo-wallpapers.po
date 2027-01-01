@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown author"
+msgstr "Pembuat tidak diketahui"
+
+#: services/wallpapers/src/commons.rs
+msgid "Picture of the day"
+msgstr "Gambar hari ini"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Landscapes"
+msgstr "Pemandangan"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Water"
+msgstr "Air"
+
+#: services/wallpapers/src/commons.rs
+msgid "Sky and space"
+msgstr "Langit dan antariksa"
+
+#: services/wallpapers/src/commons.rs
+msgid "Mammals"
+msgstr "Mamalia"
+
+#: services/wallpapers/src/commons.rs
+msgid "Birds"
+msgstr "Burung"
+
+#: services/wallpapers/src/commons.rs
+#: services/wallpapers/src/museums.rs
+msgid "Cities"
+msgstr "Kota"
+
+#: services/wallpapers/src/commons.rs
+msgid "Architecture"
+msgstr "Arsitektur"
+
+#: services/wallpapers/src/commons.rs
+msgid "Night"
+msgstr "Malam"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} can’t be reached"
+msgstr "{who} tidak dapat dihubungi"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} is busy. Try again later."
+msgstr "{who} sedang sibuk. Coba lagi nanti."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} rejected the request. Try again tomorrow."
+msgstr "{who} menolak permintaan. Coba lagi besok."
+
+#: services/wallpapers/src/main.rs
+msgid "{who} sent an invalid response"
+msgstr "{who} mengirim respons yang tidak valid"
+
+#: services/wallpapers/src/main.rs
+msgid "{who} has no other images that fit this screen"
+msgstr "{who} tidak memiliki gambar lain yang sesuai dengan layar ini"
+
+#: services/wallpapers/src/main.rs
+msgid "No online source is selected"
+msgstr "Tidak ada sumber daring yang dipilih"
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t the wallpaper anymore"
+msgstr "Gambar ini bukan lagi gambar desktop"
+
+#: services/wallpapers/src/main.rs
+msgid "The image couldn’t be saved: {error}"
+msgstr "Gambar tidak dapat disimpan: {error}"
+
+#: services/wallpapers/src/memory.rs
+msgid "Picture"
+msgstr "Gambar"
+
+#: services/wallpapers/src/memory.rs
+msgid "{title} by {artist}"
+msgstr "{title} oleh {artist}"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Public domain"
+msgstr "Domain publik"
+
+#: services/wallpapers/src/museums.rs
+#: services/wallpapers/src/source.rs
+msgid "Unknown artist"
+msgstr "Seniman tidak diketahui"
+
+#: services/wallpapers/src/museums.rs
+msgid "Flowers"
+msgstr "Bunga"
+
+#: services/wallpapers/src/museums.rs
+msgid "Animals"
+msgstr "Hewan"
+
+#: services/wallpapers/src/museums.rs
+msgid "Impressionism"
+msgstr "Impresionisme"

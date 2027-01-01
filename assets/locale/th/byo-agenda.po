@@ -1,0 +1,282 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Event"
+msgstr "กิจกรรมใหม่"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "New Calendar"
+msgstr "ปฏิทินใหม่"
+
+#: apps/agenda/src/draw.rs
+msgid "Delete Event"
+msgstr "ลบกิจกรรม"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Day"
+msgstr "วัน"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Week"
+msgstr "สัปดาห์"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Month"
+msgstr "เดือน"
+
+#: apps/agenda/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/agenda/src/draw.rs
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+#: apps/agenda/src/draw.rs
+msgid "Turquoise"
+msgstr "เทอร์ควอยซ์"
+
+#: apps/agenda/src/draw.rs
+msgid "Green"
+msgstr "เขียว"
+
+#: apps/agenda/src/draw.rs
+msgid "Gold"
+msgstr "ทอง"
+
+#: apps/agenda/src/draw.rs
+msgid "Orange"
+msgstr "ส้ม"
+
+#: apps/agenda/src/draw.rs
+msgid "Red"
+msgstr "แดง"
+
+#: apps/agenda/src/draw.rs
+msgid "Pink"
+msgstr "ชมพู"
+
+#: apps/agenda/src/draw.rs
+msgid "Purple"
+msgstr "ม่วง"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendar"
+msgstr "ปฏิทิน"
+
+#: apps/agenda/src/draw.rs
+msgid "Navigation"
+msgstr "การนำทาง"
+
+#: apps/agenda/src/draw.rs
+msgid "View"
+msgstr "มุมมอง"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/lib.rs
+msgid "Calendars"
+msgstr "ปฏิทิน"
+
+#: apps/agenda/src/draw.rs
+msgid "Event"
+msgstr "กิจกรรม"
+
+#: apps/agenda/src/draw.rs
+msgid "Only this"
+msgstr "เฉพาะครั้งนี้"
+
+#: apps/agenda/src/draw.rs
+msgid "Future"
+msgstr "ครั้งต่อๆ ไป"
+
+#: apps/agenda/src/draw.rs
+msgid "Location"
+msgstr "สถานที่"
+
+#: apps/agenda/src/draw.rs
+msgid "All day"
+msgstr "ทั้งวัน"
+
+#: apps/agenda/src/draw.rs
+msgid "Starts"
+msgstr "เริ่ม"
+
+#: apps/agenda/src/draw.rs
+msgid "Ends"
+msgstr "สิ้นสุด"
+
+#: apps/agenda/src/draw.rs
+msgid "Repeat"
+msgstr "ทำซ้ำ"
+
+#: apps/agenda/src/draw.rs
+msgid "Until"
+msgstr "จนถึง"
+
+#: apps/agenda/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "วันที่ หรือ “{example}”"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "Alert"
+msgstr "เตือน"
+
+#: apps/agenda/src/draw.rs
+msgid "On day of event"
+msgstr "ในวันที่มีกิจกรรม"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 day before"
+msgstr "1 วันก่อน"
+
+#: apps/agenda/src/draw.rs
+msgid "1 week before"
+msgstr "1 สัปดาห์ก่อน"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "At time of event"
+msgstr "เมื่อถึงเวลากิจกรรม"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "5 minutes before"
+msgstr "5 นาทีก่อน"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "10 minutes before"
+msgstr "10 นาทีก่อน"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "30 minutes before"
+msgstr "30 นาทีก่อน"
+
+#: apps/agenda/src/draw.rs
+#: apps/agenda/src/settings.rs
+msgid "1 hour before"
+msgstr "1 ชั่วโมงก่อน"
+
+#: apps/agenda/src/draw.rs
+msgid "Link"
+msgstr "ลิงก์"
+
+#: apps/agenda/src/draw.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/agenda/src/draw.rs
+msgid "No Events"
+msgstr "ไม่มีกิจกรรม"
+
+#: apps/agenda/src/draw.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "อีก {count} รายการ"
+
+#: apps/agenda/src/lib.rs
+msgid "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+msgstr "บริการปฏิทินไม่ได้ทำงานอยู่ หรือปฏิทินไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/agenda/src/lib.rs
+msgid "You don’t have permission to change this calendar."
+msgstr "คุณไม่มีสิทธิ์เปลี่ยนแปลงปฏิทินนี้"
+
+#: apps/agenda/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/agenda/src/settings.rs
+msgid "Monday"
+msgstr "วันจันทร์"
+
+#: apps/agenda/src/settings.rs
+msgid "Saturday"
+msgstr "วันเสาร์"
+
+#: apps/agenda/src/settings.rs
+msgid "Sunday"
+msgstr "วันอาทิตย์"
+
+#: apps/agenda/src/settings.rs
+msgid "15 minutes"
+msgstr "15 นาที"
+
+#: apps/agenda/src/settings.rs
+msgid "30 minutes"
+msgstr "30 นาที"
+
+#: apps/agenda/src/settings.rs
+msgid "45 minutes"
+msgstr "45 นาที"
+
+#: apps/agenda/src/settings.rs
+msgid "1 hour"
+msgstr "1 ชั่วโมง"
+
+#: apps/agenda/src/settings.rs
+msgid "1½ hours"
+msgstr "1½ ชั่วโมง"
+
+#: apps/agenda/src/settings.rs
+msgid "2 hours"
+msgstr "2 ชั่วโมง"
+
+#: apps/agenda/src/settings.rs
+msgid "Default view"
+msgstr "มุมมองเริ่มต้น"
+
+#: apps/agenda/src/settings.rs
+msgid "First day of the week"
+msgstr "วันแรกของสัปดาห์"
+
+#: apps/agenda/src/settings.rs
+msgid "New events"
+msgstr "กิจกรรมใหม่"
+
+#: apps/agenda/src/settings.rs
+msgid "Duration"
+msgstr "ระยะเวลา"
+
+#: apps/agenda/src/settings.rs
+msgid "Not for all-day events"
+msgstr "ไม่รวมกิจกรรมทั้งวัน"
+
+#: apps/agenda/src/words.rs
+msgid "Every day"
+msgstr "ทุกวัน"
+
+#: apps/agenda/src/words.rs
+msgid "Every weekday"
+msgstr "ทุกวันทำงาน"
+
+#: apps/agenda/src/words.rs
+msgid "Every week"
+msgstr "ทุกสัปดาห์"
+
+#: apps/agenda/src/words.rs
+msgid "Every 2 weeks"
+msgstr "ทุก 2 สัปดาห์"
+
+#: apps/agenda/src/words.rs
+msgid "Every month"
+msgstr "ทุกเดือน"
+
+#: apps/agenda/src/words.rs
+msgid "Every year"
+msgstr "ทุกปี"

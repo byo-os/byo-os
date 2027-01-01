@@ -1,0 +1,788 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Не вдалося відкрити чернетку"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Цей лист уже надіслано"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "Пошта ще раз пробує додати його до папки «Надіслані»."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Не вдалося зберегти чернетку"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "Поштова служба не працює. Зміни буде збережено, коли вона стане доступною."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Не вдалося зберегти зміни. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Введіть принаймні одного отримувача."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Надсилання…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "Надсилання «{subject}»…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Пошта"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Скасувати надсилання"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Не вдалося надіслати повідомлення"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Вкласти"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Новий лист"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Отримати нову пошту"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Зберегти вкладення…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Додати обліковий запис…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Облікові записи"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Порожня папка"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Шукати на сервері"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Лист"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Редагувати чернетку"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Відповісти"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Відповісти всім"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Прочитано"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "З прапорцем"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Стисло переказати"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Архівувати"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "Спам"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Не спам"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Перемістити до"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Групувати за розмовами"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Лише непрочитані"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Завантажити зображення"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Показати як звичайний текст"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Показати всіх отримувачів"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Перезавантажити лист"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Папки"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Переслати"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Додати прапорець"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Відповідь і пересилання"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Архівування та видалення"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Усі вхідні"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Чернетки"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Вихідні"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "офлайн"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "потрібен вхід"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Пароль…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "не захищено"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Переглянути…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "замкнено"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Розблокувати"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Результати на сервері"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Результати"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Показати все"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "Поштова служба не працює, або Пошті не дозволено нею користуватися."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Немає облікових записів"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Немає непрочитаних листів"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Немає повідомлень"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Немає отримувачів"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Кому: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "Непрочитано"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Без теми"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Очікує надсилання"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Лист не вибрано"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} лист"
+msgstr[1] "{count} листи"
+msgstr[2] "{count} листів"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Позначити непрочитаним"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Позначити прочитаним"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Не вдалося надіслати цей лист. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Очікує надсилання. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Скасувати й редагувати"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Копія: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Показати менше"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "Ім’я відправника схоже на адресу ел. пошти, але цей лист надіслано з {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "Адреса {address} містить символи, схожі на інші. Можливо, відправник не той, за кого себе видає."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Відповіді надсилаються на інший домен, ніж у відправника."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Цей лист зашифровано, і його не можна показати."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} віддалене зображення не завантажено. Завантаживши його, ви можете дати відправнику знати, що прочитали цей лист."
+msgstr[1] "{count} віддалені зображення не завантажено. Завантаживши їх, ви можете дати відправнику знати, що прочитали цей лист."
+msgstr[2] "{count} віддалених зображень не завантажено. Завантаживши їх, ви можете дати відправнику знати, що прочитали цей лист."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Зберегти все…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, може запускатися як програма"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Пошту буде видалено з цього комп’ютера та із сервера. Цю дію не можна відмінити."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Відкрити це посилання?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Ця адреса містить незвичні символи. Вона може імітувати відомий вам вебсайт."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Цей вебсайт не зашифровано. Інші користувачі мережі можуть прочитати введені дані."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Зберегти чернетку"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Вкласти файли…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Видалити чернетку"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Текст із форматуванням"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Жирний"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Курсив"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Підкреслений"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Маркований список"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Нумерований список"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Цитата"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Додати посилання…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Прибрати посилання"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Показати копію та приховану копію"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Вкласти файли"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Додати посилання"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Стиль тексту"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Списки"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Вставити"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Кому"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Копія"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Прихована копія"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Тема"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Копія, прихована копія"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Від"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Додавання вкладення…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Адреса посилання"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "Видалено {count} лист"
+msgstr[1] "Видалено {count} листи"
+msgstr[2] "Видалено {count} листів"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "Архівовано {count} лист"
+msgstr[1] "Архівовано {count} листи"
+msgstr[2] "Архівовано {count} листів"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "Переміщено {count} лист"
+msgstr[1] "Переміщено {count} листи"
+msgstr[2] "Переміщено {count} листів"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "Переміщено в «Спам» {count} лист"
+msgstr[1] "Переміщено в «Спам» {count} листи"
+msgstr[2] "Переміщено в «Спам» {count} листів"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "Переміщено у «Вхідні» {count} лист"
+msgstr[1] "Переміщено у «Вхідні» {count} листи"
+msgstr[2] "Переміщено у «Вхідні» {count} листів"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "Листа тут ще немає"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Можливо, Пошта на цьому пристрої ще не отримала його або не має цього облікового запису."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Не вдалося виконати пошук на сервері"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Жодна програма не може відкрити цей елемент, або Пошті не дозволено відкривати інші програми."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Не вдалося відкрити цей елемент"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Він задовгий."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Засоби для письма вимкнено в Параметрах."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "Служба засобів для письма не працює, або Пошті не дозволено нею користуватися."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Не вдалося стисло переказати лист"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Не вдалося відкрити вкладення"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Не вдалося зберегти вкладення"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Не вдалося вкласти файл"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Не вдалося завершити дію"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Видалити {count} лист?"
+msgstr[1] "Видалити ці {count} листи?"
+msgstr[2] "Видалити ці {count} листів?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Це посилання не можна відкрити"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Воно не веде на вебсайт."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Служба, яка відкриває файли та посилання, не працює."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Зберегти тут"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Не вдалося з’єднатися із сервером"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Видалити {count} лист у цій папці?"
+msgstr[1] "Видалити всі {count} листи в цій папці?"
+msgstr[2] "Видалити всі {count} листів у цій папці?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Щохвилини"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "Кожні 5 хвилин"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "Кожні 15 хвилин"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "Кожні 30 хвилин"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Щогодини"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 секунд"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 секунд"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 секунд"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Запитати"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Перевіряти нову пошту"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Для серверів, які не сповіщають про нову пошту"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Сповіщення про нову пошту"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Читання"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Групувати за розмовами"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Завантажувати віддалені зображення"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Відправники можуть дізнатися, коли ви читаєте їхні листи"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Створення листів"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Час на скасування надсилання"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Обліковий запис"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Без змін"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Шифрування"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Додавання облікового запису"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Перевірте сервери"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Не вдалося перевірити справжність сервера"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Прибрати цей обліковий запис?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "Введіть пароль для {address}. Він зберігається в Паролях."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Прибирання…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Усе одно довіряти"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "Пошта шукає сервери за частиною вашої адреси після «@». Ви можете перевірити їх, перш ніж буде надіслано пароль."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Бачать отримувачі"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "Адреса ел. пошти"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Це відомі сервери цього постачальника."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "Ці сервери вказує постачальник."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Ці сервери вказує домен."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Для цієї адреси не вказано жодного сервера. Це лише припущення, тож уважно перевірте їх."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Дізнайтеся у свого постачальника, які сервери ввести."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Ваш пароль надсилається на ці сервери."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "Відкрити {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Вхідна пошта"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Вихідна пошта"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Ім’я користувача"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Без шифрування будь-хто в мережі може прочитати вашу пошту та пароль. Це дозволено лише для сервера на цьому комп’ютері."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Цей комп’ютер не довіряє сертифікату {server}. Хтось може перехоплювати з’єднання й отримати ваш пароль. Продовжуйте, лише якщо це ваш власний сервер і це його відбиток (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Раніше ви довіряли іншому сертифікату. Не продовжуйте, якщо не знаєте напевно, що його замінено."
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "Підпис"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Назва облікового запису"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "Пошту з {address} буде видалено з цього комп’ютера разом зі змінами, які ще не надійшли на сервер. Пошта на сервері залишиться."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Також видалити збережений пароль"

@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/keyboard/src/desk.rs
+msgid "Hide Keyboard"
+msgstr "ซ่อนแป้นพิมพ์"
+
+#: services/keyboard/src/desk.rs
+msgid "Show Keyboard"
+msgstr "แสดงแป้นพิมพ์"
+
+#: services/keyboard/src/desk.rs
+#: services/keyboard/src/service.rs
+msgid "On-Screen Keyboard"
+msgstr "แป้นพิมพ์บนหน้าจอ"
+
+#: services/keyboard/src/draw.rs
+msgid "Go"
+msgstr "ไป"

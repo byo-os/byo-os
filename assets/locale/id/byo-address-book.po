@@ -1,0 +1,353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "Tanpa nama"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "Jalan"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "Baris alamat 2"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "Kode pos"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "Kota"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "Negara"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "Situs web"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "Gelar depan"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "Nama depan"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "Nama tengah"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "Nama belakang"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "Gelar belakang"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "Nama panggilan"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "Perusahaan"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "Departemen"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "Jabatan"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "Kontak Baru"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "Grup Baru"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "Ekspor Semua…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "Kartu"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "Kirim Email"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "Grup"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "Gabungkan yang Dipilih"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "Tampilkan Duplikat"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "Ganti Nama Grup"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "Hapus Grup"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "Urutkan Menurut Nama Belakang"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "Urutkan Menurut Nama Depan"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "Layar Penuh"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "Email Semua"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "Kontak"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "Semua Kontak"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "Buku alamat"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "Duplikat"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "Hasil"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "Gabungkan Semua"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} kartu"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "Gabungkan"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "Layanan kontak tidak berjalan"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "Tidak Ada Kontak yang Dipilih"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "Tidak Ada Kontak"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} kontak"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "Ponsel"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "Rumah"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "Kantor"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "Ponsel kantor"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "Utama"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "Faks"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "Faks rumah"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "Faks kantor"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "Pager"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "Mobil"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "Telepon"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "Email"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "Peta"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "Pesan"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} tahun"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "Ulang Tahun"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "Catatan"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "Kontak baru"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "Edit kontak"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "Bidang Lainnya"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} atau {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "Pilih Foto…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "Hapus Foto"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "Label"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "Layanan kontak tidak berjalan, atau Kontak tidak diizinkan menggunakannya."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "Anda tidak memiliki izin untuk membuat perubahan ini."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "Buku alamat"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "Pembersihan"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "Tidak ada aplikasi yang dapat membuka tautan, atau Kontak tidak diizinkan membuka aplikasi lain."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Item ini tidak dapat dibuka"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "Kontak tidak dapat disimpan"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "Nama grup tidak dapat diganti"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Tindakan tidak dapat diselesaikan"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "Grup Baru {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Layanan yang membuka file dan tautan tidak berjalan."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "Gambar"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "Buku alamat pertama"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "Urutkan menurut"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "Buku alamat default"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "Untuk kontak baru, jika tidak ada buku alamat yang dipilih"

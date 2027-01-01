@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "Міжнародна (США)"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Хіраґана"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Катакана"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Напівширинна катакана"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Повноширинна латиниця"
+
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Латиниця"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Хангиль"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Китайська"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "Англійська"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Завантаження словників"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Завантажити словники"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Сховати клавіатуру"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Показати клавіатуру"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "Завантаження словника «{name}»: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "Завантаження словника «{name}»"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "Не вдалося завантажити словник «{name}»: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "Словник «{name}» не встановлено"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Японська"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Корейська (2 набори)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Корейська (3 набори)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Китайська, спрощена (піньїнь)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Китайська, традиційна (піньїнь)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Китайська, традиційна (чжуїнь)"

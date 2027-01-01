@@ -1,0 +1,90 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "प्लेबैक"
+
+#: apps/player/src/draw.rs
+msgid "Play or Pause"
+msgstr "चलाएँ या पॉज़ करें"
+
+#: apps/player/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "10 सेकंड आगे जाएँ"
+
+#: apps/player/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "10 सेकंड पीछे जाएँ"
+
+#: apps/player/src/draw.rs
+msgid "Faster"
+msgstr "और तेज़"
+
+#: apps/player/src/draw.rs
+msgid "Slower"
+msgstr "और धीमा"
+
+#: apps/player/src/draw.rs
+msgid "Normal Speed"
+msgstr "सामान्य गति"
+
+#: apps/player/src/draw.rs
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+#: apps/player/src/draw.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/player/src/draw.rs
+msgid "Playlist"
+msgstr "प्लेलिस्ट"
+
+#: apps/player/src/draw.rs
+msgid "Open videos or music to play them"
+msgstr "वीडियो या संगीत चलाने के लिए उन्हें खोलें"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Audio"
+msgstr "ऑडियो"
+
+#: apps/player/src/draw.rs
+msgctxt "menu"
+msgid "Subtitles"
+msgstr "सबटाइटल"
+
+#: apps/player/src/draw.rs
+msgid "Volume Up"
+msgstr "वॉल्यूम बढ़ाएँ"
+
+#: apps/player/src/draw.rs
+msgid "Volume Down"
+msgstr "वॉल्यूम घटाएँ"
+
+#: apps/player/src/main.rs
+msgid "Player"
+msgstr "प्लेयर"
+
+#: apps/player/src/main.rs
+msgid "Videos and music"
+msgstr "वीडियो और संगीत"
+
+#: apps/player/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/player/src/settings.rs
+msgid "Play the next file automatically"
+msgstr "अगली फ़ाइल अपने-आप चलाएँ"
+
+#: apps/player/src/settings.rs
+msgid "Resize the window to fit the video"
+msgstr "विंडो का आकार वीडियो के अनुसार बदलें"

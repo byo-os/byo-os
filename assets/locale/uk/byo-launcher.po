@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — з пристрою «{device}»"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — з телефона"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Усі програми"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Інтернет"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Офіс"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "Графіка"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Аудіо та відео"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Розробка"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Ігри"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Навчання"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Утиліти"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "Пришпилені"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Домашня папка"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Відкрити у Файлах"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Відкрити вікно програми «{app}»"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Розгрупувати"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Прибрати з Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Додати в Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Показати всі вікна"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Показати консоль"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Тримати в Dock або на панелі завдань"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Тримати в Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Тримати на панелі завдань"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Показати робочий стіл"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Розмістити ліворуч"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Розмістити внизу"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Розмістити праворуч"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Розмістити вгорі"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Ховати автоматично"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Показувати тло"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Згортати в іконку програми"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Прибрати з панелі завдань"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Показувати файли на робочому столі"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Іконки"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Папки"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Немає пришпилених програм"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Згорнути"

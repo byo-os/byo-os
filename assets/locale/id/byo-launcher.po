@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — Dari {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — Dari Telepon"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Semua Aplikasi"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Internet"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Perkantoran"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "Grafis"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Audio dan Video"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Pengembangan"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Permainan"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Pendidikan"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Utilitas"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "Disematkan"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Rumah"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Buka di File"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Jendela terbuka dari {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Pisahkan Grup"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Hapus dari Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Tambah ke Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Tampilkan Semua Jendela"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Tampilkan Konsol"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Simpan di Dock atau Bilah Tugas"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Simpan di Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Simpan di Bilah Tugas"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Tampilkan Desktop"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Posisikan di Kiri"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Posisikan di Bawah"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Posisikan di Kanan"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Posisikan di Atas"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Sembunyikan Otomatis"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Tampilkan Latar Belakang"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Minimalkan ke Ikon Aplikasi"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Hapus dari Bilah Tugas"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Tampilkan File di Desktop"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Ikon"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Folder"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Tidak ada aplikasi yang disematkan"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Minimalkan"

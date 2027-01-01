@@ -1,0 +1,402 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "Kan visa"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "Kan lägga till"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "Kan ändra"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "Du kan öppna den och lägga till filer"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "Du kan öppna och ändra den"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "Du kan öppna den"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "dina enheter"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "Med {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "På ”{device}”"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} konflikt"
+msgstr[1] "{count} konflikter"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "Förbereder …"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "Väntar på en anslutning"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "Misslyckades"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "Alla med länken kan skicka filer"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "Alla med länken kan hämta den"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} fil mottagen"
+msgstr[1] "{count} filer mottagna"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "Kopiera länk"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "Stoppa …"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "Tjänsten för delade mappar körs inte"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "På den här enheten"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "Personer, grupper och dina andra enheter kan öppna den eller behålla en kopia som alltid är uppdaterad."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "Dela en mapp"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "På andra enheter"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "Du kan inte läsa innehållet i dem."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "Lagras åt andra"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "För personer utan en ansluten enhet. En länk kan öppnas i vilken webbläsare som helst."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "Länkar"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "Få filer från någon"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "Be om filer …"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "I närheten"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "Telefoner och datorer i nätverket med appen LocalSend kan skicka filer. Du tillfrågas alltid."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "Ta emot från LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "Alla som du är ansluten till har redan den här mappen."
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "Inte delad än"
+
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "Med"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "Alla delade mappar"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "Delad med"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "Filerna finns även utan anslutning och tar upp utrymme på den här enheten."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "Behåll på den här enheten"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "Behåll på den här enheten"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "Sluta dela …"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "Sluta uppdatera …"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "Pausa uppdatering"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "Två enheter som använder ett kodförråd samtidigt kan skada det."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Ta med Git-kodförråd"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "De ändrades på två enheter samtidigt. Behåll den version som du vill ha och radera den andra."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} fil med två versioner"
+msgstr[1] "{count} filer med två versioner"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "Kodförråd, databaser och virtuella maskiner skulle skadas om de kopierades medan de används."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} objekt inte uppdaterat"
+msgstr[1] "{count} objekt inte uppdaterade"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "Det går långsamt att uppdatera mappar med väldigt många filer."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "Många filer"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "Filer med två versioner"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "Inte uppdaterade"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "Inga filer"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "Någon du känner kan lagra en kopia som bara du kan läsa. Spara återställningsbladet, eftersom ingen kan öppna kopian utan det om du förlorar dina enheter."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "Krypterade kopior (beta)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "Återställningsblad …"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "Be om lagring"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "Det gick inte att dela mappen"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "Mappen kan inte behållas på den här enheten"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "Filerna kan inte visas"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "Återställningsbladet kan inte visas"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "Tjänsten för delade mappar körs inte."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "Återställningsblad för ”{name}”"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "Mappen är fortfarande delad"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "Mappen finns fortfarande kvar på den här enheten"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "Det gick inte att ta bort den krypterade kopian"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "Återställningsblad för {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "Spara återställningsblad"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "Det gick inte att spara återställningsbladet"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "Det gick inte att pausa mappen"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "Det gick inte att ändra detta"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "Vill du sluta dela {name} med en länk?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "Länken slutar fungera, även för dem som redan har den."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "Sluta dela"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "Dela en mapp"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "Välj"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "Det gick inte att lägga till den krypterade kopian"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "Vill du ta bort den krypterade kopian på ”{device}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "Mappen kan inte längre återskapas därifrån. Dess filer på dina enheter blir kvar."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "Vill du sluta dela ”{name}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "Mappen blir kvar på den här enheten. Kopior på andra enheter blir kvar där men uppdateras inte längre."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "Vill du sluta uppdatera ”{name}” på den här enheten?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "Filerna blir kvar på den här enheten men uppdateras inte längre."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "Sluta uppdatera"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "Vill du radera den krypterade kopian för ”{name}”?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "Om ägaren inte har någon annan kopia går filerna förlorade. Du kan inte ångra den här åtgärden."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "Det gick inte att öppna mappen"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "En borttagen enhet"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "Dina enheter"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "Inte längre ansluten"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (barn)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (vuxna)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (organisatörer)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (administratörer)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (medlemmar)"

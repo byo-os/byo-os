@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "پویش جدید"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "پویش پوشه…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "پویش دوباره"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "توقف پویش"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "پویش دوبارهٔ پوشهٔ انتخاب‌شده"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "رونوشت مسیر"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "فهرست و نقشه"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "فقط نقشه"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "فقط فهرست"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "انتخاب پوشهٔ دربرگیرنده"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "نمایش یا پنهان کردن نوار کناری"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "مصرف دیسک"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "انواع"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "نقشهٔ پرونده‌ها"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "نما"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "حجم‌ها"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "حجمی یافت نشد"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "پوشه‌ها"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "خانه"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "پویش"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "پوشهٔ دیگر"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} از {total} موجود است"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "در حال پویش «{name}»"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "«{name}» خوانده نشد."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "برخی پوشه‌ها خوانده نشدند، بنابراین اندازهٔ آن‌ها در نظر گرفته نشده است."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "پویش متوقف شد، بنابراین اندازه‌ها کامل نیستند."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "قابل خواندن نیست"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "حجم دیگر"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "در جای دیگری شمرده شده"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "در فضای ابری"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "پویش نشده"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "پیوند"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "پرونده‌های کوچک در {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "واگرد انتقال به زباله‌دان"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "ازنو انتقال به زباله‌دان"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "«{name}» بازیابی نشد"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "«{name}» به زباله‌دان منتقل نشد"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "صدا"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "بایگانی‌ها و تصویرهای دیسک"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "برنامه‌ها"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "کد منبع"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "داده"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "نمی‌توان «{name}» را باز کرد"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "نام آن نویسه‌هایی دارد که پشتیبانی نمی‌شوند."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "انتخاب پوشه"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "«{name}» به زباله‌دان منتقل شد. برای آزاد شدن فضای آن، زباله‌دان را خالی کنید."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "برنامه‌ای برای این نوع پرونده نیست."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "این مورد باز نشد"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "اندازه‌ها"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "اندازه روی دیسک"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "اندازهٔ پرونده"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "در نظر گرفتن حجم‌های دیگر"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "از پویش بعدی اعمال می‌شود"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} پرونده"
+msgstr[1] "{count} پرونده"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}٪"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}٪"

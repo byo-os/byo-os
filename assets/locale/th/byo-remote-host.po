@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "ระยะไกล"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "หน้าจอ {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "อุปกรณ์อีกเครื่อง"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "คอมพิวเตอร์อีกเครื่อง"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "คอมพิวเตอร์อีกเครื่องจะเห็นทุกอย่างบนหน้าจอนี้ หากให้ควบคุมด้วย เครื่องนั้นจะใช้แอปและไฟล์ทั้งหมดของคุณได้ คุณเลิกแชร์ได้ทุกเมื่อในแถบเมนู"
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "อนุญาตให้ “{name}” ควบคุมหน้าจอนี้หรือไม่"
+
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "ดูเท่านั้น"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "เดสก์ท็อประยะไกล"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "เริ่มการเข้าถึงระดับผู้ดูแลระบบแล้ว"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "เริ่มแชร์หน้าจอแล้ว"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "“{name}” มีสิทธิ์ผู้ดูแลระบบ"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "“{name}” ดูและควบคุมหน้าจอนี้ได้"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "“{name}” ดูหน้าจอนี้ได้"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "เลิกเชื่อมต่อ “{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "กำลังแสดงหน้าจอ"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "กำลังเชื่อมต่อกับ “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "กำลังรอการอนุมัติบน “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "“{name}” แสดงหน้าจอของคอมพิวเตอร์เครื่องนี้อยู่"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "กำลังรอ “{name}”…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "เลิกแสดงบน “{name}”"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "เลิกแชร์"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "แชร์หน้าจอกับอุปกรณ์ {count} เครื่องอยู่"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "การแชร์หน้าจอ"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "แสดงหน้าจอไม่ได้"

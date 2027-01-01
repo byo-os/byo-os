@@ -1,0 +1,273 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer…"
+msgstr "Додати комп’ютер…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command…"
+msgstr "Виконати команду…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove Computer…"
+msgstr "Прибрати комп’ютер…"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "menu"
+msgid "Computer"
+msgstr "Комп’ютер"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Refresh Apps"
+msgstr "Оновити програми"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Install Helper…"
+msgstr "Установити допоміжну програму…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Use Linked Devices in Terminals"
+msgstr "Використовувати зв’язані пристрої в терміналах"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Full Screen"
+msgstr "Повний екран"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remote Apps"
+msgstr "Віддалені програми"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add Computer"
+msgstr "Додати комп’ютер"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Run Command"
+msgstr "Виконати команду"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Not responding"
+msgstr "Не відповідає"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Повторне з’єднання…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost"
+msgstr "З’єднання втрачено"
+
+#: apps/remote-apps/src/draw.rs
+#: apps/remote-apps/src/main.rs
+msgid "Can’t connect"
+msgstr "Не вдалося з’єднатися"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The remote apps service isn’t running"
+msgstr "Служба віддалених програм не працює"
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Computers"
+msgstr "Немає комп’ютерів"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add a computer to use its apps and files over SSH."
+msgstr "Додайте комп’ютер, щоб користуватися його програмами й файлами через SSH."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No Apps"
+msgstr "Немає програм"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Only apps that work with BYO/OS are shown."
+msgstr "Показано лише програми, які працюють із BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Linked device"
+msgstr "Зв’язаний пристрій"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{state}, {number} ms"
+msgstr "{state}, {number} мс"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Reconnect"
+msgstr "З’єднатися знову"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the helper…"
+msgstr "Установлення допоміжної програми…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper isn’t installed on this computer"
+msgstr "На цьому комп’ютері не встановлено допоміжної програми"
+
+#: apps/remote-apps/src/draw.rs
+msgid "The helper on this computer is a different version"
+msgstr "Версія допоміжної програми на цьому комп’ютері відрізняється"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Update…"
+msgstr "Оновити…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "It lists the apps there, and keeps them running while the connection is lost."
+msgstr "Вона надає список програм і підтримує їхню роботу, поки з’єднання втрачено."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Helper"
+msgstr "Допоміжна програма"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open apps"
+msgstr "Відкриті програми"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Opening…"
+msgstr "Відкриття…"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Connection lost. The app is still running on the other computer."
+msgstr "З’єднання втрачено. Програма досі працює на іншому комп’ютері."
+
+#: apps/remote-apps/src/draw.rs
+msgid "No longer running"
+msgstr "Більше не працює"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Open Again"
+msgstr "Відкрити знову"
+
+#: apps/remote-apps/src/draw.rs
+msgid "{count} other app doesn’t work with BYO/OS."
+msgid_plural "{count} other apps don’t work with BYO/OS."
+msgstr[0] "Ще {count} програма не працює з BYO/OS."
+msgstr[1] "Ще {count} програми не працюють із BYO/OS."
+msgstr[2] "Ще {count} програм не працюють із BYO/OS."
+
+#: apps/remote-apps/src/draw.rs
+msgid "Apps"
+msgstr "Програми"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Remove from Launcher"
+msgstr "Прибрати з панелі запуску"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Add to Launcher"
+msgstr "Додати на панель запуску"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Optional"
+msgstr "Необов’язково"
+
+#: apps/remote-apps/src/draw.rs
+msgctxt "network"
+msgid "Port"
+msgstr "Порт"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Devices of other people"
+msgstr "Пристрої інших людей"
+
+#: apps/remote-apps/src/draw.rs
+msgid "Installing the Helper"
+msgstr "Установлення допоміжної програми"
+
+#: apps/remote-apps/src/main.rs
+msgid "There is no connection to this computer."
+msgstr "Немає з’єднання із цим комп’ютером."
+
+#: apps/remote-apps/src/main.rs
+msgid "It no longer exists."
+msgstr "Цього більше не існує."
+
+#: apps/remote-apps/src/main.rs
+msgid "No app can open this item."
+msgstr "Жодна програма не може відкрити цей елемент."
+
+#: apps/remote-apps/src/main.rs
+msgid "The remote apps service isn’t responding."
+msgstr "Служба віддалених програм не відповідає."
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change the launcher"
+msgstr "Не вдалося змінити панель запуску"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t install the helper on “{name}”"
+msgstr "Не вдалося встановити допоміжну програму на «{name}»"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t remove this computer"
+msgstr "Не вдалося прибрати цей комп’ютер"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t run the command"
+msgstr "Не вдалося виконати команду"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t change your SSH configuration"
+msgstr "Не вдалося змінити вашу конфігурацію SSH"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t disconnect"
+msgstr "Не вдалося від’єднатися"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t refresh the list"
+msgstr "Не вдалося оновити список"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t show the files"
+msgstr "Не вдалося показати файли"
+
+#: apps/remote-apps/src/main.rs
+msgid "Run a command on “{name}”"
+msgstr "Виконання команди на «{name}»"
+
+#: apps/remote-apps/src/main.rs
+msgid "The command has to be an app that works with BYO/OS. It quits when the connection is lost."
+msgstr "Команда має бути програмою, яка працює з BYO/OS. Вона завершується, коли з’єднання втрачено."
+
+#: apps/remote-apps/src/main.rs
+msgid "Run"
+msgstr "Запустити"
+
+#: apps/remote-apps/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Прибрати «{name}»?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Its apps are also removed from the launcher and the dock of this computer. Nothing changes on the other computer."
+msgstr "Його програми також буде прибрано з панелі запуску та Dock цього комп’ютера. На іншому комп’ютері нічого не зміниться."
+
+#: apps/remote-apps/src/main.rs
+msgid "Install the helper on “{name}”?"
+msgstr "Установити допоміжну програму на «{name}»?"
+
+#: apps/remote-apps/src/main.rs
+msgid "byo-remote-helper is copied to ~/.local/bin on that computer. It lists the apps there, and keeps them running while the connection is lost. If there is none for its system yet, it is built first."
+msgstr "byo-remote-helper буде скопійовано в ~/.local/bin на тому комп’ютері. Ця програма надає список програм і підтримує їхню роботу, поки з’єднання втрачено. Якщо для його системи її ще немає, спершу її буде зібрано."
+
+#: apps/remote-apps/src/main.rs
+msgid "One line is added to ~/.ssh/config, so that commands such as “ssh laptop” work in any terminal. Devices are included once you’ve connected to them here."
+msgstr "До ~/.ssh/config буде додано один рядок, щоб команди на зразок «ssh laptop» працювали в будь-якому терміналі. Пристрої додаються, щойно ви звідси з’єднаєтеся з ними."
+
+#: apps/remote-apps/src/main.rs
+msgid "Use linked devices in terminals?"
+msgstr "Використовувати зв’язані пристрої в терміналах?"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t stop it"
+msgstr "Не вдалося зупинити"
+
+#: apps/remote-apps/src/main.rs
+msgid "Can’t open the app"
+msgstr "Не вдалося відкрити програму"

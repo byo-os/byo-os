@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "Gunakan server di komputer ini?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "Kirim ucapan Anda ke {name}?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "Gunakan layanan daring untuk dikte?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "Masukkan alamat server yang mendukung API transkripsi OpenAI."
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "Ucapan Anda dikirim ke server ini. Server berjalan di komputer ini, tetapi dapat meneruskan rekaman ke pihak lain."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Saat Anda mendikte, rekaman suara Anda dikirim ke {name} melalui sambungan terenkripsi. Ketentuannya berlaku untuk rekaman itu, dan Anda mungkin dikenai biaya. Tidak ada yang dikirim saat Anda tidak mendikte."
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "Saat Anda mendikte, rekaman suara Anda dikirim ke {name} tanpa enkripsi, jadi orang lain di jaringan dapat mendengarkan. Ketentuannya berlaku untuk rekaman itu, dan Anda mungkin dikenai biaya. Tidak ada yang dikirim saat Anda tidak mendikte."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "Masukkan alamat server, seperti api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "Masukkan nama model."
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "Kunci hanya boleh berisi huruf, angka, dan simbol, tanpa spasi."
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "Dikte Daring"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "Server"
+
+#: services/dictation/src/consent.rs
+msgid "Model"
+msgstr "Model"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "Kunci"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "Kunci telah disimpan. Biarkan bidang kosong untuk mempertahankannya."
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "Kunci disimpan dalam file di komputer ini yang hanya dapat dibaca oleh Anda."
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "Jangan Izinkan Lagi"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "Dikte"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "Dikirim ke {who}"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "Pengenal ucapan tidak dapat dimulai."
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "Pengenal ucapan berhenti tiba-tiba."
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} tidak merespons."
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} tidak menerima kunci. Periksa kunci di pengaturan Dikte."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} tidak memiliki model “{model}”."
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} tidak menerima permintaan lagi dari Anda saat ini."
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} menyatakan: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} menjawab dengan status {status}."
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Ini memerlukan curl, yang belum diinstal."
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "Jawaban {name} bukan teks dari sebuah rekaman."
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "Ucapan Anda diubah menjadi teks di komputer ini. Ucapan tidak direkam atau dikirim ke mana pun."
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "Ucapan Anda dikirim ke {who}, yang mengubahnya menjadi teks."
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "Izinkan Dikte menggunakan mikrofon?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "Pengenal ucapan tidak dapat ditemukan."
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "Kunci tidak dapat disimpan: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "Kunci tidak dapat dihapus: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "Dikte tidak tersedia"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "Mikrofon tidak bersuara. Periksa apakah mikrofon tersambung dan tidak dibisukan."
+
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "Menulis…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "Pilih bidang teks"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "Memulai…"
+
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "Mendengarkan"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "Model ucapan tidak dapat dibuka."

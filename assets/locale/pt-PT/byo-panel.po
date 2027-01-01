@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Todo o dia"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Evento"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Nenhum evento"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Abrir Calendário"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} h"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "{time} até à carga completa"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "A carregar"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Totalmente carregada"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Ligada à corrente, não está a carregar"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "{time} restantes"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "A utilizar a bateria"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "A ligar a {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Não incomodar"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Baixo consumo"
+
+#: apps/panel/src/controls.rs
+msgid "Balanced"
+msgstr "Equilibrado"
+
+#: apps/panel/src/controls.rs
+msgid "Performance"
+msgstr "Desempenho"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Há uma câmara a ser utilizada"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}” está a ser utilizada"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Nenhuma notificação"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Nada em reprodução"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Aplicação"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Menus de {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Modo escuro"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Discreto"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Rodar"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Horizontal"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Captura de ecrã"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Gravar"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Suspender"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Reiniciar…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Desligar…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Terminar sessão…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Acerca deste computador"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Forçar a terminar…"
+
+#: apps/panel/src/system.rs
+msgid "Lock Screen"
+msgstr "Bloquear ecrã"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Reiniciar o computador?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Todas as apps serão fechadas. As alterações não guardadas perder-se-ão."
+
+#: apps/panel/src/system.rs
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Desligar o computador?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Desligar"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Terminar sessão?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Terminar sessão"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Forçar a terminar"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Se uma app não responder, selecione-a e escolha “Forçar a terminar”."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (não responde)"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done} de {total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done} de {total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "em pausa"
+
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "a aguardar"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Nenhuma tarefa"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Abrir Gestor de tarefas"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Em reprodução"
+
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Tarefas"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Espaços de trabalho"
+
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Janelas"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Definições rápidas"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Meteorologia"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Área de transferência"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Método de introdução"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Abrir Meteorologia"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Mín. {low}, máx. {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Atualizado {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Mostrar todas as janelas"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Mostrar janelas desta app"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Mostrar secretária"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Novo espaço de trabalho"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Ecrã completo"

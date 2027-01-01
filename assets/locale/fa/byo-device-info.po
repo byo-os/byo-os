@@ -1,0 +1,1042 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "ذخیرهٔ گزارش…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "ذخیرهٔ گزارش با نام‌ها، نشانی‌ها و شماره‌سریال‌ها…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "رونوشت بخش"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "بخش قبلی"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "بخش بعدی"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "اطلاعات دستگاه"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "نتایج جستجو"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} نتیجه"
+msgstr[1] "{count} نتیجه"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "بخش‌ها"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "در حال گردآوری اطلاعات…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "اطلاعاتی در دسترس نیست"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "این رایانه"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "نرم‌افزارهای پشتیبان"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "ماشین مجازی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "لپ‌تاپ"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "رایانهٔ لوحی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "همه‌دریک"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "سرور"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "تک‌بُرد"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "مدل"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "پردازنده"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "گرافیک"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "برد اصلی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "میان‌افزار"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "شماره‌سریال"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "سامانه"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "سیستم‌عامل"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "هسته"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "مدت روشن بودن"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "خانوادهٔ {family}، مدل {model}، استپینگ {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "سازنده"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "معماری"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "ریزکد"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "پردازنده‌ها"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "هسته‌ها"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "رشته‌ها"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "بیشترین بسامد"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "کمترین بسامد"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "تنظیم‌گر بسامد"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "قابلیت‌ها"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "پشتیبانی می‌شود"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "دادهٔ L{level}"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "دستورالعمل L{level}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "حافظه‌های نهان"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "پرونده‌های موجود در حافظهٔ نهان"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "در انتظار نوشته شدن"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "مشترک"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "نصب‌شده"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "ماژول {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "سرعت"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "شماره قطعه"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "راه‌انداز"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "نسخهٔ راه‌انداز"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "در حال استفاده"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "حافظهٔ در حال استفاده"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "گذرگاه"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "شناسه"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "نمایشگر داخلی"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} اینچ ({width} × {height} سانتی‌متر)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "وضوح اصلی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "تاریخ ساخت"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "متصل به"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "سامانه"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "پوشه‌های خانه"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "راه‌اندازی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "کارت حافظه"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "درایو نوری"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "دیسک مجازی"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "دیسک جداشدنی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "دیسک سخت"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "پارتیشن {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "وای‌فای"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "اترنت"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "پل"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN یا ماشین مجازی"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "مجازی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "نشانی‌ها"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "مسیریاب"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "سیگنال"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "دریافت‌شده"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "ارسال شد"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "نشانی MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "سرورهای DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "آداپتور {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "رابط"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "تراشه‌ها"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "دستگاه ناشناخته"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "برق"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "نسخهٔ USB"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "درگاه"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "سازندهٔ کارت"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "پیوند"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "صفحهٔ لمسی"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "صفحهٔ لمسی"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "دستهٔ بازی"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "موشی"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "دکمه‌ها"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "داخلی"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "داخلی (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "داخلی (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "اتصال"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "منبع برق ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "متصل به برق، بدون شارژ شدن"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "در حال شارژ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "در حال مصرف باتری"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "پر"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "باتری ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "سطح"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "سلامت"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "ظرفیت شارژ کامل"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "تعداد چرخه‌ها"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "ولتاژ"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "فناوری"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "دمای {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} دور بر دقیقه"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "فن {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "توان {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "ولتاژ {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "جریان {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "دماها"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "ساخت هسته"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "بسته‌ها"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "پردازنده ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "گرافیک ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "دیسک ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "برد اصلی ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "وای‌فای ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} بایت"
+msgstr[1] "{count} بایت"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "فعالیت"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "میانگین بار (۱، ۵ و ۱۵ دقیقه)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "مصرف هسته‌ها"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "هستهٔ {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "مصرف"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "موجود"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "حافظهٔ مبادله در حال استفاده"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "جداشدنی، فقط‌خواندنی"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "جداشدنی"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "فقط‌خواندنی"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "قالب"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "نقطهٔ سوار شدن"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "شناسهٔ مدل"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "شمارهٔ مدل"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID سخت‌افزار"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "کارایی"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "کم‌مصرف"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "سطح {number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "بسامد"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "هسته‌های {name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "دستورالعمل L1"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "دادهٔ L1"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "ماژول"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "روشن، نمایشگر اصلی"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "وضوح"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "مقیاس‌شده به"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "دیسک"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "داخلی"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "خارجی"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "مکان"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "کانال"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "سیگنال و نویز"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "امنیت"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "آداپتور"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "تراشه"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "چپ {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "راست {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "جعبه {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "خروجی و ورودی"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "خروجی"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "ورودی"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "پیش‌فرض برای"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "کانال‌های خروجی"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "کانال‌های ورودی"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "نرخ نمونه‌برداری"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "شکاف"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "سرعت اتصال"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "پهنای اتصال"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "موشی یا صفحهٔ لمسی"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "لمس یا قلم"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "وضعیت سلامت"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "منبع برق"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "دیسک راه‌اندازی"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "System Integrity Protection"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "کاربر"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}، {time} باقی مانده"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "در حال گردآوری اطلاعات این رایانه"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "ذخیرهٔ گزارش"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "متن"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "گزارش ذخیره نشد"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "نمایشگرها"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "بلوتوث"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "دستگاه‌های ورودی"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "حسگرها"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "نرم‌افزار"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} از {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} روز"
+msgstr[1] "{count} روز"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ساعت"
+msgstr[1] "{count} ساعت"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} دقیقه"
+msgstr[1] "{count} دقیقه"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "کمتر از یک دقیقه"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "اطلاعات دستگاه، {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "نسخهٔ {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (پیشنهادی)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "مقیاس"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "بی‌صدا"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "بلندی صدا"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "اتصال وای‌فای"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "اتصال اترنت"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "اتصال VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "اتصال {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "قدرت سیگنال"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "رمزنگاری‌شده"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "وضعیت کنونی"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "زمان تا شارژ کامل"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "زمان باقی‌مانده"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "کم‌مصرف"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "متعادل"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "کارایی بالا"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "حالت برق"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "مؤلفه‌های میزکار"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "پاسخ نمی‌دهد"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "در حال اجرا"

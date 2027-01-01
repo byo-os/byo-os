@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” was restarted."
+msgstr "Tjänsten ”{name}” startades om."
+
+#: services/apps/src/crashes.rs
+msgid "The service “{name}” is no longer running."
+msgstr "Tjänsten ”{name}” körs inte längre."
+
+#: services/apps/src/crashes.rs
+msgid "A part of the desktop quit unexpectedly"
+msgstr "En del av skrivbordet avslutades oväntat"
+
+#: services/apps/src/crashes.rs
+msgid "Report…"
+msgstr "Rapportera …"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” quit unexpectedly"
+msgstr "”{name}” avslutades oväntat"
+
+#: services/apps/src/crashes.rs
+msgid "Reopen"
+msgstr "Öppna igen"
+
+#: services/apps/src/crashes.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "Det gick inte att öppna ”{name}”"
+
+#: services/apps/src/crashes.rs
+msgid "Show Details"
+msgstr "Visa detaljer"

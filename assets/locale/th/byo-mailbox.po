@@ -1,0 +1,770 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "เปิดฉบับร่างไม่ได้"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "ข้อความนี้ส่งไปแล้ว"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "เมลกำลังลองเพิ่มข้อความลงในโฟลเดอร์ “ส่งแล้ว” อีกครั้ง"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "บันทึกฉบับร่างไม่ได้"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "บริการเมลไม่ได้ทำงานอยู่ การเปลี่ยนแปลงจะถูกบันทึกเมื่อบริการพร้อมใช้งาน"
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "บันทึกการเปลี่ยนแปลงไม่ได้ {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "ป้อนผู้รับอย่างน้อยหนึ่งคน"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "กำลังส่ง…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "กำลังส่ง “{subject}”…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "เมล"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "เลิกส่ง"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "ส่งข้อความไม่ได้"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "แนบ"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "ข้อความใหม่"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "รับเมลใหม่"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "บันทึกไฟล์แนบ…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "เพิ่มบัญชี…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "บัญชี"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "ล้างโฟลเดอร์"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "ค้นหาบนเซิร์ฟเวอร์"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "ข้อความ"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "แก้ไขฉบับร่าง"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "ตอบกลับ"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "ตอบกลับทุกคน"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "อ่านแล้ว"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "ติดธงไว้"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "สรุป"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "เก็บถาวร"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "อีเมลขยะ"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "ไม่ใช่อีเมลขยะ"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "ย้ายไปที่"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "จัดระเบียบตามการสนทนา"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "เฉพาะที่ยังไม่ได้อ่าน"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "โหลดรูปภาพ"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "แสดงเป็นข้อความธรรมดา"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "แสดงผู้รับทั้งหมด"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "โหลดข้อความใหม่"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "ส่งต่อ"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "ติดธง"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "ตอบกลับและส่งต่อ"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "เก็บถาวรและลบ"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "กล่องขาเข้าทั้งหมด"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "กล่องขาเข้า"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "ฉบับร่าง"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "กล่องขาออก"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "ออฟไลน์"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "ต้องลงชื่อเข้า"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "รหัสผ่าน…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "ไม่ปลอดภัย"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "ตรวจสอบ…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "ล็อกอยู่"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "ผลลัพธ์บนเซิร์ฟเวอร์"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "แสดงทั้งหมด"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "บริการเมลไม่ได้ทำงานอยู่ หรือเมลไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "ไม่มีบัญชี"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "ไม่มีข้อความที่ยังไม่ได้อ่าน"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "ไม่มีข้อความ"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "ไม่มีผู้รับ"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "ถึง: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "ยังไม่ได้อ่าน"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "ไม่มีหัวเรื่อง"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "กำลังรอส่ง"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "ไม่ได้เลือกข้อความ"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} ข้อความ"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "ทำเครื่องหมายว่ายังไม่ได้อ่าน"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "ทำเครื่องหมายว่าอ่านแล้ว"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "ส่งข้อความนี้ไม่ได้ {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "กำลังรอส่ง {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "ยกเลิกและแก้ไข"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "สำเนา: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "แสดงน้อยลง"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "ชื่อผู้ส่งดูเหมือนที่อยู่อีเมล แต่ข้อความนี้ส่งมาจาก {address}"
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "ที่อยู่ {address} มีอักขระที่ดูคล้ายกัน ผู้ส่งอาจไม่ใช่คนที่คุณคิด"
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "คำตอบกลับจะส่งไปยังโดเมนที่ไม่ใช่โดเมนของผู้ส่ง"
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "ข้อความนี้เข้ารหัสไว้และแสดงไม่ได้"
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "ไม่ได้โหลดรูปภาพระยะไกล {count} รูป การโหลดอาจบอกให้ผู้ส่งรู้ว่าคุณอ่านข้อความนี้แล้ว"
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "บันทึกทั้งหมด…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size} ทำงานเป็นโปรแกรมได้"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "การดำเนินการนี้จะลบเมลออกจากคอมพิวเตอร์เครื่องนี้และจากเซิร์ฟเวอร์ คุณเลิกทำไม่ได้"
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "เปิดลิงก์นี้หรือไม่"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "ที่อยู่นี้มีอักขระที่ผิดปกติ อาจเลียนแบบเว็บไซต์ที่คุณรู้จัก"
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "เว็บไซต์นี้ไม่ได้เข้ารหัส ผู้อื่นบนเครือข่ายอ่านสิ่งที่คุณป้อนได้"
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "บันทึกฉบับร่าง"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "แนบไฟล์…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "ลบฉบับร่าง"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Rich Text"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "ตัวหนา"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "ตัวเอียง"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "ขีดเส้นใต้"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "รายการสัญลักษณ์หัวข้อย่อย"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "รายการลำดับเลข"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "คำพูดอ้างอิง"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "เพิ่มลิงก์…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "เอาลิงก์ออก"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "แสดงสำเนาและสำเนาลับ"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "แนบไฟล์"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "เพิ่มลิงก์"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "สไตล์ข้อความ"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "แทรก"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "ถึง"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "สำเนา"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "สำเนาลับ"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "หัวเรื่อง"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "สำเนา, สำเนาลับ"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "จาก"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "กำลังแนบ…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "ที่อยู่ลิงก์"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "ลบ {count} ข้อความแล้ว"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "เก็บถาวร {count} ข้อความแล้ว"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "ย้าย {count} ข้อความแล้ว"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "ย้าย {count} ข้อความไปที่อีเมลขยะแล้ว"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "ย้าย {count} ข้อความไปที่กล่องขาเข้าแล้ว"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "ข้อความนี้ยังมาไม่ถึงที่นี่"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "เมลบนอุปกรณ์เครื่องนี้อาจยังไม่ได้รับข้อความ หรือไม่มีบัญชีนี้"
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "ค้นหาบนเซิร์ฟเวอร์ไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "ไม่มีแอปที่เปิดรายการนี้ได้ หรือเมลไม่ได้รับอนุญาตให้เปิดแอปอื่น"
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "เปิดรายการนี้ไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "ข้อความยาวเกินไป"
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "เครื่องมือการเขียนปิดอยู่ในการตั้งค่า"
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "บริการเครื่องมือการเขียนไม่ได้ทำงานอยู่ หรือเมลไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "สรุปข้อความไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "เปิดไฟล์แนบไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "บันทึกไฟล์แนบไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "แนบไฟล์ไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "ลบ {count} ข้อความนี้หรือไม่"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "เปิดลิงก์นี้ไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "ลิงก์นี้ไม่ได้นำไปยังเว็บไซต์"
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "บริการที่เปิดไฟล์และลิงก์ไม่ได้ทำงานอยู่"
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "บันทึกที่นี่"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "เชื่อมต่อกับเซิร์ฟเวอร์ไม่ได้"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "ลบทั้ง {count} ข้อความในโฟลเดอร์นี้หรือไม่"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "ทุกนาที"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "ทุก 5 นาที"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "ทุก 15 นาที"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "ทุก 30 นาที"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "ทุกชั่วโมง"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 วินาที"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 วินาที"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 วินาที"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "ถาม"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "ตรวจหาเมลใหม่"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "สำหรับเซิร์ฟเวอร์ที่ไม่แจ้งเมื่อมีเมลใหม่"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "การแจ้งเตือนเมื่อมีเมลใหม่"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "กำลังอ่าน"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "จัดระเบียบตามการสนทนา"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "โหลดรูปภาพระยะไกล"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "ผู้ส่งจะรู้ได้ว่าคุณอ่านข้อความเมื่อใด"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "การเขียนข้อความ"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "เวลาที่เลิกส่งได้"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "บัญชี"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "ไม่เปลี่ยนแปลง"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "การเข้ารหัส"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "เพิ่มบัญชี"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "ตรวจสอบเซิร์ฟเวอร์"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "ตรวจสอบข้อมูลประจำตัวของเซิร์ฟเวอร์ไม่ได้"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "เอาบัญชีนี้ออกหรือไม่"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "ป้อนรหัสผ่านของ {address} ระบบจะบันทึกไว้ในรหัสผ่าน"
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "กำลังเอาออก…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "เชื่อถือต่อไป"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "เมลค้นหาเซิร์ฟเวอร์ด้วยส่วนของที่อยู่ที่อยู่หลัง “@” คุณตรวจสอบเซิร์ฟเวอร์ได้ก่อนส่งรหัสผ่าน"
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "ผู้รับจะเห็นชื่อนี้"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "ที่อยู่อีเมล"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "นี่คือเซิร์ฟเวอร์ที่ทราบของผู้ให้บริการนี้"
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "ผู้ให้บริการระบุเซิร์ฟเวอร์เหล่านี้ไว้"
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "โดเมนระบุเซิร์ฟเวอร์เหล่านี้ไว้"
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "ไม่มีการระบุเซิร์ฟเวอร์สำหรับที่อยู่นี้ นี่เป็นเพียงการคาดเดา จึงควรตรวจสอบอย่างละเอียด"
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "ถามผู้ให้บริการว่าต้องป้อนเซิร์ฟเวอร์ใด"
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} ระบบจะส่งรหัสผ่านของคุณไปยังเซิร์ฟเวอร์เหล่านี้"
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "เปิด {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "เมลขาเข้า"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "เมลขาออก"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "หากไม่เข้ารหัส ทุกคนบนเครือข่ายจะอ่านเมลและรหัสผ่านของคุณได้ จึงอนุญาตเฉพาะเซิร์ฟเวอร์บนคอมพิวเตอร์เครื่องนี้เท่านั้น"
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "คอมพิวเตอร์เครื่องนี้ไม่เชื่อถือใบรับรองของ {server} อาจมีผู้ดักการเชื่อมต่อและได้รหัสผ่านของคุณไป ดำเนินการต่อเฉพาะเมื่อเป็นเซิร์ฟเวอร์ของคุณเองและมีลายนิ้วมือ (SHA-256) นี้:"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "ก่อนหน้านี้คุณเชื่อถือใบรับรองฉบับอื่น อย่าดำเนินการต่อ เว้นแต่คุณจะรู้ว่ามีการเปลี่ยนใบรับรอง"
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "ลายเซ็น"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "ชื่อบัญชี"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "เมลจาก {address} จะถูกลบออกจากคอมพิวเตอร์เครื่องนี้ รวมถึงการเปลี่ยนแปลงที่ยังไปไม่ถึงเซิร์ฟเวอร์ เมลบนเซิร์ฟเวอร์จะยังอยู่"
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "ลบรหัสผ่านที่บันทึกไว้ด้วย"

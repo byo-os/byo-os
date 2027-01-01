@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Textfält"
+
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Tangenter"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Långsam pekare"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Normal pekare"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Snabb pekare"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "Styrplatta"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Välj enhet"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Inga enheter"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Lägg till en enhet för att styra den härifrån."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Återansluter …"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Långsam anslutning"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Skriv eller diktera text"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Radera"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Retur"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Vänster"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Ned"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Upp"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Höger"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Föregående"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Spela upp eller pausa"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Nästa"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Ljud av"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Sänk volymen"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Höj volymen"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Välj en enhet"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "Väntar på tillåtelse från ”{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "”{device}” är låst"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Lås upp den för att fortsätta."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "”{device}” tillåter inte detta"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Tillåt den här enheten att styra den i inställningarna där."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "Stoppades på ”{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "En annan enhet styr ”{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "Väntar på ”{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "Det går inte att ansluta till ”{device}”"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "Ansluter till ”{device}” …"

@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "پایه"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "علمی"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "برنامه‌نویسی"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "عبارت نامعتبر"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "تقسیم بر صفر ممکن نیست"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "عدد حقیقی نیست"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "تعریف‌نشده"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "بیش از حد بزرگ"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "فقط عددهای صحیح از ۰"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "زاویه بیش از حد بزرگ است"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "رونوشت محاسبه"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "استفاده از نتیجهٔ انتخاب‌شده"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "رونوشت نتیجهٔ انتخاب‌شده"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "پاک کردن تاریخچه"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "حافظه"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "فراخوانی"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "تفریق"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "تاریخچه"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "عددها"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "درجه"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "رادیان"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "شانزده‌شانزدهی"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "ده‌دهی"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "هشت‌هشتی"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "دودویی"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "علامت‌دار"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "ماشین‌حساب"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "حالت"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "نمی‌توان این را در اینجا چسباند"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "استفاده"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "درجه"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "راد"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

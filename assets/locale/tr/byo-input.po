@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/input/src/international.rs
+#: services/input/src/sources.rs
+msgid "U.S. International"
+msgstr "ABD Uluslararası"
+
+#: services/input/src/japanese.rs
+msgid "Hiragana"
+msgstr "Hiragana"
+
+#: services/input/src/japanese.rs
+msgid "Katakana"
+msgstr "Katakana"
+
+#: services/input/src/japanese.rs
+msgid "Half-Width Katakana"
+msgstr "Yarım Genişlikte Katakana"
+
+#: services/input/src/japanese.rs
+msgid "Full-Width Latin"
+msgstr "Tam Genişlikte Latin"
+
+#: services/input/src/japanese.rs
+msgid "Latin"
+msgstr "Latin"
+
+#: services/input/src/korean.rs
+msgid "Hangul"
+msgstr "Hangul"
+
+#: services/input/src/pinyin.rs
+#: services/input/src/sources.rs
+#: services/input/src/zhuyin.rs
+msgid "Chinese"
+msgstr "Çince"
+
+#: services/input/src/pinyin.rs
+msgid "English"
+msgstr "İngilizce"
+
+#: services/input/src/service.rs
+msgid "Downloading dictionaries"
+msgstr "Sözlükler indiriliyor"
+
+#: services/input/src/service.rs
+msgid "Download Dictionaries"
+msgstr "Sözlükleri İndir"
+
+#: services/input/src/service.rs
+msgid "Hide Keyboard"
+msgstr "Klavyeyi Gizle"
+
+#: services/input/src/service.rs
+msgid "Show Keyboard"
+msgstr "Klavyeyi Göster"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary: {percent}"
+msgstr "{name} sözlüğü indiriliyor: {percent}"
+
+#: services/input/src/service.rs
+msgid "Downloading the {name} dictionary"
+msgstr "{name} sözlüğü indiriliyor"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary can’t be downloaded: {trouble}"
+msgstr "{name} sözlüğü indirilemiyor: {trouble}"
+
+#: services/input/src/service.rs
+msgid "The {name} dictionary isn’t installed"
+msgstr "{name} sözlüğü yüklü değil"
+
+#. Shown as “The Japanese dictionary isn’t installed”, and in lists
+#: services/input/src/sources.rs
+msgid "Japanese"
+msgstr "Japon"
+
+#: services/input/src/sources.rs
+msgid "Korean (2-Set)"
+msgstr "Korece (2’li Düzen)"
+
+#: services/input/src/sources.rs
+msgid "Korean (3-Set)"
+msgstr "Korece (3’lü Düzen)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Simplified (Pinyin)"
+msgstr "Basitleştirilmiş Çince (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Pinyin)"
+msgstr "Geleneksel Çince (Pinyin)"
+
+#: services/input/src/sources.rs
+msgid "Chinese, Traditional (Zhuyin)"
+msgstr "Geleneksel Çince (Zhuyin)"

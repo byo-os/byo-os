@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Giọng nói hệ thống"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "Công cụ giọng nói không còn được cài đặt."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "Công cụ giọng nói không trả về âm thanh."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "Công cụ giọng nói đã thoát đột ngột."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Không tìm thấy thiết bị đầu ra âm thanh."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "Định dạng âm thanh {other} không được hỗ trợ."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "Giọng nói"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Không có giọng nói cho {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "Không thể đọc văn bản"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Đang đọc"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Chậm hơn"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Nhanh hơn"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Dừng đọc"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Cài đặt giọng nói…"

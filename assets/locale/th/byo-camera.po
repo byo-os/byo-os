@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "เปิดบัตรผ่านผู้ใช้รับเชิญ"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "เพิ่มอุปกรณ์นี้ในการตั้งค่า"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "คัดลอกข้อความ"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 วินาที"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 วินาที"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "เปิดภาพล่าสุด"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "กล้อง"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "ถ่ายรูป"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "รูปถ่าย"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "วิดีโอ"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "กล้องถัดไป"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "แสดงตัวอย่างแบบกระจกเงา"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "แสดงเส้นตาราง"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "ตัวตั้งเวลา"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "กล้อง"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "แฟลช"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "ตัวตั้งเวลา"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "เอฟเฟกต์"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "กำลังบันทึกไฟล์…"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "กำลังเริ่ม…"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "กล้องไม่พร้อมใช้งาน"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS ยังใช้กล้องของอุปกรณ์เครื่องนี้ไม่ได้"
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "เชื่อมต่อกล้องเพื่อถ่ายรูปและวิดีโอ"
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "ไม่พบกล้อง"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "บันทึกเสียง"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "ยกเลิกตัวตั้งเวลา"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "หยุดบันทึกเสียง"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "ถ่ายวิดีโอ"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "เริ่มบันทึกไม่ได้: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "เปิดลิงก์ไม่ได้: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "เปิดการตั้งค่าไม่ได้: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "เปิดไฟล์ไม่ได้: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "เปิดแอปไฟล์ไม่ได้: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "บันทึกรูปถ่ายไม่ได้ {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "มีวิดีโอที่ถูกขัดจังหวะและกู้คืนแล้ว"
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "เขียนลงใน “{folder}” ไม่ได้: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "ไมโครโฟนเริ่มต้น"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "บันทึกไปที่"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "แสดงตัวอย่างแบบกระจกเงา"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "กล้องด้านหลังจะไม่กลับด้านภาพเลย"
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "บันทึกตามที่เห็นในตัวอย่าง"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "รูปถ่ายและวิดีโอจะกลับด้านด้วย"
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "แสดงเส้นตาราง"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "บันทึกวิดีโอไม่ได้: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "การบันทึกสิ้นสุดก่อนกำหนด {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "ไม่ได้บันทึกเสียงแล้ว {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "กำลังบันทึกวิดีโอโดยไม่มีเสียง {error}"

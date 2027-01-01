@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/desktop/src/main.rs
+msgid "About This Picture"
+msgstr "เกี่ยวกับภาพนี้"
+
+#: apps/desktop/src/main.rs
+msgid "Next Picture"
+msgstr "ภาพถัดไป"
+
+#: apps/desktop/src/main.rs
+msgid "Keep This Picture"
+msgstr "เก็บภาพนี้ไว้"
+
+#: apps/desktop/src/main.rs
+msgid "Don’t Show Again"
+msgstr "ไม่ต้องแสดงอีก"
+
+#: apps/desktop/src/main.rs
+msgid "New Files Window"
+msgstr "หน้าต่างไฟล์ใหม่"
+
+#: apps/desktop/src/main.rs
+msgid "Compress"
+msgstr "บีบอัด"
+
+#: apps/desktop/src/main.rs
+msgid "Copy as Path"
+msgstr "คัดลอกเป็นเส้นทาง"
+
+#: apps/desktop/src/main.rs
+msgid "Move Item Here"
+msgstr "ย้ายรายการมาที่นี่"
+
+#: apps/desktop/src/main.rs
+msgid "Stacks"
+msgstr "กองซ้อน"
+
+#: apps/desktop/src/main.rs
+msgid "Increase Icon Size"
+msgstr "เพิ่มขนาดไอคอน"
+
+#: apps/desktop/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "ลดขนาดไอคอน"
+
+#: apps/desktop/src/main.rs
+msgid "Default Icon Size"
+msgstr "ขนาดไอคอนเริ่มต้น"
+
+#: apps/desktop/src/main.rs
+msgid "Show Hidden Files"
+msgstr "แสดงไฟล์ที่ซ่อนอยู่"
+
+#: apps/desktop/src/main.rs
+msgid "Manual"
+msgstr "กำหนดเอง"
+
+#: apps/desktop/src/main.rs
+msgid "Date Modified"
+msgstr "วันที่แก้ไข"
+
+#: apps/desktop/src/main.rs
+msgid "Date Last Opened"
+msgstr "วันที่เปิดล่าสุด"
+
+#: apps/desktop/src/main.rs
+msgid "Date Added"
+msgstr "วันที่เพิ่ม"
+
+#: apps/desktop/src/main.rs
+msgid "Date Created"
+msgstr "วันที่สร้าง"
+
+#: apps/desktop/src/main.rs
+msgid "Tags"
+msgstr "แท็ก"
+
+#: apps/desktop/src/main.rs
+msgid "Application"
+msgstr "แอปพลิเคชัน"
+
+#: apps/desktop/src/main.rs
+msgid "Change Wallpaper…"
+msgstr "เปลี่ยนภาพพื้นหลัง…"
+
+#: apps/desktop/src/main.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/desktop/src/main.rs
+msgid "Show Web Page"
+msgstr "แสดงหน้าเว็บ"
+
+#: apps/desktop/src/main.rs
+msgid "Show License"
+msgstr "แสดงใบอนุญาต"
+
+#: apps/desktop/src/main.rs
+msgid "Files can’t be opened because byo-apps isn’t running"
+msgstr "เปิดไฟล์ไม่ได้เนื่องจาก byo-apps ไม่ได้ทำงานอยู่"
+
+#: apps/desktop/src/main.rs
+msgid "Online images aren’t available"
+msgstr "รูปภาพออนไลน์ใช้งานไม่ได้"
+
+#: apps/desktop/src/main.rs
+msgid "The image was saved to your pictures"
+msgstr "บันทึกภาพลงในโฟลเดอร์รูปภาพของคุณแล้ว"
+
+#: apps/desktop/src/main.rs
+msgid "No app is installed that can open this file"
+msgstr "ไม่ได้ติดตั้งแอปที่เปิดไฟล์นี้ได้"

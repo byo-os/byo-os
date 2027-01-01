@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "สแกนใหม่"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "สแกนโฟลเดอร์…"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "สแกนอีกครั้ง"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "หยุดสแกน"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "สแกนโฟลเดอร์ที่เลือกอีกครั้ง"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "คัดลอกเส้นทาง"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "รายการและแผนที่"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "แผนที่เท่านั้น"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "รายการเท่านั้น"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "เลือกโฟลเดอร์ที่มีรายการนี้"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "สลับแถบด้านข้าง"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "การใช้ดิสก์"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "ประเภท"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "แผนที่ของไฟล์"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "มุมมอง"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "โวลุ่ม"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "ไม่พบโวลุ่ม"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "สแกน"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "โฟลเดอร์อื่น"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "ว่าง {free} จาก {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "กำลังสแกน “{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "อ่าน “{name}” ไม่ได้"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "อ่านบางโฟลเดอร์ไม่ได้ จึงไม่มีขนาดของโฟลเดอร์เหล่านั้น"
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "การสแกนหยุดลง ขนาดจึงไม่ครบถ้วน"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "อ่านไม่ได้"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "โวลุ่มอื่น"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "นับไว้ที่อื่นแล้ว"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "อยู่ในคลาวด์"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "ไม่ได้สแกน"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "ลิงก์"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "ไฟล์ขนาดเล็กใน {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "เลิกทำการย้ายไปที่ถังขยะ"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "ทำการย้ายไปที่ถังขยะกลับมาใหม่"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "กู้คืน “{name}” ไม่ได้"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "ย้าย “{name}” ไปที่ถังขยะไม่ได้"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "เสียง"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "รูปภาพ"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "ไฟล์เก็บถาวรและอิมเมจดิสก์"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "แอปพลิเคชัน"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "ซอร์สโค้ด"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "ข้อมูล"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "ชื่อมีอักขระที่ไม่รองรับ"
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "เลือกโฟลเดอร์"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "ย้าย “{name}” ไปที่ถังขยะแล้ว ล้างถังขยะเพื่อเพิ่มพื้นที่ว่าง"
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "ไม่มีแอปสำหรับไฟล์ประเภทนี้"
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "เปิดรายการไม่ได้"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "ขนาด"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "ขนาดบนดิสก์"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "ขนาดไฟล์"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "รวมโวลุ่มอื่น"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "มีผลกับการสแกนครั้งถัดไป"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} ไฟล์"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "<{number}%"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number}%"

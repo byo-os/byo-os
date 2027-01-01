@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "Kopiera kodpunkt"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "Kopiera för HTML"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "Kopiera namn"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "Favorit"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "Visa i block"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "Kodpunkt"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "Block"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "Skriftsystem"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "Kategori"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "Emojiversion"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "Escape-sekvens"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "Teckentabell"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "Symboler"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "Skriftsystem"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "Block"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} tecken"
+msgstr[1] "{count} tecken"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "Kategorier"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Ta bort från favoriter"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Lägg till i favoriter"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "Namn, kod eller tecken"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "Markera ett tecken för att se detaljer"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "Kallas även"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "Nyckelord"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "Relaterade"

@@ -1,0 +1,699 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "There is nothing to send."
+msgstr "Gönderilecek bir şey yok."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These files aren’t on this computer."
+msgstr "Bu dosyalar bu bilgisayarda değil."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "The text is too long. Save it as a file first."
+msgstr "Metin çok uzun. Önce bir dosyaya kaydedin."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+msgid "Answer the other question first."
+msgstr "Önce diğer soruyu yanıtlayın."
+
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can send you files for {count} day. They go to your folder for received files."
+msgid_plural "Anyone with the link can send you files for {count} days. They go to your folder for received files."
+msgstr[0] "Bağlantıya sahip herkes size {count} gün boyunca dosya gönderebilir. Dosyalar, alınan dosyalar klasörünüze gider."
+msgstr[1] "Bağlantıya sahip herkes size {count} gün boyunca dosya gönderebilir. Dosyalar, alınan dosyalar klasörünüze gider."
+
+#: services/transfer/src/desk.rs
+msgid "Create a link for sending you files?"
+msgstr "Size dosya göndermek için bağlantı oluşturulsun mu?"
+
+#: services/transfer/src/desk.rs
+msgid "What do you need?"
+msgstr "Neye ihtiyacınız var?"
+
+#: services/transfer/src/desk.rs
+msgid "up to {count} time"
+msgid_plural "up to {count} times"
+msgstr[0] "en fazla {count} kez"
+msgstr[1] "en fazla {count} kez"
+
+#. {times} is such as “up to 3 times”.
+#: services/transfer/src/desk.rs
+msgid "Anyone with the link can get it for {count} day, {times}."
+msgid_plural "Anyone with the link can get it for {count} days, {times}."
+msgstr[0] "Bağlantıya sahip herkes onu {count} gün boyunca alabilir, {times}."
+msgstr[1] "Bağlantıya sahip herkes onu {count} gün boyunca alabilir, {times}."
+
+#: services/transfer/src/desk.rs
+msgid "You’re using mobile data."
+msgstr "Mobil veri kullanıyorsunuz."
+
+#: services/transfer/src/desk.rs
+msgid "Only in this network"
+msgstr "Yalnızca bu ağda"
+
+#: services/transfer/src/desk.rs
+msgid "Create Link"
+msgstr "Bağlantı Oluştur"
+
+#: services/transfer/src/desk.rs
+msgid "The link couldn’t be created"
+msgstr "Bağlantı oluşturulamadı"
+
+#: services/transfer/src/desk.rs
+msgid "There are too many links. Stop sharing one of them first."
+msgstr "Çok fazla bağlantı var. Önce birini paylaşmayı durdurun."
+
+#: services/transfer/src/desk.rs
+msgid "Files for you"
+msgstr "Sizin için dosyalar"
+
+#: services/transfer/src/desk.rs
+msgid "Text"
+msgstr "Metin"
+
+#: services/transfer/src/desk.rs
+msgid "Uploading for a link"
+msgstr "Bağlantı için karşıya yükleniyor"
+
+#: services/transfer/src/desk.rs
+msgid "The link isn’t ready yet."
+msgstr "Bağlantı henüz hazır değil."
+
+#: services/transfer/src/desk.rs
+msgid "The link can’t be used right now"
+msgstr "Bağlantı şu anda kullanılamıyor"
+
+#: services/transfer/src/desk.rs
+msgid "The link for sending you files is ready"
+msgstr "Size dosya gönderme bağlantısı hazır"
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can send you files with a browser."
+msgstr "Bağlantıya sahip olanlar size bir tarayıcıyla dosya gönderebilir."
+
+#: services/transfer/src/desk.rs
+msgid "Whoever has it can open it with a browser."
+msgstr "Bağlantıya sahip olanlar onu bir tarayıcıyla açabilir."
+
+#: services/transfer/src/desk.rs
+msgid "It only works in this network, while this computer is on."
+msgstr "Yalnızca bu ağda ve bu bilgisayar açıkken çalışır."
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/service.rs
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#: services/transfer/src/desk.rs
+msgid "Stop Sharing"
+msgstr "Paylaşmayı Durdur"
+
+#: services/transfer/src/desk.rs
+msgid "Someone"
+msgstr "Birisi"
+
+#: services/transfer/src/desk.rs
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "File Transfer"
+msgstr "Dosya Aktarımı"
+
+#: services/transfer/src/desk.rs
+msgid "Files from your link"
+msgstr "Bağlantınızdan gelen dosyalar"
+
+#: services/transfer/src/desk.rs
+msgid "{name} sent something that couldn’t be read."
+msgstr "{name} okunamayan bir şey gönderdi."
+
+#: services/transfer/src/links.rs
+msgid "Waiting for the server"
+msgstr "Sunucu bekleniyor"
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for this on your server."
+msgstr "Sunucunuzda bunun için yeterli alan yok."
+
+#: services/transfer/src/links.rs
+msgid "The link has expired."
+msgstr "Bağlantının süresi doldu."
+
+#: services/transfer/src/links.rs
+msgid "Your server refused this."
+msgstr "Sunucunuz bunu reddetti."
+
+#: services/transfer/src/links.rs
+msgid "The files are being changed. Try again once that is done."
+msgstr "Dosyalar değiştiriliyor. Bu bittiğinde yeniden deneyin."
+
+#: services/transfer/src/links.rs
+msgid "The files don’t exist any more."
+msgstr "Dosyalar artık yok."
+
+#: services/transfer/src/links.rs
+#: services/transfer/src/send/outgoing.rs
+msgid "The files can’t be read: {error}."
+msgstr "Dosyalar okunamıyor: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There is nothing in it that can be sent."
+msgstr "İçinde gönderilebilecek bir şey yok."
+
+#: services/transfer/src/links.rs
+msgid "This is too much for a link."
+msgstr "Bu, bir bağlantı için çok fazla."
+
+#: services/transfer/src/links.rs
+msgid "These are too many files for a link."
+msgstr "Bu kadar dosya bir bağlantı için çok fazla."
+
+#: services/transfer/src/links.rs
+msgid "The files were changed. Make a new link."
+msgstr "Dosyalar değiştirildi. Yeni bir bağlantı oluşturun."
+
+#: services/transfer/src/links.rs
+msgid "The link is damaged."
+msgstr "Bağlantı hasarlı."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be read any more."
+msgstr "Dosyalar artık okunamıyor."
+
+#: services/transfer/src/links.rs
+msgid "The files can’t be saved: {error}."
+msgstr "Dosyalar kaydedilemiyor: {error}."
+
+#: services/transfer/src/links.rs
+msgid "There isn’t enough space for files that were sent to you."
+msgstr "Size gönderilen dosyalar için yeterli alan yok."
+
+#: services/transfer/src/links.rs
+msgid "Others can’t connect to this computer: {error}."
+msgstr "Başkaları bu bilgisayara bağlanamıyor: {error}."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "This device isn’t nearby any more."
+msgstr "Bu aygıt artık yakında değil."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "These are too many files. Put them in a folder first."
+msgstr "Çok fazla dosya var. Önce bir klasöre koyun."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send to “{device}” without encryption?"
+msgstr "“{device}” aygıtına şifrelenmeden gönderilsin mi?"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Encryption is turned off in LocalSend on that device. Others in this network could read what you send."
+msgstr "O aygıtta LocalSend şifrelemesi kapalı. Bu ağdaki başkaları gönderdiklerinizi okuyabilir."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Send Anyway"
+msgstr "Yine de Gönder"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Nothing was sent"
+msgstr "Hiçbir şey gönderilmedi"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}”"
+msgstr "Alıcı: “{device}”"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "To “{device}” with LocalSend"
+msgstr "Alıcı: “{device}”, LocalSend ile"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Waiting for “{device}” to accept"
+msgstr "“{device}” aygıtının kabul etmesi bekleniyor"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” wants a PIN"
+msgstr "“{device}” bir PIN istiyor"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "“{device}” declined."
+msgstr "“{device}” reddetti."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "Enter the PIN of “{device}”"
+msgstr "“{device}” aygıtının PIN’ini girin"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "LocalSend on that device only takes files with a PIN."
+msgstr "O aygıttaki LocalSend yalnızca PIN ile dosya kabul ediyor."
+
+#: services/transfer/src/localsend/desk.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "It comes from LocalSend on a device in this network, which can use any name. Only accept it if you expect it."
+msgstr "Bu ağdaki bir aygıtta LocalSend’den geliyor ve o aygıt herhangi bir ad kullanabilir. Yalnızca bekliyorsanız kabul edin."
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Accept"
+msgstr "Kabul Et"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Decline"
+msgstr "Reddet"
+
+#: services/transfer/src/localsend/desk.rs
+msgid "From “{device}” with LocalSend"
+msgstr "Gönderen: “{device}”, LocalSend ile"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Text from {name}"
+msgstr "{name} metin gönderdi"
+
+#: services/transfer/src/localsend/desk.rs
+#: services/transfer/src/service.rs
+msgid "Files from {name}"
+msgstr "{name} dosya gönderdi"
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The other device stopped sending."
+msgstr "Diğer aygıt göndermeyi durdurdu."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "There isn’t enough space on this computer."
+msgstr "Bu bilgisayarda yeterli alan yok."
+
+#: services/transfer/src/localsend/receive.rs
+msgid "The files couldn’t be saved: {error}"
+msgstr "Dosyalar kaydedilemedi: {error}"
+
+#: services/transfer/src/localsend/send.rs
+msgid "The files couldn’t be read."
+msgstr "Dosyalar okunamadı."
+
+#: services/transfer/src/localsend/send.rs
+msgid "There are no files in it."
+msgstr "İçinde dosya yok."
+
+#: services/transfer/src/localsend/send.rs
+msgid "LocalSend can’t send so many files at once. Compress them first."
+msgstr "LocalSend aynı anda bu kadar çok dosya gönderemez. Önce onları sıkıştırın."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device is busy with other files."
+msgstr "Diğer aygıt başka dosyalarla meşgul."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device doesn’t take anything for now."
+msgstr "Diğer aygıt şimdilik hiçbir şey kabul etmiyor."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device had a problem."
+msgstr "Diğer aygıtta bir sorun oluştu."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device answered something odd."
+msgstr "Diğer aygıt beklenmedik bir yanıt verdi."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” has changed while it was sent."
+msgstr "“{file}” gönderilirken değişti."
+
+#: services/transfer/src/localsend/send.rs
+msgid "“{file}” couldn’t be read."
+msgstr "“{file}” okunamadı."
+
+#: services/transfer/src/localsend/send.rs
+msgid "A file didn’t arrive as it was sent."
+msgstr "Bir dosya gönderildiği gibi ulaşmadı."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device couldn’t save a file."
+msgstr "Diğer aygıt bir dosyayı kaydedemedi."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The other device didn’t answer."
+msgstr "Diğer aygıt yanıt vermedi."
+
+#: services/transfer/src/localsend/send.rs
+msgid "The connection was lost."
+msgstr "Bağlantı kesildi."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The other device wasn’t available for a week."
+msgstr "Diğer aygıta bir hafta boyunca ulaşılamadı."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "There is nothing that can be sent."
+msgstr "Gönderilebilecek bir şey yok."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "“{file}” doesn’t exist any more."
+msgstr "“{file}” artık yok."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "You don’t have permission to read “{file}”."
+msgstr "“{file}” dosyasını okuma izniniz yok."
+
+#: services/transfer/src/send/outgoing.rs
+msgid "The files couldn’t be saved on the other device."
+msgstr "Dosyalar diğer aygıtta kaydedilemedi."
+
+#: services/transfer/src/service.rs
+msgid "Open Link"
+msgstr "Bağlantıyı Aç"
+
+#: services/transfer/src/service.rs
+msgid "This device isn’t linked any more."
+msgstr "Bu aygıt artık bağlı değil."
+
+#: services/transfer/src/service.rs
+msgid "It isn’t clear what these files are for."
+msgstr "Bu dosyaların ne için olduğu belli değil."
+
+#: services/transfer/src/service.rs
+msgid "Unknown device"
+msgstr "Bilinmeyen aygıt"
+
+#: services/transfer/src/service.rs
+msgid "{name} declined."
+msgstr "{name} reddetti."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”, which is offline"
+msgstr "“{device}” bekleniyor, çevrimdışı"
+
+#: services/transfer/src/service.rs
+msgid "Waiting for {name} to accept"
+msgstr "{name} kabul edene kadar bekleniyor"
+
+#: services/transfer/src/service.rs
+msgid "Paused on “{device}”"
+msgstr "“{device}” aygıtında duraklatıldı"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on “{device}”"
+msgstr "“{device}” aygıtında yeterli alan yok"
+
+#: services/transfer/src/service.rs
+msgid "Paused on mobile data. Resume to use it anyway."
+msgstr "Mobil veride duraklatıldı. Yine de kullanmak için sürdürün."
+
+#: services/transfer/src/service.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” bekleniyor"
+
+#: services/transfer/src/service.rs
+msgid "There isn’t enough space on this computer"
+msgstr "Bu bilgisayarda yeterli alan yok"
+
+#: services/transfer/src/service.rs
+msgid "The files couldn’t be saved."
+msgstr "Dosyalar kaydedilemedi."
+
+#: services/transfer/src/service.rs
+msgid "To {name}"
+msgstr "Alıcı: {name}"
+
+#: services/transfer/src/service.rs
+msgid "From {name}"
+msgstr "Gönderen: {name}"
+
+#: services/transfer/src/service.rs
+msgid "Compare numbers with “{device}”"
+msgstr "Numaraları “{device}” ile karşılaştırın"
+
+#: services/transfer/src/service.rs
+msgid "If the other device shows another number, don’t accept it there."
+msgstr "Diğer aygıt başka bir numara gösteriyorsa orada kabul etmeyin."
+
+#: services/transfer/src/service.rs
+msgid "Cancel Sending"
+msgstr "Göndermekten Vazgeç"
+
+#: services/transfer/src/service.rs
+msgid "Link from {name}"
+msgstr "{name} bağlantı gönderdi"
+
+#: services/transfer/src/service.rs
+msgid "{count} item couldn’t be sent."
+msgid_plural "{count} items couldn’t be sent."
+msgstr[0] "{count} öge gönderilemedi."
+msgstr[1] "{count} öge gönderilemedi."
+
+#: services/transfer/src/service.rs
+msgid "Guest"
+msgstr "Konuk"
+
+#: services/transfer/src/service.rs
+msgid "Guest ({name})"
+msgstr "Konuk ({name})"
+
+#: services/transfer/src/service.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} öge, {size}"
+msgstr[1] "{count} öge, {size}"
+
+#: services/transfer/src/service.rs
+msgid "It isn’t one of your contacts. Only accept this if the other device shows the same number."
+msgstr "Kişilerinizden biri değil. Yalnızca diğer aygıt aynı numarayı gösteriyorsa kabul edin."
+
+#: services/transfer/src/service.rs
+msgid "Sent from “{device}”."
+msgstr "Gönderildiği aygıt: “{device}”."
+
+#: services/transfer/src/service.rs
+msgid "Always accept from {name}"
+msgstr "{name} gönderdiğinde her zaman kabul et"
+
+#: services/transfer/src/words.rs
+msgid "text"
+msgstr "metin"
+
+#: services/transfer/src/words.rs
+msgid "a link"
+msgstr "bir bağlantı"
+
+#: services/transfer/src/words.rs
+msgid "files"
+msgstr "dosyalar"
+
+#: services/transfer/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} öge"
+msgstr[1] "{count} öge"
+
+#: services/transfer/src/words.rs
+msgid "Sending text"
+msgstr "Metin gönderiliyor"
+
+#: services/transfer/src/words.rs
+msgid "Sending a link"
+msgstr "Bağlantı gönderiliyor"
+
+#: services/transfer/src/words.rs
+msgid "Sending files"
+msgstr "Dosyalar gönderiliyor"
+
+#: services/transfer/src/words.rs
+msgid "Sending “{name}”"
+msgstr "“{name}” gönderiliyor"
+
+#: services/transfer/src/words.rs
+msgid "Sending {count} item"
+msgid_plural "Sending {count} items"
+msgstr[0] "{count} öge gönderiliyor"
+msgstr[1] "{count} öge gönderiliyor"
+
+#: services/transfer/src/words.rs
+msgid "Sent text"
+msgstr "Metin gönderildi"
+
+#: services/transfer/src/words.rs
+msgid "Sent a link"
+msgstr "Bağlantı gönderildi"
+
+#: services/transfer/src/words.rs
+msgid "Sent files"
+msgstr "Dosyalar gönderildi"
+
+#: services/transfer/src/words.rs
+msgid "Sent “{name}”"
+msgstr "“{name}” gönderildi"
+
+#: services/transfer/src/words.rs
+msgid "Sent {count} item"
+msgid_plural "Sent {count} items"
+msgstr[0] "{count} öge gönderildi"
+msgstr[1] "{count} öge gönderildi"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send text"
+msgstr "Metin gönderilemedi"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send a link"
+msgstr "Bağlantı gönderilemedi"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send files"
+msgstr "Dosyalar gönderilemedi"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send “{name}”"
+msgstr "“{name}” gönderilemedi"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t send {count} item"
+msgid_plural "Couldn’t send {count} items"
+msgstr[0] "{count} öge gönderilemedi"
+msgstr[1] "{count} öge gönderilemedi"
+
+#: services/transfer/src/words.rs
+msgid "Receiving text"
+msgstr "Metin alınıyor"
+
+#: services/transfer/src/words.rs
+msgid "Receiving a link"
+msgstr "Bağlantı alınıyor"
+
+#: services/transfer/src/words.rs
+msgid "Receiving files"
+msgstr "Dosya alma"
+
+#: services/transfer/src/words.rs
+msgid "Receiving “{name}”"
+msgstr "“{name}” alınıyor"
+
+#: services/transfer/src/words.rs
+msgid "Receiving {count} item"
+msgid_plural "Receiving {count} items"
+msgstr[0] "{count} öge alınıyor"
+msgstr[1] "{count} öge alınıyor"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive text"
+msgstr "Metin alınamadı"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive a link"
+msgstr "Bağlantı alınamadı"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive files"
+msgstr "Dosyalar alınamadı"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive “{name}”"
+msgstr "“{name}” alınamadı"
+
+#: services/transfer/src/words.rs
+msgid "Couldn’t receive {count} item"
+msgid_plural "Couldn’t receive {count} items"
+msgstr[0] "{count} öge alınamadı"
+msgstr[1] "{count} öge alınamadı"
+
+#: services/transfer/src/words.rs
+msgid "Accept text from {from}?"
+msgstr "{from} metin gönderiyor. Kabul edilsin mi?"
+
+#: services/transfer/src/words.rs
+msgid "Accept a link from {from}?"
+msgstr "{from} bağlantı gönderiyor. Kabul edilsin mi?"
+
+#: services/transfer/src/words.rs
+msgid "Accept files from {from}?"
+msgstr "{from} dosya gönderiyor. Kabul edilsin mi?"
+
+#: services/transfer/src/words.rs
+msgid "Accept “{name}” from {from}?"
+msgstr "{from} “{name}” gönderiyor. Kabul edilsin mi?"
+
+#: services/transfer/src/words.rs
+msgid "Accept {count} item from {from}?"
+msgid_plural "Accept {count} items from {from}?"
+msgstr[0] "{from} {count} öge gönderiyor. Kabul edilsin mi?"
+msgstr[1] "{from} {count} öge gönderiyor. Kabul edilsin mi?"
+
+#: services/transfer/src/words.rs
+msgid "“{name}” is in “{folder}”."
+msgstr "“{name}”, “{folder}” klasöründe."
+
+#: services/transfer/src/words.rs
+msgid "{count} item is in “{folder}”."
+msgid_plural "{count} items are in “{folder}”."
+msgstr[0] "{count} öge “{folder}” klasöründe."
+msgstr[1] "{count} öge “{folder}” klasöründe."
+
+#: services/transfer/src/words.rs
+msgid "The files are in “{folder}”."
+msgstr "Dosyalar “{folder}” klasöründe."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent “{name}” to “{folder}”."
+msgstr "{from}, “{folder}” klasörüne “{name}” gönderdi."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent {count} item to “{folder}”."
+msgid_plural "{from} sent {count} items to “{folder}”."
+msgstr[0] "{from}, “{folder}” klasörüne {count} öge gönderdi."
+msgstr[1] "{from}, “{folder}” klasörüne {count} öge gönderdi."
+
+#: services/transfer/src/words.rs
+msgid "{from} sent files to “{folder}”."
+msgstr "{from}, “{folder}” klasörüne dosya gönderdi."
+
+#: services/transfer/src/words.rs
+msgid "Create a link to “{name}”?"
+msgstr "“{name}” için bağlantı oluşturulsun mu?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to {count} item?"
+msgid_plural "Create a link to {count} items?"
+msgstr[0] "{count} öge için bağlantı oluşturulsun mu?"
+msgstr[1] "{count} öge için bağlantı oluşturulsun mu?"
+
+#: services/transfer/src/words.rs
+msgid "Create a link to this text?"
+msgstr "Bu metin için bağlantı oluşturulsun mu?"
+
+#: services/transfer/src/words.rs
+msgid "The link to “{name}” is ready"
+msgstr "“{name}” için bağlantı hazır"
+
+#: services/transfer/src/words.rs
+msgid "The link to {count} item is ready"
+msgid_plural "The link to {count} items is ready"
+msgstr[0] "{count} öge için bağlantı hazır"
+msgstr[1] "{count} öge için bağlantı hazır"
+
+#: services/transfer/src/words.rs
+msgid "The link to your text is ready"
+msgstr "Metniniz için bağlantı hazır"
+
+#: services/transfer/src/words.rs
+msgid "“{name}”"
+msgstr "“{name}”"
+
+#: services/transfer/src/words.rs
+msgid "{count} item couldn’t be read and wasn’t sent."
+msgid_plural "{count} items couldn’t be read and weren’t sent."
+msgstr[0] "{count} öge okunamadığı için gönderilmedi."
+msgstr[1] "{count} öge okunamadığı için gönderilmedi."

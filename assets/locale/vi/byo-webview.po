@@ -1,0 +1,188 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your camera?"
+msgstr "Cho phép {site} sử dụng camera của bạn?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your microphone?"
+msgstr "Cho phép {site} sử dụng micrô của bạn?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use your location?"
+msgstr "Cho phép {site} sử dụng vị trí của bạn?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to show notifications?"
+msgstr "Cho phép {site} hiển thị thông báo?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to use a restricted feature?"
+msgstr "Cho phép {site} sử dụng một tính năng bị hạn chế?"
+
+#. Above a message of a website
+#: services/webview/src/asks.rs
+msgid "{site} says"
+msgstr "{site} cho biết"
+
+#: services/webview/src/asks.rs
+msgid "Sign in to {site}"
+msgstr "Đăng nhập vào {site}"
+
+#: services/webview/src/asks.rs
+msgid "Leave this page?"
+msgstr "Rời khỏi trang này?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to open another app?"
+msgstr "Cho phép {site} mở ứng dụng khác?"
+
+#: services/webview/src/asks.rs
+msgid "Allow {site} to read the clipboard?"
+msgstr "Cho phép {site} đọc bảng nhớ tạm?"
+
+#: services/webview/src/asks.rs
+msgid "Choose a color"
+msgstr "Chọn màu"
+
+#: services/webview/src/asks.rs
+msgid "Choose a time"
+msgstr "Chọn giờ"
+
+#: services/webview/src/asks.rs
+msgid "Choose a month"
+msgstr "Chọn tháng"
+
+#: services/webview/src/asks.rs
+msgid "Choose a week"
+msgstr "Chọn tuần"
+
+#: services/webview/src/asks.rs
+msgid "Choose a date"
+msgstr "Chọn ngày"
+
+#: services/webview/src/asks.rs
+msgid "This page crashed"
+msgstr "Trang này đã gặp sự cố"
+
+#: services/webview/src/asks.rs
+msgid "Passwords"
+msgstr "Mật khẩu"
+
+#: services/webview/src/asks.rs
+msgid "What you enter isn’t encrypted. Others on the network can read it."
+msgstr "Nội dung bạn nhập không được mã hóa. Người khác trên mạng có thể đọc được."
+
+#: services/webview/src/asks.rs
+msgid "Changes you made may not be saved."
+msgstr "Các thay đổi của bạn có thể không được lưu."
+
+#: services/webview/src/asks.rs
+msgid "Other pages aren’t affected."
+msgstr "Các trang khác không bị ảnh hưởng."
+
+#: services/webview/src/asks.rs
+msgid "User name"
+msgstr "Tên người dùng"
+
+#: services/webview/src/asks.rs
+msgid "Stay"
+msgstr "Ở lại"
+
+#: services/webview/src/asks.rs
+msgid "Leave"
+msgstr "Rời đi"
+
+#: services/webview/src/downloads.rs
+msgid "Downloaded from {site}"
+msgstr "Đã tải về từ {site}"
+
+#: services/webview/src/downloads.rs
+msgid "From {site}"
+msgstr "Từ {site}"
+
+#: services/webview/src/exchange.rs
+msgid "Supported files"
+msgstr "Tệp được hỗ trợ"
+
+#: services/webview/src/exchange.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: services/webview/src/hub.rs
+msgid "The web engine quit unexpectedly."
+msgstr "Công cụ web đã thoát đột ngột."
+
+#: services/webview/src/view.rs
+msgid "This page can’t be displayed"
+msgstr "Không thể hiển thị trang này"
+
+#: services/webview/src/webviews/engine.rs
+msgid "This website redirects to {site}, which can’t be opened here."
+msgstr "Trang web này chuyển hướng đến {site}, không thể mở tại đây."
+
+#: services/webview/src/webviews/engine.rs
+msgid "Search the Web for “{words}”"
+msgstr "Tìm kiếm “{words}” trên web"
+
+#: services/webview/src/webviews.rs
+msgid "Website"
+msgstr "Trang web"
+
+#: services/webview/src/webviews.rs
+msgid "The browser engine crashed several times."
+msgstr "Công cụ trình duyệt đã gặp sự cố nhiều lần."
+
+#: services/webview/src/webviews.rs
+msgid "This address can’t be opened here."
+msgstr "Không thể mở địa chỉ này tại đây."
+
+#: services/webview/src/webviews.rs
+msgid "Open Link in Browser"
+msgstr "Mở liên kết trong trình duyệt"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Link"
+msgstr "Sao chép liên kết"
+
+#: services/webview/src/webviews.rs
+msgid "Save Link As…"
+msgstr "Lưu liên kết thành…"
+
+#: services/webview/src/webviews.rs
+msgid "Save Image As…"
+msgstr "Lưu hình ảnh thành…"
+
+#: services/webview/src/webviews.rs
+msgid "Copy Image"
+msgstr "Sao chép hình ảnh"
+
+#: services/webview/src/words.rs
+msgid "No Guesses Found"
+msgstr "Không tìm thấy gợi ý"
+
+#: services/webview/src/words.rs
+msgid "Learn Spelling"
+msgstr "Học chính tả"
+
+#: services/webview/src/words.rs
+msgid "Ignore Spelling"
+msgstr "Bỏ qua chính tả"
+
+#: services/webview/src/words.rs
+msgid "Select the text that you want to use Writing Tools for."
+msgstr "Chọn văn bản bạn muốn dùng Công cụ viết."
+
+#: services/webview/src/words.rs
+msgid "No text is selected"
+msgstr "Chưa chọn văn bản"
+
+#: services/webview/src/words.rs
+msgid "Copy New Text"
+msgstr "Sao chép văn bản mới"

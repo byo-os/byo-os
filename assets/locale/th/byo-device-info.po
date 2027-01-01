@@ -1,0 +1,1037 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report…"
+msgstr "บันทึกรายงาน…"
+
+#: apps/device-info/src/draw.rs
+msgid "Save Report with Names, Addresses and Serial Numbers…"
+msgstr "บันทึกรายงานพร้อมชื่อ ที่อยู่ และหมายเลขประจำเครื่อง…"
+
+#: apps/device-info/src/draw.rs
+msgid "Copy Section"
+msgstr "คัดลอกส่วน"
+
+#: apps/device-info/src/draw.rs
+msgid "Previous Section"
+msgstr "ส่วนก่อนหน้า"
+
+#: apps/device-info/src/draw.rs
+msgid "Next Section"
+msgstr "ส่วนถัดไป"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/main.rs
+msgid "Device Info"
+msgstr "ข้อมูลอุปกรณ์"
+
+#: apps/device-info/src/draw.rs
+msgid "Search Results"
+msgstr "ผลการค้นหา"
+
+#: apps/device-info/src/draw.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "ผลลัพธ์ {count} รายการ"
+
+#: apps/device-info/src/draw.rs
+msgid "Sections"
+msgstr "ส่วน"
+
+#: apps/device-info/src/draw.rs
+msgid "Gathering information…"
+msgstr "กำลังรวบรวมข้อมูล…"
+
+#: apps/device-info/src/draw.rs
+msgid "No information available"
+msgstr "ไม่มีข้อมูล"
+
+#: apps/device-info/src/draw.rs
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "This computer"
+msgstr "คอมพิวเตอร์เครื่องนี้"
+
+#: apps/device-info/src/gather.rs
+msgid "Supporting software"
+msgstr "ซอฟต์แวร์สนับสนุน"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Virtual machine"
+msgstr "เครื่องเสมือน"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Laptop"
+msgstr "แล็ปท็อป"
+
+#: apps/device-info/src/linux.rs
+msgid "Tablet"
+msgstr "แท็บเล็ต"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "All in one"
+msgstr "ออลอินวัน"
+
+#: apps/device-info/src/linux.rs
+msgid "Server"
+msgstr "เซิร์ฟเวอร์"
+
+#: apps/device-info/src/linux.rs
+msgid "Single board"
+msgstr "บอร์ดเดี่ยว"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Model"
+msgstr "รุ่น"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Processor"
+msgstr "หน่วยประมวลผล"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/model.rs
+msgid "Graphics"
+msgstr "กราฟิก"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard"
+msgstr "เมนบอร์ด"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Firmware"
+msgstr "เฟิร์มแวร์"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Serial number"
+msgstr "หมายเลขประจำเครื่อง"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "System"
+msgstr "ระบบ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Operating system"
+msgstr "ระบบปฏิบัติการ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Kernel"
+msgstr "เคอร์เนล"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Uptime"
+msgstr "ระยะเวลาที่เปิดเครื่อง"
+
+#: apps/device-info/src/linux.rs
+msgid "Family {family}, model {model}, stepping {step}"
+msgstr "แฟมิลี {family}, รุ่น {model}, สเต็ปปิง {step}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufacturer"
+msgstr "ผู้ผลิต"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Architecture"
+msgstr "สถาปัตยกรรม"
+
+#: apps/device-info/src/linux.rs
+msgid "Microcode"
+msgstr "ไมโครโค้ด"
+
+#: apps/device-info/src/linux.rs
+msgid "Processors"
+msgstr "หน่วยประมวลผล"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cores"
+msgstr "คอร์"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Threads"
+msgstr "เธรด"
+
+#: apps/device-info/src/linux.rs
+msgid "Maximum frequency"
+msgstr "ความถี่สูงสุด"
+
+#: apps/device-info/src/linux.rs
+msgid "Minimum frequency"
+msgstr "ความถี่ต่ำสุด"
+
+#: apps/device-info/src/linux.rs
+msgid "Governor"
+msgstr "ตัวควบคุมความถี่"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Features"
+msgstr "คุณสมบัติ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Supported"
+msgstr "รองรับ"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} data"
+msgstr "L{level} ข้อมูล"
+
+#: apps/device-info/src/linux.rs
+msgid "L{level} instruction"
+msgstr "L{level} คำสั่ง"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Caches"
+msgstr "แคช"
+
+#: apps/device-info/src/linux.rs
+msgid "Cached files"
+msgstr "ไฟล์ในแคช"
+
+#: apps/device-info/src/linux.rs
+msgid "Waiting to be written"
+msgstr "รอการเขียน"
+
+#: apps/device-info/src/linux.rs
+msgid "Shared"
+msgstr "ใช้ร่วมกัน"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+#: apps/device-info/src/linux.rs
+msgid "Module {place}"
+msgstr "โมดูล {place}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Speed"
+msgstr "ความเร็ว"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Part number"
+msgstr "หมายเลขชิ้นส่วน"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Driver"
+msgstr "ไดรเวอร์"
+
+#: apps/device-info/src/linux.rs
+msgid "Driver version"
+msgstr "เวอร์ชันไดรเวอร์"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+#: apps/device-info/src/objects.rs
+msgid "In use"
+msgstr "ใช้อยู่"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory in use"
+msgstr "หน่วยความจำที่ใช้อยู่"
+
+#: apps/device-info/src/linux.rs
+msgid "Bus"
+msgstr "บัส"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "ID"
+msgstr "ID"
+
+#: apps/device-info/src/linux.rs
+msgid "Vulkan"
+msgstr "Vulkan"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in display"
+msgstr "จอภาพในตัว"
+
+#: apps/device-info/src/linux.rs
+msgid "{size} inches ({width} × {height} cm)"
+msgstr "{size} นิ้ว ({width} × {height} ซม.)"
+
+#: apps/device-info/src/linux.rs
+msgid "Native resolution"
+msgstr "ความละเอียดจริงของจอ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Manufactured"
+msgstr "ผลิตเมื่อ"
+
+#: apps/device-info/src/linux.rs
+msgid "Connected to"
+msgstr "เชื่อมต่อกับ"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "System"
+msgstr "ระบบ"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Home folders"
+msgstr "โฟลเดอร์บ้าน"
+
+#: apps/device-info/src/linux.rs
+msgctxt "disk"
+msgid "Boot"
+msgstr "บูต"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD (NVMe)"
+msgstr "SSD (NVMe)"
+
+#: apps/device-info/src/linux.rs
+msgid "Memory card"
+msgstr "การ์ดหน่วยความจำ"
+
+#: apps/device-info/src/linux.rs
+msgid "Optical drive"
+msgstr "ไดรฟ์ออปติคัล"
+
+#: apps/device-info/src/linux.rs
+msgid "Virtual disk"
+msgstr "ดิสก์เสมือน"
+
+#: apps/device-info/src/linux.rs
+msgid "Removable disk"
+msgstr "ดิสก์แบบถอดได้"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Hard disk"
+msgstr "ฮาร์ดดิสก์"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "SSD"
+msgstr "SSD"
+
+#: apps/device-info/src/linux.rs
+msgid "Partition {name}"
+msgstr "พาร์ติชัน {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: apps/device-info/src/linux.rs
+msgid "Ethernet"
+msgstr "อีเทอร์เน็ต"
+
+#: apps/device-info/src/linux.rs
+msgid "Bridge"
+msgstr "บริดจ์"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN or virtual machine"
+msgstr "VPN หรือเครื่องเสมือน"
+
+#: apps/device-info/src/linux.rs
+msgid "VPN"
+msgstr "VPN"
+
+#: apps/device-info/src/linux.rs
+msgctxt "network"
+msgid "Virtual"
+msgstr "เสมือน"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Addresses"
+msgstr "ที่อยู่"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Router"
+msgstr "เราเตอร์"
+
+#: apps/device-info/src/linux.rs
+msgid "Signal"
+msgstr "สัญญาณ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Received"
+msgstr "รับแล้ว"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Sent"
+msgstr "ส่งแล้ว"
+
+#: apps/device-info/src/linux.rs
+msgid "MTU"
+msgstr "MTU"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "MAC address"
+msgstr "ที่อยู่ MAC"
+
+#: apps/device-info/src/linux.rs
+msgid "DNS"
+msgstr "DNS"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "DNS servers"
+msgstr "เซิร์ฟเวอร์ DNS"
+
+#: apps/device-info/src/linux.rs
+msgid "Adapter {name}"
+msgstr "อะแดปเตอร์ {name}"
+
+#: apps/device-info/src/linux.rs
+msgid "Interface"
+msgstr "อินเทอร์เฟซ"
+
+#: apps/device-info/src/linux.rs
+msgid "Chips"
+msgstr "ชิป"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Unknown device"
+msgstr "อุปกรณ์ที่ไม่รู้จัก"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Power"
+msgstr "พลังงาน"
+
+#: apps/device-info/src/linux.rs
+msgid "USB version"
+msgstr "เวอร์ชัน USB"
+
+#: apps/device-info/src/linux.rs
+msgid "Port"
+msgstr "พอร์ต"
+
+#: apps/device-info/src/linux.rs
+msgid "Card manufacturer"
+msgstr "ผู้ผลิตการ์ด"
+
+#: apps/device-info/src/linux.rs
+msgid "Link"
+msgstr "ลิงก์"
+
+#: apps/device-info/src/linux.rs
+msgid "Trackpad"
+msgstr "แทร็คแพด"
+
+#: apps/device-info/src/linux.rs
+msgid "Touchscreen"
+msgstr "หน้าจอสัมผัส"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Game controller"
+msgstr "อุปกรณ์ควบคุมเกม"
+
+#: apps/device-info/src/linux.rs
+msgid "Mouse"
+msgstr "เมาส์"
+
+#: apps/device-info/src/linux.rs
+msgid "Buttons"
+msgstr "ปุ่ม"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Built-in"
+msgstr "ในตัว"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (I²C)"
+msgstr "ในตัว (I²C)"
+
+#: apps/device-info/src/linux.rs
+msgid "Built-in (SPI)"
+msgstr "ในตัว (SPI)"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Connection"
+msgstr "การเชื่อมต่อ"
+
+#: apps/device-info/src/linux.rs
+msgid "Power supply ({name})"
+msgstr "อะแดปเตอร์แปลงไฟ ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Plugged in, not charging"
+msgstr "เสียบปลั๊กอยู่ ไม่ได้ชาร์จ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Charging"
+msgstr "กำลังชาร์จ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Discharging"
+msgstr "กำลังใช้แบตเตอรี่"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Full"
+msgstr "เต็ม"
+
+#: apps/device-info/src/linux.rs
+msgid "Battery ({name})"
+msgstr "แบตเตอรี่ ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Level"
+msgstr "ระดับ"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Health"
+msgstr "สุขภาพ"
+
+#: apps/device-info/src/linux.rs
+msgid "Full charge capacity"
+msgstr "ความจุเมื่อชาร์จเต็ม"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/mac.rs
+msgid "Cycle count"
+msgstr "จำนวนรอบการชาร์จ"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage"
+msgstr "แรงดันไฟฟ้า"
+
+#: apps/device-info/src/linux.rs
+msgid "Technology"
+msgstr "เทคโนโลยี"
+
+#: apps/device-info/src/linux.rs
+msgid "Temperature {number}"
+msgstr "อุณหภูมิ {number}"
+
+#. Revolutions per minute
+#: apps/device-info/src/linux.rs
+msgid "{count} rpm"
+msgstr "{count} รอบ/นาที"
+
+#: apps/device-info/src/linux.rs
+msgid "Fan {number}"
+msgstr "พัดลม {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Power {number}"
+msgstr "กำลังไฟ {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Voltage {number}"
+msgstr "แรงดันไฟฟ้า {number}"
+
+#: apps/device-info/src/linux.rs
+msgid "Current {number}"
+msgstr "กระแสไฟฟ้า {number}"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/live.rs
+msgid "Temperatures"
+msgstr "อุณหภูมิ"
+
+#: apps/device-info/src/linux.rs
+msgid "Kernel build"
+msgstr "บิลด์เคอร์เนล"
+
+#: apps/device-info/src/linux.rs
+msgid "Packages"
+msgstr "แพ็กเกจ"
+
+#: apps/device-info/src/linux.rs
+msgid "Processor ({name})"
+msgstr "หน่วยประมวลผล ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Graphics ({name})"
+msgstr "กราฟิก ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Disk ({name})"
+msgstr "ดิสก์ ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Motherboard ({name})"
+msgstr "เมนบอร์ด ({name})"
+
+#: apps/device-info/src/linux.rs
+msgid "Wi-Fi ({name})"
+msgstr "Wi-Fi ({name})"
+
+#: apps/device-info/src/linux.rs
+#: apps/device-info/src/model.rs
+msgid "{count} byte"
+msgid_plural "{count} bytes"
+msgstr[0] "{count} ไบต์"
+
+#: apps/device-info/src/live.rs
+msgid "Activity"
+msgstr "กิจกรรม"
+
+#: apps/device-info/src/live.rs
+msgid "Load average (1, 5, 15 min)"
+msgstr "โหลดเฉลี่ย (1, 5, 15 นาที)"
+
+#: apps/device-info/src/live.rs
+msgid "Core usage"
+msgstr "การใช้งานคอร์"
+
+#: apps/device-info/src/live.rs
+msgid "Core {number}"
+msgstr "คอร์ {number}"
+
+#: apps/device-info/src/live.rs
+msgid "Usage"
+msgstr "การใช้งาน"
+
+#: apps/device-info/src/live.rs
+msgid "Available"
+msgstr "พร้อมใช้งาน"
+
+#: apps/device-info/src/live.rs
+msgid "Swap in use"
+msgstr "สวอปที่ใช้อยู่"
+
+#: apps/device-info/src/live.rs
+msgid "Removable, read-only"
+msgstr "ถอดได้, อ่านอย่างเดียว"
+
+#: apps/device-info/src/live.rs
+msgid "Removable"
+msgstr "ถอดได้"
+
+#: apps/device-info/src/live.rs
+msgid "Read-only"
+msgstr "อ่านอย่างเดียว"
+
+#: apps/device-info/src/live.rs
+msgid "Format"
+msgstr "รูปแบบ"
+
+#: apps/device-info/src/live.rs
+msgid "Mount point"
+msgstr "จุดเมานท์"
+
+#: apps/device-info/src/mac.rs
+msgid "Model identifier"
+msgstr "ตัวระบุรุ่น"
+
+#: apps/device-info/src/mac.rs
+msgid "Model number"
+msgstr "หมายเลขรุ่น"
+
+#: apps/device-info/src/mac.rs
+msgid "Hardware UUID"
+msgstr "UUID ของฮาร์ดแวร์"
+
+#. Fast cores of a processor
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Performance"
+msgstr "ประสิทธิภาพสูง"
+
+#. Cores of a processor that need less power
+#: apps/device-info/src/mac.rs
+msgctxt "cores"
+msgid "Efficiency"
+msgstr "ประหยัดพลังงาน"
+
+#: apps/device-info/src/mac.rs
+msgid "Level {number}"
+msgstr "ระดับ {number}"
+
+#: apps/device-info/src/mac.rs
+msgid "Frequency"
+msgstr "ความถี่"
+
+#. {name} is Performance or Efficiency, for example.
+#: apps/device-info/src/mac.rs
+msgid "{name} cores"
+msgstr "คอร์{name}"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 instruction"
+msgstr "L1 คำสั่ง"
+
+#: apps/device-info/src/mac.rs
+msgid "L1 data"
+msgstr "L1 ข้อมูล"
+
+#: apps/device-info/src/mac.rs
+msgid "Module"
+msgstr "โมดูล"
+
+#: apps/device-info/src/mac.rs
+msgid "Metal"
+msgstr "Metal"
+
+#: apps/device-info/src/mac.rs
+msgid "On, main display"
+msgstr "เปิด, จอภาพหลัก"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Scaled to"
+msgstr "ปรับขนาดเป็น"
+
+#: apps/device-info/src/mac.rs
+msgid "Disk"
+msgstr "ดิสก์"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "Internal"
+msgstr "ภายใน"
+
+#: apps/device-info/src/mac.rs
+msgctxt "disk"
+msgid "External"
+msgstr "ภายนอก"
+
+#: apps/device-info/src/mac.rs
+msgid "Location"
+msgstr "สถานที่"
+
+#: apps/device-info/src/mac.rs
+msgid "Channel"
+msgstr "ช่องสัญญาณ"
+
+#: apps/device-info/src/mac.rs
+msgid "Signal and noise"
+msgstr "สัญญาณและสัญญาณรบกวน"
+
+#: apps/device-info/src/mac.rs
+msgid "Security"
+msgstr "ความปลอดภัย"
+
+#: apps/device-info/src/mac.rs
+msgid "Adapter"
+msgstr "อะแดปเตอร์"
+
+#: apps/device-info/src/mac.rs
+msgid "Chip"
+msgstr "ชิป"
+
+#: apps/device-info/src/mac.rs
+msgid "left {percent}"
+msgstr "ซ้าย {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "right {percent}"
+msgstr "ขวา {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "case {percent}"
+msgstr "เคส {percent}"
+
+#: apps/device-info/src/mac.rs
+msgid "Output and input"
+msgstr "เอาต์พุตและอินพุต"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Output"
+msgstr "เอาต์พุต"
+
+#: apps/device-info/src/mac.rs
+#: apps/device-info/src/objects.rs
+msgid "Input"
+msgstr "อินพุต"
+
+#: apps/device-info/src/mac.rs
+msgid "Default for"
+msgstr "ค่าเริ่มต้นสำหรับ"
+
+#: apps/device-info/src/mac.rs
+msgid "Output channels"
+msgstr "ช่องสัญญาณเอาต์พุต"
+
+#: apps/device-info/src/mac.rs
+msgid "Input channels"
+msgstr "ช่องสัญญาณอินพุต"
+
+#: apps/device-info/src/mac.rs
+msgid "Sample rate"
+msgstr "อัตราสุ่มสัญญาณ"
+
+#: apps/device-info/src/mac.rs
+msgid "Slot"
+msgstr "สล็อต"
+
+#: apps/device-info/src/mac.rs
+msgid "Link speed"
+msgstr "ความเร็วลิงก์"
+
+#: apps/device-info/src/mac.rs
+msgid "Link width"
+msgstr "ความกว้างลิงก์"
+
+#: apps/device-info/src/mac.rs
+msgid "Mouse or trackpad"
+msgstr "เมาส์หรือแทร็คแพด"
+
+#: apps/device-info/src/mac.rs
+msgid "Touch or pen"
+msgstr "สัมผัสหรือปากกา"
+
+#: apps/device-info/src/mac.rs
+msgid "Condition"
+msgstr "สภาพ"
+
+#: apps/device-info/src/mac.rs
+msgid "Power supply"
+msgstr "แหล่งจ่ายไฟ"
+
+#: apps/device-info/src/mac.rs
+msgid "Startup disk"
+msgstr "ดิสก์เริ่มต้นระบบ"
+
+#: apps/device-info/src/mac.rs
+msgid "System Integrity Protection"
+msgstr "System Integrity Protection"
+
+#: apps/device-info/src/mac.rs
+msgid "User"
+msgstr "ผู้ใช้"
+
+#. {state} is “Charging”, for example, and {time} is such as 5:21.
+#: apps/device-info/src/mac.rs
+msgid "{state}, {time} remaining"
+msgstr "{state} เหลืออีก {time}"
+
+#: apps/device-info/src/main.rs
+msgid "Gathering information about this computer"
+msgstr "กำลังรวบรวมข้อมูลเกี่ยวกับคอมพิวเตอร์เครื่องนี้"
+
+#: apps/device-info/src/main.rs
+msgid "Save Report"
+msgstr "บันทึกรายงาน"
+
+#: apps/device-info/src/main.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/device-info/src/main.rs
+msgid "Couldn’t save the report"
+msgstr "บันทึกรายงานไม่ได้"
+
+#: apps/device-info/src/model.rs
+msgid "Overview"
+msgstr "ภาพรวม"
+
+#: apps/device-info/src/model.rs
+msgid "Displays"
+msgstr "จอภาพ"
+
+#: apps/device-info/src/model.rs
+#: apps/device-info/src/objects.rs
+msgid "Bluetooth"
+msgstr "บลูทูธ"
+
+#: apps/device-info/src/model.rs
+msgid "USB"
+msgstr "USB"
+
+#: apps/device-info/src/model.rs
+msgid "PCI"
+msgstr "PCI"
+
+#: apps/device-info/src/model.rs
+msgid "Input Devices"
+msgstr "อุปกรณ์อินพุต"
+
+#: apps/device-info/src/model.rs
+msgid "Sensors"
+msgstr "เซ็นเซอร์"
+
+#: apps/device-info/src/model.rs
+msgid "Software"
+msgstr "ซอฟต์แวร์"
+
+#: apps/device-info/src/model.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} TB"
+msgstr "{size} TB"
+
+#: apps/device-info/src/model.rs
+msgid "{size} PB"
+msgstr "{size} PB"
+
+#: apps/device-info/src/model.rs
+msgid "{used} of {total}"
+msgstr "{used} จาก {total}"
+
+#: apps/device-info/src/model.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} วัน"
+
+#: apps/device-info/src/model.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} ชั่วโมง"
+
+#: apps/device-info/src/model.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} นาที"
+
+#: apps/device-info/src/model.rs
+msgid "Less than a minute"
+msgstr "ไม่ถึงหนึ่งนาที"
+
+#: apps/device-info/src/model.rs
+msgid "Device Info, {time}"
+msgstr "ข้อมูลอุปกรณ์ {time}"
+
+#: apps/device-info/src/objects.rs
+msgid "BYO/OS"
+msgstr "BYO/OS"
+
+#: apps/device-info/src/objects.rs
+msgid "Version {number}"
+msgstr "เวอร์ชัน {number}"
+
+#: apps/device-info/src/objects.rs
+msgid "{percent} (Recommended)"
+msgstr "{percent} (แนะนำ)"
+
+#: apps/device-info/src/objects.rs
+msgid "Scale"
+msgstr "อัตราส่วน"
+
+#: apps/device-info/src/objects.rs
+msgid "Muted"
+msgstr "ปิดเสียงอยู่"
+
+#: apps/device-info/src/objects.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#: apps/device-info/src/objects.rs
+msgid "Wi-Fi connection"
+msgstr "การเชื่อมต่อ Wi-Fi"
+
+#: apps/device-info/src/objects.rs
+msgid "Ethernet connection"
+msgstr "การเชื่อมต่ออีเทอร์เน็ต"
+
+#: apps/device-info/src/objects.rs
+msgid "VPN connection"
+msgstr "การเชื่อมต่อ VPN"
+
+#: apps/device-info/src/objects.rs
+msgid "{name} connection"
+msgstr "การเชื่อมต่อ {name}"
+
+#: apps/device-info/src/objects.rs
+msgid "Signal strength"
+msgstr "ความแรงสัญญาณ"
+
+#: apps/device-info/src/objects.rs
+msgid "Encrypted"
+msgstr "เข้ารหัสแล้ว"
+
+#: apps/device-info/src/objects.rs
+msgid "Current status"
+msgstr "สถานะปัจจุบัน"
+
+#: apps/device-info/src/objects.rs
+msgid "Time until full"
+msgstr "เวลาจนกว่าจะเต็ม"
+
+#: apps/device-info/src/objects.rs
+msgid "Time remaining"
+msgstr "เวลาที่เหลือ"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Low Power"
+msgstr "พลังงานต่ำ"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "Balanced"
+msgstr "สมดุล"
+
+#: apps/device-info/src/objects.rs
+msgctxt "power"
+msgid "High Performance"
+msgstr "ประสิทธิภาพสูง"
+
+#: apps/device-info/src/objects.rs
+msgid "Power profile"
+msgstr "โปรไฟล์พลังงาน"
+
+#: apps/device-info/src/objects.rs
+msgid "Desktop components"
+msgstr "ส่วนประกอบของเดสก์ท็อป"
+
+#: apps/device-info/src/objects.rs
+msgid "Not responding"
+msgstr "ไม่ตอบสนอง"
+
+#: apps/device-info/src/objects.rs
+msgid "Running"
+msgstr "กำลังทำงาน"

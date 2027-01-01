@@ -1,0 +1,115 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Code Point"
+msgstr "कोड पॉइंट कॉपी करें"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy for HTML"
+msgstr "HTML के लिए कॉपी करें"
+
+#: apps/character-map/src/draw.rs
+msgid "Copy Name"
+msgstr "नाम कॉपी करें"
+
+#: apps/character-map/src/draw.rs
+msgid "Favorite"
+msgstr "पसंदीदा"
+
+#: apps/character-map/src/draw.rs
+msgid "Show in Block"
+msgstr "ब्लॉक में दिखाएँ"
+
+#: apps/character-map/src/draw.rs
+msgid "Code point"
+msgstr "कोड पॉइंट"
+
+#: apps/character-map/src/draw.rs
+msgid "Block"
+msgstr "ब्लॉक"
+
+#: apps/character-map/src/draw.rs
+msgid "Script"
+msgstr "लिपि"
+
+#: apps/character-map/src/draw.rs
+msgid "Category"
+msgstr "श्रेणी"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji version"
+msgstr "इमोजी संस्करण"
+
+#: apps/character-map/src/draw.rs
+msgid "Escape sequence"
+msgstr "एस्केप सीक्वेंस"
+
+#: apps/character-map/src/draw.rs
+#: apps/character-map/src/lib.rs
+msgid "Character Map"
+msgstr "वर्ण मानचित्र"
+
+#: apps/character-map/src/draw.rs
+msgid "Info"
+msgstr "जानकारी"
+
+#: apps/character-map/src/draw.rs
+msgid "Emoji"
+msgstr "इमोजी"
+
+#: apps/character-map/src/draw.rs
+msgid "Symbols"
+msgstr "चिह्न"
+
+#: apps/character-map/src/draw.rs
+msgid "Scripts"
+msgstr "लिपियाँ"
+
+#. The blocks of Unicode
+#: apps/character-map/src/draw.rs
+msgid "Blocks"
+msgstr "ब्लॉक"
+
+#: apps/character-map/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} वर्ण"
+msgstr[1] "{count} वर्ण"
+
+#: apps/character-map/src/draw.rs
+msgid "Categories"
+msgstr "श्रेणियाँ"
+
+#: apps/character-map/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "पसंदीदा से हटाएँ"
+
+#: apps/character-map/src/draw.rs
+msgid "Add to Favorites"
+msgstr "पसंदीदा में जोड़ें"
+
+#: apps/character-map/src/draw.rs
+msgid "Name, code or character"
+msgstr "नाम, कोड या वर्ण"
+
+#: apps/character-map/src/draw.rs
+msgid "Select a character to see its details"
+msgstr "विवरण देखने के लिए कोई वर्ण चुनें"
+
+#: apps/character-map/src/draw.rs
+msgid "Also known as"
+msgstr "अन्य नाम"
+
+#: apps/character-map/src/draw.rs
+msgid "Keywords"
+msgstr "कीवर्ड"
+
+#: apps/character-map/src/draw.rs
+msgid "Related"
+msgstr "संबंधित"

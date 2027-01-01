@@ -1,0 +1,702 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for podcasts online?"
+msgstr "पॉडकास्ट ऑनलाइन खोजें?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Search for free audiobooks online?"
+msgstr "मुफ़्त ऑडियोबुक ऑनलाइन खोजें?"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to api.podcastindex.org, a server of Podcast Index LLC, a free directory of podcasts. Nothing is sent until you agree."
+msgstr "आपका खोज टेक्स्ट “{text}” और आपका IP पता api.podcastindex.org को भेजे जाते हैं, जो Podcast Index LLC का सर्वर है, पॉडकास्ट की एक मुफ़्त डायरेक्ट्री। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/podcasts/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to librivox.org, where volunteers read books that are in the public domain in the USA. Nothing is sent until you agree."
+msgstr "आपका खोज टेक्स्ट “{text}” और आपका IP पता librivox.org को भेजे जाते हैं, जहाँ स्वयंसेवक ऐसी किताबें पढ़ते हैं जो अमेरिका में पब्लिक डोमेन में हैं। आपके सहमत होने तक कुछ नहीं भेजा जाता।"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. Which podcasts you follow and what you listen to isn’t sent."
+msgstr "अगर आप सहमत होते हैं, तो इस सर्वर को आपकी बाद की खोजें भी मिलेंगी। अनुरोधों में इस ऐप का नाम होता है। टाइप करते समय कुछ नहीं भेजा जाता। आप कौन-से पॉडकास्ट फ़ॉलो करते हैं और क्या सुनते हैं, यह नहीं भेजा जाता।"
+
+#: apps/podcasts/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Requests include the name of this app. Nothing is sent while you type. When you download a book, its files come from servers of the Internet Archive (archive.org), which receive your IP address, too."
+msgstr "अगर आप सहमत होते हैं, तो इस सर्वर को आपकी बाद की खोजें भी मिलेंगी। अनुरोधों में इस ऐप का नाम होता है। टाइप करते समय कुछ नहीं भेजा जाता। जब आप कोई किताब डाउनलोड करते हैं, तो उसकी फ़ाइलें Internet Archive (archive.org) के सर्वर से आती हैं, जिन्हें भी आपका IP पता मिलता है।"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server couldn’t be reached."
+msgstr "सर्वर से संपर्क नहीं हो सका।"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file isn’t on the server any more."
+msgstr "फ़ाइल अब सर्वर पर नहीं है।"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file couldn’t be saved. There may not be enough space."
+msgstr "फ़ाइल सेव नहीं की जा सकी। हो सकता है कि पर्याप्त जगह न हो।"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The server took too long."
+msgstr "सर्वर ने बहुत ज़्यादा समय लिया।"
+
+#: apps/podcasts/src/downloads.rs
+msgid "The file is too large."
+msgstr "फ़ाइल बहुत बड़ी है।"
+
+#: apps/podcasts/src/downloads.rs
+#: apps/podcasts/src/play.rs
+msgid "The connection was interrupted."
+msgstr "कनेक्शन में रुकावट आई।"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/feeds.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/play.rs
+#: apps/podcasts/src/settings.rs
+msgid "Podcasts"
+msgstr "पॉडकास्ट"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Latest"
+msgstr "नवीनतम"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Up Next"
+msgstr "आगे"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/main.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks"
+msgstr "ऑडियोबुक"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Following"
+msgstr "फ़ॉलो किए गए"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Audiobook…"
+msgstr "ऑडियोबुक खोलें…"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/pages.rs
+msgid "Follow a Podcast"
+msgstr "पॉडकास्ट फ़ॉलो करें"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Forward 30 Seconds"
+msgstr "30 सेकंड आगे जाएँ"
+
+#: apps/podcasts/src/draw.rs
+#: apps/podcasts/src/menus.rs
+msgid "Skip Back 15 Seconds"
+msgstr "15 सेकंड पीछे जाएँ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep"
+msgstr "स्लीप"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: {minutes} min"
+msgstr "स्लीप: {minutes} मि॰"
+
+#: apps/podcasts/src/draw.rs
+msgid "Sleep: at End"
+msgstr "स्लीप: अंत में"
+
+#: apps/podcasts/src/draw.rs
+msgid "Position"
+msgstr "स्थिति"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show {title}"
+msgstr "{title} को दिखाएँ"
+
+#: apps/podcasts/src/draw.rs
+msgid "Now Playing"
+msgstr "अभी चल रहा है"
+
+#: apps/podcasts/src/draw.rs
+msgid "Show Details"
+msgstr "विवरण दिखाएँ"
+
+#: apps/podcasts/src/feeds.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” के लिए कोई नतीजा नहीं"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Nothing was sent."
+msgstr "कुछ भी नहीं भेजा गया।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This feed has no episodes."
+msgstr "इस फ़ीड में कोई एपिसोड नहीं है।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This website has several feeds."
+msgstr "इस वेबसाइट के कई फ़ीड हैं।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Getting “{title}”…"
+msgstr "“{title}” को लाया जा रहा है…"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This book has no files."
+msgstr "इस किताब में कोई फ़ाइल नहीं है।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloading “{title}”"
+msgstr "“{title}” डाउनलोड हो रहा है"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be imported"
+msgstr "पॉडकास्ट इंपोर्ट नहीं किए जा सके"
+
+#: apps/podcasts/src/feeds.rs
+msgid "This file has no list of podcasts."
+msgstr "इस फ़ाइल में पॉडकास्ट की कोई सूची नहीं है।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Imported {count} podcast"
+msgid_plural "Imported {count} podcasts"
+msgstr[0] "{count} पॉडकास्ट इंपोर्ट किया गया"
+msgstr[1] "{count} पॉडकास्ट इंपोर्ट किए गए"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The podcasts couldn’t be exported"
+msgstr "पॉडकास्ट एक्सपोर्ट नहीं किए जा सके"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The file couldn’t be saved."
+msgstr "फ़ाइल सेव नहीं की जा सकी।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Downloads can use up to {limit} GB. You can change this in Settings."
+msgstr "डाउनलोड {limit} GB तक का उपयोग कर सकते हैं। आप इसे सेटिंग्ज़ में बदल सकते हैं।"
+
+#: apps/podcasts/src/feeds.rs
+msgid "There isn’t enough space for this download"
+msgstr "इस डाउनलोड के लिए पर्याप्त जगह नहीं है"
+
+#: apps/podcasts/src/feeds.rs
+msgid "The audiobook couldn’t be saved"
+msgstr "ऑडियोबुक सेव नहीं की जा सकी"
+
+#: apps/podcasts/src/feeds.rs
+msgid "Its folder couldn’t be renamed."
+msgstr "इसके फ़ोल्डर का नाम नहीं बदला जा सका।"
+
+#: apps/podcasts/src/main.rs
+msgid "Allowed"
+msgstr "अनुमति है"
+
+#: apps/podcasts/src/main.rs
+msgid "Your changes couldn’t be saved"
+msgstr "आपके बदलाव सेव नहीं किए जा सके"
+
+#: apps/podcasts/src/main.rs
+msgid "There may not be enough space on the disk."
+msgstr "हो सकता है कि डिस्क में पर्याप्त जगह न हो।"
+
+#: apps/podcasts/src/main.rs
+msgid "Import Podcasts"
+msgstr "पॉडकास्ट इंपोर्ट करें"
+
+#: apps/podcasts/src/main.rs
+msgid "Export Podcasts"
+msgstr "पॉडकास्ट एक्सपोर्ट करें"
+
+#: apps/podcasts/src/main.rs
+msgid "Open Audiobook"
+msgstr "ऑडियोबुक खोलें"
+
+#: apps/podcasts/src/main.rs
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow “{podcast}”?"
+msgstr "“{podcast}” को अनफ़ॉलो करें?"
+
+#: apps/podcasts/src/main.rs
+msgid "Its downloads and your place in its episodes are removed."
+msgstr "इसके डाउनलोड हट जाते हैं, और यह भी कि आप इसके एपिसोड में कहाँ तक पहुँचे थे।"
+
+#: apps/podcasts/src/main.rs
+msgid "Unfollow"
+msgstr "अनफ़ॉलो करें"
+
+#: apps/podcasts/src/menus.rs
+msgid "Follow a Podcast…"
+msgstr "पॉडकास्ट फ़ॉलो करें…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Find Free Audiobooks…"
+msgstr "मुफ़्त ऑडियोबुक ढूँढें…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Import Podcasts…"
+msgstr "पॉडकास्ट इंपोर्ट करें…"
+
+#: apps/podcasts/src/menus.rs
+msgid "Export Podcasts…"
+msgstr "पॉडकास्ट एक्सपोर्ट करें…"
+
+#: apps/podcasts/src/menus.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "प्लेबैक"
+
+#: apps/podcasts/src/menus.rs
+msgid "Previous Chapter"
+msgstr "पिछला अध्याय"
+
+#: apps/podcasts/src/menus.rs
+msgid "Next Chapter or Episode"
+msgstr "अगला अध्याय या एपिसोड"
+
+#: apps/podcasts/src/menus.rs
+msgid "Slower"
+msgstr "और धीमा"
+
+#: apps/podcasts/src/menus.rs
+msgid "Faster"
+msgstr "और तेज़"
+
+#: apps/podcasts/src/menus.rs
+msgid "Speed"
+msgstr "गति"
+
+#: apps/podcasts/src/menus.rs
+msgid "Sleep Timer"
+msgstr "स्लीप टाइमर"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Add Bookmark"
+msgstr "बुकमार्क जोड़ें"
+
+#: apps/podcasts/src/menus.rs
+msgid "Go to Current Item"
+msgstr "मौजूदा आइटम पर जाएँ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Hide Played Episodes"
+msgstr "चलाए गए एपिसोड छिपाएँ"
+
+#: apps/podcasts/src/menus.rs
+msgid "{count} Minute"
+msgid_plural "{count} Minutes"
+msgstr[0] "{count} मिनट"
+msgstr[1] "{count} मिनट"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Chapter"
+msgstr "अध्याय के अंत में"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Book"
+msgstr "किताब के अंत में"
+
+#: apps/podcasts/src/menus.rs
+msgid "End of Episode"
+msgstr "एपिसोड के अंत में"
+
+#: apps/podcasts/src/menus.rs
+msgid "Play Next"
+msgstr "इसके बाद चलाएँ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove from Up Next"
+msgstr "“आगे” से हटाएँ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Add to Up Next"
+msgstr "“आगे” में जोड़ें"
+
+#: apps/podcasts/src/menus.rs
+msgid "Remove Download"
+msgstr "डाउनलोड हटाएँ"
+
+#: apps/podcasts/src/menus.rs
+msgid "Cancel Download"
+msgstr "डाउनलोड रद्द करें"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Unplayed"
+msgstr "न चलाया हुआ चिह्नित करें"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark as Played"
+msgstr "चलाया हुआ चिह्नित करें"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Go to Podcast"
+msgstr "पॉडकास्ट पर जाएँ"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Open Website"
+msgstr "वेबसाइट खोलें"
+
+#: apps/podcasts/src/menus.rs
+msgid "Mark All as Played"
+msgstr "सभी को चलाया हुआ चिह्नित करें"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Unfollow…"
+msgstr "अनफ़ॉलो करें…"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Unfinished"
+msgstr "अधूरा चिह्नित करें"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Mark as Finished"
+msgstr "पूरा हुआ चिह्नित करें"
+
+#: apps/podcasts/src/menus.rs
+#: apps/podcasts/src/pages.rs
+msgid "Remove from Audiobooks"
+msgstr "ऑडियोबुक से हटाएँ"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} received too many requests. Try again later."
+msgstr "{name} को बहुत ज़्यादा अनुरोध मिले। बाद में फिर से कोशिश करें।"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t search (error {number})."
+msgstr "{name} में खोज नहीं हो सकी (त्रुटि {number})।"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} took too long to answer."
+msgstr "{name} ने जवाब देने में बहुत ज़्यादा समय लिया।"
+
+#: apps/podcasts/src/online.rs
+msgid "{name} couldn’t be reached."
+msgstr "{name} से संपर्क नहीं हो सका।"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of Podcast Index couldn’t be read."
+msgstr "Podcast Index का जवाब नहीं पढ़ा जा सका।"
+
+#: apps/podcasts/src/online.rs
+msgid "The answer of LibriVox couldn’t be read."
+msgstr "LibriVox का जवाब नहीं पढ़ा जा सका।"
+
+#: apps/podcasts/src/pages.rs
+msgid "Podcast"
+msgstr "पॉडकास्ट"
+
+#: apps/podcasts/src/pages.rs
+msgid "Episode"
+msgstr "एपिसोड"
+
+#: apps/podcasts/src/pages.rs
+msgid "Audiobook"
+msgstr "ऑडियोबुक"
+
+#: apps/podcasts/src/pages.rs
+msgid "Free Audiobooks"
+msgstr "मुफ़्त ऑडियोबुक"
+
+#: apps/podcasts/src/pages.rs
+msgid "{duration} left"
+msgstr "{duration} बाक़ी"
+
+#: apps/podcasts/src/pages.rs
+msgid "Played"
+msgstr "चलाया गया"
+
+#: apps/podcasts/src/pages.rs
+msgid "{number} of {count} file"
+msgid_plural "{number} of {count} files"
+msgstr[0] "{count} में से {number} फ़ाइल"
+msgstr[1] "{count} में से {number} फ़ाइलें"
+
+#: apps/podcasts/src/pages.rs
+msgid "Waiting"
+msgstr "प्रतीक्षा में"
+
+#: apps/podcasts/src/pages.rs
+msgid "Paused · {progress}"
+msgstr "पॉज़ किया गया · {progress}"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} new"
+msgid_plural "{count} new"
+msgstr[0] "{count} नया"
+msgstr[1] "{count} नए"
+
+#: apps/podcasts/src/pages.rs
+msgid "Finished"
+msgstr "पूरा हुआ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Downloaded"
+msgstr "डाउनलोड किया गया"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Episodes"
+msgstr "कोई एपिसोड नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "Put audiobooks into the folder “{folder}”, or open them from elsewhere."
+msgstr "ऑडियोबुक फ़ोल्डर “{folder}” में डालें, या उन्हें कहीं और से खोलें।"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Audiobooks"
+msgstr "कोई ऑडियोबुक नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Downloads"
+msgstr "कोई डाउनलोड नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Podcasts"
+msgstr "कोई पॉडकास्ट नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "New episodes of the podcasts you follow appear here."
+msgstr "आपके फ़ॉलो किए गए पॉडकास्ट के नए एपिसोड यहाँ दिखते हैं।"
+
+#: apps/podcasts/src/pages.rs
+msgid "Find Free Audiobooks"
+msgstr "मुफ़्त ऑडियोबुक ढूँढें"
+
+#: apps/podcasts/src/pages.rs
+msgid "Add episodes from their menu. They play one after the other."
+msgstr "एपिसोड को उनके मेन्यू से जोड़ें। वे एक के बाद एक चलते हैं।"
+
+#: apps/podcasts/src/pages.rs
+msgid "Nothing Up Next"
+msgstr "आगे कुछ नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "This episode is no longer available"
+msgstr "यह एपिसोड अब उपलब्ध नहीं है"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Chapters"
+msgstr "कोई अध्याय नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Notes"
+msgstr "कोई नोट नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapter {number}"
+msgstr "अध्याय {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "No Transcript"
+msgstr "कोई ट्रांसक्रिप्ट नहीं"
+
+#: apps/podcasts/src/pages.rs
+msgid "This audiobook is no longer available"
+msgstr "यह ऑडियोबुक अब उपलब्ध नहीं है"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmarks"
+msgstr "बुकमार्क"
+
+#: apps/podcasts/src/pages.rs
+msgid "Bookmark {number}"
+msgstr "बुकमार्क {number}"
+
+#: apps/podcasts/src/pages.rs
+msgid "Remove Bookmark"
+msgstr "बुकमार्क हटाएँ"
+
+#: apps/podcasts/src/pages.rs
+msgid "Chapters"
+msgstr "अध्याय"
+
+#: apps/podcasts/src/pages.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"
+
+#: apps/podcasts/src/pages.rs
+msgid "Title or author"
+msgstr "शीर्षक या लेखक"
+
+#: apps/podcasts/src/pages.rs
+msgid "Search LibriVox"
+msgstr "LibriVox में खोजें"
+
+#: apps/podcasts/src/pages.rs
+msgid "LibriVox has free audiobooks, read by volunteers. Titles are found by how they begin, authors by their last name."
+msgstr "LibriVox में मुफ़्त ऑडियोबुक हैं, जिन्हें स्वयंसेवक पढ़ते हैं। शीर्षक उनकी शुरुआत से मिलते हैं, और लेखक उनके उपनाम से।"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name"
+msgstr "पता या नाम"
+
+#: apps/podcasts/src/pages.rs
+msgid "Address or name of a podcast"
+msgstr "पॉडकास्ट का पता या नाम"
+
+#: apps/podcasts/src/pages.rs
+msgid "Enter the address of a podcast or its website, or a name to search Podcast Index."
+msgstr "पॉडकास्ट या उसकी वेबसाइट का पता डालें, या Podcast Index में खोजने के लिए कोई नाम।"
+
+#: apps/podcasts/src/pages.rs
+msgid "Results"
+msgstr "नतीजे"
+
+#: apps/podcasts/src/pages.rs
+msgid "Follow"
+msgstr "फ़ॉलो करें"
+
+#: apps/podcasts/src/pages.rs
+msgid "Recordings are from LibriVox and the Internet Archive."
+msgstr "रिकॉर्डिंग LibriVox और Internet Archive से हैं।"
+
+#: apps/podcasts/src/play.rs
+msgid "This can’t be played."
+msgstr "इसे नहीं चलाया जा सकता।"
+
+#: apps/podcasts/src/settings.rs
+msgid "Ask first"
+msgstr "पहले पूछें"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "हर 30 मिनट"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every hour"
+msgstr "हर घंटे"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every 6 hours"
+msgstr "हर 6 घंटे में"
+
+#: apps/podcasts/src/settings.rs
+msgid "Every day"
+msgstr "हर दिन"
+
+#: apps/podcasts/src/settings.rs
+msgid "Manually"
+msgstr "मैनुअल रूप से"
+
+#: apps/podcasts/src/settings.rs
+msgid "Latest episode of each podcast"
+msgstr "हर पॉडकास्ट का नवीनतम एपिसोड"
+
+#: apps/podcasts/src/settings.rs
+msgid "3 latest episodes of each podcast"
+msgstr "हर पॉडकास्ट के 3 नवीनतम एपिसोड"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 latest episodes of each podcast"
+msgstr "हर पॉडकास्ट के 5 नवीनतम एपिसोड"
+
+#: apps/podcasts/src/settings.rs
+msgid "1 GB"
+msgstr "1 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "2 GB"
+msgstr "2 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "5 GB"
+msgstr "5 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "10 GB"
+msgstr "10 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "20 GB"
+msgstr "20 GB"
+
+#: apps/podcasts/src/settings.rs
+msgid "No limit"
+msgstr "कोई सीमा नहीं"
+
+#: apps/podcasts/src/settings.rs
+msgid "Check for new episodes"
+msgstr "नए एपिसोड देखें"
+
+#: apps/podcasts/src/settings.rs
+msgid "Continue with Up Next"
+msgstr "“आगे” की सूची चलाते रहें"
+
+#: apps/podcasts/src/settings.rs
+msgid "Download automatically"
+msgstr "अपने-आप डाउनलोड करें"
+
+#: apps/podcasts/src/settings.rs
+msgid "Remove played downloads"
+msgstr "चलाए गए डाउनलोड हटाएँ"
+
+#: apps/podcasts/src/settings.rs
+msgid "Storage limit"
+msgstr "स्टोरेज सीमा"
+
+#: apps/podcasts/src/settings.rs
+msgid "Played episodes are removed first"
+msgstr "चलाए गए एपिसोड पहले हटाए जाते हैं"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks folder"
+msgstr "ऑडियोबुक फ़ोल्डर"
+
+#: apps/podcasts/src/settings.rs
+msgid "Audiobooks in your home folder"
+msgstr "आपके होम फ़ोल्डर में ऑडियोबुक"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for podcasts online"
+msgstr "पॉडकास्ट ऑनलाइन खोजें"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to Podcast Index"
+msgstr "आपका खोज टेक्स्ट Podcast Index को भेजता है"
+
+#: apps/podcasts/src/settings.rs
+msgid "Search for free audiobooks online"
+msgstr "मुफ़्त ऑडियोबुक ऑनलाइन खोजें"
+
+#: apps/podcasts/src/settings.rs
+msgid "Sends your search text to LibriVox"
+msgstr "आपका खोज टेक्स्ट LibriVox को भेजता है"
+
+#: apps/podcasts/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} मिनट"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr"
+msgstr "{hours} घं॰"
+
+#: apps/podcasts/src/words.rs
+msgid "{hours} hr {minutes} min"
+msgstr "{hours} घं॰ {minutes} मि॰"

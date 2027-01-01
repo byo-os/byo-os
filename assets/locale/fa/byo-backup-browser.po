@@ -1,0 +1,798 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "افزودن محل…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "ارائهٔ فضا…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "ذخیرهٔ کلید پشتیبان…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "انتخاب گذرواژه…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "پشتیبان"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "پشتیبان‌گیری هم‌اکنون"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "مکث برای یک روز"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "برداشتن محل…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "تاریخچه"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "نمایش پرونده‌ها"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "قدیمی‌تر"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "جدیدتر"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "بازیابی"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "بازیابی در…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "بازیابی همهٔ پرونده‌ها…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "پشتیبان‌ها"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "افزودن محل"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "پرونده‌های پشتیبان‌گیری‌شده"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "پشتیبان‌های دیگران"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "برداشتن محل"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "در حال پشتیبان‌گیری… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "در حال پشتیبان‌گیری…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "پشتیبان‌گیری ناموفق بود"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "هنوز پشتیبانی نیست"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "خدمت پشتیبان‌گیری در حال اجرا نیست"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "به هر حال پشتیبان گرفته شود"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "پشتیبان‌گیری"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "پرونده‌هایتان را همان‌طور که بودند ببینید و بازیابی کنید."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "نسخه‌های پیشین"
+
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "هنوز هیچ"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "آخرین پشتیبان"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "مکث تا {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "فقط وقتی خودتان شروع کنید"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "در نخستین فرصت"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "پشتیبان بعدی"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "قدیمی‌ترین پشتیبان"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "پرونده‌های شما"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free} از {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "موجود"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "دستگاه‌های شما می‌توانند پشتیبان‌ها را باز کنند. کلید هم آن‌ها را باز می‌کند."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "فقط این رایانه می‌تواند پشتیبان‌ها را باز کند. اگر آن را گم کنید، به کلید نیاز دارید."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "کلید پشتیبان"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "کاربران یا برنامه‌های دیگر اجازهٔ دسترسی به آن‌ها را نمی‌دهند."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "پرونده‌هایی که پشتیبان گرفته نشدند"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "در آنجا حذف شده‌اند، نه توسط این رایانه."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "پشتیبان‌های ناپدیدشده"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "شخصی باید تأیید کند"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "اجازهٔ فوری"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "اجازه پس از ۱ روز"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "اجازه پس از ۳ روز"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "اجازه پس از ۷ روز"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "اجازه پس از ۱۴ روز"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "پس از بازیابی حساب"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "اگر همهٔ دستگاه‌هایتان را گم کنید، دستگاه جدیدی که حسابتان را روی آن بازیابی می‌کنید می‌تواند این پشتیبان‌ها را بازیابی کند."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "«{device}» می‌خواهد این پشتیبان‌ها را بخواند"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "حساب شما روی آن بازیابی شده است."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "از این رایانه پشتیبان بگیرید"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "انتخاب کنید رونوشت‌های رمزنگاری‌شدهٔ پرونده‌هایتان کجا نگه داشته شوند. پس از آن، همه‌چیز خودکار است."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "در حال راه‌اندازی…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "دیسک‌ها"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free} از {total} موجود است"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "استفاده"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "دیسکی که داخل این رایانه نباشد امن‌تر است."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "پوشهٔ دیگر"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "آفلاین"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "فضای آزاد کافی نیست"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} موجود"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "در حال بررسی…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}، {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "نسخهٔ 0.17 یا جدیدتر را نصب کنید."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "پشتیبان‌گیری در دستگاه‌ها به نسخهٔ جدیدتری از restic نیاز دارد"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "بازیابی از رایانه‌ای دیگر"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "دیسک یا پوشه"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "رایانهٔ ناشناخته"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "روی «{device}»، {size}، {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "می‌توانید آنجا درخواست بازیابی پشتیبان‌ها را بدهید."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "می‌توانید آنجا درخواست بازیابی پشتیبان‌ها را بدهید. {count} روز طول می‌کشد."
+msgstr[1] "می‌توانید آنجا درخواست بازیابی پشتیبان‌ها را بدهید. {count} روز طول می‌کشد."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "موجود از {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "یکی از دستگاه‌هایتان این را رد کرده است."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "ابتدا شخصی باید این رایانه را در آنجا تأیید کند."
+
+#: apps/backup/src/draw.rs
+msgid "Ask"
+msgstr "درخواست"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} در {count} پرونده"
+msgstr[1] "{size} در {count} پرونده"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "در حال محاسبه…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "موارد پشتیبان‌گیری‌شده"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "پوشهٔ خانه"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "مثلاً پوشه‌ای روی دیسکی دیگر"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "پوشه‌های دیگر"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "پشتیبان‌گیری از موارد دیگر"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "از حافظه‌های نهان، زباله‌دان و آنچه می‌توان دوباره بارگیری کرد یا ساخت هرگز پشتیبان گرفته نمی‌شود."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "بدون پشتیبان"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "کنار گذاشتن…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "دستگاه‌های دیگرتان یا افراد مورد اعتمادتان می‌توانند پشتیبان‌هایشان را روی این رایانه نگه دارند. رمزنگاری شده‌اند، بنابراین نمی‌توانید آن‌ها را بخوانید."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "فضا برای دیگران"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "«{name}» متصل نیست."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} استفاده‌شده"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "تغییر اندازه…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "توقف ارائه…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "هنوز پشتیبانی نیست"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "دستگاه ناشناخته"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}، آخرین بازدید {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "بازیابی حذف‌شده‌ها…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "در حال جستجوی نسخه‌های پیشین…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "نسخهٔ دیگری از این پوشه نیست"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} از {total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "پشتیبان‌گیری در «{name}»"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "پشتیبان‌گیری"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "گذرواژهٔ خودتان"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "گذرواژه‌ای قوی برای شما ایجاد می‌شود."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "اگر این رایانه را گم کنید، این گذرواژه پشتیبان‌هایتان را باز می‌کند. آن را جای دیگری نگه دارید و به کسی نشان ندهید."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "کد QR"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "کلید پشتیبان"
+
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "برای"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "تا"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "این رایانه"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} موجود)"
+
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "ارائه"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "ارائهٔ فضا"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "گذرواژه:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "فقط در کد زیر"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "اگر رایانهٔ خود را گم کنید، این صفحه پشتیبان‌های آن را باز می‌کند."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "روی رایانهٔ جدید، برنامهٔ پشتیبان‌ها را باز کنید، «افزودن محل» را انتخاب کنید و دیسک یا دستگاهی را که پشتیبان دارد برگزینید. سپس این گذرواژه را وارد کنید یا کد را بپویید."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "هر کسی که این صفحه و پشتیبان شما را داشته باشد می‌تواند پرونده‌هایتان را بخواند. آن را در جای امنی نگه دارید."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "دستگاه‌های من"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "خدمت پشتیبان‌گیری پاسخ نمی‌دهد."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "گذرواژه نادرست است"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "این پشتیبان گذرواژه دارد"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "گذرواژهٔ موجود در کلید پشتیبان رایانهٔ دیگر را وارد کنید."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "نمی‌توان پشتیبان را باز کرد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "نمی‌توان پشتیبان‌گیری را راه‌اندازی کرد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "نمی‌توان پرونده‌ها را بازیابی کرد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "نمی‌توان کلید پشتیبان را نمایش داد"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "از این پس برای همهٔ پشتیبان‌هایی که راه‌اندازی می‌کنید استفاده می‌شود. بدون آن کسی نمی‌تواند آن‌ها را باز کند، پس آن را در جای امنی نگه دارید."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "گذرواژهٔ شما تنظیم شد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "نمی‌توان از این گذرواژه استفاده کرد"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "دستگاه آفلاین است."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "این را فقط روی خود دستگاه می‌توانید تغییر دهید."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "دستگاه دیگر نسخهٔ قدیمی‌تری از BYO/OS دارد."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "خدمت دستگاه‌های متصل در حال اجرا نیست."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "مشکلی پیش آمد. دوباره تلاش کنید."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} پرونده به بازیابی نیاز نداشت."
+msgstr[1] "{count} پرونده به بازیابی نیاز نداشتند."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "{count} پرونده نام دیگری گرفت، چون پروندهٔ متفاوتی با همان نام وجود دارد."
+msgstr[1] "{count} پرونده نام دیگری گرفتند، چون پروندهٔ متفاوتی با همان نام وجود دارد."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "برای استفاده از تنظیمات بازیابی‌شده، از حساب خارج و دوباره وارد شوید."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count} پرونده بازیابی نشد."
+msgstr[1] "{count} پرونده بازیابی نشدند."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count} پرونده بازیابی شد"
+msgstr[1] "{count} پرونده بازیابی شدند"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "نمی‌توان اندازه را تغییر داد"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "عدد صحیحی، دست‌کم ۱ GB، وارد کنید."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "انتخاب پوشه برای پشتیبان‌ها"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "انتخاب دیسک یا پوشهٔ دارای پشتیبان"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "کنار گذاشتن پوشه"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "کنار گذاشتن"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "افزودن پوشه"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "بازیابی در"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "نمی‌توان از این پوشه استفاده کرد"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "پوشه‌ای روی این رایانه انتخاب کنید."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "نمی‌توان رفتار پس از بازیابی حساب را تغییر داد"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "ذخیرهٔ کلید پشتیبان"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "نمی‌توان کلید پشتیبان را چاپ کرد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "نمی‌توان کلید پشتیبان را ذخیره کرد"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} استفاده شده است. اندازهٔ جدید را به GB وارد کنید."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "تغییر اندازه برای «{name}»"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "اندازه به GB"
+
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "تغییر"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "ذخیرهٔ پشتیبان‌های دستگاه‌هایتان متوقف شود؟"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "ارائهٔ فضا به «{name}» متوقف شود؟"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "همهٔ پشتیبان‌های او روی این رایانه برای همیشه حذف می‌شوند."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "حذف پشتیبان‌ها"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "پشتیبان‌های حذف‌شدهٔ «{name}» بازیابی شوند؟"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{count} مورد که از {time} حذف شده است برمی‌گردد. این کار فضای بیشتری می‌گیرد، اما ضرری ندارد."
+msgstr[1] "همهٔ {count} مورد که از {time} حذف شده‌اند برمی‌گردند. این کار فضای بیشتری می‌گیرد، اما ضرری ندارد."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "پشتیبان‌های «{name}» حذف شوند؟"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "برای همیشه حذف می‌شوند. دستگاه می‌تواند با پشتیبانی جدید دوباره شروع کند."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "معمولاً گذرواژه‌ای قوی برای شما ساخته می‌شود. اگر گذرواژهٔ خودتان را انتخاب و آن را فراموش کنید، هیچ‌کس نمی‌تواند پشتیبان‌هایتان را باز کند. دست‌کم ۱۲ نویسه لازم دارد."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "گذرواژه‌ای برای پشتیبان‌هایتان انتخاب کنید"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "انتخاب"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "«{name}» برداشته شود؟"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "چیزی حذف نمی‌شود. می‌توانید بعداً دوباره آن را اضافه کنید."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "دیگر در آن پشتیبان گرفته نمی‌شود. پشتیبان‌های موجود حذف نمی‌شوند، اما برای باز کردنشان به گذرواژهٔ آن‌ها نیاز دارید."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "همهٔ پرونده‌ها از «{name}» بازیابی شوند؟"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "جدیدترین پشتیبان در پوشهٔ خانهٔ شما رونوشت می‌شود. پرونده‌های موجود در آن می‌مانند، اما تنظیمات با تنظیمات پشتیبان جایگزین می‌شوند."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "نمی‌توان پشتیبان‌ها را درخواست کرد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "نمی‌توان این را رد کرد"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "نمی‌توان پرونده را باز کرد"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "پشتیبان‌گیری خودکار"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "پشتیبان‌گیری هنگام کار با باتری"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "تا وقتی بالای ۵۰٪ باشد"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "استفاده از شبکه‌هایی که ممکن است هزینه داشته باشند"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "سرعت بارگذاری"
+
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "نامحدود"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "۵۰۰ KB/s"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "۱ MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "۲ MB/s"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "۵ MB/s"

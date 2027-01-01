@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Available"
+msgstr "Tersedia"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "Tampilkan Lebih Sedikit"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "Tampilkan Semua"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "Unduhan lain"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "Kelola Komponen…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "Bahasa lainnya"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "Kamus"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "Kamus"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "Mundur dan Maju"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "Layanan kamus tidak berjalan"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "Ketik kata untuk mencari artinya"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Tidak ada hasil untuk “{text}”"
+
+#: apps/lexicon/src/draw.rs
+msgid "Installed"
+msgstr "Diinstal"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Hapus “{name}”?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "Filenya akan dihapus."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "Tidak dapat menghapus “{name}”: {error}"

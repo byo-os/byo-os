@@ -1,0 +1,93 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/dbus/src/install.rs
+msgid "The installation was canceled."
+msgstr "Установлення скасовано."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because its signature isn’t trusted by your system."
+msgstr "Пакет не встановлено, бо ваша система не довіряє його підпису."
+
+#: services/dbus/src/install.rs
+msgid "This package requires you to accept a license. Install it in a terminal instead."
+msgstr "Цей пакет вимагає прийняти ліцензію. Натомість установіть його в терміналі."
+
+#: services/dbus/src/install.rs
+msgid "PackageKit reported an unknown error."
+msgstr "PackageKit повідомив про невідому помилку."
+
+#: services/dbus/src/install.rs
+msgid "The package wasn’t installed because it would remove “{name}”."
+msgstr "Пакет не встановлено, бо він прибрав би «{name}»."
+
+#: services/dbus/src/install.rs
+msgid "Reading the package sources"
+msgstr "Читання джерел пакетів"
+
+#: services/dbus/src/install.rs
+msgid "Downloading"
+msgstr "Завантаження"
+
+#: services/dbus/src/install.rs
+msgid "Installing"
+msgstr "Установлення"
+
+#: services/dbus/src/install.rs
+msgid "Resolving dependencies"
+msgstr "Визначення залежностей"
+
+#: services/dbus/src/install.rs
+msgid "Checking signatures"
+msgstr "Перевірка підписів"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for another installation to finish"
+msgstr "Очікування завершення іншого встановлення"
+
+#: services/dbus/src/install.rs
+msgid "Waiting for your password"
+msgstr "Очікування вашого пароля"
+
+#: services/dbus/src/install.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} пакет"
+msgstr[1] "{count} пакети"
+msgstr[2] "{count} пакетів"
+
+#: services/dbus/src/install.rs
+msgid "{count} package, {size}"
+msgid_plural "{count} packages, {size}"
+msgstr[0] "{count} пакет, {size}"
+msgstr[1] "{count} пакети, {size}"
+msgstr[2] "{count} пакетів, {size}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit isn’t responding: {error}"
+msgstr "PackageKit не відповідає: {error}"
+
+#: services/dbus/src/install.rs
+msgid "PackageKit quit unexpectedly."
+msgstr "PackageKit неочікувано завершив роботу."
+
+#: services/dbus/src/install.rs
+msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+msgstr "«{name}» не знайдено в джерелах пакетів вашої системи. Оновіть джерела та спробуйте ще раз."
+
+#: services/dbus/src/install.rs
+msgid "Can’t connect to the system D-Bus: {error}"
+msgstr "Не вдалося з’єднатися із системною шиною D-Bus: {error}"
+
+#: services/dbus/src/secrets.rs
+msgid "An app"
+msgstr "Програма"
+
+#: services/dbus/src/secrets.rs
+msgid "Passwords"
+msgstr "Паролі"

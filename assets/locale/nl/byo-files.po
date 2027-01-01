@@ -1,0 +1,902 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} vrij"
+
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "alleen-lezen"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "Pak uit…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Leeg"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} onderdeel, {size}"
+msgstr[1] "{count} onderdelen, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "en nog {count}"
+msgstr[1] "en nog {count}"
+
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "nog {count}"
+msgstr[1] "nog {count}"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Open Terminal"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "Toon scherm"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "Apparaatinstellingen…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "De service voor het versturen van bestanden is niet actief."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "De bestanden konden niet worden verstuurd"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "Niet verbonden met ‘{name}’."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "Dit apparaat is niet meer met het andere gekoppeld."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "dit apparaat"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "Verbinden met ‘{name}’…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "De bestanden op ‘{name}’ zijn niet beschikbaar."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "Wachten op de wachtwoordzin…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"Wachten op ‘{name}’\n"
+"Sta toegang toe op ‘{name}’ om de bestanden te zien."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Kan geen verbinding maken met ‘{name}’."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "Kies een map"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "Kies"
+
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} geselecteerd"
+msgstr[1] "{count} geselecteerd"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "‘{name}’ bestaat al. Vervangen?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "Mapnaam"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "Deze naam kan niet voor een map worden gebruikt"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "‘{name}’ bestaat al"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "Je hebt geen toestemming om hier mappen aan te maken"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "Kan de map niet aanmaken: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "Open in nieuw tabblad"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "Toon inhoud"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "Pak hier uit"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "Pak uit naar…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "Kopieer als pad"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "Comprimeer"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "Comprimeer als tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "Stuur naar"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "Verwijder direct"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "Blader door versies"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "Voeg toe aan zijbalk"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "Verplaats onderdeel hierheen"
+
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "Stapels"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "Pictogramgrootte"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "Toon kolommen"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "Toon verborgen bestanden"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "Toon wijzigingen"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "Kopieer naar…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "Zet terug"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Leeg prullenmand"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "Wijzigingsdatum"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "Deze locatie is alleen-lezen"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "Ontgrendel ‘{name}’"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "Ontgrendel"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "‘{name}’ verwijderen?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "{count} onderdeel verwijderen?"
+msgstr[1] "{count} onderdelen verwijderen?"
+
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "Handmatig"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "Geen apps beschikbaar"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "Deze map bestaat niet"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "Je hebt geen toestemming om deze map te openen"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "Dit is geen map"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "Deze map kan niet worden geopend: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "Platte tekst"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "Pdf-document"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "Uitvoerbaar bestand"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "Programma"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "Tekstdocument"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "Spreadsheet"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "Presentatie"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "Archief"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format}-afbeelding"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format}-video"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format}-audio"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format}-lettertype"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format}-tekstbestand"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format}-bestand"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "Afbeelding"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "Video"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "Audio"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "Tekstbestand"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "Vandaag om {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "Gisteren om {time}"
+
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "Thuismap"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "Datum laatst geopend"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "Datum toegevoegd"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "Aanmaakdatum"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "Tags"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "Afbeeldingen"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "Lettertypen"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "Archieven"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "Tot 1 KB"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB tot 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1 tot 100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB tot 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "Meer dan 1 GB"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "Geen datum"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "Afgelopen 7 dagen"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "Afgelopen 30 dagen"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "Geen tags"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "Onbekende app"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "Alleen in mappen op deze computer kan worden gezocht"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "Zoeken is niet beschikbaar. De zoekservice is niet actief."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "Naamloze map"
+
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "Zoek in ‘{name}’"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "‘{text}’ in {name}"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "‘{name}’ kan niet worden geopend"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "Kopiëren"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "Verplaatsen"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "Verwijderen"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "Uitpakken"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "Comprimeren"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "Map aanmaken"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "In ‘{folder}’"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "Naar thuismap"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "Naar ‘{folder}’"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "‘{name}’ kopiëren"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "‘{name}’ verplaatsen"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "‘{name}’ verwijderen"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "‘{name}’ uitpakken"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "‘{name}’ comprimeren"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "{count} onderdeel kopiëren"
+msgstr[1] "{count} onderdelen kopiëren"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "{count} onderdeel verplaatsen"
+msgstr[1] "{count} onderdelen verplaatsen"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "{count} onderdeel verwijderen"
+msgstr[1] "{count} onderdelen verwijderen"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "{count} onderdeel uitpakken"
+msgstr[1] "{count} onderdelen uitpakken"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "{count} onderdeel comprimeren"
+msgstr[1] "{count} onderdelen comprimeren"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, {size} tot nu toe…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "Kan ‘{name}’ niet verplaatsen: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "Kan de naam van ‘{name}’ niet wijzigen: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "Kan ‘{name}’ niet verwijderen: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "Kan ‘{name}’ niet kopiëren: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "je hebt geen toestemming"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "het onderdeel bestaat niet meer"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "er is onvoldoende schijfruimte"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "de schijf is alleen-lezen"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "er bestaat al een onderdeel met deze naam"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "deze naam is niet toegestaan"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "de naam is ongeldig"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "een map kan niet in zichzelf worden geplaatst"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "het is tijdens het kopiëren gewijzigd"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "het is geen gewoon bestand"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "het is tijdens het kopiëren gewijzigd, dus het origineel is behouden"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "Extra klein"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "Extra groot"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "Reusachtig"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} bestand"
+msgstr[1] "{count} bestanden"
+
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Modified"
+msgstr "Gewijzigd"
+
+#: services/files/src/panel.rs
+msgid "Created"
+msgstr "Aangemaakt"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "Locatie"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgid "Original"
+msgstr "Origineel"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "Kan dit bestand niet wijzigen: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "Verwijder uit zijbalk"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "Herstel standaardmappen"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "Locaties"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} bestand"
+msgstr[1] "{size}, {count} bestanden"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} bestand…"
+msgstr[1] "{size}, {count} bestanden…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "Een naam en wachtwoord zijn vereist"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "Een wachtwoord is vereist"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "Deze handeling is mogelijk niet veilig"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "Het onderdeel bestaat niet meer"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "Je hebt hier geen toestemming voor"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "Geen verbinding"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "Er bestaat al een onderdeel met deze naam"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "Onvoldoende schijfruimte"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "Deze locatie ondersteunt deze handeling niet"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Geannuleerd"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "Het bestand is beschadigd"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "De service die deze bestanden levert, is gestopt"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "De bewerking kon niet worden voltooid"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "De service voor deze locatie is niet actief"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "Onjuist wachtwoord"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "De service die archieven aanmaakt, is niet actief"
+
+#: services/files/src/system.rs
+msgid "Locked"
+msgstr "Vergrendeld"
+
+#: services/files/src/system.rs
+msgid "Executable"
+msgstr "Uitvoerbaar"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "In Windows kunnen links alleen in de ontwikkelaarsmodus worden aangemaakt"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "Plakken"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "{count} onderdeel overgeslagen: speciale bestanden, of bestanden die buiten deze map horen"
+msgstr[1] "{count} onderdelen overgeslagen: speciale bestanden, of bestanden die buiten deze map horen"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "Deze locatie heeft geen prullenmand"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "‘{name}’ kan niet worden gewijzigd"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Een map kan niet in zichzelf worden geplaatst"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "Sommige onderdelen konden niet worden gekopieerd, dus de originelen zijn behouden"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "Onderdelen kunnen niet tussen deze locaties worden verplaatst"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "Het bevat onderdelen die niet kunnen worden gekopieerd"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "Dit type archief wordt niet ondersteund"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "Archieven kunnen alleen naar een map op deze computer worden uitgepakt"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "Dit archief is leeg"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "Archieven kunnen alleen op deze computer worden aangemaakt"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "Kopieer deze onderdelen eerst naar deze computer"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "Zijbalk"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "Terug en vooruit"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "Bovenliggende map"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "Pad"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Weergave"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "Pictogrammen"
+
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "Boomstructuur"
+
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "Kolommen"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "Typ om te zoeken"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "Geen overeenkomende onderdelen"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "Deze map is leeg"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "Dit is een kopie. Wijzigingen worden niet in ‘{root}’ bewaard."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "Geen nieuwe map: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "De oorspronkelijke locatie is onbekend. Kopieer het onderdeel in plaats daarvan naar een map."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "Pak uit naar"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "Pak uit"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "Kan de zijbalk niet wijzigen: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "Kan niet plakken: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "het is leeg"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "het bevat geen bestanden"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "Kan ‘{name}’ niet aanmaken: {error}"

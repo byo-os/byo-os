@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Cơ bản"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Khoa học"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Lập trình"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Biểu thức không hợp lệ"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Không thể chia cho 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Không phải số thực"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Không xác định"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Quá lớn"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Chỉ số nguyên từ 0 trở lên"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Góc quá lớn"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Sao chép phép tính"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Dùng kết quả đã chọn"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Sao chép kết quả đã chọn"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Xóa lịch sử"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Gọi lại"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Trừ"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Số"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Độ"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Radian"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Thập lục phân"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Thập phân"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Bát phân"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Nhị phân"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Có dấu"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Máy tính bỏ túi"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Chế độ"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Không thể dán nội dung này vào đây"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Dùng"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Độ"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Rad"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Rand"

@@ -1,0 +1,916 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "вільно {size}"
+
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "лише для читання"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "Видобути…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Порожньо"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} елемент, {size}"
+msgstr[1] "{count} елементи, {size}"
+msgstr[2] "{count} елементів, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "і ще {count}"
+msgstr[1] "і ще {count}"
+msgstr[2] "і ще {count}"
+
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "Ще {count}"
+msgstr[1] "Ще {count}"
+msgstr[2] "Ще {count}"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Відкрити термінал"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "Показати екран"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "Параметри пристрою…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "Служба надсилання файлів не працює."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "Не вдалося надіслати файли"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "Немає з’єднання з «{name}»."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "Цей пристрій більше не зв’язано з поточним."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "цей пристрій"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "З’єднання з «{name}»…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "Файли на «{name}» недоступні."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "Очікування парольної фрази…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"Очікування «{name}»\n"
+"Дозвольте доступ на пристрої «{name}», щоб побачити його файли."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Не вдалося з’єднатися з «{name}»."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "Виберіть папку"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "Вибрати"
+
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "Вибрано {count}"
+msgstr[1] "Вибрано {count}"
+msgstr[2] "Вибрано {count}"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "«{name}» уже існує. Замінити?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "Назва папки"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "Цю назву не можна використати для папки"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "«{name}» уже існує"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "У вас немає дозволу створювати тут папки"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "Не вдалося створити папку: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "Відкрити в новій вкладці"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "Показати вміст"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "Видобути сюди"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "Видобути до…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "Копіювати як шлях"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "Стиснути"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "Стиснути як tar.gz"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "Надіслати до"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "Видалити негайно"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "Переглянути версії"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "Додати на бічну панель"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "Перемістити елемент сюди"
+
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "Стоси"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "Розмір іконок"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "Показати стовпці"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "Показувати приховані файли"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "Показати зміни"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "Копіювати до…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "Повернути на місце"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Спорожнити Смітник"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "Дата зміни"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "Це розташування доступне лише для читання"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "Розблокування «{name}»"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "Розблокувати"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "Цю дію не можна відмінити."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "Видалити «{name}»?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "Видалити {count} елемент?"
+msgstr[1] "Видалити {count} елементи?"
+msgstr[2] "Видалити {count} елементів?"
+
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "Вручну"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "Немає доступних програм"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "Цієї папки не існує"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "У вас немає дозволу відкрити цю папку"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "Це не папка"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "Не вдалося відкрити цю папку: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "Звичайний текст"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "Документ PDF"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "Виконуваний файл"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "Програма"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "Текстовий документ"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "Електронна таблиця"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "Презентація"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "Архів"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "Зображення {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "Відео {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "Аудіо {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "Шрифт {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "Текстовий файл {format}"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "Файл {format}"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "Зображення"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "Відео"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "Аудіо"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "Текстовий файл"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "Сьогодні, {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "Учора, {time}"
+
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "Домашня папка"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "Дата останнього відкриття"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "Дата додавання"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "Дата створення"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "Теги"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "Зображення"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "Шрифти"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "Архіви"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "До 1 КБ"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "Від 1 КБ до 1 МБ"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "Від 1 до 100 МБ"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "Від 100 МБ до 1 ГБ"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "Понад 1 ГБ"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "Без дати"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "Попередні 7 днів"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "Попередні 30 днів"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "Без тегів"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "Невідома програма"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "Шукати можна лише в папках на цьому комп’ютері"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "Пошук недоступний. Служба пошуку не працює."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "Папка без назви"
+
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "Пошук у «{name}»"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "«{text}» у «{name}»"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "Не вдалося відкрити «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "Копіювання"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "Переміщення"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "Видалення"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "Видобування"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "Стиснення"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "Створення папки"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "У папці «{folder}»"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "У домашню папку"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "У папку «{folder}»"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "Копіювання «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "Переміщення «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "Видалення «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "Видобування «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "Стиснення «{name}»"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "Копіювання {count} елемента"
+msgstr[1] "Копіювання {count} елементів"
+msgstr[2] "Копіювання {count} елементів"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "Переміщення {count} елемента"
+msgstr[1] "Переміщення {count} елементів"
+msgstr[2] "Переміщення {count} елементів"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "Видалення {count} елемента"
+msgstr[1] "Видалення {count} елементів"
+msgstr[2] "Видалення {count} елементів"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "Видобування {count} елемента"
+msgstr[1] "Видобування {count} елементів"
+msgstr[2] "Видобування {count} елементів"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "Стиснення {count} елемента"
+msgstr[1] "Стиснення {count} елементів"
+msgstr[2] "Стиснення {count} елементів"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, уже {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "Не вдалося перемістити «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "Не вдалося перейменувати «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "Не вдалося видалити «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "Не вдалося скопіювати «{name}»: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "у вас немає дозволу"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "елемента більше не існує"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "недостатньо місця на диску"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "диск доступний лише для читання"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "елемент із такою назвою вже існує"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "ця назва недозволена"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "його назва неприпустима"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "папку не можна помістити в саму себе"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "його було змінено під час копіювання"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "це не звичайний файл"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "його було змінено під час копіювання, тому оригінал збережено"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "Дуже малий"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "Дуже великий"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "Величезний"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файли"
+msgstr[2] "{count} файлів"
+
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Modified"
+msgstr "Змінено"
+
+#: services/files/src/panel.rs
+msgid "Created"
+msgstr "Створено"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "Розташування"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgid "Original"
+msgstr "Оригінал"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "Не вдалося змінити цей файл: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "Прибрати з бічної панелі"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "Відновити типові папки"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "Розташування"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} файл"
+msgstr[1] "{size}, {count} файли"
+msgstr[2] "{size}, {count} файлів"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} файл…"
+msgstr[1] "{size}, {count} файли…"
+msgstr[2] "{size}, {count} файлів…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "Потрібні ім’я та пароль"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "Потрібен пароль"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "Ця дія може бути небезпечною"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "Елемента більше не існує"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "У вас немає на це дозволу"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "Немає з’єднання"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "Елемент із такою назвою вже існує"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "Недостатньо місця на диску"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "Це розташування не підтримує таку дію"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Скасовано"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "Файл пошкоджено"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "Служба, яка надає ці файли, завершила роботу"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "Не вдалося завершити операцію"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "Служба цього розташування не працює"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "Неправильний пароль"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "Служба створення архівів не працює"
+
+#: services/files/src/system.rs
+msgid "Locked"
+msgstr "Замкнено"
+
+#: services/files/src/system.rs
+msgid "Executable"
+msgstr "Виконуваний"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows дозволяє створювати посилання лише в режимі розробника"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "Вставлення"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "Пропущено {count} елемент: спеціальні файли або файли, яким місце поза цією папкою"
+msgstr[1] "Пропущено {count} елементи: спеціальні файли або файли, яким місце поза цією папкою"
+msgstr[2] "Пропущено {count} елементів: спеціальні файли або файли, яким місце поза цією папкою"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "У цьому розташуванні немає Смітника"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "«{name}» не можна змінити"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Папку не можна помістити в саму себе"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "Деякі елементи не вдалося скопіювати, тому оригінали збережено"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "Елементи не можна перемістити між цими розташуваннями"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "Він містить елементи, які не можна скопіювати"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "Цей тип архівів не підтримується"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "Архіви можна видобувати лише в папку на цьому комп’ютері"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "Цей архів порожній"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "Архіви можна створювати лише на цьому комп’ютері"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "Спершу скопіюйте ці елементи на цей комп’ютер"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "Бічна панель"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "Назад і вперед"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "На рівень вище"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "Шлях"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Вигляд"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "Іконки"
+
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "Дерево"
+
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "Стовпці"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "Введіть текст для пошуку"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "Немає відповідних елементів"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "Ця папка порожня"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "Це копія. Зміни не зберігаються в «{root}»."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "Не вдалося створити папку: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "Початкове розташування невідоме. Натомість скопіюйте елемент у папку."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "Видобути до"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "Видобути"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "Не вдалося змінити бічну панель: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "Не вдалося вставити: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "немає вмісту"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "немає жодного файлу"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "Не вдалося створити «{name}»: {error}"

@@ -1,0 +1,1028 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/devices/src/here.rs
+msgid "passwords can't be checked on this computer"
+msgstr "kata sandi tidak dapat diperiksa di komputer ini"
+
+#: services/devices/src/main.rs
+msgid "there can't be any connections: {error}"
+msgstr "sambungan tidak dapat dibuat: {error}"
+
+#: services/devices/src/main.rs
+msgid "run this with sudo as the person that the account belongs to"
+msgstr "jalankan ini dengan sudo sebagai orang pemilik akun"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices doesn’t answer: {error}"
+msgstr "layanan untuk perangkat tersambung tidak menjawab: {error}"
+
+#: services/devices/src/main.rs
+msgid "the service for connected devices has ended"
+msgstr "layanan untuk perangkat tersambung telah berakhir"
+
+#: services/devices/src/main.rs
+msgid "There is no device with that ID or name that waits for this, or there are several. Use its ID."
+msgstr "Tidak ada perangkat dengan ID atau nama itu yang menunggu ini, atau ada beberapa. Gunakan ID-nya."
+
+#: services/devices/src/main.rs
+msgid "This isn’t allowed. Use a terminal at this computer itself, not one over the network, and check the password."
+msgstr "Ini tidak diizinkan. Gunakan terminal di komputer ini langsung, bukan melalui jaringan, dan periksa kata sandi."
+
+#: services/devices/src/main.rs
+msgid "Something went wrong."
+msgstr "Terjadi kesalahan."
+
+#: services/devices/src/main.rs
+msgid "no device was given"
+msgstr "tidak ada perangkat yang diberikan"
+
+#: services/devices/src/main.rs
+msgid "{count} device failed"
+msgid_plural "{count} devices failed"
+msgstr[0] "{count} perangkat gagal"
+
+#: services/devices/src/main.rs
+msgid "It doesn’t let you do this, or there is no device with that ID or name, or several."
+msgstr "Perangkat itu tidak mengizinkan Anda melakukan ini, atau tidak ada perangkat dengan ID atau nama itu, atau ada beberapa."
+
+#: services/devices/src/main.rs
+msgid "There is no such task, or it needs the ID of an app."
+msgstr "Tidak ada tugas seperti itu, atau tugas memerlukan ID aplikasi."
+
+#: services/devices/src/main.rs
+msgid "It isn’t connected."
+msgstr "Perangkat tidak tersambung."
+
+#: services/devices/src/main.rs
+msgid "Choose a passphrase for remote access in Settings first."
+msgstr "Pilih frasa sandi untuk akses jarak jauh di Pengaturan terlebih dahulu."
+
+#: services/devices/src/main.rs
+msgid "It is busy with something else."
+msgstr "Perangkat sedang sibuk dengan hal lain."
+
+#: services/devices/src/main.rs
+msgid "Nobody has entered the passphrase."
+msgstr "Tidak ada yang memasukkan frasa sandi."
+
+#: services/devices/src/main.rs
+msgid "The connection was lost."
+msgstr "Sambungan terputus."
+
+#: services/devices/src/main.rs
+msgid "It was reported as lost."
+msgstr "Perangkat dilaporkan hilang."
+
+#: services/devices/src/main.rs
+msgid "It takes too long."
+msgstr "Ini memakan waktu terlalu lama."
+
+#: services/devices/src/main.rs
+msgid "It didn’t work."
+msgstr "Tidak berhasil."
+
+#: services/devices/src/main.rs
+msgid "byo-devices isn’t running for this person."
+msgstr "byo-devices tidak berjalan untuk orang ini."
+
+#: services/devices/src/main.rs
+msgid "The password can only be typed in a terminal."
+msgstr "Kata sandi hanya dapat diketik di terminal."
+
+#: services/devices/src/service/back.rs
+msgid "Another one of your devices has done that. It can be added again."
+msgstr "Perangkat Anda yang lain telah melakukannya. Perangkat ini dapat ditambahkan lagi."
+
+#: services/devices/src/service/back.rs
+msgid "This device was signed out"
+msgstr "Perangkat ini dikeluarkan dari akun"
+
+#: services/devices/src/service/back.rs
+msgid "It belonged to the old recovery key. Choose a new password."
+msgstr "Itu milik kunci pemulihan lama. Pilih kata sandi baru."
+
+#: services/devices/src/service/back.rs
+msgid "Recovery with a password is off"
+msgstr "Pemulihan dengan kata sandi mati"
+
+#: services/devices/src/service/back.rs
+msgid "Someone with one of the devices of the account has refused it."
+msgstr "Seseorang dengan salah satu perangkat akun telah menolaknya."
+
+#: services/devices/src/service/back.rs
+msgid "You can’t get back in to the account"
+msgstr "Anda tidak dapat masuk kembali ke akun"
+
+#: services/devices/src/service/back.rs
+msgid "Your other devices have to rejoin one by one. Someone has to agree to that on each of them."
+msgstr "Perangkat Anda yang lain harus bergabung kembali satu per satu. Seseorang harus menyetujuinya di masing-masing perangkat."
+
+#: services/devices/src/service/back.rs
+msgid "You’re back in your account"
+msgstr "Anda telah masuk kembali ke akun Anda"
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” needs help to get back in"
+msgstr "“{name}” memerlukan bantuan untuk masuk kembali"
+
+#: services/devices/src/service/back.rs
+msgid "Call them. If it is really them, enter the digits that they tell you."
+msgstr "Hubungi dia. Jika memang benar dia, masukkan angka yang diberitahukannya kepada Anda."
+
+#: services/devices/src/service/back.rs
+msgid "“{name}” doesn’t need help"
+msgstr "“{name}” tidak memerlukan bantuan"
+
+#: services/devices/src/service/back.rs
+msgid "Someone at one of their devices has refused it, so nothing was given to the new one."
+msgstr "Seseorang di salah satu perangkatnya telah menolaknya, jadi tidak ada yang diberikan ke perangkat baru."
+
+#: services/devices/src/service/back.rs
+msgid "“{device}” is trying to get back in to your account"
+msgstr "“{device}” sedang mencoba masuk kembali ke akun Anda"
+
+#: services/devices/src/service/back.rs
+msgid "If that isn’t you, refuse it."
+msgstr "Jika itu bukan Anda, tolak."
+
+#: services/devices/src/service/back.rs
+msgid "Sign out on it, and add it again like a new one."
+msgstr "Keluar dari akun di perangkat itu, lalu tambahkan lagi seperti perangkat baru."
+
+#: services/devices/src/service/back.rs
+msgid "This device can’t rejoin your account"
+msgstr "Perangkat ini tidak dapat bergabung kembali ke akun Anda"
+
+#: services/devices/src/service/back.rs
+msgid "This device has rejoined your account"
+msgstr "Perangkat ini telah bergabung kembali ke akun Anda"
+
+#: services/devices/src/service/back.rs
+msgid "It gets nothing from this device. Choose a new password for your account, if it had one, and look at your devices."
+msgstr "Perangkat itu tidak menerima apa pun dari perangkat ini. Pilih kata sandi baru untuk akun Anda, jika sebelumnya ada, dan periksa perangkat Anda."
+
+#: services/devices/src/service/back.rs
+msgid "The other device was refused"
+msgstr "Perangkat lain ditolak"
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here at once."
+msgstr "Jika Anda kehilangan semua perangkat dan memulihkan akun, perangkat baru dapat langsung membaca cadangan Anda di sini."
+
+#: services/devices/src/service/backups.rs
+msgid "If you lose all your devices and recover your account, the new device can read your backups here after {count} day."
+msgid_plural "If you lose all your devices and recover your account, the new device can read your backups here after {count} days."
+msgstr[0] "Jika Anda kehilangan semua perangkat dan memulihkan akun, perangkat baru dapat membaca cadangan Anda di sini setelah {count} hari."
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has to confirm a recovered account here before it can read your backups."
+msgstr "Seseorang harus mengonfirmasi akun yang dipulihkan di sini sebelum akun itu dapat membaca cadangan Anda."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” changed what is possible after account recovery"
+msgstr "“{name}” mengubah apa yang dapat dilakukan setelah pemulihan akun"
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account."
+msgstr "Perangkat itu telah memulihkan akun Anda."
+
+#: services/devices/src/service/backups.rs
+msgid "It has recovered your account. It can read your backups here in {count} day, if none of your devices refuses."
+msgid_plural "It has recovered your account. It can read your backups here in {count} days, if none of your devices refuses."
+msgstr[0] "Perangkat itu telah memulihkan akun Anda. Cadangan Anda di sini dapat dibacanya dalam {count} hari, jika tidak ada perangkat Anda yang menolak."
+
+#: services/devices/src/service/backups.rs
+msgid "“{name}” wants to read your backups"
+msgstr "“{name}” ingin membaca cadangan Anda"
+
+#: services/devices/src/service/backups.rs
+msgid "The recovered account can’t read your backups"
+msgstr "Akun yang dipulihkan tidak dapat membaca cadangan Anda"
+
+#: services/devices/src/service/backups.rs
+msgid "Someone has refused that on “{name}”."
+msgstr "Seseorang telah menolaknya di “{name}”."
+
+#: services/devices/src/service/groups.rs
+msgid "This device wasn’t set up for a child"
+msgstr "Perangkat ini tidak disiapkan untuk anak"
+
+#: services/devices/src/service/groups.rs
+msgid "The family didn’t answer. Try it again."
+msgstr "Keluarga tidak menjawab. Coba lagi."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer a child in your family"
+msgstr "Anda tidak lagi menjadi anak di keluarga Anda"
+
+#: services/devices/src/service/groups.rs
+msgid "The account is yours alone now."
+msgstr "Akun ini sekarang hanya milik Anda."
+
+#: services/devices/src/service/groups.rs
+msgid "Someone"
+msgstr "Seseorang"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” wants to change your role in “{name}”"
+msgstr "“{by}” ingin mengubah peran Anda di “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{by}” has invited you to “{name}”"
+msgstr "“{by}” telah mengundang Anda ke “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Accept or decline it."
+msgstr "Terima atau tolak."
+
+#: services/devices/src/service/groups.rs
+msgid "You’re no longer in “{name}”"
+msgstr "Anda tidak lagi berada di “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "A child"
+msgstr "Seorang anak"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to connect with “{about}”"
+msgstr "“{child}” ingin menyambung dengan “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to join “{about}”"
+msgstr "“{child}” ingin bergabung dengan “{about}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” wants to leave “{name}”"
+msgstr "“{child}” ingin keluar dari “{name}”"
+
+#: services/devices/src/service/groups.rs
+msgid "“{child}” has asked for something"
+msgstr "“{child}” meminta sesuatu"
+
+#: services/devices/src/service/groups.rs
+msgid "Allow or refuse it."
+msgstr "Izinkan atau tolak."
+
+#: services/devices/src/service/groups.rs
+msgid "An adult has allowed what you asked for: “{what}”"
+msgstr "Orang dewasa telah mengizinkan permintaan Anda: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "An adult hasn’t allowed what you asked for: “{what}”"
+msgstr "Orang dewasa tidak mengizinkan permintaan Anda: “{what}”"
+
+#: services/devices/src/service/groups.rs
+msgid "Try it again now."
+msgstr "Coba lagi sekarang."
+
+#: services/devices/src/service/groups.rs
+msgid "Change the limits for “{child}”?"
+msgstr "Ubah batasan untuk “{child}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They apply in all families in which you’re both."
+msgstr "Batasan berlaku di semua keluarga tempat Anda berdua berada."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/questions.rs
+msgid "Change"
+msgstr "Ubah"
+
+#: services/devices/src/service/groups.rs
+msgid "Join “{group}” as a child?"
+msgstr "Bergabung dengan “{group}” sebagai anak?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults in it then decide whom you can connect with, and which groups you can join or leave. They can also help you get back in to your account."
+msgstr "Orang dewasa di dalamnya kemudian memutuskan dengan siapa Anda dapat menyambung, serta grup mana yang dapat Anda ikuti atau tinggalkan. Mereka juga dapat membantu Anda masuk kembali ke akun Anda."
+
+#: services/devices/src/service/groups.rs
+msgid "Join"
+msgstr "Bergabung"
+
+#: services/devices/src/service/groups.rs
+msgid "Remove “{person}” from “{group}”?"
+msgstr "Keluarkan “{person}” dari “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They lose what the group can use on the devices of its members."
+msgstr "Dia kehilangan apa yang dapat digunakan grup di perangkat anggotanya."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an organizer in “{group}”?"
+msgstr "Jadikan “{person}” penyelenggara di “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Organizers can invite and remove everyone, and change their roles."
+msgstr "Penyelenggara dapat mengundang dan mengeluarkan siapa pun, serta mengubah perannya."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an administrator in “{group}”?"
+msgstr "Jadikan “{person}” administrator di “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Administrators can get access to manage the devices of members who allow it."
+msgstr "Administrator dapat memperoleh akses untuk mengelola perangkat anggota yang mengizinkannya."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” an adult in “{group}”?"
+msgstr "Jadikan “{person}” orang dewasa di “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide what children can do."
+msgstr "Orang dewasa memutuskan apa yang dapat dilakukan anak-anak."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a child in “{group}”?"
+msgstr "Jadikan “{person}” anak di “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "Adults decide whom children can connect with. They have to agree to it first."
+msgstr "Orang dewasa memutuskan dengan siapa anak-anak dapat menyambung. Dia harus menyetujuinya terlebih dahulu."
+
+#: services/devices/src/service/groups.rs
+msgid "Make “{person}” a member in “{group}”?"
+msgstr "Jadikan “{person}” anggota di “{group}”?"
+
+#: services/devices/src/service/groups.rs
+msgid "They can’t change the group."
+msgstr "Dia tidak dapat mengubah grup."
+
+#: services/devices/src/service/groups.rs
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/passes.rs
+#: services/devices/src/service/questions.rs
+msgid "Unnamed Device"
+msgstr "Perangkat Tanpa Nama"
+
+#: services/devices/src/service/help.rs
+msgid "“{name}” can’t help now"
+msgstr "“{name}” tidak dapat membantu sekarang"
+
+#: services/devices/src/service/help.rs
+msgid "You can ask someone else."
+msgstr "Anda dapat meminta bantuan orang lain."
+
+#: services/devices/src/service/letters.rs
+msgid "“{name}” wants to connect with you"
+msgstr "“{name}” ingin menyambung dengan Anda"
+
+#: services/devices/src/service/letters.rs
+msgid "Accept or decline the request."
+msgstr "Terima atau tolak permintaan."
+
+#: services/devices/src/service/letters.rs
+msgid "You’re now connected with “{name}”"
+msgstr "Anda sekarang tersambung dengan “{name}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Got administrator access"
+msgstr "Mendapat akses administrator"
+
+#: services/devices/src/service/manage.rs
+msgid "Was refused administrator access"
+msgstr "Akses administrator ditolak"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the status"
+msgstr "Melihat status"
+
+#: services/devices/src/service/manage.rs
+msgid "Viewed the logs"
+msgstr "Melihat log"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed updates"
+msgstr "Menginstal pembaruan"
+
+#: services/devices/src/service/manage.rs
+msgid "Installed “{about}”"
+msgstr "Menginstal “{about}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Locked the screen"
+msgstr "Mengunci layar"
+
+#: services/devices/src/service/manage.rs
+msgid "Restarted"
+msgstr "Dimulai ulang"
+
+#: services/devices/src/service/manage.rs
+msgid "Ran “{text}”"
+msgstr "Menjalankan “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Pressed “{text}”"
+msgstr "Menekan “{text}”"
+
+#: services/devices/src/service/manage.rs
+msgid "Your Other Devices"
+msgstr "Perangkat Anda yang Lain"
+
+#: services/devices/src/service/manage.rs
+msgid "Administrators of “{team}”"
+msgstr "Administrator “{team}”"
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Stop your other devices from managing this device?} team {Stop the administrators of “{name}” from managing this device?} other {Stop “{name}” from managing this device?}}"
+msgstr "{kind, select, own {Hentikan perangkat Anda yang lain mengelola perangkat ini?} team {Hentikan administrator “{name}” mengelola perangkat ini?} other {Hentikan “{name}” mengelola perangkat ini?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "Stop someone you no longer know from managing this device?"
+msgstr "Hentikan seseorang yang tidak Anda kenal lagi mengelola perangkat ini?"
+
+#: services/devices/src/service/manage.rs
+msgid "They can’t do anything here anymore that needs an administrator."
+msgstr "Dia tidak dapat lagi melakukan apa pun di sini yang memerlukan administrator."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps, read its logs and restart it. Scripts can view its status and install updates at any time."
+msgstr "Bahkan saat tidak ada orang di sini, dia dapat mengendalikannya, menginstal aplikasi, membaca lognya, dan memulai ulang. Skrip dapat melihat statusnya dan menginstal pembaruan kapan saja."
+
+#: services/devices/src/service/manage.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it."
+msgstr "Bahkan saat tidak ada orang di sini, dia dapat mengendalikannya, menginstal aplikasi dan pembaruan, membaca lognya, dan memulai ulang."
+
+#: services/devices/src/service/manage.rs
+msgid "{kind, select, own {Let your other devices manage this device?} team {Let the administrators of “{name}” manage this device?} other {Let “{name}” manage this device?}}"
+msgstr "{kind, select, own {Izinkan perangkat Anda yang lain mengelola perangkat ini?} team {Izinkan administrator “{name}” mengelola perangkat ini?} other {Izinkan “{name}” mengelola perangkat ini?}}"
+
+#: services/devices/src/service/manage.rs
+msgid "This device is being managed"
+msgstr "Perangkat ini sedang dikelola"
+
+#: services/devices/src/service/manage.rs
+msgid "By “{name}”. You can end this in Settings > Help and Management."
+msgstr "Oleh “{name}”. Anda dapat mengakhirinya di Pengaturan > Bantuan dan Pengelolaan."
+
+#: services/devices/src/service/manage.rs
+msgid "For someone who manages this device"
+msgstr "Untuk orang yang mengelola perangkat ini"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage “{device}”?"
+msgstr "Kelola “{device}”?"
+
+#: services/devices/src/service/manage.rs
+msgid "Manage {count} device?"
+msgid_plural "Manage {count} devices?"
+msgstr[0] "Kelola {count} perangkat?"
+
+#: services/devices/src/service/manage.rs
+#: services/devices/src/service/remote.rs
+msgid "The passphrase is incorrect, or was entered incorrectly too many times."
+msgstr "Frasa sandi salah, atau terlalu sering salah dimasukkan."
+
+#: services/devices/src/service/manage.rs
+msgid "The log of “{name}” was changed"
+msgstr "Log “{name}” telah diubah"
+
+#: services/devices/src/service/manage.rs
+msgid "It says who has managed that device. Someone there may have removed something."
+msgstr "Log itu mencatat siapa yang telah mengelola perangkat tersebut. Seseorang di sana mungkin telah menghapus sesuatu."
+
+#: services/devices/src/service/mod.rs
+msgid "The log of who has managed this device was changed"
+msgstr "Log tentang siapa yang mengelola perangkat ini telah diubah"
+
+#: services/devices/src/service/mod.rs
+msgid "Someone may have removed something. A new log was started, and the old one was kept."
+msgstr "Seseorang mungkin telah menghapus sesuatu. Log baru telah dimulai, dan log lama disimpan."
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your clipboard?"
+msgstr "Izinkan “{name}” menggunakan papan klip Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you something?"
+msgstr "Izinkan “{name}” mengirimi Anda sesuatu?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to continue what you’re doing?"
+msgstr "Izinkan “{name}” melanjutkan apa yang sedang Anda lakukan?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your notifications?"
+msgstr "Izinkan “{name}” melihat pemberitahuan Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use the same settings?"
+msgstr "Izinkan “{name}” menggunakan pengaturan yang sama?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to print here?"
+msgstr "Izinkan “{name}” mencetak di sini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your shared folders?"
+msgstr "Izinkan “{name}” menggunakan folder bersama Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to sync a folder with this device?"
+msgstr "Izinkan “{name}” menyelaraskan folder dengan perangkat ini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control what is playing?"
+msgstr "Izinkan “{name}” mengontrol apa yang sedang diputar?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to play something here?"
+msgstr "Izinkan “{name}” memutar sesuatu di sini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see your screen?"
+msgstr "Izinkan “{name}” melihat layar Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to control this device?"
+msgstr "Izinkan “{name}” mengendalikan perangkat ini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use an app together?"
+msgstr "Izinkan “{name}” menggunakan aplikasi bersama-sama?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your files, apps and terminal?"
+msgstr "Izinkan “{name}” menggunakan file, aplikasi, dan terminal Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use your agents?"
+msgstr "Izinkan “{name}” menggunakan agen Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to search your files?"
+msgstr "Izinkan “{name}” mencari file Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to store backups here?"
+msgstr "Izinkan “{name}” menyimpan cadangan di sini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to send you messages?"
+msgstr "Izinkan “{name}” mengirimi Anda pesan?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to see when you’re online?"
+msgstr "Izinkan “{name}” melihat kapan Anda daring?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to use this device?"
+msgstr "Izinkan “{name}” menggunakan perangkat ini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Screen sharing was stopped for this question."
+msgstr "Berbagi layar dihentikan untuk pertanyaan ini."
+
+#: services/devices/src/service/questions.rs
+msgid "This is one of your devices."
+msgstr "Ini salah satu perangkat Anda."
+
+#: services/devices/src/service/questions.rs
+msgid "From the device “{device}”."
+msgstr "Dari perangkat “{device}”."
+
+#: services/devices/src/service/questions.rs
+msgid "This network may charge for data."
+msgstr "Jaringan ini mungkin mengenakan biaya data."
+
+#: services/devices/src/service/questions.rs
+msgid "They have entered your code. Only allow this if you know them."
+msgstr "Orang ini telah memasukkan kode Anda. Izinkan hanya jika Anda mengenalnya."
+
+#: services/devices/src/service/questions.rs
+msgid "Only allow this if both devices show the same number."
+msgstr "Izinkan hanya jika kedua perangkat menampilkan nomor yang sama."
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. It isn’t sent to the other device. You can also allow this on that one."
+msgstr "Masukkan frasa sandi Anda untuk akses jarak jauh. Frasa sandi tidak dikirim ke perangkat lain. Anda juga dapat mengizinkannya di perangkat itu."
+
+#: services/devices/src/service/questions.rs
+msgid "Use “{name}” from here?"
+msgstr "Gunakan “{name}” dari sini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Passphrase"
+msgstr "Frasa sandi"
+
+#: services/devices/src/service/questions.rs
+msgid "Ask on the Other Device"
+msgstr "Tanya di Perangkat Lain"
+
+#: services/devices/src/service/questions.rs
+msgid "It is asked for when one of your devices wants to control another one from afar. Don’t use the password of your account."
+msgstr "Frasa sandi ini diminta saat salah satu perangkat Anda ingin mengendalikan perangkat lain dari jauh. Jangan gunakan kata sandi akun Anda."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a Passphrase for Remote Access"
+msgstr "Pilih Frasa Sandi untuk Akses Jarak Jauh"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter the Passphrase Again"
+msgstr "Masukkan Lagi Frasa Sandi"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Passphrase"
+msgstr "Atur Frasa Sandi"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up “{device}” for “{name}”?"
+msgstr "Siapkan “{device}” untuk “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Set Up"
+msgstr "Siapkan"
+
+#: services/devices/src/service/questions.rs
+msgid "Set up this device for a child of “{name}”?"
+msgstr "Siapkan perangkat ini untuk anak dari “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Connect with “{name}”?"
+msgstr "Sambungkan dengan “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add “{device}” to your devices?"
+msgstr "Tambahkan “{device}” ke perangkat Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Add Device"
+msgstr "Tambah Perangkat"
+
+#: services/devices/src/service/questions.rs
+msgid "Both devices have to show the same number."
+msgstr "Kedua perangkat harus menampilkan nomor yang sama."
+
+#: services/devices/src/service/questions.rs
+msgid "It has to show the same number. If you aren’t adding a device, someone else may know your password."
+msgstr "Perangkat itu harus menampilkan nomor yang sama. Jika Anda tidak sedang menambahkan perangkat, orang lain mungkin mengetahui kata sandi Anda."
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Match"
+msgstr "Nomor Cocok"
+
+#: services/devices/src/service/questions.rs
+msgid "Numbers Don’t Match"
+msgstr "Nomor Tidak Cocok"
+
+#: services/devices/src/service/questions.rs
+msgid "Enter your passphrase for remote access. What you do is written to a log there."
+msgstr "Masukkan frasa sandi Anda untuk akses jarak jauh. Apa yang Anda lakukan dicatat dalam log di sana."
+
+#: services/devices/src/service/questions.rs
+msgid "You can see the screen of their device until one of you ends this. If you need to control it as well, they are asked first."
+msgstr "Anda dapat melihat layar perangkatnya hingga salah satu dari Anda mengakhirinya. Jika Anda juga perlu mengendalikannya, izinnya diminta terlebih dahulu."
+
+#: services/devices/src/service/questions.rs
+msgid "Help “{name}”?"
+msgstr "Bantu “{name}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow “{name}” to make administrator changes?"
+msgstr "Izinkan “{name}” membuat perubahan administrator?"
+
+#: services/devices/src/service/questions.rs
+msgid "They can then press everything that is usually only for people at this device, except who can get in to it."
+msgstr "Dia kemudian dapat menekan semua yang biasanya hanya untuk orang di perangkat ini, kecuali yang menentukan siapa yang dapat mengaksesnya."
+
+#: services/devices/src/service/questions.rs
+msgid "{text} Enter the password of this computer to continue."
+msgstr "{text} Masukkan kata sandi komputer ini untuk melanjutkan."
+
+#: services/devices/src/service/questions.rs
+msgid "Only This Once"
+msgstr "Hanya Kali Ini"
+
+#: services/devices/src/service/questions.rs
+msgid "For This Session"
+msgstr "Untuk Sesi Ini"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” manage this device?"
+msgstr "Izinkan “{name}” mengelola perangkat ini?"
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, its administrators can install apps and updates, read the logs and restart this device."
+msgstr "Bahkan saat tidak ada orang di sini, administratornya dapat menginstal aplikasi dan pembaruan, membaca log, dan memulai ulang perangkat ini."
+
+#: services/devices/src/service/questions.rs
+msgid "Also when nobody is here, they can control it, install apps and updates, read its logs and restart it. This is recommended for a child’s device."
+msgstr "Bahkan saat tidak ada orang di sini, dia dapat mengendalikannya, menginstal aplikasi dan pembaruan, membaca lognya, dan memulai ulang. Ini disarankan untuk perangkat anak."
+
+#: services/devices/src/service/questions.rs
+msgid "Is “{device}” yours?"
+msgstr "Apakah “{device}” milik Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can then use everything here that your own devices may use."
+msgstr "Perangkat itu kemudian dapat menggunakan semua yang boleh digunakan perangkat Anda sendiri di sini."
+
+#: services/devices/src/service/questions.rs
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+#: services/devices/src/service/questions.rs
+msgid "Create a Recovery Kit?"
+msgstr "Buat Kit Pemulihan?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever has it can get in to your account."
+msgstr "Siapa pun yang memilikinya dapat masuk ke akun Anda."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin Your Account?"
+msgstr "Bergabung Kembali ke Akun Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "This device and the one with which the account was recovered can use each other again."
+msgstr "Perangkat ini dan perangkat yang digunakan untuk memulihkan akun dapat saling menggunakan lagi."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin"
+msgstr "Bergabung Kembali"
+
+#: services/devices/src/service/questions.rs
+msgid "{name}’s account was recovered on “{device}”"
+msgstr "Akun {name} dipulihkan di “{device}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Until this device rejoins, it gives the other one nothing. If you didn’t do this, someone else may have got in to your account."
+msgstr "Sebelum bergabung kembali, perangkat ini tidak memberikan apa pun ke perangkat lain itu. Jika bukan Anda yang melakukannya, orang lain mungkin telah masuk ke akun Anda."
+
+#: services/devices/src/service/questions.rs
+msgid "Rejoin…"
+msgstr "Bergabung Kembali…"
+
+#: services/devices/src/service/questions.rs
+msgid "This Wasn’t Me"
+msgstr "Ini Bukan Saya"
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” rejoin your account?"
+msgstr "Izinkan “{name}” bergabung kembali ke akun Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "It was in the account before you recovered it. Don’t allow this if you have lost that device."
+msgstr "Perangkat itu ada di akun sebelum Anda memulihkannya. Jangan izinkan jika perangkat itu hilang."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups now, but not change them. If this wasn’t you, don’t allow it."
+msgstr "Akun Anda dipulihkan di “{name}”. Perangkat itu sekarang dapat membaca cadangan Anda, tetapi tidak dapat mengubahnya. Jika ini bukan Anda, jangan izinkan."
+
+#: services/devices/src/service/questions.rs
+msgid "Your account was recovered on “{name}”. It can read your backups in {count} day, but not change them. If this wasn’t you, don’t allow it."
+msgid_plural "Your account was recovered on “{name}”. It can read your backups in {count} days, but not change them. If this wasn’t you, don’t allow it."
+msgstr[0] "Akun Anda dipulihkan di “{name}”. Perangkat itu dapat membaca cadangan Anda dalam {count} hari, tetapi tidak dapat mengubahnya. Jika ini bukan Anda, jangan izinkan."
+
+#: services/devices/src/service/questions.rs
+msgid "“{name}” wants to read your backups on “{there}”"
+msgstr "“{name}” ingin membaca cadangan Anda di “{there}”"
+
+#: services/devices/src/service/questions.rs
+msgid "Lock “{device}” as a lost device?"
+msgstr "Kunci “{device}” sebagai perangkat hilang?"
+
+#: services/devices/src/service/questions.rs
+msgid "It is locked as soon as it is online, and your other devices give it nothing until you say that you found it."
+msgstr "Perangkat itu dikunci segera setelah daring, dan perangkat Anda yang lain tidak memberikan apa pun kepadanya hingga Anda menyatakan telah menemukannya."
+
+#: services/devices/src/service/questions.rs
+msgid "Lock"
+msgstr "Kunci"
+
+#: services/devices/src/service/questions.rs
+msgid "Did you find “{device}”?"
+msgstr "Apakah Anda menemukan “{device}”?"
+
+#: services/devices/src/service/questions.rs
+msgid "It can use your other devices again."
+msgstr "Perangkat itu dapat menggunakan perangkat Anda yang lain lagi."
+
+#: services/devices/src/service/questions.rs
+msgid "Mark as Found"
+msgstr "Tandai sebagai Ditemukan"
+
+#: services/devices/src/service/questions.rs
+msgid "Delete your account?"
+msgstr "Hapus akun Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "All your devices are signed out, and what is synced to them from your other devices is deleted there. This can’t be undone."
+msgstr "Semua perangkat Anda dikeluarkan dari akun, dan apa yang diselaraskan ke sana dari perangkat Anda yang lain dihapus di sana. Tindakan ini tidak dapat diurungkan."
+
+#: services/devices/src/service/questions.rs
+msgid "Delete Account"
+msgstr "Hapus Akun"
+
+#: services/devices/src/service/questions.rs
+msgid "Remove “{device}” from your account?"
+msgstr "Hapus “{device}” dari akun Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "It gets nothing from your other devices anymore, and what is synced there is deleted."
+msgstr "Perangkat itu tidak lagi menerima apa pun dari perangkat Anda yang lain, dan apa yang diselaraskan di sana dihapus."
+
+#: services/devices/src/service/questions.rs
+msgid "Let “{name}” help you get back in?"
+msgstr "Izinkan “{name}” membantu Anda masuk kembali?"
+
+#: services/devices/src/service/questions.rs
+msgid "Together with your server or another person you trust, they could get in to your account."
+msgstr "Bersama server Anda atau orang lain yang Anda percaya, dia dapat masuk ke akun Anda."
+
+#: services/devices/src/service/questions.rs
+msgid "Set a password for getting back in?"
+msgstr "Atur kata sandi untuk masuk kembali?"
+
+#: services/devices/src/service/questions.rs
+msgid "Whoever knows it and can read your email can get in to your account if none of your devices refuses."
+msgstr "Siapa pun yang mengetahuinya dan dapat membaca email Anda dapat masuk ke akun Anda jika tidak ada perangkat Anda yang menolak."
+
+#: services/devices/src/service/questions.rs
+msgid "Set Password"
+msgstr "Atur Kata Sandi"
+
+#: services/devices/src/service/questions.rs
+msgid "Allow reading backups after account recovery?"
+msgstr "Izinkan membaca cadangan setelah pemulihan akun?"
+
+#: services/devices/src/service/questions.rs
+msgid "If you lose all your devices, someone who gets in to your account can read these backups when the time is over and none of your devices refuses."
+msgstr "Jika Anda kehilangan semua perangkat, orang yang masuk ke akun Anda dapat membaca cadangan ini setelah waktunya habis dan tidak ada perangkat Anda yang menolak."
+
+#: services/devices/src/service/questions.rs
+msgid "Change how long recovering your account takes?"
+msgstr "Ubah lama pemulihan akun Anda?"
+
+#: services/devices/src/service/questions.rs
+msgid "Until then, your devices can refuse. A shorter time only counts after the current one, and your other devices are told."
+msgstr "Hingga saat itu, perangkat Anda dapat menolak. Waktu yang lebih singkat baru berlaku setelah waktu yang sekarang berlalu, dan perangkat Anda yang lain diberi tahu."
+
+#: services/devices/src/service/questions.rs
+msgid "Choose a passphrase for remote access?"
+msgstr "Pilih frasa sandi untuk akses jarak jauh?"
+
+#: services/devices/src/service/questions.rs
+msgid "With it, your other devices can control this one from afar."
+msgstr "Dengan frasa sandi ini, perangkat Anda yang lain dapat mengendalikan perangkat ini dari jauh."
+
+#: services/devices/src/service/questions.rs
+msgid "The passphrases weren’t the same."
+msgstr "Frasa sandi tidak sama."
+
+#: services/devices/src/service/questions.rs
+msgid "The password is incorrect."
+msgstr "Kata sandi salah."
+
+#: services/devices/src/service/questions.rs
+msgid "Someone is looking for this device"
+msgstr "Seseorang sedang mencari perangkat ini"
+
+#: services/devices/src/service/questions.rs
+msgid "From “{from}”"
+msgstr "Dari “{from}”"
+
+#: services/devices/src/service/questions.rs
+msgid "This is the device that you are looking for. {from} is calling."
+msgstr "Ini perangkat yang Anda cari. {from} sedang memanggil."
+
+#: services/devices/src/service/questions.rs
+msgid "This device was reported as lost"
+msgstr "Perangkat ini dilaporkan hilang"
+
+#: services/devices/src/service/remote.rs
+msgid "Wrong passphrases for “{device}”"
+msgstr "Frasa sandi salah untuk “{device}”"
+
+#: services/devices/src/service/remote.rs
+msgid "They came from “{device}”. If that wasn’t you, remove that device."
+msgstr "Frasa sandi itu berasal dari “{device}”. Jika itu bukan Anda, hapus perangkat tersebut."
+
+#: services/devices/src/service/talk.rs
+msgid "“{name}” was added to your account"
+msgstr "“{name}” ditambahkan ke akun Anda"
+
+#: services/devices/src/service/talk.rs
+msgid "If that wasn’t you, remove it."
+msgstr "Jika itu bukan Anda, hapus perangkat tersebut."
+
+#: services/devices/src/service/talk.rs
+msgid "Someone says that they haven’t recovered your account"
+msgstr "Seseorang menyatakan belum memulihkan akun Anda"
+
+#: services/devices/src/service/talk.rs
+msgid "Another one of your devices doesn’t want to rejoin. Look at your devices before you do."
+msgstr "Perangkat Anda yang lain tidak ingin bergabung kembali. Periksa perangkat Anda sebelum Anda melakukannya."
+
+#: services/devices/src/service/talk.rs
+msgid "“{device}” has used an old recovery key"
+msgstr "“{device}” menggunakan kunci pemulihan lama"
+
+#: services/devices/src/service/talk.rs
+msgid "That key was replaced, so someone else may have it. The device gets nothing from this one."
+msgstr "Kunci itu telah diganti, jadi orang lain mungkin memilikinya. Perangkat itu tidak menerima apa pun dari perangkat ini."
+
+#: services/devices/src/service/talk.rs
+msgid "{name}’s account was recovered"
+msgstr "Akun {name} dipulihkan"
+
+#: services/devices/src/service/talk.rs
+msgid "Check with {name} that it was them, and compare the numbers again."
+msgstr "Pastikan kepada {name} bahwa itu memang dia, lalu bandingkan nomornya lagi."
+
+#: services/devices/src/service/waits.rs
+#: services/devices/src/tasks.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} hari"
+
+#. All three are such as “7 days”. The first two are how long someone has to wait.
+#: services/devices/src/service/waits.rs
+msgid "It changes from {old} to {new} in {left}."
+msgstr "Berubah dari {old} menjadi {new} dalam {left}."
+
+#: services/devices/src/service/waits.rs
+msgid "It is {count} day now."
+msgid_plural "It is {count} days now."
+msgstr[0] "Sekarang {count} hari."
+
+#: services/devices/src/service/waits.rs
+msgid "{what} If that wasn’t you, change it back in Settings, and look at your devices."
+msgstr "{what} Jika itu bukan Anda, kembalikan di Pengaturan, dan periksa perangkat Anda."
+
+#: services/devices/src/service/waits.rs
+msgid "Another device"
+msgstr "Perangkat lain"
+
+#: services/devices/src/service/waits.rs
+msgid "“{name}” changed how long recovering your account takes"
+msgstr "“{name}” mengubah lama pemulihan akun Anda"
+
+#: services/devices/src/tasks.rs
+msgid "Installing updates"
+msgstr "Menginstal pembaruan"
+
+#: services/devices/src/tasks.rs
+msgid "Installing “{app}”"
+msgstr "Menginstal “{app}”"
+
+#: services/devices/src/tasks.rs
+msgid "There is no log."
+msgstr "Tidak ada log."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for updates."
+msgstr "Tidak ada program untuk pembaruan."
+
+#: services/devices/src/tasks.rs
+msgid "There is no program for apps."
+msgstr "Tidak ada program untuk aplikasi."
+
+#: services/devices/src/tasks.rs
+msgid "The screen can’t be locked."
+msgstr "Layar tidak dapat dikunci."
+
+#: services/devices/src/tasks.rs
+msgid "{program} doesn’t work: {error}"
+msgstr "{program} tidak berfungsi: {error}"
+
+#. How long a computer has been on, such as “On for 2 days and 3 hours”
+#: services/devices/src/tasks.rs
+msgid "On for {duration}"
+msgstr "Menyala selama {duration}"
+
+#: services/devices/src/tasks.rs
+msgid "{free} of {total} available"
+msgstr "{free} dari {total} tersedia"
+
+#: services/devices/src/tasks.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} jam"
+
+#: services/devices/src/tasks.rs
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] "{count} menit"
+
+#: services/devices/src/tasks.rs
+msgid "less than a minute"
+msgstr "kurang dari satu menit"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t allow it: {error}"
+msgstr "Sistem tidak mengizinkannya: {error}"
+
+#: services/devices/src/tasks.rs
+msgid "The system doesn’t answer."
+msgstr "Sistem tidak menjawab."
+
+#: services/devices/src/tasks.rs
+msgid "This computer can’t be restarted from elsewhere."
+msgstr "Komputer ini tidak dapat dimulai ulang dari tempat lain."

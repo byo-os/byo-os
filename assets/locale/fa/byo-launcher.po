@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — از {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — از تلفن"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "همهٔ برنامه‌ها"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "اینترنت"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "اداری"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "گرافیک"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "صدا و ویدیو"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "توسعه"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "بازی‌ها"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "آموزش"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "ابزارها"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "سنجاق‌شده"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "خانه"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "باز کردن در پرونده‌ها"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "پنجرهٔ باز {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "جدا کردن گروه"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "برداشتن از داک"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "افزودن به داک"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "نمایش همهٔ پنجره‌ها"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "نمایش کنسول"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "نگه داشتن در داک یا نوار وظیفه"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "نگه داشتن در داک"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "نگه داشتن در نوار وظیفه"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "نمایش میزکار"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "قرار دادن در چپ"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "قرار دادن در پایین"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "قرار دادن در راست"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "قرار دادن در بالا"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "پنهان شدن خودکار"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "نمایش پس‌زمینه"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "کمینه کردن در نماد برنامه"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "برداشتن از نوار وظیفه"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "نمایش پرونده‌ها روی میزکار"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "نمادها"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "پوشه‌ها"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "برنامهٔ سنجاق‌شده‌ای نیست"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "کمینه کردن"

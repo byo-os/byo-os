@@ -1,0 +1,155 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/messages/src/core.rs
+msgid "The message couldn’t be saved on this device."
+msgstr "Het bericht kon niet op dit apparaat worden bewaard."
+
+#: services/messages/src/core.rs
+msgid "This device isn’t connected to an account yet."
+msgstr "Dit apparaat is nog niet met een account verbonden."
+
+#: services/messages/src/core.rs
+msgid "Nobody else is in this group yet."
+msgstr "Er zit nog niemand anders in deze groep."
+
+#: services/messages/src/core.rs
+msgid "You aren’t in this group anymore."
+msgstr "Je zit niet meer in deze groep."
+
+#: services/messages/src/core.rs
+msgid "You have blocked {person}."
+msgstr "Je hebt {person} geblokkeerd."
+
+#: services/messages/src/core.rs
+msgid "{person} isn’t one of your contacts."
+msgstr "{person} is niet een van je contacten."
+
+#: services/messages/src/core.rs
+#: services/messages/src/desk.rs
+msgid "This conversation doesn’t exist."
+msgstr "Dit gesprek bestaat niet."
+
+#: services/messages/src/core.rs
+msgid "The message is empty."
+msgstr "Het bericht is leeg."
+
+#: services/messages/src/core.rs
+#: services/messages/src/files.rs
+msgid "A message can have up to {count} file."
+msgid_plural "A message can have up to {count} files."
+msgstr[0] "Een bericht kan maximaal {count} bestand bevatten."
+msgstr[1] "Een bericht kan maximaal {count} bestanden bevatten."
+
+#: services/messages/src/core.rs
+msgid "Only messages of your own can be changed."
+msgstr "Alleen je eigen berichten kunnen worden gewijzigd."
+
+#: services/messages/src/core.rs
+msgid "This message doesn’t exist anymore."
+msgstr "Dit bericht bestaat niet meer."
+
+#: services/messages/src/core.rs
+msgid "This can’t be a reaction."
+msgstr "Dit kan geen reactie zijn."
+
+#: services/messages/src/core.rs
+msgid "Former Conversation"
+msgstr "Voormalig gesprek"
+
+#: services/messages/src/core.rs
+msgid "They are blocked."
+msgstr "Deze persoon is geblokkeerd."
+
+#: services/messages/src/core.rs
+msgid "They aren’t one of your contacts anymore."
+msgstr "Deze persoon staat niet meer bij je contacten."
+
+#: services/messages/src/core.rs
+msgid "“{device}” didn’t accept it."
+msgstr "‘{device}’ heeft het niet geaccepteerd."
+
+#: services/messages/src/core.rs
+msgid "The other device didn’t accept it."
+msgstr "Het andere apparaat heeft het niet geaccepteerd."
+
+#: services/messages/src/core.rs
+msgid "It couldn’t be delivered within 30 days."
+msgstr "Het kon niet binnen 30 dagen worden afgeleverd."
+
+#: services/messages/src/core.rs
+msgid "The message is too long. Send it as a file instead."
+msgstr "Het bericht is te lang. Stuur het in plaats daarvan als bestand."
+
+#: services/messages/src/desk.rs
+msgid "Message deleted"
+msgstr "Bericht verwijderd"
+
+#: services/messages/src/desk.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} bestand"
+msgstr[1] "{count} bestanden"
+
+#: services/messages/src/desk.rs
+msgid "The conversation couldn’t be changed: {error}"
+msgstr "Het gesprek kon niet worden gewijzigd: {error}"
+
+#: services/messages/src/desk.rs
+msgid "The messages couldn’t be searched."
+msgstr "De berichten konden niet worden doorzocht."
+
+#: services/messages/src/desk.rs
+msgid "“{device}” doesn’t offer this file anymore."
+msgstr "‘{device}’ biedt dit bestand niet meer aan."
+
+#: services/messages/src/desk.rs
+msgid "The other device doesn’t offer this file anymore."
+msgstr "Het andere apparaat biedt dit bestand niet meer aan."
+
+#: services/messages/src/desk.rs
+msgid "{count} message earlier"
+msgid_plural "{count} messages earlier"
+msgstr[0] "{count} bericht eerder"
+msgstr[1] "{count} berichten eerder"
+
+#: services/messages/src/desk.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: services/messages/src/desk.rs
+msgid "Reply"
+msgstr "Antwoord"
+
+#: services/messages/src/desk.rs
+msgid "Mark as Read"
+msgstr "Markeer als gelezen"
+
+#: services/messages/src/files.rs
+msgid "“{name}” can’t be read."
+msgstr "‘{name}’ kan niet worden gelezen."
+
+#: services/messages/src/files.rs
+msgid "“{name}” isn’t a file. Compress folders to send them."
+msgstr "‘{name}’ is geen bestand. Comprimeer mappen om ze te versturen."
+
+#: services/messages/src/people.rs
+msgid "Unnamed Device"
+msgstr "Naamloos apparaat"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Person"
+msgstr "Naamloze persoon"
+
+#: services/messages/src/people.rs
+msgid "Unnamed Group"
+msgstr "Naamloze groep"
+
+#: services/messages/src/people.rs
+msgid "Former Member"
+msgstr "Voormalig lid"

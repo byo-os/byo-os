@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "Bạn chưa đăng nhập vào {name}. Hãy đăng nhập vào {name} trong Tác nhân."
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} dùng một phiên bản khác của giao thức."
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} đã từ chối làm việc này."
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "Câu trả lời quá dài."
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} đã dừng trước khi hoàn tất."
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} chưa được cài đặt."
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "Tác nhân đã thoát."
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} mất quá nhiều thời gian."
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "Chèn bên dưới"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "Mô tả thay đổi của bạn"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "Đang làm việc…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "Không tìm thấy lỗi nào"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "Câu trả lời trống"
+
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "Sửa lỗi"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "Viết lại"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "Viết súc tích"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "Viết thân thiện"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "Viết chuyên nghiệp"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "Tóm tắt"
+
+#: services/assistant/src/prompts.rs
+msgid "Translate"
+msgstr "Dịch"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "Mô tả thay đổi"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "Mô hình này chạy trên máy chủ của Ollama (ollama.com), không phải trên máy tính này."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "Văn bản được gửi bằng {name}, theo tài khoản của bạn với {company} hoặc nhà cung cấp bạn đã thiết lập ở đó."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "Văn bản được gửi đến nhà cung cấp mà {name} được thiết lập để dùng."
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} chạy trên máy tính này nhưng có thể gửi văn bản đến các công ty khác, tùy theo mô hình và cài đặt của mô hình."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "Văn bản được gửi qua kết nối đã mã hóa."
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "Văn bản được gửi mà không mã hóa nên người khác trên mạng có thể đọc được."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} không phản hồi."
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} không chạy trên máy tính này hoặc máy chủ của nó đã tắt."
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} không có mô hình nào trên máy tính này. Trước tiên hãy tải về một mô hình trong {name}."
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "Mô hình “{wanted}” không khả dụng trong {name}. Hãy chọn mô hình khác trong Cài đặt."
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "Ứng dụng này có thể gửi văn bản đến các công ty khác, tùy theo cài đặt."
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "Ứng dụng này chạy trên máy tính này."
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "Ứng dụng này chưa có mô hình nào trên máy tính này."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "Văn bản được gửi đến nhà cung cấp mà {name} được thiết lập để dùng."
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "Văn bản được gửi đến {name}."
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "Máy chủ yêu cầu khóa, tính năng này chưa được hỗ trợ."
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "Máy chủ đã trả lời với trạng thái {status}."
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "Cần có curl, hiện chưa được cài đặt."
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "Câu trả lời trống."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "Công cụ viết đã tắt."
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "Văn bản bạn dịch được gửi đến {name}."
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "Việc này cũng cho phép Công cụ viết gửi văn bản khi bạn chọn một công cụ."
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "Công cụ viết sẽ gửi văn bản bạn chọn, hoặc toàn bộ văn bản trong trường nếu không có gì được chọn, đến {name}."
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "Văn bản chỉ được gửi khi bạn chọn một công cụ viết hoặc dịch nội dung."
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "Để giữ văn bản trên máy tính này, hãy chọn mô hình trong một ứng dụng như Ollama hoặc LM Studio."
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "Gửi văn bản đến {name}?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "Gửi văn bản"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "Dùng {name} trên máy tính này"

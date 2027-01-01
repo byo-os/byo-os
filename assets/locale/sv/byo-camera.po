@@ -1,0 +1,214 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/camera/src/code.rs
+msgid "Open Guest Pass"
+msgstr "Öppna gästkort"
+
+#: apps/camera/src/code.rs
+msgid "Add this device in Settings"
+msgstr "Lägg till den här enheten i Inställningar"
+
+#: apps/camera/src/code.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/camera/src/code.rs
+msgid "Copy Text"
+msgstr "Kopiera text"
+
+#: apps/camera/src/draw.rs
+msgid "3 Seconds"
+msgstr "3 sekunder"
+
+#: apps/camera/src/draw.rs
+msgid "10 Seconds"
+msgstr "10 sekunder"
+
+#: apps/camera/src/draw.rs
+msgid "Open Last Picture"
+msgstr "Öppna senaste bilden"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Take Photo"
+msgstr "Ta foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+#: apps/camera/src/photo.rs
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/camera/src/draw.rs
+msgid "Next Camera"
+msgstr "Nästa kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Mirror Preview"
+msgstr "Spegelvänd förhandsvisningen"
+
+#: apps/camera/src/draw.rs
+msgid "Show Grid"
+msgstr "Visa rutnät"
+
+#: apps/camera/src/draw.rs
+msgctxt "menu"
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+#: apps/camera/src/main.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/camera/src/draw.rs
+msgid "Flash"
+msgstr "Blixt"
+
+#: apps/camera/src/draw.rs
+msgid "Timer"
+msgstr "Timer"
+
+#: apps/camera/src/draw.rs
+msgid "Effect"
+msgstr "Effekt"
+
+#: apps/camera/src/draw.rs
+msgid "Saving…"
+msgstr "Sparar …"
+
+#: apps/camera/src/draw.rs
+msgid "Starting…"
+msgstr "Startar …"
+
+#: apps/camera/src/draw.rs
+msgid "Camera Unavailable"
+msgstr "Kameran är inte tillgänglig"
+
+#: apps/camera/src/draw.rs
+msgid "BYO/OS can’t use the camera of this device yet."
+msgstr "BYO/OS kan inte använda den här enhetens kamera än."
+
+#: apps/camera/src/draw.rs
+msgid "Connect a camera to take photos and videos."
+msgstr "Anslut en kamera för att ta foton och spela in videor."
+
+#: apps/camera/src/draw.rs
+msgid "No Camera Found"
+msgstr "Ingen kamera hittades"
+
+#: apps/camera/src/draw.rs
+msgid "Record"
+msgstr "Spela in"
+
+#: apps/camera/src/draw.rs
+msgid "Cancel Timer"
+msgstr "Avbryt timer"
+
+#: apps/camera/src/draw.rs
+msgid "Stop Recording"
+msgstr "Stoppa inspelning"
+
+#: apps/camera/src/draw.rs
+msgid "Record Video"
+msgstr "Spela in video"
+
+#: apps/camera/src/main.rs
+msgid "The recording couldn’t be started: {error}"
+msgstr "Det gick inte att starta inspelningen: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The link couldn’t be opened: {error}"
+msgstr "Det gick inte att öppna länken: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Settings couldn’t be opened: {error}"
+msgstr "Det gick inte att öppna Inställningar: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The file couldn’t be opened: {error}"
+msgstr "Det gick inte att öppna filen: {error}"
+
+#: apps/camera/src/main.rs
+msgid "Files couldn’t be opened: {error}"
+msgstr "Det gick inte att öppna Filer: {error}"
+
+#: apps/camera/src/main.rs
+msgid "The photo couldn’t be saved. {error}"
+msgstr "Det gick inte att spara fotot. {error}"
+
+#: apps/camera/src/main.rs
+msgid "A video was interrupted and has been recovered."
+msgstr "En video avbröts och har återskapats."
+
+#: apps/camera/src/photo.rs
+#: apps/camera/src/video.rs
+msgid "Can’t write to “{folder}”: {error}"
+msgstr "Det går inte att skriva till ”{folder}”: {error}"
+
+#: apps/camera/src/settings.rs
+msgid "Default microphone"
+msgstr "Förvald mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Save to"
+msgstr "Spara i"
+
+#: apps/camera/src/settings.rs
+msgid "Resolution"
+msgstr "Upplösning"
+
+#: apps/camera/src/settings.rs
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: apps/camera/src/settings.rs
+msgid "Mirror the preview"
+msgstr "Spegelvänd förhandsvisningen"
+
+#: apps/camera/src/settings.rs
+msgid "Cameras on the back are never mirrored."
+msgstr "Kameror på baksidan spegelvänds aldrig."
+
+#: apps/camera/src/settings.rs
+msgid "Save as previewed"
+msgstr "Spara som i förhandsvisningen"
+
+#: apps/camera/src/settings.rs
+msgid "Photos and videos are mirrored, too."
+msgstr "Foton och videor spegelvänds också."
+
+#: apps/camera/src/settings.rs
+msgid "Show grid"
+msgstr "Visa rutnät"
+
+#: apps/camera/src/video.rs
+msgid "The video couldn’t be saved: {error}"
+msgstr "Det gick inte att spara videon: {error}"
+
+#: apps/camera/src/video.rs
+msgid "The recording ended early. {error}"
+msgstr "Inspelningen avslutades i förtid. {error}"
+
+#: apps/camera/src/video.rs
+msgid "Sound is no longer being recorded. {why}"
+msgstr "Ljud spelas inte längre in. {why}"
+
+#: apps/camera/src/video.rs
+msgid "The video is being recorded without sound. {error}"
+msgstr "Videon spelas in utan ljud. {error}"

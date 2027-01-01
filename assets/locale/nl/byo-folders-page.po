@@ -1,0 +1,402 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "Kan bekijken"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "Kan toevoegen"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "Kan wijzigen"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "Je kunt deze openen en bestanden toevoegen"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "Je kunt deze openen en wijzigen"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "Je kunt deze openen"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "je apparaten"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "Met {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "Op ‘{device}’"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "{count} conflict"
+msgstr[1] "{count} conflicten"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "Voorbereiden…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "Wachten op een verbinding"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "Mislukt"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "Iedereen met de link kan bestanden sturen"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "Iedereen met de link kan dit downloaden"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "{count} bestand ontvangen"
+msgstr[1] "{count} bestanden ontvangen"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "Kopieer link"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "Stop…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "De service voor gedeelde mappen is niet actief"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "Op dit apparaat"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "Mensen, groepen en je andere apparaten kunnen de map openen of een kopie bewaren die altijd actueel is."
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "Deel een map"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "Op andere apparaten"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "Je kunt niet lezen wat erin staat."
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "Bewaard voor anderen"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "Voor mensen zonder verbonden apparaat. Een link opent in elke browser."
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "Links"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "Krijg bestanden van iemand"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "Vraag om bestanden…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "In de buurt"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "Telefoons en computers in dit netwerk met de app LocalSend kunnen bestanden sturen. Er wordt altijd eerst om je toestemming gevraagd."
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "Ontvang via LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "Iedereen met wie je verbonden bent, heeft deze map al."
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "Nog niet gedeeld"
+
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "Met"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "Alle gedeelde mappen"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "Gedeeld met"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "De bestanden zijn er ook zonder verbinding en nemen ruimte in op dit apparaat."
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "Bewaar op dit apparaat"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "Bewaar op dit apparaat"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "Stop met delen…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "Stop met bijwerken…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "Pauzeer bijwerken"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "Twee apparaten die tegelijk een repository gebruiken, kunnen die beschadigen."
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "Neem Git-repository’s mee"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "Ze zijn op twee apparaten tegelijk gewijzigd. Houd de versie die je wilt en verwijder de andere."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "{count} bestand met twee versies"
+msgstr[1] "{count} bestanden met twee versies"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "Repository’s, databases en virtuele machines zouden beschadigd raken als ze worden gekopieerd terwijl ze in gebruik zijn."
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "{count} onderdeel niet bijgewerkt"
+msgstr[1] "{count} onderdelen niet bijgewerkt"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "Mappen met heel veel bestanden bijwerken gaat langzaam."
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "Veel bestanden"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "Bestanden met twee versies"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "Niet bijgewerkt"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "Geen bestanden"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "Iemand die je kent, kan een kopie bewaren die alleen jij kunt lezen. Bewaar het herstelblad, want zonder dat blad kan niemand de kopie openen als je je apparaten kwijtraakt."
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "Versleutelde kopieën (bèta)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "Herstelblad…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "Vraag om te bewaren"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "De map kon niet worden gedeeld"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "De map kan niet op dit apparaat worden bewaard"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "De bestanden kunnen niet worden getoond"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "Het herstelblad kan niet worden getoond"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "De service voor gedeelde mappen is niet actief."
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "Herstelblad voor ‘{name}’"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "De map wordt nog gedeeld"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "De map wordt nog op dit apparaat bewaard"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "De versleutelde kopie kon niet worden verwijderd"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "Herstelblad voor {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "Bewaar herstelblad"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "Het herstelblad kon niet worden bewaard"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "De map kon niet worden gepauzeerd"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "Dit kon niet worden gewijzigd"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "{name} niet meer met een link delen?"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "De link werkt niet meer, ook niet voor mensen die deze al hebben."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "Stop met delen"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "Deel een map"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "Kies"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "De versleutelde kopie kon niet worden toegevoegd"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "De versleutelde kopie op ‘{device}’ verwijderen?"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "Deze map kan niet meer van daaruit worden hersteld. De bestanden ervan op je apparaten blijven behouden."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "‘{name}’ niet meer delen?"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "De map blijft op dit apparaat staan. Kopieën op andere apparaten blijven daar, maar worden niet meer bijgewerkt."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "‘{name}’ op dit apparaat niet meer bijwerken?"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "De bestanden blijven op dit apparaat staan, maar worden niet meer bijgewerkt."
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "Stop met bijwerken"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "De versleutelde kopie voor ‘{name}’ verwijderen?"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "Als de eigenaar geen andere kopie heeft, zijn de bestanden verloren. Dit kan niet ongedaan worden gemaakt."
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "De map kon niet worden geopend"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "Een verwijderd apparaat"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "Je apparaten"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "Niet meer verbonden"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (kinderen)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (volwassenen)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (organisatoren)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (beheerders)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (leden)"

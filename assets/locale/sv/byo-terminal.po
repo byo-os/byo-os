@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Dela markeringen …"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Skal"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Säker tangentbordsinmatning"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Större"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Mindre"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Förvald storlek"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Visa föregående flik"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Visa nästa flik"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Visa alla flikar"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Säker inmatning"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Nytt fönster på"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "Vill du stänga medan ”{one}” körs?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Programmet avslutas om du stänger."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "Vill du stänga medan {count} program körs?"
+msgstr[1] "Vill du stänga medan {count} program körs?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "De här programmen avslutas om du stänger: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Kraschade: {reason}. Tryck på valfri tangent för att stänga."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Ingen konsol tillgänglig: {error}. Tryck på valfri tangent för att stänga."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Väntar på lösenfrasen …"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "Väntar på ”{name}”. Tillåt åtkomst på ”{name}” för att öppna en terminal."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "Ansluter till ”{name}” …"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Tryck på retur för att ansluta igen."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "Det går inte att starta ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "Det går inte att starta {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Tryck på valfri tangent för att stänga"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "Anslutningen till ”{name}” bröts."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Processen avslutades med kod {code}. Tryck på valfri tangent för att stänga."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Processen avslutades. Tryck på valfri tangent för att stänga."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "I terminalen"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Det gick inte att ansluta till ”{name}”."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1 000 rader"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5 000 rader"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10 000 rader"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Buffert"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Utdata som du kan rulla tillbaka till"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Nya fönster öppnas i"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Hemmapp"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Skal"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Gäller nya flikar"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Bekräfta före stängning"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "När ett program fortfarande körs"

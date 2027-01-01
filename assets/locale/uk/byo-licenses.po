@@ -1,0 +1,297 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "Код"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Шрифти та зображення"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Дані"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "Додаткові програми"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Пакети Debian"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Пакети Alpine"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (стандартний текст)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "Використовується, щоб {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "файл неповний"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "файл завеликий"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Відкрити вебсайт"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Копіювати текст ліцензії"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Огляд"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Зняти всі фільтри"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} пакет"
+msgstr[1] "{count} пакети"
+msgstr[2] "{count} пакетів"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Усе"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Цей комп’ютер"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} пакет, завантаження…"
+msgstr[1] "{count} пакети, завантаження…"
+msgstr[2] "{count} пакетів, завантаження…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Вебсайт"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "Показати {count} пакет"
+msgstr[1] "Показати {count} пакети"
+msgstr[2] "Показати {count} пакетів"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Зняти все"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "Списку компонентів BYO/OS немає."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "Створення списку компонентів BYO/OS…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Не вдалося створити список: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Створити список"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Щоб створити його, запустіть byo-licenses-collect у папці з вихідним кодом."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Ліцензія невідома"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "Імовірно, {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "На цьому комп’ютері не знайдено інформації про ліцензію."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Немає пакетів, які відповідають фільтрам."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Цей пакет не містить тексту ліцензії."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "Не вдалося прочитати файл ліцензії."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "Цей текст використовує {count} пакет."
+msgstr[1] "Цей текст використовують {count} пакети."
+msgstr[2] "Цей текст використовують {count} пакетів."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Показано лише початок, бо текст дуже довгий."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "Використовується в усіх програмах BYO/OS"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Використовується в {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Використовується в {programs} і ще {count}"
+msgstr[1] "Використовується в {programs} і ще {count}"
+msgstr[2] "Використовується в {programs} і ще {count}"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Авторське право"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "і ще {count}"
+msgstr[1] "і ще {count}"
+msgstr[2] "і ще {count}"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "від {count} правовласника"
+msgstr[1] "від {count} правовласників"
+msgstr[2] "від {count} правовласників"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Найбільші правовласники"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "Про програму"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Версія {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "Про {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Автори відкритого коду"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Ліцензії"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "Не вдалося запустити {program}: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Причини не вказано."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Жодна програма не може відкрити цей вебсайт"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Не вдалося показати файл"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Жодна програма не може відкривати папки."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Створення списку ліцензій"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Не вдалося відкрити елемент"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Правовласники"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Більше…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Використовується в"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Суспільне надбання"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Дозвільні"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Слабкий копілефт"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Сильний копілефт"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Без умов"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Небагато умов, наприклад збереження повідомлень про авторство"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Зміни мають залишатися з відкритим кодом"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Твори, до яких це входить, мають залишатися з відкритим кодом"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Невідомі або власні умови"

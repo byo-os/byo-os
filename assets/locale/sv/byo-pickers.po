@@ -1,0 +1,916 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/pickers/src/annotate.rs
+msgid "Select"
+msgstr "Markera"
+
+#: services/pickers/src/annotate.rs
+msgid "Pen"
+msgstr "Penna"
+
+#: services/pickers/src/annotate.rs
+msgid "Highlighter"
+msgstr "Överstrykningspenna"
+
+#: services/pickers/src/annotate.rs
+msgid "Eraser"
+msgstr "Suddgummi"
+
+#: services/pickers/src/annotate.rs
+msgid "Line"
+msgstr "Linje"
+
+#: services/pickers/src/annotate.rs
+msgid "Arrow"
+msgstr "Pil"
+
+#: services/pickers/src/annotate.rs
+msgid "Rectangle"
+msgstr "Rektangel"
+
+#: services/pickers/src/annotate.rs
+msgid "Oval"
+msgstr "Oval"
+
+#: services/pickers/src/annotate.rs
+msgid "Text"
+msgstr "Text"
+
+#: services/pickers/src/annotate.rs
+msgid "Note"
+msgstr "Anteckning"
+
+#: services/pickers/src/annotate.rs
+msgid "Number"
+msgstr "Tal"
+
+#: services/pickers/src/annotate.rs
+msgid "Signature"
+msgstr "Signatur"
+
+#: services/pickers/src/annotate.rs
+msgid "Blur"
+msgstr "Oskärpa"
+
+#: services/pickers/src/annotate.rs
+msgid "Pixelate"
+msgstr "Pixla"
+
+#: services/pickers/src/annotate.rs
+msgid "Black Out"
+msgstr "Svärta över"
+
+#: services/pickers/src/annotate.rs
+msgid "Hairline"
+msgstr "Hårfin"
+
+#: services/pickers/src/annotate.rs
+msgid "Thin"
+msgstr "Tunn"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgctxt "line"
+msgid "Medium"
+msgstr "Medel"
+
+#. How wide a line is
+#: services/pickers/src/annotate.rs
+msgid "Thick"
+msgstr "Tjock"
+
+#: services/pickers/src/annotate.rs
+msgid "Very thick"
+msgstr "Mycket tjock"
+
+#: services/pickers/src/annotate.rs
+msgid "This file can’t be opened: {error}"
+msgstr "Filen kan inte öppnas: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Images can only be saved as PNG, JPEG or WebP"
+msgstr "Bilder kan bara sparas som PNG, JPEG eller WebP"
+
+#: services/pickers/src/annotate.rs
+msgid "Animated images can only be saved as a copy"
+msgstr "Animerade bilder kan bara sparas som en kopia"
+
+#: services/pickers/src/annotate.rs
+#: services/pickers/src/print.rs
+msgid "The file can’t be saved: {error}"
+msgstr "Filen kan inte sparas: {error}"
+
+#: services/pickers/src/annotate.rs
+msgid "Drawing"
+msgstr "Rita"
+
+#: services/pickers/src/annotate.rs
+msgid "Shapes"
+msgstr "Former"
+
+#: services/pickers/src/annotate.rs
+msgid "Redaction"
+msgstr "Maskering"
+
+#: services/pickers/src/annotate.rs
+msgid "Line Width"
+msgstr "Linjebredd"
+
+#: services/pickers/src/annotate.rs
+msgid "Filled Shapes"
+msgstr "Fyllda former"
+
+#: services/pickers/src/annotate.rs
+msgid "New Signature…"
+msgstr "Ny signatur …"
+
+#: services/pickers/src/annotate.rs
+msgid "Sign here"
+msgstr "Signera här"
+
+#: services/pickers/src/annotate.rs
+msgid "No file is open"
+msgstr "Ingen fil är öppen"
+
+#: services/pickers/src/annotate.rs
+msgid "The path has to be absolute"
+msgstr "Sökvägen måste vara absolut"
+
+#: services/pickers/src/chooser.rs
+msgid "Wheel"
+msgstr "Hjul"
+
+#: services/pickers/src/chooser.rs
+msgid "Sliders"
+msgstr "Reglage"
+
+#: services/pickers/src/chooser.rs
+msgid "Palettes"
+msgstr "Paletter"
+
+#: services/pickers/src/chooser.rs
+msgid "Image"
+msgstr "Bild"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Crayons"
+msgstr "Kritor"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/tone.rs
+msgid "Gray"
+msgstr "Grått"
+
+#: services/pickers/src/chooser.rs
+msgid "More"
+msgstr "Mer"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Hue and saturation"
+msgstr "Nyans och mättnad"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/piece.rs
+msgid "Spectrum"
+msgstr "Spektrum"
+
+#: services/pickers/src/chooser.rs
+msgid "Open Image…"
+msgstr "Öppna bild …"
+
+#: services/pickers/src/chooser.rs
+msgid "Can’t open"
+msgstr "Kan inte öppnas"
+
+#: services/pickers/src/chooser.rs
+msgid "Choose a crayon"
+msgstr "Välj en krita"
+
+#: services/pickers/src/chooser.rs
+msgid "Start a new box of crayons?"
+msgstr "Vill du börja på en ny kritask?"
+
+#: services/pickers/src/chooser.rs
+msgid "All crayons will be full length again, in all apps."
+msgstr "Alla kritor får full längd igen, i alla appar."
+
+#: services/pickers/src/chooser.rs
+msgid "New Box"
+msgstr "Ny ask"
+
+#: services/pickers/src/chooser.rs
+msgid "Add Color to Palette"
+msgstr "Lägg till färg i palett"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/colors.rs
+#: services/pickers/src/piece.rs
+msgid "Colors"
+msgstr "Färger"
+
+#: services/pickers/src/chooser.rs
+msgid "No Colors"
+msgstr "Inga färger"
+
+#: services/pickers/src/chooser.rs
+msgid "Pick Color from Screen"
+msgstr "Hämta färg från skärmen"
+
+#: services/pickers/src/chooser.rs
+msgid "Previous Color"
+msgstr "Föregående färg"
+
+#: services/pickers/src/chooser.rs
+msgid "Save Color"
+msgstr "Spara färg"
+
+#: services/pickers/src/chooser.rs
+msgid "New Palette"
+msgstr "Ny palett"
+
+#: services/pickers/src/chooser.rs
+msgid "Rename Palette"
+msgstr "Byt namn på palett"
+
+#: services/pickers/src/chooser.rs
+msgid "Delete Palette"
+msgstr "Radera palett"
+
+#: services/pickers/src/chooser.rs
+msgid "New Box of Crayons…"
+msgstr "Ny kritask …"
+
+#: services/pickers/src/chooser.rs
+msgid "My Colors"
+msgstr "Mina färger"
+
+#: services/pickers/src/chooser.rs
+#: services/pickers/src/images.rs
+msgid "Choose Image"
+msgstr "Välj avbild"
+
+#: services/pickers/src/colors.rs
+#: services/pickers/src/images.rs
+msgid "Choose"
+msgstr "Välj"
+
+#: services/pickers/src/colors.rs
+msgid "Choose Color"
+msgstr "Välj färg"
+
+#: services/pickers/src/colors.rs
+msgid "Show Colors…"
+msgstr "Visa färger …"
+
+#: services/pickers/src/crayons.rs
+msgid "Fire engine"
+msgstr "Brandbil"
+
+#: services/pickers/src/crayons.rs
+msgid "Paprika"
+msgstr "Paprikapulver"
+
+#: services/pickers/src/crayons.rs
+msgid "Campfire"
+msgstr "Lägereld"
+
+#: services/pickers/src/crayons.rs
+msgid "Apricot jam"
+msgstr "Aprikosmarmelad"
+
+#: services/pickers/src/crayons.rs
+msgid "Marigold"
+msgstr "Ringblomma"
+
+#: services/pickers/src/crayons.rs
+msgid "Taxi"
+msgstr "Taxi"
+
+#: services/pickers/src/crayons.rs
+msgid "Lemon peel"
+msgstr "Citronskal"
+
+#: services/pickers/src/crayons.rs
+msgid "Pear skin"
+msgstr "Päronskal"
+
+#: services/pickers/src/crayons.rs
+msgid "Granny’s apple"
+msgstr "Mormors äpple"
+
+#: services/pickers/src/crayons.rs
+msgid "Tennis court"
+msgstr "Tennisbana"
+
+#: services/pickers/src/crayons.rs
+msgid "Rose hip"
+msgstr "Nypon"
+
+#: services/pickers/src/crayons.rs
+msgid "Raspberry"
+msgstr "Hallon"
+
+#: services/pickers/src/crayons.rs
+msgid "Flamingo"
+msgstr "Flamingo"
+
+#: services/pickers/src/crayons.rs
+msgid "Salmon run"
+msgstr "Laxvandring"
+
+#: services/pickers/src/crayons.rs
+msgid "Peach fuzz"
+msgstr "Persikoludd"
+
+#: services/pickers/src/crayons.rs
+msgid "Custard"
+msgstr "Vaniljkräm"
+
+#: services/pickers/src/crayons.rs
+msgid "Lime soda"
+msgstr "Limeläsk"
+
+#: services/pickers/src/crayons.rs
+msgid "Spring leaf"
+msgstr "Vårlöv"
+
+#: services/pickers/src/crayons.rs
+msgid "Mint tea"
+msgstr "Myntate"
+
+#: services/pickers/src/crayons.rs
+msgid "Pine needle"
+msgstr "Tallbarr"
+
+#: services/pickers/src/crayons.rs
+msgid "Beetroot"
+msgstr "Rödbeta"
+
+#: services/pickers/src/crayons.rs
+msgid "Fuchsia hedge"
+msgstr "Fuchsiahäck"
+
+#: services/pickers/src/crayons.rs
+msgid "Bubble gum"
+msgstr "Tuggummi"
+
+#: services/pickers/src/crayons.rs
+msgid "Orchid"
+msgstr "Orkidé"
+
+#: services/pickers/src/crayons.rs
+msgid "Wisteria"
+msgstr "Blåregn"
+
+#: services/pickers/src/crayons.rs
+msgid "Lavender field"
+msgstr "Lavendelfält"
+
+#: services/pickers/src/crayons.rs
+msgid "Violet hour"
+msgstr "Violett skymning"
+
+#: services/pickers/src/crayons.rs
+msgid "Grape soda"
+msgstr "Druvläsk"
+
+#: services/pickers/src/crayons.rs
+msgid "Eggplant"
+msgstr "Aubergine"
+
+#: services/pickers/src/crayons.rs
+msgid "Plum cake"
+msgstr "Plommonkaka"
+
+#: services/pickers/src/crayons.rs
+msgid "Midnight train"
+msgstr "Nattåg"
+
+#: services/pickers/src/crayons.rs
+msgid "School uniform"
+msgstr "Skoluniform"
+
+#: services/pickers/src/crayons.rs
+msgid "Blueprint"
+msgstr "Blåkopia"
+
+#: services/pickers/src/crayons.rs
+msgid "Cornflower"
+msgstr "Blåklint"
+
+#: services/pickers/src/crayons.rs
+msgid "Swimming pool"
+msgstr "Simbassäng"
+
+#: services/pickers/src/crayons.rs
+msgid "Clear sky"
+msgstr "Klar himmel"
+
+#: services/pickers/src/crayons.rs
+msgid "Glacier"
+msgstr "Glaciär"
+
+#: services/pickers/src/crayons.rs
+msgid "Harbor fog"
+msgstr "Hamndimma"
+
+#: services/pickers/src/crayons.rs
+msgid "Lagoon"
+msgstr "Lagun"
+
+#: services/pickers/src/crayons.rs
+msgid "Peacock"
+msgstr "Påfågel"
+
+#: services/pickers/src/crayons.rs
+msgid "Toffee"
+msgstr "Kola"
+
+#: services/pickers/src/crayons.rs
+msgid "Terracotta"
+msgstr "Terrakotta"
+
+#: services/pickers/src/crayons.rs
+msgid "Cinnamon stick"
+msgstr "Kanelstång"
+
+#: services/pickers/src/crayons.rs
+msgid "Cocoa powder"
+msgstr "Kakaopulver"
+
+#: services/pickers/src/crayons.rs
+msgid "Coffee bean"
+msgstr "Kaffeböna"
+
+#: services/pickers/src/crayons.rs
+msgid "Biscuit"
+msgstr "Skorpa"
+
+#: services/pickers/src/crayons.rs
+msgid "Sandcastle"
+msgstr "Sandslott"
+
+#: services/pickers/src/crayons.rs
+msgid "Straw hat"
+msgstr "Stråhatt"
+
+#: services/pickers/src/crayons.rs
+msgid "Khaki tent"
+msgstr "Kakitält"
+
+#: services/pickers/src/crayons.rs
+msgid "Olive jar"
+msgstr "Olivburk"
+
+#: services/pickers/src/crayons.rs
+msgid "Blackboard"
+msgstr "Griffeltavla"
+
+#: services/pickers/src/crayons.rs
+msgid "Coal cellar"
+msgstr "Kolkällare"
+
+#: services/pickers/src/crayons.rs
+msgid "Wet slate"
+msgstr "Våt skiffer"
+
+#: services/pickers/src/crayons.rs
+msgid "Pencil lead"
+msgstr "Blyertsstift"
+
+#: services/pickers/src/crayons.rs
+msgid "Rain cloud"
+msgstr "Regnmoln"
+
+#: services/pickers/src/crayons.rs
+msgid "Tin can"
+msgstr "Konservburk"
+
+#: services/pickers/src/crayons.rs
+msgid "Pebble"
+msgstr "Småsten"
+
+#: services/pickers/src/crayons.rs
+msgid "Porcelain"
+msgstr "Porslin"
+
+#: services/pickers/src/crayons.rs
+msgid "Fresh snow"
+msgstr "Nysnö"
+
+#: services/pickers/src/crayons.rs
+msgid "Candle wax"
+msgstr "Stearin"
+
+#. A picture can be cut to any shape
+#: services/pickers/src/images.rs
+msgid "Freeform"
+msgstr "Fritt format"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgctxt "shape"
+msgid "Original"
+msgstr "Original"
+
+#. A picture keeps the shape it has
+#: services/pickers/src/images.rs
+msgid "Square"
+msgstr "Kvadrat"
+
+#: services/pickers/src/images.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#: services/pickers/src/images.rs
+msgid "No Recent Images"
+msgstr "Inga senaste bilder"
+
+#: services/pickers/src/images.rs
+msgid "Flip Horizontal"
+msgstr "Vänd horisontellt"
+
+#: services/pickers/src/images.rs
+msgid "Flip Vertical"
+msgstr "Vänd vertikalt"
+
+#: services/pickers/src/images.rs
+msgid "Straighten"
+msgstr "Räta upp"
+
+#: services/pickers/src/images.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: services/pickers/src/images.rs
+#: services/pickers/src/print.rs
+msgid "Opening…"
+msgstr "Öppnar …"
+
+#: services/pickers/src/images.rs
+msgid "Saving…"
+msgstr "Sparar …"
+
+#: services/pickers/src/images.rs
+msgid "Choose Another…"
+msgstr "Välj en annan …"
+
+#: services/pickers/src/images.rs
+msgid "The image can’t be saved: {error}"
+msgstr "Bilden kan inte sparas: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "Nothing to print"
+msgstr "Inget att skriva ut"
+
+#: services/pickers/src/impose.rs
+msgid "The file can’t be opened: {error}"
+msgstr "Filen kan inte öppnas: {error}"
+
+#: services/pickers/src/impose.rs
+msgid "This page doesn’t exist"
+msgstr "Sidan finns inte"
+
+#: services/pickers/src/impose.rs
+msgid "This image doesn’t exist"
+msgstr "Bilden finns inte"
+
+#: services/pickers/src/impose.rs
+msgid "Canceled"
+msgstr "Avbrutet"
+
+#: services/pickers/src/main.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: services/pickers/src/main.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: services/pickers/src/palettes.rs
+msgid "Basic"
+msgstr "Enkel"
+
+#: services/pickers/src/palettes.rs
+msgid "Pastel"
+msgstr "Pastell"
+
+#: services/pickers/src/palettes.rs
+msgid "Saved"
+msgstr "Sparad"
+
+#: services/pickers/src/paper.rs
+msgid "The page can’t be prepared: {error}"
+msgstr "Sidan kan inte förberedas: {error}"
+
+#: services/pickers/src/paper.rs
+msgid "This page can’t be shown"
+msgstr "Sidan kan inte visas"
+
+#: services/pickers/src/paper.rs
+msgid "Showing PDFs requires “pdftoppm”, which is part of Poppler"
+msgstr "För att visa PDF-filer krävs ”pdftoppm”, som är en del av Poppler"
+
+#: services/pickers/src/paper.rs
+msgid "This document can’t be opened"
+msgstr "Dokumentet kan inte öppnas"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This isn’t a valid PDF"
+msgstr "Detta är inte en giltig PDF"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/pdf.rs
+msgid "This document is password-protected"
+msgstr "Dokumentet är lösenordsskyddat"
+
+#: services/pickers/src/paper.rs
+#: services/pickers/src/stamps.rs
+msgid "This document has no page {number}"
+msgstr "Dokumentet har ingen sida {number}"
+
+#: services/pickers/src/paper.rs
+msgid "Not enough memory"
+msgstr "Inte tillräckligt med minne"
+
+#: services/pickers/src/pdf.rs
+msgid "This document uses a feature that isn’t supported"
+msgstr "Dokumentet använder en funktion som inte stöds"
+
+#: services/pickers/src/pdf.rs
+msgid "This document is damaged"
+msgstr "Dokumentet är skadat"
+
+#: services/pickers/src/pixels.rs
+msgid "The file doesn’t exist"
+msgstr "Filen finns inte"
+
+#: services/pickers/src/pixels.rs
+msgid "This file isn’t an image, or is too large"
+msgstr "Filen är inte en bild eller är för stor"
+
+#: services/pickers/src/pixels.rs
+msgid "The image can’t be opened: {error}"
+msgstr "Bilden kan inte öppnas: {error}"
+
+#: services/pickers/src/pixels.rs
+msgid "This image format isn’t supported"
+msgstr "Bildformatet stöds inte"
+
+#: services/pickers/src/print.rs
+msgid "Enter page numbers, such as 1-3, 5"
+msgstr "Ange sidnummer, till exempel 1-3, 5"
+
+#: services/pickers/src/print.rs
+msgid "Sheet {number, number} of {count, number}"
+msgstr "Ark {number, number} av {count, number}"
+
+#: services/pickers/src/print.rs
+msgid "Previous Sheet"
+msgstr "Föregående ark"
+
+#: services/pickers/src/print.rs
+msgid "Next Sheet"
+msgstr "Nästa ark"
+
+#: services/pickers/src/print.rs
+msgid "Printer"
+msgstr "Skrivare"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF"
+msgstr "Spara som PDF"
+
+#: services/pickers/src/print.rs
+msgid "No printers found"
+msgstr "Inga skrivare hittades"
+
+#: services/pickers/src/print.rs
+msgid "Preset"
+msgstr "Förinställning"
+
+#: services/pickers/src/print.rs
+msgid "Copies"
+msgstr "Kopior"
+
+#: services/pickers/src/print.rs
+msgid "Collate copies"
+msgstr "Sortera kopior"
+
+#: services/pickers/src/print.rs
+msgid "Pages"
+msgstr "Sidor"
+
+#: services/pickers/src/print.rs
+msgid "Page {number, number}"
+msgstr "Sida {number, number}"
+
+#. Only some pages, such as 1–3
+#: services/pickers/src/print.rs
+msgid "Range"
+msgstr "Intervall"
+
+#: services/pickers/src/print.rs
+msgid "Sides"
+msgstr "Sidor av arket"
+
+#: services/pickers/src/print.rs
+msgid "One-sided"
+msgstr "Enkelsidigt"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, long edge"
+msgstr "Dubbelsidigt, långsida"
+
+#: services/pickers/src/print.rs
+msgid "Two-sided, short edge"
+msgstr "Dubbelsidigt, kortsida"
+
+#: services/pickers/src/print.rs
+msgid "Paper"
+msgstr "Papper"
+
+#: services/pickers/src/print.rs
+msgid "Orientation"
+msgstr "Riktning"
+
+#: services/pickers/src/print.rs
+msgid "Portrait"
+msgstr "Stående"
+
+#: services/pickers/src/print.rs
+msgid "Landscape"
+msgstr "Liggande"
+
+#: services/pickers/src/print.rs
+msgid "Per sheet"
+msgstr "Per ark"
+
+#: services/pickers/src/print.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} sida"
+msgstr[1] "{count} sidor"
+
+#: services/pickers/src/print.rs
+msgid "Scale"
+msgstr "Skala"
+
+#: services/pickers/src/print.rs
+msgid "Fit to paper"
+msgstr "Anpassa till papper"
+
+#: services/pickers/src/print.rs
+msgid "Black and white"
+msgstr "Svartvitt"
+
+#: services/pickers/src/print.rs
+msgid "Preset name"
+msgstr "Förinställningens namn"
+
+#: services/pickers/src/print.rs
+msgid "Save as Preset…"
+msgstr "Spara som förinställning …"
+
+#: services/pickers/src/print.rs
+msgid "Delete Preset"
+msgstr "Radera förinställning"
+
+#: services/pickers/src/print.rs
+msgid "Save as PDF…"
+msgstr "Spara som PDF …"
+
+#: services/pickers/src/print.rs
+msgid "Document"
+msgstr "Dokument"
+
+#: services/pickers/src/print.rs
+msgid "The print job can’t be prepared: {error}"
+msgstr "Utskriftsjobbet kan inte förberedas: {error}"
+
+#: services/pickers/src/print.rs
+msgid "Printing “{name}”"
+msgstr "Skriver ut ”{name}”"
+
+#: services/pickers/src/print.rs
+msgid "Saving “{name}”"
+msgstr "Sparar ”{name}”"
+
+#: services/pickers/src/print.rs
+msgid "Printers of other devices can’t be used now"
+msgstr "Andra enheters skrivare kan inte användas nu"
+
+#: services/pickers/src/print.rs
+msgid "Sent to the printer"
+msgstr "Skickat till skrivaren"
+
+#: services/pickers/src/printers.rs
+msgid "The print service isn’t responding"
+msgstr "Utskriftstjänsten svarar inte"
+
+#: services/pickers/src/printers.rs
+msgid "The print service didn’t accept the job"
+msgstr "Utskriftstjänsten tog inte emot jobbet"
+
+#: services/pickers/src/scan.rs
+msgid "No camera was found."
+msgstr "Ingen kamera hittades."
+
+#: services/pickers/src/scan.rs
+msgid "Code scanner"
+msgstr "Kodskanner"
+
+#: services/pickers/src/scan.rs
+msgid "Next Camera"
+msgstr "Nästa kamera"
+
+#: services/pickers/src/sheets.rs
+msgid "US Letter"
+msgstr "US Letter"
+
+#: services/pickers/src/sheets.rs
+msgid "US Legal"
+msgstr "US Legal"
+
+#: services/pickers/src/sheets.rs
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: services/pickers/src/sheets.rs
+msgid "Executive"
+msgstr "Executive"
+
+#: services/pickers/src/sheets.rs
+msgid "Envelope No. 10"
+msgstr "Kuvert nr 10"
+
+#: services/pickers/src/sheets.rs
+msgid "“{part}” isn’t a page or a range of pages"
+msgstr "”{part}” är inte en sida eller ett sidintervall"
+
+#: services/pickers/src/sheets.rs
+msgid "There is only {count} page"
+msgid_plural "There are only {count} pages"
+msgstr[0] "Det finns bara {count} sida"
+msgstr[1] "Det finns bara {count} sidor"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has too many pages"
+msgstr "Intervallet har för många sidor"
+
+#: services/pickers/src/sheets.rs
+msgid "The range has no pages"
+msgstr "Intervallet har inga sidor"
+
+#: services/pickers/src/tone.rs
+msgid "Red"
+msgstr "Röd"
+
+#: services/pickers/src/tone.rs
+msgid "Green"
+msgstr "Grön"
+
+#: services/pickers/src/tone.rs
+msgid "Blue"
+msgstr "Blå"
+
+#: services/pickers/src/tone.rs
+msgid "Hue"
+msgstr "Nyans"
+
+#: services/pickers/src/tone.rs
+msgid "Saturation"
+msgstr "Mättnad"
+
+#: services/pickers/src/tone.rs
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
+#: services/pickers/src/tone.rs
+msgid "Cyan"
+msgstr "Cyan"
+
+#: services/pickers/src/tone.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: services/pickers/src/tone.rs
+msgid "Yellow"
+msgstr "Gul"
+
+#: services/pickers/src/tone.rs
+msgid "Black"
+msgstr "Svart"
+
+#: services/pickers/src/tone.rs
+msgid "Opacity"
+msgstr "Opacitet"

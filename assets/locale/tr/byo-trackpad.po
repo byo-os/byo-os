@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/trackpad/src/draw.rs
+msgid "Text Field"
+msgstr "Metin Alanı"
+
+#: apps/trackpad/src/draw.rs
+msgid "Keys"
+msgstr "Tuşlar"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow Pointer"
+msgstr "Yavaş İmleç"
+
+#: apps/trackpad/src/draw.rs
+msgid "Normal Pointer"
+msgstr "Normal İmleç"
+
+#: apps/trackpad/src/draw.rs
+msgid "Fast Pointer"
+msgstr "Hızlı İmleç"
+
+#: apps/trackpad/src/draw.rs
+#: apps/trackpad/src/main.rs
+msgid "Trackpad"
+msgstr "İzleme Dörtgeni"
+
+#: apps/trackpad/src/draw.rs
+msgid "Choose Device"
+msgstr "Aygıt Seç"
+
+#: apps/trackpad/src/draw.rs
+msgid "No Devices"
+msgstr "Aygıt Yok"
+
+#: apps/trackpad/src/draw.rs
+msgid "Add a device to control it from here."
+msgstr "Buradan denetlemek için bir aygıt ekleyin."
+
+#: apps/trackpad/src/draw.rs
+msgid "Reconnecting…"
+msgstr "Yeniden bağlanılıyor…"
+
+#: apps/trackpad/src/draw.rs
+msgid "Slow connection"
+msgstr "Yavaş bağlantı"
+
+#: apps/trackpad/src/draw.rs
+msgid "Type or dictate text"
+msgstr "Metin yazın veya dikte edin"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Esc"
+msgstr "Esc"
+
+#. What is written on a key
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Tab"
+msgstr "Tab"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Delete"
+msgstr "Sil"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Enter"
+msgstr "Enter"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Left"
+msgstr "Sol"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Down"
+msgstr "Aşağı"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Up"
+msgstr "Yukarı"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Right"
+msgstr "Sağ"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Previous"
+msgstr "Önceki"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Play or Pause"
+msgstr "Oynat veya Duraklat"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Next"
+msgstr "Sonraki"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Mute"
+msgstr "Sesi Kapat"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Down"
+msgstr "Sesi Azalt"
+
+#: apps/trackpad/src/keys.rs
+msgctxt "key"
+msgid "Volume Up"
+msgstr "Sesi Yükselt"
+
+#: apps/trackpad/src/main.rs
+msgid "Choose a Device"
+msgstr "Bir Aygıt Seçin"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for Permission from “{device}”"
+msgstr "“{device}” Aygıtından İzin Bekleniyor"
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Is Locked"
+msgstr "“{device}” Kilitli"
+
+#: apps/trackpad/src/main.rs
+msgid "Unlock it to continue."
+msgstr "Devam etmek için kilidini açın."
+
+#: apps/trackpad/src/main.rs
+msgid "“{device}” Doesn’t Allow This"
+msgstr "“{device}” Buna İzin Vermiyor"
+
+#: apps/trackpad/src/main.rs
+msgid "Allow this device to control it in the settings there."
+msgstr "Oradaki ayarlarda bu aygıtın onu denetlemesine izin verin."
+
+#: apps/trackpad/src/main.rs
+msgid "Stopped on “{device}”"
+msgstr "“{device}” Aygıtında Durduruldu"
+
+#: apps/trackpad/src/main.rs
+msgid "Another Device Is Controlling “{device}”"
+msgstr "“{device}” Başka Bir Aygıt Tarafından Denetleniyor"
+
+#: apps/trackpad/src/main.rs
+msgid "Waiting for “{device}”"
+msgstr "“{device}” bekleniyor"
+
+#: apps/trackpad/src/main.rs
+msgid "Can’t Connect to “{device}”"
+msgstr "“{device}” Aygıtına Bağlanılamıyor"
+
+#: apps/trackpad/src/main.rs
+msgid "Connecting to “{device}”…"
+msgstr "“{device}” Aygıtına Bağlanılıyor…"

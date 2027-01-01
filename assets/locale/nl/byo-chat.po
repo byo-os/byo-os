@@ -1,0 +1,385 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "Nieuw gesprek…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "Voeg bestanden toe…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "Wijzig laatste bericht"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "Gesprek"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "Toon details"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "Volgend gesprek"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "Vorig gesprek"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "Scrol naar einde"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "Nieuw gesprek"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} lid"
+msgstr[1] "{count} leden"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "Geen gesprekken"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Geen resultaten voor ‘{text}’"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "Concept: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "Jij"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "Berichten gaan naar iedereen in deze groep."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "Zeg hallo tegen {person}."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "Geen berichten"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "Berichten kunnen niet worden getoond omdat de service ervoor niet actief is."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "Niet beschikbaar"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "Geen gesprek geselecteerd"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "Schrijf naar je mensen en groepen."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "Voeg persoon toe…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "Voeg een persoon toe om een bericht te sturen."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "Nieuw"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "Bericht verwijderd"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "Bericht niet beschikbaar"
+
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "Gewijzigd"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "Versturen…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "Niet bewaard"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "Niet op dit apparaat"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} nieuw bericht"
+msgstr[1] "{count} nieuwe berichten"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "Je zit niet meer in deze groep."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "Je kunt {person} geen berichten meer sturen."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "Wijzig bericht"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "Antwoord aan {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "Bericht aan {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "Voeg bestanden toe"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "Reacties"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "Stuur naar"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "Geen mensen"
+
+#: apps/chat/src/draw.rs
+msgid "Start"
+msgstr "Start"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "Houdt het gesprek boven aan de lijst"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "Zet meldingen voor dit gesprek uit"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "Leden"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "Toon groep in Instellingen"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "Toon in Instellingen"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "Afbeeldingen en bestanden"
+
+#: apps/chat/src/draw.rs
+msgid "None yet"
+msgstr "Nog geen"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "Het bericht kon niet worden gewijzigd"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "Het bericht kon niet worden verstuurd"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "Comprimeer een map om deze te versturen."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "Een bericht kan maximaal 20 bestanden bevatten."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "Niet alles kon als bijlage worden toegevoegd"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "Het onderdeel kon niet worden geopend"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Bestanden kon niet worden geopend"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "Apparaten kon niet worden geopend"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "Het bestand kon niet worden bewaard"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "Antwoord"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "Voeg reactie toe…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "Stuur opnieuw"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "De apparaten van iedereen in deze groep krijgen het verzoek om het ook te verwijderen. Mogelijk heeft iemand het al gelezen. Dit kan niet ongedaan worden gemaakt."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "De apparaten van de andere persoon krijgen het verzoek om het ook te verwijderen. Mogelijk is het al gelezen. Dit kan niet ongedaan worden gemaakt."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "Dit bericht verwijderen?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "De reactie kon niet worden toegevoegd"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "Het gesprek kon niet worden gewijzigd"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "Het bericht kon niet worden verwijderd"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "Zet geluid aan"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "Markeer als gelezen"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "De service ervoor reageert niet."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "De afbeelding kon niet worden geplakt"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "Het kon niet worden bewaard: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "Jij: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} en nog {count}"
+msgstr[1] "{first}, {second} en nog {count} anderen"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} is aan het schrijven…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} zijn aan het schrijven…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "Wachten op de andere apparaten"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "Wachten op {people}"
+
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "Verzonden"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "Niet afgeleverd bij {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "Niet afgeleverd"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgid "Read"
+msgstr "Gelezen"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "Gelezen door {people}"
+
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "Afgeleverd"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "Stuur leesbevestigingen"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "Als dit uit staat, zie je die van anderen niet"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "Laat anderen zien wanneer je schrijft"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "Als dit uit staat, zie je niet wanneer anderen schrijven"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "Toon meldingen"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "Bewaar afbeeldingen automatisch"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "Tot 20 MB per stuk"

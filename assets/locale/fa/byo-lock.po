@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "ورود"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "نام کاربری"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "کاربری را انتخاب کنید"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "تعویض کاربر"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "کاربر دیگر…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "پنهان کردن صفحه‌کلید"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "نمایش صفحه‌کلید"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "خواب"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "راه‌اندازی دوباره"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "خاموش کردن"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "ورود ناموفق بود"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "نشست آغاز نشد"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "نمی‌توان صفحه را قفل کرد"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "قفل کردن"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "گذرواژهٔ نادرست"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "روی این رایانه نمی‌توان گذرواژه‌ها را بررسی کرد ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "تلاش‌ها بیش از حد بود. بعداً دوباره تلاش کنید."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "احراز هویت ناموفق بود ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "برای باز کردن قفل، به بالا بکشید"

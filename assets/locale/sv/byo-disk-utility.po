@@ -1,0 +1,993 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Öppna skivavbild …"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Ny avbild från markering …"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Skiva"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Montera"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Lås upp …"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Mata ut"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Skivkontroll"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Partitionera"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Radera …"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Återställ från avbild …"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Skivverktyg"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Lås upp"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Avmontera"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Radera"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Återställ"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Skivan håller på att gå sönder. Kopiera filerna till en annan skiva och byt sedan ut den."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Det gick inte att läsa skivorna"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Inga skivor"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "på {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Används av systemet. Den kan inte raderas."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Används av {by, select, swap {systemet som växlingsutrymme} pool {en ZFS-pool} group {en volymgrupp} raid {en RAID} btrfs {ett Btrfs-filsystem på flera skivor} other {en annan enhet}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Krypterad"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, krypterad"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Det finns inget utrymme för partitioner på skivan."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Skivan är tom eller har ett okänt format. Radera skivan för att använda den."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Ledigt utrymme"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Använt"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Tillgängligt"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "SSD-enhet"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Hårddisk"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Inte tillgängligt"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "Verifierad"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Håller på att gå sönder"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Kapacitet"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Partitionskarta"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Partitioner"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Anslutning"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "SMART-status"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Serienummer"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Inte monterad"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Monteringspunkt"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "Format"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Skiva"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Markera en partition eller ledigt utrymme för att ändra det."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Inget ändras förrän du väljer Verkställ."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Planerade ändringar"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Ångra senaste ändringen"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Lägg till partition …"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Ändra storlek …"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Radera skiva"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Radera volym"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Lägg till partition"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Radera ”{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "Upp till {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Lås upp ”{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Ange volymens lösenord."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Byt namn på ”{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Ange en storlek från {least} till {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Ändra storleken på ”{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Ändra storlek"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Skivan har kopplats från eller ändrats under tiden. Inget ändrades. Kontrollera skivan och försök igen."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Datorn körs från den här skivan."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Volymen behövs av systemet."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Skivan är skrivskyddad."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Markera en volym först."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Detta stöds inte för den här volymen."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Skivan kan inte matas ut."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Skivan har ingen partitionskarta. Radera skivan för att skapa en."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Lås upp volymen först."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Volymen har inget filsystem som kan monteras."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Volymen är redan monterad."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Volymen är inte monterad."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Volymen är inte låst."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Markera en skiva eller partition först."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Skivavbilden kan inte finnas på själva ”{disk}”. Välj en fil på en annan skiva."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "”{name}” finns inte längre."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "Du har inte behörighet att öppna ”{name}”."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "”{name}” kunde inte läsas: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "”{name}” är inte en fil."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "”{name}” är tom."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "”{name}” är komprimerad. Packa upp den först och återställ sedan avbilden."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "”{name}” är en virtuell skiva för {program}. Endast råa avbilder kan återställas, till exempel .iso- och .img-filer."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "”{name}” är en skivavbild från Apple. Endast råa avbilder kan återställas, till exempel .iso- och .img-filer."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Läsningen avslutades efter {done} av {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Läsningen misslyckades efter {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Det finns inte tillräckligt med ledigt utrymme för skivavbilden."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Skrivningen misslyckades: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "EFI-systempartition"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "BIOS-startpartition"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Reserverad Microsoft-partition"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Återställningspartition för Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Startladdarpartition"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Växlingsutrymme"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "SD-kort"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Skivavbild"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Krypterad volym"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "LVM-volym"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "RAID-volym"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Skadade sektorer"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Temperatur"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} timme"
+msgstr[1] "{count} timmar"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Drifttid"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Skivtjänsten körs inte."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Lösenordet angavs inte."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Du har inte behörighet att göra detta."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Den används. Avsluta appar som har filer öppna på den och försök igen."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Den är redan monterad."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Den är inte monterad."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Skivan svarar inte."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Skivtjänsten öppnade inte skivan: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Skivan kopplades från."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Lösenordet kan vara fel."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Skivan har ingen partitionskarta."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Filsystemet har fel som inte kunde repareras. Ingen storlek ändrades."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Filen kunde inte läsas: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "APFS-container"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "iBoot-systemcontainer"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Återställningscontainer"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Startpartition"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Partitionskarta"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "”{name}” kunde inte startas: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "”{name}” avslutades oväntat."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Svaret från ”{name}” kunde inte läsas."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "”authopen” har inga utdata."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "”authopen” har inga indata."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Det finns inget i avbilden som kan öppnas."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS skrev inte allt till skivan."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Avbryter …"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Verkställ eller avbryt de planerade ändringarna först."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "De planerade ändringarna kasserades eftersom skivan har ändrats."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "Skivkontroll hittade fel på ”{name}”."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Det gick inte att öppna skivavbilden. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Vänta tills den pågående åtgärden på skivan är klar."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Öppnar ”{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Programmen för att skapa filsystem är inte installerade."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Ange en storlek, till exempel 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Det här är inte en storlek."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Den här storleken är inte möjlig."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Skivavbilder"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Öppna skivavbild"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Återställ från avbild"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Skapa skivavbild"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Ny avbild …"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "GUID-partitionskarta"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Namn på {format} får ha högst {count} tecken."
+msgstr[1] "Namn på {format} får ha högst {count} tecken."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Namn på {format} får inte innehålla ”{character}”."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Namn får inte börja med ”-” eller ”%”."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "”{name}” används av {by, select, swap {systemet som växlingsutrymme} pool {en ZFS-pool} group {en volymgrupp} raid {en RAID} btrfs {ett Btrfs-filsystem på flera skivor} other {en annan enhet}}."
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Interna"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "Externa"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Skivavbilder"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Virtuella"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Partitionen finns inte längre."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Radera den nya partitionen och lägg sedan till en med en annan storlek."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Endast partitioner med ett filsystem kan få ändrad storlek."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Storleken på {format}-partitioner kan inte ändras på den här datorn."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Montera volymen först för att ta reda på hur liten den kan vara."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Det finns inget ledigt utrymme för att ändra partitionens storlek."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Endast partitioner kan raderas."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Storleken måste vara mellan {least} och {most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "En skiva med Master Boot Record kan ha högst 4 partitioner."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Det finns inte tillräckligt med ledigt utrymme för partitionen."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Skivan har en utökad partition, vilket inte stöds än."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} kräver en GUID-partitionskarta."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} kräver minst {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} kan vara högst {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "”{name}” behövs av systemet."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "serienummer {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "krypterad"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "{part} används"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "och {count} volym till"
+msgstr[1] "och {count} volymer till"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Du kan inte ångra den här åtgärden."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "På {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Monterade volymer avmonteras först."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Allt på den raderas."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Detta raderas, med alla filer på det:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "Vill du radera ”{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Vill du ersätta allt på ”{title}” med ”{image}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Alla filer på raderade partitioner går förlorade."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Säkerhetskopiera filerna först. Koppla inte från skivan och stäng inte av datorn förrän detta är klart."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Vill du verkställa ändringarna på ”{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "Skivkontroll söker efter fel i filsystemet. Volymen kanske inte är tillgänglig förrän detta är klart."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "Skivkontroll söker efter fel i filsystemet."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Vill du köra Skivkontroll på ”{title}”?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Kör"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "Skivkontroll hittade fel i filsystemet. Skadade filer kan raderas när det repareras. Om du behöver filer på volymen kopierar du dem till en annan skiva först."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "Vill du reparera ”{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Reparera"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Radera ”{name}” ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Lägg till en partition ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Lägg till ”{name}” ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Ändra storleken på ”{name}” från {old} till {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "Raderar ”{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Lägger till en partition"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "Lägger till ”{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Ändrar storleken på ”{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "Monterar ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "Avmonterar ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "Låser upp ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "Matar ut ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "Kontrollerar ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "Reparerar ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Byter namn på ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "Raderar ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "Partitionerar ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Skapar en avbild av ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "Återställer ”{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Återställningen av ”{title}” avbröts. Skivan måste raderas innan den kan användas."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "”{title}” har reparerats."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "”{title}” verkar vara felfri."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "Det gick inte att reparera ”{title}”. Kopiera filerna till en annan skiva och radera sedan volymen."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "Avbilden av ”{title}” har skapats."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "”{title}” har återställts."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "Det gick inte att montera ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "Det gick inte att avmontera ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "Det gick inte att låsa upp ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "Det gick inte att mata ut ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "Det gick inte att kontrollera ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "Det gick inte att reparera ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "Det gick inte att byta namn på ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "Det gick inte att radera ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "Det gick inte att partitionera ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "Det gick inte att skapa avbilden av ”{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "Det gick inte att återställa ”{title}”."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Tjänsten som hanterar skivor är inte installerad."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "Avmonterar ”{name}”"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "”{name}” används fortfarande. Avsluta appar som använder den och försök igen."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Kontrollerar filsystemet"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Reparerar filsystemet"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Raderar"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "Läser"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Avbilden är {size}, vilket är större än ”{name}” ({space})."
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "Skriver"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Slutför"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Endast {done} av {count} ändring gjordes."
+msgstr[1] "Endast {done} av {count} ändringar gjordes."
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Öppnar"

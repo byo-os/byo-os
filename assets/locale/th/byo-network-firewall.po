@@ -1,0 +1,185 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/network-firewall/src/ask.rs
+msgid "Sending mail"
+msgstr "การส่งเมล"
+
+#: services/network-firewall/src/ask.rs
+msgctxt "port"
+msgid "Time"
+msgstr "เวลา"
+
+#: services/network-firewall/src/ask.rs
+msgid "Encrypted DNS"
+msgstr "DNS ที่เข้ารหัส"
+
+#: services/network-firewall/src/ask.rs
+msgid "{protocol} port {number}"
+msgstr "{protocol} พอร์ต {number}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow an unknown program to connect to {to}?"
+msgstr "อนุญาตให้โปรแกรมที่ไม่รู้จักเชื่อมต่อกับ {to} หรือไม่"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allow “{name}” to connect to {to}?"
+msgstr "อนุญาตให้ “{name}” เชื่อมต่อกับ {to} หรือไม่"
+
+#: services/network-firewall/src/ask.rs
+msgid "Once"
+msgstr "ครั้งเดียว"
+
+#: services/network-firewall/src/ask.rs
+msgid "Until restart"
+msgstr "จนกว่าจะเริ่มระบบใหม่"
+
+#: services/network-firewall/src/ask.rs
+msgid "Only connections to {to}"
+msgstr "เฉพาะการเชื่อมต่อกับ {to}"
+
+#: services/network-firewall/src/ask.rs
+msgid "Allowed if you don’t answer"
+msgstr "อนุญาตหากคุณไม่ตอบ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Denied if you don’t answer"
+msgstr "ปฏิเสธหากคุณไม่ตอบ"
+
+#: services/network-firewall/src/ask.rs
+msgid "{count} more request"
+msgid_plural "{count} more requests"
+msgstr[0] "คำขออีก {count} รายการ"
+
+#: services/network-firewall/src/ask.rs
+msgid "Deny"
+msgstr "ปฏิเสธ"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld isn’t responding."
+msgstr "firewalld ไม่ตอบสนอง"
+
+#: services/network-firewall/src/firewalld.rs
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "An administrator password is required."
+msgstr "ต้องใช้รหัสผ่านผู้ดูแลระบบ"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld doesn’t know this service."
+msgstr "firewalld ไม่รู้จักบริการนี้"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "This port isn’t valid."
+msgstr "พอร์ตนี้ไม่ถูกต้อง"
+
+#: services/network-firewall/src/firewalld.rs
+msgid "firewalld can’t do this."
+msgstr "firewalld ทำสิ่งนี้ไม่ได้"
+
+#: services/network-firewall/src/incoming.rs
+msgid "This system doesn’t use systemd."
+msgstr "ระบบนี้ไม่ได้ใช้ systemd"
+
+#: services/network-firewall/src/incoming.rs
+#: services/network-firewall/src/ufw.rs
+msgid "Unknown error"
+msgstr "ข้อผิดพลาดที่ไม่รู้จัก"
+
+#: services/network-firewall/src/incoming.rs
+msgid "Use System Settings to change the firewall."
+msgstr "ใช้การตั้งค่าระบบเพื่อเปลี่ยนไฟร์วอลล์"
+
+#: services/network-firewall/src/incoming.rs
+msgid "OpenSnitch isn’t installed."
+msgstr "ไม่ได้ติดตั้ง OpenSnitch"
+
+#: services/network-firewall/src/mac.rs
+msgid "System Settings couldn’t be opened."
+msgstr "เปิดการตั้งค่าระบบไม่ได้"
+
+#: services/network-firewall/src/main.rs
+msgid "This zone doesn’t exist."
+msgstr "ไม่มีโซนนี้"
+
+#: services/network-firewall/src/main.rs
+msgid "This rule doesn’t exist anymore."
+msgstr "ไม่มีกฎนี้แล้ว"
+
+#: services/network-firewall/src/main.rs
+msgid "“{typed}” isn’t a known service or port."
+msgstr "“{typed}” ไม่ใช่บริการหรือพอร์ตที่รู้จัก"
+
+#: services/network-firewall/src/main.rs
+msgid "Another installation is in progress."
+msgstr "กำลังติดตั้งรายการอื่นอยู่"
+
+#: services/network-firewall/src/main.rs
+msgid "OpenSnitch isn’t running."
+msgstr "OpenSnitch ไม่ได้ทำงานอยู่"
+
+#: services/network-firewall/src/main.rs
+msgid "This connection isn’t in the list anymore."
+msgstr "การเชื่อมต่อนี้ไม่ได้อยู่ในรายการแล้ว"
+
+#: services/network-firewall/src/main.rs
+msgid "The rule “{name}” blocks this. Turn it off first."
+msgstr "กฎ “{name}” ปิดกั้นสิ่งนี้ ให้ปิดกฎนี้ก่อน"
+
+#. these follow the name of an app in a rule for its connections, such as “curl to example.org, on port 443”
+#: services/network-firewall/src/snitch.rs
+msgid "to {data}"
+msgstr "ไปยัง {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to the network {data}"
+msgstr "ไปยังเครือข่าย {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on port {data}"
+msgstr "ที่พอร์ต {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "with {protocol}"
+msgstr "ด้วย {protocol}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the command “{data}”"
+msgstr "สำหรับคำสั่ง “{data}”"
+
+#: services/network-firewall/src/snitch.rs
+msgid "for the user {data}"
+msgstr "สำหรับผู้ใช้ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "over {data}"
+msgstr "ผ่าน {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "to hosts that match {data}"
+msgstr "ไปยังโฮสต์ที่ตรงกับ {data}"
+
+#: services/network-firewall/src/snitch.rs
+msgid "on the list {data}"
+msgstr "ในรายการ {data}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Forwarded: {rule}"
+msgstr "ส่งต่อ: {rule}"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw isn’t installed."
+msgstr "ไม่ได้ติดตั้ง ufw"
+
+#: services/network-firewall/src/ufw.rs
+msgid "ufw can’t do this."
+msgstr "ufw ทำสิ่งนี้ไม่ได้"
+
+#: services/network-firewall/src/ufw.rs
+msgid "Your system has no way to ask for a password here."
+msgstr "ระบบของคุณไม่มีวิธีถามรหัสผ่านที่นี่"

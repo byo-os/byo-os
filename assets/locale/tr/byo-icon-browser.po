@@ -1,0 +1,340 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "Simgeler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "Simge Teması"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "Dosya Türleri"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "Oklar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "İletişim"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "Düzenleme"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "Dosyalar ve Klasörler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "Sağlık"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "Ortam"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "Para ve Alışveriş"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "Doğa"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "Kişiler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "Ulaşım"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "Hava Durumu"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "Harfler ve Sayılar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "Şekiller"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "Tek Renk"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "Arayüz Ögeleri"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "Yüzler"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "Fontlar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3B modeller"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "Uygulama Belgeleri"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "Klasörler ve Aygıtlar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "Özel Klasörler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "Diskler ve Kartlar"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "Tüm Simgeler"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme} Temasında Olmayanlar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "Klasör Aç…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "Görüntü Aç…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "Görüntüyü Kaydet…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "Adı Kopyala"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "Komut Olarak Kopyala"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "Görüntüyü Kopyala"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "Daha Büyük Simgeler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "Daha Küçük Simgeler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "Simgeler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} simge"
+msgstr[1] "{count} simge"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "Klasörü Aç"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "{count} Simgeyi Göster"
+msgstr[1] "{count} Simgeyi Göster"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "Simge servisi (byo-icons) kullanılamıyor."
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "Simge Yok"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "Simge Seçilmedi"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "Yaygın boyutlar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "Kullanım"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "Kaynak"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "Eş değer simgeler"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "Görüntü dosyası"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "“{theme}” temasında yok, gösterilen tema: “{other}”"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "“{theme}” temasında yok, başka bir temadan gösteriliyor"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "Vurgu renkli arka plan üzerinde vurgu rengi"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "Yol"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "Komut"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "herhangi biri"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "Uygulama tarafından sağlanır"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "Hiçbir temada yok, sistem tarafından çizilir"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "Simge"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "Piksel olarak boyutlar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "İçeren temalar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "İçermeyen temalar"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "Diğer adları"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "Kullanılamıyor"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "Simge Tarayıcı"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "Görüntüyü Kaydet"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "Görüntü Aç"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "Klasör açılamadı"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "Görüntü bulunamadı"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "Bu klasör çok büyük"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "Yalnızca {count} görüntü gösteriliyor."
+msgstr[1] "Yalnızca {count} görüntü gösteriliyor."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Dosya gösterilemedi"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "Klasör açabilecek uygulama yok."
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "Görüntü kaydedilemedi"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "Görüntü paylaşılamadı"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "Görüntü oluşturulamadı"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "Simge servisi görüntü sağlamadı."

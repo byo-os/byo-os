@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "راه دور"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "صفحهٔ {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "دستگاهی دیگر"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "رایانهٔ دیگر"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "همه‌چیز روی این صفحه برای رایانهٔ دیگر قابل دیدن خواهد بود. با کنترل، می‌تواند از همهٔ برنامه‌ها و پرونده‌های شما هم استفاده کند. هر زمان که بخواهید می‌توانید هم‌رسانی را در نوار منو متوقف کنید."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "به «{name}» اجازهٔ کنترل این صفحه داده شود؟"
+
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "فقط مشاهده"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "میزکار راه دور"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "دسترسی مدیر شروع شد"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "هم‌رسانی صفحه شروع شد"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "«{name}» دسترسی مدیر دارد"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "«{name}» می‌تواند این صفحه را ببیند و کنترل کند"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "«{name}» می‌تواند این صفحه را ببیند"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "قطع اتصال «{name}»"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "در حال نمایش صفحه"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "در حال اتصال به «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "در انتظار تأیید روی «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "«{name}» صفحه‌ای از این رایانه را نمایش می‌دهد"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "در انتظار «{name}»…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "توقف نمایش روی «{name}»"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "توقف هم‌رسانی"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "صفحه‌ها با {count} دستگاه هم‌رسانی می‌شوند"
+msgstr[1] "صفحه‌ها با {count} دستگاه هم‌رسانی می‌شوند"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "هم‌رسانی صفحه"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "نمی‌توان صفحه را نمایش داد"

@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/backup/src/disk.rs
+#: services/backup/src/service.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: services/backup/src/engine.rs
+#: services/backup/src/service/show.rs
+msgid "restic isn’t installed."
+msgstr "restic yüklü değil."
+
+#: services/backup/src/engine.rs
+msgid "The installed version of restic is too old. Version 0.17 or later is required."
+msgstr "Yüklü restic sürümü çok eski. 0.17 veya daha yeni bir sürüm gerekiyor."
+
+#: services/backup/src/engine.rs
+msgid "There’s no backup at this location."
+msgstr "Bu konumda yedek yok."
+
+#: services/backup/src/engine.rs
+msgid "The backup is in use by another program."
+msgstr "Yedek başka bir program tarafından kullanılıyor."
+
+#: services/backup/src/engine.rs
+msgid "The password doesn’t match this backup."
+msgstr "Parola bu yedekle eşleşmiyor."
+
+#: services/backup/src/engine.rs
+msgid "There isn’t enough space."
+msgstr "Yeterli alan yok."
+
+#: services/backup/src/engine.rs
+msgid "It was stopped."
+msgstr "Durduruldu."
+
+#: services/backup/src/engine.rs
+msgid "It isn’t in the backup."
+msgstr "Yedekte yok."
+
+#: services/backup/src/engine.rs
+msgid "restic failed."
+msgstr "restic başarısız oldu."
+
+#: services/backup/src/engine.rs
+msgid "restic failed: {error}"
+msgstr "restic başarısız oldu: {error}"
+
+#: services/backup/src/password.rs
+msgid "the password can’t be read"
+msgstr "parola okunamıyor"
+
+#: services/backup/src/service/show.rs
+msgid "Backups"
+msgstr "Yedekler"
+
+#: services/backup/src/service/show.rs
+msgid "Stopping…"
+msgstr "Durduruluyor…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”…"
+msgstr "“{name}” bekleniyor…"
+
+#: services/backup/src/service/show.rs
+msgid "Preparing…"
+msgstr "Hazırlanıyor…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up (step {number} of {total})…"
+msgstr "Yedekleniyor (adım {number}/{total})…"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up…"
+msgstr "Yedekleniyor…"
+
+#: services/backup/src/service/show.rs
+msgid "Removing old backups…"
+msgstr "Eski yedekler kaldırılıyor…"
+
+#: services/backup/src/service/show.rs
+msgid "Checking the backup…"
+msgstr "Yedek denetleniyor…"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for “{name}”"
+msgstr "“{name}” bekleniyor"
+
+#: services/backup/src/service/show.rs
+#: services/backup/src/work.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” bağlı değil."
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network"
+msgstr "Ağ bekleniyor"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for a network that isn’t metered"
+msgstr "Sınırlı olmayan bir ağ bekleniyor"
+
+#: services/backup/src/service/show.rs
+msgid "Waiting for the power adapter"
+msgstr "Güç adaptörü bekleniyor"
+
+#: services/backup/src/service/show.rs
+msgid "Automatic backups are off."
+msgstr "Otomatik yedekleme kapalı."
+
+#: services/backup/src/service/show.rs
+msgid "Backups are paused."
+msgstr "Yedekleme duraklatıldı."
+
+#: services/backup/src/service/show.rs
+msgid "Other Items"
+msgstr "Diğer Ögeler"
+
+#: services/backup/src/service/show.rs
+msgid "Backing up to “{name}”"
+msgstr "“{name}” konumuna yedekleniyor"
+
+#: services/backup/src/service.rs
+msgid "My Devices"
+msgstr "Aygıtlarım"
+
+#: services/backup/src/service.rs
+msgid "The password of the backups can’t be read."
+msgstr "Yedeklerin parolası okunamıyor."
+
+#: services/backup/src/service.rs
+msgid "No backup to “{name}” for {count} day"
+msgid_plural "No backup to “{name}” for {count} days"
+msgstr[0] "{count} gündür “{name}” konumuna yedekleme yapılmadı"
+msgstr[1] "{count} gündür “{name}” konumuna yedekleme yapılmadı"
+
+#: services/backup/src/service.rs
+msgid "Can’t back up to “{name}”"
+msgstr "“{name}” konumuna yedeklenemiyor"
+
+#: services/backup/src/service.rs
+msgid "{count} earlier backup on “{name}” disappeared"
+msgid_plural "{count} earlier backups on “{name}” disappeared"
+msgstr[0] "“{name}” konumundaki {count} eski yedek kayboldu"
+msgstr[1] "“{name}” konumundaki {count} eski yedek kayboldu"
+
+#: services/backup/src/service.rs
+msgid "They were deleted there. For 30 days, they can be restored on the device that stores them."
+msgstr "Orada silinmişler. 30 gün boyunca, onları saklayan aygıtta geri yüklenebilirler."
+
+#: services/backup/src/service.rs
+msgid "They were deleted by something else than Backups."
+msgstr "Yedekler dışında bir şey tarafından silinmişler."
+
+#: services/backup/src/service.rs
+msgid "The device no longer exists."
+msgstr "Aygıt artık yok."
+
+#: services/backup/src/service.rs
+msgid "The password can only be chosen before the first backup is set up."
+msgstr "Parola yalnızca ilk yedekleme ayarlanmadan önce seçilebilir."
+
+#: services/backup/src/service.rs
+msgid "The password can’t be saved: {error}"
+msgstr "Parola kaydedilemiyor: {error}"
+
+#: services/backup/src/service.rs
+msgid "The folder doesn’t exist."
+msgstr "Klasör yok."
+
+#: services/backup/src/service.rs
+msgid "Backups already go to “{name}”."
+msgstr "“{name}” konumuna zaten yedekleniyor."
+
+#: services/backup/src/service.rs
+msgid "The item isn’t in the backup."
+msgstr "Öge yedekte yok."
+
+#: services/backup/src/service.rs
+msgid "Restoring files"
+msgstr "Dosyalar geri yükleniyor"
+
+#: services/backup/src/service.rs
+msgid "Restoring your files"
+msgstr "Dosyalarınız geri yükleniyor"
+
+#: services/backup/src/service.rs
+msgid "Restoring “{name}”"
+msgstr "“{name}” geri yükleniyor"
+
+#: services/backup/src/service.rs
+msgid "This person isn’t connected with you."
+msgstr "Bu kişiyle bağlantınız yok."
+
+#: services/backup/src/service.rs
+msgid "There’s already storage for “{name}”."
+msgstr "“{name}” için zaten saklama alanı var."
+
+#: services/backup/src/service.rs
+msgid "The storage must be at least 1 GB."
+msgstr "Saklama alanı en az 1 GB olmalıdır."
+
+#: services/backup/src/source.rs
+msgid "Backup"
+msgstr "Yedekleme"
+
+#: services/backup/src/what.rs
+msgid "Caches"
+msgstr "Önbellekler"
+
+#: services/backup/src/what.rs
+msgid "Build Files and Packages"
+msgstr "Derleme Dosyaları ve Paketler"
+
+#: services/backup/src/what.rs
+msgid "Downloaded Components"
+msgstr "İndirilen Bileşenler"
+
+#: services/backup/src/what.rs
+msgid "Games From Steam"
+msgstr "Steam Oyunları"
+
+#: services/backup/src/what.rs
+msgid "Containers"
+msgstr "Konteynerler"
+
+#: services/backup/src/what.rs
+msgid "Virtual Machines"
+msgstr "Sanal Makineler"
+
+#: services/backup/src/work.rs
+msgid "“{name}” doesn’t offer storage to this device."
+msgstr "“{name}” bu aygıta saklama alanı sunmuyor."
+
+#: services/backup/src/work.rs
+msgid "“{name}” contains a different backup than expected."
+msgstr "“{name}” beklenenden farklı bir yedek içeriyor."
+
+#: services/backup/src/work.rs
+msgid "The backup on “{name}” is damaged."
+msgstr "“{name}” konumundaki yedek hasarlı."
+
+#: services/backup/src/work.rs
+msgid "The password must have at least {least} characters."
+msgstr "Parola en az {least} karakter içermelidir."
+
+#: services/backup/src/work.rs
+msgid "the store has answered {status}"
+msgstr "saklama servisi {status} yanıtını verdi"

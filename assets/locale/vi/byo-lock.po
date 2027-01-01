@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Đăng nhập"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Mở khóa"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Tên người dùng"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Chọn người dùng"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Chuyển người dùng"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Người dùng khác…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Ẩn bàn phím"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Hiển thị bàn phím"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Ngủ"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Đăng nhập không thành công"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Không thể bắt đầu phiên"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Không thể khóa màn hình"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Khóa"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Không thể kiểm tra mật khẩu trên máy tính này ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Quá nhiều lần thử. Hãy thử lại sau."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Xác thực không thành công ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Vuốt lên để mở khóa"

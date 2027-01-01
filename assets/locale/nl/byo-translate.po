@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "Geschiedenis"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "Zinnen"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Vertaling"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Vertaal"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "Wissel talen om"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "Kopieer vertaling"
+
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Favoriet"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "Verwijder uit geschiedenis"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "Wis geschiedenis…"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Instellingen van Schrijfhulp…"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "Vertalingen"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (gedetecteerd)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "Detecteer taal"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "Vertaal uit"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "Vertaal naar"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "Voer tekst in"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "Tekst"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "Vertaling"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Stop met voorlezen"
+
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "Spreek uit"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Verwijder uit favorieten"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Voeg toe aan favorieten"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "Vertalen…"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "Kies een aanbieder voor Schrijfhulp om te vertalen."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "Tekst die je vertaalt, wordt naar {who} gestuurd."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "Dit model staat niet op deze computer."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "Open Instellingen…"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "Vertalen is niet beschikbaar."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "Het is geen bestand."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "Het is groter dan 1 MB."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "Het is geen platte tekst."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "‘{name}’ kan niet worden geopend: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "De geschiedenis wissen?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Favorieten blijven bewaard."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "Wis geschiedenis"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "Alle bestanden"
+
+#: apps/translate/src/words.rs
+msgid "Basics"
+msgstr "Basis"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "Hallo."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "Tot ziens."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "Graag."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "Heel erg bedankt."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "Pardon."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "Het spijt me."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "Ik begrijp het niet."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "Spreek je Nederlands?"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "Kun je dat wat langzamer herhalen?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "Onderweg"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "Waar is het treinstation?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "Hoe kom ik bij het vliegveld?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "Ik wil graag een kaartje naar het centrum."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "Wanneer vertrekt de volgende bus?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "Kun je me naar dit adres brengen?"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "Ik ben verdwaald. Kun je me helpen?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "Eten en drinken"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "Een tafel voor twee, graag."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "Mag ik de kaart zien?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "Ik ben allergisch voor noten."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "Ik eet geen vlees."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "Een glas water, graag."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "De rekening, graag."
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "Winkelen"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "Hoeveel kost dit?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "Kan ik met een pinpas betalen?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "Heb je dit in een grotere maat?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "Ik kijk alleen even rond, bedankt."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "Overnachten"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "Ik heb gereserveerd."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "Is er een kamer vrij voor vannacht?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "Hoe laat is het ontbijt?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Wat is het wifiwachtwoord?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "Noodgevallen"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "Help!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "Bel een ambulance."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "Ik heb een dokter nodig."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "Waar is de dichtstbijzijnde apotheek?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "Mijn tas is gestolen."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "Bel de politie."

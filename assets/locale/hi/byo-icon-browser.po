@@ -1,0 +1,340 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Symbols"
+msgstr "चिह्न"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Icon Theme"
+msgstr "आइकन थीम"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "File Types"
+msgstr "फ़ाइल के प्रकार"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Apps"
+msgstr "ऐप"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Arrows"
+msgstr "तीर"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Communication"
+msgstr "संचार"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Editing"
+msgstr "संपादन"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Files and Folders"
+msgstr "फ़ाइलें और फ़ोल्डर"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Health"
+msgstr "हालत"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Home"
+msgstr "होम"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Media"
+msgstr "मीडिया"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Money and Shopping"
+msgstr "पैसा और ख़रीदारी"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Nature"
+msgstr "प्रकृति"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "People"
+msgstr "लोग"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Transport"
+msgstr "यातायात"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Weather"
+msgstr "मौसम"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Letters and Numbers"
+msgstr "अक्षर और संख्याएँ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Shapes"
+msgstr "आकृतियाँ"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Single Color"
+msgstr "एक रंग वाले"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Interface Elements"
+msgstr "इंटरफ़ेस के तत्व"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Faces"
+msgstr "चेहरे"
+
+#: apps/icon-browser/src/catalog.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Images"
+msgstr "इमेज"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "3D models"
+msgstr "3D मॉडल"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "App Documents"
+msgstr "ऐप के दस्तावेज़"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Folders and Devices"
+msgstr "फ़ोल्डर और डिवाइस"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Special Folders"
+msgstr "ख़ास फ़ोल्डर"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Disks and Cards"
+msgstr "डिस्क और कार्ड"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "All Icons"
+msgstr "सभी आइकन"
+
+#: apps/icon-browser/src/catalog.rs
+msgid "Not in {theme}"
+msgstr "{theme} में नहीं"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Folder…"
+msgstr "फ़ोल्डर खोलें…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Open Image…"
+msgstr "इमेज खोलें…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Save Image…"
+msgstr "इमेज सेव करें…"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Name"
+msgstr "नाम कॉपी करें"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy as Command"
+msgstr "कमांड के रूप में कॉपी करें"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Copy Image"
+msgstr "इमेज कॉपी करें"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Larger Icons"
+msgstr "बड़े आइकन"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Smaller Icons"
+msgstr "छोटे आइकन"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icons"
+msgstr "आइकन"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{count} icon"
+msgid_plural "{count} icons"
+msgstr[0] "{count} आइकन"
+msgstr[1] "{count} आइकन"
+
+#: apps/icon-browser/src/draw.rs
+#: apps/icon-browser/src/lib.rs
+msgid "Open Folder"
+msgstr "फ़ोल्डर खोलें"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Show {count} Icon"
+msgid_plural "Show {count} Icons"
+msgstr[0] "{count} आइकन दिखाएँ"
+msgstr[1] "{count} आइकन दिखाएँ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "The icon service (byo-icons) isn’t available."
+msgstr "आइकन सेवा (byo-icons) उपलब्ध नहीं है।"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icons"
+msgstr "कोई आइकन नहीं"
+
+#: apps/icon-browser/src/draw.rs
+msgid "No Icon Selected"
+msgstr "कोई आइकन नहीं चुना गया"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Common sizes"
+msgstr "आम आकार"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Usage"
+msgstr "उपयोग"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Source"
+msgstr "स्रोत"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Equivalent icons"
+msgstr "समान आइकन"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Export"
+msgstr "एक्सपोर्ट करें"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Image file"
+msgstr "इमेज फ़ाइल"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from “{other}”"
+msgstr "“{theme}” में नहीं, “{other}” से दिखाया गया"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in “{theme}”, shown from another theme"
+msgstr "“{theme}” में नहीं, किसी दूसरी थीम से दिखाया गया"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color on accent background"
+msgstr "ऐक्सेंट बैकग्राउंड पर ऐक्सेंट रंग"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Accent color"
+msgstr "ऐक्सेंट रंग"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Path"
+msgstr "पाथ"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Command"
+msgstr "कमांड"
+
+#. At the end of a list of sizes, such as “16, 22, any”
+#: apps/icon-browser/src/draw.rs
+msgid "any"
+msgstr "कोई भी"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Provided by the app"
+msgstr "ऐप से मिला"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not in any theme, drawn by the system"
+msgstr "किसी थीम में नहीं, सिस्टम ने ड्रॉ किया"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Icon"
+msgstr "आइकन"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Sizes in pixels"
+msgstr "आकार पिक्सेल में"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Included in"
+msgstr "इनमें शामिल"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Missing from"
+msgstr "इनमें नहीं"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Also named"
+msgstr "अन्य नाम"
+
+#: apps/icon-browser/src/draw.rs
+msgid "Not available"
+msgstr "उपलब्ध नहीं"
+
+#: apps/icon-browser/src/draw.rs
+msgid "{size} px"
+msgstr "{size} px"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Icon Browser"
+msgstr "आइकन ब्राउज़र"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Save Image"
+msgstr "इमेज सेव करें"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Open Image"
+msgstr "इमेज खोलें"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t open the folder"
+msgstr "फ़ोल्डर नहीं खोला जा सका"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No images found"
+msgstr "कोई इमेज नहीं मिली"
+
+#: apps/icon-browser/src/lib.rs
+msgid "This folder is very large"
+msgstr "यह फ़ोल्डर बहुत बड़ा है"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Only {count} image is shown."
+msgid_plural "Only {count} images are shown."
+msgstr[0] "सिर्फ़ {count} इमेज दिखाई गई है।"
+msgstr[1] "सिर्फ़ {count} इमेज दिखाई गई हैं।"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "फ़ाइल नहीं दिखाई जा सकी"
+
+#: apps/icon-browser/src/lib.rs
+msgid "No app can open folders."
+msgstr "कोई ऐप फ़ोल्डर नहीं खोल सकता।"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t save the image"
+msgstr "इमेज सेव नहीं की जा सकी"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t share the image"
+msgstr "इमेज शेयर नहीं की जा सकी"
+
+#: apps/icon-browser/src/lib.rs
+msgid "Couldn’t create the image"
+msgstr "इमेज नहीं बनाई जा सकी"
+
+#: apps/icon-browser/src/lib.rs
+msgid "The icon service didn’t provide an image."
+msgstr "आइकन सेवा ने इमेज नहीं दी।"

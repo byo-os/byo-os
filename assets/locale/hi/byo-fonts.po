@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "पाथ पूरा होना चाहिए"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "कोई फ़ॉन्ट नहीं बताया गया"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "यह फ़ॉन्ट इंस्टॉल नहीं है"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "सैंस सेरिफ़"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "सेरिफ़"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "मोनोस्पेस"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "हस्तलेखन"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "चिह्न"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "इमोजी"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "सिस्टम फ़ॉन्ट"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "सिस्टम मोनोस्पेस"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "सभी फ़ॉन्ट"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "हाल में उपयोग किए गए"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} इटैलिक"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "रेगुलर"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "इटैलिक"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "बोल्ड"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "बोल्ड इटैलिक"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "कोई फ़ॉन्ट नहीं"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "फ़ाइल अधूरी है"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "यह फ़ाइल फ़ॉन्ट नहीं है"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "फ़ाइल में कोई फ़ॉन्ट नहीं है, या बहुत ज़्यादा हैं"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "वेब फ़ॉन्ट (WOFF) इंस्टॉल नहीं किए जा सकते। इस फ़ॉन्ट के TTF या OTF संस्करण का उपयोग करें"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "फ़ाइल बहुत बड़ी है"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "फ़ॉन्ट ख़राब है या सपोर्ट नहीं किया जाता"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "फ़ॉन्ट में कोई वर्ण नहीं है"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "फ़ॉन्ट में ऐसा कोई वर्ण नहीं है जिसे टाइप किया जा सके"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "फ़ॉन्ट का कोई नाम नहीं है"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "इस फ़ाइल का एक फ़ॉन्ट ख़राब है"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "फ़ाइल में यह फ़ॉन्ट नहीं है"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "फ़ाइल के नाम में ऐसे वर्ण हैं जो सपोर्ट नहीं किए जाते"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” पहले से मौजूद है"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "“{name}” अब रद्दी में नहीं है"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "फ़ाइल का कोई नाम नहीं है"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "जिन फ़ाइलों का नाम बिंदु से शुरू होता है, वे इंस्टॉल नहीं की जा सकतीं"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "“{font}” सिस्टम फ़ॉन्ट है और इसे बदला नहीं जा सकता"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "“{name}” को रद्दी में नहीं डाला गया"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "“{file}” सिंबॉलिक लिंक है और इसे स्थानांतरित नहीं किया जा सकता"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "फ़ॉन्ट अभी लोड हो रहे हैं"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "एक साथ बहुत ज़्यादा अनुरोध। थोड़ी देर में फिर से कोशिश करें"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "कोई फ़ाइल नहीं बताई गई"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "पाथ पूरे होने चाहिए"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "एक बार में सिर्फ़ {count} फ़ाइलें इंस्टॉल की जा सकती हैं"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "फ़ॉन्ट इंस्टॉल हो रहे हैं"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "फ़ॉन्ट"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "चुनें"

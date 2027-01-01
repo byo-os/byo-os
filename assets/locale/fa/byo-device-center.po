@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "افزودن دستگاه…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "افزودن شخص…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "دستگاه"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "باز کردن پرونده‌ها"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "باز کردن پایانه"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "باز کردن برنامه‌ها"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "نمایش صفحه"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "استفاده به عنوان صفحهٔ لمسی و صفحه‌کلید"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "زنگ زدن"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "دستگاه گم‌شده…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "این دستگاه"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "تأییدنشده"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "گم‌شده"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "دستگاه‌های من"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "هم‌رسانده با من"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "نزدیک"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "حساب…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "افزودن دستگاه"

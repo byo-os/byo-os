@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Text"
+msgstr "Salin Warna sebagai Teks"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color as Image"
+msgstr "Salin Warna sebagai Gambar"
+
+#: apps/color-meter/src/draw.rs
+msgid "Clear Held Colors"
+msgstr "Bersihkan Warna yang Ditahan"
+
+#: apps/color-meter/src/draw.rs
+msgctxt "menu"
+msgid "Color"
+msgstr "Warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold Color"
+msgstr "Tahan Warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Show Colors"
+msgstr "Tampilkan Warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Contrast"
+msgstr "Kontras"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Position"
+msgstr "Kunci Posisi"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock X"
+msgstr "Kunci X"
+
+#: apps/color-meter/src/draw.rs
+msgid "Lock Y"
+msgstr "Kunci Y"
+
+#: apps/color-meter/src/draw.rs
+msgid "Larger Aperture"
+msgstr "Perbesar Apertur"
+
+#: apps/color-meter/src/draw.rs
+msgid "Smaller Aperture"
+msgstr "Perkecil Apertur"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hex"
+msgstr "Hex"
+
+#: apps/color-meter/src/draw.rs
+msgid "0 to 1"
+msgstr "0 hingga 1"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Color Meter"
+msgstr "Pengukur Warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Area around the pointer"
+msgstr "Area di sekitar penunjuk"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold"
+msgstr "Tahan"
+
+#: apps/color-meter/src/draw.rs
+msgid "1 pixel"
+msgstr "1 piksel"
+
+#: apps/color-meter/src/draw.rs
+msgid "{side} × {side} pixels"
+msgstr "{side} × {side} piksel"
+
+#: apps/color-meter/src/draw.rs
+msgid "Aperture"
+msgstr "Apertur"
+
+#: apps/color-meter/src/draw.rs
+msgid "Format"
+msgstr "Format"
+
+#: apps/color-meter/src/draw.rs
+#: apps/color-meter/src/main.rs
+msgid "Colors"
+msgstr "Warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Choose Hold to keep a color"
+msgstr "Pilih Tahan untuk menyimpan warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Press Space to hold a color"
+msgstr "Tekan Spasi untuk menahan warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Copy Color"
+msgstr "Salin Warna"
+
+#: apps/color-meter/src/draw.rs
+msgid "Hold two colors to compare their contrast"
+msgstr "Tahan dua warna untuk membandingkan kontrasnya"
+
+#: apps/color-meter/src/draw.rs
+msgid "Text"
+msgstr "Teks"
+
+#: apps/color-meter/src/draw.rs
+msgid "Background"
+msgstr "Latar Belakang"
+
+#: apps/color-meter/src/draw.rs
+msgid "Swap Colors"
+msgstr "Tukar Warna"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen is locked"
+msgstr "Layar terkunci"
+
+#: apps/color-meter/src/main.rs
+msgid "No permission to view the screen"
+msgstr "Tidak ada izin untuk melihat layar"
+
+#: apps/color-meter/src/main.rs
+msgid "The screen can’t be read"
+msgstr "Layar tidak dapat dibaca"
+
+#: apps/color-meter/src/main.rs
+msgid "Screen colors aren’t available"
+msgstr "Warna layar tidak tersedia"
+
+#: apps/color-meter/src/main.rs
+msgid "{x}, {y} (locked)"
+msgstr "{x}, {y} (terkunci)"
+
+#: apps/color-meter/src/main.rs
+msgid "{x} (locked), {y}"
+msgstr "{x} (terkunci), {y}"
+
+#: apps/color-meter/src/notation.rs
+msgid "Excellent for text"
+msgstr "Sangat baik untuk teks"
+
+#: apps/color-meter/src/notation.rs
+msgid "Good for text"
+msgstr "Baik untuk teks"
+
+#: apps/color-meter/src/notation.rs
+msgid "Large text only"
+msgstr "Hanya teks besar"
+
+#: apps/color-meter/src/notation.rs
+msgid "Too low for text"
+msgstr "Terlalu rendah untuk teks"

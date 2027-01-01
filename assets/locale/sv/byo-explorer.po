@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/explorer/src/main.rs
+msgid "Open in New Tab"
+msgstr "Öppna i ny flik"
+
+#: apps/explorer/src/main.rs
+msgid "Compress"
+msgstr "Komprimera"
+
+#: apps/explorer/src/main.rs
+msgid "Compress as tar.gz"
+msgstr "Komprimera som tar.gz"
+
+#: apps/explorer/src/main.rs
+msgid "Delete Immediately"
+msgstr "Radera omedelbart"
+
+#: apps/explorer/src/main.rs
+msgid "Close All Windows"
+msgstr "Stäng alla fönster"
+
+#: apps/explorer/src/main.rs
+msgid "Reopen Closed Tab"
+msgstr "Öppna stängd flik igen"
+
+#: apps/explorer/src/main.rs
+msgid "Copy as Path"
+msgstr "Kopiera som sökväg"
+
+#: apps/explorer/src/main.rs
+msgid "Move Item Here"
+msgstr "Flytta hit objekt"
+
+#: apps/explorer/src/main.rs
+msgid "Icons"
+msgstr "Symboler"
+
+#: apps/explorer/src/main.rs
+msgid "Tree"
+msgstr "Träd"
+
+#: apps/explorer/src/main.rs
+msgid "Columns"
+msgstr "Kolumner"
+
+#: apps/explorer/src/main.rs
+msgid "Increase Icon Size"
+msgstr "Större symboler"
+
+#: apps/explorer/src/main.rs
+msgid "Decrease Icon Size"
+msgstr "Mindre symboler"
+
+#: apps/explorer/src/main.rs
+msgid "Stacks"
+msgstr "Travar"
+
+#: apps/explorer/src/main.rs
+msgid "Show Hidden Files"
+msgstr "Visa gömda filer"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Up"
+msgstr "Upp"
+
+#. to the folder that this one is in
+#: apps/explorer/src/main.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder…"
+msgstr "Gå till mapp …"
+
+#: apps/explorer/src/main.rs
+msgid "Date Last Opened"
+msgstr "Senast öppnad"
+
+#: apps/explorer/src/main.rs
+msgid "Date Added"
+msgstr "Datum tillagd"
+
+#: apps/explorer/src/main.rs
+msgid "Date Modified"
+msgstr "Ändringsdatum"
+
+#: apps/explorer/src/main.rs
+msgid "Date Created"
+msgstr "Datum skapad"
+
+#: apps/explorer/src/main.rs
+msgid "Tags"
+msgstr "Taggar"
+
+#: apps/explorer/src/main.rs
+msgid "Application"
+msgstr "Program"
+
+#: apps/explorer/src/main.rs
+msgid "This is a file, not a folder."
+msgstr "Det här är en fil, inte en mapp."
+
+#: apps/explorer/src/main.rs
+msgid "You don’t have permission to open it."
+msgstr "Du har inte behörighet att öppna objektet."
+
+#: apps/explorer/src/main.rs
+msgid "There is no folder with this path."
+msgstr "Det finns ingen mapp med den här sökvägen."
+
+#: apps/explorer/src/main.rs
+msgid "Go to Folder"
+msgstr "Gå till mapp"
+
+#: apps/explorer/src/main.rs
+msgid "No app can open this file"
+msgstr "Ingen app kan öppna filen"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened"
+msgstr "Det går inte att öppna filen"
+
+#. two examples of what can be typed
+#: apps/explorer/src/main.rs
+msgid "{path} or {other}"
+msgstr "{path} eller {other}"
+
+#: apps/explorer/src/main.rs
+msgid "Go"
+msgstr "Gå"
+
+#: apps/explorer/src/main.rs
+msgid "The file can’t be opened because byo-apps isn’t running"
+msgstr "Filen kan inte öppnas eftersom byo-apps inte körs"
+
+#: apps/explorer/src/settings.rs
+msgid "Extract them"
+msgstr "Packa upp dem"
+
+#: apps/explorer/src/settings.rs
+msgid "Show contents"
+msgstr "Visa innehållet"
+
+#: apps/explorer/src/settings.rs
+msgid "New windows open in"
+msgstr "Nya fönster öppnas i"
+
+#: apps/explorer/src/settings.rs
+msgid "Home folder"
+msgstr "Hemmapp"
+
+#: apps/explorer/src/settings.rs
+msgid "When opening archives"
+msgstr "När arkiv öppnas"

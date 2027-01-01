@@ -1,0 +1,198 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t update the app"
+msgstr "Det går inte att uppdatera appen"
+
+#: apps/web-app/src/app.rs
+msgid "The app’s data can’t be deleted: {error}"
+msgstr "Appens data kan inte raderas: {error}"
+
+#: apps/web-app/src/app.rs
+msgid "Can’t open this in the app"
+msgstr "Det går inte att öppna detta i appen"
+
+#: apps/web-app/src/app.rs
+msgid "There is too much text in it."
+msgstr "Det innehåller för mycket text."
+
+#: apps/web-app/src/draw.rs
+msgid "Open in Browser"
+msgstr "Öppna i webbläsare"
+
+#: apps/web-app/src/draw.rs
+msgid "Remove App…"
+msgstr "Ta bort app …"
+
+#. The page that an app starts with
+#: apps/web-app/src/draw.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/web-app/src/draw.rs
+msgid "Reload Page"
+msgstr "Ladda om sidan"
+
+#: apps/web-app/src/draw.rs
+msgid "Show Navigation Buttons"
+msgstr "Visa navigeringsknappar"
+
+#: apps/web-app/src/draw.rs
+msgid "Hide Title Bar"
+msgstr "Göm namnlist"
+
+#: apps/web-app/src/draw.rs
+msgid "Open Other Websites Here"
+msgstr "Öppna andra webbplatser här"
+
+#: apps/web-app/src/draw.rs
+msgid "Full Screen"
+msgstr "Helskärm"
+
+#: apps/web-app/src/draw.rs
+msgid "Back and Forward"
+msgstr "Bakåt och framåt"
+
+#: apps/web-app/src/draw.rs
+msgid "Find in page"
+msgstr "Sök på sidan"
+
+#: apps/web-app/src/draw.rs
+msgid "Not found"
+msgstr "Hittades inte"
+
+#: apps/web-app/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} av {total}"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} isn’t part of {name}, so it was opened in the browser."
+msgstr "{site} är inte en del av {name}, så den öppnades i webbläsaren."
+
+#: apps/web-app/src/draw.rs
+msgid "{name} continues at {site}, possibly to sign in."
+msgstr "{name} fortsätter på {site}, kanske för inloggning."
+
+#: apps/web-app/src/draw.rs
+msgid "Open Here"
+msgstr "Öppna här"
+
+#: apps/web-app/src/draw.rs
+msgid "{site} gets a copy of what you open with this app."
+msgstr "{site} får en kopia av det du öppnar med appen."
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t ask again"
+msgstr "Fråga inte igen"
+
+#: apps/web-app/src/draw.rs
+msgid "Rename “{name}” to “{new}”?"
+msgstr "Vill du byta namn på ”{name}” till ”{new}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Change the icon of “{name}”?"
+msgstr "Vill du byta symbol för ”{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name and icon of this app."
+msgstr "{host} vill ändra appens namn och symbol."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} wants to change the name of this app."
+msgstr "{host} vill ändra appens namn."
+
+#: apps/web-app/src/draw.rs
+msgid "{host} has a new icon for this app."
+msgstr "{host} har en ny symbol för appen."
+
+#: apps/web-app/src/draw.rs
+msgid "Change"
+msgstr "Ändra"
+
+#: apps/web-app/src/draw.rs
+msgid "Don’t Change"
+msgstr "Ändra inte"
+
+#: apps/web-app/src/draw.rs
+msgid "The website isn’t affected, and you can install the app again from the browser. Its data includes, for example, that you are signed in."
+msgstr "Webbplatsen påverkas inte, och du kan installera appen igen från webbläsaren. Dess data omfattar till exempel att du är inloggad."
+
+#: apps/web-app/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Vill du ta bort ”{name}”?"
+
+#: apps/web-app/src/draw.rs
+msgid "Also delete the app’s data"
+msgstr "Radera också appens data"
+
+#: apps/web-app/src/fetch.rs
+msgid "The connection to the website isn’t encrypted."
+msgstr "Anslutningen till webbplatsen är inte krypterad."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website can’t be reached."
+msgstr "Webbplatsen kan inte nås."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website took too long to respond."
+msgstr "Webbplatsen tog för lång tid på sig att svara."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website didn’t send the requested data."
+msgstr "Webbplatsen skickade inte de begärda uppgifterna."
+
+#: apps/web-app/src/fetch.rs
+msgid "The website sent an invalid response."
+msgstr "Webbplatsen skickade ett ogiltigt svar."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only websites can be installed as apps."
+msgstr "Endast webbplatser kan installeras som appar."
+
+#: apps/web-app/src/fetch.rs
+msgid "Only encrypted websites (https) can be installed as apps."
+msgstr "Endast krypterade webbplatser (https) kan installeras som appar."
+
+#: apps/web-app/src/open.rs
+msgid "Open “{file}” in “{app}”?"
+msgstr "Vill du öppna ”{file}” i ”{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Open {count} item in “{app}”?"
+msgid_plural "Open {count} items in “{app}”?"
+msgstr[0] "Vill du öppna {count} objekt i ”{app}”?"
+msgstr[1] "Vill du öppna {count} objekt i ”{app}”?"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open “{file}”"
+msgstr "Det går inte att öppna ”{file}”"
+
+#: apps/web-app/src/open.rs
+msgid "Can’t open {count} item"
+msgid_plural "Can’t open {count} items"
+msgstr[0] "Det går inte att öppna {count} objekt"
+msgstr[1] "Det går inte att öppna {count} objekt"
+
+#: apps/web-app/src/open.rs
+msgid "You can open up to {count} file at once."
+msgid_plural "You can open up to {count} files at once."
+msgstr[0] "Du kan öppna högst {count} fil samtidigt."
+msgstr[1] "Du kan öppna högst {count} filer samtidigt."
+
+#: apps/web-app/src/open.rs
+msgid "“{name}” can’t be read: {error}"
+msgstr "”{name}” kan inte läsas: {error}"
+
+#: apps/web-app/src/open.rs
+msgid "Web apps can open up to {most} MB at once."
+msgstr "Webbappar kan öppna högst {most} MB samtidigt."
+
+#: apps/web-app/src/store.rs
+msgid "From {site}"
+msgstr "Från {site}"

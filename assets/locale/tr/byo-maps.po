@@ -1,0 +1,923 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "İzin verildi"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "Ayarlarda bunun için belirlenmiş sunucu yok"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "Yol tarifi alınıyor…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "Hiçbir şey gönderilmedi"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host} (OpenStreetMap Vakfı’nın işlettiği sunucu)"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host} (Alman OpenStreetMap derneği FOSSGIS’in işlettiği sunucu, istekleri günlüğe kaydeder)"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "Çevrimiçi arama yapılsın mı?"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "Yol tarifi çevrimiçi alınsın mı?"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "“{text}” ve haritanın yaklaşık olarak hangi bölümüne baktığınız şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "Bu tam konum şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "Tam başlangıç ve varış noktası şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "{count} yerin tam konumu şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+msgstr[1] "{count} yerin tam konumları şu sunucuya gönderilir: {server}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "Kabul ederseniz sonraki aramalarınız ve “Burada Ne Var?” için tam konum da bu sunucuya gönderilir. Her istek; dillerinizi, haritanın tam derece cinsinden bölümünü, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Siz yazarken hiçbir şey gönderilmez."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "Kabul ederseniz sonraki yol tariflerinin yerleri de bu sunucuya gönderilir. Her istek; nasıl yolculuk ettiğinizi, bu uygulamanın adını ve bilgisayarınızın IP adresini içerir. Yerlerin adları gönderilmez."
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "Yol Tarifi Al"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Favorilere Ekle"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "Son Kullanılan Yerleri Temizle"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "Bağlantıyı Kopyala"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "Koordinatları Kopyala"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "Tüm Dünyayı Göster"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "Daha Çok Eğ"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "Daha Az Eğ"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "Döndürme ve Eğimi Sıfırla"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "Harita Stili"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "İlgi Çekici Yerler"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "Koyu Harita"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "Binalar"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "Etiketler"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "Rotayı Ters Çevir"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "Durak Ekle"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "Navigasyonu Başlat"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "Sonraki Adım"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "Önceki Adım"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "Şu Anki Konum"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Standard"
+msgstr "Standart"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Quiet"
+msgstr "Sakin"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "Klasik"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "Az"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "Otomatik"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "Haritalar"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "Kenar Çubuğu"
+
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "Favori"
+
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "Yol Tarifi"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "Yer veya adres arayın"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "Favori yerleriniz burada görünür"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "Aradığınız yerler burada görünür"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Favorilerden Çıkar"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgid "From"
+msgstr "Kimden"
+
+#: apps/maps/src/draw.rs
+msgid "To"
+msgstr "Kime"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "Durak"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "Güzergâh: {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "Yol tarifi: OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "Harita sorunu bildir"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "Başlat"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "Şimdi"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "{distance} sonra"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "{distance} sonra"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "Sonraki: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "Adım {number}/{count, number}"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "Buradan Yeniden Rota Çiz"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "Navigasyonu Bitir"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "Pusula"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "Burada Ne Var?"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "Buradan Yol Tarifi"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "Buraya Durak Ekle"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "Buraya Yol Tarifi"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "Konumunuz kullanılamıyor. Adımlar arasında geçmek için Sonraki’yi ve Geri’yi kullanın."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "Konumunuz yalnızca yaklaşık olarak biliniyor"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "Rotanın dışındasınız"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "Sunucu geçersiz bir yanıt gönderdi"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "Yerleriniz kaydedilemiyor"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} ft"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} m"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} mil"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} km"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} dk"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} sa"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} sa {minutes} dk"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "Harita sunucusuna ulaşılamıyor"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "Harita sunucusu meşgul"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "Harita sunucusu bu uygulamanın erişimini reddetti"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "Konumunuz bu sistemde bu uygulama tarafından kullanılamıyor"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "Konumunuz belirlenemiyor"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "Bu uygulamanın konumunuzu kullanma izni yok"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "Konumunuzu bulmak için GeoClue gerekiyor ama yüklü değil veya çalışmıyor"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "Standart harita kullanılamadığı için klasik harita gösteriliyor"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "Sonra {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "Konumunuz bulunuyor…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "Paneli Boyutlandır"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "İstek gönderilemiyor"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "Kilometre"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "Mil"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "Haritayı hareket ettir"
+
+#: apps/maps/src/settings.rs
+msgid "Zoom"
+msgstr "Büyüt veya küçült"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "Önce sor"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "Harita"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "Harita stili"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgstr "OpenFreeMap hangi yerlere baktığınızı görebilir. Klasik stilde bunu OpenStreetMap Vakfı görebilir"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "Koyu harita"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "İlgi çekici yerler"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "“Az” seçeneği istasyonları, hastaneleri ve gezilecek yerleri gösterir"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "Harita büyütüldüğünde gösterilir"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "Uzaklıklar"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "Kaydırma tekerleği"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "Ctrl ile kaydırmak her zaman büyütür veya küçültür"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "Önbellek boyutu"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "Önceden baktığınız yerler daha hızlı yüklenir"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "Çevrimiçi arama"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "Aramalarınızı bir sunucuya gönderir"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "Çevrimiçi yol tarifi"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "Tam konumları bir sunucuya gönderir"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "Havalimanı"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "Hava meydanı"
+
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "İstasyon"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "Otogar"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "Feribot"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "Hastane"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "Müze"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "Kale"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "Anıt"
+
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "Gezilecek yer"
+
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "Seyir noktası"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "Stadyum"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "Tiyatro"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "Dağ"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "Otobüs durağı"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "Tramvay durağı"
+
+#: apps/maps/src/style.rs
+msgid "Library"
+msgstr "Kitaplık"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "Resmî kurum"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "İbadethane"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "Okul"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "Polis"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "İtfaiye"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "Eczane"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "Doktor"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "Sinema"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "Sanat galerisi"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "Otel"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "Restoran"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "Kafe"
+
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "Market"
+
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "Mağaza"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "Postane"
+
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "Banka"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "Benzin istasyonu"
+
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "Otopark"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "Spor"
+
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "Yüzme"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "Oyun alanı"
+
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "Araba"
+
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "Bisiklet"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "Yürüyüş"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}, {places} yönünde"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "{stop}. durağa varın"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "Hedefinize varın"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "Hedefinize varın, solda"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "Hedefinize varın, sağda"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "Feribota binin"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "“{road}” feribotuna binin"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "Feribottan inin"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "Feribottan inip {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "Bisikletinizi elinizde götürün"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "{road} yolunda bisikletinizi elinizde götürün"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "U dönüşü yapın"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "U dönüşü yapıp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "Düz devam edin"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "{road} yolunda düz devam edin"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "Hafif sola dönün"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "Hafif sola dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "Hafif sağa dönün"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "Hafif sağa dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "Keskin sola dönün"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "Keskin sola dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "Keskin sağa dönün"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "Keskin sağa dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "Sola dönün"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "Sola dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "Sağa dönün"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "Sağa dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "{road} yolundan başlayın"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "Döner kavşakta"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "{name} döner kavşağında"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "Döner kavşakta {exit}. çıkıştan çıkın"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "Döner kavşakta {exit}. çıkıştan {road} yoluna çıkın"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "{name} döner kavşağında {exit}. çıkıştan çıkın"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "{name} döner kavşağında {exit}. çıkıştan {road} yoluna çıkın"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "Döner kavşaktan çıkın"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "Döner kavşaktan {road} yoluna çıkın"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "Döner kavşakta sola dönün"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "Döner kavşakta sola dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "Döner kavşakta sağa dönün"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "Döner kavşakta sağa dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "Döner kavşakta U dönüşü yapın"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "Döner kavşakta U dönüşü yapıp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "Döner kavşakta düz devam edin"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "Döner kavşakta düz devam edip {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Merge"
+msgstr "Birleştir"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "{road} yoluna katılın"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "Bağlantı yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "Bağlantı yolundan {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "Çıkıştan çıkın"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "Çıkıştan {road} yoluna çıkın"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "{number} numaralı çıkıştan çıkın"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "{number} numaralı çıkıştan {road} yoluna çıkın"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "Solda kalın"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "Solda kalıp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "Sağda kalın"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "Sağda kalıp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "Devam edin"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "{road} yolunda devam edin"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "Yolun sonunda sola dönün"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "Yolun sonunda sola dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "Yolun sonunda sağa dönün"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "Yolun sonunda sağa dönüp {road} yoluna girin"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "Rota bulunamadı"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "Rota, sunucu için çok uzun"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "Sunucu adresi şifreli değil"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "Sunucuya ulaşılamıyor"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "Sunucu artık bu adreste değil"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "Sunucu bu uygulamanın erişimini reddetti"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "Sunucu meşgul. Daha sonra yeniden deneyin."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "Sunucu bir hata bildirdi ({status})"

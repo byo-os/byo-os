@@ -1,0 +1,71 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Available"
+msgstr "Còn trống"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show Fewer"
+msgstr "Hiển thị ít hơn"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Show All"
+msgstr "Hiển thị tất cả"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Other downloads"
+msgstr "Bản tải về khác"
+
+#: apps/lexicon/src/downloads.rs
+msgid "Manage Components…"
+msgstr "Quản lý thành phần…"
+
+#: apps/lexicon/src/downloads.rs
+msgid "More languages"
+msgstr "Ngôn ngữ khác"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionaries"
+msgstr "Từ điển"
+
+#: apps/lexicon/src/draw.rs
+msgid "Dictionary"
+msgstr "Từ điển"
+
+#: apps/lexicon/src/draw.rs
+msgid "Back and Forward"
+msgstr "Quay lại và tiến"
+
+#: apps/lexicon/src/draw.rs
+msgid "The dictionary service isn’t running"
+msgstr "Dịch vụ từ điển không chạy"
+
+#: apps/lexicon/src/draw.rs
+msgid "Type a word to look it up"
+msgstr "Nhập một từ để tra cứu"
+
+#: apps/lexicon/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Không có kết quả cho “{text}”"
+
+#: apps/lexicon/src/draw.rs
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+#: apps/lexicon/src/draw.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: apps/lexicon/src/draw.rs
+msgid "Its files will be deleted."
+msgstr "Các tệp của từ điển này sẽ bị xóa."
+
+#: apps/lexicon/src/lib.rs
+msgid "Couldn’t remove “{name}”: {error}"
+msgstr "Không thể gỡ bỏ “{name}”: {error}"

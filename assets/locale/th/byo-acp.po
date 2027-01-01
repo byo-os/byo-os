@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: libs/acp/src/agents.rs
+msgid "Enter a name"
+msgstr "ป้อนชื่อ"
+
+#: libs/acp/src/agents.rs
+msgid "The command is incomplete or has an unclosed quote"
+msgstr "คำสั่งไม่สมบูรณ์หรือมีเครื่องหมายคำพูดที่ไม่ได้ปิด"
+
+#: libs/acp/src/agents.rs
+msgid "“{line}” isn’t a valid variable. Use the form NAME=value."
+msgstr "“{line}” ไม่ใช่ตัวแปรที่ถูกต้อง ใช้รูปแบบ NAME=value"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” isn’t a valid variable name"
+msgstr "“{name}” ไม่ใช่ชื่อตัวแปรที่ถูกต้อง"
+
+#: libs/acp/src/agents.rs
+msgid "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. Sign in with the agent itself instead."
+msgstr "“{name}” ดูเหมือนเป็นข้อมูลลับ แต่ตัวแปรจะบันทึกอยู่ในไฟล์ที่ไม่ได้เข้ารหัส ให้ลงชื่อเข้าด้วยตัวเอเจนต์เองแทน"
+
+#: libs/acp/src/agents.rs
+msgid "The registry has no agents"
+msgstr "รีจิสทรีไม่มีเอเจนต์"
+
+#: libs/acp/src/agents.rs
+msgid "This requires curl, which isn’t installed"
+msgstr "ต้องใช้ curl ซึ่งไม่ได้ติดตั้งไว้"
+
+#: libs/acp/src/agents.rs
+msgid "The list is too large"
+msgstr "รายการมีขนาดใหญ่เกินไป"
+
+#: libs/acp/src/asks.rs
+msgid "Never: {choice}"
+msgstr "ไม่เลย: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Always: {choice}"
+msgstr "เสมอ: {choice}"
+
+#: libs/acp/src/asks.rs
+msgid "Run {command}"
+msgstr "เรียกใช้ {command}"
+
+#: libs/acp/src/asks.rs
+msgid "Read {file}"
+msgstr "อ่าน {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Change {file}"
+msgstr "เปลี่ยนแปลง {file}"
+
+#: libs/acp/src/asks.rs
+msgid "Always Allow"
+msgstr "อนุญาตเสมอ"
+
+#: libs/acp/src/asks.rs
+msgid "Never Allow"
+msgstr "ไม่อนุญาตเลย"
+
+#: libs/acp/src/asks.rs
+msgid "Input"
+msgstr "อินพุต"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is required"
+msgstr "ต้องระบุ “{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too short"
+msgstr "“{title}” สั้นเกินไป"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” is too long"
+msgstr "“{title}” ยาวเกินไป"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” isn’t a valid number"
+msgstr "“{title}” ไม่ใช่ตัวเลขที่ถูกต้อง"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at least {least}"
+msgstr "“{title}” ต้องไม่น้อยกว่า {least}"
+
+#: libs/acp/src/asks.rs
+msgid "“{title}” must be at most {most}"
+msgstr "“{title}” ต้องไม่เกิน {most}"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at least {least} for “{title}”"
+msgstr "เลือกอย่างน้อย {least} รายการสำหรับ “{title}”"
+
+#: libs/acp/src/asks.rs
+msgid "Choose at most {most} for “{title}”"
+msgstr "เลือกไม่เกิน {most} รายการสำหรับ “{title}”"
+
+#: libs/acp/src/compose.rs
+msgid "Pasted image"
+msgstr "รูปภาพที่วาง"
+
+#: libs/acp/src/engine.rs
+msgid "New Session"
+msgstr "เซสชันใหม่"
+
+#: libs/acp/src/engine.rs
+msgid "The agent was interrupted because the service it ran in ended."
+msgstr "เอเจนต์ถูกขัดจังหวะเนื่องจากบริการที่เอเจนต์ทำงานอยู่สิ้นสุดลง"
+
+#: libs/acp/src/engine.rs
+msgid "{agent} was interrupted"
+msgstr "{agent} ถูกขัดจังหวะ"
+
+#: libs/acp/src/engine.rs
+msgid "The list of agents can’t be saved"
+msgstr "บันทึกรายการเอเจนต์ไม่ได้"
+
+#: libs/acp/src/engine.rs
+msgid "Agents"
+msgstr "เอเจนต์"
+
+#: libs/acp/src/link.rs
+msgid "This agent is no longer in the list."
+msgstr "เอเจนต์นี้ไม่ได้อยู่ในรายการแล้ว"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed."
+msgstr "{name} ไม่ได้ติดตั้งไว้"
+
+#: libs/acp/src/link.rs
+msgid "{name} isn’t installed. To get it, visit {website}"
+msgstr "{name} ไม่ได้ติดตั้งไว้ ดาวน์โหลดได้ที่ {website}"
+
+#: libs/acp/src/link.rs
+msgid "The folder “{folder}” doesn’t exist."
+msgstr "ไม่มีโฟลเดอร์ “{folder}”"
+
+#: libs/acp/src/link.rs
+msgid "Earlier messages can’t be shown"
+msgstr "แสดงข้อความก่อนหน้าไม่ได้"
+
+#: libs/acp/src/link.rs
+msgid "This agent can’t continue earlier sessions."
+msgstr "เอเจนต์นี้ทำเซสชันก่อนหน้าต่อไม่ได้"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support images."
+msgstr "เอเจนต์นี้ไม่รองรับรูปภาพ"
+
+#: libs/acp/src/link.rs
+msgid "Earlier sessions can’t be listed"
+msgstr "แสดงรายการเซสชันก่อนหน้าไม่ได้"
+
+#: libs/acp/src/link.rs
+msgid "{agent} stopped working"
+msgstr "{agent} หยุดทำงาน"
+
+#: libs/acp/src/link.rs
+msgid "The agent can’t be started: {error}"
+msgstr "เริ่มเอเจนต์ไม่ได้: {error}"
+
+#: libs/acp/src/link.rs
+msgid "Signed out"
+msgstr "ลงชื่อออกแล้ว"
+
+#: libs/acp/src/link.rs
+msgid "Couldn’t sign out"
+msgstr "ลงชื่อออกไม่ได้"
+
+#: libs/acp/src/link.rs
+msgid "{agent} needs you to sign in"
+msgstr "{agent} ต้องการให้คุณลงชื่อเข้า"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses version {version} of the protocol, but this app only supports version {supported}."
+msgstr "เอเจนต์ใช้โปรโตคอลเวอร์ชัน {version} แต่แอปนี้รองรับเฉพาะเวอร์ชัน {supported}"
+
+#: libs/acp/src/link.rs
+msgid "The agent uses an unknown version of the protocol, but this app only supports version {supported}."
+msgstr "เอเจนต์ใช้โปรโตคอลเวอร์ชันที่ไม่รู้จัก แต่แอปนี้รองรับเฉพาะเวอร์ชัน {supported}"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its output limit"
+msgstr "เอเจนต์ถึงขีดจำกัดเอาต์พุตแล้ว"
+
+#: libs/acp/src/link.rs
+msgid "The agent reached its request limit"
+msgstr "เอเจนต์ถึงขีดจำกัดคำขอแล้ว"
+
+#: libs/acp/src/link.rs
+msgid "The agent declined to continue"
+msgstr "เอเจนต์ปฏิเสธที่จะทำต่อ"
+
+#: libs/acp/src/link.rs
+msgid "Stopped"
+msgstr "หยุดแล้ว"
+
+#: libs/acp/src/link.rs
+msgid "{agent} couldn’t finish"
+msgstr "{agent} ทำให้เสร็จไม่ได้"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is done"
+msgstr "{agent} ทำเสร็จแล้ว"
+
+#: libs/acp/src/link.rs
+msgid "This agent doesn’t support it."
+msgstr "เอเจนต์นี้ไม่รองรับ"
+
+#: libs/acp/src/link.rs
+msgid "No earlier sessions"
+msgstr "ไม่มีเซสชันก่อนหน้า"
+
+#: libs/acp/src/link.rs
+msgid "The agent was restarted"
+msgstr "เริ่มการทำงานของเอเจนต์ใหม่แล้ว"
+
+#: libs/acp/src/link.rs
+msgid "Signing in failed or was canceled"
+msgstr "การลงชื่อเข้าล้มเหลวหรือถูกยกเลิก"
+
+#: libs/acp/src/link.rs
+msgid "{agent} is waiting for your answer"
+msgstr "{agent} กำลังรอคำตอบของคุณ"
+
+#: libs/acp/src/rpc.rs
+msgid "Something went wrong"
+msgstr "เกิดข้อผิดพลาด"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit."
+msgstr "เอเจนต์หยุดทำงานแล้ว"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s program can’t be found."
+msgstr "ไม่พบโปรแกรมของเอเจนต์"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit with status {code}."
+msgstr "เอเจนต์ออกด้วยสถานะ {code}"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed with signal {signal}."
+msgstr "เอเจนต์หยุดทำงานกะทันหันด้วยสัญญาณ {signal}"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent crashed."
+msgstr "เอเจนต์หยุดทำงานกะทันหัน"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent quit: {error}"
+msgstr "เอเจนต์หยุดทำงาน: {error}"
+
+#: libs/acp/src/rpc.rs
+msgid "a message is too long"
+msgstr "ข้อความยาวเกินไป"
+
+#: libs/acp/src/rpc.rs
+msgid "The agent’s response can’t be read: {error}"
+msgstr "อ่านคำตอบของเอเจนต์ไม่ได้: {error}"
+
+#: libs/acp/src/session.rs
+msgid "(Audio, {kind})"
+msgstr "(เสียง, {kind})"
+
+#: libs/acp/src/session.rs
+msgid "Mode"
+msgstr "โหมด"
+
+#: libs/acp/src/session.rs
+msgid "Image"
+msgstr "รูปภาพ"

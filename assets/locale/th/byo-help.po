@@ -1,0 +1,159 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "คัดลอกหน้า"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "ค้นหาทุกหัวข้อ"
+
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "ยินดีต้อนรับ"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "หัวข้อ"
+
+#: apps/help/src/draw.rs
+msgid "Go"
+msgstr "ไป"
+
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "สารบัญ"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "หน้าคู่มือ"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "ไม่พบ"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} จาก {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "พบ {count} แห่ง"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "ค้นหาในหน้านี้"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "ไม่มีหน้า"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "ผลลัพธ์ {count} รายการ"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "ผลการค้นหา"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} หน้า"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "พื้นฐาน"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "แอป"
+
+#: apps/help/src/lib.rs
+msgid "Manual"
+msgstr "กำหนดเอง"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "หน้านี้อาจไม่มีอยู่หรือเสียหาย"
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "เลือกหัวข้อจากแถบด้านข้าง หรือค้นหาหัวข้อ"
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "ไม่มีความช่วยเหลือสำหรับหัวข้อนี้"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "คำสั่ง"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "การดูแลระบบ"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "รูปแบบไฟล์"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "ภาพรวมและข้อตกลง"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "เกม"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "การเรียกระบบ"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "ฟังก์ชันของไลบรารี"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "ฟังก์ชันของเคอร์เนล"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "คำสั่ง Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "หน้าในเครื่อง"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "ไม่มีหน้านี้"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "ไม่มีไฟล์นี้"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "หน้านี้ไม่มีอยู่หรือว่างเปล่า"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "ใช้เวลานานเกินไป"

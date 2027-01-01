@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/speech/src/engine.rs
+msgid "System voice"
+msgstr "Systeemstem"
+
+#: services/speech/src/engine.rs
+msgid "The speech engine isn’t installed anymore."
+msgstr "De spraakengine is niet meer geïnstalleerd."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine returned no audio."
+msgstr "De spraakengine gaf geen audio terug."
+
+#: services/speech/src/engine.rs
+msgid "The speech engine quit unexpectedly."
+msgstr "De spraakengine is onverwacht gestopt."
+
+#: services/speech/src/player.rs
+msgid "No sound output device found."
+msgstr "Geen apparaat voor geluidsuitvoer gevonden."
+
+#: services/speech/src/player.rs
+msgid "The audio format {other} isn’t supported."
+msgstr "De audio-indeling {other} wordt niet ondersteund."
+
+#: services/speech/src/service.rs
+msgid "Speech"
+msgstr "Spraak"
+
+#: services/speech/src/service.rs
+msgid "There is no voice for {language}."
+msgstr "Er is geen stem voor {language}."
+
+#: services/speech/src/service.rs
+msgid "The text can’t be read aloud"
+msgstr "De tekst kan niet worden voorgelezen"
+
+#: services/speech/src/service.rs
+msgid "Speaking"
+msgstr "Voorlezen"
+
+#: services/speech/src/service.rs
+msgid "Slower"
+msgstr "Langzamer"
+
+#: services/speech/src/service.rs
+msgid "Faster"
+msgstr "Sneller"
+
+#: services/speech/src/service.rs
+msgid "Stop Speaking"
+msgstr "Stop met voorlezen"
+
+#: services/speech/src/service.rs
+msgid "Install Voice…"
+msgstr "Installeer stem…"

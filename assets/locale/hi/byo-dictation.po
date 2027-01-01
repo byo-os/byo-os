@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/dictation/src/consent.rs
+msgid "Use a server on this computer?"
+msgstr "इस कंप्यूटर के सर्वर का उपयोग करें?"
+
+#: services/dictation/src/consent.rs
+msgid "Send what you say to {name}?"
+msgstr "आपकी बोली हुई बात {name} को भेजें?"
+
+#: services/dictation/src/consent.rs
+msgid "Use an online service for dictation?"
+msgstr "डिक्टेशन के लिए ऑनलाइन सेवा का उपयोग करें?"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server that supports the OpenAI transcription API."
+msgstr "ऐसे सर्वर का पता डालें जो OpenAI के ट्रांसक्रिप्शन API को सपोर्ट करता हो।"
+
+#: services/dictation/src/consent.rs
+msgid "What you say is sent to this server. It runs on this computer, but could send recordings on to others."
+msgstr "आप जो बोलते हैं, वह इस सर्वर को भेजा जाता है। यह इसी कंप्यूटर पर चलता है, लेकिन रिकॉर्डिंग दूसरों को भेज सकता है।"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} over an encrypted connection. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "आपके डिक्टेट करते समय आपकी आवाज़ की रिकॉर्डिंग एन्क्रिप्ट किए गए कनेक्शन से {name} को भेजी जाती हैं। उन पर उसकी शर्तें लागू होती हैं, और वह आपसे शुल्क ले सकता है। जब आप डिक्टेट नहीं कर रहे होते, तब कुछ नहीं भेजा जाता।"
+
+#: services/dictation/src/consent.rs
+msgid "While you dictate, recordings of your voice are sent to {name} without encryption, so others in the network can listen. Its terms apply to them, and it may charge you. Nothing is sent when you aren’t dictating."
+msgstr "आपके डिक्टेट करते समय आपकी आवाज़ की रिकॉर्डिंग बिना एन्क्रिप्शन के {name} को भेजी जाती हैं, इसलिए नेटवर्क में दूसरे लोग इन्हें सुन सकते हैं। उन पर उसकी शर्तें लागू होती हैं, और वह आपसे शुल्क ले सकता है। जब आप डिक्टेट नहीं कर रहे होते, तब कुछ नहीं भेजा जाता।"
+
+#: services/dictation/src/consent.rs
+msgid "Enter the address of a server, such as api.openai.com."
+msgstr "सर्वर का पता डालें, जैसे api.openai.com."
+
+#: services/dictation/src/consent.rs
+msgid "Enter the name of a model."
+msgstr "मॉडल का नाम डालें।"
+
+#: services/dictation/src/consent.rs
+msgid "The key can only have letters, digits and symbols, without spaces."
+msgstr "कुंजी में सिर्फ़ अक्षर, अंक और चिह्न हो सकते हैं, स्पेस नहीं।"
+
+#: services/dictation/src/consent.rs
+msgid "Online Dictation"
+msgstr "ऑनलाइन डिक्टेशन"
+
+#: services/dictation/src/consent.rs
+msgid "Server"
+msgstr "सर्वर"
+
+#: services/dictation/src/consent.rs
+msgid "Model"
+msgstr "मॉडल"
+
+#. Something like a password for a server
+#: services/dictation/src/consent.rs
+msgid "Key"
+msgstr "कुंजी"
+
+#: services/dictation/src/consent.rs
+msgid "A key is stored. Leave the field empty to keep it."
+msgstr "एक कुंजी स्टोर है। उसे रखने के लिए फ़ील्ड ख़ाली छोड़ें।"
+
+#: services/dictation/src/consent.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "कुंजी इस कंप्यूटर की ऐसी फ़ाइल में स्टोर होती है जिसे सिर्फ़ आप पढ़ सकते हैं।"
+
+#: services/dictation/src/consent.rs
+msgid "Don’t Allow Anymore"
+msgstr "अब अनुमति न दें"
+
+#: services/dictation/src/draw.rs
+#: services/dictation/src/service.rs
+msgid "Dictation"
+msgstr "डिक्टेशन"
+
+#: services/dictation/src/draw.rs
+msgid "Sent to {who}"
+msgstr "{who} को भेजा जाता है"
+
+#: services/dictation/src/live.rs
+msgid "The speech recognizer can’t be started."
+msgstr "स्पीच पहचानने वाला प्रोग्राम शुरू नहीं किया जा सकता।"
+
+#: services/dictation/src/live.rs
+#: services/dictation/src/whisper.rs
+msgid "The speech recognizer quit unexpectedly."
+msgstr "स्पीच पहचानने वाला प्रोग्राम अचानक बंद हो गया।"
+
+#: services/dictation/src/online.rs
+msgid "{name} isn’t responding."
+msgstr "{name} जवाब नहीं दे रहा है।"
+
+#: services/dictation/src/online.rs
+msgid "{name} didn’t accept the key. Check it in the Dictation settings."
+msgstr "{name} ने कुंजी स्वीकार नहीं की। इसे डिक्टेशन सेटिंग्ज़ में जाँचें।"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t have the model “{model}”."
+msgstr "{name} में मॉडल “{model}” नहीं है।"
+
+#: services/dictation/src/online.rs
+msgid "{name} doesn’t accept more requests from you at the moment."
+msgstr "{name} इस समय आपके और अनुरोध स्वीकार नहीं कर रहा है।"
+
+#: services/dictation/src/online.rs
+msgid "{name} says: {text}"
+msgstr "{name} का संदेश: {text}"
+
+#: services/dictation/src/online.rs
+msgid "{name} answered with status {status}."
+msgstr "{name} ने स्थिति {status} के साथ जवाब दिया।"
+
+#: services/dictation/src/online.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "इसके लिए curl ज़रूरी है, जो इंस्टॉल नहीं है।"
+
+#: services/dictation/src/online.rs
+msgid "The answer of {name} isn’t the text of a recording."
+msgstr "{name} का जवाब किसी रिकॉर्डिंग का टेक्स्ट नहीं है।"
+
+#: services/dictation/src/service.rs
+msgid "What you say is turned into text on this computer. It isn’t recorded or sent anywhere."
+msgstr "आप जो बोलते हैं, वह इसी कंप्यूटर पर टेक्स्ट में बदला जाता है। उसे न रिकॉर्ड किया जाता है, न कहीं भेजा जाता है।"
+
+#: services/dictation/src/service.rs
+msgid "What you say is sent to {who}, which turns it into text."
+msgstr "आप जो बोलते हैं, वह {who} को भेजा जाता है, जो उसे टेक्स्ट में बदलता है।"
+
+#: services/dictation/src/service.rs
+msgid "Allow Dictation to use the microphone?"
+msgstr "डिक्टेशन को माइक्रोफ़ोन का उपयोग करने की अनुमति दें?"
+
+#: services/dictation/src/service.rs
+msgid "The speech recognizer can’t be found."
+msgstr "स्पीच पहचानने वाला प्रोग्राम नहीं मिला।"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be stored: {error}"
+msgstr "कुंजी स्टोर नहीं की जा सकती: {error}"
+
+#: services/dictation/src/service.rs
+msgid "The key can’t be removed: {error}"
+msgstr "कुंजी हटाई नहीं जा सकती: {error}"
+
+#: services/dictation/src/service.rs
+msgid "Dictation isn’t available"
+msgstr "डिक्टेशन उपलब्ध नहीं है"
+
+#: services/dictation/src/service.rs
+msgid "The microphone is silent. Check that it’s connected and not muted."
+msgstr "माइक्रोफ़ोन से कोई आवाज़ नहीं आ रही। जाँचें कि वह कनेक्टेड है और म्यूट नहीं है।"
+
+#: services/dictation/src/service.rs
+msgid "Writing…"
+msgstr "लिखा जा रहा है…"
+
+#: services/dictation/src/service.rs
+msgid "Select a text field"
+msgstr "कोई टेक्स्ट फ़ील्ड चुनें"
+
+#: services/dictation/src/service.rs
+msgid "Starting…"
+msgstr "शुरू हो रहा है…"
+
+#: services/dictation/src/service.rs
+msgid "Listening"
+msgstr "सुन रहा है"
+
+#: services/dictation/src/sherpa.rs
+msgid "The speech model can’t be opened."
+msgstr "स्पीच मॉडल नहीं खोला जा सकता।"

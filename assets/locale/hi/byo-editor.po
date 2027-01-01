@@ -1,0 +1,524 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "यह फ़ोल्डर है।"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "यह सामान्य फ़ाइल नहीं है।"
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "फ़ाइल का आकार {size} है। टेक्स्ट संपादक {largest} तक की फ़ाइलें खोल सकता है।"
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "दस्तावेज़ में इतना ज़्यादा टेक्स्ट है कि उसे शैलियों के साथ नहीं दिखाया जा सकता।"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "यह टेक्स्ट फ़ाइल नहीं है।"
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "फ़ाइल अब मौजूद नहीं है।"
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "आपको इस फ़ाइल को ऐक्सेस करने की अनुमति नहीं है।"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "डिस्क भर गई है।"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "डिस्क केवल पढ़ने योग्य है।"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — केवल पढ़ने योग्य"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — संपादित"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "प्लेन टेक्स्ट बनाएँ"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "मेन्यू साफ़ करें"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "मुख्य टेक्स्ट"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "बोल्ड"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "इटैलिक"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "अंडरलाइन"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "स्ट्राइकथ्रू"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "बुलेट वाली सूची"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "नंबर वाली सूची"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "टेक्स्ट शैली"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "सूचियाँ"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "लिंक जोड़ें"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "नहीं मिला"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{all, number} में से {at, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} मिला"
+msgstr[1] "{count} मिले"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "छोटे-बड़े अक्षर मिलाएँ"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "इससे बदलें"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "दस्तावेज़ का फ़ॉन्ट"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "प्लेन टेक्स्ट का फ़ॉन्ट"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "यह फ़ाइल संपादित करने के लिए बहुत बड़ी है। सिर्फ़ पहली {count, number} पंक्तियाँ दिखाई गई हैं।"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "यह फ़ाइल संपादित करने के लिए बहुत बड़ी है।"
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "पंक्ति {line, number}, कॉलम {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "{words, plural, one {# शब्द} other {# शब्द}} और {characters, plural, one {# वर्ण} other {# वर्ण}} चुने गए"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} पंक्ति"
+msgstr[1] "{count} पंक्तियाँ"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} शब्द"
+msgstr[1] "{count} शब्द"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} वर्ण"
+msgstr[1] "{count} वर्ण"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "फ़ाइल अब मौजूद नहीं है"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "मेरा संस्करण रखें"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "नया संस्करण लोड करें"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "फिर भी सेव करें"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "UTF-8 के रूप में सेव करें"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "कन्वर्ट करें"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "मूल रूप में लौटाएँ"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "लिंक सेट करें"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "लिंक हटाएँ"
+
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "जाएँ"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "“{name}” में किए गए बदलाव सेव करें?"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "सेव न करने पर आपके बदलाव खो जाएँगे।"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "“{name}” को किसी दूसरे ऐप ने बदल दिया"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "नया संस्करण लोड करने पर आपके बदलाव खो जाएँगे।"
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "आप नया संस्करण लोड कर सकते हैं या अपना रख सकते हैं।"
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "आपके खोलने के बाद फ़ाइल बदल गई है। क्या आप इसे अपने संस्करण से बदलना चाहते हैं?"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}” में ऐसी सामग्री है जिसे सेव नहीं किया जा सकता"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "टेक्स्ट संपादक यह सेव नहीं कर सकता: {things}। मूल फ़ाइल बनाए रखने के लिए इसे किसी दूसरी फ़ाइल के रूप में सेव करें।"
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "“{c}” इस फ़ाइल में सेव नहीं किया जा सकता"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "फ़ाइल {encoding} का उपयोग करती है, जिसमें यह वर्ण शामिल नहीं है। UTF-8 सभी वर्णों को सपोर्ट करता है।"
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "प्लेन टेक्स्ट में बदलें?"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "शैलियाँ, लिंक, सूचियाँ और पूर्ववत करने का इतिहास खो जाएँगे।"
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "“{name}” को सेव किए गए संस्करण पर लौटाएँ?"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "पिछली बार सेव करने के बाद किए गए बदलाव खो जाएँगे।"
+
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "लिंक"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "वेब या ईमेल पता डालें।"
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "पंक्ति पर जाएँ"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "1 से {count, number} तक की कोई पंक्ति संख्या डालें।"
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "रिच टेक्स्ट"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "नया टेक्स्ट दस्तावेज़"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "नया रिच टेक्स्ट दस्तावेज़"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "हालिया खोलें"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "सेव किए गए संस्करण पर लौटाएँ"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "ढूँढें और बदलें…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "पंक्ति पर जाएँ…"
+
+#: apps/editor/src/lib.rs
+msgid "Code"
+msgstr "कोड"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "लिंक जोड़ें…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "शीर्षक 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "शीर्षक 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "शीर्षक 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "कोड ब्लॉक"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "फ़ॉन्ट…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "रिच टेक्स्ट बनाएँ"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "पंक्तियाँ रैप करें"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "मोनोस्पेस फ़ॉन्ट"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "और बड़ा"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "और छोटा"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "डिफ़ॉल्ट आकार"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "फ़ाइलें टैब में खोलें"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "टेक्स्ट संपादक"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "बिना शीर्षक {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "“{name}” खुल रहा है"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "शेयर किया गया टेक्स्ट"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” को नहीं खोला जा सका"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "“{name}” को सेव किया जा रहा है"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "“{name}” को सेव नहीं किया जा सका"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "इस रूप में सेव करें"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "फ़ाइल नहीं खोली जा सकी"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} की कॉपी"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "कई स्तर तक नेस्ट किए गए समूह"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "चिह्न"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "पुरानी एन्कोडिंग के वर्ण"
+
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "रंग"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "सुपरस्क्रिप्ट और सबस्क्रिप्ट"
+
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "तस्वीरें"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "हेडर और फ़ुटर"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "फ़ुटनोट"
+
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "कमेंट"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "डिलीट किया गया टेक्स्ट"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "पेज ब्रेक"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "तालिकाएँ"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "आकार सीमा के बाद का सब कुछ"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "सूची के स्तर"
+
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "अलाइनमेंट"
+
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "इंडेंट"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "फ़ॉन्ट और आकार"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "प्लेन टेक्स्ट"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "पंक्तियाँ रैप करें"
+
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "विंडो"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "फ़ाइलें टैब में खोलें"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "अलग-अलग विंडो के बजाय"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "न पढ़े जा सकने वाले वर्ण"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "अलग-अलग तरह के पंक्ति-अंत"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "कंट्रोल वर्ण"

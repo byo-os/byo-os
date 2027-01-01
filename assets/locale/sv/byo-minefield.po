@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Beginner"
+msgstr "Nybörjare"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Intermediate"
+msgstr "Medel"
+
+#: apps/minefield/src/board.rs
+#: apps/minefield/src/draw.rs
+msgid "Expert"
+msgstr "Expert"
+
+#: apps/minefield/src/draw.rs
+msgctxt "menu"
+msgid "Game"
+msgstr "Spel"
+
+#: apps/minefield/src/draw.rs
+msgid "New Game"
+msgstr "Nytt spel"
+
+#: apps/minefield/src/draw.rs
+msgid "Question Marks"
+msgstr "Frågetecken"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times…"
+msgstr "Bästa tider …"
+
+#: apps/minefield/src/draw.rs
+msgid "How to Play"
+msgstr "Så här spelar du"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/lib.rs
+msgid "Minefield"
+msgstr "Minfält"
+
+#: apps/minefield/src/draw.rs
+msgid "Level"
+msgstr "Nivå"
+
+#: apps/minefield/src/draw.rs
+msgid "Best Times"
+msgstr "Bästa tider"
+
+#: apps/minefield/src/draw.rs
+msgid "Custom Field"
+msgstr "Eget spelfält"
+
+#: apps/minefield/src/draw.rs
+msgid "{level}: {count} second. Enter your name."
+msgid_plural "{level}: {count} seconds. Enter your name."
+msgstr[0] "{level}: {count} sekund. Ange ditt namn."
+msgstr[1] "{level}: {count} sekunder. Ange ditt namn."
+
+#: apps/minefield/src/draw.rs
+msgid "New Best Time"
+msgstr "Ny bästa tid"
+
+#: apps/minefield/src/draw.rs
+#: apps/minefield/src/saved.rs
+msgid "Anonymous"
+msgstr "Anonym"
+
+#: apps/minefield/src/draw.rs
+msgid "Height"
+msgstr "Höjd"
+
+#: apps/minefield/src/draw.rs
+msgid "Width"
+msgstr "Bredd"
+
+#: apps/minefield/src/draw.rs
+msgid "Mines"
+msgstr "Minor"
+
+#: apps/minefield/src/draw.rs
+msgid "{count} second"
+msgid_plural "{count} seconds"
+msgstr[0] "{count} sekund"
+msgstr[1] "{count} sekunder"
+
+#: apps/minefield/src/draw.rs
+msgid "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The first cell is always safe."
+msgstr "Öppna alla rutor utan mina. En siffra visar hur många minor som finns i de åtta rutorna runt den. Den första rutan är alltid säker."
+
+#: apps/minefield/src/draw.rs
+msgid "Press a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click."
+msgstr "Klicka på en ruta för att öppna den. Högerklicka för att flagga en ruta som du tror har en mina, och igen för ett frågetecken eller inget. På en styrplatta håller du ned Ctrl eller ⌘ och klickar."
+
+#: apps/minefield/src/draw.rs
+msgid "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or double-click it to uncover all other cells around it. If a flag is wrong, you lose."
+msgstr "Om en siffra har så många flaggor runt sig kan du trycka på båda musknapparna på den, mittenklicka, skiftklicka eller dubbelklicka på den för att öppna alla andra rutor runt den. Om en flagga är fel förlorar du."
+
+#: apps/minefield/src/draw.rs
+msgid "On a touchscreen, press a cell to uncover it, press a number to uncover the cells around it, and hold a cell to flag it."
+msgstr "På en pekskärm trycker du på en ruta för att öppna den, trycker på en siffra för att öppna rutorna runt den och håller ned en ruta för att flagga den."
+
+#: apps/minefield/src/draw.rs
+msgid "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. Press the face to start a new game."
+msgstr "Den vänstra räknaren visar hur många minor som inte har flaggats än och den högra hur många sekunder som har gått. Klicka på ansiktet för att starta ett nytt spel."
+
+#: apps/minefield/src/draw.rs
+msgid "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to flag a cell, and F2 to start a new game."
+msgstr "Tangentbord: använd piltangenterna för att flytta. Tryck på mellanslag eller retur för att öppna en ruta eller alla rutor runt en siffra, på F för att flagga en ruta och på F2 för att starta ett nytt spel."
+
+#: apps/minefield/src/settings.rs
+msgid "Question marks"
+msgstr "Frågetecken"
+
+#: apps/minefield/src/settings.rs
+msgid "For cells you aren’t sure about"
+msgstr "För rutor som du är osäker på"

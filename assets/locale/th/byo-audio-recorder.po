@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "การบันทึกใหม่"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "ตัดแต่ง"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "การเล่น"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "เล่นหรือพัก"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "ข้ามกลับ 10 วินาที"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "ข้ามไปข้างหน้า 10 วินาที"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "ไปที่จุดเริ่มต้น"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "เครื่องบันทึกเสียง"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "ส่งออก"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "บันทึกเสียง"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "ไมโครโฟนเริ่มต้น"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "เสียงพูด (โมโน, 16 บิต)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "ดนตรี (สเตอริโอ, 24 บิต)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "ไม่มีการบันทึก"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "กดปุ่มสีแดงเพื่อเริ่ม การบันทึกจะถูกเก็บไว้ตลอดขณะที่คุณบันทึก"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "เลือก “บันทึกเสียง” เพื่อเริ่ม การบันทึกจะถูกเก็บไว้ตลอดขณะที่คุณบันทึก"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "ไม่ได้เลือกการบันทึก"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "กำลังบันทึกไฟล์…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "กำลังรอไมโครโฟน…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "กำลังบันทึกเสียง"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "ไม่มีเสียงจากไมโครโฟน"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "ไม่มีเสียงจากไมโครโฟน ไมโครโฟนอาจปิดเสียงอยู่ หรืออาจเลือกไมโครโฟนตัวอื่นไว้"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "ลากที่จับเพื่อเลือกส่วนที่จะเก็บไว้"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "จะเก็บไว้ {length}"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "กำลังตัดแต่ง…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "หยุดบันทึกเสียง"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (ต้นฉบับ)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "ไม่รองรับรูปแบบ “.{kind}”"
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "คุณส่งออกไฟล์ WAV ได้โดยไม่ต้องใช้โปรแกรมนี้"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "เริ่ม ffmpeg ไม่ได้: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg ล้มเหลวโดยไม่มีข้อความแสดงข้อผิดพลาด"
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "การบันทึกนี้ถูกขัดจังหวะและกู้คืนแล้ว โดยมีทุกอย่างจนถึงจุดที่ถูกขัดจังหวะ"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "เปลี่ยนชื่อการบันทึกไม่ได้: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "ย้ายการบันทึกไปที่ถังขยะไม่ได้: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "ส่งออกการบันทึก"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "ส่งออก “{name}” ไม่ได้ {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "การบันทึก {date} เวลา {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "เริ่มบันทึกเสียงไม่ได้: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "เปิดไฟล์ไม่ได้: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "ตัดแต่งการบันทึกไม่ได้: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "กำลังส่งออก “{name}”"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "เสียงพูด"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "โฟลเดอร์ของแอป"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "คุณภาพ"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "เก็บการบันทึกไว้ที่"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "เลิกทำการย้ายไปที่ถังขยะ"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "เลิกทำการตัดแต่ง"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "ทำการย้ายไปที่ถังขยะกลับมาใหม่"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "ทำการตัดแต่งกลับมาใหม่"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "การบันทึกไม่ได้อยู่ในถังขยะแล้ว"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "กู้คืน “{name}” ไม่ได้ {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "ถึงความยาวสูงสุดของไฟล์ WAV แล้ว"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "ไม่ใช่ไฟล์ WAV"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "ไม่ได้บันทึกด้วยแอปนี้"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "จะไม่มีอะไรเหลือ"

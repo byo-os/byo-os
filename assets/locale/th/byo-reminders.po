@@ -1,0 +1,518 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New Reminder"
+msgstr "เตือนความจำใหม่"
+
+#: apps/reminders/src/draw.rs
+msgid "New Subtask"
+msgstr "งานย่อยใหม่"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "New List"
+msgstr "รายการใหม่"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "Reminder"
+msgstr "เตือนความจำ"
+
+#: apps/reminders/src/draw.rs
+msgid "Completed"
+msgstr "เสร็จแล้ว"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Flagged"
+msgstr "ติดธงไว้"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Details"
+msgstr "แสดงรายละเอียด"
+
+#: apps/reminders/src/draw.rs
+msgid "Due Date"
+msgstr "วันครบกำหนด"
+
+#: apps/reminders/src/draw.rs
+msgid "Priority"
+msgstr "ความสำคัญ"
+
+#: apps/reminders/src/draw.rs
+msgid "Move To"
+msgstr "ย้ายไปที่"
+
+#: apps/reminders/src/draw.rs
+msgid "Indent Reminder"
+msgstr "เยื้องเตือนความจำเข้า"
+
+#: apps/reminders/src/draw.rs
+msgid "Outdent Reminder"
+msgstr "เยื้องเตือนความจำออก"
+
+#: apps/reminders/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "รายการ"
+
+#: apps/reminders/src/draw.rs
+msgid "Icon"
+msgstr "ไอคอน"
+
+#: apps/reminders/src/draw.rs
+msgid "Delete List"
+msgstr "ลบรายการ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort Manually"
+msgstr "จัดเรียงเอง"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Due Date"
+msgstr "จัดเรียงตามวันครบกำหนด"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Priority"
+msgstr "จัดเรียงตามความสำคัญ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/shown.rs
+msgid "Sort by Title"
+msgstr "จัดเรียงตามชื่อเรื่อง"
+
+#: apps/reminders/src/draw.rs
+msgid "Show Completed"
+msgstr "แสดงที่เสร็จแล้ว"
+
+#: apps/reminders/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/settings.rs
+msgid "Scheduled"
+msgstr "กำหนดเวลาไว้"
+
+#: apps/reminders/src/draw.rs
+msgid "This Evening"
+msgstr "เย็นนี้"
+
+#: apps/reminders/src/draw.rs
+msgid "In a Week"
+msgstr "ในหนึ่งสัปดาห์"
+
+#: apps/reminders/src/draw.rs
+msgid "No Date"
+msgstr "ไม่มีวันที่"
+
+#: apps/reminders/src/draw.rs
+msgid "Blue"
+msgstr "น้ำเงิน"
+
+#: apps/reminders/src/draw.rs
+msgid "Turquoise"
+msgstr "เทอร์ควอยซ์"
+
+#: apps/reminders/src/draw.rs
+msgid "Green"
+msgstr "เขียว"
+
+#: apps/reminders/src/draw.rs
+msgid "Gold"
+msgstr "ทอง"
+
+#: apps/reminders/src/draw.rs
+msgid "Orange"
+msgstr "ส้ม"
+
+#: apps/reminders/src/draw.rs
+msgid "Red"
+msgstr "แดง"
+
+#: apps/reminders/src/draw.rs
+msgid "Pink"
+msgstr "ชมพู"
+
+#: apps/reminders/src/draw.rs
+msgid "Purple"
+msgstr "ม่วง"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#. The icon of a house
+#: apps/reminders/src/draw.rs
+msgid "Work"
+msgstr "งาน"
+
+#: apps/reminders/src/draw.rs
+msgid "School"
+msgstr "โรงเรียน"
+
+#: apps/reminders/src/draw.rs
+msgid "Shopping"
+msgstr "ซื้อของ"
+
+#: apps/reminders/src/draw.rs
+msgid "Food"
+msgstr "อาหาร"
+
+#: apps/reminders/src/draw.rs
+msgid "Gifts"
+msgstr "ของขวัญ"
+
+#: apps/reminders/src/draw.rs
+msgid "Birthdays"
+msgstr "วันเกิด"
+
+#: apps/reminders/src/draw.rs
+msgid "Travel"
+msgstr "ท่องเที่ยว"
+
+#: apps/reminders/src/draw.rs
+msgid "Books"
+msgstr "หนังสือ"
+
+#: apps/reminders/src/draw.rs
+msgid "Sports"
+msgstr "กีฬา"
+
+#: apps/reminders/src/draw.rs
+msgid "Health"
+msgstr "สุขภาพ"
+
+#: apps/reminders/src/draw.rs
+msgid "Pets"
+msgstr "สัตว์เลี้ยง"
+
+#: apps/reminders/src/draw.rs
+msgid "Garden"
+msgstr "สวน"
+
+#: apps/reminders/src/draw.rs
+msgid "Repairs"
+msgstr "งานซ่อม"
+
+#: apps/reminders/src/draw.rs
+msgid "Money"
+msgstr "เงิน"
+
+#: apps/reminders/src/draw.rs
+msgid "Star"
+msgstr "ดาว"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Reminders"
+msgstr "เตือนความจำ"
+
+#: apps/reminders/src/draw.rs
+msgid "Flag"
+msgstr "ติดธง"
+
+#: apps/reminders/src/draw.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/reminders/src/draw.rs
+msgid "Low priority"
+msgstr "ความสำคัญต่ำ"
+
+#: apps/reminders/src/draw.rs
+msgid "Medium priority"
+msgstr "ความสำคัญปานกลาง"
+
+#: apps/reminders/src/draw.rs
+msgid "High priority"
+msgstr "ความสำคัญสูง"
+
+#: apps/reminders/src/draw.rs
+msgid "Kept as text"
+msgstr "เก็บเป็นข้อความ"
+
+#: apps/reminders/src/draw.rs
+msgid "Use Dates"
+msgstr "ใช้วันที่"
+
+#: apps/reminders/src/draw.rs
+msgid "Keep as Text"
+msgstr "เก็บเป็นข้อความ"
+
+#: apps/reminders/src/draw.rs
+msgid "The calendar service isn’t running"
+msgstr "บริการปฏิทินไม่ได้ทำงานอยู่"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders for Today"
+msgstr "ไม่มีเตือนความจำสำหรับวันนี้"
+
+#: apps/reminders/src/draw.rs
+msgid "No Completed Reminders"
+msgstr "ไม่มีเตือนความจำที่เสร็จแล้ว"
+
+#: apps/reminders/src/draw.rs
+msgid "No Flagged Reminders"
+msgstr "ไม่มีเตือนความจำที่ติดธง"
+
+#: apps/reminders/src/draw.rs
+msgid "No Scheduled Reminders"
+msgstr "ไม่มีเตือนความจำที่กำหนดเวลาไว้"
+
+#: apps/reminders/src/draw.rs
+msgid "No Reminders"
+msgstr "ไม่มีเตือนความจำ"
+
+#: apps/reminders/src/draw.rs
+msgid "Reminder"
+msgstr "เตือนความจำ"
+
+#: apps/reminders/src/draw.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/reminders/src/draw.rs
+msgid "Due"
+msgstr "ครบกำหนด"
+
+#: apps/reminders/src/draw.rs
+msgid "Repeat"
+msgstr "ทำซ้ำ"
+
+#: apps/reminders/src/draw.rs
+msgid "Until"
+msgstr "จนถึง"
+
+#: apps/reminders/src/draw.rs
+msgid "Date or “{example}”"
+msgstr "วันที่ หรือ “{example}”"
+
+#: apps/reminders/src/draw.rs
+msgid "Remind"
+msgstr "เตือน"
+
+#: apps/reminders/src/draw.rs
+#: apps/reminders/src/lib.rs
+msgid "Tags"
+msgstr "แท็ก"
+
+#: apps/reminders/src/draw.rs
+msgid "home, garden"
+msgstr "บ้าน, สวน"
+
+#: apps/reminders/src/draw.rs
+msgid "Link"
+msgstr "ลิงก์"
+
+#: apps/reminders/src/draw.rs
+msgid "Add Subtask"
+msgstr "เพิ่มงานย่อย"
+
+#: apps/reminders/src/lib.rs
+msgid "The calendar service isn’t running, or Reminders isn’t allowed to use it."
+msgstr "บริการปฏิทินไม่ได้ทำงานอยู่ หรือเตือนความจำไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/reminders/src/lib.rs
+msgid "You don’t have permission to change this list."
+msgstr "คุณไม่มีสิทธิ์เปลี่ยนแปลงรายการนี้"
+
+#: apps/reminders/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/reminders/src/lib.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}"
+msgstr "ครบกำหนด {date}"
+
+#: apps/reminders/src/lib.rs
+msgid "Due {date}, {time}"
+msgstr "ครบกำหนด {date} {time}"
+
+#: apps/reminders/src/lib.rs
+msgid "Calendars"
+msgstr "ปฏิทิน"
+
+#: apps/reminders/src/settings.rs
+msgid "First list"
+msgstr "รายการแรก"
+
+#: apps/reminders/src/settings.rs
+msgid "At 7:00"
+msgstr "เวลา 7:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 8:00"
+msgstr "เวลา 8:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 9:00"
+msgstr "เวลา 9:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 10:00"
+msgstr "เวลา 10:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 12:00"
+msgstr "เวลา 12:00"
+
+#: apps/reminders/src/settings.rs
+msgid "At 18:00"
+msgstr "เวลา 18:00"
+
+#: apps/reminders/src/settings.rs
+msgid "Default view"
+msgstr "มุมมองเริ่มต้น"
+
+#: apps/reminders/src/settings.rs
+msgid "Show completed reminders"
+msgstr "แสดงเตือนความจำที่เสร็จแล้ว"
+
+#: apps/reminders/src/settings.rs
+msgid "New reminders"
+msgstr "เตือนความจำใหม่"
+
+#: apps/reminders/src/settings.rs
+msgid "Default list"
+msgstr "รายการเริ่มต้น"
+
+#: apps/reminders/src/settings.rs
+msgid "If no list is selected"
+msgstr "หากไม่ได้เลือกรายการ"
+
+#: apps/reminders/src/settings.rs
+msgid "Remind me"
+msgstr "เตือนฉัน"
+
+#: apps/reminders/src/settings.rs
+msgid "For reminders with a date but no time"
+msgstr "สำหรับเตือนความจำที่มีวันที่แต่ไม่มีเวลา"
+
+#: apps/reminders/src/shown.rs
+msgid "Overdue"
+msgstr "เลยกำหนด"
+
+#: apps/reminders/src/shown.rs
+msgid "Unknown date"
+msgstr "ไม่ทราบวันที่"
+
+#: apps/reminders/src/words.rs
+msgid "Every day"
+msgid_plural "Every {count} days"
+msgstr[0] "ทุก {count} วัน"
+
+#: apps/reminders/src/words.rs
+msgid "Every weekday"
+msgstr "ทุกวันทำงาน"
+
+#: apps/reminders/src/words.rs
+msgid "Every week"
+msgid_plural "Every {count} weeks"
+msgstr[0] "ทุก {count} สัปดาห์"
+
+#: apps/reminders/src/words.rs
+msgid "Every 2 weeks"
+msgstr "ทุก 2 สัปดาห์"
+
+#: apps/reminders/src/words.rs
+msgid "Every month"
+msgid_plural "Every {count} months"
+msgstr[0] "ทุก {count} เดือน"
+
+#: apps/reminders/src/words.rs
+msgid "Every year"
+msgid_plural "Every {count} years"
+msgstr[0] "ทุก {count} ปี"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 9:00"
+msgstr "ในวันนั้น เวลา 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "On the day at 18:00"
+msgstr "ในวันนั้น เวลา 18:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before at 9:00"
+msgstr "1 วันก่อน เวลา 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "1 week before at 9:00"
+msgstr "1 สัปดาห์ก่อน เวลา 9:00"
+
+#: apps/reminders/src/words.rs
+msgid "When due"
+msgstr "เมื่อครบกำหนด"
+
+#: apps/reminders/src/words.rs
+msgid "5 minutes before"
+msgstr "5 นาทีก่อน"
+
+#: apps/reminders/src/words.rs
+msgid "15 minutes before"
+msgstr "15 นาทีก่อน"
+
+#: apps/reminders/src/words.rs
+msgid "30 minutes before"
+msgstr "30 นาทีก่อน"
+
+#: apps/reminders/src/words.rs
+msgid "1 hour before"
+msgstr "1 ชั่วโมงก่อน"
+
+#: apps/reminders/src/words.rs
+msgid "1 day before"
+msgstr "1 วันก่อน"
+
+#: apps/reminders/src/words.rs
+msgid "Low"
+msgstr "ต่ำ"
+
+#: apps/reminders/src/words.rs
+msgid "High"
+msgstr "สูง"
+
+#. {day} is a day such as “Tomorrow”, “Saturday” or “Thu, 24 Dec”.
+#: apps/reminders/src/words.rs
+msgid "{day} at {time}"
+msgstr "{day} เวลา {time}"
+
+#: apps/reminders/src/words.rs
+msgid "Repeats"
+msgstr "ทำซ้ำ"
+
+#. {days} are days of the week, such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "Every {days}"
+msgstr "ทุก {days}"
+
+#. {every} is how often, such as “Every 2 weeks”, and {days} are days such as “Mon and Thu”.
+#: apps/reminders/src/words.rs
+msgid "{every} on {days}"
+msgstr "{every} ใน {days}"
+
+#. {every} is how often, such as “Every month”.
+#: apps/reminders/src/words.rs
+msgid "{every} on the last day"
+msgstr "{every} ในวันสุดท้าย"
+
+#. {every} is how often, such as “Every 2 months”, and {day} the number of a day.
+#: apps/reminders/src/words.rs
+msgid "{every} on day {day}"
+msgstr "{every} ในวันที่ {day}"

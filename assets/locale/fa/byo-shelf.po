@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "قفسه"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "پنهان کردن قفسه"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "موارد را اینجا رها کنید"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "برداشتن «{name}»"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "کشیدن همه"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "تصویر"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "مخاطب"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "متن"
+
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "مورد"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} مورد"
+msgstr[1] "{count} مورد"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} پرونده"
+msgstr[1] "{count} پرونده"

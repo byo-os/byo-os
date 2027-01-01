@@ -1,0 +1,234 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "New Recording"
+msgstr "Nieuwe opname"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trim"
+msgstr "Kort in"
+
+#: apps/audio-recorder/src/draw.rs
+msgctxt "menu"
+msgid "Playback"
+msgstr "Afspelen"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Play or Pause"
+msgstr "Speel af of pauzeer"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Back 10 Seconds"
+msgstr "Ga 10 seconden terug"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Skip Forward 10 Seconds"
+msgstr "Ga 10 seconden vooruit"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Go to Start"
+msgstr "Ga naar begin"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/main.rs
+msgid "Audio Recorder"
+msgstr "Audiorecorder"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Export"
+msgstr "Exporteer"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Record"
+msgstr "Neem op"
+
+#: apps/audio-recorder/src/draw.rs
+#: apps/audio-recorder/src/settings.rs
+msgid "Default microphone"
+msgstr "Standaardmicrofoon"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Speech (mono, 16-bit)"
+msgstr "Spraak (mono, 16-bits)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Music (stereo, 24-bit)"
+msgstr "Muziek (stereo, 24-bits)"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recordings"
+msgstr "Geen opnamen"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Press the red button to start. Your recording is saved as you go."
+msgstr "Druk op de rode knop om te starten. Je opname wordt tussentijds bewaard."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Choose Record to start. Your recording is saved as you go."
+msgstr "Kies ‘Neem op’ om te starten. Je opname wordt tussentijds bewaard."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No Recording Selected"
+msgstr "Geen opname geselecteerd"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Saving…"
+msgstr "Bewaren…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Waiting for the microphone…"
+msgstr "Wachten op de microfoon…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Recording"
+msgstr "Opname"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone."
+msgstr "Geen geluid van de microfoon."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "No sound from the microphone. It may be muted, or another one may be selected."
+msgstr "Geen geluid van de microfoon. Mogelijk staat het geluid ervan uit of is een andere geselecteerd."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Drag the handles to select the part to keep."
+msgstr "Sleep de grepen om te selecteren welk deel je wilt houden."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "{length} stay."
+msgstr "{length} blijft over."
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Trimming…"
+msgstr "Inkorten…"
+
+#: apps/audio-recorder/src/draw.rs
+msgid "Stop Recording"
+msgstr "Stop opname"
+
+#: apps/audio-recorder/src/export.rs
+msgid "WAV (original)"
+msgstr "WAV (origineel)"
+
+#: apps/audio-recorder/src/export.rs
+msgid "“.{kind}” isn’t a supported format."
+msgstr "‘.{kind}’ is geen ondersteund bestandsformaat."
+
+#: apps/audio-recorder/src/export.rs
+msgid "You can export WAV files without it."
+msgstr "WAV-bestanden kun je ook zonder exporteren."
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg couldn’t be started: {error}"
+msgstr "ffmpeg kon niet worden gestart: {error}"
+
+#: apps/audio-recorder/src/export.rs
+msgid "ffmpeg failed without an error message."
+msgstr "ffmpeg is mislukt zonder foutmelding."
+
+#: apps/audio-recorder/src/main.rs
+msgid "This recording was interrupted and has been recovered. It includes everything up to the interruption."
+msgstr "Deze opname is onderbroken en hersteld. Alles tot aan de onderbreking staat erop."
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t rename the recording: {error}"
+msgstr "Kan de naam van de opname niet wijzigen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t move the recording to the trash: {error}"
+msgstr "Kan de opname niet naar de prullenmand verplaatsen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Export Recording"
+msgstr "Exporteer opname"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t export “{name}”. {error}"
+msgstr "Kan ‘{name}’ niet exporteren. {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Recording {date} at {time}"
+msgstr "Opname {date} om {time}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t start recording: {error}"
+msgstr "Kan de opname niet starten: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t open Files: {error}"
+msgstr "Kan Bestanden niet openen: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Couldn’t trim the recording: {error}"
+msgstr "Kan de opname niet inkorten: {error}"
+
+#: apps/audio-recorder/src/main.rs
+msgid "Exporting “{name}”"
+msgstr "‘{name}’ exporteren"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Speech"
+msgstr "Spraak"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "App folder"
+msgstr "Appmap"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Microphone"
+msgstr "Microfoon"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Quality"
+msgstr "Kwaliteit"
+
+#: apps/audio-recorder/src/settings.rs
+msgid "Save recordings to"
+msgstr "Bewaar opnamen in"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Move to Trash"
+msgstr "Maak verplaatsing naar prullenmand ongedaan"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Undo Trim"
+msgstr "Maak inkorten ongedaan"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Move to Trash"
+msgstr "Verplaats opnieuw naar prullenmand"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Redo Trim"
+msgstr "Kort opnieuw in"
+
+#: apps/audio-recorder/src/undo.rs
+msgid "It’s no longer in the trash."
+msgstr "Het staat niet meer in de prullenmand."
+
+#: apps/audio-recorder/src/undo.rs
+msgid "Couldn’t restore “{name}”. {error}"
+msgstr "Kan ‘{name}’ niet terugzetten. {error}"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "the maximum length of a WAV file was reached"
+msgstr "de maximale lengte van een WAV-bestand is bereikt"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not a WAV file"
+msgstr "geen WAV-bestand"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "not recorded with this app"
+msgstr "niet met deze app opgenomen"
+
+#: apps/audio-recorder/src/wav.rs
+msgid "nothing would be left"
+msgstr "er zou niets overblijven"

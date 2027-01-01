@@ -1,0 +1,382 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation…"
+msgstr "Cuộc trò chuyện mới…"
+
+#: apps/chat/src/draw.rs
+msgid "Attach Files…"
+msgstr "Đính kèm tệp…"
+
+#: apps/chat/src/draw.rs
+msgid "Edit Last Message"
+msgstr "Sửa tin nhắn gần nhất"
+
+#: apps/chat/src/draw.rs
+msgctxt "menu"
+msgid "Conversation"
+msgstr "Cuộc trò chuyện"
+
+#: apps/chat/src/draw.rs
+msgid "Show Details"
+msgstr "Hiển thị chi tiết"
+
+#: apps/chat/src/draw.rs
+msgid "Next Conversation"
+msgstr "Cuộc trò chuyện tiếp theo"
+
+#: apps/chat/src/draw.rs
+msgid "Previous Conversation"
+msgstr "Cuộc trò chuyện trước"
+
+#: apps/chat/src/draw.rs
+msgid "Scroll to End"
+msgstr "Cuộn đến cuối"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Chat"
+msgstr "Trò chuyện"
+
+#: apps/chat/src/draw.rs
+msgid "New Conversation"
+msgstr "Cuộc trò chuyện mới"
+
+#: apps/chat/src/draw.rs
+msgid "{count} member"
+msgid_plural "{count} members"
+msgstr[0] "{count} thành viên"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversations"
+msgstr "Không có cuộc trò chuyện"
+
+#: apps/chat/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "Không có kết quả cho “{text}”"
+
+#: apps/chat/src/draw.rs
+msgid "Draft: {text}"
+msgstr "Bản nháp: {text}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "You"
+msgstr "Bạn"
+
+#: apps/chat/src/draw.rs
+msgid "Messages go to everyone in this group."
+msgstr "Tin nhắn được gửi đến mọi người trong nhóm này."
+
+#: apps/chat/src/draw.rs
+msgid "Say hello to {person}."
+msgstr "Gửi lời chào đến {person}."
+
+#: apps/chat/src/draw.rs
+msgid "No Messages"
+msgstr "Không có tin nhắn"
+
+#: apps/chat/src/draw.rs
+msgid "Messages can’t be shown, as the service for them isn’t running."
+msgstr "Không thể hiển thị tin nhắn vì dịch vụ tin nhắn không chạy."
+
+#: apps/chat/src/draw.rs
+msgid "Not Available"
+msgstr "Không khả dụng"
+
+#: apps/chat/src/draw.rs
+msgid "No Conversation Selected"
+msgstr "Chưa chọn cuộc trò chuyện"
+
+#: apps/chat/src/draw.rs
+msgid "Write to your people and groups."
+msgstr "Nhắn tin cho bạn bè và các nhóm của bạn."
+
+#: apps/chat/src/draw.rs
+msgid "Add Person…"
+msgstr "Thêm người…"
+
+#: apps/chat/src/draw.rs
+msgid "Add a person to write to them."
+msgstr "Thêm một người để nhắn tin cho họ."
+
+#. On a line above new messages
+#: apps/chat/src/draw.rs
+msgctxt "messages"
+msgid "New"
+msgstr "Mới"
+
+#: apps/chat/src/draw.rs
+msgid "Message deleted"
+msgstr "Tin nhắn đã bị xóa"
+
+#: apps/chat/src/draw.rs
+msgid "Message not available"
+msgstr "Tin nhắn không khả dụng"
+
+#: apps/chat/src/draw.rs
+msgid "Edited"
+msgstr "Đã sửa"
+
+#: apps/chat/src/draw.rs
+msgid "Sending…"
+msgstr "Đang gửi…"
+
+#: apps/chat/src/draw.rs
+msgid "Not saved"
+msgstr "Chưa lưu"
+
+#: apps/chat/src/draw.rs
+msgid "Not on this device"
+msgstr "Không có trên thiết bị này"
+
+#: apps/chat/src/draw.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} tin nhắn mới"
+
+#: apps/chat/src/draw.rs
+msgid "You aren’t in this group anymore."
+msgstr "Bạn không còn ở trong nhóm này."
+
+#: apps/chat/src/draw.rs
+msgid "You can’t write to {person} anymore."
+msgstr "Bạn không thể nhắn tin cho {person} nữa."
+
+#: apps/chat/src/draw.rs
+msgid "Edit message"
+msgstr "Sửa tin nhắn"
+
+#: apps/chat/src/draw.rs
+msgid "Reply to {person}"
+msgstr "Trả lời {person}"
+
+#. In the empty field for a message to this person or group
+#: apps/chat/src/draw.rs
+msgid "Message {name}"
+msgstr "Nhắn tin cho {name}"
+
+#: apps/chat/src/draw.rs
+#: apps/chat/src/main.rs
+msgid "Attach Files"
+msgstr "Đính kèm tệp"
+
+#: apps/chat/src/draw.rs
+msgid "Reactions"
+msgstr "Biểu cảm"
+
+#: apps/chat/src/draw.rs
+msgid "Send To"
+msgstr "Gửi đến"
+
+#: apps/chat/src/draw.rs
+msgid "No People"
+msgstr "Không có ai"
+
+#: apps/chat/src/draw.rs
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/chat/src/draw.rs
+msgid "Keeps it at the top of the list"
+msgstr "Giữ cuộc trò chuyện ở đầu danh sách"
+
+#: apps/chat/src/draw.rs
+msgid "Turns off notifications for it"
+msgstr "Tắt thông báo cho cuộc trò chuyện"
+
+#: apps/chat/src/draw.rs
+msgid "Members"
+msgstr "Thành viên"
+
+#: apps/chat/src/draw.rs
+msgid "Show Group in Settings"
+msgstr "Hiển thị nhóm trong Cài đặt"
+
+#: apps/chat/src/draw.rs
+msgid "Show in Settings"
+msgstr "Hiển thị trong Cài đặt"
+
+#: apps/chat/src/draw.rs
+msgid "Pictures and Files"
+msgstr "Hình và tệp"
+
+#: apps/chat/src/draw.rs
+msgid "None yet"
+msgstr "Chưa có"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be changed"
+msgstr "Không thể thay đổi tin nhắn"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be sent"
+msgstr "Không thể gửi tin nhắn"
+
+#: apps/chat/src/main.rs
+msgid "Compress a folder to send it."
+msgstr "Hãy nén thư mục để gửi."
+
+#: apps/chat/src/main.rs
+msgid "A message can have up to 20 files."
+msgstr "Một tin nhắn có thể có tối đa 20 tệp."
+
+#: apps/chat/src/main.rs
+msgid "Not everything could be attached"
+msgstr "Không thể đính kèm tất cả"
+
+#: apps/chat/src/main.rs
+msgid "The item couldn’t be opened"
+msgstr "Không thể mở mục"
+
+#: apps/chat/src/main.rs
+msgid "Files couldn’t be opened"
+msgstr "Không thể mở Tệp"
+
+#: apps/chat/src/main.rs
+msgid "Devices couldn’t be opened"
+msgstr "Không thể mở Thiết bị"
+
+#: apps/chat/src/main.rs
+msgid "The file couldn’t be saved"
+msgstr "Không thể lưu tệp"
+
+#: apps/chat/src/main.rs
+msgid "Reply"
+msgstr "Trả lời"
+
+#: apps/chat/src/main.rs
+msgid "Add Reaction…"
+msgstr "Thêm biểu cảm…"
+
+#: apps/chat/src/main.rs
+msgid "Send Again"
+msgstr "Gửi lại"
+
+#: apps/chat/src/main.rs
+msgid "The devices of everyone in this group are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Thiết bị của mọi người trong nhóm này cũng được yêu cầu xóa tin nhắn. Có thể đã có người đọc. Bạn không thể hoàn tác tác vụ này."
+
+#: apps/chat/src/main.rs
+msgid "The devices of the other person are asked to delete it, too. Someone may have read it already. You can’t undo this action."
+msgstr "Các thiết bị của người kia cũng được yêu cầu xóa tin nhắn. Có thể họ đã đọc. Bạn không thể hoàn tác tác vụ này."
+
+#: apps/chat/src/main.rs
+msgid "Delete this message?"
+msgstr "Xóa tin nhắn này?"
+
+#: apps/chat/src/main.rs
+msgid "The reaction couldn’t be added"
+msgstr "Không thể thêm biểu cảm"
+
+#: apps/chat/src/main.rs
+msgid "The conversation couldn’t be changed"
+msgstr "Không thể thay đổi cuộc trò chuyện"
+
+#: apps/chat/src/main.rs
+msgid "The message couldn’t be deleted"
+msgstr "Không thể xóa tin nhắn"
+
+#: apps/chat/src/main.rs
+msgid "Unmute"
+msgstr "Bật tiếng"
+
+#: apps/chat/src/main.rs
+msgid "Mark as Read"
+msgstr "Đánh dấu là đã đọc"
+
+#: apps/chat/src/main.rs
+msgid "The service for it isn’t responding."
+msgstr "Dịch vụ tin nhắn không phản hồi."
+
+#: apps/chat/src/main.rs
+msgid "The picture couldn’t be pasted"
+msgstr "Không thể dán hình"
+
+#: apps/chat/src/main.rs
+msgid "It couldn’t be saved: {error}"
+msgstr "Không thể lưu: {error}"
+
+#: apps/chat/src/model.rs
+msgid "You: {text}"
+msgstr "Bạn: {text}"
+
+#: apps/chat/src/model.rs
+msgid "{first}, {second} and {count} other"
+msgid_plural "{first}, {second} and {count} others"
+msgstr[0] "{first}, {second} và {count} người khác"
+
+#: apps/chat/src/model.rs
+msgid "{person} is writing…"
+msgstr "{person} đang viết…"
+
+#: apps/chat/src/model.rs
+msgid "{people} are writing…"
+msgstr "{people} đang viết…"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for the other devices"
+msgstr "Đang chờ các thiết bị khác"
+
+#: apps/chat/src/model.rs
+msgid "Waiting for {people}"
+msgstr "Đang chờ {people}"
+
+#: apps/chat/src/model.rs
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered to {people}"
+msgstr "Không gửi được đến {people}"
+
+#: apps/chat/src/model.rs
+msgid "Not delivered"
+msgstr "Không gửi được"
+
+#. The other person has read this message.
+#: apps/chat/src/model.rs
+msgid "Read"
+msgstr "Đã đọc"
+
+#: apps/chat/src/model.rs
+msgid "Read by {people}"
+msgstr "{people} đã đọc"
+
+#: apps/chat/src/model.rs
+msgid "Delivered"
+msgstr "Đã nhận"
+
+#: apps/chat/src/settings.rs
+msgid "Send read receipts"
+msgstr "Gửi xác nhận đã đọc"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see those of others"
+msgstr "Nếu tắt, bạn không thấy xác nhận của người khác"
+
+#: apps/chat/src/settings.rs
+msgid "Show others when you are writing"
+msgstr "Cho người khác thấy khi bạn đang viết"
+
+#: apps/chat/src/settings.rs
+msgid "If this is off, you don’t see when others are"
+msgstr "Nếu tắt, bạn không thấy khi người khác đang viết"
+
+#: apps/chat/src/settings.rs
+msgid "Show notifications"
+msgstr "Hiển thị thông báo"
+
+#: apps/chat/src/settings.rs
+msgid "Save pictures automatically"
+msgstr "Tự động lưu hình"
+
+#: apps/chat/src/settings.rs
+msgid "Up to 20 MB each"
+msgstr "Tối đa 20 MB mỗi hình"

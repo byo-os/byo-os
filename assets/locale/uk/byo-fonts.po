@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Шлях має бути абсолютним"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "Не вказано шрифту"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Цей шрифт не встановлено"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Без зарубок"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Із зарубками"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Моноширинні"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Рукописні"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Символи"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Емодзі"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Системний шрифт"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Системний моноширинний"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Усі шрифти"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Нещодавно використані"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} курсив"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Звичайний"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Курсив"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Жирний"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Жирний курсив"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Немає шрифтів"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Файл неповний"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Цей файл не є шрифтом"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Файл не має шрифтів або має їх забагато"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Вебшрифти (WOFF) установити неможливо. Скористайтеся версією TTF або OTF цього шрифту"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Файл завеликий"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Шрифт пошкоджено або він не підтримується"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Шрифт не має символів"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Шрифт не має символів, які можна ввести"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Шрифт не має назви"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Один зі шрифтів у цьому файлі пошкоджено"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "У файлі немає цього шрифту"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "Назва файлу має непідтримувані символи"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "«{name}» уже існує"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "«{name}» більше немає у Смітнику"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Файл не має назви"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Файли, назви яких починаються з крапки, установити неможливо"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "«{font}» — системний шрифт, його неможливо змінити"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "«{name}» не переміщувався у Смітник"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "«{file}» — символічне посилання, його неможливо перемістити"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Шрифти ще завантажуються"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Забагато запитів одночасно. Спробуйте ще раз за мить"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "Не вказано файлів"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "Шляхи мають бути абсолютними"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "За раз можна встановити не більше файлів, ніж {count}"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Установлення шрифтів"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Шрифти"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Вибрати"

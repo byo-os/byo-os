@@ -1,0 +1,520 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/editor/src/doc.rs
+msgid "This is a folder."
+msgstr "นี่เป็นโฟลเดอร์"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a regular file."
+msgstr "นี่ไม่ใช่ไฟล์ปกติ"
+
+#: apps/editor/src/doc.rs
+msgid "The file size is {size}. Text Editor can open files of up to {largest}."
+msgstr "ไฟล์มีขนาด {size} ตัวแก้ไขข้อความเปิดไฟล์ได้ไม่เกิน {largest}"
+
+#: apps/editor/src/doc.rs
+msgid "The document has too much text to display with styles."
+msgstr "เอกสารมีข้อความมากเกินกว่าจะแสดงพร้อมสไตล์ได้"
+
+#: apps/editor/src/doc.rs
+msgid "This isn’t a text file."
+msgstr "นี่ไม่ใช่ไฟล์ข้อความ"
+
+#: apps/editor/src/doc.rs
+msgid "The file no longer exists."
+msgstr "ไม่มีไฟล์นี้แล้ว"
+
+#: apps/editor/src/doc.rs
+msgid "You don’t have permission to access this file."
+msgstr "คุณไม่มีสิทธิ์เข้าถึงไฟล์นี้"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is full."
+msgstr "ดิสก์เต็ม"
+
+#: apps/editor/src/doc.rs
+msgid "The disk is read-only."
+msgstr "ดิสก์อ่านได้อย่างเดียว"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Read-Only"
+msgstr "{name} — อ่านอย่างเดียว"
+
+#: apps/editor/src/draw.rs
+msgid "{name} — Edited"
+msgstr "{name} — แก้ไขแล้ว"
+
+#: apps/editor/src/draw.rs
+msgid "Make Plain Text"
+msgstr "เปลี่ยนเป็นข้อความธรรมดา"
+
+#: apps/editor/src/draw.rs
+msgid "Clear Menu"
+msgstr "ล้างเมนู"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Body"
+msgstr "เนื้อความ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Bold"
+msgstr "ตัวหนา"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Italic"
+msgstr "ตัวเอียง"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Underline"
+msgstr "ขีดเส้นใต้"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+msgid "Strikethrough"
+msgstr "ขีดทับ"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Bulleted List"
+msgstr "รายการสัญลักษณ์หัวข้อย่อย"
+
+#: apps/editor/src/draw.rs
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Numbered List"
+msgstr "รายการลำดับเลข"
+
+#: apps/editor/src/draw.rs
+msgid "Text Style"
+msgstr "สไตล์ข้อความ"
+
+#: apps/editor/src/draw.rs
+msgid "Lists"
+msgstr "รายการ"
+
+#: apps/editor/src/draw.rs
+msgid "Add Link"
+msgstr "เพิ่มลิงก์"
+
+#: apps/editor/src/draw.rs
+msgid "Not found"
+msgstr "ไม่พบ"
+
+#: apps/editor/src/draw.rs
+msgid "{at, number} of {all, number}"
+msgstr "{at, number} จาก {all, number}"
+
+#. How often a text is in a document
+#: apps/editor/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "พบ {count} แห่ง"
+
+#: apps/editor/src/draw.rs
+msgid "Match case"
+msgstr "ตรงตามตัวพิมพ์เล็กใหญ่"
+
+#: apps/editor/src/draw.rs
+msgid "Replace with"
+msgstr "แทนที่ด้วย"
+
+#: apps/editor/src/draw.rs
+msgid "Document Font"
+msgstr "ฟอนต์เอกสาร"
+
+#: apps/editor/src/draw.rs
+msgid "Plain Text Font"
+msgstr "ฟอนต์ข้อความธรรมดา"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit. Only the first {count, number} lines are shown."
+msgstr "ไฟล์นี้มีขนาดใหญ่เกินกว่าจะแก้ไขได้ จึงแสดงเฉพาะ {count, number} บรรทัดแรก"
+
+#: apps/editor/src/draw.rs
+msgid "This file is too large to edit."
+msgstr "ไฟล์นี้มีขนาดใหญ่เกินกว่าจะแก้ไขได้"
+
+#: apps/editor/src/draw.rs
+msgid "Line {line, number}, column {column, number}"
+msgstr "บรรทัด {line, number} คอลัมน์ {column, number}"
+
+#: apps/editor/src/draw.rs
+msgid "{words, plural, one {# word} other {# words}} and {characters, plural, one {# character} other {# characters}} selected"
+msgstr "เลือกอยู่ {words, plural, other {# คำ}} และ {characters, plural, other {# อักขระ}}"
+
+#: apps/editor/src/draw.rs
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] "{count} บรรทัด"
+
+#: apps/editor/src/draw.rs
+msgid "{count} word"
+msgid_plural "{count} words"
+msgstr[0] "{count} คำ"
+
+#: apps/editor/src/draw.rs
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count} อักขระ"
+
+#: apps/editor/src/draw.rs
+msgid "The file no longer exists"
+msgstr "ไม่มีไฟล์นี้แล้ว"
+
+#: apps/editor/src/draw.rs
+msgid "Keep My Version"
+msgstr "เก็บเวอร์ชันของฉันไว้"
+
+#: apps/editor/src/draw.rs
+msgid "Load New Version"
+msgstr "โหลดเวอร์ชันใหม่"
+
+#: apps/editor/src/draw.rs
+msgid "Save Anyway"
+msgstr "บันทึกต่อไป"
+
+#: apps/editor/src/draw.rs
+msgid "Save as UTF-8"
+msgstr "บันทึกเป็น UTF-8"
+
+#: apps/editor/src/draw.rs
+msgid "Convert"
+msgstr "แปลง"
+
+#: apps/editor/src/draw.rs
+msgid "Revert"
+msgstr "ย้อนกลับ"
+
+#: apps/editor/src/draw.rs
+msgid "Set Link"
+msgstr "ตั้งค่าลิงก์"
+
+#: apps/editor/src/draw.rs
+msgid "Remove Link"
+msgstr "เอาลิงก์ออก"
+
+#: apps/editor/src/draw.rs
+msgid "Go"
+msgstr "ไป"
+
+#: apps/editor/src/draw.rs
+msgid "Save changes to “{name}”?"
+msgstr "บันทึกการเปลี่ยนแปลงใน “{name}” หรือไม่"
+
+#: apps/editor/src/draw.rs
+msgid "Your changes will be lost if you don’t save them."
+msgstr "การเปลี่ยนแปลงจะหายไปหากคุณไม่บันทึก"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” was changed by another app"
+msgstr "แอปอื่นเปลี่ยนแปลง “{name}”"
+
+#: apps/editor/src/draw.rs
+msgid "If you load the new version, your changes will be lost."
+msgstr "หากคุณโหลดเวอร์ชันใหม่ การเปลี่ยนแปลงของคุณจะหายไป"
+
+#: apps/editor/src/draw.rs
+msgid "You can load the new version or keep yours."
+msgstr "คุณโหลดเวอร์ชันใหม่หรือเก็บเวอร์ชันของคุณไว้ได้"
+
+#: apps/editor/src/draw.rs
+msgid "The file has changed since you opened it. Do you want to replace it with your version?"
+msgstr "ไฟล์เปลี่ยนแปลงไปแล้วตั้งแต่คุณเปิด ต้องการแทนที่ด้วยเวอร์ชันของคุณหรือไม่"
+
+#: apps/editor/src/draw.rs
+msgid "“{name}” contains content that can’t be saved"
+msgstr "“{name}” มีเนื้อหาที่บันทึกไม่ได้"
+
+#. {things} is a list such as “tables and page breaks”
+#: apps/editor/src/draw.rs
+msgid "Text Editor can’t save: {things}. To keep the original, save this as another file."
+msgstr "ตัวแก้ไขข้อความบันทึก {things} ไม่ได้ หากต้องการเก็บต้นฉบับไว้ ให้บันทึกเป็นไฟล์อื่น"
+
+#: apps/editor/src/draw.rs
+msgid "“{c}” can’t be saved in this file"
+msgstr "บันทึก “{c}” ในไฟล์นี้ไม่ได้"
+
+#: apps/editor/src/draw.rs
+msgid "The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."
+msgstr "ไฟล์นี้ใช้ {encoding} ซึ่งไม่มีอักขระนี้ UTF-8 รองรับอักขระทั้งหมด"
+
+#: apps/editor/src/draw.rs
+msgid "Convert to plain text?"
+msgstr "แปลงเป็นข้อความธรรมดาหรือไม่"
+
+#: apps/editor/src/draw.rs
+msgid "Styles, links, lists, and the undo history will be lost."
+msgstr "สไตล์ ลิงก์ รายการ และประวัติการเลิกทำจะหายไป"
+
+#: apps/editor/src/draw.rs
+msgid "Revert “{name}” to the saved version?"
+msgstr "ย้อนกลับ “{name}” เป็นเวอร์ชันที่บันทึกไว้หรือไม่"
+
+#: apps/editor/src/draw.rs
+msgid "Changes you made since you last saved will be lost."
+msgstr "การเปลี่ยนแปลงที่คุณทำหลังจากบันทึกครั้งล่าสุดจะหายไป"
+
+#: apps/editor/src/draw.rs
+msgid "Link"
+msgstr "ลิงก์"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a web or email address."
+msgstr "ป้อนที่อยู่เว็บหรือที่อยู่อีเมล"
+
+#: apps/editor/src/draw.rs
+msgid "Go to line"
+msgstr "ไปที่บรรทัด"
+
+#: apps/editor/src/draw.rs
+msgid "Enter a line number from 1 to {count, number}."
+msgstr "ป้อนหมายเลขบรรทัดตั้งแต่ 1 ถึง {count, number}"
+
+#: apps/editor/src/lib.rs
+msgid "Text"
+msgstr "ข้อความ"
+
+#: apps/editor/src/lib.rs
+msgid "Rich text"
+msgstr "Rich Text"
+
+#: apps/editor/src/lib.rs
+msgid "New Text Document"
+msgstr "เอกสารข้อความใหม่"
+
+#: apps/editor/src/lib.rs
+msgid "New Rich Text Document"
+msgstr "เอกสาร Rich Text ใหม่"
+
+#: apps/editor/src/lib.rs
+msgid "Open Recent"
+msgstr "เปิดล่าสุด"
+
+#: apps/editor/src/lib.rs
+msgid "Revert to Saved"
+msgstr "ย้อนกลับเป็นเวอร์ชันที่บันทึกไว้"
+
+#: apps/editor/src/lib.rs
+msgid "Find and Replace…"
+msgstr "ค้นหาและแทนที่…"
+
+#: apps/editor/src/lib.rs
+msgid "Go to Line…"
+msgstr "ไปที่บรรทัด…"
+
+#: apps/editor/src/lib.rs
+msgid "Code"
+msgstr "รหัส"
+
+#: apps/editor/src/lib.rs
+msgid "Add Link…"
+msgstr "เพิ่มลิงก์…"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 1"
+msgstr "หัวเรื่อง 1"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 2"
+msgstr "หัวเรื่อง 2"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Heading 3"
+msgstr "หัวเรื่อง 3"
+
+#: apps/editor/src/lib.rs
+#: apps/editor/src/styles.rs
+msgid "Code Block"
+msgstr "บล็อกโค้ด"
+
+#: apps/editor/src/lib.rs
+msgid "Font…"
+msgstr "ฟอนต์…"
+
+#: apps/editor/src/lib.rs
+msgid "Make Rich Text"
+msgstr "เปลี่ยนเป็น Rich Text"
+
+#: apps/editor/src/lib.rs
+msgid "Wrap Lines"
+msgstr "ตัดบรรทัดอัตโนมัติ"
+
+#: apps/editor/src/lib.rs
+msgid "Monospaced Font"
+msgstr "ฟอนต์ความกว้างคงที่"
+
+#: apps/editor/src/lib.rs
+msgid "Larger"
+msgstr "ใหญ่ขึ้น"
+
+#: apps/editor/src/lib.rs
+msgid "Smaller"
+msgstr "เล็กลง"
+
+#: apps/editor/src/lib.rs
+msgid "Default Size"
+msgstr "ขนาดเริ่มต้น"
+
+#: apps/editor/src/lib.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/editor/src/lib.rs
+msgid "Open Files in Tabs"
+msgstr "เปิดไฟล์ในแท็บ"
+
+#: apps/editor/src/lib.rs
+msgid "Text Editor"
+msgstr "ตัวแก้ไขข้อความ"
+
+#: apps/editor/src/lib.rs
+msgid "Untitled {count}"
+msgstr "ไม่มีชื่อ {count}"
+
+#: apps/editor/src/lib.rs
+msgid "Opening “{name}”"
+msgstr "กำลังเปิด “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "Shared Text"
+msgstr "ข้อความที่แชร์"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "เปิด “{name}” ไม่ได้"
+
+#: apps/editor/src/lib.rs
+msgid "Saving “{name}”"
+msgstr "กำลังบันทึก “{name}”"
+
+#: apps/editor/src/lib.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "บันทึก “{name}” ไม่ได้"
+
+#: apps/editor/src/lib.rs
+msgid "Save As"
+msgstr "บันทึกเป็น"
+
+#: apps/editor/src/lib.rs
+msgid "The file couldn’t be opened"
+msgstr "เปิดไฟล์ไม่ได้"
+
+#. The name of a file that was duplicated, without its ending
+#: apps/editor/src/lib.rs
+msgid "{name} copy"
+msgstr "{name} สำเนา"
+
+#: apps/editor/src/rtf.rs
+msgid "deeply nested groups"
+msgstr "กลุ่มที่ซ้อนกันหลายชั้น"
+
+#: apps/editor/src/rtf.rs
+msgid "symbols"
+msgstr "สัญลักษณ์"
+
+#: apps/editor/src/rtf.rs
+msgid "characters in an old encoding"
+msgstr "อักขระในการเข้ารหัสแบบเก่า"
+
+#: apps/editor/src/rtf.rs
+msgid "colors"
+msgstr "สี"
+
+#: apps/editor/src/rtf.rs
+msgid "superscript and subscript"
+msgstr "ตัวยกและตัวห้อย"
+
+#: apps/editor/src/rtf.rs
+msgid "pictures"
+msgstr "รูปภาพ"
+
+#: apps/editor/src/rtf.rs
+msgid "headers and footers"
+msgstr "หัวกระดาษและท้ายกระดาษ"
+
+#: apps/editor/src/rtf.rs
+msgid "footnotes"
+msgstr "เชิงอรรถ"
+
+#: apps/editor/src/rtf.rs
+msgid "comments"
+msgstr "ความคิดเห็น"
+
+#: apps/editor/src/rtf.rs
+msgid "deleted text"
+msgstr "ข้อความที่ลบ"
+
+#: apps/editor/src/rtf.rs
+msgid "page breaks"
+msgstr "ตัวแบ่งหน้า"
+
+#: apps/editor/src/rtf.rs
+msgid "tables"
+msgstr "ตาราง"
+
+#: apps/editor/src/rtf.rs
+msgid "everything after the size limit"
+msgstr "ทุกอย่างหลังจากขนาดสูงสุดที่รองรับ"
+
+#: apps/editor/src/rtf.rs
+msgid "list levels"
+msgstr "ระดับของรายการ"
+
+#: apps/editor/src/rtf.rs
+msgid "alignment"
+msgstr "การจัดแนว"
+
+#: apps/editor/src/rtf.rs
+msgid "indents"
+msgstr "การเยื้อง"
+
+#: apps/editor/src/rtf.rs
+msgid "fonts and sizes"
+msgstr "ฟอนต์และขนาด"
+
+#: apps/editor/src/settings.rs
+msgid "Plain text"
+msgstr "ข้อความธรรมดา"
+
+#: apps/editor/src/settings.rs
+msgid "Wrap lines"
+msgstr "ตัดบรรทัดอัตโนมัติ"
+
+#: apps/editor/src/settings.rs
+msgid "Windows"
+msgstr "หน้าต่าง"
+
+#: apps/editor/src/settings.rs
+msgid "Open files in tabs"
+msgstr "เปิดไฟล์ในแท็บ"
+
+#: apps/editor/src/settings.rs
+msgid "Instead of in separate windows"
+msgstr "แทนการเปิดในหน้าต่างแยก"
+
+#: apps/editor/src/text.rs
+msgid "unreadable characters"
+msgstr "อักขระที่อ่านไม่ได้"
+
+#: apps/editor/src/text.rs
+msgid "mixed line endings"
+msgstr "รูปแบบการจบบรรทัดที่ปะปนกัน"
+
+#: apps/editor/src/text.rs
+msgid "control characters"
+msgstr "อักขระควบคุม"

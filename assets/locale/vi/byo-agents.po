@@ -1,0 +1,559 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Phiên mới…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Phiên mới trong cùng thư mục"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Hiển thị các phiên trước đó"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Đính kèm tệp…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Gỡ bỏ khỏi danh sách"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Sao chép câu trả lời gần nhất"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Sao chép cuộc trò chuyện"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Dán hình ảnh hoặc tệp"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Tìm phiên…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Phiên"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Đi tới phiên đang chờ"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Phiên tiếp theo"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Phiên trước"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Cuộn đến cuối"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Tác nhân"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Thêm tác nhân…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Thêm từ kho đăng ký…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Quản lý tác nhân"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Hiển thị suy nghĩ"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Tác nhân"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Phiên mới"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} trong {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Các phiên trước đó"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Đang chờ bạn"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Đang làm việc…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Đang khởi động…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Cần đăng nhập"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Đã kết thúc"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Hiển thị trước đó"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Bắt đầu một phiên"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Các tác nhân như Claude Code và Codex làm việc trên các tệp trong một thư mục."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "{count, plural, =1 {Sẽ được gửi khi tác nhân xong: {first}} other {# tin nhắn sẽ được gửi khi tác nhân xong. Tiếp theo: {first}}}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Nhắn cho {name}. Nhập @ để thêm tệp"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Đính kèm tệp"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used}/{total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "Xếp hàng"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Thêm tác nhân"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Thêm từ kho đăng ký"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Mở liên kết"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} sẽ được tải về."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "hoặc {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} chưa được cài đặt."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Chọn một tác nhân"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "Tác nhân có thể đọc và thay đổi tệp trong thư mục này, cũng như chạy chương trình."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Ít thông tin hơn"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Bắt đầu"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "Tác nhân"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} đang chờ. Nếu một cửa sổ trình duyệt đã mở, hãy tiếp tục ở đó."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} tự xử lý việc đăng nhập và lưu những gì cần thiết. Ứng dụng này không bao giờ thấy mật khẩu hoặc khóa của bạn."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Tác nhân này không cho biết cách đăng nhập. Hãy chạy tác nhân một lần trong terminal để đăng nhập."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "không có đối số"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "Trong terminal: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "Trong terminal: {command}, với {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Thêm bất kỳ chương trình nào hỗ trợ Agent Client Protocol qua stdin và stdout. Trang web của chương trình thường có ghi lệnh."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Lệnh, chẳng hạn như my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Biến môi trường, chẳng hạn như NAME=value, mỗi dòng một biến"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Từ kho đăng ký…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Các tác nhân từ kho đăng ký Agent Client Protocol. Chúng do bên thứ ba tạo ra và không ai ở BYO/OS đã đánh giá chúng. Chúng được tải về khi bạn khởi động."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Đang tải danh sách…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "Không thể tải danh sách: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Tải về khi khởi động"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Đã cài đặt"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Chưa cài đặt"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Liên kết này do tác nhân viết. Liên kết dẫn đến:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Liên kết này do tác nhân viết. Đây không phải là trang web nên bạn chỉ có thể sao chép:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "Dịch vụ tác nhân không chạy"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Chọn một thư mục"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Thư mục này không tồn tại"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Không thể thực hiện việc đó"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "Dịch vụ tác nhân không trả lời."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Chọn thư mục cho tác nhân"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Dùng gần nhất"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Phiên mới"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Tác nhân"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Hiển thị suy nghĩ của tác nhân"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Thông báo khi tác nhân đã xong hoặc đang chờ"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Chỉ khi phiên của tác nhân không hiển thị"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "{count} dòng nữa"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Không thể hiển thị hình ảnh này ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Mới, {count} dòng"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Dòng {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "{count} dòng nữa không được hiển thị tại đây"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "Kết quả terminal không còn khả dụng"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "Đã hoàn tất"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Đã thoát với trạng thái {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Đã kết thúc bởi tín hiệu {signal}"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Đang chờ"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Đang chạy"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Không thành công"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "Đã dừng"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Nội dung nào đó"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Với {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Suy nghĩ"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} giây)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} phút)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Phiên này đã đóng"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Phiên này chưa bắt đầu"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "Đang khởi động {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Nếu chưa được cài đặt, tác nhân sẽ được tải về trước, việc này có thể mất một lúc."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "Đang dừng {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} đang chờ câu trả lời của bạn"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} đang làm việc…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Đăng nhập vào {name} để tiếp tục"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "Kế hoạch"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "Kế hoạch, đã xong {done}/{total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "Cho phép {name} chạy một lệnh?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "Cho phép {name} đọc nội dung?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "Cho phép {name} thực hiện thay đổi?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "Cho phép {name} xóa nội dung?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "Cho phép {name} di chuyển nội dung?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "Cho phép {name} tìm kiếm nội dung?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "Cho phép {name} chạy mã?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "Cho phép {name} truy cập mạng?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "Cho phép {name} chuyển sang chế độ khác?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "Cho phép {name} dùng một công cụ?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "Cho phép {name} đọc một tệp bên ngoài thư mục của nó?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "Cho phép {name} thay đổi một tệp kiểm soát những gì chương trình được phép làm?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "Cho phép {name} thay đổi một tệp bên ngoài thư mục của nó?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} có một câu hỏi"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "Cho phép {name} mở một trang web?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Lệnh"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Mô tả của tác nhân"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Liên kết"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, từ dòng {line}"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Dòng"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Biến"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (tùy chọn)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Cho phép trong “{folder}” cho phiên này"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Cho phép tệp cho phiên này"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Cho phép lệnh cho phiên này"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Từ chối"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Mở trong trình duyệt"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Không mở"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} mục khác"

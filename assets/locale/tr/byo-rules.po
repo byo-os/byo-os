@@ -1,0 +1,755 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/rules/src/draw.rs
+msgid "New Rule…"
+msgstr "Yeni Kural…"
+
+#: apps/rules/src/draw.rs
+msgid "Apply Changes"
+msgstr "Değişiklikleri Uygula"
+
+#: apps/rules/src/draw.rs
+msgid "Revert Changes"
+msgstr "Değişiklikleri Geri Al"
+
+#: apps/rules/src/draw.rs
+msgid "Search programs"
+msgstr "Programlarda ara"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/fields.rs
+msgid "New Rule"
+msgstr "Yeni Kural"
+
+#: apps/rules/src/draw.rs
+msgid "Undo and Redo"
+msgstr "Geri Al ve Yinele"
+
+#: apps/rules/src/draw.rs
+msgid "Revert"
+msgstr "Eski Hâline Döndür"
+
+#: apps/rules/src/draw.rs
+msgid "Not responding"
+msgstr "Yanıt vermiyor"
+
+#: apps/rules/src/draw.rs
+msgid "Activity"
+msgstr "Etkinlik"
+
+#: apps/rules/src/draw.rs
+msgid "Test"
+msgstr "Dene"
+
+#: apps/rules/src/draw.rs
+msgid "Incoming Connections"
+msgstr "Gelen Bağlantılar"
+
+#: apps/rules/src/draw.rs
+msgid "App Connections"
+msgstr "Uygulama Bağlantıları"
+
+#: apps/rules/src/draw.rs
+msgid "App Rules"
+msgstr "Uygulama Kuralları"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Dismiss"
+msgstr "Kapat"
+
+#: apps/rules/src/draw.rs
+msgid "Your changes apply once you allow them."
+msgstr "Değişiklikleriniz siz izin verdiğinizde uygulanır."
+
+#: apps/rules/src/draw.rs
+msgid "Waiting for confirmation…"
+msgstr "Onay bekleniyor…"
+
+#: apps/rules/src/draw.rs
+msgid "“log-only” is on in system.toml. Rules are checked and shown under Activity, but not enforced."
+msgstr "system.toml dosyasında “log-only” açık. Kurallar denetlenip Etkinlik altında gösterilir ama uygulanmaz."
+
+#: apps/rules/src/draw.rs
+msgid "Nothing is blocked"
+msgstr "Hiçbir şey engellenmiyor"
+
+#: apps/rules/src/draw.rs
+msgid "The session was started with --safe. Your rules apply again after the next normal start."
+msgstr "Oturumun başlatıldığı seçenek: --safe. Kurallarınız bir sonraki normal başlatmadan sonra yeniden uygulanır."
+
+#: apps/rules/src/draw.rs
+msgid "Your rules are turned off"
+msgstr "Kurallarınız kapalı"
+
+#: apps/rules/src/draw.rs
+msgid "Some of your rules couldn’t be read and aren’t used"
+msgstr "Bazı kurallarınız okunamadı ve kullanılmıyor"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No Rules"
+msgstr "Kural Yok"
+
+#: apps/rules/src/draw.rs
+msgid "No Activity"
+msgstr "Etkinlik Yok"
+
+#: apps/rules/src/draw.rs
+msgid "Actions that rules block appear here."
+msgstr "Kuralların engellediği eylemler burada görünür."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "No results for “{query}”"
+msgstr "“{query}” için sonuç yok"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Your rules"
+msgstr "Kurallarınız"
+
+#: apps/rules/src/draw.rs
+msgid "Your rules for the profile “{name}”"
+msgstr "“{name}” profili için kurallarınız"
+
+#: apps/rules/src/draw.rs
+msgid "Apply to all programs with this profile"
+msgstr "Bu profildeki tüm programlar için geçerlidir"
+
+#: apps/rules/src/draw.rs
+msgid "Rules for this program"
+msgstr "Bu programın kuralları"
+
+#: apps/rules/src/draw.rs
+msgid "From system.toml"
+msgstr "system.toml dosyasından"
+
+#: apps/rules/src/draw.rs
+msgid "Profile “{name}”"
+msgstr "“{name}” profili"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+msgid "Running"
+msgstr "Çalışıyor"
+
+#: apps/rules/src/draw.rs
+msgid "Not running"
+msgstr "Çalışmıyor"
+
+#: apps/rules/src/draw.rs
+msgid "In system.toml"
+msgstr "system.toml dosyasında"
+
+#: apps/rules/src/draw.rs
+msgid "Profiles assigned by name: {names}"
+msgstr "Ada göre atanan profiller: {names}"
+
+#: apps/rules/src/draw.rs
+msgid "Includes the profiles {include}"
+msgstr "İçerdiği profiller: {include}"
+
+#: apps/rules/src/draw.rs
+msgid "Not used by any program"
+msgstr "Hiçbir program tarafından kullanılmıyor"
+
+#: apps/rules/src/draw.rs
+msgid "Used by {programs}"
+msgstr "Kullanan programlar: {programs}"
+
+#: apps/rules/src/draw.rs
+msgid "Rules higher in the list take precedence."
+msgstr "Listede daha üstte olan kurallar önceliklidir."
+
+#: apps/rules/src/draw.rs
+msgid "The desktop depends on this program, so your rules can’t deny it anything."
+msgstr "Masaüstü bu programa bağlı olduğundan kurallarınız onun hiçbir şeyini engelleyemez."
+
+#: apps/rules/src/draw.rs
+msgid "Deny"
+msgstr "Reddet"
+
+#: apps/rules/src/draw.rs
+msgid "For all programs named {name}"
+msgstr "{name} adlı tüm programlar için"
+
+#: apps/rules/src/draw.rs
+msgid "Has no effect on this program"
+msgstr "Bu program üzerinde etkisi yok"
+
+#: apps/rules/src/draw.rs
+msgid "More"
+msgstr "Daha Fazla"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs named {name}"
+msgstr "{name} adlı tüm programlar için yeni kural"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs named {name}"
+msgstr "{name} adlı tüm programlar için kural"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for “{name}”"
+msgstr "“{name}” için yeni kural"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for “{name}”"
+msgstr "“{name}” için kural"
+
+#: apps/rules/src/draw.rs
+msgid "New rule for all programs with the profile “{name}”"
+msgstr "“{name}” profilindeki tüm programlar için yeni kural"
+
+#: apps/rules/src/draw.rs
+msgid "Rule for all programs with the profile “{name}”"
+msgstr "“{name}” profilindeki tüm programlar için kural"
+
+#: apps/rules/src/draw.rs
+msgid "Programs that are already running have to be reopened for this rule."
+msgstr "Bu kural için, çalışmakta olan programların yeniden açılması gerekir."
+
+#: apps/rules/src/draw.rs
+msgid "Only applies to {program}"
+msgstr "Yalnızca {program} için geçerlidir"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Allowed"
+msgstr "İzin verildi"
+
+#: apps/rules/src/draw.rs
+msgid "Logged only"
+msgstr "Yalnızca günlüğe kaydedildi"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Blocked"
+msgstr "Engellendi"
+
+#: apps/rules/src/draw.rs
+msgid "Deny…"
+msgstr "Reddet…"
+
+#: apps/rules/src/draw.rs
+msgid "Allow…"
+msgstr "İzin Ver…"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Rule: {rule}"
+msgstr "Kural: {rule}"
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/network_draw.rs
+msgid "Show Rules"
+msgstr "Kuralları Göster"
+
+#: apps/rules/src/draw.rs
+msgid "Include allowed actions"
+msgstr "İzin verilen eylemleri dahil et"
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action. Your unapplied changes are included."
+msgstr "Bir eyleme hangi kuralın karar verdiğini gösterir. Uygulanmamış değişiklikleriniz dahildir."
+
+#: apps/rules/src/draw.rs
+msgid "Shows which rule decides about an action."
+msgstr "Bir eyleme hangi kuralın karar verdiğini gösterir."
+
+#: apps/rules/src/draw.rs
+#: apps/rules/src/words.rs
+msgid "Program"
+msgstr "Program"
+
+#: apps/rules/src/fields.rs
+msgid "Action"
+msgstr "Eylem"
+
+#: apps/rules/src/fields.rs
+msgid "Recipient"
+msgstr "Alıcı"
+
+#: apps/rules/src/fields.rs
+msgid "Any"
+msgstr "Herhangi biri"
+
+#: apps/rules/src/fields.rs
+msgid "Use * for all"
+msgstr "Tümü için * kullanın"
+
+#: apps/rules/src/fields.rs
+msgid "Edit Rule"
+msgstr "Kuralı Düzenle"
+
+#: apps/rules/src/fields.rs
+msgid "Rule"
+msgstr "Kural"
+
+#: apps/rules/src/fields.rs
+msgid "Rule type"
+msgstr "Kural türü"
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/network_draw.rs
+msgid "Firewall"
+msgstr "Güvenlik Duvarı"
+
+#: apps/rules/src/main.rs
+msgid "Desktop Protocol"
+msgstr "Masaüstü Protokolü"
+
+#: apps/rules/src/main.rs
+msgid "Not Running"
+msgstr "Çalışmıyor"
+
+#: apps/rules/src/main.rs
+msgid "Profiles"
+msgstr "Profiller"
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be read"
+msgstr "Kurallar okunamadı"
+
+#: apps/rules/src/main.rs
+msgid "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+msgstr "Güvenlik Duvarı’nı Başlatıcı’dan veya Dock’tan açın. Terminalden başlatıldığında kuralları görmesine izin verilmez."
+
+#: apps/rules/src/main.rs
+#: apps/rules/src/words.rs
+msgid "The orchestrator isn’t responding."
+msgstr "Orkestratör yanıt vermiyor."
+
+#: apps/rules/src/main.rs
+msgid "The rules couldn’t be loaded"
+msgstr "Kurallar yüklenemedi"
+
+#: apps/rules/src/main.rs
+msgid "A rule can’t describe this action exactly."
+msgstr "Bir kural bu eylemi tam olarak tanımlayamaz."
+
+#: apps/rules/src/main.rs
+msgid "Only system.toml can allow this."
+msgstr "Buna yalnızca system.toml izin verebilir."
+
+#: apps/rules/src/main.rs
+msgid "Apply your changes before closing?"
+msgstr "Kapatmadan önce değişiklikleriniz uygulansın mı?"
+
+#: apps/rules/src/main.rs
+msgid "Your changes to the rules are lost if you don’t apply them."
+msgstr "Uygulamazsanız kurallardaki değişiklikleriniz kaybolur."
+
+#: apps/rules/src/main.rs
+msgid "Don’t Apply"
+msgstr "Değişiklikleri At"
+
+#: apps/rules/src/main.rs
+msgid "The test couldn’t be run"
+msgstr "Deneme yapılamadı"
+
+#: apps/rules/src/main.rs
+msgid "The orchestrator reported: {error}"
+msgstr "Orkestratörün bildirdiği hata: {error}"
+
+#: apps/rules/src/main.rs
+msgid "Asks for permission"
+msgstr "İzin ister"
+
+#: apps/rules/src/main.rs
+msgid "Not allowed"
+msgstr "İzin verilmiyor"
+
+#: apps/rules/src/network.rs
+msgid "Allow Service or Port"
+msgstr "Servise veya Porta İzin Ver"
+
+#: apps/rules/src/network.rs
+#: apps/rules/src/network_draw.rs
+msgid "The network firewall service isn’t running."
+msgstr "Ağ güvenlik duvarı servisi çalışmıyor."
+
+#: apps/rules/src/network.rs
+msgid "Open Firewall from the launcher or the dock, then try again."
+msgstr "Güvenlik Duvarı’nı Başlatıcı’dan veya Dock’tan açıp yeniden deneyin."
+
+#: apps/rules/src/network.rs
+msgid "Enter the name of a service, or a port such as 8080/tcp."
+msgstr "Bir servis adı veya 8080/tcp gibi bir port girin."
+
+#: apps/rules/src/network.rs
+msgid "Remove the rule for SSH?"
+msgstr "SSH kuralı kaldırılsın mı?"
+
+#: apps/rules/src/network.rs
+msgid "You may no longer be able to connect to this computer from another one."
+msgstr "Bu bilgisayara artık başka bir bilgisayardan bağlanamayabilirsiniz."
+
+#: apps/rules/src/network.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+#: apps/rules/src/network.rs
+msgid "Delete the rule for “{program}”?"
+msgstr "“{program}” kuralı silinsin mi?"
+
+#: apps/rules/src/network.rs
+msgid "You’re asked again the next time it matters."
+msgstr "Bir sonraki sefer gerektiğinde size yeniden sorulur."
+
+#: apps/rules/src/network_draw.rs
+msgid "The change couldn’t be made"
+msgstr "Değişiklik yapılamadı"
+
+#: apps/rules/src/network_draw.rs
+msgid "Installing {name}…"
+msgstr "{name} yükleniyor…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Firewall Unavailable"
+msgstr "Güvenlik Duvarı Kullanılamıyor"
+
+#: apps/rules/src/network_draw.rs
+msgid "The firewall’s rules couldn’t be loaded"
+msgstr "Güvenlik duvarının kuralları yüklenemedi"
+
+#: apps/rules/src/network_draw.rs
+msgid "Managed by {by}"
+msgstr "Yöneten: {by}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Other incoming connections"
+msgstr "Diğer gelen bağlantılar"
+
+#: apps/rules/src/network_draw.rs
+msgid "For networks that aren’t assigned to another zone"
+msgstr "Başka bir bölgeye atanmamış ağlar için"
+
+#: apps/rules/src/network_draw.rs
+msgid "Default zone"
+msgstr "Varsayılan bölge"
+
+#: apps/rules/src/network_draw.rs
+msgid "Block all incoming connections"
+msgstr "Tüm gelen bağlantıları engelle"
+
+#: apps/rules/src/network_draw.rs
+msgid "Stealth mode"
+msgstr "Gizli mod"
+
+#: apps/rules/src/network_draw.rs
+msgid "Open System Settings…"
+msgstr "Sistem Ayarlarını Aç…"
+
+#: apps/rules/src/network_draw.rs
+msgid "Apps"
+msgstr "Uygulamalar"
+
+#: apps/rules/src/network_draw.rs
+msgid "Rules"
+msgstr "Kurallar"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allowed in the zone “{zone}”"
+msgstr "“{zone}” bölgesinde izin verilenler"
+
+#: apps/rules/src/network_draw.rs
+msgid "An administrator password is required."
+msgstr "Yönetici parolası gerekiyor."
+
+#: apps/rules/src/network_draw.rs
+msgid "No Apps"
+msgstr "Uygulama Yok"
+
+#: apps/rules/src/network_draw.rs
+msgid "Allow Service or Port…"
+msgstr "Servise veya Porta İzin Ver…"
+
+#: apps/rules/src/network_draw.rs
+msgid "For all networks"
+msgstr "Tüm ağlar için"
+
+#: apps/rules/src/network_draw.rs
+msgid "In the zone “{zone}”"
+msgstr "“{zone}” bölgesinde"
+
+#: apps/rules/src/network_draw.rs
+msgid "Service or port"
+msgstr "Servis veya port"
+
+#: apps/rules/src/network_draw.rs
+msgid "ssh or 8080/tcp"
+msgstr "ssh veya 8080/tcp"
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Off"
+msgstr "OpenSnitch Kapalı"
+
+#: apps/rules/src/network_draw.rs
+msgid "Turn it on to control what apps connect to."
+msgstr "Uygulamaların nerelere bağlandığını denetlemek için açın."
+
+#: apps/rules/src/network_draw.rs
+msgid "Quit the OpenSnitch app to see its connections and rules here."
+msgstr "Bağlantılarını ve kurallarını burada görmek için OpenSnitch uygulamasından çıkın."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Open"
+msgstr "OpenSnitch Açık"
+
+#: apps/rules/src/network_draw.rs
+msgid "Its configuration has the address of another computer."
+msgstr "Yapılandırmasında başka bir bilgisayarın adresi var."
+
+#: apps/rules/src/network_draw.rs
+msgid "OpenSnitch Is Managed Remotely"
+msgstr "OpenSnitch Uzaktan Yönetiliyor"
+
+#: apps/rules/src/network_draw.rs
+msgid "No Connections"
+msgstr "Bağlantı Yok"
+
+#: apps/rules/src/network_draw.rs
+msgid "Connections that apps make appear here."
+msgstr "Uygulamaların kurduğu bağlantılar burada görünür."
+
+#: apps/rules/src/network_draw.rs
+msgid "Your answers to questions about connections appear here."
+msgstr "Bağlantılarla ilgili sorulara verdiğiniz yanıtlar burada görünür."
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Deny"
+msgstr "Her Zaman Reddet"
+
+#: apps/rules/src/network_draw.rs
+msgid "Always Allow"
+msgstr "Her Zaman İzin Ver"
+
+#: apps/rules/src/network_draw.rs
+msgid "No rule"
+msgstr "Kural yok"
+
+#: apps/rules/src/network_draw.rs
+msgid "Any app"
+msgstr "Herhangi bir uygulama"
+
+#. {app} is the name of an app, and {details} such as “to example.org, on port 443”
+#: apps/rules/src/network_draw.rs
+msgid "{app} {details}"
+msgstr "{app}: {details}"
+
+#: apps/rules/src/network_draw.rs
+msgid "Until restart"
+msgstr "Yeniden başlatılana kadar"
+
+#. this becomes the {what} in “Remove {what}”
+#: apps/rules/src/network_draw.rs
+msgid "the rule for “{app}”"
+msgstr "“{app}” kuralı"
+
+#: apps/rules/src/words.rs
+msgid "Allows everything, including typing in other apps and seeing your screen."
+msgstr "Diğer uygulamalarda yazmak ve ekranınızı görmek dahil her şeye izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading your passwords while they’re unlocked."
+msgstr "Kilitleri açıkken parolalarınızın okunmasına izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading or simulating what you type and click."
+msgstr "Yazdıklarınızın ve tıkladıklarınızın okunmasına veya taklit edilmesine izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Allows seeing what’s on your screen."
+msgstr "Ekranınızdakilerin görülmesine izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Allows reading what you’ve copied."
+msgstr "Kopyaladıklarınızın okunmasına izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Allows starting, quitting or changing other programs."
+msgstr "Diğer programların başlatılmasına, kapatılmasına veya değiştirilmesine izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Allows changing what others can connect to on this computer."
+msgstr "Başkalarının bu bilgisayarda nelere bağlanabileceğinin değiştirilmesine izin verir."
+
+#: apps/rules/src/words.rs
+msgid "Applies to more than one program."
+msgstr "Birden fazla program için geçerli."
+
+#: apps/rules/src/words.rs
+msgid "Parts of the desktop may stop working."
+msgstr "Masaüstünün bazı bölümleri çalışmayabilir."
+
+#: apps/rules/src/words.rs
+msgid "Create objects"
+msgstr "Nesne oluştur"
+
+#: apps/rules/src/words.rs
+msgid "Object type"
+msgstr "Nesne türü"
+
+#: apps/rules/src/words.rs
+msgid "See objects"
+msgstr "Nesneleri gör"
+
+#: apps/rules/src/words.rs
+msgid "Render objects"
+msgstr "Nesneleri çiz"
+
+#: apps/rules/src/words.rs
+msgid "Send events"
+msgstr "Olay gönder"
+
+#: apps/rules/src/words.rs
+msgid "Event"
+msgstr "Etkinlik"
+
+#: apps/rules/src/words.rs
+msgid "Read events"
+msgstr "Olayları oku"
+
+#: apps/rules/src/words.rs
+msgid "Send requests"
+msgstr "İstek gönder"
+
+#: apps/rules/src/words.rs
+msgid "Request"
+msgstr "İstek"
+
+#: apps/rules/src/words.rs
+msgid "Answer requests"
+msgstr "İstekleri yanıtla"
+
+#: apps/rules/src/words.rs
+msgid "Start programs"
+msgstr "Program başlat"
+
+#: apps/rules/src/words.rs
+msgid "Quit programs"
+msgstr "Programlardan çık"
+
+#: apps/rules/src/words.rs
+msgid "Set environment variables"
+msgstr "Ortam değişkenlerini ayarla"
+
+#: apps/rules/src/words.rs
+msgid "Variable"
+msgstr "Değişken"
+
+#: apps/rules/src/words.rs
+msgid "Everything"
+msgstr "Her Şey"
+
+#. {objects} are names of types, such as “button”, and {names} those of events or requests
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Create objects of all types} other {Create objects of {objects}}}"
+msgstr "{objects, select, all {Tüm türlerde nesne oluştur} other {Nesne oluştur ({objects})}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {See objects of all types} other {See objects of {objects}}}"
+msgstr "{objects, select, all {Tüm türlerdeki nesneleri gör} other {Nesneleri gör ({objects})}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Render objects of all types} other {Render objects of {objects}}}"
+msgstr "{objects, select, all {Tüm türlerdeki nesneleri çiz} other {Nesneleri çiz ({objects})}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all events} other {Send {names} events}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Tüm olayları gönder} other {Olay gönder ({names})}}, alıcı: {objects, select, all {tüm türler} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Read all events} other {Read {names} events}} of {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Tüm olayları oku} other {Olayları oku ({names})}}, nesne: {objects, select, all {tüm türler} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Send all requests} other {Send {names} requests}} to {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Tüm istekleri gönder} other {İstek gönder ({names})}}, alıcı: {objects, select, all {tüm türler} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{names, select, all {Answer all requests} other {Answer {names} requests}} for {objects, select, all {all types} other {{objects}}}"
+msgstr "{names, select, all {Tüm istekleri yanıtla} other {İstekleri yanıtla ({names})}}, nesne: {objects, select, all {tüm türler} other {{objects}}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Start all programs} other {Start {objects}}}"
+msgstr "{objects, select, all {Tüm programları başlat} other {Program başlat ({objects})}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Quit all programs} other {Quit {objects}}}"
+msgstr "{objects, select, all {Tüm programlardan çık} other {Programdan çık ({objects})}}"
+
+#: apps/rules/src/words.rs
+msgid "{objects, select, all {Set all environment variables} other {Set {objects}}}"
+msgstr "{objects, select, all {Tüm ortam değişkenlerini ayarla} other {Ortam değişkenini ayarla ({objects})}}"
+
+#. {action} is a whole sentence, such as “Send click events to button”
+#: apps/rules/src/words.rs
+msgid "{action} in all programs"
+msgstr "{action}, program: tümü"
+
+#: apps/rules/src/words.rs
+msgid "{action} in {programs}"
+msgstr "{action}, program: {programs}"
+
+#. {error} is technical, and in English
+#: apps/rules/src/words.rs
+msgid "This rule isn’t valid: {error}."
+msgstr "Bu kural geçerli değil: {error}."
+
+#: apps/rules/src/words.rs
+msgid "The changes weren’t allowed"
+msgstr "Değişikliklere izin verilmedi"
+
+#: apps/rules/src/words.rs
+msgid "Another change is waiting for confirmation."
+msgstr "Başka bir değişiklik onay bekliyor."
+
+#: apps/rules/src/words.rs
+msgid "The rules have changed in the meantime. Check your changes, then apply them again."
+msgstr "Bu arada kurallar değişti. Değişikliklerinizi denetleyip yeniden uygulayın."
+
+#: apps/rules/src/words.rs
+msgid "The file with your rules can’t be written."
+msgstr "Kurallarınızın bulunduğu dosya yazılamıyor."
+
+#: apps/rules/src/words.rs
+msgid "Changes have to be confirmed, but byo-permissions isn’t running."
+msgstr "Değişikliklerin onaylanması gerekiyor ama byo-permissions çalışmıyor."
+
+#: apps/rules/src/words.rs
+msgid "The changes couldn’t be applied"
+msgstr "Değişiklikler uygulanamadı"
+
+#: apps/rules/src/words.rs
+msgid "Programs can always send this to their own objects."
+msgstr "Programlar bunu kendi nesnelerine her zaman gönderebilir."
+
+#: apps/rules/src/words.rs
+msgid "The permission “{name}” in Settings decides."
+msgstr "Ayarlar’daki “{name}” izni karar verir."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}”, which system.toml has for this program."
+msgstr "Karar veren: system.toml dosyasında bu program için bulunan “{rule}” kuralı."
+
+#: apps/rules/src/words.rs
+msgid "Decided by “{rule}” in the profile “{name}”."
+msgstr "Karar veren: “{name}” profilindeki “{rule}” kuralı."
+
+#: apps/rules/src/words.rs
+msgid "Decided by your rule “{rule}”."
+msgstr "Karar veren: “{rule}” kuralınız."
+
+#: apps/rules/src/words.rs
+msgid "No rule covers this."
+msgstr "Bunu kapsayan kural yok."

@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/mixer/src/board.rs
+msgid "Monitor"
+msgstr "Monitor"
+
+#: apps/mixer/src/draw.rs
+msgctxt "menu"
+msgid "Sound"
+msgstr "Suara"
+
+#: apps/mixer/src/draw.rs
+msgid "Increase Volume"
+msgstr "Naikkan Volume"
+
+#: apps/mixer/src/draw.rs
+msgid "Decrease Volume"
+msgstr "Turunkan Volume"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Mixer"
+msgstr "Mixer"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Switchboard"
+msgstr "Papan Sambungan"
+
+#: apps/mixer/src/draw.rs
+msgid "Show Channels"
+msgstr "Tampilkan Saluran"
+
+#: apps/mixer/src/draw.rs
+#: apps/mixer/src/main.rs
+msgid "Audio Mixer"
+msgstr "Mixer Audio"
+
+#: apps/mixer/src/draw.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: apps/mixer/src/draw.rs
+msgid "The sound service isn’t responding."
+msgstr "Layanan suara tidak merespons."
+
+#: apps/mixer/src/draw.rs
+msgid "Audio Mixer requires PipeWire."
+msgstr "Mixer Audio memerlukan PipeWire."
+
+#: apps/mixer/src/draw.rs
+msgid "Sound Isn’t Available"
+msgstr "Suara Tidak Tersedia"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps"
+msgstr "Aplikasi"
+
+#: apps/mixer/src/draw.rs
+msgid "Apps using the microphone"
+msgstr "Aplikasi yang menggunakan mikrofon"
+
+#: apps/mixer/src/draw.rs
+msgid "Unmute"
+msgstr "Bunyikan"
+
+#: apps/mixer/src/draw.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: apps/mixer/src/draw.rs
+msgid "Output"
+msgstr "Output"
+
+#: apps/mixer/src/draw.rs
+msgid "Input"
+msgstr "Input"
+
+#: apps/mixer/src/draw.rs
+msgid "No output devices"
+msgstr "Tidak ada perangkat output"
+
+#: apps/mixer/src/draw.rs
+msgid "No input devices"
+msgstr "Tidak ada perangkat input"
+
+#: apps/mixer/src/draw.rs
+msgid "This device has no volume control"
+msgstr "Perangkat ini tidak memiliki kontrol volume"
+
+#: apps/mixer/src/draw.rs
+msgid "Default ({device})"
+msgstr "Default ({device})"
+
+#: apps/mixer/src/draw.rs
+msgid "Multiple Devices"
+msgstr "Beberapa Perangkat"
+
+#: apps/mixer/src/draw.rs
+msgid "Changing the volume and device of individual apps isn’t supported on macOS yet."
+msgstr "Mengubah volume dan perangkat masing-masing aplikasi belum didukung di macOS."
+
+#: apps/mixer/src/draw.rs
+msgid "No apps are playing audio"
+msgstr "Tidak ada aplikasi yang memutar audio"
+
+#: apps/mixer/src/draw.rs
+msgid "{count} stream"
+msgid_plural "{count} streams"
+msgstr[0] "{count} aliran"
+
+#: apps/mixer/src/draw.rs
+msgid "Sources"
+msgstr "Sumber"
+
+#: apps/mixer/src/draw.rs
+msgid "Destinations"
+msgstr "Tujuan"
+
+#: apps/mixer/src/model.rs
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/mixer/src/model.rs
+msgid "Subwoofer"
+msgstr "Subwoofer"
+
+#: apps/mixer/src/model.rs
+msgid "Rear left"
+msgstr "Kiri belakang"
+
+#: apps/mixer/src/model.rs
+msgid "Rear right"
+msgstr "Kanan belakang"
+
+#: apps/mixer/src/model.rs
+msgid "Side left"
+msgstr "Samping kiri"
+
+#: apps/mixer/src/model.rs
+msgid "Side right"
+msgstr "Samping kanan"
+
+#: apps/mixer/src/model.rs
+msgid "Channel {number}"
+msgstr "Saluran {number}"
+
+#: apps/mixer/src/settings.rs
+msgid "Show levels"
+msgstr "Tampilkan level"
+
+#: apps/mixer/src/settings.rs
+msgid "Show the input level"
+msgstr "Tampilkan level input"
+
+#: apps/mixer/src/settings.rs
+msgid "Turns on the microphone while Audio Mixer is open"
+msgstr "Menyalakan mikrofon selama Mixer Audio terbuka"

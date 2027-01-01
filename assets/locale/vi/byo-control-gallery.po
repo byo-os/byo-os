@@ -1,0 +1,301 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/gallery/src/draw.rs
+msgid "Ask a Question…"
+msgstr "Đặt câu hỏi…"
+
+#: apps/gallery/src/draw.rs
+msgid "Show Last Action"
+msgstr "Hiển thị tác vụ gần nhất"
+
+#: apps/gallery/src/draw.rs
+msgid "Not Available"
+msgstr "Không khả dụng"
+
+#: apps/gallery/src/draw.rs
+msgid "Apple"
+msgstr "Táo"
+
+#: apps/gallery/src/draw.rs
+msgid "Banana"
+msgstr "Chuối"
+
+#: apps/gallery/src/draw.rs
+msgid "Cherry"
+msgstr "Anh đào"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Control Gallery"
+msgstr "Thư viện điều khiển"
+
+#: apps/gallery/src/draw.rs
+msgid "Go"
+msgstr "Đi"
+
+#: apps/gallery/src/draw.rs
+msgid "Fruit"
+msgstr "Trái cây"
+
+#: apps/gallery/src/draw.rs
+msgid "On or off"
+msgstr "Bật hoặc tắt"
+
+#: apps/gallery/src/draw.rs
+msgid "Checkboxes"
+msgstr "Hộp kiểm"
+
+#: apps/gallery/src/draw.rs
+msgid "Mixed"
+msgstr "Hỗn hợp"
+
+#: apps/gallery/src/draw.rs
+msgid "Disabled"
+msgstr "Đã tắt"
+
+#: apps/gallery/src/draw.rs
+msgid "Switch"
+msgstr "Công tắc"
+
+#: apps/gallery/src/draw.rs
+msgid "It is on at the start."
+msgstr "Ban đầu được bật."
+
+#: apps/gallery/src/draw.rs
+msgid "Another switch"
+msgstr "Một công tắc khác"
+
+#: apps/gallery/src/draw.rs
+msgid "One of several"
+msgstr "Một trong nhiều lựa chọn"
+
+#: apps/gallery/src/draw.rs
+msgid "Pop-up menu"
+msgstr "Menu bật lên"
+
+#: apps/gallery/src/draw.rs
+msgid "Segments"
+msgstr "Phân đoạn"
+
+#: apps/gallery/src/draw.rs
+msgid "Radio buttons"
+msgstr "Nút chọn"
+
+#: apps/gallery/src/draw.rs
+msgid "Nothing chosen yet"
+msgstr "Chưa chọn gì"
+
+#: apps/gallery/src/draw.rs
+msgid "Choose a fruit"
+msgstr "Chọn một loại trái cây"
+
+#: apps/gallery/src/draw.rs
+msgid "Numbers"
+msgstr "Số"
+
+#: apps/gallery/src/draw.rs
+msgid "Slider"
+msgstr "Thanh trượt"
+
+#: apps/gallery/src/draw.rs
+msgid "Stepper"
+msgstr "Nút tăng giảm"
+
+#: apps/gallery/src/draw.rs
+msgid "Progress"
+msgstr "Tiến độ"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody knows how long"
+msgstr "Không rõ mất bao lâu"
+
+#: apps/gallery/src/draw.rs
+msgid "Ordinary"
+msgstr "Thông thường"
+
+#: apps/gallery/src/draw.rs
+msgid "Most Important"
+msgstr "Quan trọng nhất"
+
+#: apps/gallery/src/draw.rs
+msgid "Without a Border"
+msgstr "Không viền"
+
+#: apps/gallery/src/draw.rs
+msgid "With an Icon"
+msgstr "Có biểu tượng"
+
+#: apps/gallery/src/draw.rs
+msgid "Kinds"
+msgstr "Loại"
+
+#: apps/gallery/src/draw.rs
+msgid "Sizes"
+msgstr "Kích cỡ"
+
+#: apps/gallery/src/draw.rs
+msgid "Extra Large"
+msgstr "Rất lớn"
+
+#: apps/gallery/src/draw.rs
+msgid "As large as their place"
+msgstr "Rộng bằng chỗ chứa"
+
+#: apps/gallery/src/draw.rs
+msgid "Bubble"
+msgstr "Bong bóng"
+
+#: apps/gallery/src/draw.rs
+#: apps/gallery/src/lib.rs
+msgid "Fields"
+msgstr "Trường"
+
+#: apps/gallery/src/draw.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: apps/gallery/src/draw.rs
+msgid "Some text"
+msgstr "Một đoạn văn bản"
+
+#: apps/gallery/src/draw.rs
+msgid "Empty"
+msgstr "Trống"
+
+#: apps/gallery/src/draw.rs
+msgid "Your name"
+msgstr "Tên của bạn"
+
+#: apps/gallery/src/draw.rs
+msgid "Nobody can change it"
+msgstr "Không ai có thể thay đổi"
+
+#: apps/gallery/src/draw.rs
+msgid "Several lines"
+msgstr "Nhiều dòng"
+
+#: apps/gallery/src/draw.rs
+msgid ""
+"One line\n"
+"And another one"
+msgstr ""
+"Một dòng\n"
+"Và một dòng nữa"
+
+#: apps/gallery/src/draw.rs
+msgid "Another page"
+msgstr "Một trang khác"
+
+#: apps/gallery/src/draw.rs
+msgid "Item {number}"
+msgstr "Mục {number}"
+
+#: apps/gallery/src/draw.rs
+msgid "Alerts and sheets"
+msgstr "Cảnh báo và tờ"
+
+#: apps/gallery/src/draw.rs
+msgid "Something went wrong"
+msgstr "Đã xảy ra lỗi"
+
+#: apps/gallery/src/draw.rs
+msgid "One button"
+msgstr "Một nút"
+
+#: apps/gallery/src/draw.rs
+msgid "A dangerous question"
+msgstr "Một câu hỏi nguy hiểm"
+
+#: apps/gallery/src/draw.rs
+msgid "Delete and Cancel"
+msgstr "Xóa và Hủy"
+
+#: apps/gallery/src/draw.rs
+msgid "Saving"
+msgstr "Lưu"
+
+#: apps/gallery/src/draw.rs
+msgid "Three buttons"
+msgstr "Ba nút"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a name"
+msgstr "Một câu hỏi về tên"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field"
+msgstr "Có trường nhập"
+
+#: apps/gallery/src/draw.rs
+msgid "A sheet"
+msgstr "Một tờ"
+
+#: apps/gallery/src/draw.rs
+msgid "With fields and buttons of its own"
+msgstr "Có các trường và nút riêng"
+
+#: apps/gallery/src/draw.rs
+msgid "Show…"
+msgstr "Hiển thị…"
+
+#: apps/gallery/src/draw.rs
+msgid "Lunch"
+msgstr "Bữa trưa"
+
+#: apps/gallery/src/draw.rs
+msgid "All day"
+msgstr "Cả ngày"
+
+#: apps/gallery/src/lib.rs
+msgid "Controls"
+msgstr "Điều khiển"
+
+#: apps/gallery/src/lib.rs
+msgid "Buttons"
+msgstr "Nút"
+
+#: apps/gallery/src/lib.rs
+msgid "Lists"
+msgstr "Danh sách"
+
+#: apps/gallery/src/lib.rs
+msgid "Dialogs"
+msgstr "Hộp thoại"
+
+#: apps/gallery/src/lib.rs
+msgid "The file couldn’t be opened."
+msgstr "Không thể mở tệp."
+
+#: apps/gallery/src/lib.rs
+msgid "You don’t have permission to read it."
+msgstr "Bạn không có quyền đọc tệp này."
+
+#: apps/gallery/src/lib.rs
+msgid "Delete “Plan”?"
+msgstr "Xóa “Kế hoạch”?"
+
+#: apps/gallery/src/lib.rs
+msgid "You can’t undo this action."
+msgstr "Bạn không thể hoàn tác tác vụ này."
+
+#: apps/gallery/src/lib.rs
+msgid "Save the changes to “Plan”?"
+msgstr "Lưu thay đổi cho “Kế hoạch”?"
+
+#: apps/gallery/src/lib.rs
+msgid "They are lost otherwise."
+msgstr "Nếu không, các thay đổi sẽ bị mất."
+
+#: apps/gallery/src/lib.rs
+msgid "Name of the new folder"
+msgstr "Tên của thư mục mới"
+
+#: apps/gallery/src/lib.rs
+msgid "New Event"
+msgstr "Sự kiện mới"

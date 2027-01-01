@@ -1,0 +1,997 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Відкрити образ диска…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Новий образ із вибраного…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Змонтувати"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Розблокувати…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Вийняти"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Перша допомога"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Розділ"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Стерти…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Відновити з образу…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Дискова утиліта"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Розблокувати"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Демонтувати"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Стерти"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Відновити"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Цей диск виходить із ладу. Скопіюйте файли на інший диск, а потім замініть цей."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Не вдалося прочитати диски"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Немає дисків"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "на {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Використовується системою. Стерти неможливо."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Використовується: {by, select, swap {система, для підкачки} pool {пул ZFS} group {група томів} raid {RAID} btrfs {файлова система Btrfs на кількох дисках} other {інший пристрій}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Зашифровано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, зашифровано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "На цьому диску немає місця для розділів."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Цей диск порожній або має невідомий формат. Зітріть його, щоб користуватися ним."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Вільне місце"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Використано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Доступно"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Твердотільний накопичувач"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Жорсткий диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Недоступно"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "Перевірено"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Виходить із ладу"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Ємність"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Схема розділів"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Розділи"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "З’єднання"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "Стан SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Серійний номер"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Не змонтовано"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Точка монтування"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "Формат"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Виберіть розділ або вільне місце, щоб змінити його."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Нічого не буде змінено, доки ви не виберете «Застосувати»."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Заплановані зміни"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Відмінити останню зміну"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Додати розділ…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Змінити розмір…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Стерти диск"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Стерти том"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Додавання розділу"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Стирання «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "До {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Розблокування «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Введіть пароль цього тому."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Перейменування «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Введіть розмір від {least} до {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Змінення розміру «{name}»"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Змінити розмір"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "За цей час диск від’єднано або змінено. Нічого не змінено. Перевірте диск і спробуйте ще раз."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Ваш комп’ютер працює із цього диска."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Цей том потрібен системі."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Цей диск лише для читання."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Спершу виберіть том."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Це не підтримується для цього тому."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Цей диск неможливо вийняти."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Цей диск не має схеми розділів. Зітріть його, щоб створити її."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Спершу розблокуйте цей том."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Цей том не має файлової системи, яку можна змонтувати."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Цей том уже змонтовано."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Цей том не змонтовано."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Цей том не заблоковано."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Спершу виберіть диск або розділ."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Образ диска не може бути на самому «{disk}». Виберіть файл на іншому диску."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "«{name}» більше не існує."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "У вас немає дозволу відкрити «{name}»."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "Не вдалося прочитати «{name}»: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "«{name}» не є файлом."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "«{name}» — порожній файл."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "«{name}» — стиснений файл. Спершу видобудьте його, а потім відновіть образ."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "«{name}» — віртуальний диск {program}. Відновити можна лише необроблені образи, наприклад файли .iso та .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "«{name}» — образ диска Apple. Відновити можна лише необроблені образи, наприклад файли .iso та .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Читання закінчилося після {done} із {total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Помилка читання після {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Недостатньо вільного місця для образу диска."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Помилка запису: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "Системний розділ EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "Завантажувальний розділ BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Зарезервований розділ Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Розділ відновлення Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Розділ завантажувача"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Підкачка"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "Картка SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Образ диска"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Зашифрований том"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "Том LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "Том RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Пошкоджені сектори"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Температура"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} година"
+msgstr[1] "{count} години"
+msgstr[2] "{count} годин"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Час роботи"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Служба дисків не працює."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Пароль не введено."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "У вас немає дозволу це робити."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Диск або том використовується. Закрийте програми, у яких відкрито файли з нього, і спробуйте ще раз."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Уже змонтовано."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Не змонтовано."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Диск не відповідає."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Служба дисків не відкрила диск: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Диск від’єднано."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Можливо, пароль неправильний."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Цей диск не має схеми розділів."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Файлова система має помилки, які не вдалося виправити. Розмір не змінено."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Не вдалося прочитати файл: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "Контейнер APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "Системний контейнер iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Контейнер відновлення"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Завантажувальний розділ"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Схема розділів"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "Не вдалося запустити «{name}»: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "Програма «{name}» неочікувано завершила роботу."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Не вдалося прочитати відповідь «{name}»."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "«authopen» не має виходу."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "«authopen» не має входу."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "У цьому образі немає нічого, що можна відкрити."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS записує на диск не всі дані."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Скасування…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Спершу застосуйте або скасуйте заплановані зміни."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Заплановані зміни відкинуто, бо диск змінився."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "«Перша допомога» виявила помилки на «{name}»."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Не вдалося відкрити образ диска. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Зачекайте, доки завершиться поточна операція на цьому диску."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Відкриття «{name}»"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Програми для створення файлових систем не встановлено."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Введіть розмір, наприклад 20 ГБ."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Це не розмір."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Такий розмір неможливий."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Образи дисків"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Усі файли"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Відкриття образу диска"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Відновлення з образу"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Створення образу диска"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Новий образ…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "Схема розділів GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Головний завантажувальний запис (MBR)"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Назви на {format} можуть містити до {count} символу."
+msgstr[1] "Назви на {format} можуть містити до {count} символів."
+msgstr[2] "Назви на {format} можуть містити до {count} символів."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Назви на {format} не можуть містити «{character}»."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Назви не можуть починатися з «-» або «%»."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "«{name}» використовується: {by, select, swap {система, для підкачки} pool {пул ZFS} group {група томів} raid {RAID} btrfs {файлова система Btrfs на кількох дисках} other {інший пристрій}}."
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Внутрішні"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "Зовнішні"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Образи дисків"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Віртуальні"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Цього розділу більше не існує."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Видаліть цей новий розділ, а потім додайте інший з іншим розміром."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Розмір можна змінити лише для розділів із файловою системою."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Змінення розміру розділів {format} не підтримується на цьому комп’ютері."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Спершу змонтуйте цей том, щоб дізнатися, наскільки малим він може бути."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Немає вільного місця, щоб змінити розмір цього розділу."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Видалити можна лише розділи."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Розмір має бути від {least} до {most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Диск із головним завантажувальним записом (MBR) може мати до 4 розділів."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Недостатньо вільного місця для цього розділу."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Цей диск має розширений розділ, який ще не підтримується."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "Для {format} потрібна схема розділів GUID."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "Для {format} потрібно щонайменше {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "Розмір {format} може бути до {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "«{name}» потрібен системі."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "серійний номер {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "зашифровано"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "використано {part}"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "і ще {count} том"
+msgstr[1] "і ще {count} томи"
+msgstr[2] "і ще {count} томів"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Цю дію не можна відмінити."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "На {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Спершу змонтовані томи буде демонтовано."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Усе на ньому буде видалено."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Буде видалено це та всі файли на ньому:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "Стерти «{title}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Замінити все на «{title}» на «{image}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Усі файли на видалених розділах буде втрачено."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Спершу створіть резервну копію файлів. Не від’єднуйте диск і не вимикайте комп’ютер, доки операцію не завершено."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Застосувати зміни до «{title}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "«Перша допомога» перевіряє файлову систему на помилки. Том може бути недоступним, доки перевірку не завершено."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "«Перша допомога» перевіряє файлову систему на помилки."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Запустити «Першу допомогу» на «{title}»?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Запустити"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "«Перша допомога» виявила помилки у файловій системі. Під час виправлення можуть видалитися пошкоджені файли. Якщо вам потрібні файли на цьому томі, спершу скопіюйте їх на інший диск."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "Виправити «{title}»?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Виправити"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Видалити «{name}» ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Додати розділ ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Додати «{name}» ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Змінити розмір «{name}» з {old} на {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "Видалення «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Додавання розділу"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "Додавання «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Змінення розміру «{name}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "Монтування «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "Демонтування «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "Розблокування «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "Виймання «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "Перевірка «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "Виправлення «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Перейменування «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "Стирання «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "Розбиття «{title}» на розділи"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Створення образу «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "Відновлення «{title}»"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Відновлення «{title}» скасовано. Щоб користуватися диском, його потрібно стерти."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "«{title}» виправлено."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "Схоже, з «{title}» усе гаразд."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "Не вдалося виправити «{title}». Скопіюйте файли на інший диск, а потім зітріть том."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "Образ «{title}» створено."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "«{title}» відновлено."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "Не вдалося змонтувати «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "Не вдалося демонтувати «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "Не вдалося розблокувати «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "Не вдалося вийняти «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "Не вдалося перевірити «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "Не вдалося виправити «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "Не вдалося перейменувати «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "Не вдалося стерти «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "Не вдалося розбити «{title}» на розділи."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "Не вдалося створити образ «{title}»."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "Не вдалося відновити «{title}»."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Службу, яка керує дисками, не встановлено."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "Демонтування «{name}»"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "«{name}» ще використовується. Закрийте програми, які його використовують, і спробуйте ще раз."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Перевірка файлової системи"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Виправлення файлової системи"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Стирання"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "Читання"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Розмір образу — {size}, що більше за «{name}» ({space})."
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "Запис"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Завершення"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Внесено лише {done} із {count} зміни."
+msgstr[1] "Внесено лише {done} із {count} змін."
+msgstr[2] "Внесено лише {done} із {count} змін."
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Відкриття"

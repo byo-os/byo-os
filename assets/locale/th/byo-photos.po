@@ -1,0 +1,586 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "อิสระ"
+
+#: apps/photos/src/crop.rs
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "ต้นฉบับ"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "สี่เหลี่ยมจัตุรัส"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "ไม่มีไฟล์นี้แล้ว"
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "อ่านไฟล์ไม่ได้: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "รายการนี้ไม่ใช่ไฟล์"
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "ไฟล์มีขนาดใหญ่เกินไป"
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "คุณไม่มีสิทธิ์เปิดไฟล์นี้"
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "แปลงไฟล์ไม่ได้"
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "ไม่รองรับรูปแบบรูปภาพนี้"
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "ติดตั้ง FFmpeg เพื่อแก้ไขรูปภาพรูปแบบนี้"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "เพิ่มไปยังอัลบั้ม"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "อัลบั้มใหม่"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "เพิ่มโฟลเดอร์…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "รูปถ่าย"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "ย้อนกลับเป็นต้นฉบับ"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "เพิ่มในรายการโปรด"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "เอาออกจากอัลบั้ม"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "แสดงในแผนที่"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "ปี"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "เดือน"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "วัน"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "รูปถ่ายทั้งหมด"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "เล่นสไลด์โชว์"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "ลบอัลบั้ม"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "รูปภาพ"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "เอาออกจากรายการโปรด"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "จัดกลุ่มตาม"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "นำเข้าที่เลือก"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "นำเข้ารายการใหม่ทั้งหมด"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "นำเข้ารายการใหม่ {count} รายการ"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "ข้อมูล"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "อัลบั้ม"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "วิดีโอ"
+
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "นำเข้าแล้ว"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "ขนาดภาพ"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "ระยะเวลา"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "กล้อง"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "เลนส์"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "การรับแสง"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "ช่องวัดสี"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "ความยาวโฟกัส"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} มม."
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "สถานที่"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "ปรับ"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "ฟิลเตอร์"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "ครอบตัด"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "เครื่องมือ"
+
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "ปรับปรุง"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "รีเซ็ตการปรับ"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "ปรับให้ตรง"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "อัตราส่วนภาพ"
+
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "พลิก"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "รีเซ็ตการครอบตัด"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "พื้นที่ว่างไม่พอ"
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "คัดลอก “{name}” ไม่ได้ {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "เลิกทำรายการโปรด"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "เลิกทำการเปลี่ยนแปลงอัลบั้ม"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "เลิกทำอัลบั้ม"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "เลิกทำการเปลี่ยนชื่อ"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "เลิกทำการแก้ไข"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "เลิกทำการย้ายไปที่ถังขยะ"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "ทำรายการโปรดกลับมาใหม่"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "ทำการเปลี่ยนแปลงอัลบั้มกลับมาใหม่"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "ทำอัลบั้มกลับมาใหม่"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "ทำการเปลี่ยนชื่อกลับมาใหม่"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "ทำการแก้ไขกลับมาใหม่"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "ทำการย้ายไปที่ถังขยะกลับมาใหม่"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "อัลบั้มไม่มีชื่อ"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "อัลบั้มไม่มีชื่อ {n}"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "ความคมชัด"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "ส่วนสว่าง"
+
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "ส่วนมืด"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "ความอิ่มสี"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "ความอบอุ่นของสี"
+
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "โทนสี"
+
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "สีสด"
+
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "โทนอุ่น"
+
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "โทนเย็น"
+
+#: apps/photos/src/look.rs
+msgid "Fade"
+msgstr "จาง"
+
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "เข้มข้น"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "ขาวดำ"
+
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "นัวร์"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "ซีเปีย"
+
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "ห้องสมุด"
+
+#: apps/photos/src/main.rs
+msgid "Edited"
+msgstr "แก้ไขแล้ว"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "สถานที่"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "ซ่อนข้อมูล"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "กำลังส่งออก {count} รายการ…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "กำลังนำเข้า…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "กำลังโหลดรูปถ่าย: {done, number} จาก {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "โฟลเดอร์ “{folder}” ใช้งานไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "ไม่มีรูปถ่ายบนอุปกรณ์เครื่องนี้"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "กำลังโหลดรูปถ่าย…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "เพิ่มโฟลเดอร์ที่มีรูปถ่าย หรือนำเข้าจากกล้อง"
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "ไม่มีรูปถ่าย"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "ไม่มีรายการโปรด"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "เลือกรูปถ่ายแล้วกดรูปหัวใจเพื่อเพิ่มที่นี่"
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "ไม่มีวิดีโอ"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "ไม่มีรูปถ่ายที่แก้ไข"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "ไม่มีสถานที่"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "รูปถ่ายที่มีตำแหน่งที่ตั้งจะปรากฏที่นี่"
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "ลากรูปถ่ายมาที่นี่เพื่อเพิ่มลงในอัลบั้มนี้"
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "นำเข้ารูปถ่ายไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "กำลังนำเข้า {count} รายการ"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "นำเข้าบางรายการไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "“{name}” ยังอยู่ที่เดิม {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "ย้ายบางรายการไปที่ถังขยะไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” ยังอยู่ในถังขยะ {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "นำบางรายการกลับไปที่เดิมไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "แก้ไขรูปถ่ายไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "บันทึกการเปลี่ยนแปลงของรูปถ่ายนี้หรือไม่"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "รูปถ่ายต้นฉบับจะไม่เปลี่ยนแปลง"
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "ลองอีกครั้งในอีกสักครู่ หากยังไม่สำเร็จ ให้ย้อนกลับรูปถ่ายที่แก้ไขไม่ได้"
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "การแก้ไขบางรายการยังไม่เสร็จ"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "เพิ่มโฟลเดอร์ไปยังรูปภาพ"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "เลือกแหล่งที่จะนำเข้า"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "เลือก"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "ส่งออกไปที่"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "ส่งออก"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "เปลี่ยนชื่อสถานที่นี้"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "ส่งออกบางรายการไม่ได้"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "หน่วยความจำไม่พอสำหรับแก้ไขรูปถ่ายนี้"
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "รูปถ่ายมีขนาดใหญ่เกินไป"
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "ใหม่สุดก่อน"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "เก่าสุดก่อน"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "ตามวัน"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "ตามเดือน"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "ไม่ใช้โฟลเดอร์ย่อย"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "จัดเรียงรูปถ่าย"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "แสดงแต่ละสไลด์นาน"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "จัดระเบียบรูปถ่ายที่นำเข้า"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "ไม่มีรายการ"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} รูปถ่าย"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} วิดีโอ"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, other {# รูปถ่าย}}, {videos, plural, other {# วิดีโอ}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} รายการ"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} วินาที"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} วินาที"

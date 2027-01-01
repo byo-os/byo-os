@@ -1,0 +1,176 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Delete Unpinned Items"
+msgstr "अनपिन किए आइटम डिलीट करें"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History…"
+msgstr "इतिहास साफ़ करें…"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Copy as Plain Text"
+msgstr "प्लेन टेक्स्ट के रूप में कॉपी करें"
+
+#: apps/clipboard-history/src/draw.rs
+#: apps/clipboard-history/src/main.rs
+msgid "Clipboard"
+msgstr "क्लिपबोर्ड"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items"
+msgstr "सभी आइटम"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history is off. You can turn it on in Settings."
+msgstr "क्लिपबोर्ड इतिहास बंद है। आप इसे सेटिंग्ज़ में चालू कर सकते हैं।"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Paused. New items aren’t added."
+msgstr "पॉज़ किया गया। नए आइटम नहीं जोड़े जाते।"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clipboard history isn’t available"
+msgstr "क्लिपबोर्ड इतिहास उपलब्ध नहीं है"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "byo-clipboard isn’t running."
+msgstr "byo-clipboard नहीं चल रहा है।"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Selection"
+msgstr "कुछ नहीं चुना गया"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Items that you copy appear here. Press {keys} in any app to paste them."
+msgstr "आपके कॉपी किए गए आइटम यहाँ दिखते हैं। उन्हें पेस्ट करने के लिए किसी भी ऐप में {keys} दबाएँ।"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "No Items"
+msgstr "कोई आइटम नहीं"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear the clipboard history?"
+msgstr "क्लिपबोर्ड इतिहास साफ़ करें?"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "All items will be deleted, including pinned ones. You can’t undo this action."
+msgstr "सभी आइटम डिलीट हो जाएँगे, पिन किए गए भी। इस कार्रवाई को पूर्ववत नहीं किया जा सकता।"
+
+#: apps/clipboard-history/src/draw.rs
+msgid "Clear History"
+msgstr "इतिहास साफ़ करें"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep clipboard history"
+msgstr "क्लिपबोर्ड इतिहास रखें"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Turning this off deletes the history, including pinned items"
+msgstr "इसे बंद करने पर इतिहास डिलीट हो जाता है, पिन किए गए आइटम भी"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Paste chosen item immediately"
+msgstr "चुना गया आइटम तुरंत पेस्ट करें"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "When off, the item that you choose is only copied"
+msgstr "बंद होने पर आपका चुना गया आइटम सिर्फ़ कॉपी होता है"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keyboard shortcut"
+msgstr "कीबोर्ड शॉर्टकट"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Example: Meta+Shift+V"
+msgstr "उदाहरण: Meta+Shift+V"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Limits"
+msgstr "सीमाएँ"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum number"
+msgstr "अधिकतम संख्या"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Pinned items aren’t counted"
+msgstr "पिन किए गए आइटम नहीं गिने जाते"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Keep for"
+msgstr "इतने समय रखें"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 day"
+msgstr "1 दिन"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "7 days"
+msgstr "7 दिन"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "30 days"
+msgstr "30 दिन"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 year"
+msgstr "1 साल"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Forever"
+msgstr "हमेशा"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum total size"
+msgstr "अधिकतम कुल आकार"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "16 MB"
+msgstr "16 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "64 MB"
+msgstr "64 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "256 MB"
+msgstr "256 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Maximum item size"
+msgstr "आइटम का अधिकतम आकार"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "1 MB"
+msgstr "1 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "4 MB"
+msgstr "4 MB"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Include images"
+msgstr "इमेज शामिल करें"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Save history to disk"
+msgstr "इतिहास डिस्क पर सेव करें"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "The files aren’t encrypted. When off, the history is deleted when you log out."
+msgstr "फ़ाइलें एन्क्रिप्ट नहीं होतीं। बंद होने पर लॉग आउट करते ही इतिहास डिलीट हो जाता है।"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "Ignored apps"
+msgstr "अनदेखे किए गए ऐप"
+
+#: apps/clipboard-history/src/preferences.rs
+msgid "App IDs, separated by spaces. Password managers are always ignored."
+msgstr "ऐप ID, स्पेस से अलग किए हुए। पासवर्ड मैनेजर हमेशा अनदेखे किए जाते हैं।"

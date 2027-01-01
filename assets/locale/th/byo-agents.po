@@ -1,0 +1,559 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "เซสชันใหม่…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "เซสชันใหม่ในโฟลเดอร์เดียวกัน"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "แสดงเซสชันก่อนหน้า"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "แนบไฟล์…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "เอาออกจากรายการ"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "คัดลอกคำตอบล่าสุด"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "คัดลอกการสนทนา"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "วางรูปภาพหรือไฟล์"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "ค้นหาเซสชัน…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "เซสชัน"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "ไปที่เซสชันที่กำลังรอ"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "เซสชันถัดไป"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "เซสชันก่อนหน้า"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "เลื่อนไปท้ายสุด"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "เอเจนต์"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "เพิ่มเอเจนต์…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "เพิ่มจากรีจิสทรี…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "จัดการเอเจนต์"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "แสดงความคิด"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "เอเจนต์"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "เซสชันใหม่"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} ใน {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "เซสชันก่อนหน้า"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "กำลังรอคุณ"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "กำลังทำงาน…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "กำลังเริ่ม…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "ต้องลงชื่อเข้า"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "สิ้นสุดแล้ว"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "แสดงก่อนหน้านี้"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "เริ่มเซสชัน"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "เอเจนต์ เช่น Claude Code และ Codex ทำงานกับไฟล์ในโฟลเดอร์"
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "จะส่ง {count} ข้อความเมื่อเอเจนต์ทำเสร็จ ถัดไป: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "ส่งข้อความถึง {name} พิมพ์ @ เพื่อเพิ่มไฟล์"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "แนบไฟล์"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} จาก {total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "เข้าคิว"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "เพิ่มเอเจนต์"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "เพิ่มจากรีจิสทรี"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "เปิดลิงก์"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "ระบบจะดาวน์โหลด {name}"
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "หรือ {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} ไม่ได้ติดตั้งไว้"
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "เลือกเอเจนต์"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "เอเจนต์จะอ่านและเปลี่ยนแปลงไฟล์ในโฟลเดอร์นี้ และเรียกใช้โปรแกรมได้"
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "ข้อมูลน้อยลง"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "เริ่ม"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "เอเจนต์"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} กำลังรอ หากมีหน้าต่างเบราว์เซอร์เปิดขึ้นมา ให้ดำเนินการต่อที่นั่น"
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} จัดการการลงชื่อเข้าเองและจัดเก็บสิ่งที่จำเป็นเอง แอปนี้จะไม่เห็นรหัสผ่านหรือกุญแจของคุณ"
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "เอเจนต์นี้ไม่ได้บอกวิธีลงชื่อเข้า ให้เรียกใช้หนึ่งครั้งในเทอร์มินัลเพื่อลงชื่อเข้า"
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "ไม่มีอาร์กิวเมนต์"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "ในเทอร์มินัล: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "ในเทอร์มินัล: {command} พร้อม {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "เพิ่มโปรแกรมใดก็ได้ที่รองรับ Agent Client Protocol ผ่าน stdin และ stdout ปกติเว็บไซต์ของโปรแกรมจะระบุคำสั่งไว้"
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "คำสั่ง เช่น my-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "ตัวแปรสภาพแวดล้อม เช่น NAME=value บรรทัดละหนึ่งรายการ"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "จากรีจิสทรี…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "เอเจนต์จากรีจิสทรีของ Agent Client Protocol สร้างโดยบุคคลที่สาม และไม่มีใครที่ BYO/OS ตรวจสอบ ระบบจะดาวน์โหลดเมื่อคุณเริ่มใช้งาน"
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "กำลังโหลดรายการ…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "โหลดรายการไม่ได้: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "ดาวน์โหลดเมื่อเริ่ม"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "ไม่ได้ติดตั้ง"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "เอเจนต์เป็นผู้เขียนลิงก์นี้ ลิงก์นำไปที่:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "เอเจนต์เป็นผู้เขียนลิงก์นี้ ลิงก์ไม่ใช่เว็บไซต์ คุณจึงคัดลอกได้เท่านั้น:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "บริการเอเจนต์ไม่ได้ทำงานอยู่"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "เลือกโฟลเดอร์"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "ไม่มีโฟลเดอร์นี้"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "ทำสิ่งนั้นไม่ได้"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "บริการเอเจนต์ไม่ตอบ"
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "เลือกโฟลเดอร์สำหรับเอเจนต์"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "ใช้ล่าสุด"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "เซสชันใหม่"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "เอเจนต์"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "แสดงความคิดของเอเจนต์"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "แจ้งเตือนเมื่อเอเจนต์ทำเสร็จหรือกำลังรอ"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "เฉพาะเมื่อไม่ได้แสดงเซสชันของเอเจนต์อยู่"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "อีก {count} บรรทัด"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "แสดงรูปภาพนี้ไม่ได้ ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "ใหม่ {count} บรรทัด"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "บรรทัด {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "มีอีก {count} บรรทัดที่ไม่ได้แสดงที่นี่"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "เอาต์พุตของเทอร์มินัลไม่มีให้ดูแล้ว"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "เสร็จแล้ว"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "ออกด้วยสถานะ {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "สิ้นสุดด้วยสัญญาณ {signal}"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "กำลังรอ"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "กำลังทำงาน"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "หยุดแล้ว"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "บางอย่าง"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "ด้วย {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "ความคิด"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} วินาที)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} นาที)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "เซสชันนี้ปิดแล้ว"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "เซสชันนี้ยังไม่เริ่ม"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "กำลังเริ่ม {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "หากยังไม่ได้ติดตั้ง ระบบจะดาวน์โหลดก่อน ซึ่งอาจใช้เวลาสักครู่"
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "กำลังหยุด {name}…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} กำลังรอคำตอบของคุณ"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} กำลังทำงาน…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "ลงชื่อเข้า {name} เพื่อดำเนินการต่อ"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "แผน"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "แผน เสร็จแล้ว {done} จาก {total}"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "อนุญาตให้ {name} เรียกใช้คำสั่งหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "อนุญาตให้ {name} อ่านบางอย่างหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "อนุญาตให้ {name} ทำการเปลี่ยนแปลงหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "อนุญาตให้ {name} ลบบางอย่างหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "อนุญาตให้ {name} ย้ายบางอย่างหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "อนุญาตให้ {name} ค้นหาบางอย่างหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "อนุญาตให้ {name} เรียกใช้โค้ดหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "อนุญาตให้ {name} เข้าถึงเครือข่ายหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "อนุญาตให้ {name} สลับไปโหมดอื่นหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "อนุญาตให้ {name} ใช้เครื่องมือหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "อนุญาตให้ {name} อ่านไฟล์นอกโฟลเดอร์ที่ทำงานอยู่หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "อนุญาตให้ {name} เปลี่ยนแปลงไฟล์ที่ควบคุมว่าโปรแกรมได้รับอนุญาตให้ทำอะไรหรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "อนุญาตให้ {name} เปลี่ยนแปลงไฟล์นอกโฟลเดอร์ที่ทำงานอยู่หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} มีคำถาม"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "อนุญาตให้ {name} เปิดเว็บไซต์หรือไม่"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "คำสั่ง"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "คำอธิบายโดยเอเจนต์"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "ลิงก์"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number} ตั้งแต่บรรทัด {line}"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "บรรทัด"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "ตัวแปร"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (ไม่บังคับ)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "อนุญาตใน “{folder}” สำหรับเซสชันนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "อนุญาตไฟล์สำหรับเซสชันนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "อนุญาตคำสั่งสำหรับเซสชันนี้"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "ปฏิเสธ"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "เปิดในเบราว์เซอร์"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "ไม่เปิด"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "อีก {count} รายการ"

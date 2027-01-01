@@ -1,0 +1,55 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "शेल्फ़"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "शेल्फ़ छिपाएँ"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "आइटम यहाँ ड्रॉप करें"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "“{name}” को हटाएँ"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "सभी को ड्रैग करें"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "इमेज"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "संपर्क"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "टेक्स्ट"
+
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "आइटम"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} आइटम"
+msgstr[1] "{count} आइटम"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} फ़ाइल"
+msgstr[1] "{count} फ़ाइलें"

@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "अज्ञात डिवाइस"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "पक्का करें कि डिवाइस पर कोड {code} दिख रहा है।"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "पेयर करें"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "“{name}” से पेयर करें?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "“{name}” को कनेक्ट होने की अनुमति दें?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "डिवाइस पर {code} टाइप करें, फिर Enter दबाएँ।"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "“{name}” से पेयर करें"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Wi-Fi नेटवर्क"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "सिस्टम सेटिंग्ज़"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "वेब सामग्री"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "ईथरनेट"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "सिस्टम"

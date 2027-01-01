@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "Kod"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "Typsnitt och bilder"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "Data"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "Valfri programvara"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian-paket"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine-paket"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (standardtext)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "Används för att {to}."
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "filen är ofullständig"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "filen är för stor"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "Öppna webbplats"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "Kopiera licenstext"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "Översikt"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "Rensa alla filter"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} paket"
+msgstr[1] "{count} paket"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "Allt"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "Den här datorn"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} paket, läser in …"
+msgstr[1] "{count} paket, läser in …"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "Webbplats"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "Visa {count} paket"
+msgstr[1] "Visa {count} paket"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "Rensa alla"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "Listan med BYO/OS-komponenter saknas."
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "Skapar listan med BYO/OS-komponenter …"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "Det gick inte att skapa listan: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "Skapa lista"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "Kör byo-licenses-collect i källmappen för att skapa den."
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "Okänd licens"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "Troligen {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "Ingen licensinformation hittades på den här datorn."
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "Inga paket matchar filtren."
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "Paketet innehåller ingen licenstext."
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "Licensfilen kan inte läsas."
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} paket använder den här texten."
+msgstr[1] "{count} paket använder den här texten."
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "Bara början visas eftersom texten är mycket lång."
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "Används i alla BYO/OS-program"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "Används i {programs}"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "Används i {programs} och {count} till"
+msgstr[1] "Används i {programs} och {count} till"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "Upphovsrätt"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "och {count} till"
+msgstr[1] "och {count} till"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "av {count} upphovsrättsinnehavare"
+msgstr[1] "av {count} upphovsrättsinnehavare"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "Främsta upphovsrättsinnehavare"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "Om"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "Om {name}"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "Erkännanden för öppen källkod"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "Licenser"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "Det gick inte att starta {program}: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "Ingen orsak angavs."
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "Ingen app kan öppna webbplatsen"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "Det gick inte att visa filen"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "Ingen app kan öppna mappar."
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "Skapar licenslistan"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "Det gick inte att öppna objektet"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "Upphovsrättsinnehavare"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "Mer …"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "Används i"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "Fri från upphovsrätt"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "Tillåtande"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "Svag copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "Stark copyleft"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "Inga villkor"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "Få villkor, till exempel att upphovsrättstexter behålls"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "Ändringar måste förbli öppen källkod"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "Verk som innehåller det måste förbli öppen källkod"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "Okända eller egna villkor"

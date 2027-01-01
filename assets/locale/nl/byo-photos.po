@@ -1,0 +1,592 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "Vrije vorm"
+
+#: apps/photos/src/crop.rs
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Origineel"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "Vierkant"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "Het bestand bestaat niet meer."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "Het bestand kan niet worden gelezen: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "Het onderdeel is geen bestand."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "Het bestand is te groot."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "Je hebt geen toestemming om het bestand te openen."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "Het bestand kan niet worden geconverteerd."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "Dit afbeeldingsformaat wordt niet ondersteund."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "Installeer FFmpeg om dit soort afbeeldingen te wijzigen."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "Voeg toe aan album"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "Nieuw album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "Voeg map toe…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "Zet terug naar origineel"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Voeg toe aan favorieten"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "Verwijder uit album"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "Toon in Kaarten"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "Jaren"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "Maanden"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "Dagen"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "Alle foto’s"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "Speel diavoorstelling af"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "Verwijder album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "Foto’s"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "Verwijder uit favorieten"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "Groepeer op"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "Importeer geselecteerde"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "Importeer alle nieuwe onderdelen"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "Importeer {count} nieuw onderdeel"
+msgstr[1] "Importeer {count} nieuwe onderdelen"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "Albums"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "Geïmporteerd"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "Afmetingen"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "Duur"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "Camera"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "Objectief"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Belichting"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "Meetgebied"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "Brandpuntsafstand"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "Locatie"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "Mappen"
+
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "Pas aan"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "Filters"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "Snij bij"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "Hulpmiddelen"
+
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "Verbeter"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "Herstel aanpassingen"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "Maak recht"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "Beeldverhouding"
+
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "Spiegel"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "Herstel uitsnede"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "Er is onvoldoende vrije ruimte."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "‘{name}’ kan niet worden gekopieerd. {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "Maak favoriet ongedaan"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "Maak albumwijziging ongedaan"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "Maak album ongedaan"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "Maak naamswijziging ongedaan"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "Maak wijziging ongedaan"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "Maak verplaatsing naar prullenmand ongedaan"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "Voer favoriet opnieuw uit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "Voer albumwijziging opnieuw uit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "Voer album opnieuw uit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "Voer naamswijziging opnieuw uit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "Voer wijziging opnieuw uit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "Verplaats opnieuw naar prullenmand"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "Naamloos album"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "Naamloos album {n}"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "Contrast"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "Hooglichten"
+
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "Schaduwen"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "Verzadiging"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "Warmte"
+
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "Tint"
+
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "Levendig"
+
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "Warm"
+
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "Koel"
+
+#: apps/photos/src/look.rs
+msgid "Fade"
+msgstr "Vervaging"
+
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "Dramatisch"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "Noir"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "Sepia"
+
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "Bibliotheek"
+
+#: apps/photos/src/main.rs
+msgid "Edited"
+msgstr "Gewijzigd"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "Plaatsen"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "Verberg info"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "{count} onderdeel exporteren…"
+msgstr[1] "{count} onderdelen exporteren…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "Importeren…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Foto’s laden: {done, number} van {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "De map ‘{folder}’ is niet beschikbaar."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "Geen foto’s op dit apparaat"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "Foto’s laden…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Voeg een map met foto’s toe of importeer ze van een camera."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "Geen foto’s"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "Geen favorieten"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Selecteer een foto en druk op het hart om die hier toe te voegen."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "Geen video’s"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "Geen gewijzigde foto’s"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "Geen plaatsen"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "Foto’s met een locatie verschijnen hier."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Sleep foto’s hierheen om ze aan dit album toe te voegen."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "De foto’s konden niet worden geïmporteerd"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "{count} onderdeel importeren"
+msgstr[1] "{count} onderdelen importeren"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "Sommige onderdelen konden niet worden geïmporteerd"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "‘{name}’ is er nog. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Sommige onderdelen konden niet naar de prullenmand worden verplaatst"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "‘{name}’ staat nog in de prullenmand. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "Sommige onderdelen konden niet worden teruggezet"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "De foto kon niet worden gewijzigd"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "Je wijzigingen in deze foto bewaren?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "De originele foto wordt niet gewijzigd."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Probeer het zo meteen opnieuw. Als dat niet helpt, zet je de foto’s die niet konden worden gewijzigd terug naar het origineel."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Sommige wijzigingen zijn nog niet klaar"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "Voeg een map toe aan Foto’s"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "Kies waaruit je wilt importeren"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "Kies"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "Exporteer naar"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "Exporteer"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "Wijzig naam van deze plaats"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "Sommige onderdelen konden niet worden geëxporteerd"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "Er is onvoldoende geheugen om deze foto te wijzigen."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "De foto is te groot."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "Nieuwste eerst"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "Oudste eerst"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "Per dag"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "Per maand"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "Geen submappen"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "Sorteer foto’s"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "Toon elke dia"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "Orden geïmporteerde foto’s"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "Geen onderdelen"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} foto"
+msgstr[1] "{count} foto’s"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} video"
+msgstr[1] "{count} video’s"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, one {# foto} other {# foto’s}}, {videos, plural, one {# video} other {# video’s}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} onderdeel"
+msgstr[1] "{count} onderdelen"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} s"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} s"

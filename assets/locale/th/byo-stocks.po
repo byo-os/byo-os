@@ -1,0 +1,645 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/stocks/src/draw.rs
+msgid "Add Symbol"
+msgstr "เพิ่มสัญลักษณ์"
+
+#: apps/stocks/src/draw.rs
+msgid "New List…"
+msgstr "รายการใหม่…"
+
+#: apps/stocks/src/draw.rs
+msgid "Alpha Vantage Key…"
+msgstr "คีย์ Alpha Vantage…"
+
+#: apps/stocks/src/draw.rs
+msgid "Remove Symbol"
+msgstr "เอาสัญลักษณ์ออก"
+
+#: apps/stocks/src/draw.rs
+msgctxt "menu"
+msgid "List"
+msgstr "รายการ"
+
+#: apps/stocks/src/draw.rs
+msgid "Rename List…"
+msgstr "เปลี่ยนชื่อรายการ…"
+
+#: apps/stocks/src/draw.rs
+msgid "Delete List"
+msgstr "ลบรายการ"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Up"
+msgstr "ย้ายสัญลักษณ์ขึ้น"
+
+#: apps/stocks/src/draw.rs
+msgid "Move Symbol Down"
+msgstr "ย้ายสัญลักษณ์ลง"
+
+#: apps/stocks/src/draw.rs
+#: apps/stocks/src/main.rs
+msgid "Stocks"
+msgstr "หุ้น"
+
+#: apps/stocks/src/draw.rs
+msgid "Add an Alpha Vantage key to see share prices"
+msgstr "เพิ่มคีย์ Alpha Vantage เพื่อดูราคาหุ้น"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter Key…"
+msgstr "ป้อนคีย์…"
+
+#: apps/stocks/src/draw.rs
+msgid "No Prices"
+msgstr "ไม่มีราคา"
+
+#: apps/stocks/src/draw.rs
+msgid "Prices come from an online server. You have to allow this first."
+msgstr "ราคามาจากเซิร์ฟเวอร์ออนไลน์ คุณต้องอนุญาตก่อน"
+
+#: apps/stocks/src/draw.rs
+msgid "Get Prices…"
+msgstr "รับราคา…"
+
+#: apps/stocks/src/draw.rs
+msgid "Change Key…"
+msgstr "เปลี่ยนคีย์…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates are turned off."
+msgstr "การอัปเดตราคาปิดอยู่"
+
+#: apps/stocks/src/draw.rs
+msgid "Allow…"
+msgstr "อนุญาต…"
+
+#: apps/stocks/src/draw.rs
+msgid "Price updates require an Alpha Vantage key."
+msgstr "การอัปเดตราคาต้องใช้คีย์ Alpha Vantage"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 24 hours"
+msgstr "{change} ใน 24 ชั่วโมงที่ผ่านมา"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past week"
+msgstr "{change} ในสัปดาห์ที่ผ่านมา"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past month"
+msgstr "{change} ในเดือนที่ผ่านมา"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 3 months"
+msgstr "{change} ใน 3 เดือนที่ผ่านมา"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past year"
+msgstr "{change} ในปีที่ผ่านมา"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, past 5 years"
+msgstr "{change} ใน 5 ปีที่ผ่านมา"
+
+#: apps/stocks/src/draw.rs
+msgid "{change}, since {start}"
+msgstr "{change} ตั้งแต่ {start}"
+
+#: apps/stocks/src/draw.rs
+msgid "Time range"
+msgstr "ช่วงเวลา"
+
+#: apps/stocks/src/draw.rs
+msgid "No Chart"
+msgstr "ไม่มีกราฟ"
+
+#: apps/stocks/src/draw.rs
+msgid "This chart is adjusted for splits and dividends."
+msgstr "กราฟนี้ปรับตามการแตกหุ้นและเงินปันผลแล้ว"
+
+#: apps/stocks/src/draw.rs
+msgid "For information only, not for trading."
+msgstr "เพื่อเป็นข้อมูลเท่านั้น ไม่ใช่สำหรับการซื้อขาย"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol to see its price"
+msgstr "เพิ่มสัญลักษณ์เพื่อดูราคา"
+
+#: apps/stocks/src/draw.rs
+msgid "Add a symbol"
+msgstr "เพิ่มสัญลักษณ์"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a currency, or a pair such as USD/EUR."
+msgstr "ป้อนสกุลเงินหรือคู่สกุลเงิน เช่น USD/EUR"
+
+#: apps/stocks/src/draw.rs
+msgid "Enter a name or symbol. Nothing is sent until you press Enter."
+msgstr "ป้อนชื่อหรือสัญลักษณ์ ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะกด Enter"
+
+#: apps/stocks/src/draw.rs
+msgid "Name or symbol"
+msgstr "ชื่อหรือสัญลักษณ์"
+
+#: apps/stocks/src/draw.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/stocks/src/draw.rs
+msgid "Added"
+msgstr "เพิ่มแล้ว"
+
+#: apps/stocks/src/item.rs
+msgid "Shares and funds"
+msgstr "หุ้นและกองทุน"
+
+#: apps/stocks/src/item.rs
+msgid "Currencies"
+msgstr "สกุลเงิน"
+
+#: apps/stocks/src/item.rs
+msgid "Crypto"
+msgstr "คริปโต"
+
+#. 1 day, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1D"
+msgstr "1 ว."
+
+#. 1 week, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1W"
+msgstr "1 สป."
+
+#. 1 month, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1M"
+msgstr "1 ด."
+
+#. 3 months, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "3M"
+msgstr "3 ด."
+
+#. 1 year, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "1Y"
+msgstr "1 ปี"
+
+#. 5 years, as short as possible, for a button
+#: apps/stocks/src/item.rs
+msgid "5Y"
+msgstr "5 ปี"
+
+#: apps/stocks/src/lists.rs
+msgid "Watchlist"
+msgstr "รายการที่ติดตาม"
+
+#: apps/stocks/src/main.rs
+msgid "Allowed"
+msgstr "อนุญาตแล้ว"
+
+#: apps/stocks/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/stocks/src/main.rs
+msgid "Your changes couldn’t be saved to the disk."
+msgstr "บันทึกการเปลี่ยนแปลงของคุณลงดิสก์ไม่ได้"
+
+#: apps/stocks/src/main.rs
+msgid "Next attempt at {time}."
+msgstr "ลองอีกครั้งเวลา {time}"
+
+#: apps/stocks/src/main.rs
+msgid "Prices are up to date."
+msgstr "ราคาเป็นปัจจุบันแล้ว"
+
+#: apps/stocks/src/main.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/stocks/src/main.rs
+msgid "Enter the letters and digits of the key you received."
+msgstr "ป้อนตัวอักษรและตัวเลขของคีย์ที่คุณได้รับ"
+
+#: apps/stocks/src/main.rs
+msgid "Nothing was sent."
+msgstr "ไม่มีการส่งข้อมูลใดๆ"
+
+#: apps/stocks/src/main.rs
+msgid "Delete “{name}”?"
+msgstr "ลบ “{name}” หรือไม่"
+
+#: apps/stocks/src/main.rs
+msgid "This list has {count} symbol."
+msgid_plural "This list has {count} symbols."
+msgstr[0] "รายการนี้มี {count} สัญลักษณ์"
+
+#: apps/stocks/src/main.rs
+msgid "New list"
+msgstr "รายการใหม่"
+
+#: apps/stocks/src/main.rs
+msgid "Rename list"
+msgstr "เปลี่ยนชื่อรายการ"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "US dollar"
+msgstr "ดอลลาร์สหรัฐ"
+
+#: apps/stocks/src/settings.rs
+msgid "Euro"
+msgstr "ยูโร"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "British pound"
+msgstr "ปอนด์สเตอร์ลิง"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Japanese yen"
+msgstr "เยนญี่ปุ่น"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swiss franc"
+msgstr "ฟรังก์สวิส"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Australian dollar"
+msgstr "ดอลลาร์ออสเตรเลีย"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Brazilian real"
+msgstr "เรียลบราซิล"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Canadian dollar"
+msgstr "ดอลลาร์แคนาดา"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Chinese yuan"
+msgstr "หยวนจีน"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Czech koruna"
+msgstr "โครูนาเช็ก"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Danish krone"
+msgstr "โครนเดนมาร์ก"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indian rupee"
+msgstr "รูปีอินเดีย"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "South Korean won"
+msgstr "วอนเกาหลีใต้"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Mexican peso"
+msgstr "เปโซเม็กซิโก"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Norwegian krone"
+msgstr "โครนนอร์เวย์"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Polish złoty"
+msgstr "ซวอตีโปแลนด์"
+
+#: apps/stocks/src/settings.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "Swedish krona"
+msgstr "โครนาสวีเดน"
+
+#: apps/stocks/src/settings.rs
+msgid "Green"
+msgstr "เขียว"
+
+#: apps/stocks/src/settings.rs
+msgid "Red"
+msgstr "แดง"
+
+#: apps/stocks/src/settings.rs
+msgid "Ask first"
+msgstr "ถามก่อน"
+
+#: apps/stocks/src/settings.rs
+msgid "Currency"
+msgstr "สกุลเงิน"
+
+#: apps/stocks/src/settings.rs
+msgid "For crypto and exchange rates"
+msgstr "สำหรับคริปโตและอัตราแลกเปลี่ยน"
+
+#: apps/stocks/src/settings.rs
+msgid "Color for gains"
+msgstr "สีของราคาที่เพิ่มขึ้น"
+
+#: apps/stocks/src/settings.rs
+msgid "Get share prices online"
+msgstr "รับราคาหุ้นออนไลน์"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the symbols you follow to Alpha Vantage"
+msgstr "ส่งสัญลักษณ์ที่คุณติดตามไปยัง Alpha Vantage"
+
+#: apps/stocks/src/settings.rs
+msgid "Get exchange rates online"
+msgstr "รับอัตราแลกเปลี่ยนออนไลน์"
+
+#: apps/stocks/src/settings.rs
+msgid "Doesn’t send which currencies you follow"
+msgstr "ไม่ส่งข้อมูลว่าคุณติดตามสกุลเงินใด"
+
+#: apps/stocks/src/settings.rs
+msgid "Get crypto prices online"
+msgstr "รับราคาคริปโตออนไลน์"
+
+#: apps/stocks/src/settings.rs
+msgid "Sends the coins you follow to CoinGecko"
+msgstr "ส่งเหรียญที่คุณติดตามไปยัง CoinGecko"
+
+#: apps/stocks/src/sheets.rs
+msgid "Enter your Alpha Vantage key"
+msgstr "ป้อนคีย์ Alpha Vantage ของคุณ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage requires a free key for personal, non-commercial use. It allows 25 requests a day."
+msgstr "Alpha Vantage ต้องใช้คีย์ซึ่งฟรีสำหรับการใช้งานส่วนตัวที่ไม่ใช่เชิงพาณิชย์ โดยส่งคำขอได้ 25 ครั้งต่อวัน"
+
+#: apps/stocks/src/sheets.rs
+msgid "The key is stored in a file on this computer that only you can read."
+msgstr "คีย์จัดเก็บอยู่ในไฟล์บนคอมพิวเตอร์เครื่องนี้ที่คุณเท่านั้นอ่านได้"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get share prices online?"
+msgstr "รับราคาหุ้นออนไลน์หรือไม่"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server while Stocks is open, at most once a day for each symbol. Requests include the name of this app. How many shares you own is never asked or sent."
+msgstr "หากคุณยินยอม ระบบจะขอราคาจากเซิร์ฟเวอร์นี้ขณะที่แอปหุ้นเปิดอยู่ อย่างมากวันละครั้งต่อสัญลักษณ์ คำขอแต่ละครั้งมีชื่อของแอปนี้ ระบบจะไม่ถามหรือส่งจำนวนหุ้นที่คุณถือ"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Prices"
+msgstr "รับราคา"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get exchange rates online?"
+msgstr "รับอัตราแลกเปลี่ยนออนไลน์หรือไม่"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, a file with the rates of all currencies is downloaded from this server while Stocks is open, usually once a day. Requests include the name of this app."
+msgstr "หากคุณยินยอม ระบบจะดาวน์โหลดไฟล์อัตราของทุกสกุลเงินจากเซิร์ฟเวอร์นี้ขณะที่แอปหุ้นเปิดอยู่ โดยปกติวันละครั้ง คำขอแต่ละครั้งมีชื่อของแอปนี้"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Rates"
+msgstr "รับอัตรา"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get crypto prices online?"
+msgstr "รับราคาคริปโตออนไลน์หรือไม่"
+
+#: apps/stocks/src/sheets.rs
+msgid "If you agree, prices are requested from this server when you open or use Stocks, at most every few minutes. Requests include the name of this app and the currency you chose."
+msgstr "หากคุณยินยอม ระบบจะขอราคาจากเซิร์ฟเวอร์นี้เมื่อคุณเปิดหรือใช้แอปหุ้น อย่างมากทุกสองสามนาที คำขอแต่ละครั้งมีชื่อของแอปนี้และสกุลเงินที่คุณเลือก"
+
+#: apps/stocks/src/sheets.rs
+msgid "Key"
+msgstr "คีย์"
+
+#: apps/stocks/src/sheets.rs
+msgid "Alpha Vantage key"
+msgstr "คีย์ Alpha Vantage"
+
+#: apps/stocks/src/sheets.rs
+msgid "Remove Key"
+msgstr "เอาคีย์ออก"
+
+#: apps/stocks/src/sheets.rs
+msgid "Get Free Key"
+msgstr "รับคีย์ฟรี"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "The symbols you follow or search for, your key and your IP address are sent to {host}, a server of Alpha Vantage. Nothing is sent until you agree."
+msgstr "สัญลักษณ์ที่คุณติดตามหรือค้นหา คีย์ และที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ซึ่งเป็นเซิร์ฟเวอร์ของ Alpha Vantage ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Data from Alpha Vantage"
+msgstr "ข้อมูลจาก Alpha Vantage"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "High"
+msgstr "สูง"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Low"
+msgstr "ต่ำ"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Previous close"
+msgstr "ราคาปิดก่อนหน้า"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+msgid "Volume"
+msgstr "ระดับเสียง"
+
+#: apps/stocks/src/sources/alpha_vantage.rs
+#: apps/stocks/src/sources/ecb.rs
+msgid "since {day}"
+msgstr "ตั้งแต่ {day}"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "The coins you follow or search for and your IP address are sent to {host}, a server of CoinGecko. Nothing is sent until you agree."
+msgstr "เหรียญที่คุณติดตามหรือค้นหาและที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ซึ่งเป็นเซิร์ฟเวอร์ของ CoinGecko ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Powered by CoinGecko"
+msgstr "ขับเคลื่อนโดย CoinGecko"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour high"
+msgstr "สูงสุดใน 24 ชั่วโมง"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour low"
+msgstr "ต่ำสุดใน 24 ชั่วโมง"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "24-hour volume"
+msgstr "ปริมาณซื้อขายใน 24 ชั่วโมง"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "Market cap"
+msgstr "มูลค่าตลาด"
+
+#: apps/stocks/src/sources/coingecko.rs
+msgid "All-time high"
+msgstr "สูงสุดตลอดกาล"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "euro"
+msgstr "ยูโร"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hong Kong dollar"
+msgstr "ดอลลาร์ฮ่องกง"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Hungarian forint"
+msgstr "โฟรินต์ฮังการี"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Indonesian rupiah"
+msgstr "รูเปียห์อินโดนีเซีย"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Israeli shekel"
+msgstr "เชเกลอิสราเอล"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Icelandic króna"
+msgstr "โครนาไอซ์แลนด์"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Malaysian ringgit"
+msgstr "ริงกิตมาเลเซีย"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "New Zealand dollar"
+msgstr "ดอลลาร์นิวซีแลนด์"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Philippine peso"
+msgstr "เปโซฟิลิปปินส์"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Romanian leu"
+msgstr "ลิวโรมาเนีย"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Singapore dollar"
+msgstr "ดอลลาร์สิงคโปร์"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Thai baht"
+msgstr "บาทไทย"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Turkish lira"
+msgstr "ลีราตุรกี"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "South African rand"
+msgstr "แรนด์แอฟริกาใต้"
+
+#. What one currency is worth in another
+#: apps/stocks/src/sources/ecb.rs
+msgid "{from} to {to}"
+msgstr "{from} เป็น {to}"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "The European Central Bank"
+msgstr "ธนาคารกลางยุโรป"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Your IP address, but not which currencies you follow, is sent to {host}, a server of the European Central Bank. Nothing is sent until you agree."
+msgstr "ที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ซึ่งเป็นเซิร์ฟเวอร์ของธนาคารกลางยุโรป แต่จะไม่ส่งข้อมูลว่าคุณติดตามสกุลเงินใด ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Source: European Central Bank"
+msgstr "แหล่งที่มา: ธนาคารกลางยุโรป"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Inverse rate"
+msgstr "อัตรากลับด้าน"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day high"
+msgstr "สูงสุดใน 90 วัน"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "90-day low"
+msgstr "ต่ำสุดใน 90 วัน"
+
+#: apps/stocks/src/sources/ecb.rs
+msgid "Previous rate"
+msgstr "อัตราก่อนหน้า"
+
+#. Trillions (a million millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}T"
+msgstr "{number} ล้านล้าน"
+
+#. Billions (a thousand millions), as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}B"
+msgstr "{number} พันล้าน"
+
+#. Millions, as short as possible
+#: apps/stocks/src/words.rs
+msgid "{number}M"
+msgstr "{number} ล้าน"
+
+#: apps/stocks/src/words.rs
+msgid "As of {time}"
+msgstr "ข้อมูลเมื่อ {time}"
+
+#: apps/stocks/src/words.rs
+msgid "Closing price of {day}"
+msgstr "ราคาปิดของ {day}"
+
+#: apps/stocks/src/words.rs
+msgid "Reference rate of {day}"
+msgstr "อัตราอ้างอิงของ {day}"
+
+#: apps/stocks/src/words.rs
+msgid "{label} can’t be reached."
+msgstr "ติดต่อ {label} ไม่ได้"
+
+#: apps/stocks/src/words.rs
+msgid "{label} is limiting requests at the moment."
+msgstr "{label} กำลังจำกัดคำขอในขณะนี้"
+
+#: apps/stocks/src/words.rs
+msgid "You’ve reached the request limit of {label} for today."
+msgstr "คุณใช้คำขอของ {label} ครบขีดจำกัดของวันนี้แล้ว"
+
+#: apps/stocks/src/words.rs
+msgid "{label} didn’t accept your key."
+msgstr "{label} ไม่ยอมรับคีย์ของคุณ"
+
+#: apps/stocks/src/words.rs
+msgid "{label} refused the request."
+msgstr "{label} ปฏิเสธคำขอ"
+
+#: apps/stocks/src/words.rs
+msgid "{label} has no prices for this symbol."
+msgstr "{label} ไม่มีราคาของสัญลักษณ์นี้"
+
+#: apps/stocks/src/words.rs
+msgid "{label} sent an answer that can’t be read."
+msgstr "{label} ส่งคำตอบที่อ่านไม่ได้"

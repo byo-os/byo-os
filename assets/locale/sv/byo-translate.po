@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/translate/src/draw.rs
+msgid "History"
+msgstr "Historik"
+
+#: apps/translate/src/draw.rs
+msgid "Phrases"
+msgstr "Fraser"
+
+#: apps/translate/src/draw.rs
+msgctxt "menu"
+msgid "Translation"
+msgstr "Översättning"
+
+#: apps/translate/src/draw.rs
+msgid "Translate"
+msgstr "Översätt"
+
+#: apps/translate/src/draw.rs
+msgid "Swap Languages"
+msgstr "Byt plats på språken"
+
+#: apps/translate/src/draw.rs
+msgid "Copy Translation"
+msgstr "Kopiera översättning"
+
+#: apps/translate/src/draw.rs
+msgid "Favorite"
+msgstr "Favorit"
+
+#: apps/translate/src/draw.rs
+msgid "Delete from History"
+msgstr "Radera från historiken"
+
+#: apps/translate/src/draw.rs
+msgid "Clear History…"
+msgstr "Rensa historiken …"
+
+#: apps/translate/src/draw.rs
+msgid "Writing Tools Settings…"
+msgstr "Inställningar för skrivverktyg …"
+
+#: apps/translate/src/draw.rs
+msgid "Translations"
+msgstr "Översättningar"
+
+#: apps/translate/src/draw.rs
+msgid "{language} (Detected)"
+msgstr "{language} (identifierat)"
+
+#: apps/translate/src/draw.rs
+msgid "Detect Language"
+msgstr "Identifiera språk"
+
+#: apps/translate/src/draw.rs
+msgid "Translate from"
+msgstr "Översätt från"
+
+#: apps/translate/src/draw.rs
+msgid "Translate to"
+msgstr "Översätt till"
+
+#: apps/translate/src/draw.rs
+msgid "Enter text"
+msgstr "Ange text"
+
+#: apps/translate/src/draw.rs
+#: apps/translate/src/lib.rs
+msgid "Text"
+msgstr "Text"
+
+#: apps/translate/src/draw.rs
+msgid "Translation"
+msgstr "Översättning"
+
+#: apps/translate/src/draw.rs
+msgid "Stop Speaking"
+msgstr "Sluta läsa upp"
+
+#: apps/translate/src/draw.rs
+msgid "Speak"
+msgstr "Läs upp"
+
+#: apps/translate/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "Ta bort från favoriter"
+
+#: apps/translate/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Lägg till i favoriter"
+
+#: apps/translate/src/draw.rs
+msgid "Translating…"
+msgstr "Översätter …"
+
+#: apps/translate/src/draw.rs
+msgid "To translate, choose a provider for Writing Tools."
+msgstr "Välj en leverantör för skrivverktyg för att översätta."
+
+#: apps/translate/src/draw.rs
+msgid "Text you translate is sent to {who}."
+msgstr "Text som du översätter skickas till {who}."
+
+#: apps/translate/src/draw.rs
+msgid "This model isn’t on this computer."
+msgstr "Modellen finns inte på den här datorn."
+
+#: apps/translate/src/draw.rs
+msgid "Open Settings…"
+msgstr "Öppna inställningar …"
+
+#: apps/translate/src/lib.rs
+msgid "Translating isn’t available."
+msgstr "Översättning är inte tillgängligt."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t a file."
+msgstr "Det är inte en fil."
+
+#: apps/translate/src/lib.rs
+msgid "It’s larger than 1 MB."
+msgstr "Den är större än 1 MB."
+
+#: apps/translate/src/lib.rs
+msgid "It isn’t plain text."
+msgstr "Den är inte oformaterad text."
+
+#: apps/translate/src/lib.rs
+msgid "“{name}” can’t be opened: {reason}"
+msgstr "”{name}” kan inte öppnas: {reason}"
+
+#: apps/translate/src/lib.rs
+msgid "Clear the history?"
+msgstr "Vill du rensa historiken?"
+
+#: apps/translate/src/lib.rs
+msgid "Favorites are kept."
+msgstr "Favoriter behålls."
+
+#: apps/translate/src/lib.rs
+msgid "Clear History"
+msgstr "Rensa historiken"
+
+#: apps/translate/src/lib.rs
+msgid "All files"
+msgstr "Alla filer"
+
+#: apps/translate/src/words.rs
+msgid "Basics"
+msgstr "Grunder"
+
+#: apps/translate/src/words.rs
+msgid "Hello."
+msgstr "Hej."
+
+#: apps/translate/src/words.rs
+msgid "Goodbye."
+msgstr "Hej då."
+
+#: apps/translate/src/words.rs
+msgid "Please."
+msgstr "Snälla."
+
+#: apps/translate/src/words.rs
+msgid "Thank you very much."
+msgstr "Tack så mycket."
+
+#: apps/translate/src/words.rs
+msgid "Excuse me."
+msgstr "Ursäkta mig."
+
+#: apps/translate/src/words.rs
+msgid "I’m sorry."
+msgstr "Förlåt."
+
+#: apps/translate/src/words.rs
+msgid "I don’t understand."
+msgstr "Jag förstår inte."
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Do you speak English?"
+msgstr "Talar du svenska?"
+
+#. Use your own language instead of English.
+#: apps/translate/src/words.rs
+msgid "Could you say that again more slowly, please?"
+msgstr "Kan du säga det igen lite långsammare, tack?"
+
+#: apps/translate/src/words.rs
+msgid "Getting Around"
+msgstr "Ta sig fram"
+
+#: apps/translate/src/words.rs
+msgid "Where is the train station?"
+msgstr "Var ligger tågstationen?"
+
+#: apps/translate/src/words.rs
+msgid "How do I get to the airport?"
+msgstr "Hur tar jag mig till flygplatsen?"
+
+#: apps/translate/src/words.rs
+msgid "I’d like a ticket to the city center."
+msgstr "Jag skulle vilja ha en biljett till centrum."
+
+#: apps/translate/src/words.rs
+msgid "When does the next bus leave?"
+msgstr "När går nästa buss?"
+
+#: apps/translate/src/words.rs
+msgid "Please take me to this address."
+msgstr "Kan du köra mig till den här adressen?"
+
+#: apps/translate/src/words.rs
+msgid "I’m lost. Can you help me?"
+msgstr "Jag har gått vilse. Kan du hjälpa mig?"
+
+#: apps/translate/src/words.rs
+msgid "Food and Drink"
+msgstr "Mat och dryck"
+
+#: apps/translate/src/words.rs
+msgid "A table for two, please."
+msgstr "Ett bord för två, tack."
+
+#: apps/translate/src/words.rs
+msgid "Could I see the menu, please?"
+msgstr "Kan jag få se menyn, tack?"
+
+#: apps/translate/src/words.rs
+msgid "I’m allergic to nuts."
+msgstr "Jag är allergisk mot nötter."
+
+#: apps/translate/src/words.rs
+msgid "I don’t eat meat."
+msgstr "Jag äter inte kött."
+
+#: apps/translate/src/words.rs
+msgid "A glass of water, please."
+msgstr "Ett glas vatten, tack."
+
+#: apps/translate/src/words.rs
+msgid "The check, please."
+msgstr "Kan vi få notan, tack?"
+
+#: apps/translate/src/words.rs
+msgid "Shopping"
+msgstr "Inköp"
+
+#: apps/translate/src/words.rs
+msgid "How much does this cost?"
+msgstr "Hur mycket kostar det här?"
+
+#: apps/translate/src/words.rs
+msgid "Can I pay by card?"
+msgstr "Kan jag betala med kort?"
+
+#: apps/translate/src/words.rs
+msgid "Do you have this in a larger size?"
+msgstr "Har ni den här i en större storlek?"
+
+#: apps/translate/src/words.rs
+msgid "I’m just looking, thanks."
+msgstr "Jag tittar bara, tack."
+
+#: apps/translate/src/words.rs
+msgid "Staying Somewhere"
+msgstr "Övernatta"
+
+#: apps/translate/src/words.rs
+msgid "I have a reservation."
+msgstr "Jag har en bokning."
+
+#: apps/translate/src/words.rs
+msgid "Do you have a room for tonight?"
+msgstr "Har ni ett rum för i natt?"
+
+#: apps/translate/src/words.rs
+msgid "What time is breakfast?"
+msgstr "Vilken tid serveras frukosten?"
+
+#: apps/translate/src/words.rs
+msgid "What is the Wi-Fi password?"
+msgstr "Vad är lösenordet till Wi-Fi?"
+
+#: apps/translate/src/words.rs
+msgid "Emergencies"
+msgstr "Nödsituationer"
+
+#: apps/translate/src/words.rs
+msgid "Help!"
+msgstr "Hjälp!"
+
+#: apps/translate/src/words.rs
+msgid "Please call an ambulance."
+msgstr "Ring efter en ambulans, tack."
+
+#: apps/translate/src/words.rs
+msgid "I need a doctor."
+msgstr "Jag behöver en läkare."
+
+#: apps/translate/src/words.rs
+msgid "Where is the nearest pharmacy?"
+msgstr "Var ligger närmaste apotek?"
+
+#: apps/translate/src/words.rs
+msgid "My bag was stolen."
+msgstr "Min väska har blivit stulen."
+
+#: apps/translate/src/words.rs
+msgid "Please call the police."
+msgstr "Ring polisen, tack."

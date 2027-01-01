@@ -1,0 +1,779 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Taslak açılamadı"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Bu ileti zaten gönderildi"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "Mail, iletiyi Gönderilenler klasörüne eklemeyi yeniden deniyor."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Taslak kaydedilemedi"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "E-posta servisi çalışmıyor. Değişiklikler, servis kullanılabilir olduğunda kaydedilecek."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Değişiklikler kaydedilemedi. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "En az bir alıcı girin."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "Gönderiliyor…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "“{subject}” gönderiliyor…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Göndermeyi Geri Al"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Mesaj gönderilemedi"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Ekle"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Yeni İleti"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Yeni E-postaları Al"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Ekleri Kaydet…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Hesap Ekle…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Klasörü Boşalt"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Sunucuda Ara"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "İleti"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Taslağı Düzenle"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Yanıtla"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Tümünü Yanıtla"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Okundu"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Bayraklı"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Özetle"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Arşivle"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "İstenmeyen"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "İstenmeyen Değil"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Şuraya Taşı"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Yazışmaya Göre Düzenle"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Yalnızca Okunmamışlar"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Görüntüleri Yükle"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Düz Metin Olarak Göster"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Tüm Alıcıları Göster"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "İletiyi Yeniden Yükle"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Klasörler"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "İlet"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Bayrak Ekle"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Yanıtla ve İlet"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Arşivle ve Sil"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Tüm Gelen Kutuları"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Taslaklar"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Giden Kutusu"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "çevrimdışı"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "giriş gerekiyor"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Parola…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "güvenli değil"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "İncele…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "kilitli"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Kilidini Aç"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Sunucudaki sonuçlar"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Tümünü Göster"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "E-posta servisi çalışmıyor veya Mail’in onu kullanma izni yok."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Hesap Yok"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Okunmamış İleti Yok"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Mesaj Yok"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Alıcı yok"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Kime: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "Okunmamış"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Konu yok"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "Gönderilmeyi bekliyor"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "İleti Seçilmedi"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} ileti"
+msgstr[1] "{count} ileti"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Okunmadı Olarak İşaretle"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Okundu Olarak İşaretle"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Bu ileti gönderilemedi. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "Gönderilmeyi bekliyor. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Vazgeç ve Düzenle"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Bilgi: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Daha Az Göster"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "Gönderenin adı bir e-posta adresine benziyor ama bu iletinin gönderildiği adres: {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "{address} adresi benzer görünen karakterler içeriyor. Gönderen sandığınız kişi olmayabilir."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "Yanıtlar, gönderenin etki alanından farklı bir etki alanına gider."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Bu ileti şifreli ve görüntülenemiyor."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} uzak görüntü yüklenmedi. Yüklemek, gönderene bu iletiyi okuduğunuzu bildirebilir."
+msgstr[1] "{count} uzak görüntü yüklenmedi. Yüklemek, gönderene bu iletiyi okuduğunuzu bildirebilir."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Tümünü Kaydet…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, program olarak çalışabilir"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Bu, iletileri bu bilgisayardan ve sunucudan siler. Bu işlemi geri alamazsınız."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Bu bağlantı açılsın mı?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Bu adres alışılmadık karakterler içeriyor. Bildiğiniz bir web sitesini taklit ediyor olabilir."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Bu web sitesi şifreli değil. Ağdaki diğer kişiler girdiklerinizi okuyabilir."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Taslağı Kaydet"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Dosya Ekle…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Taslağı Sil"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Zengin Metin"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Kalın"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "İtalik"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Altı Çizili"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Madde İşaretli Liste"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Numaralı Liste"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Alıntı"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Bağlantı Ekle…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Bağlantıyı Çıkar"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Bilgi ve Gizli Alanlarını Göster"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Dosya Ekle"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Bağlantı Ekle"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Metin Stili"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Ekle"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Kime"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Bilgi"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Gizli"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Konu"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Bilgi, Gizli"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "Kimden"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "Ekleniyor…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Bağlantı adresi"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} ileti silindi"
+msgstr[1] "{count} ileti silindi"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} ileti arşivlendi"
+msgstr[1] "{count} ileti arşivlendi"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} ileti taşındı"
+msgstr[1] "{count} ileti taşındı"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} ileti İstenmeyen klasörüne taşındı"
+msgstr[1] "{count} ileti İstenmeyen klasörüne taşındı"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} ileti Gelen Kutusu’na taşındı"
+msgstr[1] "{count} ileti Gelen Kutusu’na taşındı"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "İleti henüz burada değil"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "Bu aygıttaki Mail iletiyi almamış veya hesaba sahip olmayabilir."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Sunucuda arama yapılamadı"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Bu ögeyi açabilecek uygulama yok veya Mail’in diğer uygulamaları açma izni yok."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Bu öge açılamadı"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "Çok uzun."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "Yazma araçları Ayarlar’da kapalı."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "Yazma araçları servisi çalışmıyor veya Mail’in onu kullanma izni yok."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "İleti özetlenemedi"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Ek açılamadı"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Ek kaydedilemedi"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Dosya eklenemedi"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Bu ileti silinsin mi?"
+msgstr[1] "Bu {count} ileti silinsin mi?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Bu bağlantı açılamıyor"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Bir web sitesine götürmüyor."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "Dosyaları ve bağlantıları açan servis çalışmıyor."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Buraya Kaydet"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Sunucuya bağlanılamıyor"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Bu klasördeki ileti silinsin mi?"
+msgstr[1] "Bu klasördeki {count} iletinin tümü silinsin mi?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "Dakikada bir"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "5 dakikada bir"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "15 dakikada bir"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "30 dakikada bir"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "Saatte bir"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 saniye"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 saniye"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 saniye"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "İste"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Yeni e-postaları denetle"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Yeni e-postaları bildirmeyen sunucular için"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Yeni e-posta bildirimleri"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "Okunuyor"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Yazışmaya göre düzenle"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Uzak görüntüleri yükle"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Gönderenler iletilerini ne zaman okuduğunuzu anlayabilir"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Yazma"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Göndermeyi geri alma süresi"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Hesap"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Değişmedi"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Şifreleme"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Hesap ekle"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Sunucuları denetleyin"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Sunucunun kimliği doğrulanamıyor"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Bu hesap kaldırılsın mı?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "{address} için parolayı girin. Parolalar’a kaydedilir."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "Kaldırılıyor…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Yine de Güven"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "Mail, adresinizin “@” işaretinden sonraki bölümüyle sunucuları arar. Parolanız gönderilmeden önce sunucuları denetleyebilirsiniz."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Alıcılara gösterilir"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "E-posta adresi"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Bunlar bu sağlayıcının bilinen sunucularıdır."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "Bu sunucuları sağlayıcı listeliyor."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "Bu sunucuları etki alanı listeliyor."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Bu adres için listelenen sunucu yok. Bunlar tahmindir, dikkatle denetleyin."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Hangi sunucuların girileceğini sağlayıcınıza sorun."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} Parolanız bu sunuculara gönderilir."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "{website} sitesini aç"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Gelen e-posta"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Giden e-posta"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Kullanıcı adı"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Şifreleme olmadan ağdaki herkes e-postalarınızı ve parolanızı okuyabilir. Buna yalnızca bu bilgisayardaki bir sunucu için izin verilir."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Bu bilgisayar {server} sunucusunun sertifikasına güvenmiyor. Birisi bağlantıyı dinliyor olabilir ve parolanızı alabilir. Yalnızca bu kendi sunucunuzsa ve parmak izi (SHA-256) şuysa devam edin:"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Daha önce farklı bir sertifikaya güvendiniz. Değiştirildiğini bilmiyorsanız devam etmeyin."
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "İmza"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Hesap adı"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "{address} adresinin e-postaları, henüz sunucuya ulaşmamış değişiklikler dahil bu bilgisayardan silinecek. Sunucudaki e-postalar korunur."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Kayıtlı parolayı da sil"

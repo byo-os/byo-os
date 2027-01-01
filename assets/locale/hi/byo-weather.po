@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/weather/src/main.rs
+msgid "The server has changed. Try again."
+msgstr "सर्वर बदल गया है। फिर से कोशिश करें।"
+
+#: services/weather/src/main.rs
+msgid "The server can’t be reached."
+msgstr "सर्वर से संपर्क नहीं हो सका।"
+
+#: services/weather/src/main.rs
+msgid "The server sent an invalid response."
+msgstr "सर्वर ने अमान्य जवाब भेजा।"
+
+#: services/weather/src/main.rs
+msgid "The server rejected the request."
+msgstr "सर्वर ने अनुरोध अस्वीकार किया।"
+
+#: services/weather/src/main.rs
+msgid "The server is busy. Try again later."
+msgstr "सर्वर व्यस्त है। बाद में फिर से कोशिश करें।"
+
+#: services/weather/src/main.rs
+msgid "The server reported an error."
+msgstr "सर्वर ने त्रुटि बताई।"
+
+#: services/weather/src/main.rs
+msgid "There are no places."
+msgstr "कोई जगह नहीं है।"
+
+#: services/weather/src/main.rs
+msgid "The place doesn’t exist."
+msgstr "जगह मौजूद नहीं है।"
+
+#: services/weather/src/main.rs
+msgid "There’s nothing to undo."
+msgstr "पूर्ववत करने के लिए कुछ नहीं है।"
+
+#: services/weather/src/main.rs
+msgid "The coordinates aren’t valid."
+msgstr "निर्देशांक मान्य नहीं हैं।"
+
+#: services/weather/src/main.rs
+msgid "The name is missing."
+msgstr "नाम नहीं दिया गया है।"
+
+#: services/weather/src/main.rs
+msgid "The search text is missing."
+msgstr "खोज टेक्स्ट नहीं दिया गया है।"
+
+#: services/weather/src/provider.rs
+msgid "Weather data from MET Norway"
+msgstr "मौसम का डेटा: MET Norway"
+
+#: services/weather/src/symbols.rs
+msgid "Mostly clear"
+msgstr "ज़्यादातर साफ़"
+
+#: services/weather/src/symbols.rs
+msgid "Partly cloudy"
+msgstr "कहीं-कहीं बादल"
+
+#: services/weather/src/symbols.rs
+msgid "Cloudy"
+msgstr "बादल छाए हुए"
+
+#: services/weather/src/symbols.rs
+msgid "Fog"
+msgstr "कोहरा"
+
+#: services/weather/src/symbols.rs
+msgid "Rain"
+msgstr "बारिश"
+
+#: services/weather/src/symbols.rs
+msgid "Rain and thunder"
+msgstr "बारिश और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers"
+msgstr "बारिश की बौछारें"
+
+#: services/weather/src/symbols.rs
+msgid "Rain showers and thunder"
+msgstr "बारिश की बौछारें और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain"
+msgstr "हल्की बारिश"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain and thunder"
+msgstr "हल्की बारिश और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers"
+msgstr "बारिश की हल्की बौछारें"
+
+#: services/weather/src/symbols.rs
+msgid "Light rain showers and thunder"
+msgstr "बारिश की हल्की बौछारें और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain"
+msgstr "भारी बारिश"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain and thunder"
+msgstr "भारी बारिश और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers"
+msgstr "बारिश की तेज़ बौछारें"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy rain showers and thunder"
+msgstr "बारिश की तेज़ बौछारें और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet"
+msgstr "बर्फ़ीली बारिश"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet and thunder"
+msgstr "बर्फ़ीली बारिश और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers"
+msgstr "बर्फ़ीली बारिश की बौछारें"
+
+#: services/weather/src/symbols.rs
+msgid "Sleet showers and thunder"
+msgstr "बर्फ़ीली बारिश की बौछारें और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet"
+msgstr "हल्की बर्फ़ीली बारिश"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet and thunder"
+msgstr "हल्की बर्फ़ीली बारिश और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers"
+msgstr "बर्फ़ीली बारिश की हल्की बौछारें"
+
+#: services/weather/src/symbols.rs
+msgid "Light sleet showers and thunder"
+msgstr "बर्फ़ीली बारिश की हल्की बौछारें और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet"
+msgstr "भारी बर्फ़ीली बारिश"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet and thunder"
+msgstr "भारी बर्फ़ीली बारिश और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers"
+msgstr "बर्फ़ीली बारिश की तेज़ बौछारें"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy sleet showers and thunder"
+msgstr "बर्फ़ीली बारिश की तेज़ बौछारें और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Snow"
+msgstr "बर्फ़बारी"
+
+#: services/weather/src/symbols.rs
+msgid "Snow and thunder"
+msgstr "बर्फ़बारी और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers"
+msgstr "रुक-रुककर बर्फ़बारी"
+
+#: services/weather/src/symbols.rs
+msgid "Snow showers and thunder"
+msgstr "रुक-रुककर बर्फ़बारी और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow"
+msgstr "हल्की बर्फ़बारी"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow and thunder"
+msgstr "हल्की बर्फ़बारी और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers"
+msgstr "रुक-रुककर हल्की बर्फ़बारी"
+
+#: services/weather/src/symbols.rs
+msgid "Light snow showers and thunder"
+msgstr "रुक-रुककर हल्की बर्फ़बारी और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow"
+msgstr "भारी बर्फ़बारी"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow and thunder"
+msgstr "भारी बर्फ़बारी और गरज"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers"
+msgstr "रुक-रुककर भारी बर्फ़बारी"
+
+#: services/weather/src/symbols.rs
+msgid "Heavy snow showers and thunder"
+msgstr "रुक-रुककर भारी बर्फ़बारी और गरज"

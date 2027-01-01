@@ -1,0 +1,923 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/maps/src/asking.rs
+msgid "Allowed"
+msgstr "مجاز"
+
+#: apps/maps/src/asking.rs
+msgid "No server is set for this in the settings"
+msgstr "سروری برای این کار در تنظیمات مشخص نشده است"
+
+#: apps/maps/src/asking.rs
+msgid "Getting directions…"
+msgstr "در حال مسیریابی…"
+
+#: apps/maps/src/asking.rs
+msgid "Nothing was sent"
+msgstr "چیزی فرستاده نشد"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by the OpenStreetMap Foundation"
+msgstr "{host}، سروری که بنیاد OpenStreetMap آن را اداره می‌کند"
+
+#: apps/maps/src/consent.rs
+msgid "{host}, a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
+msgstr "{host}، سروری که FOSSGIS، انجمن آلمانی OpenStreetMap، آن را اداره می‌کند. این سرور درخواست‌ها را ثبت می‌کند"
+
+#: apps/maps/src/consent.rs
+msgid "Search online?"
+msgstr "جستجوی آنلاین انجام شود؟"
+
+#: apps/maps/src/consent.rs
+msgid "Get directions online?"
+msgstr "مسیریابی آنلاین انجام شود؟"
+
+#. {server} is a name such as nominatim.openstreetmap.org, mostly with who runs it. That is at the end of the sentence, as it can be followed by another one.
+#: apps/maps/src/consent.rs
+msgid "“{text}” is sent to {server}. Nothing is sent until you agree."
+msgstr "«{text}» به این سرور فرستاده می‌شود: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+msgid "“{text}” and roughly which part of the map you’re viewing are sent to {server}. Nothing is sent until you agree."
+msgstr "«{text}» و محدودهٔ تقریبی بخشی از نقشه که می‌بینید به این سرور فرستاده می‌شوند: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+msgid "This exact location is sent to {server}. Nothing is sent until you agree."
+msgstr "همین مکان دقیق به این سرور فرستاده می‌شود: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+msgid "The exact start and destination are sent to {server}. Nothing is sent until you agree."
+msgstr "مبدأ و مقصد دقیق به این سرور فرستاده می‌شوند: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+msgid "The exact location of {count} place is sent to {server}. Nothing is sent until you agree."
+msgid_plural "The exact locations of all {count} places are sent to {server}. Nothing is sent until you agree."
+msgstr[0] "مکان دقیق {count} جا به این سرور فرستاده می‌شود: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+msgstr[1] "مکان‌های دقیق هر {count} جا به این سرور فرستاده می‌شوند: {server}. تا موافقت نکنید چیزی فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. Each request includes your languages, the part of the map in whole degrees, the name of this app and the IP address of your computer. Nothing is sent while you type."
+msgstr "اگر موافقت کنید، جستجوهای بعدی و نیز مکان دقیق برای «اینجا چیست؟» به این سرور فرستاده می‌شوند. هر درخواست زبان‌های شما، بخش نقشه به درجهٔ کامل، نام این برنامه و نشانی IP رایانهٔ شما را در بر دارد. هنگام تایپ چیزی فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+msgid "If you agree, the places of later directions are also sent to this server. Each request includes how you travel, the name of this app and the IP address of your computer. The names of the places aren’t sent."
+msgstr "اگر موافقت کنید، مکان‌های مسیریابی‌های بعدی هم به این سرور فرستاده می‌شوند. هر درخواست نحوهٔ سفر، نام این برنامه و نشانی IP رایانهٔ شما را در بر دارد. نام مکان‌ها فرستاده نمی‌شود."
+
+#: apps/maps/src/consent.rs
+#: apps/maps/src/draw.rs
+msgid "Get Directions"
+msgstr "مسیریابی"
+
+#: apps/maps/src/draw.rs
+msgid "Add to Favorites"
+msgstr "افزودن به برگزیده‌ها"
+
+#: apps/maps/src/draw.rs
+msgid "Clear Recent Places"
+msgstr "پاک کردن مکان‌های اخیر"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Link"
+msgstr "رونوشت پیوند"
+
+#: apps/maps/src/draw.rs
+msgid "Copy Coordinates"
+msgstr "رونوشت مختصات"
+
+#: apps/maps/src/draw.rs
+msgid "Show Entire World"
+msgstr "نمایش کل جهان"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt More"
+msgstr "شیب بیشتر"
+
+#: apps/maps/src/draw.rs
+msgid "Tilt Less"
+msgstr "شیب کمتر"
+
+#: apps/maps/src/draw.rs
+msgid "Reset Rotation and Tilt"
+msgstr "بازنشانی چرخش و شیب"
+
+#: apps/maps/src/draw.rs
+msgid "Map Style"
+msgstr "سبک نقشه"
+
+#: apps/maps/src/draw.rs
+msgid "Points of Interest"
+msgstr "مکان‌های دیدنی و مهم"
+
+#: apps/maps/src/draw.rs
+msgid "Dark Map"
+msgstr "نقشهٔ تیره"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Buildings"
+msgstr "ساختمان‌ها"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Labels"
+msgstr "برچسب‌ها"
+
+#: apps/maps/src/draw.rs
+msgid "Reverse Route"
+msgstr "معکوس کردن مسیر"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop"
+msgstr "افزودن توقف"
+
+#: apps/maps/src/draw.rs
+msgid "Start Navigation"
+msgstr "شروع راهبری"
+
+#: apps/maps/src/draw.rs
+msgid "Next Step"
+msgstr "مرحلهٔ بعدی"
+
+#: apps/maps/src/draw.rs
+msgid "Previous Step"
+msgstr "مرحلهٔ قبلی"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Current Location"
+msgstr "مکان کنونی"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Standard"
+msgstr "استاندارد"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Quiet"
+msgstr "آرام"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Classic"
+msgstr "کلاسیک"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Few"
+msgstr "کم"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/settings.rs
+msgid "Auto"
+msgstr "خودکار"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/main.rs
+msgid "Maps"
+msgstr "نقشه"
+
+#: apps/maps/src/draw.rs
+msgid "Sidebar"
+msgstr "نوار کناری"
+
+#: apps/maps/src/draw.rs
+msgid "Favorite"
+msgstr "برگزیده"
+
+#: apps/maps/src/draw.rs
+msgid "Directions"
+msgstr "مسیریابی"
+
+#: apps/maps/src/draw.rs
+msgid "Search for a place or address"
+msgstr "جستجوی مکان یا نشانی"
+
+#: apps/maps/src/draw.rs
+msgid "Your favorite places appear here"
+msgstr "مکان‌های برگزیدهٔ شما در اینجا ظاهر می‌شوند"
+
+#: apps/maps/src/draw.rs
+msgid "Places you searched for appear here"
+msgstr "مکان‌هایی که جستجو کرده‌اید در اینجا ظاهر می‌شوند"
+
+#: apps/maps/src/draw.rs
+msgid "Remove from Favorites"
+msgstr "برداشتن از برگزیده‌ها"
+
+#. Where a route starts, above a field for the place
+#: apps/maps/src/draw.rs
+msgid "From"
+msgstr "از"
+
+#: apps/maps/src/draw.rs
+msgid "To"
+msgstr "به"
+
+#: apps/maps/src/draw.rs
+msgctxt "route"
+msgid "Stop"
+msgstr "توقف"
+
+#: apps/maps/src/draw.rs
+msgid "Via {roads}"
+msgstr "از {roads}"
+
+#: apps/maps/src/draw.rs
+msgid "Directions by OSRM"
+msgstr "مسیریابی با OSRM"
+
+#: apps/maps/src/draw.rs
+msgid "Report a map problem"
+msgstr "گزارش مشکل نقشه"
+
+#: apps/maps/src/draw.rs
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Start"
+msgstr "شروع"
+
+#: apps/maps/src/draw.rs
+msgid "Now"
+msgstr "اکنون"
+
+#: apps/maps/src/draw.rs
+msgid "In {distance}"
+msgstr "تا {distance} دیگر"
+
+#: apps/maps/src/draw.rs
+msgid "After {distance}"
+msgstr "پس از {distance}"
+
+#: apps/maps/src/draw.rs
+msgid "Next: {instruction}"
+msgstr "بعدی: {instruction}"
+
+#: apps/maps/src/draw.rs
+msgid "Step {number} of {count, number}"
+msgstr "مرحلهٔ {number} از {count, number}"
+
+#: apps/maps/src/draw.rs
+msgid "Reroute from Here"
+msgstr "مسیریابی دوباره از اینجا"
+
+#: apps/maps/src/draw.rs
+msgid "End Navigation"
+msgstr "پایان راهبری"
+
+#: apps/maps/src/draw.rs
+msgid "Compass"
+msgstr "قطب‌نما"
+
+#: apps/maps/src/draw.rs
+msgid "What’s Here?"
+msgstr "اینجا چیست؟"
+
+#: apps/maps/src/draw.rs
+msgid "Directions from Here"
+msgstr "مسیریابی از اینجا"
+
+#: apps/maps/src/draw.rs
+msgid "Add Stop Here"
+msgstr "افزودن توقف در اینجا"
+
+#: apps/maps/src/draw.rs
+msgid "Directions to Here"
+msgstr "مسیریابی به اینجا"
+
+#: apps/maps/src/following.rs
+msgid "Your location isn’t available. Use Next and Back to go through the steps."
+msgstr "مکان شما در دسترس نیست. برای رفتن به مرحله‌ها از «بعدی» و «بازگشت» استفاده کنید."
+
+#: apps/maps/src/following.rs
+msgid "Your location is only approximate"
+msgstr "مکان شما فقط تقریبی است"
+
+#: apps/maps/src/following.rs
+msgid "You’re off the route"
+msgstr "از مسیر خارج شده‌اید"
+
+#: apps/maps/src/following.rs
+#: apps/maps/src/web.rs
+msgid "The server sent an invalid response"
+msgstr "سرور پاسخ نامعتبری فرستاد"
+
+#: apps/maps/src/following.rs
+msgid "Your places can’t be saved"
+msgstr "نمی‌توان مکان‌های شما را ذخیره کرد"
+
+#: apps/maps/src/geo.rs
+msgid "{length} ft"
+msgstr "{length} فوت"
+
+#: apps/maps/src/geo.rs
+msgid "{length} m"
+msgstr "{length} متر"
+
+#: apps/maps/src/geo.rs
+msgid "{length} mi"
+msgstr "{length} مایل"
+
+#: apps/maps/src/geo.rs
+msgid "{length} km"
+msgstr "{length} کیلومتر"
+
+#: apps/maps/src/geo.rs
+msgid "{minutes} min"
+msgstr "{minutes} دقیقه"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h"
+msgstr "{hours} ساعت"
+
+#: apps/maps/src/geo.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ساعت و {minutes} دقیقه"
+
+#: apps/maps/src/loader.rs
+msgid "The map server can’t be reached"
+msgstr "سرور نقشه در دسترس نیست"
+
+#: apps/maps/src/loader.rs
+msgid "The map server is busy"
+msgstr "سرور نقشه مشغول است"
+
+#: apps/maps/src/loader.rs
+msgid "The map server refused access to this app"
+msgstr "سرور نقشه به این برنامه اجازهٔ دسترسی نداد"
+
+#: apps/maps/src/locate.rs
+msgid "Your location isn’t available to this app on this system"
+msgstr "در این سامانه، مکان شما برای این برنامه در دسترس نیست"
+
+#: apps/maps/src/locate.rs
+msgid "Your location can’t be determined"
+msgstr "نمی‌توان مکان شما را تعیین کرد"
+
+#: apps/maps/src/locate.rs
+msgid "This app isn’t allowed to use your location"
+msgstr "این برنامه اجازهٔ استفاده از مکان شما را ندارد"
+
+#: apps/maps/src/locate.rs
+msgid "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+msgstr "یافتن مکان شما به GeoClue نیاز دارد که نصب نیست یا کار نمی‌کند"
+
+#: apps/maps/src/main.rs
+msgid "The standard map isn’t available, so the classic map is shown"
+msgstr "نقشهٔ استاندارد در دسترس نیست، بنابراین نقشهٔ کلاسیک نمایش داده می‌شود"
+
+#: apps/maps/src/main.rs
+msgid "Then {distance}"
+msgstr "سپس {distance}"
+
+#: apps/maps/src/main.rs
+msgid "Finding your location…"
+msgstr "در حال یافتن مکان شما…"
+
+#: apps/maps/src/panel.rs
+msgid "Resize Panel"
+msgstr "تغییر اندازهٔ پنل"
+
+#: apps/maps/src/places.rs
+msgid "The request can’t be sent"
+msgstr "نمی‌توان درخواست را فرستاد"
+
+#: apps/maps/src/settings.rs
+msgid "Kilometers"
+msgstr "کیلومتر"
+
+#: apps/maps/src/settings.rs
+msgid "Miles"
+msgstr "مایل"
+
+#: apps/maps/src/settings.rs
+msgid "Move the map"
+msgstr "جابه‌جا کردن نقشه"
+
+#: apps/maps/src/settings.rs
+msgid "Zoom"
+msgstr "بزرگ‌نمایی"
+
+#: apps/maps/src/settings.rs
+msgid "Ask first"
+msgstr "ابتدا پرسیده شود"
+
+#: apps/maps/src/settings.rs
+msgid "Map"
+msgstr "نقشه"
+
+#: apps/maps/src/settings.rs
+msgid "Map style"
+msgstr "سبک نقشه"
+
+#: apps/maps/src/settings.rs
+msgid "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can"
+msgstr "OpenFreeMap می‌تواند ببیند چه مکان‌هایی را می‌بینید. در «کلاسیک»، بنیاد OpenStreetMap می‌تواند"
+
+#: apps/maps/src/settings.rs
+msgid "Dark map"
+msgstr "نقشهٔ تیره"
+
+#: apps/maps/src/settings.rs
+msgid "Points of interest"
+msgstr "مکان‌های دیدنی و مهم"
+
+#: apps/maps/src/settings.rs
+msgid "“Few” shows stations, hospitals and attractions"
+msgstr "«کم» ایستگاه‌ها، بیمارستان‌ها و جاذبه‌ها را نمایش می‌دهد"
+
+#: apps/maps/src/settings.rs
+msgid "Shown when zoomed in"
+msgstr "هنگام بزرگ‌نمایی نمایش داده می‌شود"
+
+#: apps/maps/src/settings.rs
+msgid "Distances"
+msgstr "فاصله‌ها"
+
+#: apps/maps/src/settings.rs
+msgid "Scroll wheel"
+msgstr "چرخ پیمایش"
+
+#: apps/maps/src/settings.rs
+msgid "Scrolling with Ctrl always zooms"
+msgstr "پیمایش با Ctrl همیشه بزرگ‌نمایی می‌کند"
+
+#: apps/maps/src/settings.rs
+msgid "Cache size"
+msgstr "اندازهٔ حافظهٔ نهان"
+
+#: apps/maps/src/settings.rs
+msgid "Places you viewed before load faster"
+msgstr "مکان‌هایی که قبلاً دیده‌اید سریع‌تر بارگذاری می‌شوند"
+
+#: apps/maps/src/settings.rs
+msgid "Online search"
+msgstr "جستجوی آنلاین"
+
+#: apps/maps/src/settings.rs
+msgid "Sends your searches to a server"
+msgstr "جستجوهای شما را به سرور می‌فرستد"
+
+#: apps/maps/src/settings.rs
+msgid "Online directions"
+msgstr "مسیریابی آنلاین"
+
+#: apps/maps/src/settings.rs
+msgid "Sends exact locations to a server"
+msgstr "مکان‌های دقیق را به سرور می‌فرستد"
+
+#: apps/maps/src/style.rs
+msgid "Airport"
+msgstr "فرودگاه"
+
+#: apps/maps/src/style.rs
+msgid "Airfield"
+msgstr "فرودگاه کوچک"
+
+#: apps/maps/src/style.rs
+msgid "Station"
+msgstr "ایستگاه"
+
+#: apps/maps/src/style.rs
+msgid "Bus station"
+msgstr "پایانهٔ اتوبوس"
+
+#: apps/maps/src/style.rs
+msgid "Ferry"
+msgstr "کشتی مسافربری"
+
+#: apps/maps/src/style.rs
+msgid "Hospital"
+msgstr "بیمارستان"
+
+#: apps/maps/src/style.rs
+msgid "Museum"
+msgstr "موزه"
+
+#: apps/maps/src/style.rs
+msgid "Castle"
+msgstr "قلعه"
+
+#: apps/maps/src/style.rs
+msgid "Monument"
+msgstr "بنای یادبود"
+
+#: apps/maps/src/style.rs
+msgid "Attraction"
+msgstr "جاذبه"
+
+#: apps/maps/src/style.rs
+msgid "Viewpoint"
+msgstr "چشم‌انداز"
+
+#: apps/maps/src/style.rs
+msgid "Stadium"
+msgstr "ورزشگاه"
+
+#: apps/maps/src/style.rs
+msgid "Theater"
+msgstr "تئاتر"
+
+#: apps/maps/src/style.rs
+msgid "Mountain"
+msgstr "کوه"
+
+#: apps/maps/src/style.rs
+msgid "Bus stop"
+msgstr "ایستگاه اتوبوس"
+
+#: apps/maps/src/style.rs
+msgid "Tram stop"
+msgstr "ایستگاه تراموا"
+
+#: apps/maps/src/style.rs
+msgid "Library"
+msgstr "کتابخانه"
+
+#: apps/maps/src/style.rs
+msgid "Government building"
+msgstr "ساختمان دولتی"
+
+#: apps/maps/src/style.rs
+msgid "Place of worship"
+msgstr "عبادتگاه"
+
+#: apps/maps/src/style.rs
+msgid "School"
+msgstr "مدرسه"
+
+#: apps/maps/src/style.rs
+msgid "Police"
+msgstr "پلیس"
+
+#: apps/maps/src/style.rs
+msgid "Fire station"
+msgstr "آتش‌نشانی"
+
+#: apps/maps/src/style.rs
+msgid "Pharmacy"
+msgstr "داروخانه"
+
+#: apps/maps/src/style.rs
+msgid "Doctor"
+msgstr "پزشک"
+
+#: apps/maps/src/style.rs
+msgid "Movie theater"
+msgstr "سینما"
+
+#: apps/maps/src/style.rs
+msgid "Art gallery"
+msgstr "نگارخانهٔ هنری"
+
+#: apps/maps/src/style.rs
+msgid "Hotel"
+msgstr "هتل"
+
+#: apps/maps/src/style.rs
+msgid "Restaurant"
+msgstr "رستوران"
+
+#: apps/maps/src/style.rs
+msgid "Café"
+msgstr "کافه"
+
+#: apps/maps/src/style.rs
+msgid "Bar"
+msgstr "بار"
+
+#: apps/maps/src/style.rs
+msgid "Groceries"
+msgstr "خواربارفروشی"
+
+#: apps/maps/src/style.rs
+msgid "Shop"
+msgstr "فروشگاه"
+
+#: apps/maps/src/style.rs
+msgid "Post office"
+msgstr "ادارهٔ پست"
+
+#: apps/maps/src/style.rs
+msgid "Bank"
+msgstr "بانک"
+
+#: apps/maps/src/style.rs
+msgid "Gas station"
+msgstr "پمپ بنزین"
+
+#: apps/maps/src/style.rs
+msgid "Parking"
+msgstr "پارکینگ"
+
+#: apps/maps/src/style.rs
+msgid "Sports"
+msgstr "ورزش"
+
+#: apps/maps/src/style.rs
+msgid "Swimming"
+msgstr "شنا"
+
+#: apps/maps/src/style.rs
+msgid "Playground"
+msgstr "زمین بازی"
+
+#: apps/maps/src/web.rs
+msgid "Drive"
+msgstr "خودرو"
+
+#: apps/maps/src/web.rs
+msgid "Cycle"
+msgstr "دوچرخه"
+
+#: apps/maps/src/web.rs
+msgid "Walk"
+msgstr "پیاده"
+
+#. {instruction} is a whole one, such as “Take exit 12 onto A 1”, and {places} are on the signs of that road.
+#: apps/maps/src/web.rs
+msgid "{instruction} toward {places}"
+msgstr "{instruction}، به سمت {places}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at stop {stop}"
+msgstr "رسیدن به توقف {stop}"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination"
+msgstr "رسیدن به مقصد"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the left"
+msgstr "رسیدن به مقصد، در سمت چپ"
+
+#: apps/maps/src/web.rs
+msgid "Arrive at your destination on the right"
+msgstr "رسیدن به مقصد، در سمت راست"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry"
+msgstr "سوار کشتی شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take the ferry “{road}”"
+msgstr "سوار کشتی «{road}» شوید"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry"
+msgstr "از کشتی پیاده شوید"
+
+#: apps/maps/src/web.rs
+msgid "Leave the ferry onto {road}"
+msgstr "از کشتی پیاده و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike"
+msgstr "دوچرخه را پیاده ببرید"
+
+#: apps/maps/src/web.rs
+msgid "Walk your bike on {road}"
+msgstr "در {road} دوچرخه را پیاده ببرید"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn"
+msgstr "دور بزنید"
+
+#: apps/maps/src/web.rs
+msgid "Make a U-turn onto {road}"
+msgstr "دور بزنید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight"
+msgstr "مستقیم ادامه دهید"
+
+#: apps/maps/src/web.rs
+msgid "Continue straight on {road}"
+msgstr "در {road} مستقیم ادامه دهید"
+
+#: apps/maps/src/web.rs
+msgid "Bear left"
+msgstr "کمی به چپ بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "Bear left onto {road}"
+msgstr "کمی به چپ بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Bear right"
+msgstr "کمی به راست بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "Bear right onto {road}"
+msgstr "کمی به راست بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left"
+msgstr "با زاویهٔ تند به چپ بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp left onto {road}"
+msgstr "با زاویهٔ تند به چپ بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right"
+msgstr "با زاویهٔ تند به راست بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "Take a sharp right onto {road}"
+msgstr "با زاویهٔ تند به راست بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Turn left"
+msgstr "به چپ بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "Turn left onto {road}"
+msgstr "به چپ بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Turn right"
+msgstr "به راست بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "Turn right onto {road}"
+msgstr "به راست بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Start on {road}"
+msgstr "از {road} شروع کنید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout"
+msgstr "در میدان"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}"
+msgstr "در {name}"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit}"
+msgstr "در میدان، از خروجی {exit} خارج شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, take exit {exit} onto {road}"
+msgstr "در میدان، از خروجی {exit} وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit}"
+msgstr "در {name}، از خروجی {exit} خارج شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout {name}, take exit {exit} onto {road}"
+msgstr "در {name}، از خروجی {exit} وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout"
+msgstr "از میدان خارج شوید"
+
+#: apps/maps/src/web.rs
+msgid "Exit the roundabout onto {road}"
+msgstr "از میدان خارج و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left"
+msgstr "در میدان، به چپ بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn left onto {road}"
+msgstr "در میدان، به چپ بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right"
+msgstr "در میدان، به راست بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, turn right onto {road}"
+msgstr "در میدان، به راست بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn"
+msgstr "در میدان، دور بزنید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, make a U-turn onto {road}"
+msgstr "در میدان، دور بزنید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight"
+msgstr "در میدان، مستقیم ادامه دهید"
+
+#: apps/maps/src/web.rs
+msgid "At the roundabout, continue straight onto {road}"
+msgstr "در میدان، مستقیم ادامه دهید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Merge"
+msgstr "ادغام"
+
+#: apps/maps/src/web.rs
+msgid "Merge onto {road}"
+msgstr "به {road} بپیوندید"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp"
+msgstr "وارد رابط شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take the ramp onto {road}"
+msgstr "از رابط وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit"
+msgstr "از خروجی خارج شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take the exit onto {road}"
+msgstr "از خروجی وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number}"
+msgstr "از خروجی {number} خارج شوید"
+
+#: apps/maps/src/web.rs
+msgid "Take exit {number} onto {road}"
+msgstr "از خروجی {number} وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Keep left"
+msgstr "از سمت چپ بروید"
+
+#: apps/maps/src/web.rs
+msgid "Keep left onto {road}"
+msgstr "از سمت چپ وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "Keep right"
+msgstr "از سمت راست بروید"
+
+#: apps/maps/src/web.rs
+msgid "Keep right onto {road}"
+msgstr "از سمت راست وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgctxt "navigation"
+msgid "Continue"
+msgstr "ادامه دهید"
+
+#: apps/maps/src/web.rs
+msgid "Continue on {road}"
+msgstr "در {road} ادامه دهید"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left"
+msgstr "در انتهای راه، به چپ بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn left onto {road}"
+msgstr "در انتهای راه، به چپ بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right"
+msgstr "در انتهای راه، به راست بپیچید"
+
+#: apps/maps/src/web.rs
+msgid "At the end of the road, turn right onto {road}"
+msgstr "در انتهای راه، به راست بپیچید و وارد {road} شوید"
+
+#: apps/maps/src/web.rs
+msgid "No route found"
+msgstr "مسیری یافت نشد"
+
+#: apps/maps/src/web.rs
+msgid "The route is too long for the server"
+msgstr "مسیر برای سرور بیش از حد طولانی است"
+
+#: apps/maps/src/web.rs
+msgid "The server address isn’t encrypted"
+msgstr "نشانی سرور رمزنگاری‌شده نیست"
+
+#: apps/maps/src/web.rs
+msgid "The server can’t be reached"
+msgstr "سرور در دسترس نیست"
+
+#: apps/maps/src/web.rs
+msgid "The server is no longer at this address"
+msgstr "سرور دیگر در این نشانی نیست"
+
+#: apps/maps/src/web.rs
+msgid "The server refused access to this app"
+msgstr "سرور به این برنامه اجازهٔ دسترسی نداد"
+
+#: apps/maps/src/web.rs
+msgid "The server is busy. Try again later."
+msgstr "سرور مشغول است. بعداً دوباره تلاش کنید."
+
+#: apps/maps/src/web.rs
+msgid "The server reported an error ({status})"
+msgstr "سرور خطایی گزارش کرد ({status})"

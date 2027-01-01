@@ -1,0 +1,356 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/contacts/src/card.rs
+msgid "No name"
+msgstr "بدون نام"
+
+#: apps/contacts/src/card.rs
+msgid "Street"
+msgstr "خیابان"
+
+#: apps/contacts/src/card.rs
+msgid "Address line 2"
+msgstr "خط ۲ نشانی"
+
+#: apps/contacts/src/card.rs
+msgid "Postal code"
+msgstr "کد پستی"
+
+#: apps/contacts/src/card.rs
+msgid "City"
+msgstr "شهر"
+
+#: apps/contacts/src/card.rs
+msgid "Country"
+msgstr "کشور"
+
+#: apps/contacts/src/card.rs
+msgid "Website"
+msgstr "وبگاه"
+
+#: apps/contacts/src/card.rs
+msgid "Prefix"
+msgstr "پیشوند"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "First name"
+msgstr "نام"
+
+#: apps/contacts/src/card.rs
+msgid "Middle name"
+msgstr "نام میانی"
+
+#: apps/contacts/src/card.rs
+#: apps/contacts/src/settings.rs
+msgid "Last name"
+msgstr "نام خانوادگی"
+
+#: apps/contacts/src/card.rs
+msgid "Suffix"
+msgstr "پسوند"
+
+#: apps/contacts/src/card.rs
+msgid "Nickname"
+msgstr "نام مستعار"
+
+#: apps/contacts/src/card.rs
+msgid "Company"
+msgstr "شرکت"
+
+#: apps/contacts/src/card.rs
+msgid "Department"
+msgstr "بخش"
+
+#: apps/contacts/src/card.rs
+msgid "Job title"
+msgstr "عنوان شغلی"
+
+#: apps/contacts/src/draw.rs
+msgid "New Contact"
+msgstr "مخاطب جدید"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "New Group"
+msgstr "گروه جدید"
+
+#: apps/contacts/src/draw.rs
+msgid "Export All…"
+msgstr "صدور همه…"
+
+#: apps/contacts/src/draw.rs
+msgctxt "menu"
+msgid "Card"
+msgstr "کارت"
+
+#: apps/contacts/src/draw.rs
+msgid "Send Email"
+msgstr "فرستادن ایمیل"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Groups"
+msgstr "گروه‌ها"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge Selected"
+msgstr "ادغام انتخاب‌شده‌ها"
+
+#: apps/contacts/src/draw.rs
+msgid "Show Duplicates"
+msgstr "نمایش تکراری‌ها"
+
+#: apps/contacts/src/draw.rs
+msgid "Rename Group"
+msgstr "تغییر نام گروه"
+
+#: apps/contacts/src/draw.rs
+msgid "Delete Group"
+msgstr "حذف گروه"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by Last Name"
+msgstr "مرتب‌سازی بر اساس نام خانوادگی"
+
+#: apps/contacts/src/draw.rs
+msgid "Sort by First Name"
+msgstr "مرتب‌سازی بر اساس نام"
+
+#: apps/contacts/src/draw.rs
+msgid "Full Screen"
+msgstr "تمام‌صفحه"
+
+#: apps/contacts/src/draw.rs
+msgid "Email All"
+msgstr "ایمیل به همه"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "Contacts"
+msgstr "مخاطبان"
+
+#: apps/contacts/src/draw.rs
+msgid "All Contacts"
+msgstr "همهٔ مخاطبان"
+
+#: apps/contacts/src/draw.rs
+msgid "Address book"
+msgstr "دفتر نشانی"
+
+#: apps/contacts/src/draw.rs
+msgid "Duplicates"
+msgstr "تکراری‌ها"
+
+#: apps/contacts/src/draw.rs
+msgid "Results"
+msgstr "نتایج"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge All"
+msgstr "ادغام همه"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} card"
+msgid_plural "{count} cards"
+msgstr[0] "{count} کارت"
+msgstr[1] "{count} کارت"
+
+#: apps/contacts/src/draw.rs
+msgid "Merge"
+msgstr "ادغام"
+
+#: apps/contacts/src/draw.rs
+msgid "The contacts service isn’t running"
+msgstr "خدمت مخاطبان در حال اجرا نیست"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contact Selected"
+msgstr "مخاطبی انتخاب نشده است"
+
+#: apps/contacts/src/draw.rs
+msgid "No Contacts"
+msgstr "مخاطبی نیست"
+
+#: apps/contacts/src/draw.rs
+#: apps/contacts/src/main.rs
+msgid "{count} contact"
+msgid_plural "{count} contacts"
+msgstr[0] "{count} مخاطب"
+msgstr[1] "{count} مخاطب"
+
+#: apps/contacts/src/draw.rs
+msgid "Mobile"
+msgstr "همراه"
+
+#. A phone number or address at home
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Home"
+msgstr "خانه"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Work"
+msgstr "محل کار"
+
+#. A phone number or address at work
+#: apps/contacts/src/draw.rs
+msgid "Work mobile"
+msgstr "همراه کاری"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgctxt "contact"
+msgid "Main"
+msgstr "اصلی"
+
+#. The main phone number
+#: apps/contacts/src/draw.rs
+msgid "Fax"
+msgstr "دورنگار"
+
+#: apps/contacts/src/draw.rs
+msgid "Home fax"
+msgstr "دورنگار خانه"
+
+#: apps/contacts/src/draw.rs
+msgid "Work fax"
+msgstr "دورنگار محل کار"
+
+#: apps/contacts/src/draw.rs
+msgid "Pager"
+msgstr "پیجر"
+
+#: apps/contacts/src/draw.rs
+msgid "Car"
+msgstr "خودرو"
+
+#: apps/contacts/src/draw.rs
+msgid "Call"
+msgstr "تماس"
+
+#: apps/contacts/src/draw.rs
+msgid "Mail"
+msgstr "ایمیل"
+
+#: apps/contacts/src/draw.rs
+msgid "Map"
+msgstr "نقشه"
+
+#: apps/contacts/src/draw.rs
+msgid "Message"
+msgstr "پیام"
+
+#: apps/contacts/src/draw.rs
+msgid "{count} year old"
+msgid_plural "{count} years old"
+msgstr[0] "{count} ساله"
+msgstr[1] "{count} ساله"
+
+#: apps/contacts/src/draw.rs
+msgid "Birthday"
+msgstr "زادروز"
+
+#: apps/contacts/src/draw.rs
+msgid "Notes"
+msgstr "یادداشت‌ها"
+
+#: apps/contacts/src/draw.rs
+msgid "New contact"
+msgstr "مخاطب جدید"
+
+#: apps/contacts/src/draw.rs
+msgid "Edit contact"
+msgstr "ویرایش مخاطب"
+
+#: apps/contacts/src/draw.rs
+msgid "More Fields"
+msgstr "کادرهای بیشتر"
+
+#: apps/contacts/src/draw.rs
+msgid "{date} or {short_date}"
+msgstr "{date} یا {short_date}"
+
+#: apps/contacts/src/draw.rs
+msgid "Choose Photo…"
+msgstr "انتخاب عکس…"
+
+#: apps/contacts/src/draw.rs
+msgid "Remove Photo"
+msgstr "برداشتن عکس"
+
+#: apps/contacts/src/draw.rs
+msgid "Label"
+msgstr "برچسب"
+
+#: apps/contacts/src/main.rs
+msgid "The contacts service isn’t running, or Contacts isn’t allowed to use it."
+msgstr "خدمت مخاطبان در حال اجرا نیست، یا برنامهٔ مخاطبان اجازهٔ استفاده از آن را ندارد."
+
+#: apps/contacts/src/main.rs
+msgid "You don’t have permission to make this change."
+msgstr "اجازهٔ انجام این تغییر را ندارید."
+
+#: apps/contacts/src/main.rs
+msgid "Address books"
+msgstr "دفترهای نشانی"
+
+#: apps/contacts/src/main.rs
+msgid "Cleanup"
+msgstr "پاک‌سازی"
+
+#: apps/contacts/src/main.rs
+msgid "No app can open links, or Contacts isn’t allowed to open other apps."
+msgstr "برنامه‌ای نمی‌تواند پیوندها را باز کند، یا برنامهٔ مخاطبان اجازهٔ باز کردن برنامه‌های دیگر را ندارد."
+
+#: apps/contacts/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "این مورد باز نشد"
+
+#: apps/contacts/src/main.rs
+msgid "The contact couldn’t be saved"
+msgstr "مخاطب ذخیره نشد"
+
+#: apps/contacts/src/main.rs
+msgid "The group couldn’t be renamed"
+msgstr "نام گروه تغییر نکرد"
+
+#: apps/contacts/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "این کار کامل نشد"
+
+#: apps/contacts/src/main.rs
+msgid "New Group {n}"
+msgstr "گروه جدید {n}"
+
+#: apps/contacts/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "خدمت باز کردن پرونده‌ها و پیوندها در حال اجرا نیست."
+
+#: apps/contacts/src/main.rs
+msgid "Images"
+msgstr "تصویرها"
+
+#: apps/contacts/src/settings.rs
+msgid "First address book"
+msgstr "نخستین دفتر نشانی"
+
+#: apps/contacts/src/settings.rs
+msgid "Sort by"
+msgstr "مرتب‌سازی بر اساس"
+
+#: apps/contacts/src/settings.rs
+msgid "Default address book"
+msgstr "دفتر نشانی پیش‌فرض"
+
+#: apps/contacts/src/settings.rs
+msgid "For new contacts, if no address book is selected"
+msgstr "برای مخاطبان جدید، اگر دفتر نشانی‌ای انتخاب نشده باشد"

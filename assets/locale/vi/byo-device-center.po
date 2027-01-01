@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Thêm thiết bị…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Thêm người…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Thiết bị"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Mở tệp"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Mở Terminal"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Mở ứng dụng"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Hiển thị màn hình"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "Dùng làm bàn di chuột và bàn phím"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Đổ chuông"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Thiết bị thất lạc…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Thiết bị này"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Chưa xác nhận"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Thất lạc"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Thiết bị của tôi"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Được chia sẻ với tôi"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "Ở gần"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Tài khoản…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Thêm thiết bị"

@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} ГБ"
+
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "Модель"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "Процесор"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "Базова система"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "Ядро"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "Версія {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "Про цей комп’ютер"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "Детальніше…"

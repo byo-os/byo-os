@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "ค้นหาออนไลน์หรือไม่"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "รับพยากรณ์อากาศออนไลน์หรือไม่"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "ข้อความค้นหา “{text}” และที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ซึ่งเป็นเซิร์ฟเวอร์ของ OpenStreetMap Foundation ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "ข้อความค้นหา “{text}” และที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "ตำแหน่งของ {place} ที่ปัดให้ละเอียดราวหนึ่งกิโลเมตร และที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ซึ่งเป็นเซิร์ฟเวอร์ของสถาบันอุตุนิยมวิทยานอร์เวย์ ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "ตำแหน่งของ {place} ที่ปัดให้ละเอียดราวหนึ่งกิโลเมตร และที่อยู่ IP ของคุณจะถูกส่งไปยัง {host} ระบบจะไม่ส่งข้อมูลใดๆ จนกว่าคุณจะยินยอม"
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "หากคุณยินยอม เซิร์ฟเวอร์นี้จะได้รับการค้นหาครั้งต่อๆ ไปของคุณด้วย คำขอแต่ละครั้งมีภาษาที่คุณอ่านและชื่อของแอปนี้ ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์"
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "หากคุณยินยอม ระบบจะขอพยากรณ์อากาศจากเซิร์ฟเวอร์นี้สำหรับแต่ละสถานที่ขณะที่แสดงอยู่ที่นี่หรือในแถบเมนู อย่างมากทุกครึ่งชั่วโมง คำขอมีชื่อของแอปนี้ ระบบจะไม่ส่งชื่อสถานที่ของคุณ และไม่ค้นหาตำแหน่งที่ตั้งของคุณเอง"
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "รับพยากรณ์อากาศ"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "เพิ่มสถานที่"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "เอาสถานที่ออก"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "สถานที่"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "เต็มหน้าจอ"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "แสดงในแถบเมนู"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "สภาพอากาศ"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "บริการสภาพอากาศไม่ได้ทำงานอยู่"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "ไม่มีพยากรณ์อากาศ"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "พยากรณ์อากาศมาจากเซิร์ฟเวอร์ออนไลน์ คุณต้องอนุญาตก่อน"
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "รับพยากรณ์อากาศ…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "กำลังโหลดพยากรณ์อากาศ…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "รู้สึกเหมือน {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "ต่ำสุด {low} สูงสุด {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} นี่เป็นพยากรณ์อากาศจาก {since}"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "การอัปเดตพยากรณ์อากาศปิดอยู่"
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "อนุญาต…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "พยากรณ์อากาศรายชั่วโมง"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "ตอนนี้"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "พยากรณ์อากาศรายวัน"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "ลม"
+
+#: apps/forecast/src/draw.rs
+msgid "Rain"
+msgstr "ฝน"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "ความชื้น"
+
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "ความกดอากาศ"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "ดัชนี UV เมื่อท้องฟ้าแจ่มใส"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "สภาพอากาศปัจจุบัน"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "ข้อมูลเมื่อ {since} ค่าต่างๆ ปัดเศษและสรุปเป็นรายวัน"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "เพิ่มสถานที่เพื่อดูสภาพอากาศ"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "เพิ่มสถานที่"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "ป้อนชื่อเมืองแล้วกด Enter ระบบจะไม่ส่งข้อมูลใดๆ ขณะที่คุณพิมพ์"
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "กรุงเทพฯ"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "สถานที่"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "ผลลัพธ์"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "บริการสภาพอากาศไม่ได้ทำงานอยู่ หรือสภาพอากาศไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "สิ่งนี้ไม่ได้รับอนุญาตในการตั้งค่าแล้ว"
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "อัปเดตครั้งถัดไปเวลา {time}"
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "อนุญาตแล้ว"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "พยากรณ์อากาศเป็นข้อมูลล่าสุดแล้ว {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "ไม่มีผลลัพธ์สำหรับ “{text}”"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "ไม่ได้กำหนดค่าเซิร์ฟเวอร์สำหรับสิ่งนี้ไว้"
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "ไม่มีการส่งข้อมูลใดๆ"
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "สภาพอากาศใน {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "เซลเซียส"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "ฟาเรนไฮต์"
+
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "นอต"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "ถามก่อน"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "หน่วย"
+
+#: apps/forecast/src/settings.rs
+msgid "Temperature"
+msgstr "อุณหภูมิ"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "แสดงสภาพอากาศในแถบเมนู"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "หลังจากที่คุณเพิ่มสถานที่แล้ว"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "ผู้ให้บริการพยากรณ์อากาศ"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "รับพยากรณ์อากาศออนไลน์"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "ส่งตำแหน่งโดยประมาณของสถานที่ของคุณไปยังเซิร์ฟเวอร์"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "ค้นหาสถานที่ออนไลน์"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "ส่งข้อความค้นหาของคุณไปยังเซิร์ฟเวอร์"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "เมื่อวานนี้ เวลา {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "ติดต่อเซิร์ฟเวอร์ไม่ได้"
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "เซิร์ฟเวอร์ไม่ว่าง"
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "เซิร์ฟเวอร์ปฏิเสธคำขอ"
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "เซิร์ฟเวอร์ส่งคำตอบที่ไม่ถูกต้อง"
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "ไม่มีพยากรณ์อากาศใหม่"
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "กม./ชม."
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "ไมล์/ชม."
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "ม./วินาที"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "นอต"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "มม."
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "นิ้ว"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "เหนือ"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "ต.อ.เฉียงเหนือ"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "ตะวันออก"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "ต.อ.เฉียงใต้"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "ใต้"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "ต.ต.เฉียงใต้"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "ตะวันตก"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "ต.ต.เฉียงเหนือ"
+
+#: apps/forecast/src/words.rs
+msgid "Calm"
+msgstr "ลมสงบ"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind} จากทิศ{from} ลมกระโชก {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind} จากทิศ{from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind} ลมกระโชก {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "ไม่มี"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "โอกาส {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount} โอกาส {chance}"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "พระอาทิตย์ขึ้น"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "พระอาทิตย์ตก"
+
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "ดวงอาทิตย์"
+
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "ไม่ตกตลอดทั้งวัน"
+
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "ไม่ขึ้นตลอดทั้งวัน"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "เวลาแสดงตามเขตเวลาของคอมพิวเตอร์เครื่องนี้เนื่องจากไม่ทราบเขตเวลาของ {place}"
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "เวลาแสดงตามเวลาท้องถิ่นของ {place}"
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "วันนี้ระหว่าง {low} ถึง {high}"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "พรุ่งนี้ระหว่าง {low} ถึง {high} {text}"

@@ -1,0 +1,194 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/fonts/src/answer.rs
+msgid "The path has to be absolute"
+msgstr "Het pad moet absoluut zijn"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "No font was specified"
+msgstr "Er is geen lettertype opgegeven"
+
+#: services/fonts/src/answer.rs
+#: services/fonts/src/main.rs
+msgid "This font isn’t installed"
+msgstr "Dit lettertype is niet geïnstalleerd"
+
+#: services/fonts/src/choice.rs
+msgid "Sans serif"
+msgstr "Schreefloos"
+
+#: services/fonts/src/choice.rs
+msgid "Serif"
+msgstr "Met schreef"
+
+#: services/fonts/src/choice.rs
+msgid "Monospaced"
+msgstr "Vaste breedte"
+
+#: services/fonts/src/choice.rs
+msgid "Handwriting"
+msgstr "Handschrift"
+
+#: services/fonts/src/choice.rs
+msgid "Symbols"
+msgstr "Symbolen"
+
+#: services/fonts/src/choice.rs
+msgid "Emoji"
+msgstr "Emoji"
+
+#: services/fonts/src/choice.rs
+msgid "System font"
+msgstr "Systeemlettertype"
+
+#: services/fonts/src/choice.rs
+msgid "System monospaced"
+msgstr "Systeem, vaste breedte"
+
+#: services/fonts/src/choice.rs
+msgid "All fonts"
+msgstr "Alle lettertypen"
+
+#: services/fonts/src/choice.rs
+msgid "Recently used"
+msgstr "Recent gebruikt"
+
+#: services/fonts/src/choice.rs
+msgid "{style} Italic"
+msgstr "{style} cursief"
+
+#: services/fonts/src/choice.rs
+msgid "Regular"
+msgstr "Normaal"
+
+#: services/fonts/src/choice.rs
+msgid "Italic"
+msgstr "Cursief"
+
+#: services/fonts/src/choice.rs
+msgid "Bold"
+msgstr "Vet"
+
+#: services/fonts/src/choice.rs
+msgid "Bold Italic"
+msgstr "Vet cursief"
+
+#: services/fonts/src/chooser.rs
+msgid "No fonts"
+msgstr "Geen lettertypen"
+
+#: services/fonts/src/face.rs
+msgid "The file is incomplete"
+msgstr "Het bestand is onvolledig"
+
+#: services/fonts/src/face.rs
+msgid "This file isn’t a font"
+msgstr "Dit bestand is geen lettertype"
+
+#: services/fonts/src/face.rs
+msgid "The file has no fonts, or too many"
+msgstr "Het bestand bevat geen lettertypen, of te veel"
+
+#: services/fonts/src/face.rs
+msgid "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font"
+msgstr "Weblettertypen (WOFF) kunnen niet worden geïnstalleerd. Gebruik de TTF- of OTF-versie van dit lettertype"
+
+#: services/fonts/src/face.rs
+#: services/fonts/src/library.rs
+msgid "The file is too large"
+msgstr "Het bestand is te groot"
+
+#: services/fonts/src/face.rs
+msgid "The font is damaged or isn’t supported"
+msgstr "Het lettertype is beschadigd of wordt niet ondersteund"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters"
+msgstr "Het lettertype bevat geen tekens"
+
+#: services/fonts/src/face.rs
+msgid "The font has no characters that can be typed"
+msgstr "Het lettertype bevat geen tekens die kunnen worden getypt"
+
+#: services/fonts/src/face.rs
+msgid "The font has no name"
+msgstr "Het lettertype heeft geen naam"
+
+#: services/fonts/src/face.rs
+msgid "One of the fonts in this file is damaged"
+msgstr "Een van de lettertypen in dit bestand is beschadigd"
+
+#: services/fonts/src/face.rs
+msgid "The file doesn’t have this font"
+msgstr "Het bestand bevat dit lettertype niet"
+
+#: services/fonts/src/library.rs
+msgid "The file name has unsupported characters"
+msgstr "De bestandsnaam bevat niet-ondersteunde tekens"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” already exists"
+msgstr "‘{name}’ bestaat al"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” is no longer in the Trash"
+msgstr "‘{name}’ staat niet meer in de prullenmand"
+
+#: services/fonts/src/library.rs
+msgid "The file has no name"
+msgstr "Het bestand heeft geen naam"
+
+#: services/fonts/src/library.rs
+msgid "Files with names that start with a dot can’t be installed"
+msgstr "Bestanden waarvan de naam met een punt begint, kunnen niet worden geïnstalleerd"
+
+#: services/fonts/src/library.rs
+msgid "“{font}” is a system font and can’t be changed"
+msgstr "‘{font}’ is een systeemlettertype en kan niet worden gewijzigd"
+
+#: services/fonts/src/library.rs
+msgid "“{name}” wasn’t moved to the Trash"
+msgstr "‘{name}’ is niet naar de prullenmand verplaatst"
+
+#: services/fonts/src/library.rs
+msgid "“{file}” is a symbolic link and can’t be moved"
+msgstr "‘{file}’ is een symbolische link en kan niet worden verplaatst"
+
+#: services/fonts/src/main.rs
+msgid "Fonts are still loading"
+msgstr "Lettertypen worden nog geladen"
+
+#: services/fonts/src/main.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Te veel verzoeken tegelijk. Probeer het zo opnieuw"
+
+#: services/fonts/src/main.rs
+msgid "No files were specified"
+msgstr "Er zijn geen bestanden opgegeven"
+
+#: services/fonts/src/main.rs
+msgid "The paths have to be absolute"
+msgstr "De paden moeten absoluut zijn"
+
+#: services/fonts/src/main.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Er kunnen maar {count} bestanden tegelijk worden geïnstalleerd"
+
+#: services/fonts/src/main.rs
+msgid "Installing fonts"
+msgstr "Lettertypen installeren"
+
+#: services/fonts/src/pickers.rs
+msgid "Fonts"
+msgstr "Lettertypen"
+
+#: services/fonts/src/pickers.rs
+msgid "Choose"
+msgstr "Kies"

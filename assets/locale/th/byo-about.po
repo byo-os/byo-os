@@ -1,0 +1,39 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/about/src/lib.rs
+msgid "{size} GB"
+msgstr "{size} GB"
+
+#: apps/about/src/lib.rs
+msgid "Model"
+msgstr "รุ่น"
+
+#: apps/about/src/lib.rs
+msgid "Processor"
+msgstr "หน่วยประมวลผล"
+
+#: apps/about/src/lib.rs
+msgid "Base system"
+msgstr "ระบบพื้นฐาน"
+
+#: apps/about/src/lib.rs
+msgid "Kernel"
+msgstr "เคอร์เนล"
+
+#: apps/about/src/lib.rs
+msgid "Version {number}"
+msgstr "เวอร์ชัน {number}"
+
+#: apps/about/src/main.rs
+msgid "About This Computer"
+msgstr "เกี่ยวกับคอมพิวเตอร์เครื่องนี้"
+
+#: apps/about/src/main.rs
+msgid "More Info…"
+msgstr "ข้อมูลเพิ่มเติม…"

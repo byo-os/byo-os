@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "เข้าสู่ระบบ"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "เลือกผู้ใช้"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "สลับผู้ใช้"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "ผู้ใช้อื่น…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "ซ่อนแป้นพิมพ์"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "แสดงแป้นพิมพ์"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "เริ่มการทำงานใหม่"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "เข้าสู่ระบบไม่สำเร็จ"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "เริ่มเซสชันไม่ได้"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "ล็อกหน้าจอไม่ได้"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "ล็อก"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "รหัสผ่านไม่ถูกต้อง"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "ตรวจสอบรหัสผ่านบนคอมพิวเตอร์เครื่องนี้ไม่ได้ ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "ลองหลายครั้งเกินไป ลองอีกครั้งในภายหลัง"
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "การตรวจสอบสิทธิ์ล้มเหลว ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "ปัดขึ้นเพื่อปลดล็อก"

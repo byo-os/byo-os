@@ -1,0 +1,101 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/windows/src/controls.rs
+#: services/windows/src/manager.rs
+msgid "Minimize"
+msgstr "मिनिमाइज़ करें"
+
+#: services/windows/src/controls.rs
+msgid "Zoom"
+msgstr "ज़ूम करें"
+
+#: services/windows/src/manager.rs
+msgid "Full Screen"
+msgstr "फ़ुल स्क्रीन"
+
+#: services/windows/src/manager.rs
+msgid "Maximized"
+msgstr "मैक्सिमाइज़ किया गया"
+
+#: services/windows/src/manager.rs
+msgid "Left Half"
+msgstr "बायाँ आधा"
+
+#: services/windows/src/manager.rs
+msgid "Right Half"
+msgstr "दायाँ आधा"
+
+#: services/windows/src/manager.rs
+msgid "Top Half"
+msgstr "ऊपरी आधा"
+
+#: services/windows/src/manager.rs
+msgid "Bottom Half"
+msgstr "निचला आधा"
+
+#: services/windows/src/manager.rs
+msgid "Move to Previous Space"
+msgstr "पिछले स्पेस में ले जाएँ"
+
+#: services/windows/src/manager.rs
+msgid "Move to Next Space"
+msgstr "अगले स्पेस में ले जाएँ"
+
+#: services/windows/src/manager.rs
+msgid "Move to New Space"
+msgstr "नए स्पेस में ले जाएँ"
+
+#: services/windows/src/manager.rs
+msgid "Show All Windows"
+msgstr "सभी विंडो दिखाएँ"
+
+#: services/windows/src/menubar.rs
+msgid "Menu Bar"
+msgstr "मेन्यू बार"
+
+#: services/windows/src/proxy.rs
+msgid "Edited"
+msgstr "संपादित"
+
+#: services/windows/src/remote.rs
+msgid "Remote"
+msgstr "रिमोट"
+
+#: services/windows/src/remote.rs
+msgid "Reconnecting…"
+msgstr "फिर से कनेक्ट हो रहा है…"
+
+#: services/windows/src/remote.rs
+msgid "The app is still running on that computer."
+msgstr "ऐप उस कंप्यूटर पर अब भी चल रहा है।"
+
+#: services/windows/src/remote.rs
+msgid "Reconnect"
+msgstr "फिर से कनेक्ट करें"
+
+#: services/windows/src/remote.rs
+msgid "Connection to “{name}” lost"
+msgstr "“{name}” से कनेक्शन टूट गया"
+
+#: services/windows/src/remote.rs
+msgid "Open Again"
+msgstr "फिर से खोलें"
+
+#: services/windows/src/remote.rs
+msgid "The app is no longer running on “{name}”"
+msgstr "ऐप अब “{name}” पर नहीं चल रहा है"
+
+#. {screen} is the name of a screen that a window goes to
+#: services/windows/src/screens.rs
+msgid "Move to {screen}"
+msgstr "{screen} पर ले जाएँ"
+
+#: services/windows/src/spaces.rs
+msgid "Desktop {number}"
+msgstr "डेस्कटॉप {number}"

@@ -1,0 +1,87 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/clipboard/src/history.rs
+msgid "Image, {width} × {height}"
+msgstr "Hình ảnh, {width} × {height}"
+
+#: services/clipboard/src/history.rs
+msgid "Image"
+msgstr "Hình ảnh"
+
+#: services/clipboard/src/history.rs
+msgid "{name} and {count} more"
+msgid_plural "{name} and {count} more"
+msgstr[0] "{name} và {count} mục khác"
+
+#: services/clipboard/src/look.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} mục khác"
+
+#: services/clipboard/src/look.rs
+msgid "Unknown app"
+msgstr "Ứng dụng không xác định"
+
+#: services/clipboard/src/look.rs
+msgid "Formatted text"
+msgstr "Văn bản có định dạng"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Clipboard History"
+msgstr "Lịch sử bảng nhớ tạm"
+
+#: services/clipboard/src/picker.rs
+msgid "Search clipboard history"
+msgstr "Tìm kiếm lịch sử bảng nhớ tạm"
+
+#: services/clipboard/src/picker.rs
+#: services/clipboard/src/service.rs
+msgid "Open in Window"
+msgstr "Mở trong cửa sổ"
+
+#: services/clipboard/src/picker.rs
+msgid "Paste as Plain Text"
+msgstr "Dán dưới dạng văn bản thuần"
+
+#: services/clipboard/src/row.rs
+msgid "Text"
+msgstr "Văn bản"
+
+#: services/clipboard/src/row.rs
+msgid "Links"
+msgstr "Liên kết"
+
+#: services/clipboard/src/row.rs
+msgid "Colors"
+msgstr "Màu"
+
+#: services/clipboard/src/row.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard History (Paused)"
+msgstr "Lịch sử bảng nhớ tạm (đã tạm dừng)"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+#: services/clipboard/src/service.rs
+msgid "Delete Unpinned Items"
+msgstr "Xóa các mục chưa ghim"
+
+#: services/clipboard/src/service.rs
+msgid "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+msgstr "Lịch sử bảng nhớ tạm đã tạm dừng. Để tiếp tục, chọn Tiếp tục từ menu bảng nhớ tạm trên thanh menu."
+
+#: services/clipboard/src/service.rs
+msgid "Items that you copy appear here"
+msgstr "Các mục bạn sao chép xuất hiện tại đây"

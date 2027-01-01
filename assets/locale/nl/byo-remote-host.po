@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/remote-host/src/agent.rs
+msgid "Remote"
+msgstr "Op afstand"
+
+#: services/remote-host/src/agent.rs
+msgid "Screen {number}"
+msgstr "Scherm {number}"
+
+#: services/remote-host/src/agent.rs
+#: services/remote-host/src/links.rs
+msgid "Another device"
+msgstr "Een ander apparaat"
+
+#: services/remote-host/src/agent.rs
+msgid "Another computer"
+msgstr "Een andere computer"
+
+#: services/remote-host/src/agent.rs
+msgid "Everything on this screen will be visible to the other computer. With control, it can also use all of your apps and files. You can stop sharing in the menu bar at any time."
+msgstr "Alles op dit scherm is zichtbaar voor de andere computer. Met bediening kan die ook al je apps en bestanden gebruiken. Je kunt het delen op elk moment stoppen in de menubalk."
+
+#: services/remote-host/src/agent.rs
+msgid "Allow “{name}” to control this screen?"
+msgstr "‘{name}’ toestaan om dit scherm te bedienen?"
+
+#: services/remote-host/src/agent.rs
+msgid "View Only"
+msgstr "Alleen bekijken"
+
+#: services/remote-host/src/signs.rs
+msgid "Remote Desktop"
+msgstr "Extern bureaublad"
+
+#: services/remote-host/src/signs.rs
+msgid "Administrator access started"
+msgstr "Beheerderstoegang gestart"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen sharing started"
+msgstr "Schermdeling gestart"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” has administrator access"
+msgstr "‘{name}’ heeft beheerderstoegang"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view and control this screen"
+msgstr "‘{name}’ kan dit scherm bekijken en bedienen"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” can view this screen"
+msgstr "‘{name}’ kan dit scherm bekijken"
+
+#: services/remote-host/src/signs.rs
+msgid "Disconnect “{name}”"
+msgstr "Verbreek verbinding met ‘{name}’"
+
+#: services/remote-host/src/signs.rs
+msgid "Showing screen"
+msgstr "Scherm tonen"
+
+#: services/remote-host/src/signs.rs
+msgid "Connecting to “{name}”…"
+msgstr "Verbinden met ‘{name}’…"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for approval on “{name}”…"
+msgstr "Wachten op goedkeuring op ‘{name}’…"
+
+#: services/remote-host/src/signs.rs
+msgid "“{name}” shows a screen of this computer"
+msgstr "‘{name}’ toont een scherm van deze computer"
+
+#: services/remote-host/src/signs.rs
+msgid "Waiting for “{name}”…"
+msgstr "Wachten op ‘{name}’…"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Showing on “{name}”"
+msgstr "Toon niet meer op ‘{name}’"
+
+#: services/remote-host/src/signs.rs
+msgid "Stop Sharing"
+msgstr "Stop met delen"
+
+#: services/remote-host/src/signs.rs
+msgid "Screens are shared with {count} device"
+msgid_plural "Screens are shared with {count} devices"
+msgstr[0] "Schermen worden gedeeld met {count} apparaat"
+msgstr[1] "Schermen worden gedeeld met {count} apparaten"
+
+#: services/remote-host/src/signs.rs
+msgid "Screen Sharing"
+msgstr "Schermdeling"
+
+#: services/remote-host/src/signs.rs
+msgid "The screen can’t be shown"
+msgstr "Het scherm kan niet worden getoond"

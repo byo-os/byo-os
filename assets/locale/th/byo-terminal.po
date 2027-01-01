@@ -1,0 +1,175 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "แชร์ส่วนที่เลือก…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "เชลล์"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "การป้อนข้อมูลจากแป้นพิมพ์อย่างปลอดภัย"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "ใหญ่ขึ้น"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "เล็กลง"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "ขนาดเริ่มต้น"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "แสดงแท็บก่อนหน้า"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "แสดงแท็บถัดไป"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "แสดงแท็บทั้งหมด"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "การป้อนข้อมูลอย่างปลอดภัย"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "เทอร์มินัล"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "หน้าต่างใหม่บน"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "ปิดขณะที่ “{one}” กำลังทำงานอยู่หรือไม่"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "การปิดจะเป็นการออกจากโปรแกรมนี้"
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "ปิดขณะที่มี {count} โปรแกรมกำลังทำงานอยู่หรือไม่"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "การปิดจะเป็นการออกจากโปรแกรมเหล่านี้: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "หยุดทำงาน: {reason} กดปุ่มใดก็ได้เพื่อปิด"
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "ไม่มีคอนโซลให้ใช้: {error} กดปุ่มใดก็ได้เพื่อปิด"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "กำลังรอวลีรหัสผ่าน…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "กำลังรอ “{name}” อนุญาตการเข้าถึงบน “{name}” เพื่อเปิดเทอร์มินัล"
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "กำลังเชื่อมต่อกับ “{name}”…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "กด Return เพื่อเชื่อมต่อใหม่"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "เริ่ม ssh ไม่ได้: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "เริ่ม {name} ไม่ได้: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "กดปุ่มใดก็ได้เพื่อปิด"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "การเชื่อมต่อกับ “{name}” ขาดหาย"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "กระบวนการสิ้นสุดด้วยรหัส {code} กดปุ่มใดก็ได้เพื่อปิด"
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "กระบวนการสิ้นสุดแล้ว กดปุ่มใดก็ได้เพื่อปิด"
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "ในเทอร์มินัล"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "เชื่อมต่อกับ “{name}” ไม่ได้"
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1,000 บรรทัด"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5,000 บรรทัด"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10,000 บรรทัด"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "บรรทัดย้อนหลัง"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "เอาต์พุตที่คุณเลื่อนกลับไปดูได้"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "เปิดหน้าต่างใหม่ใน"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "โฟลเดอร์บ้าน"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "เชลล์"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "มีผลกับแท็บใหม่"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "ยืนยันก่อนปิด"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "เมื่อยังมีโปรแกรมทำงานอยู่"

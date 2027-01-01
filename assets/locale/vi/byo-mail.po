@@ -1,0 +1,455 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Cổng phải là một số."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Mail"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Tài khoản không tồn tại."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Đây không phải là địa chỉ email hợp lệ."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Không tìm thấy máy chủ nào cho địa chỉ này."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Tài khoản này đã được thêm."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Nhập mật khẩu."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Không thể ghi vào đĩa: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Không thể xóa một số dữ liệu của tài khoản: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Thư được chuyển tiếp"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Từ"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Chủ đề"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Đến"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Cc"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} đã viết:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "Vào {date}, {who} đã viết:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Trước khi các ứng dụng khác có thể kết nối, bạn phải bật IMAP trong phần cài đặt trên trang web của nhà cung cấp."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google yêu cầu mật khẩu ứng dụng thay cho mật khẩu thông thường của bạn. Để tạo mật khẩu này, bạn cần bật Xác minh 2 bước."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple yêu cầu mật khẩu dành riêng cho ứng dụng thay cho mật khẩu thông thường của bạn."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft chỉ chấp nhận các ứng dụng đã đăng ký với họ và không chấp nhận mật khẩu từ ứng dụng khác. Mail chưa được đăng ký."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo yêu cầu mật khẩu ứng dụng thay cho mật khẩu thông thường của bạn. Hãy tạo trong phần cài đặt tài khoản."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL yêu cầu mật khẩu ứng dụng thay cho mật khẩu thông thường của bạn. Hãy tạo trong phần cài đặt tài khoản."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail yêu cầu mật khẩu ứng dụng thay cho mật khẩu thông thường của bạn. Hãy tạo trong phần cài đặt của Fastmail."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online yêu cầu mật khẩu riêng cho ứng dụng email, bạn có thể đặt trong trung tâm khách hàng."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Các ứng dụng khác chỉ có thể kết nối qua Proton Mail Bridge. Nếu Bridge đang chạy trên máy tính này, hãy nhập máy chủ và mật khẩu mà nó hiển thị."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Nhà cung cấp này có thể không cho phép đăng nhập bằng mật khẩu."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "“{address}” không phải là địa chỉ email hợp lệ."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Nhập ít nhất một người nhận."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Tổng kích cỡ tệp đính kèm không được vượt quá 50 MB."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Thư nháp không tồn tại."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "Không thể đọc “{file}”: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "Kết nối bị mất trước khi máy chủ xác nhận thư này nên thư có thể đã được gửi. Hãy kiểm tra thư mục Đã gửi hoặc hỏi người nhận trước khi gửi lại."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Chỉ có thể đính kèm tệp."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} không cung cấp mã hóa trên cổng {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Máy chủ đã đóng kết nối."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "máy chủ không cho phép đăng nhập bằng mật khẩu"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Thư mục không tồn tại."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Thư này không còn tồn tại."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Chưa chỉ định tệp."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Tệp không tồn tại."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Đường dẫn phải bắt đầu bằng dấu gạch chéo."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Tệp này có thể chạy như một chương trình nên chỉ có thể lưu chứ không thể mở."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Không thể lưu tệp: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Đánh dấu là đã đọc"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Đánh dấu là chưa đọc"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Gắn cờ"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Gỡ bỏ cờ"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Cờ phải là “seen” hoặc “flagged”."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "Lưu trữ"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Chuyển vào Thư rác"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "Chuyển"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Không thể chuyển thư giữa các tài khoản."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Thư này đã ở trong Thùng rác."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Chỉ có thể dọn sạch Thùng rác và Thư rác."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Không có gì để hoàn tác."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Chưa chỉ định văn bản tìm kiếm."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Không có tài khoản nào."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Thư này quá lớn để hiển thị."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Hiện không thể liên lạc với máy chủ."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Tên người dùng hoặc mật khẩu không đúng."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Chứng chỉ của máy chủ không được tin cậy."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Mật khẩu của bạn đang khóa."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Chưa lưu mật khẩu nào cho tài khoản này."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Thư này đang được chuyển."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Thư này không còn trên máy chủ."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "Không thể tạo thư mục “{name}” trên máy chủ: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Không có chủ đề)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "Đang tải về “{subject}”"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Không thể thực hiện một thay đổi trên máy chủ"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} tin nhắn mới"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Trả lời"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Không thể lưu trữ thư"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "Đang gửi “{subject}”"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Tên máy chủ không hợp lệ."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Cổng không hợp lệ."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Nếu không mã hóa, chỉ có thể dùng máy chủ trên máy tính này."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Máy chủ đã từ chối tên người dùng hoặc mật khẩu: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "Chứng chỉ của {server} không được tin cậy: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Máy chủ đã phản hồi: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Máy chủ đã gửi phản hồi ngoài dự kiến: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Máy chủ không phản hồi."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Máy chủ đã từ chối kết nối."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "chứng chỉ đã hết hạn hoặc đồng hồ của máy tính này sai"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "chứng chỉ chưa có hiệu lực hoặc đồng hồ của máy tính này sai"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "chứng chỉ dành cho máy chủ khác"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "chứng chỉ đã bị thu hồi"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "chứng chỉ không được ký bởi cơ quan mà máy tính này tin cậy. Có thể ai đó đang chặn kết nối"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "chứng chỉ không hợp lệ"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "Không tìm thấy {server}."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} không cung cấp kết nối được mã hóa trên cổng {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Thư này quá lớn. Máy chủ chấp nhận thư tối đa {limit} MB."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Máy chủ không hỗ trợ ký tự đặc biệt trong địa chỉ."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Một trong các địa chỉ không hợp lệ."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Hộp thư đến"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Thư nháp"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Thư rác"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Tất cả thư"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Thư mục đã thay đổi trên máy chủ."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Thư nháp này không còn tồn tại."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Không có tài khoản nào để gửi."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Thư này đang được gửi rồi."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Thư này đang được gửi."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "Không thể đính kèm “{name}”: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Thư này đã được gửi."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "Không thể gửi “{subject}”"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Tài khoản dùng để viết thư này không còn tồn tại."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Thư đã được gửi nhưng không thể thêm vào thư mục Đã gửi: {reason}"

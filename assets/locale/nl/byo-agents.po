@@ -1,0 +1,564 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/agents/src/draw.rs
+msgid "New Session…"
+msgstr "Nieuwe sessie…"
+
+#: apps/agents/src/draw.rs
+msgid "New Session in Same Folder"
+msgstr "Nieuwe sessie in zelfde map"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier Sessions"
+msgstr "Toon eerdere sessies"
+
+#: apps/agents/src/draw.rs
+msgid "Attach Files…"
+msgstr "Voeg bestanden toe…"
+
+#: apps/agents/src/draw.rs
+msgid "Remove from List"
+msgstr "Verwijder uit lijst"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Last Answer"
+msgstr "Kopieer laatste antwoord"
+
+#: apps/agents/src/draw.rs
+msgid "Copy Conversation"
+msgstr "Kopieer gesprek"
+
+#: apps/agents/src/draw.rs
+msgid "Paste Image or Files"
+msgstr "Plak afbeelding of bestanden"
+
+#: apps/agents/src/draw.rs
+msgid "Find Session…"
+msgstr "Zoek sessie…"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Session"
+msgstr "Sessie"
+
+#: apps/agents/src/draw.rs
+msgid "Go to Waiting Session"
+msgstr "Ga naar wachtende sessie"
+
+#: apps/agents/src/draw.rs
+msgid "Next Session"
+msgstr "Volgende sessie"
+
+#: apps/agents/src/draw.rs
+msgid "Previous Session"
+msgstr "Vorige sessie"
+
+#: apps/agents/src/draw.rs
+msgid "Scroll to End"
+msgstr "Scrol naar einde"
+
+#: apps/agents/src/draw.rs
+msgctxt "menu"
+msgid "Agent"
+msgstr "Agent"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent…"
+msgstr "Voeg agent toe…"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry…"
+msgstr "Voeg toe uit register…"
+
+#: apps/agents/src/draw.rs
+msgid "Manage Agents"
+msgstr "Beheer agents"
+
+#: apps/agents/src/draw.rs
+msgid "Show Thoughts"
+msgstr "Toon gedachten"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Agents"
+msgstr "Agents"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "New Session"
+msgstr "Nieuwe sessie"
+
+#: apps/agents/src/draw.rs
+msgid "{agent} in {folder}"
+msgstr "{agent} in {folder}"
+
+#: apps/agents/src/draw.rs
+msgid "Earlier Sessions"
+msgstr "Eerdere sessies"
+
+#: apps/agents/src/draw.rs
+msgid "Waiting for you"
+msgstr "Wacht op jou"
+
+#: apps/agents/src/draw.rs
+msgid "Working…"
+msgstr "Bezig…"
+
+#: apps/agents/src/draw.rs
+msgid "Starting…"
+msgstr "Starten…"
+
+#: apps/agents/src/draw.rs
+msgid "Sign-in required"
+msgstr "Inloggen vereist"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/stage.rs
+msgid "Ended"
+msgstr "Beëindigd"
+
+#: apps/agents/src/draw.rs
+msgid "Show Earlier"
+msgstr "Toon eerdere"
+
+#: apps/agents/src/draw.rs
+msgid "Start a Session"
+msgstr "Start een sessie"
+
+#: apps/agents/src/draw.rs
+msgid "Agents such as Claude Code and Codex work on the files in a folder."
+msgstr "Agents zoals Claude Code en Codex werken aan de bestanden in een map."
+
+#: apps/agents/src/draw.rs
+msgid "Will be sent when the agent is done: {first}"
+msgid_plural "{count} messages will be sent when the agent is done. Next: {first}"
+msgstr[0] "Wordt verstuurd als de agent klaar is: {first}"
+msgstr[1] "{count} berichten worden verstuurd als de agent klaar is. Volgende: {first}"
+
+#: apps/agents/src/draw.rs
+msgid "Message {name}. Type @ to add files"
+msgstr "Bericht aan {name}. Typ @ om bestanden toe te voegen"
+
+#: apps/agents/src/draw.rs
+#: apps/agents/src/main.rs
+msgid "Attach Files"
+msgstr "Voeg bestanden toe"
+
+#: apps/agents/src/draw.rs
+msgid "{used} of {total}"
+msgstr "{used} van {total}"
+
+#: apps/agents/src/draw.rs
+msgid "Queue"
+msgstr "Zet in wachtrij"
+
+#: apps/agents/src/draw.rs
+msgid "Add Agent"
+msgstr "Voeg agent toe"
+
+#: apps/agents/src/draw.rs
+msgid "Add from Registry"
+msgstr "Voeg toe uit register"
+
+#: apps/agents/src/draw.rs
+msgid "Open Link"
+msgstr "Open link"
+
+#: apps/agents/src/draw.rs
+msgid "{name} will be downloaded."
+msgstr "{name} wordt gedownload."
+
+#. Another command that does the same, on a line of its own
+#: apps/agents/src/draw.rs
+msgid "or {command}"
+msgstr "of {command}"
+
+#: apps/agents/src/draw.rs
+msgid "{name} isn’t installed."
+msgstr "{name} is niet geïnstalleerd."
+
+#: apps/agents/src/draw.rs
+msgid "Choose an agent"
+msgstr "Kies een agent"
+
+#: apps/agents/src/draw.rs
+msgid "The agent can read and change files in this folder, and run programs."
+msgstr "De agent kan bestanden in deze map lezen en wijzigen, en programma’s uitvoeren."
+
+#: apps/agents/src/draw.rs
+msgid "Less Info"
+msgstr "Minder info"
+
+#: apps/agents/src/draw.rs
+msgid "Start"
+msgstr "Start"
+
+#: apps/agents/src/draw.rs
+msgid "The agent"
+msgstr "De agent"
+
+#: apps/agents/src/draw.rs
+msgid "{name} is waiting. If a browser window opened, continue there."
+msgstr "{name} wacht. Als er een browservenster is geopend, ga je daar door."
+
+#: apps/agents/src/draw.rs
+msgid "{name} handles signing in itself, and stores what it needs. This app never sees your password or key."
+msgstr "{name} regelt het inloggen zelf en bewaart wat daarvoor nodig is. Deze app krijgt je wachtwoord of sleutel nooit te zien."
+
+#: apps/agents/src/draw.rs
+msgid "This agent doesn’t say how to sign in. Run it once in a terminal to sign in."
+msgstr "Deze agent geeft niet aan hoe je moet inloggen. Voer de agent eenmaal uit in een terminal om in te loggen."
+
+#: apps/agents/src/draw.rs
+msgid "no arguments"
+msgstr "geen argumenten"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}"
+msgstr "In een terminal: {command}"
+
+#: apps/agents/src/draw.rs
+msgid "In a terminal: {command}, with {variables}"
+msgstr "In een terminal: {command}, met {variables}"
+
+#: apps/agents/src/draw.rs
+msgid "Add any program that supports the Agent Client Protocol over stdin and stdout. Its website should list the command."
+msgstr "Voeg een programma toe dat het Agent Client Protocol via stdin en stdout ondersteunt. Het commando staat meestal op de website ervan."
+
+#: apps/agents/src/draw.rs
+msgid "Command, such as my-agent --acp"
+msgstr "Commando, zoals mijn-agent --acp"
+
+#: apps/agents/src/draw.rs
+msgid "Environment variables, such as NAME=value, one per line"
+msgstr "Omgevingsvariabelen, zoals NAAM=waarde, één per regel"
+
+#: apps/agents/src/draw.rs
+msgid "From Registry…"
+msgstr "Uit register…"
+
+#: apps/agents/src/draw.rs
+msgid "Agents from the Agent Client Protocol registry. They’re made by third parties, and nobody at BYO/OS has reviewed them. They’re downloaded when you start them."
+msgstr "Agents uit het register van het Agent Client Protocol. Ze zijn gemaakt door derden en niet beoordeeld door BYO/OS. Ze worden gedownload als je ze start."
+
+#: apps/agents/src/draw.rs
+msgid "Loading list…"
+msgstr "Lijst laden…"
+
+#: apps/agents/src/draw.rs
+msgid "The list can’t be loaded: {error}"
+msgstr "De lijst kan niet worden geladen: {error}"
+
+#: apps/agents/src/draw.rs
+msgid "Downloaded on start"
+msgstr "Wordt bij het starten gedownload"
+
+#: apps/agents/src/draw.rs
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
+#: apps/agents/src/draw.rs
+msgid "Not installed"
+msgstr "Niet geïnstalleerd"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It leads to:"
+msgstr "Deze link is door de agent geschreven en leidt naar:"
+
+#: apps/agents/src/draw.rs
+msgid "This link was written by the agent. It isn’t a website, so you can only copy it:"
+msgstr "Deze link is door de agent geschreven. Het is geen website, dus je kunt de link alleen kopiëren:"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents isn’t running"
+msgstr "De service voor agents is niet actief"
+
+#: apps/agents/src/main.rs
+msgid "Choose a folder"
+msgstr "Kies een map"
+
+#: apps/agents/src/main.rs
+msgid "This folder doesn’t exist"
+msgstr "Deze map bestaat niet"
+
+#: apps/agents/src/main.rs
+msgid "That couldn’t be done"
+msgstr "Dat kon niet worden gedaan"
+
+#: apps/agents/src/main.rs
+msgid "The service for agents didn’t answer."
+msgstr "De service voor agents heeft niet geantwoord."
+
+#: apps/agents/src/main.rs
+msgid "Choose a Folder for the Agent"
+msgstr "Kies een map voor de agent"
+
+#: apps/agents/src/settings.rs
+msgid "Last used"
+msgstr "Laatst gebruikt"
+
+#: apps/agents/src/settings.rs
+msgid "New sessions"
+msgstr "Nieuwe sessies"
+
+#: apps/agents/src/settings.rs
+msgid "Agent"
+msgstr "Agent"
+
+#: apps/agents/src/settings.rs
+msgid "Show the agent’s thoughts"
+msgstr "Toon de gedachten van de agent"
+
+#: apps/agents/src/settings.rs
+msgid "Notify when an agent is done or waiting"
+msgstr "Geef een melding als een agent klaar is of wacht"
+
+#: apps/agents/src/settings.rs
+msgid "Only if its session isn’t visible"
+msgstr "Alleen als de sessie niet zichtbaar is"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line"
+msgid_plural "{count} more lines"
+msgstr[0] "nog {count} regel"
+msgstr[1] "nog {count} regels"
+
+#: apps/agents/src/stage.rs
+msgid "This image can’t be shown ({kind})"
+msgstr "Deze afbeelding kan niet worden getoond ({kind})"
+
+#: apps/agents/src/stage.rs
+msgid "New, {count} line"
+msgid_plural "New, {count} lines"
+msgstr[0] "Nieuw, {count} regel"
+msgstr[1] "Nieuw, {count} regels"
+
+#: apps/agents/src/stage.rs
+msgid "Line {number}"
+msgstr "Regel {number}"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more line isn’t shown here"
+msgid_plural "{count} more lines aren’t shown here"
+msgstr[0] "nog {count} regel wordt hier niet getoond"
+msgstr[1] "nog {count} regels worden hier niet getoond"
+
+#: apps/agents/src/stage.rs
+msgid "The terminal output is no longer available"
+msgstr "De terminaluitvoer is niet meer beschikbaar"
+
+#: apps/agents/src/stage.rs
+msgid "Finished"
+msgstr "Voltooid"
+
+#: apps/agents/src/stage.rs
+msgid "Exited with status {code}"
+msgstr "Beëindigd met status {code}"
+
+#: apps/agents/src/stage.rs
+msgid "Ended by signal {signal}"
+msgstr "Beëindigd door signaal {signal}"
+
+#: apps/agents/src/stage.rs
+msgid "Waiting"
+msgstr "Wacht"
+
+#: apps/agents/src/stage.rs
+msgid "Running"
+msgstr "Actief"
+
+#: apps/agents/src/stage.rs
+msgid "Failed"
+msgstr "Mislukt"
+
+#: apps/agents/src/stage.rs
+msgid "Stopped"
+msgstr "Gestopt"
+
+#: apps/agents/src/stage.rs
+msgid "Something"
+msgstr "Iets"
+
+#: apps/agents/src/stage.rs
+msgid "With {name}"
+msgstr "Met {name}"
+
+#: apps/agents/src/stage.rs
+msgid "Thoughts"
+msgstr "Gedachten"
+
+#: apps/agents/src/stage.rs
+msgid "({seconds} s)"
+msgstr "({seconds} s)"
+
+#: apps/agents/src/stage.rs
+msgid "({minutes} min)"
+msgstr "({minutes} min)"
+
+#: apps/agents/src/stage.rs
+msgid "This session is closed"
+msgstr "Deze sessie is gesloten"
+
+#: apps/agents/src/stage.rs
+msgid "This session hasn’t started yet"
+msgstr "Deze sessie is nog niet gestart"
+
+#: apps/agents/src/stage.rs
+msgid "Starting {name}…"
+msgstr "{name} starten…"
+
+#: apps/agents/src/stage.rs
+msgid "If it isn’t installed, it’s downloaded first, which can take a while."
+msgstr "Als de agent niet is geïnstalleerd, wordt deze eerst gedownload. Dat kan even duren."
+
+#: apps/agents/src/stage.rs
+msgid "Stopping {name}…"
+msgstr "{name} stoppen…"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is waiting for your answer"
+msgstr "{name} wacht op je antwoord"
+
+#: apps/agents/src/stage.rs
+msgid "{name} is working…"
+msgstr "{name} is bezig…"
+
+#: apps/agents/src/stage.rs
+msgid "Sign in to {name} to continue"
+msgstr "Log in bij {name} om door te gaan"
+
+#: apps/agents/src/stage.rs
+msgid "Restart"
+msgstr "Herstart"
+
+#: apps/agents/src/stage.rs
+msgid "Plan"
+msgstr "Plan"
+
+#: apps/agents/src/stage.rs
+msgid "Plan, {done} of {total} done"
+msgstr "Plan, {done} van {total} klaar"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run a command?"
+msgstr "{name} toestaan om een commando uit te voeren?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read something?"
+msgstr "{name} toestaan om iets te lezen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to make changes?"
+msgstr "{name} toestaan om wijzigingen aan te brengen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to delete something?"
+msgstr "{name} toestaan om iets te verwijderen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to move something?"
+msgstr "{name} toestaan om iets te verplaatsen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to search for something?"
+msgstr "{name} toestaan om iets te zoeken?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to run code?"
+msgstr "{name} toestaan om code uit te voeren?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to access the network?"
+msgstr "{name} toegang geven tot het netwerk?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to switch to another mode?"
+msgstr "{name} toestaan om naar een andere modus over te schakelen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to use a tool?"
+msgstr "{name} toestaan om een hulpmiddel te gebruiken?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to read a file outside its folder?"
+msgstr "{name} toestaan om een bestand buiten de map te lezen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file that controls what programs are allowed to do?"
+msgstr "{name} toestaan om een bestand te wijzigen dat bepaalt wat programma’s mogen?"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to change a file outside its folder?"
+msgstr "{name} toestaan om een bestand buiten de map te wijzigen?"
+
+#: apps/agents/src/stage.rs
+msgid "{name} has a question"
+msgstr "{name} heeft een vraag"
+
+#: apps/agents/src/stage.rs
+msgid "Allow {name} to open a website?"
+msgstr "{name} toestaan om een website te openen?"
+
+#: apps/agents/src/stage.rs
+msgid "Command"
+msgstr "Commando"
+
+#: apps/agents/src/stage.rs
+msgid "Description by the agent"
+msgstr "Beschrijving door de agent"
+
+#: apps/agents/src/stage.rs
+msgid "Link"
+msgstr "Link"
+
+#: apps/agents/src/stage.rs
+msgid "{number}, from line {line}"
+msgstr "{number}, vanaf regel {line}"
+
+#: apps/agents/src/stage.rs
+msgid "Lines"
+msgstr "Regels"
+
+#: apps/agents/src/stage.rs
+msgid "Variable"
+msgstr "Variabele"
+
+#: apps/agents/src/stage.rs
+msgid "{name} (optional)"
+msgstr "{name} (optioneel)"
+
+#: apps/agents/src/stage.rs
+msgid "Allow in “{folder}” for This Session"
+msgstr "Sta in ‘{folder}’ toe voor deze sessie"
+
+#: apps/agents/src/stage.rs
+msgid "Allow File for This Session"
+msgstr "Sta bestand toe voor deze sessie"
+
+#: apps/agents/src/stage.rs
+msgid "Allow Command for This Session"
+msgstr "Sta commando toe voor deze sessie"
+
+#: apps/agents/src/stage.rs
+msgid "Decline"
+msgstr "Wijs af"
+
+#: apps/agents/src/stage.rs
+msgid "Open in Browser"
+msgstr "Open in browser"
+
+#: apps/agents/src/stage.rs
+msgid "Don’t Open"
+msgstr "Open niet"
+
+#: apps/agents/src/stage.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "nog {count}"
+msgstr[1] "nog {count}"

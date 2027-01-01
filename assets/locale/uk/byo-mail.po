@@ -1,0 +1,457 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/mail/src/accounts.rs
+msgid "The port must be a number."
+msgstr "Порт має бути числом."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/main.rs
+msgid "Mail"
+msgstr "Пошта"
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+msgid "The account doesn’t exist."
+msgstr "Облікового запису не існує."
+
+#: services/mail/src/accounts.rs
+msgid "This isn’t a valid email address."
+msgstr "Це неприпустима адреса ел. пошти."
+
+#: services/mail/src/accounts.rs
+msgid "No servers were found for this address."
+msgstr "Для цієї адреси не знайдено серверів."
+
+#: services/mail/src/accounts.rs
+msgid "This account has already been added."
+msgstr "Цей обліковий запис уже додано."
+
+#: services/mail/src/accounts.rs
+msgid "Enter the password."
+msgstr "Введіть пароль."
+
+#: services/mail/src/accounts.rs
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "Couldn’t write to the disk: {error}"
+msgstr "Не вдалося записати на диск: {error}"
+
+#: services/mail/src/accounts.rs
+msgid "Some data of the account couldn’t be deleted: {error}"
+msgstr "Деякі дані облікового запису не вдалося видалити: {error}"
+
+#: services/mail/src/answer.rs
+msgid "Forwarded message"
+msgstr "Пересланий лист"
+
+#: services/mail/src/answer.rs
+msgid "From"
+msgstr "Від"
+
+#: services/mail/src/answer.rs
+msgid "Subject"
+msgstr "Тема"
+
+#: services/mail/src/answer.rs
+msgid "To"
+msgstr "Кому"
+
+#: services/mail/src/answer.rs
+msgid "Cc"
+msgstr "Копія"
+
+#. Above the text of the message that is answered
+#: services/mail/src/answer.rs
+msgid "{who} wrote:"
+msgstr "{who} пише:"
+
+#: services/mail/src/answer.rs
+msgid "On {date}, {who} wrote:"
+msgstr "{date}, {who} пише:"
+
+#: services/mail/src/discover.rs
+msgid "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website."
+msgstr "Щоб інші програми могли з’єднатися, увімкніть IMAP у параметрах на вебсайті постачальника."
+
+#: services/mail/src/discover.rs
+msgid "Google requires an app password instead of your usual password. To create one, you need 2-Step Verification."
+msgstr "Google вимагає пароль програми замість вашого звичайного пароля. Щоб створити його, потрібна двоетапна перевірка."
+
+#: services/mail/src/discover.rs
+msgid "Apple requires an app-specific password instead of your usual password."
+msgstr "Apple вимагає пароль для конкретної програми замість вашого звичайного пароля."
+
+#: services/mail/src/discover.rs
+msgid "Microsoft accepts only apps that are registered with it, and no passwords from others. Mail isn’t registered."
+msgstr "Microsoft приймає лише зареєстровані в неї програми й не приймає паролі від інших. Пошту не зареєстровано."
+
+#: services/mail/src/discover.rs
+msgid "Yahoo requires an app password instead of your usual password. Create one in your account settings."
+msgstr "Yahoo вимагає пароль програми замість вашого звичайного пароля. Створіть його в параметрах облікового запису."
+
+#: services/mail/src/discover.rs
+msgid "AOL requires an app password instead of your usual password. Create one in your account settings."
+msgstr "AOL вимагає пароль програми замість вашого звичайного пароля. Створіть його в параметрах облікового запису."
+
+#: services/mail/src/discover.rs
+msgid "Fastmail requires an app password instead of your usual password. Create one in its settings."
+msgstr "Fastmail вимагає пароль програми замість вашого звичайного пароля. Створіть його в параметрах Fastmail."
+
+#: services/mail/src/discover.rs
+msgid "T-Online requires its separate password for email apps, which you can set in the customer center."
+msgstr "T-Online вимагає окремий пароль для поштових програм, який можна задати в центрі обслуговування клієнтів."
+
+#: services/mail/src/discover.rs
+msgid "Other apps can connect only through Proton Mail Bridge. If it’s running on this computer, enter the servers and password that it shows."
+msgstr "Інші програми можуть з’єднуватися лише через Proton Mail Bridge. Якщо ця програма працює на цьому комп’ютері, введіть сервери та пароль, які вона показує."
+
+#: services/mail/src/discover.rs
+msgid "This provider may not allow sign-in with a password."
+msgstr "Можливо, цей постачальник не дозволяє вхід із паролем."
+
+#: services/mail/src/drafts.rs
+msgid "“{address}” isn’t a valid email address."
+msgstr "«{address}» — неприпустима адреса ел. пошти."
+
+#: services/mail/src/drafts.rs
+msgid "Enter at least one recipient."
+msgstr "Введіть принаймні одного отримувача."
+
+#: services/mail/src/drafts.rs
+msgid "Attachments can’t be larger than 50 MB in total."
+msgstr "Загальний розмір вкладень не може перевищувати 50 МБ."
+
+#: services/mail/src/drafts.rs
+msgid "The draft doesn’t exist."
+msgstr "Чернетки не існує."
+
+#: services/mail/src/drafts.rs
+msgid "“{file}” can’t be read: {error}"
+msgstr "Не вдалося прочитати «{file}»: {error}"
+
+#: services/mail/src/drafts.rs
+msgid "The connection was lost before the server confirmed this message, so it may have been sent. Check the Sent folder or ask the recipient before you send it again."
+msgstr "З’єднання втрачено, перш ніж сервер підтвердив цей лист, тому його, можливо, надіслано. Перевірте папку «Надіслані» або запитайте в отримувача, перш ніж надсилати ще раз."
+
+#: services/mail/src/drafts.rs
+msgid "Only files can be attached."
+msgstr "Вкладати можна лише файли."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "{server} doesn’t offer encryption on port {port}."
+msgstr "{server} не пропонує шифрування на порту {port}."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/net.rs
+msgid "The server closed the connection."
+msgstr "Сервер закрив з’єднання."
+
+#: services/mail/src/imap.rs
+#: services/mail/src/smtp.rs
+msgid "it doesn’t allow sign-in with a password"
+msgstr "він не дозволяє вхід із паролем"
+
+#: services/mail/src/lists.rs
+msgid "The folder doesn’t exist."
+msgstr "Папки не існує."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/live.rs
+msgid "This message no longer exists."
+msgstr "Цього листа більше не існує."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/writing.rs
+msgid "No file was specified."
+msgstr "Файл не вказано."
+
+#: services/mail/src/lists.rs
+msgid "The file doesn’t exist."
+msgstr "Файлу не існує."
+
+#: services/mail/src/lists.rs
+msgid "The path must start with a slash."
+msgstr "Шлях має починатися зі скісної риски."
+
+#: services/mail/src/lists.rs
+msgid "This file can run as a program, so it can only be saved, not opened."
+msgstr "Цей файл може запускатися як програма, тому його можна лише зберегти, а не відкрити."
+
+#: services/mail/src/lists.rs
+msgid "The file couldn’t be saved: {error}"
+msgstr "Не вдалося зберегти файл: {error}"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Read"
+msgstr "Позначити прочитаним"
+
+#: services/mail/src/lists.rs
+msgid "Mark as Unread"
+msgstr "Позначити непрочитаним"
+
+#: services/mail/src/lists.rs
+msgid "Flag"
+msgstr "Додати прапорець"
+
+#: services/mail/src/lists.rs
+msgid "Remove Flag"
+msgstr "Зняти прапорець"
+
+#: services/mail/src/lists.rs
+msgid "The flag must be “seen” or “flagged”."
+msgstr "Позначка має бути «seen» або «flagged»."
+
+#: services/mail/src/lists.rs
+#: services/mail/src/main.rs
+#: services/mail/src/store.rs
+msgid "Archive"
+msgstr "Архівувати"
+
+#: services/mail/src/lists.rs
+msgid "Move to Junk"
+msgstr "Перемістити в «Спам»"
+
+#: services/mail/src/lists.rs
+msgid "Move"
+msgstr "Перемістити"
+
+#: services/mail/src/lists.rs
+msgid "Messages can’t be moved between accounts."
+msgstr "Листи не можна переміщати між обліковими записами."
+
+#: services/mail/src/lists.rs
+msgid "This message is already in the trash."
+msgstr "Цей лист уже у Смітнику."
+
+#: services/mail/src/lists.rs
+msgid "Only Trash and Junk can be emptied."
+msgstr "Спорожнити можна лише «Смітник» і «Спам»."
+
+#: services/mail/src/lists.rs
+msgid "There’s nothing to undo."
+msgstr "Немає чого відміняти."
+
+#: services/mail/src/lists.rs
+msgid "No search text was specified."
+msgstr "Не вказано тексту для пошуку."
+
+#: services/mail/src/lists.rs
+msgid "There are no accounts."
+msgstr "Немає облікових записів."
+
+#: services/mail/src/live.rs
+msgid "This message is too large to display."
+msgstr "Цей лист завеликий, щоб його показати."
+
+#: services/mail/src/live.rs
+msgid "The server can’t be reached right now."
+msgstr "Сервер зараз недосяжний."
+
+#: services/mail/src/live.rs
+#: services/mail/src/net.rs
+msgid "Incorrect user name or password."
+msgstr "Неправильне ім’я користувача або пароль."
+
+#: services/mail/src/live.rs
+msgid "The server’s certificate isn’t trusted."
+msgstr "Сертифікат сервера не є довіреним."
+
+#: services/mail/src/live.rs
+msgid "Your passwords are locked."
+msgstr "Ваші паролі замкнено."
+
+#: services/mail/src/live.rs
+msgid "No password is saved for this account."
+msgstr "Для цього облікового запису немає збереженого пароля."
+
+#: services/mail/src/live.rs
+msgid "This message is being moved."
+msgstr "Цей лист переміщується."
+
+#: services/mail/src/live.rs
+msgid "This message is no longer on the server."
+msgstr "Цього листа більше немає на сервері."
+
+#: services/mail/src/live.rs
+msgid "The folder “{name}” couldn’t be created on the server: {reason}"
+msgstr "Не вдалося створити папку «{name}» на сервері: {reason}"
+
+#: services/mail/src/main.rs
+msgid "(No Subject)"
+msgstr "(Без теми)"
+
+#: services/mail/src/main.rs
+msgid "Downloading “{subject}”"
+msgstr "Завантаження «{subject}»"
+
+#: services/mail/src/main.rs
+msgid "A change couldn’t be made on the server"
+msgstr "Не вдалося внести зміну на сервері"
+
+#: services/mail/src/main.rs
+msgid "{count} new message"
+msgid_plural "{count} new messages"
+msgstr[0] "{count} нове повідомлення"
+msgstr[1] "{count} нові повідомлення"
+msgstr[2] "{count} нових повідомлень"
+
+#: services/mail/src/main.rs
+msgid "Reply"
+msgstr "Відповісти"
+
+#: services/mail/src/main.rs
+msgid "The message couldn’t be archived"
+msgstr "Не вдалося архівувати лист"
+
+#: services/mail/src/main.rs
+msgid "Sending “{subject}”"
+msgstr "Надсилання «{subject}»"
+
+#: services/mail/src/net.rs
+msgid "The server name isn’t valid."
+msgstr "Неприпустима назва сервера."
+
+#: services/mail/src/net.rs
+msgid "The port isn’t valid."
+msgstr "Неприпустимий порт."
+
+#: services/mail/src/net.rs
+msgid "Without encryption, only servers on this computer can be used."
+msgstr "Без шифрування можна використовувати лише сервери на цьому комп’ютері."
+
+#: services/mail/src/net.rs
+msgid "The server rejected the user name or password: {reason}"
+msgstr "Сервер відхилив ім’я користувача або пароль: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The certificate of {server} isn’t trusted: {reason}"
+msgstr "Сертифікат {server} не є довіреним: {reason}"
+
+#: services/mail/src/net.rs
+#: services/mail/src/smtp.rs
+msgid "The server responded: {answer}"
+msgstr "Відповідь сервера: {answer}"
+
+#: services/mail/src/net.rs
+msgid "The server sent an unexpected response: {reason}"
+msgstr "Сервер надіслав неочікувану відповідь: {reason}"
+
+#: services/mail/src/net.rs
+msgid "The server isn’t responding."
+msgstr "Сервер не відповідає."
+
+#: services/mail/src/net.rs
+msgid "The server refused the connection."
+msgstr "Сервер відхилив з’єднання."
+
+#. These come after “The certificate of mail.example.org isn’t trusted: ”.
+#: services/mail/src/net.rs
+msgid "it has expired, or this computer’s clock is wrong"
+msgstr "термін його дії минув, або годинник цього комп’ютера показує неправильний час"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid yet, or this computer’s clock is wrong"
+msgstr "він ще не набув чинності, або годинник цього комп’ютера показує неправильний час"
+
+#: services/mail/src/net.rs
+msgid "it is for another server"
+msgstr "його видано для іншого сервера"
+
+#: services/mail/src/net.rs
+msgid "it was revoked"
+msgstr "його відкликано"
+
+#: services/mail/src/net.rs
+msgid "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
+msgstr "його не підписано центром, якому довіряє цей комп’ютер. Можливо, хтось перехоплює з’єднання"
+
+#: services/mail/src/net.rs
+msgid "it isn’t valid"
+msgstr "він недійсний"
+
+#: services/mail/src/net.rs
+msgid "{server} can’t be found."
+msgstr "{server} не знайдено."
+
+#: services/mail/src/net.rs
+msgid "{server} doesn’t offer an encrypted connection on port {port}."
+msgstr "{server} не пропонує зашифрованого з’єднання на порту {port}."
+
+#: services/mail/src/smtp.rs
+msgid "This message is too large. The server accepts messages of up to {limit} MB."
+msgstr "Цей лист завеликий. Сервер приймає листи розміром до {limit} МБ."
+
+#: services/mail/src/smtp.rs
+msgid "The server doesn’t support special characters in addresses."
+msgstr "Сервер не підтримує спеціальних символів в адресах."
+
+#: services/mail/src/smtp.rs
+msgid "One of the addresses isn’t valid."
+msgstr "Одна з адрес неприпустима."
+
+#: services/mail/src/store.rs
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: services/mail/src/store.rs
+msgid "Drafts"
+msgstr "Чернетки"
+
+#: services/mail/src/store.rs
+msgid "Sent"
+msgstr "Надіслано"
+
+#: services/mail/src/store.rs
+msgid "Junk"
+msgstr "Спам"
+
+#: services/mail/src/store.rs
+msgid "All Mail"
+msgstr "Уся пошта"
+
+#: services/mail/src/sync.rs
+msgid "The folder has changed on the server."
+msgstr "Папка на сервері змінилася."
+
+#: services/mail/src/writing.rs
+msgid "This draft no longer exists."
+msgstr "Цієї чернетки більше не існує."
+
+#: services/mail/src/writing.rs
+msgid "There’s no account to send from."
+msgstr "Немає облікового запису, з якого можна надіслати."
+
+#: services/mail/src/writing.rs
+msgid "This message is already being sent."
+msgstr "Цей лист уже надсилається."
+
+#: services/mail/src/writing.rs
+msgid "This message is being sent."
+msgstr "Цей лист надсилається."
+
+#: services/mail/src/writing.rs
+msgid "“{name}” couldn’t be attached: {error}"
+msgstr "Не вдалося вкласти «{name}»: {error}"
+
+#: services/mail/src/writing.rs
+msgid "This message has already been sent."
+msgstr "Цей лист уже надіслано."
+
+#: services/mail/src/writing.rs
+msgid "“{subject}” couldn’t be sent"
+msgstr "Не вдалося надіслати «{subject}»"
+
+#: services/mail/src/writing.rs
+msgid "The account it was written with no longer exists."
+msgstr "Облікового запису, з якого його написано, більше не існує."
+
+#: services/mail/src/writing.rs
+msgid "The message was sent, but couldn’t be added to the Sent folder: {reason}"
+msgstr "Лист надіслано, але не вдалося додати до папки «Надіслані»: {reason}"

@@ -1,0 +1,148 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Basic"
+msgstr "Звичайний"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Scientific"
+msgstr "Науковий"
+
+#: apps/calculator/src/calculator.rs
+#: apps/calculator/src/draw.rs
+msgid "Programmer"
+msgstr "Програмістський"
+
+#: apps/calculator/src/decimal.rs
+msgid "Invalid expression"
+msgstr "Неправильний вираз"
+
+#: apps/calculator/src/decimal.rs
+msgid "Can’t divide by zero"
+msgstr "Ділити на нуль не можна"
+
+#: apps/calculator/src/decimal.rs
+msgid "Not a real number"
+msgstr "Не дійсне число"
+
+#: apps/calculator/src/decimal.rs
+msgid "Undefined"
+msgstr "Не визначено"
+
+#: apps/calculator/src/decimal.rs
+msgid "Too large"
+msgstr "Завелике число"
+
+#: apps/calculator/src/decimal.rs
+msgid "Whole numbers from 0 only"
+msgstr "Лише цілі числа від 0"
+
+#: apps/calculator/src/decimal.rs
+msgid "Angle too large"
+msgstr "Завеликий кут"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Calculation"
+msgstr "Копіювати обчислення"
+
+#: apps/calculator/src/draw.rs
+msgid "Use Selected Result"
+msgstr "Використати вибраний результат"
+
+#: apps/calculator/src/draw.rs
+msgid "Copy Selected Result"
+msgstr "Копіювати вибраний результат"
+
+#: apps/calculator/src/draw.rs
+msgid "Clear History"
+msgstr "Очистити історію"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Memory"
+msgstr "Пам’ять"
+
+#: apps/calculator/src/draw.rs
+msgid "Recall"
+msgstr "Викликати"
+
+#: apps/calculator/src/draw.rs
+msgid "Subtract"
+msgstr "Відняти"
+
+#: apps/calculator/src/draw.rs
+msgid "History"
+msgstr "Історія"
+
+#: apps/calculator/src/draw.rs
+msgctxt "menu"
+msgid "Numbers"
+msgstr "Числа"
+
+#: apps/calculator/src/draw.rs
+msgid "Degrees"
+msgstr "Градуси"
+
+#: apps/calculator/src/draw.rs
+msgid "Radians"
+msgstr "Радіани"
+
+#: apps/calculator/src/draw.rs
+msgid "Hexadecimal"
+msgstr "Шістнадцяткова"
+
+#: apps/calculator/src/draw.rs
+msgid "Decimal"
+msgstr "Десяткова"
+
+#: apps/calculator/src/draw.rs
+msgid "Octal"
+msgstr "Вісімкова"
+
+#: apps/calculator/src/draw.rs
+msgid "Binary"
+msgstr "Двійкова"
+
+#: apps/calculator/src/draw.rs
+msgid "Signed"
+msgstr "Зі знаком"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Calculator"
+msgstr "Калькулятор"
+
+#: apps/calculator/src/draw.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: apps/calculator/src/draw.rs
+msgid "Can’t paste this here"
+msgstr "Сюди це не можна вставити"
+
+#: apps/calculator/src/draw.rs
+#: apps/calculator/src/lib.rs
+msgid "Use"
+msgstr "Використати"
+
+#. The unit of angles, on a key with space for about four letters
+#: apps/calculator/src/format.rs
+msgid "Deg"
+msgstr "Град"
+
+#: apps/calculator/src/format.rs
+msgid "Rad"
+msgstr "Рад"
+
+#. A key for a random number, with space for about four letters
+#: apps/calculator/src/keys.rs
+msgid "Rand"
+msgstr "Вип"

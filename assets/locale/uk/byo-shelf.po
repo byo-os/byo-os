@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/shelf/src/draw.rs
+msgid "Shelf"
+msgstr "Полиця"
+
+#: services/shelf/src/draw.rs
+msgid "Hide Shelf"
+msgstr "Сховати полицю"
+
+#: services/shelf/src/draw.rs
+msgid "Drop items here"
+msgstr "Перетягніть елементи сюди"
+
+#: services/shelf/src/draw.rs
+msgid "Remove “{name}”"
+msgstr "Прибрати «{name}»"
+
+#: services/shelf/src/draw.rs
+msgid "Drag All"
+msgstr "Перетягнути все"
+
+#: services/shelf/src/shelf.rs
+msgid "Image"
+msgstr "Зображення"
+
+#: services/shelf/src/shelf.rs
+msgid "Contact"
+msgstr "Контакт"
+
+#: services/shelf/src/shelf.rs
+msgid "Text"
+msgstr "Текст"
+
+#: services/shelf/src/shelf.rs
+msgid "Item"
+msgstr "Елемент"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} елемент"
+msgstr[1] "{count} елементи"
+msgstr[2] "{count} елементів"
+
+#: services/shelf/src/shelf.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файли"
+msgstr[2] "{count} файлів"

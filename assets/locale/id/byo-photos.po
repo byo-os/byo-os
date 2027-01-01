@@ -1,0 +1,586 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/photos/src/crop.rs
+msgid "Freeform"
+msgstr "Bebas"
+
+#: apps/photos/src/crop.rs
+#: apps/photos/src/look.rs
+msgid "Original"
+msgstr "Asli"
+
+#: apps/photos/src/crop.rs
+msgid "Square"
+msgstr "Persegi"
+
+#: apps/photos/src/decode.rs
+msgid "The file no longer exists."
+msgstr "File tidak ada lagi."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be read: {error}"
+msgstr "File tidak dapat dibaca: {error}"
+
+#: apps/photos/src/decode.rs
+msgid "The item isn’t a file."
+msgstr "Item ini bukan file."
+
+#: apps/photos/src/decode.rs
+msgid "The file is too large."
+msgstr "File terlalu besar."
+
+#: apps/photos/src/decode.rs
+msgid "You don’t have permission to open the file."
+msgstr "Anda tidak memiliki izin untuk membuka file ini."
+
+#: apps/photos/src/decode.rs
+msgid "The file can’t be converted."
+msgstr "File tidak dapat dikonversi."
+
+#: apps/photos/src/decode.rs
+msgid "This image format isn’t supported."
+msgstr "Format gambar ini tidak didukung."
+
+#: apps/photos/src/decode.rs
+msgid "Install FFmpeg to edit images of this format."
+msgstr "Instal FFmpeg untuk mengedit gambar berformat ini."
+
+#: apps/photos/src/draw.rs
+msgid "Add to Album"
+msgstr "Tambah ke Album"
+
+#: apps/photos/src/draw.rs
+msgid "New Album"
+msgstr "Album Baru"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Add Folder…"
+msgstr "Tambah Folder…"
+
+#: apps/photos/src/draw.rs
+msgctxt "menu"
+msgid "Photo"
+msgstr "Foto"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/edit.rs
+msgid "Revert to Original"
+msgstr "Kembalikan ke Asli"
+
+#: apps/photos/src/draw.rs
+msgid "Add to Favorites"
+msgstr "Tambah ke Favorit"
+
+#: apps/photos/src/draw.rs
+msgid "Remove from Album"
+msgstr "Hapus dari Album"
+
+#: apps/photos/src/draw.rs
+msgid "Show in Maps"
+msgstr "Tampilkan di Peta"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Years"
+msgstr "Tahun"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Months"
+msgstr "Bulan"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "Days"
+msgstr "Hari"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/library.rs
+msgid "All Photos"
+msgstr "Semua Foto"
+
+#: apps/photos/src/draw.rs
+msgid "Play Slideshow"
+msgstr "Putar Slideshow"
+
+#: apps/photos/src/draw.rs
+msgid "Delete Album"
+msgstr "Hapus Album"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Photos"
+msgstr "Foto"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/main.rs
+msgid "Remove from Favorites"
+msgstr "Hapus dari Favorit"
+
+#: apps/photos/src/draw.rs
+msgid "Group By"
+msgstr "Kelompokkan Menurut"
+
+#: apps/photos/src/draw.rs
+msgid "Import Selected"
+msgstr "Impor yang Dipilih"
+
+#: apps/photos/src/draw.rs
+msgid "Import All New Items"
+msgstr "Impor Semua Item Baru"
+
+#: apps/photos/src/draw.rs
+msgid "Import {count} New Item"
+msgid_plural "Import {count} New Items"
+msgstr[0] "Impor {count} Item Baru"
+
+#: apps/photos/src/draw.rs
+msgid "Info"
+msgstr "Info"
+
+#: apps/photos/src/draw.rs
+msgid "Albums"
+msgstr "Album"
+
+#: apps/photos/src/draw.rs
+msgid "Video"
+msgstr "Video"
+
+#: apps/photos/src/draw.rs
+msgid "Imported"
+msgstr "Diimpor"
+
+#: apps/photos/src/draw.rs
+msgid "Dimensions"
+msgstr "Dimensi"
+
+#: apps/photos/src/draw.rs
+msgid "Duration"
+msgstr "Durasi"
+
+#: apps/photos/src/draw.rs
+msgid "Camera"
+msgstr "Kamera"
+
+#: apps/photos/src/draw.rs
+msgid "Lens"
+msgstr "Lensa"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/look.rs
+msgid "Exposure"
+msgstr "Eksposur"
+
+#: apps/photos/src/draw.rs
+msgid "Aperture"
+msgstr "Apertur"
+
+#: apps/photos/src/draw.rs
+msgid "Focal length"
+msgstr "Panjang fokus"
+
+#: apps/photos/src/draw.rs
+msgid "{length} mm"
+msgstr "{length} mm"
+
+#: apps/photos/src/draw.rs
+msgid "Location"
+msgstr "Lokasi"
+
+#: apps/photos/src/draw.rs
+#: apps/photos/src/settings.rs
+msgid "Folders"
+msgstr "Folder"
+
+#: apps/photos/src/edit.rs
+msgid "Adjust"
+msgstr "Sesuaikan"
+
+#: apps/photos/src/edit.rs
+msgid "Filters"
+msgstr "Filter"
+
+#: apps/photos/src/edit.rs
+msgid "Crop"
+msgstr "Pangkas"
+
+#: apps/photos/src/edit.rs
+msgid "Tools"
+msgstr "Alat"
+
+#: apps/photos/src/edit.rs
+msgid "Enhance"
+msgstr "Sempurnakan"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Adjustments"
+msgstr "Atur Ulang Penyesuaian"
+
+#: apps/photos/src/edit.rs
+msgid "Straighten"
+msgstr "Luruskan"
+
+#: apps/photos/src/edit.rs
+msgid "Aspect ratio"
+msgstr "Rasio aspek"
+
+#: apps/photos/src/edit.rs
+msgid "Flip"
+msgstr "Balik"
+
+#: apps/photos/src/edit.rs
+msgid "Reset Crop"
+msgstr "Atur Ulang Pangkasan"
+
+#: apps/photos/src/import.rs
+msgid "There isn’t enough free space."
+msgstr "Ruang kosong tidak cukup."
+
+#: apps/photos/src/import.rs
+msgid "“{name}” can’t be copied. {why}"
+msgstr "“{name}” tidak dapat disalin. {why}"
+
+#: apps/photos/src/library.rs
+msgid "Undo Favorite"
+msgstr "Urungkan Favorit"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album Change"
+msgstr "Urungkan Perubahan Album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Album"
+msgstr "Urungkan Album"
+
+#: apps/photos/src/library.rs
+msgid "Undo Rename"
+msgstr "Urungkan Ganti Nama"
+
+#: apps/photos/src/library.rs
+msgid "Undo Edit"
+msgstr "Urungkan Edit"
+
+#: apps/photos/src/library.rs
+msgid "Undo Move to Trash"
+msgstr "Urungkan Pindahkan ke Tong Sampah"
+
+#: apps/photos/src/library.rs
+msgid "Redo Favorite"
+msgstr "Ulangi Favorit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album Change"
+msgstr "Ulangi Perubahan Album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Album"
+msgstr "Ulangi Album"
+
+#: apps/photos/src/library.rs
+msgid "Redo Rename"
+msgstr "Ulangi Ganti Nama"
+
+#: apps/photos/src/library.rs
+msgid "Redo Edit"
+msgstr "Ulangi Edit"
+
+#: apps/photos/src/library.rs
+msgid "Redo Move to Trash"
+msgstr "Ulangi Pindahkan ke Tong Sampah"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album"
+msgstr "Album Tanpa Judul"
+
+#: apps/photos/src/library.rs
+msgid "Untitled Album {n}"
+msgstr "Album Tanpa Judul {n}"
+
+#: apps/photos/src/look.rs
+msgid "Contrast"
+msgstr "Kontras"
+
+#: apps/photos/src/look.rs
+msgid "Highlights"
+msgstr "Sorotan"
+
+#: apps/photos/src/look.rs
+msgid "Shadows"
+msgstr "Bayangan"
+
+#: apps/photos/src/look.rs
+msgid "Saturation"
+msgstr "Saturasi"
+
+#: apps/photos/src/look.rs
+msgid "Warmth"
+msgstr "Kehangatan"
+
+#: apps/photos/src/look.rs
+msgid "Tint"
+msgstr "Rona"
+
+#: apps/photos/src/look.rs
+msgid "Vivid"
+msgstr "Cerah"
+
+#: apps/photos/src/look.rs
+msgid "Warm"
+msgstr "Hangat"
+
+#: apps/photos/src/look.rs
+msgid "Cool"
+msgstr "Sejuk"
+
+#: apps/photos/src/look.rs
+msgid "Fade"
+msgstr "Pudar"
+
+#: apps/photos/src/look.rs
+msgid "Dramatic"
+msgstr "Dramatis"
+
+#: apps/photos/src/look.rs
+msgid "Mono"
+msgstr "Mono"
+
+#: apps/photos/src/look.rs
+msgid "Noir"
+msgstr "Noir"
+
+#: apps/photos/src/look.rs
+msgid "Sepia"
+msgstr "Sepia"
+
+#: apps/photos/src/main.rs
+msgid "Library"
+msgstr "Perpustakaan"
+
+#: apps/photos/src/main.rs
+msgid "Edited"
+msgstr "Diedit"
+
+#: apps/photos/src/main.rs
+msgid "Places"
+msgstr "Tempat"
+
+#: apps/photos/src/main.rs
+msgid "Hide Info"
+msgstr "Sembunyikan Info"
+
+#: apps/photos/src/main.rs
+msgid "Exporting {count} item…"
+msgid_plural "Exporting {count} items…"
+msgstr[0] "Mengekspor {count} item…"
+
+#: apps/photos/src/main.rs
+msgid "Importing…"
+msgstr "Mengimpor…"
+
+#: apps/photos/src/main.rs
+msgid "Loading photos: {done, number} of {all, number}"
+msgstr "Memuat foto: {done, number} dari {all, number}"
+
+#: apps/photos/src/main.rs
+msgid "The folder “{folder}” isn’t available."
+msgstr "Folder “{folder}” tidak tersedia."
+
+#: apps/photos/src/main.rs
+msgid "No Photos on This Device"
+msgstr "Tidak Ada Foto di Perangkat Ini"
+
+#: apps/photos/src/main.rs
+msgid "Loading Photos…"
+msgstr "Memuat Foto…"
+
+#: apps/photos/src/main.rs
+msgid "Add a folder that contains photos, or import them from a camera."
+msgstr "Tambahkan folder yang berisi foto, atau impor dari kamera."
+
+#: apps/photos/src/main.rs
+msgid "No Photos"
+msgstr "Tidak Ada Foto"
+
+#: apps/photos/src/main.rs
+msgid "No Favorites"
+msgstr "Tidak Ada Favorit"
+
+#: apps/photos/src/main.rs
+msgid "Select a photo and press the heart to add it here."
+msgstr "Pilih foto dan tekan hati untuk menambahkannya di sini."
+
+#: apps/photos/src/main.rs
+msgid "No Videos"
+msgstr "Tidak Ada Video"
+
+#: apps/photos/src/main.rs
+msgid "No Edited Photos"
+msgstr "Tidak Ada Foto yang Diedit"
+
+#: apps/photos/src/main.rs
+msgid "No Places"
+msgstr "Tidak Ada Tempat"
+
+#: apps/photos/src/main.rs
+msgid "Photos that contain a location appear here."
+msgstr "Foto yang memiliki lokasi muncul di sini."
+
+#: apps/photos/src/main.rs
+msgid "Drag photos here to add them to this album."
+msgstr "Seret foto ke sini untuk menambahkannya ke album ini."
+
+#: apps/photos/src/main.rs
+msgid "The photos couldn’t be imported"
+msgstr "Foto tidak dapat diimpor"
+
+#: apps/photos/src/main.rs
+msgid "Importing {count} item"
+msgid_plural "Importing {count} items"
+msgstr[0] "Mengimpor {count} item"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be imported"
+msgstr "Beberapa item tidak dapat diimpor"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still there. {why}"
+msgstr "“{name}” masih ada di sana. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be moved to the Trash"
+msgstr "Beberapa item tidak dapat dipindahkan ke Tong Sampah"
+
+#: apps/photos/src/main.rs
+msgid "“{name}” is still in the Trash. {why}"
+msgstr "“{name}” masih ada di Tong Sampah. {why}"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be put back"
+msgstr "Beberapa item tidak dapat dikembalikan"
+
+#: apps/photos/src/main.rs
+msgid "The photo couldn’t be edited"
+msgstr "Foto tidak dapat diedit"
+
+#: apps/photos/src/main.rs
+msgid "Save your changes to this photo?"
+msgstr "Simpan perubahan Anda pada foto ini?"
+
+#: apps/photos/src/main.rs
+msgid "The original photo isn’t changed."
+msgstr "Foto asli tidak diubah."
+
+#: apps/photos/src/main.rs
+msgid "Try again in a moment. If that doesn’t help, revert the photos that couldn’t be edited."
+msgstr "Coba lagi sebentar lagi. Jika tidak membantu, kembalikan foto yang tidak dapat diedit."
+
+#: apps/photos/src/main.rs
+msgid "Some edits aren’t finished yet"
+msgstr "Beberapa pengeditan belum selesai"
+
+#: apps/photos/src/main.rs
+msgid "Add a Folder to Photos"
+msgstr "Tambah Folder ke Foto"
+
+#: apps/photos/src/main.rs
+msgid "Choose Where to Import From"
+msgstr "Pilih Sumber Impor"
+
+#: apps/photos/src/main.rs
+msgid "Choose"
+msgstr "Pilih"
+
+#: apps/photos/src/main.rs
+msgid "Export To"
+msgstr "Ekspor ke"
+
+#: apps/photos/src/main.rs
+msgid "Export"
+msgstr "Ekspor"
+
+#: apps/photos/src/main.rs
+msgid "Rename this place"
+msgstr "Ganti nama tempat ini"
+
+#: apps/photos/src/main.rs
+msgid "Some items couldn’t be exported"
+msgstr "Beberapa item tidak dapat diekspor"
+
+#: apps/photos/src/painter.rs
+msgid "There isn’t enough memory to edit this photo."
+msgstr "Memori tidak cukup untuk mengedit foto ini."
+
+#: apps/photos/src/render.rs
+msgid "The photo is too large."
+msgstr "Foto terlalu besar."
+
+#: apps/photos/src/settings.rs
+msgid "Newest first"
+msgstr "Terbaru dahulu"
+
+#: apps/photos/src/settings.rs
+msgid "Oldest first"
+msgstr "Terlama dahulu"
+
+#: apps/photos/src/settings.rs
+msgid "By day"
+msgstr "Menurut hari"
+
+#: apps/photos/src/settings.rs
+msgid "By month"
+msgstr "Menurut bulan"
+
+#: apps/photos/src/settings.rs
+msgid "No subfolders"
+msgstr "Tanpa subfolder"
+
+#: apps/photos/src/settings.rs
+msgid "Sort photos"
+msgstr "Urutkan foto"
+
+#: apps/photos/src/settings.rs
+msgid "Show each slide for"
+msgstr "Tampilkan setiap slide selama"
+
+#: apps/photos/src/settings.rs
+msgid "Organize imported photos"
+msgstr "Atur foto yang diimpor"
+
+#: apps/photos/src/words.rs
+msgid "No items"
+msgstr "Tidak ada item"
+
+#: apps/photos/src/words.rs
+msgid "{count} photo"
+msgid_plural "{count} photos"
+msgstr[0] "{count} foto"
+
+#: apps/photos/src/words.rs
+msgid "{count} video"
+msgid_plural "{count} videos"
+msgstr[0] "{count} video"
+
+#: apps/photos/src/words.rs
+msgid "{photos, plural, one {# photo} other {# photos}}, {videos, plural, one {# video} other {# videos}}"
+msgstr "{photos, plural, other {# foto}}, {videos, plural, other {# video}}"
+
+#: apps/photos/src/words.rs
+msgid "{count} item"
+msgid_plural "{count} items"
+msgstr[0] "{count} item"
+
+#. How long the light came into a camera, in seconds: “1/250 s”
+#: apps/photos/src/words.rs
+msgid "1/{part} s"
+msgstr "1/{part} dtk"
+
+#: apps/photos/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} dtk"

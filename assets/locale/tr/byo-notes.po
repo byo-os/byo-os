@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/notes/src/draw.rs
+msgid "New Note"
+msgstr "Yeni Not"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Markdown…"
+msgstr "Markdown Olarak Dışa Aktar…"
+
+#: apps/notes/src/draw.rs
+msgid "Export as Text…"
+msgstr "Metin Olarak Dışa Aktar…"
+
+#: apps/notes/src/draw.rs
+msgid "Undo Delete"
+msgstr "Silmeyi Geri Al"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Heading"
+msgstr "Başlık"
+
+#: apps/notes/src/draw.rs
+msgid "Subheading"
+msgstr "Alt başlık"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/settings.rs
+msgid "Body"
+msgstr "Gövde"
+
+#: apps/notes/src/draw.rs
+msgid "Quote"
+msgstr "Alıntı"
+
+#: apps/notes/src/draw.rs
+msgid "Code Block"
+msgstr "Kod Bloğu"
+
+#: apps/notes/src/draw.rs
+msgid "Bulleted List"
+msgstr "Madde İşaretli Liste"
+
+#: apps/notes/src/draw.rs
+msgid "Numbered List"
+msgstr "Numaralı Liste"
+
+#: apps/notes/src/draw.rs
+msgid "Bold"
+msgstr "Kalın"
+
+#: apps/notes/src/draw.rs
+msgid "Italic"
+msgstr "İtalik"
+
+#: apps/notes/src/draw.rs
+msgid "Underline"
+msgstr "Altı Çizili"
+
+#: apps/notes/src/draw.rs
+msgid "Strikethrough"
+msgstr "Üstü Çizili"
+
+#: apps/notes/src/draw.rs
+msgid "Code"
+msgstr "Kod"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link…"
+msgstr "Bağlantı Ekle…"
+
+#: apps/notes/src/draw.rs
+msgctxt "menu"
+msgid "Note"
+msgstr "Not"
+
+#: apps/notes/src/draw.rs
+msgid "Pinned"
+msgstr "Sabitlenenler"
+
+#: apps/notes/src/draw.rs
+msgid "Move To"
+msgstr "Şuraya Taşı"
+
+#: apps/notes/src/draw.rs
+msgid "Put Back"
+msgstr "Geri Koy"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Date Edited"
+msgstr "Düzenlenme Tarihine Göre Sırala"
+
+#: apps/notes/src/draw.rs
+msgid "Sort by Title"
+msgstr "Başlığa Göre Sırala"
+
+#: apps/notes/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/notes/src/draw.rs
+msgid "Delete Permanently"
+msgstr "Kalıcı Olarak Sil"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+#: apps/notes/src/settings.rs
+msgid "Notes"
+msgstr "Notlar"
+
+#: apps/notes/src/draw.rs
+msgid "Folders"
+msgstr "Klasörler"
+
+#: apps/notes/src/draw.rs
+msgid "Style"
+msgstr "Stil"
+
+#: apps/notes/src/draw.rs
+msgid "Text Style"
+msgstr "Metin Stili"
+
+#: apps/notes/src/draw.rs
+msgid "Lists"
+msgstr "Listeler"
+
+#: apps/notes/src/draw.rs
+msgid "Add Link"
+msgstr "Bağlantı Ekle"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "Recently Deleted"
+msgstr "Son Silinenler"
+
+#: apps/notes/src/draw.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: apps/notes/src/draw.rs
+#: apps/notes/src/lib.rs
+msgid "All Notes"
+msgstr "Tüm Notlar"
+
+#: apps/notes/src/draw.rs
+msgid "Delete All"
+msgstr "Tümünü Sil"
+
+#: apps/notes/src/draw.rs
+msgid "Can’t be displayed"
+msgstr "Görüntülenemiyor"
+
+#: apps/notes/src/draw.rs
+msgid "No additional text"
+msgstr "Başka metin yok"
+
+#: apps/notes/src/draw.rs
+msgid "No Note Selected"
+msgstr "Not Seçilmedi"
+
+#: apps/notes/src/draw.rs
+msgid "This file isn’t text or is too large to open"
+msgstr "Bu dosya metin değil veya açılamayacak kadar büyük"
+
+#: apps/notes/src/draw.rs
+msgid "This note will be deleted permanently 30 days after it was moved here."
+msgstr "Bu not, buraya taşındıktan 30 gün sonra kalıcı olarak silinecek."
+
+#: apps/notes/src/draw.rs
+msgid "Start writing"
+msgstr "Yazmaya başlayın"
+
+#: apps/notes/src/draw.rs
+msgid "Link address"
+msgstr "Bağlantı adresi"
+
+#: apps/notes/src/draw.rs
+msgid "Remove Link"
+msgstr "Bağlantıyı Çıkar"
+
+#: apps/notes/src/draw.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be opened"
+msgstr "Not açılamadı"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be saved"
+msgstr "Not kaydedilemedi"
+
+#: apps/notes/src/lib.rs
+msgid "This note was also changed elsewhere"
+msgstr "Bu not başka bir yerde de değiştirildi"
+
+#: apps/notes/src/lib.rs
+msgid "Both versions were kept as separate notes."
+msgstr "Her iki sürüm de ayrı notlar olarak tutuldu."
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be created"
+msgstr "Not oluşturulamadı"
+
+#: apps/notes/src/lib.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete this note?"
+msgstr "Bu not kalıcı olarak silinsin mi?"
+
+#: apps/notes/src/lib.rs
+msgid "Some notes couldn’t be deleted"
+msgstr "Bazı notlar silinemedi"
+
+#: apps/notes/src/lib.rs
+msgid "A note couldn’t be put back"
+msgstr "Bir not geri koyulamadı"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be created"
+msgstr "Klasör oluşturulamadı"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be renamed"
+msgstr "Klasör yeniden adlandırılamadı"
+
+#: apps/notes/src/lib.rs
+msgid "The folder couldn’t be deleted"
+msgstr "Klasör silinemedi"
+
+#: apps/notes/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "“{name}” açılamadı"
+
+#: apps/notes/src/lib.rs
+#: apps/notes/src/store.rs
+msgid "This isn’t a text file."
+msgstr "Bu bir metin dosyası değil."
+
+#: apps/notes/src/lib.rs
+msgid "Export Note"
+msgstr "Notu Dışa Aktar"
+
+#: apps/notes/src/lib.rs
+msgid "Export"
+msgstr "Dışa Aktar"
+
+#: apps/notes/src/lib.rs
+msgid "The note couldn’t be exported"
+msgstr "Not dışa aktarılamadı"
+
+#: apps/notes/src/lib.rs
+msgid "Import Notes"
+msgstr "Notları İçe Aktar"
+
+#: apps/notes/src/lib.rs
+msgid "Text"
+msgstr "Metin"
+
+#: apps/notes/src/lib.rs
+msgid "Permanently delete all notes in “Recently Deleted”?"
+msgstr "“Son Silinenler”deki tüm notlar kalıcı olarak silinsin mi?"
+
+#: apps/notes/src/settings.rs
+msgid "Date edited"
+msgstr "Düzenlenme tarihi"
+
+#: apps/notes/src/settings.rs
+msgid "Sort by"
+msgstr "Sıralama ölçütü"
+
+#: apps/notes/src/settings.rs
+msgid "New notes"
+msgstr "Yeni notlar"
+
+#: apps/notes/src/settings.rs
+msgid "Default folder"
+msgstr "Varsayılan klasör"
+
+#: apps/notes/src/settings.rs
+msgid "If no folder is selected"
+msgstr "Klasör seçili değilse"
+
+#: apps/notes/src/settings.rs
+msgid "Start with"
+msgstr "Başlangıç stili"
+
+#: apps/notes/src/store.rs
+msgid "This isn’t a note."
+msgstr "Bu bir not değil."
+
+#: apps/notes/src/store.rs
+msgid "Only deleted notes can be deleted permanently."
+msgstr "Yalnızca silinen notlar kalıcı olarak silinebilir."
+
+#: apps/notes/src/store.rs
+msgid "This folder can’t be deleted."
+msgstr "Bu klasör silinemez."
+
+#: apps/notes/src/words.rs
+msgid "No notes"
+msgstr "Not yok"
+
+#: apps/notes/src/words.rs
+msgid "{count} note"
+msgid_plural "{count} notes"
+msgstr[0] "{count} not"
+msgstr[1] "{count} not"

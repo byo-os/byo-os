@@ -1,0 +1,62 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Unknown device"
+msgstr "Onbekend apparaat"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Make sure that the device shows the code {code}."
+msgstr "Controleer of het apparaat de code {code} toont."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair"
+msgstr "Koppel"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”?"
+msgstr "Koppelen met ‘{name}’?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Allow “{name}” to connect?"
+msgstr "‘{name}’ toestaan om verbinding te maken?"
+
+#: services/hardware/src/bluetooth.rs
+msgid "Type {code} on the device, then press Enter."
+msgstr "Typ {code} op het apparaat en druk op Enter."
+
+#: services/hardware/src/bluetooth.rs
+msgid "Pair with “{name}”"
+msgstr "Koppel met ‘{name}’"
+
+#: services/hardware/src/host.rs
+msgid "Wi-Fi network"
+msgstr "Wifinetwerk"
+
+#: services/hardware/src/host.rs
+msgid "System Settings"
+msgstr "Systeeminstellingen"
+
+#: services/hardware/src/host.rs
+#: services/hardware/src/main.rs
+msgid "Wi-Fi"
+msgstr "Wifi"
+
+#: services/hardware/src/mac.rs
+msgid "Web Content"
+msgstr "Webinhoud"
+
+#: services/hardware/src/network.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#. The disk with the system on it
+#: services/hardware/src/storage.rs
+msgctxt "disk"
+msgid "System"
+msgstr "Systeem"

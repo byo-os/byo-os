@@ -1,0 +1,791 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "Thêm vị trí…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "Cung cấp dung lượng…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "Lưu khóa sao lưu…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "Chọn mật khẩu…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "Sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "Sao lưu ngay"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "Tạm dừng một ngày"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "Gỡ bỏ vị trí…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Lịch sử"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "Hiển thị tệp"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "Trước đó"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "Sau đó"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "Khôi phục vào…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "Khôi phục tất cả tệp…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "Bản sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "Thêm vị trí"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "Tệp đã sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "Bản sao lưu của người khác"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "Gỡ bỏ vị trí"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "Đang sao lưu… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "Đang sao lưu…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "Sao lưu không thành công"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "Chưa có bản sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "Dịch vụ sao lưu không chạy"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "Vẫn sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "Sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "Xem các tệp của bạn như trước đây và khôi phục chúng."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "Các phiên bản trước"
+
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "Chưa có"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "Lần sao lưu gần nhất"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "Đã tạm dừng cho đến {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "Chỉ khi bạn bắt đầu"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "Sớm nhất có thể"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "Lần sao lưu tiếp theo"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "Bản sao lưu cũ nhất"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "Tệp của bạn"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "Còn trống"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "Các thiết bị của bạn có thể mở bản sao lưu. Khóa cũng mở được chúng."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "Chỉ máy tính này có thể mở bản sao lưu. Nếu mất máy tính, bạn cần khóa."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "Khóa sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "Người dùng hoặc chương trình khác không cho phép truy cập các tệp này."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "Các tệp chưa được sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "Chúng đã bị xóa ở đó, không phải bởi máy tính này."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "Các bản sao lưu đã biến mất"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "Phải có người xác nhận"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "Cho phép ngay lập tức"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "Cho phép sau 1 ngày"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "Cho phép sau 3 ngày"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "Cho phép sau 7 ngày"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "Cho phép sau 14 ngày"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "Sau khi khôi phục tài khoản"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "Nếu bạn mất tất cả thiết bị, thiết bị mới dùng để khôi phục tài khoản có thể khôi phục các bản sao lưu này."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "“{device}” muốn đọc các bản sao lưu này"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "Tài khoản của bạn đã được khôi phục trên đó."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "Sao lưu máy tính này"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "Chọn nơi lưu bản sao đã mã hóa của các tệp. Sau đó, mọi việc diễn ra tự động."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "Đang thiết lập…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "Đĩa"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "Còn trống {free}/{total}"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "Dùng"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "Đĩa không nằm trong máy tính này an toàn hơn."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "Thư mục khác"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "Ngoại tuyến"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "Không đủ dung lượng trống"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "Còn trống {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "Đang kiểm tra…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "Cài đặt phiên bản 0.17 trở lên."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "Sao lưu vào thiết bị cần phiên bản restic mới hơn"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "Khôi phục từ máy tính khác"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "Đĩa hoặc thư mục"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "Máy tính không xác định"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "Trên “{device}”, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "Bạn có thể yêu cầu khôi phục các bản sao lưu ở đó."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "Bạn có thể yêu cầu khôi phục các bản sao lưu ở đó. Việc này mất {count} ngày."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "Khả dụng từ {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "Một trong các thiết bị của bạn đã từ chối việc này."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "Trước tiên phải có người xác nhận máy tính này ở đó."
+
+#: apps/backup/src/draw.rs
+msgid "Ask"
+msgstr "Yêu cầu"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{size} trong {count} tệp"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "Đang tính…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "Đã sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "Thư mục chính"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "Chẳng hạn như thư mục trên một đĩa khác"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "Thư mục khác"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "Sao lưu cả"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "Bộ nhớ đệm, thùng rác và những gì có thể tải về hoặc dựng lại không bao giờ được sao lưu."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "Không được sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "Loại trừ…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "Các thiết bị khác của bạn hoặc những người bạn tin cậy có thể lưu bản sao lưu của họ trên máy tính này. Các bản sao lưu được mã hóa nên bạn không thể đọc."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "Dung lượng cho người khác"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” chưa được kết nối."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "Đã dùng {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "Thay đổi kích cỡ…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "Dừng cung cấp…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "Chưa có bản sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "Thiết bị không xác định"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, trực tuyến lần cuối {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "Khôi phục mục đã xóa…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "Đang tìm các phiên bản trước…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "Không có phiên bản nào khác của thư mục này"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "Sao lưu vào “{name}”"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "Sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "Mật khẩu của riêng bạn"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "Một mật khẩu mạnh được tạo cho bạn."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "Mật khẩu này mở các bản sao lưu nếu bạn mất máy tính này. Hãy cất ở nơi khác và không cho ai xem."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "Mã QR"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "Khóa sao lưu"
+
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "Cho"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "Tối đa"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "Máy tính này"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} (còn trống {size})"
+
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "Cung cấp"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "Cung cấp dung lượng"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "Mật khẩu:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "chỉ có trong mã bên dưới"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "Trang này mở các bản sao lưu của máy tính nếu bạn mất máy."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "Trên máy tính mới, mở Bản sao lưu, chọn “Thêm vị trí”, rồi chọn đĩa hoặc thiết bị chứa bản sao lưu. Sau đó nhập mật khẩu này hoặc quét mã."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "Bất kỳ ai có trang này và bản sao lưu của bạn đều có thể đọc các tệp của bạn. Hãy cất ở nơi an toàn."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "Thiết bị của tôi"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "Dịch vụ sao lưu không phản hồi."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "Mật khẩu không đúng"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "Bản sao lưu này có mật khẩu"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "Nhập mật khẩu từ khóa sao lưu của máy tính kia."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "Không thể mở bản sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "Không thể thiết lập sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "Không thể khôi phục các tệp"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "Không thể hiển thị khóa sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "Mật khẩu này được dùng cho mọi bản sao lưu bạn thiết lập từ bây giờ. Không ai có thể mở chúng nếu thiếu mật khẩu, vì vậy hãy cất ở nơi an toàn."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "Mật khẩu của bạn đã được đặt"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "Không thể dùng mật khẩu này"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "Thiết bị đang ngoại tuyến."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "Bạn chỉ có thể thay đổi mục này ngay trên thiết bị đó."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "Thiết bị kia có phiên bản BYO/OS cũ hơn."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "Dịch vụ thiết bị đã kết nối không chạy."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "Đã xảy ra lỗi. Hãy thử lại."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} tệp không cần khôi phục."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "{count} tệp được đặt tên khác vì đã có tệp khác cùng tên."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "Để dùng các cài đặt đã khôi phục, hãy đăng xuất rồi đăng nhập lại."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "Không thể khôi phục {count} tệp."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "Đã khôi phục {count} tệp"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "Không thể thay đổi kích cỡ"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "Nhập một số nguyên, ít nhất 1 GB."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "Chọn thư mục cho bản sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "Chọn đĩa hoặc thư mục chứa bản sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "Loại trừ thư mục"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "Loại trừ"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "Thêm thư mục"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "Khôi phục vào"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "Không thể dùng thư mục này"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "Chọn một thư mục trên máy tính này."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "Không thể thay đổi việc xảy ra sau khi khôi phục tài khoản"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "Lưu khóa sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "Không thể in khóa sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "Không thể lưu khóa sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "Đã dùng {size}. Nhập kích cỡ mới theo GB."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "Thay đổi kích cỡ cho “{name}”"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "Kích cỡ theo GB"
+
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "Thay đổi"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "Dừng lưu bản sao lưu của các thiết bị của bạn?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "Dừng cung cấp dung lượng cho “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "Mọi bản sao lưu của họ trên máy tính này sẽ bị xóa vĩnh viễn."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "Xóa bản sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "Khôi phục các bản sao lưu đã xóa của “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{count} mục đã bị xóa từ {time} sẽ trở lại. Việc này dùng thêm dung lượng nhưng không gây hại gì."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "Xóa các bản sao lưu của “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "Chúng sẽ bị xóa vĩnh viễn. Thiết bị có thể bắt đầu lại với một bản sao lưu mới."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "Thông thường, một mật khẩu mạnh được tạo cho bạn. Nếu bạn tự chọn mật khẩu rồi quên, không ai có thể mở các bản sao lưu. Mật khẩu cần có ít nhất 12 ký tự."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "Chọn mật khẩu cho các bản sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "Chọn"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "Gỡ bỏ “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "Không có gì bị xóa. Bạn có thể thêm lại sau."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "Sẽ không còn sao lưu vào đó nữa. Các bản sao lưu đã có không bị xóa nhưng bạn cần mật khẩu của chúng để mở."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "Khôi phục tất cả tệp từ “{name}”?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "Bản sao lưu mới nhất được sao chép vào thư mục chính của bạn. Các tệp ở đó vẫn còn nhưng cài đặt được thay thế bằng cài đặt từ bản sao lưu."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "Không thể yêu cầu các bản sao lưu"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "Không thể từ chối yêu cầu này"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "Không thể mở tệp"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "Tự động sao lưu"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "Sao lưu khi dùng pin"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "Miễn là pin trên 50%"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "Dùng mạng có thể tính phí"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "Tốc độ tải lên"
+
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "Không giới hạn"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/giây"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/giây"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/giây"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/giây"

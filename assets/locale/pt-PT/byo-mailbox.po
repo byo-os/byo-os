@@ -1,0 +1,779 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be opened"
+msgstr "Não foi possível abrir o rascunho"
+
+#: apps/mail/src/compose.rs
+msgid "This message was already sent"
+msgstr "Esta mensagem já foi enviada"
+
+#: apps/mail/src/compose.rs
+msgid "Mail is trying again to add it to the Sent folder."
+msgstr "O Correio está a tentar novamente adicioná-la à pasta Enviadas."
+
+#: apps/mail/src/compose.rs
+msgid "The draft couldn’t be saved"
+msgstr "Não foi possível guardar o rascunho"
+
+#: apps/mail/src/compose.rs
+msgid "The mail service isn’t running. Changes will be saved when it’s available."
+msgstr "O serviço de correio não está em execução. As alterações serão guardadas quando estiver disponível."
+
+#: apps/mail/src/compose.rs
+msgid "Changes couldn’t be saved. {error}"
+msgstr "Não foi possível guardar as alterações. {error}"
+
+#: apps/mail/src/compose.rs
+msgid "Enter at least one recipient."
+msgstr "Introduza pelo menos um destinatário."
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Sending…"
+msgstr "A enviar…"
+
+#: apps/mail/src/compose.rs
+msgid "Sending “{subject}”…"
+msgstr "A enviar “{subject}”…"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "Mail"
+msgstr "Correio"
+
+#: apps/mail/src/compose.rs
+#: apps/mail/src/draw.rs
+msgid "Undo Send"
+msgstr "Anular envio"
+
+#: apps/mail/src/compose.rs
+msgid "The message couldn’t be sent"
+msgstr "Não foi possível enviar a mensagem"
+
+#: apps/mail/src/compose.rs
+msgid "Attach"
+msgstr "Anexar"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/letter.rs
+msgid "New Message"
+msgstr "Nova mensagem"
+
+#: apps/mail/src/draw.rs
+msgid "Get New Mail"
+msgstr "Obter novo correio"
+
+#: apps/mail/src/draw.rs
+msgid "Save Attachments…"
+msgstr "Guardar anexos…"
+
+#: apps/mail/src/draw.rs
+msgid "Add Account…"
+msgstr "Adicionar conta…"
+
+#: apps/mail/src/draw.rs
+msgid "Accounts"
+msgstr "Contas"
+
+#: apps/mail/src/draw.rs
+msgid "Empty Folder"
+msgstr "Esvaziar pasta"
+
+#: apps/mail/src/draw.rs
+msgid "Search on Server"
+msgstr "Pesquisar no servidor"
+
+#: apps/mail/src/draw.rs
+msgctxt "menu"
+msgid "Message"
+msgstr "Mensagem"
+
+#: apps/mail/src/draw.rs
+msgid "Edit Draft"
+msgstr "Editar rascunho"
+
+#: apps/mail/src/draw.rs
+msgid "Reply"
+msgstr "Responder"
+
+#: apps/mail/src/draw.rs
+msgid "Reply to All"
+msgstr "Responder a todos"
+
+#. What a message becomes by swiping it, as “Mark as Read” and “Mark as Unread”
+#: apps/mail/src/draw.rs
+msgid "Read"
+msgstr "Lida"
+
+#: apps/mail/src/draw.rs
+msgid "Flagged"
+msgstr "Sinalizadas"
+
+#: apps/mail/src/draw.rs
+msgid "Summarize"
+msgstr "Resumir"
+
+#: apps/mail/src/draw.rs
+msgid "Archive"
+msgstr "Arquivar"
+
+#: apps/mail/src/draw.rs
+msgid "Junk"
+msgstr "Spam"
+
+#: apps/mail/src/draw.rs
+msgid "Not Junk"
+msgstr "Não é spam"
+
+#: apps/mail/src/draw.rs
+msgid "Move To"
+msgstr "Mover para"
+
+#: apps/mail/src/draw.rs
+msgid "Organize by Conversation"
+msgstr "Organizar por conversa"
+
+#: apps/mail/src/draw.rs
+msgid "Unread Only"
+msgstr "Apenas não lidas"
+
+#: apps/mail/src/draw.rs
+msgid "Load Images"
+msgstr "Carregar imagens"
+
+#: apps/mail/src/draw.rs
+msgid "Show as Plain Text"
+msgstr "Mostrar como texto simples"
+
+#: apps/mail/src/draw.rs
+msgid "Show All Recipients"
+msgstr "Mostrar todos os destinatários"
+
+#: apps/mail/src/draw.rs
+msgid "Reload Message"
+msgstr "Recarregar mensagem"
+
+#: apps/mail/src/draw.rs
+msgid "Full Screen"
+msgstr "Ecrã completo"
+
+#: apps/mail/src/draw.rs
+msgid "Folders"
+msgstr "Pastas"
+
+#. To send a message on to someone else
+#: apps/mail/src/draw.rs
+msgctxt "mail"
+msgid "Forward"
+msgstr "Reencaminhar"
+
+#: apps/mail/src/draw.rs
+msgid "Flag"
+msgstr "Sinalizar"
+
+#: apps/mail/src/draw.rs
+msgid "Reply and Forward"
+msgstr "Responder e reencaminhar"
+
+#: apps/mail/src/draw.rs
+msgid "Archive and Delete"
+msgstr "Arquivar e eliminar"
+
+#: apps/mail/src/draw.rs
+msgid "All Inboxes"
+msgstr "Todas as caixas de entrada"
+
+#: apps/mail/src/draw.rs
+msgid "Inbox"
+msgstr "Caixa de entrada"
+
+#: apps/mail/src/draw.rs
+msgid "Drafts"
+msgstr "Rascunhos"
+
+#: apps/mail/src/draw.rs
+msgid "Outbox"
+msgstr "Caixa de saída"
+
+#. These follow the name of an account: “Work: offline”.
+#: apps/mail/src/draw.rs
+msgid "offline"
+msgstr "offline"
+
+#: apps/mail/src/draw.rs
+msgid "sign-in required"
+msgstr "requer início de sessão"
+
+#: apps/mail/src/draw.rs
+msgid "Password…"
+msgstr "Palavra-passe…"
+
+#: apps/mail/src/draw.rs
+msgid "not secure"
+msgstr "não segura"
+
+#: apps/mail/src/draw.rs
+msgid "Review…"
+msgstr "Rever…"
+
+#: apps/mail/src/draw.rs
+msgid "locked"
+msgstr "bloqueada"
+
+#: apps/mail/src/draw.rs
+msgid "Unlock"
+msgstr "Desbloquear"
+
+#: apps/mail/src/draw.rs
+msgid "Results on server"
+msgstr "Resultados no servidor"
+
+#: apps/mail/src/draw.rs
+msgid "Results"
+msgstr "Resultados"
+
+#: apps/mail/src/draw.rs
+msgid "Show All"
+msgstr "Mostrar tudo"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+#: apps/mail/src/setup.rs
+msgid "The mail service isn’t running, or Mail isn’t allowed to use it."
+msgstr "O serviço de correio não está em execução ou o Correio não tem permissão para o utilizar."
+
+#: apps/mail/src/draw.rs
+msgid "No Accounts"
+msgstr "Nenhuma conta"
+
+#: apps/mail/src/draw.rs
+msgid "No Unread Messages"
+msgstr "Nenhuma mensagem não lida"
+
+#: apps/mail/src/draw.rs
+msgid "No Messages"
+msgstr "Nenhuma mensagem"
+
+#: apps/mail/src/draw.rs
+msgid "No recipients"
+msgstr "Nenhum destinatário"
+
+#: apps/mail/src/draw.rs
+msgid "To: {people}"
+msgstr "Para: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Unread"
+msgstr "Não lidas"
+
+#: apps/mail/src/draw.rs
+msgid "No subject"
+msgstr "Sem assunto"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send"
+msgstr "A aguardar envio"
+
+#: apps/mail/src/draw.rs
+msgid "No Message Selected"
+msgstr "Nenhuma mensagem selecionada"
+
+#: apps/mail/src/draw.rs
+#: apps/mail/src/main.rs
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] "{count} mensagem"
+msgstr[1] "{count} mensagens"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Unread"
+msgstr "Marcar como não lida"
+
+#: apps/mail/src/draw.rs
+msgid "Mark as Read"
+msgstr "Marcar como lida"
+
+#: apps/mail/src/draw.rs
+msgid "This message couldn’t be sent. {error}"
+msgstr "Não foi possível enviar esta mensagem. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Waiting to send. {error}"
+msgstr "A aguardar envio. {error}"
+
+#: apps/mail/src/draw.rs
+msgid "Cancel and Edit"
+msgstr "Cancelar e editar"
+
+#: apps/mail/src/draw.rs
+msgid "Cc: {people}"
+msgstr "Cc: {people}"
+
+#: apps/mail/src/draw.rs
+msgid "Show Less"
+msgstr "Mostrar menos"
+
+#: apps/mail/src/draw.rs
+msgid "The sender’s name looks like an email address, but this message was sent from {address}."
+msgstr "O nome do remetente parece um endereço de e-mail, mas esta mensagem foi enviada de {address}."
+
+#: apps/mail/src/draw.rs
+msgid "The address {address} contains look-alike characters. The sender may not be who you think."
+msgstr "O endereço {address} contém caracteres semelhantes a outros. O remetente pode não ser quem pensa."
+
+#: apps/mail/src/draw.rs
+msgid "Replies go to a different domain than the sender’s."
+msgstr "As respostas são enviadas para um domínio diferente do domínio do remetente."
+
+#: apps/mail/src/draw.rs
+msgid "This message is encrypted and can’t be displayed."
+msgstr "Esta mensagem está encriptada e não é possível apresentá-la."
+
+#: apps/mail/src/draw.rs
+msgid "{count} remote image wasn’t loaded. Loading it can tell the sender that you read this message."
+msgid_plural "{count} remote images weren’t loaded. Loading them can tell the sender that you read this message."
+msgstr[0] "{count} imagem remota não foi carregada. Carregá-la pode revelar ao remetente que leu esta mensagem."
+msgstr[1] "{count} imagens remotas não foram carregadas. Carregá-las pode revelar ao remetente que leu esta mensagem."
+
+#: apps/mail/src/draw.rs
+msgid "Save All…"
+msgstr "Guardar tudo…"
+
+#. {size} is the size of an attached file, such as “2 MB”.
+#: apps/mail/src/draw.rs
+msgid "{size}, can run as a program"
+msgstr "{size}, pode ser executado como programa"
+
+#: apps/mail/src/draw.rs
+msgid "This deletes mail from this computer and from the server. You can’t undo this action."
+msgstr "Isto elimina o correio deste computador e do servidor. Não é possível anular esta ação."
+
+#: apps/mail/src/draw.rs
+msgid "Open this link?"
+msgstr "Abrir esta ligação?"
+
+#: apps/mail/src/draw.rs
+msgid "This address contains unusual characters. It may imitate a website that you know."
+msgstr "Este endereço contém caracteres invulgares. Pode estar a imitar um site que conhece."
+
+#: apps/mail/src/draw.rs
+msgid "This website isn’t encrypted. Others on the network can read what you enter."
+msgstr "Este site não é encriptado. Outras pessoas na rede podem ler o que introduzir."
+
+#: apps/mail/src/letter.rs
+msgid "Save Draft"
+msgstr "Guardar rascunho"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files…"
+msgstr "Anexar ficheiros…"
+
+#: apps/mail/src/letter.rs
+msgid "Delete Draft"
+msgstr "Eliminar rascunho"
+
+#: apps/mail/src/letter.rs
+msgid "Rich Text"
+msgstr "Texto formatado"
+
+#: apps/mail/src/letter.rs
+msgid "Bold"
+msgstr "Negrito"
+
+#: apps/mail/src/letter.rs
+msgid "Italic"
+msgstr "Itálico"
+
+#: apps/mail/src/letter.rs
+msgid "Underline"
+msgstr "Sublinhado"
+
+#: apps/mail/src/letter.rs
+msgid "Bulleted List"
+msgstr "Lista com marcas"
+
+#: apps/mail/src/letter.rs
+msgid "Numbered List"
+msgstr "Lista numerada"
+
+#: apps/mail/src/letter.rs
+msgid "Quote"
+msgstr "Citação"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link…"
+msgstr "Adicionar ligação…"
+
+#: apps/mail/src/letter.rs
+msgid "Remove Link"
+msgstr "Remover ligação"
+
+#: apps/mail/src/letter.rs
+msgid "Show Cc and Bcc"
+msgstr "Mostrar Cc e Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Attach Files"
+msgstr "Anexar ficheiros"
+
+#: apps/mail/src/letter.rs
+msgid "Add Link"
+msgstr "Adicionar ligação"
+
+#: apps/mail/src/letter.rs
+msgid "Text Style"
+msgstr "Estilo do texto"
+
+#: apps/mail/src/letter.rs
+msgid "Lists"
+msgstr "Listas"
+
+#: apps/mail/src/letter.rs
+msgid "Insert"
+msgstr "Inserir"
+
+#: apps/mail/src/letter.rs
+msgid "To"
+msgstr "Para"
+
+#: apps/mail/src/letter.rs
+msgid "Cc"
+msgstr "Cc"
+
+#: apps/mail/src/letter.rs
+msgid "Bcc"
+msgstr "Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "Subject"
+msgstr "Assunto"
+
+#: apps/mail/src/letter.rs
+msgid "Cc, Bcc"
+msgstr "Cc, Bcc"
+
+#: apps/mail/src/letter.rs
+msgid "From"
+msgstr "De"
+
+#: apps/mail/src/letter.rs
+msgid "Attaching…"
+msgstr "A anexar…"
+
+#: apps/mail/src/letter.rs
+msgid "Link address"
+msgstr "Endereço da ligação"
+
+#: apps/mail/src/main.rs
+msgid "Deleted {count} message"
+msgid_plural "Deleted {count} messages"
+msgstr[0] "{count} mensagem eliminada"
+msgstr[1] "{count} mensagens eliminadas"
+
+#: apps/mail/src/main.rs
+msgid "Archived {count} message"
+msgid_plural "Archived {count} messages"
+msgstr[0] "{count} mensagem arquivada"
+msgstr[1] "{count} mensagens arquivadas"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message"
+msgid_plural "Moved {count} messages"
+msgstr[0] "{count} mensagem movida"
+msgstr[1] "{count} mensagens movidas"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Junk"
+msgid_plural "Moved {count} messages to Junk"
+msgstr[0] "{count} mensagem movida para Spam"
+msgstr[1] "{count} mensagens movidas para Spam"
+
+#: apps/mail/src/main.rs
+msgid "Moved {count} message to Inbox"
+msgid_plural "Moved {count} messages to Inbox"
+msgstr[0] "{count} mensagem movida para a Caixa de entrada"
+msgstr[1] "{count} mensagens movidas para a Caixa de entrada"
+
+#: apps/mail/src/main.rs
+msgid "The message isn’t here yet"
+msgstr "A mensagem ainda não chegou"
+
+#: apps/mail/src/main.rs
+msgid "Mail on this device may not have received it, or doesn’t have the account."
+msgstr "O Correio neste dispositivo pode não a ter recebido ou não ter a conta."
+
+#: apps/mail/src/main.rs
+msgid "Couldn’t search on the server"
+msgstr "Não foi possível pesquisar no servidor"
+
+#: apps/mail/src/main.rs
+msgid "No app can open this item, or Mail isn’t allowed to open other apps."
+msgstr "Nenhuma app consegue abrir este item ou o Correio não tem permissão para abrir outras apps."
+
+#: apps/mail/src/main.rs
+msgid "This item couldn’t be opened"
+msgstr "Não foi possível abrir este item"
+
+#: apps/mail/src/main.rs
+msgid "It’s too long."
+msgstr "É demasiado longo."
+
+#: apps/mail/src/main.rs
+msgid "Writing tools are turned off in Settings."
+msgstr "As ferramentas de escrita estão desativadas nas Definições."
+
+#: apps/mail/src/main.rs
+msgid "The service for writing tools isn’t running, or Mail isn’t allowed to use it."
+msgstr "O serviço das ferramentas de escrita não está em execução ou o Correio não tem permissão para o utilizar."
+
+#: apps/mail/src/main.rs
+msgid "The message couldn’t be summarized"
+msgstr "Não foi possível resumir a mensagem"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be opened"
+msgstr "Não foi possível abrir o anexo"
+
+#: apps/mail/src/main.rs
+msgid "The attachment couldn’t be saved"
+msgstr "Não foi possível guardar o anexo"
+
+#: apps/mail/src/main.rs
+msgid "The file couldn’t be attached"
+msgstr "Não foi possível anexar o ficheiro"
+
+#: apps/mail/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "Não foi possível concluir a ação"
+
+#: apps/mail/src/main.rs
+msgid "Delete this message?"
+msgid_plural "Delete these {count} messages?"
+msgstr[0] "Eliminar esta mensagem?"
+msgstr[1] "Eliminar estas {count} mensagens?"
+
+#: apps/mail/src/main.rs
+msgid "This link can’t be opened"
+msgstr "Não é possível abrir esta ligação"
+
+#: apps/mail/src/main.rs
+msgid "It doesn’t lead to a website."
+msgstr "Não conduz a um site."
+
+#: apps/mail/src/main.rs
+msgid "The service that opens files and links isn’t running."
+msgstr "O serviço que abre ficheiros e ligações não está em execução."
+
+#: apps/mail/src/main.rs
+msgid "Save Here"
+msgstr "Guardar aqui"
+
+#: apps/mail/src/main.rs
+msgid "Can’t connect to the server"
+msgstr "Não é possível ligar ao servidor"
+
+#: apps/mail/src/main.rs
+msgid "Delete the message in this folder?"
+msgid_plural "Delete all {count} messages in this folder?"
+msgstr[0] "Eliminar a mensagem desta pasta?"
+msgstr[1] "Eliminar as {count} mensagens desta pasta?"
+
+#: apps/mail/src/settings.rs
+msgid "Every minute"
+msgstr "A cada minuto"
+
+#: apps/mail/src/settings.rs
+msgid "Every 5 minutes"
+msgstr "A cada 5 minutos"
+
+#: apps/mail/src/settings.rs
+msgid "Every 15 minutes"
+msgstr "A cada 15 minutos"
+
+#: apps/mail/src/settings.rs
+msgid "Every 30 minutes"
+msgstr "A cada 30 minutos"
+
+#: apps/mail/src/settings.rs
+msgid "Every hour"
+msgstr "A cada hora"
+
+#: apps/mail/src/settings.rs
+msgid "5 seconds"
+msgstr "5 segundos"
+
+#: apps/mail/src/settings.rs
+msgid "10 seconds"
+msgstr "10 segundos"
+
+#: apps/mail/src/settings.rs
+msgid "30 seconds"
+msgstr "30 segundos"
+
+#: apps/mail/src/settings.rs
+msgid "Ask"
+msgstr "Pedir"
+
+#: apps/mail/src/settings.rs
+msgid "Check for new mail"
+msgstr "Verificar se há novo correio"
+
+#: apps/mail/src/settings.rs
+msgid "For servers that don’t announce new mail"
+msgstr "Para servidores que não avisam quando há novo correio"
+
+#: apps/mail/src/settings.rs
+msgid "Notifications for new mail"
+msgstr "Notificações de novo correio"
+
+#: apps/mail/src/settings.rs
+msgid "Reading"
+msgstr "A ler"
+
+#: apps/mail/src/settings.rs
+msgid "Organize by conversation"
+msgstr "Organizar por conversa"
+
+#: apps/mail/src/settings.rs
+msgid "Load remote images"
+msgstr "Carregar imagens remotas"
+
+#: apps/mail/src/settings.rs
+msgid "Senders can tell when you read their messages"
+msgstr "Os remetentes podem saber quando lê as respetivas mensagens"
+
+#: apps/mail/src/settings.rs
+msgid "Composing"
+msgstr "Redação"
+
+#: apps/mail/src/settings.rs
+msgid "Undo send delay"
+msgstr "Tempo para anular o envio"
+
+#: apps/mail/src/setup.rs
+msgid "Account"
+msgstr "Conta"
+
+#: apps/mail/src/setup.rs
+msgid "Unchanged"
+msgstr "Inalterado"
+
+#: apps/mail/src/setup.rs
+msgid "Encryption"
+msgstr "Encriptação"
+
+#: apps/mail/src/setup.rs
+msgid "Add account"
+msgstr "Adicionar conta"
+
+#: apps/mail/src/setup.rs
+msgid "Check the servers"
+msgstr "Verifique os servidores"
+
+#: apps/mail/src/setup.rs
+msgid "The server’s identity can’t be verified"
+msgstr "Não é possível verificar a identidade do servidor"
+
+#: apps/mail/src/setup.rs
+msgid "Remove this account?"
+msgstr "Remover esta conta?"
+
+#: apps/mail/src/setup.rs
+msgid "Enter the password for {address}. It’s saved in Passwords."
+msgstr "Introduza a palavra-passe de {address}. Fica guardada nas Palavras-passe."
+
+#: apps/mail/src/setup.rs
+msgid "Removing…"
+msgstr "A remover…"
+
+#: apps/mail/src/setup.rs
+msgid "Trust Anyway"
+msgstr "Confiar mesmo assim"
+
+#: apps/mail/src/setup.rs
+msgid "Mail looks up the servers with the part of your address after the “@”. You can check them before your password is sent."
+msgstr "O Correio procura os servidores com a parte do seu endereço a seguir a “@”. Pode verificá-los antes de a sua palavra-passe ser enviada."
+
+#: apps/mail/src/setup.rs
+msgid "Shown to recipients"
+msgstr "Mostrado aos destinatários"
+
+#: apps/mail/src/setup.rs
+msgid "Email address"
+msgstr "Endereço de e-mail"
+
+#: apps/mail/src/setup.rs
+msgid "These are the known servers of this provider."
+msgstr "Estes são os servidores conhecidos deste fornecedor."
+
+#: apps/mail/src/setup.rs
+msgid "The provider lists these servers."
+msgstr "O fornecedor indica estes servidores."
+
+#: apps/mail/src/setup.rs
+msgid "The domain lists these servers."
+msgstr "O domínio indica estes servidores."
+
+#: apps/mail/src/setup.rs
+msgid "No servers are listed for this address. These are a guess, so check them carefully."
+msgstr "Não há servidores indicados para este endereço. Estes são uma suposição, pelo que deve verificá-los com atenção."
+
+#: apps/mail/src/setup.rs
+msgid "Ask your provider which servers to enter."
+msgstr "Pergunte ao seu fornecedor que servidores deve introduzir."
+
+#: apps/mail/src/setup.rs
+msgid "{source} Your password is sent to these servers."
+msgstr "{source} A sua palavra-passe é enviada para estes servidores."
+
+#: apps/mail/src/setup.rs
+msgid "Open {website}"
+msgstr "Abrir {website}"
+
+#: apps/mail/src/setup.rs
+msgid "Incoming mail"
+msgstr "Correio recebido"
+
+#: apps/mail/src/setup.rs
+msgid "Outgoing mail"
+msgstr "Correio enviado"
+
+#: apps/mail/src/setup.rs
+msgid "User name"
+msgstr "Nome de utilizador"
+
+#: apps/mail/src/setup.rs
+msgid "Without encryption, anyone on the network can read your mail and password. This is only allowed for a server on this computer."
+msgstr "Sem encriptação, qualquer pessoa na rede pode ler o seu correio e a sua palavra-passe. Isto só é permitido para um servidor neste computador."
+
+#: apps/mail/src/setup.rs
+msgid "The certificate of {server} isn’t trusted by this computer. Someone could be intercepting the connection and would get your password. Only continue if this is your own server and this is its fingerprint (SHA-256):"
+msgstr "Este computador não confia no certificado de {server}. Alguém pode estar a intercetar a ligação e obteria a sua palavra-passe. Continue apenas se este for o seu próprio servidor e esta for a respetiva impressão digital (SHA-256):"
+
+#: apps/mail/src/setup.rs
+msgid "You trusted a different certificate before. Unless you know that it was replaced, don’t continue."
+msgstr "Anteriormente, confiou num certificado diferente. A menos que saiba que foi substituído, não continue."
+
+#: apps/mail/src/setup.rs
+msgid "Signature"
+msgstr "Assinatura"
+
+#: apps/mail/src/setup.rs
+msgid "Account name"
+msgstr "Nome da conta"
+
+#: apps/mail/src/setup.rs
+msgid "Mail from {address} will be deleted from this computer, including changes that haven’t reached the server yet. Mail on the server is kept."
+msgstr "O correio de {address} será eliminado deste computador, incluindo alterações que ainda não chegaram ao servidor. O correio no servidor é mantido."
+
+#: apps/mail/src/setup.rs
+msgid "Also delete the saved password"
+msgstr "Eliminar também a palavra-passe guardada"

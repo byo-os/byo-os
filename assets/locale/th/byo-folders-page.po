@@ -1,0 +1,398 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/folders/page/src/draw.rs
+msgid "Can view"
+msgstr "ดูได้"
+
+#: services/folders/page/src/draw.rs
+msgid "Can add"
+msgstr "เพิ่มได้"
+
+#: services/folders/page/src/draw.rs
+msgid "Can change"
+msgstr "เปลี่ยนแปลงได้"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it and add files"
+msgstr "คุณเปิดและเพิ่มไฟล์ได้"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open and change it"
+msgstr "คุณเปิดและเปลี่ยนแปลงได้"
+
+#: services/folders/page/src/draw.rs
+msgid "You can open it"
+msgstr "คุณเปิดได้"
+
+#. The word is in “With your devices and Ana”.
+#: services/folders/page/src/draw.rs
+msgid "your devices"
+msgstr "อุปกรณ์ของคุณ"
+
+#. With whom a folder is shared
+#: services/folders/page/src/draw.rs
+msgid "With {names}"
+msgstr "กับ {names}"
+
+#: services/folders/page/src/draw.rs
+msgid "On “{device}”"
+msgstr "บน “{device}”"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} conflict"
+msgid_plural "{count} conflicts"
+msgstr[0] "ข้อขัดแย้ง {count} รายการ"
+
+#: services/folders/page/src/draw.rs
+msgid "Preparing…"
+msgstr "กำลังเตรียม…"
+
+#: services/folders/page/src/draw.rs
+msgid "Waiting for a connection"
+msgstr "กำลังรอการเชื่อมต่อ"
+
+#: services/folders/page/src/draw.rs
+msgid "Failed"
+msgstr "ล้มเหลว"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can send files"
+msgstr "ทุกคนที่มีลิงก์ส่งไฟล์ได้"
+
+#: services/folders/page/src/draw.rs
+msgid "Anyone with the link can download it"
+msgstr "ทุกคนที่มีลิงก์ดาวน์โหลดได้"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file received"
+msgid_plural "{count} files received"
+msgstr[0] "ได้รับ {count} ไฟล์"
+
+#: services/folders/page/src/draw.rs
+msgid "Copy Link"
+msgstr "คัดลอกลิงก์"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop…"
+msgstr "หยุด…"
+
+#: services/folders/page/src/draw.rs
+msgid "The service for shared folders isn’t running"
+msgstr "บริการสำหรับโฟลเดอร์ที่แชร์ไม่ได้ทำงานอยู่"
+
+#: services/folders/page/src/draw.rs
+msgid "On this device"
+msgstr "บนอุปกรณ์เครื่องนี้"
+
+#: services/folders/page/src/draw.rs
+msgid "People, groups, and your other devices can open it, or keep a copy that is always up to date."
+msgstr "ผู้คน กลุ่ม และอุปกรณ์เครื่องอื่นของคุณเปิดโฟลเดอร์ได้ หรือเก็บสำเนาที่เป็นปัจจุบันเสมอ"
+
+#: services/folders/page/src/draw.rs
+msgid "Share a folder"
+msgstr "แชร์โฟลเดอร์"
+
+#: services/folders/page/src/draw.rs
+msgid "On other devices"
+msgstr "บนอุปกรณ์เครื่องอื่น"
+
+#: services/folders/page/src/draw.rs
+msgid "You can’t read what is in them."
+msgstr "คุณอ่านสิ่งที่อยู่ข้างในไม่ได้"
+
+#: services/folders/page/src/draw.rs
+msgid "Stored for others"
+msgstr "จัดเก็บไว้ให้ผู้อื่น"
+
+#: services/folders/page/src/draw.rs
+msgid "For people without a connected device. A link opens in any browser."
+msgstr "สำหรับคนที่ไม่มีอุปกรณ์ที่เชื่อมต่อ ลิงก์เปิดได้ในทุกเบราว์เซอร์"
+
+#: services/folders/page/src/draw.rs
+msgid "Links"
+msgstr "ลิงก์"
+
+#: services/folders/page/src/draw.rs
+msgid "Get files from someone"
+msgstr "รับไฟล์จากผู้อื่น"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask for Files…"
+msgstr "ขอไฟล์…"
+
+#: services/folders/page/src/draw.rs
+msgid "Nearby"
+msgstr "ใกล้เคียง"
+
+#: services/folders/page/src/draw.rs
+msgid "Phones and computers in this network with the app LocalSend can send files. You’re always asked."
+msgstr "โทรศัพท์และคอมพิวเตอร์ในเครือข่ายนี้ที่มีแอป LocalSend ส่งไฟล์ได้ ระบบจะถามคุณทุกครั้ง"
+
+#: services/folders/page/src/draw.rs
+msgid "Receive from LocalSend"
+msgstr "รับจาก LocalSend"
+
+#: services/folders/page/src/draw.rs
+msgid "Everyone you’re connected with has this folder already."
+msgstr "ทุกคนที่คุณเชื่อมต่อด้วยมีโฟลเดอร์นี้แล้ว"
+
+#: services/folders/page/src/draw.rs
+msgid "Not shared yet"
+msgstr "ยังไม่ได้แชร์"
+
+#: services/folders/page/src/draw.rs
+msgid "With"
+msgstr "กับ"
+
+#: services/folders/page/src/draw.rs
+msgid "All Shared Folders"
+msgstr "โฟลเดอร์ที่แชร์ทั้งหมด"
+
+#: services/folders/page/src/draw.rs
+msgid "Shared with"
+msgstr "แชร์กับ"
+
+#: services/folders/page/src/draw.rs
+msgid "The files are also there without a connection, and take up space on this device."
+msgstr "ไฟล์จะมีให้ใช้แม้ไม่มีการเชื่อมต่อ และใช้พื้นที่บนอุปกรณ์เครื่องนี้"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on this device"
+msgstr "เก็บไว้บนอุปกรณ์เครื่องนี้"
+
+#: services/folders/page/src/draw.rs
+msgid "Keep on This Device"
+msgstr "เก็บไว้บนอุปกรณ์เครื่องนี้"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Sharing…"
+msgstr "เลิกแชร์…"
+
+#: services/folders/page/src/draw.rs
+msgid "Stop Updating…"
+msgstr "เลิกอัปเดต…"
+
+#: services/folders/page/src/draw.rs
+msgid "Pause updating"
+msgstr "พักการอัปเดต"
+
+#: services/folders/page/src/draw.rs
+msgid "Two devices that use a repository at the same time can damage it."
+msgstr "อุปกรณ์สองเครื่องที่ใช้ที่เก็บโค้ดเดียวกันพร้อมกันอาจทำให้ที่เก็บโค้ดเสียหาย"
+
+#: services/folders/page/src/draw.rs
+msgid "Include Git repositories"
+msgstr "รวมที่เก็บโค้ด Git"
+
+#: services/folders/page/src/draw.rs
+msgid "They were changed on two devices at once. Keep the version that you want, and delete the other one."
+msgstr "ไฟล์เหล่านี้ถูกเปลี่ยนแปลงบนอุปกรณ์สองเครื่องพร้อมกัน เก็บเวอร์ชันที่คุณต้องการและลบอีกเวอร์ชัน"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} file with two versions"
+msgid_plural "{count} files with two versions"
+msgstr[0] "มีสองเวอร์ชัน {count} ไฟล์"
+
+#: services/folders/page/src/draw.rs
+msgid "Copying repositories, databases, and virtual machines while they’re in use would damage them."
+msgstr "การคัดลอกที่เก็บโค้ด ฐานข้อมูล และเครื่องเสมือนขณะที่ใช้งานอยู่จะทำให้เสียหาย"
+
+#: services/folders/page/src/draw.rs
+msgid "{count} item not updated"
+msgid_plural "{count} items not updated"
+msgstr[0] "ไม่ได้อัปเดต {count} รายการ"
+
+#: services/folders/page/src/draw.rs
+msgid "Updating folders with very many files is slow."
+msgstr "การอัปเดตโฟลเดอร์ที่มีไฟล์จำนวนมากจะช้า"
+
+#: services/folders/page/src/draw.rs
+msgid "Many files"
+msgstr "ไฟล์จำนวนมาก"
+
+#: services/folders/page/src/draw.rs
+msgid "Files with two versions"
+msgstr "ไฟล์ที่มีสองเวอร์ชัน"
+
+#: services/folders/page/src/draw.rs
+msgid "Not updated"
+msgstr "ไม่ได้อัปเดต"
+
+#: services/folders/page/src/draw.rs
+msgid "No files"
+msgstr "ไม่มีไฟล์"
+
+#: services/folders/page/src/draw.rs
+msgid "Someone you know can store a copy that only you can read. Save the recovery sheet, as nobody can open the copy without it if you lose your devices."
+msgstr "คนที่คุณรู้จักเก็บสำเนาที่คุณเท่านั้นอ่านได้ไว้ให้ได้ บันทึกเอกสารกู้คืนไว้ เพราะหากคุณทำอุปกรณ์หาย จะไม่มีใครเปิดสำเนาได้หากไม่มีเอกสารนี้"
+
+#: services/folders/page/src/draw.rs
+msgid "Encrypted copies (Beta)"
+msgstr "สำเนาที่เข้ารหัส (เบต้า)"
+
+#: services/folders/page/src/draw.rs
+msgid "Recovery Sheet…"
+msgstr "เอกสารกู้คืน…"
+
+#: services/folders/page/src/draw.rs
+msgid "Ask to Store"
+msgstr "ขอให้จัดเก็บ"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be shared"
+msgstr "แชร์โฟลเดอร์ไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder can’t be kept on this device"
+msgstr "เก็บโฟลเดอร์ไว้บนอุปกรณ์เครื่องนี้ไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "The files can’t be shown"
+msgstr "แสดงไฟล์ไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet can’t be shown"
+msgstr "แสดงเอกสารกู้คืนไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "The service for shared folders isn’t running."
+msgstr "บริการสำหรับโฟลเดอร์ที่แชร์ไม่ได้ทำงานอยู่"
+
+#: services/folders/page/src/lib.rs
+msgid "Recovery sheet for “{name}”"
+msgstr "เอกสารกู้คืนสำหรับ “{name}”"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still shared"
+msgstr "โฟลเดอร์ยังแชร์อยู่"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder is still kept on this device"
+msgstr "โฟลเดอร์ยังเก็บอยู่บนอุปกรณ์เครื่องนี้"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be removed"
+msgstr "เอาสำเนาที่เข้ารหัสออกไม่ได้"
+
+#. The name of a file
+#: services/folders/page/src/lib.rs
+msgid "Recovery Sheet for {name}.txt"
+msgstr "เอกสารกู้คืนสำหรับ {name}.txt"
+
+#: services/folders/page/src/lib.rs
+msgid "Save Recovery Sheet"
+msgstr "บันทึกเอกสารกู้คืน"
+
+#: services/folders/page/src/lib.rs
+msgid "The recovery sheet couldn’t be saved"
+msgstr "บันทึกเอกสารกู้คืนไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be paused"
+msgstr "พักโฟลเดอร์ไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "This couldn’t be changed"
+msgstr "เปลี่ยนสิ่งนี้ไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing {name} with a link?"
+msgstr "เลิกแชร์ {name} ด้วยลิงก์หรือไม่"
+
+#: services/folders/page/src/lib.rs
+msgid "The link no longer works, also for people who have it already."
+msgstr "ลิงก์จะใช้ไม่ได้อีก รวมถึงสำหรับคนที่มีลิงก์อยู่แล้ว"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Sharing"
+msgstr "เลิกแชร์"
+
+#: services/folders/page/src/lib.rs
+msgid "Share a Folder"
+msgstr "แชร์โฟลเดอร์"
+
+#: services/folders/page/src/lib.rs
+msgid "Choose"
+msgstr "เลือก"
+
+#: services/folders/page/src/lib.rs
+msgid "The encrypted copy couldn’t be added"
+msgstr "เพิ่มสำเนาที่เข้ารหัสไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "Remove the encrypted copy on “{device}”?"
+msgstr "เอาสำเนาที่เข้ารหัสบน “{device}” ออกหรือไม่"
+
+#: services/folders/page/src/lib.rs
+msgid "This folder can no longer be recovered from there. Its files on your devices stay."
+msgstr "จะกู้คืนโฟลเดอร์นี้จากที่นั่นไม่ได้อีก ไฟล์บนอุปกรณ์ของคุณจะยังคงอยู่"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop sharing “{name}”?"
+msgstr "เลิกแชร์ “{name}” หรือไม่"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder stays on this device. Copies on other devices stay there, but are no longer updated."
+msgstr "โฟลเดอร์จะยังอยู่บนอุปกรณ์เครื่องนี้ สำเนาบนอุปกรณ์เครื่องอื่นจะยังอยู่ที่นั่น แต่จะไม่อัปเดตอีก"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop updating “{name}” on this device?"
+msgstr "เลิกอัปเดต “{name}” บนอุปกรณ์เครื่องนี้หรือไม่"
+
+#: services/folders/page/src/lib.rs
+msgid "The files stay on this device, but are no longer updated."
+msgstr "ไฟล์จะยังอยู่บนอุปกรณ์เครื่องนี้ แต่จะไม่อัปเดตอีก"
+
+#: services/folders/page/src/lib.rs
+msgid "Stop Updating"
+msgstr "เลิกอัปเดต"
+
+#: services/folders/page/src/lib.rs
+msgid "Delete the encrypted copy for “{name}”?"
+msgstr "ลบสำเนาที่เข้ารหัสสำหรับ “{name}” หรือไม่"
+
+#: services/folders/page/src/lib.rs
+msgid "If its owner has no other copy, the files are lost. You can’t undo this action."
+msgstr "หากเจ้าของไม่มีสำเนาอื่น ไฟล์จะสูญหาย คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: services/folders/page/src/lib.rs
+msgid "The folder couldn’t be opened"
+msgstr "เปิดโฟลเดอร์ไม่ได้"
+
+#: services/folders/page/src/model.rs
+msgid "A removed device"
+msgstr "อุปกรณ์ที่เอาออกแล้ว"
+
+#: services/folders/page/src/model.rs
+msgid "Your devices"
+msgstr "อุปกรณ์ของคุณ"
+
+#: services/folders/page/src/model.rs
+msgid "No longer connected"
+msgstr "ไม่ได้เชื่อมต่อแล้ว"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (children)"
+msgstr "{group} (เด็ก)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (adults)"
+msgstr "{group} (ผู้ใหญ่)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (organizers)"
+msgstr "{group} (ผู้จัดการ)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (administrators)"
+msgstr "{group} (ผู้ดูแลระบบ)"
+
+#: services/folders/page/src/model.rs
+msgid "{group} (members)"
+msgstr "{group} (สมาชิก)"

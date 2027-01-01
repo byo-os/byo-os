@@ -1,0 +1,902 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/files/src/banner.rs
+msgid "{size} free"
+msgstr "{size} boş"
+
+#: services/files/src/banner.rs
+msgid "read-only"
+msgstr "salt okunur"
+
+#: services/files/src/banner.rs
+msgid "Extract…"
+msgstr "Arşivi Aç…"
+
+#: services/files/src/banner.rs
+msgctxt "state"
+msgid "Empty"
+msgstr "Boş"
+
+#: services/files/src/banner.rs
+msgid "{count} item, {size}"
+msgid_plural "{count} items, {size}"
+msgstr[0] "{count} öge, {size}"
+msgstr[1] "{count} öge, {size}"
+
+#. below the first items of a list
+#: services/files/src/banner.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "ve {count} tane daha"
+msgstr[1] "ve {count} tane daha"
+
+#: services/files/src/desk.rs
+msgid "{count} more"
+msgid_plural "{count} more"
+msgstr[0] "{count} tane daha"
+msgstr[1] "{count} tane daha"
+
+#: services/files/src/devices.rs
+msgid "Open Terminal"
+msgstr "Terminal Aç"
+
+#: services/files/src/devices.rs
+msgid "Show Screen"
+msgstr "Ekranı Göster"
+
+#: services/files/src/devices.rs
+msgid "Device Settings…"
+msgstr "Aygıt Ayarları…"
+
+#: services/files/src/devices.rs
+msgid "The service for sending files isn’t running."
+msgstr "Dosya gönderme servisi çalışmıyor."
+
+#: services/files/src/devices.rs
+msgid "The files couldn’t be sent"
+msgstr "Dosyalar gönderilemedi"
+
+#: services/files/src/devices.rs
+msgid "Not connected to “{name}”."
+msgstr "“{name}” ile bağlantı yok."
+
+#: services/files/src/devices.rs
+msgid "This device is no longer linked with this one."
+msgstr "Bu aygıtın artık sizin aygıtınızla bağlantısı yok."
+
+#: services/files/src/devices.rs
+msgid "this device"
+msgstr "bu aygıt"
+
+#: services/files/src/devices.rs
+msgid "Connecting to “{name}”…"
+msgstr "“{name}” aygıtına bağlanıyor…"
+
+#: services/files/src/devices.rs
+msgid "The files on “{name}” aren’t available."
+msgstr "“{name}” aygıtındaki dosyalar kullanılamıyor."
+
+#: services/files/src/devices.rs
+msgid "Waiting for the passphrase…"
+msgstr "Parola öbeği bekleniyor…"
+
+#: services/files/src/devices.rs
+msgid ""
+"Waiting for “{name}”\n"
+"Allow access on “{name}” to see its files."
+msgstr ""
+"“{name}” bekleniyor\n"
+"Dosyalarını görmek için “{name}” üzerinde erişime izin verin."
+
+#: services/files/src/devices.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "“{name}” aygıtına bağlanılamadı."
+
+#: services/files/src/dialog.rs
+msgid "Choose a Folder"
+msgstr "Klasör Seçin"
+
+#: services/files/src/dialog.rs
+msgid "Choose"
+msgstr "Seç"
+
+#: services/files/src/dialog.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "{count} seçili"
+msgstr[1] "{count} seçili"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists. Replace it?"
+msgstr "“{name}” zaten var. Değiştirilsin mi?"
+
+#: services/files/src/dialog.rs
+msgid "Folder name"
+msgstr "Klasör adı"
+
+#: services/files/src/dialog.rs
+msgid "This name can’t be used for a folder"
+msgstr "Bu ad bir klasör için kullanılamaz"
+
+#: services/files/src/dialog.rs
+msgid "“{name}” already exists"
+msgstr "“{name}” zaten var"
+
+#: services/files/src/dialog.rs
+msgid "You don’t have permission to create folders here"
+msgstr "Burada klasör oluşturma izniniz yok"
+
+#: services/files/src/dialog.rs
+msgid "Can’t create the folder: {error}"
+msgstr "Klasör oluşturulamıyor: {error}"
+
+#: services/files/src/edit.rs
+msgid "Open in New Tab"
+msgstr "Yeni Sekmede Aç"
+
+#: services/files/src/edit.rs
+msgid "Show Contents"
+msgstr "İçindekileri Göster"
+
+#: services/files/src/edit.rs
+msgid "Extract Here"
+msgstr "Arşivi Buraya Aç"
+
+#: services/files/src/edit.rs
+msgid "Extract To…"
+msgstr "Arşivi Şuraya Aç…"
+
+#: services/files/src/edit.rs
+msgid "Copy as Path"
+msgstr "Yol Olarak Kopyala"
+
+#: services/files/src/edit.rs
+msgid "Compress"
+msgstr "Sıkıştır"
+
+#: services/files/src/edit.rs
+msgid "Compress as tar.gz"
+msgstr "tar.gz Olarak Sıkıştır"
+
+#: services/files/src/edit.rs
+msgid "Send To"
+msgstr "Gönderilecek Kişi"
+
+#: services/files/src/edit.rs
+msgid "Delete Immediately"
+msgstr "Hemen Sil"
+
+#: services/files/src/edit.rs
+msgid "Browse Versions"
+msgstr "Sürümlere Göz At"
+
+#: services/files/src/edit.rs
+msgid "Add to Sidebar"
+msgstr "Kenar Çubuğuna Ekle"
+
+#: services/files/src/edit.rs
+msgid "Move Item Here"
+msgstr "Ögeyi Buraya Taşı"
+
+#: services/files/src/edit.rs
+msgid "Stacks"
+msgstr "Yığınlar"
+
+#: services/files/src/edit.rs
+msgid "Icon Size"
+msgstr "Simge Boyutu"
+
+#: services/files/src/edit.rs
+msgid "Show Columns"
+msgstr "Sütunları Göster"
+
+#: services/files/src/edit.rs
+#: services/files/src/view/drawing.rs
+msgid "Show Hidden Files"
+msgstr "Gizli Dosyaları Göster"
+
+#: services/files/src/edit.rs
+msgid "Show Changes"
+msgstr "Değişiklikleri Göster"
+
+#: services/files/src/edit.rs
+msgid "Copy To…"
+msgstr "Şuraya Kopyala…"
+
+#: services/files/src/edit.rs
+msgid "Put Back"
+msgstr "Geri Koy"
+
+#: services/files/src/edit.rs
+msgid "Empty Trash"
+msgstr "Çöp Sepeti’ni Boşalt"
+
+#: services/files/src/edit.rs
+#: services/files/src/groups.rs
+msgid "Date Modified"
+msgstr "Değiştirilme Tarihi"
+
+#: services/files/src/edit.rs
+#: services/files/src/sources.rs
+msgid "This location is read-only"
+msgstr "Bu konum salt okunur"
+
+#: services/files/src/edit.rs
+msgid "Unlock “{name}”"
+msgstr "“{name}” Kilidini Aç"
+
+#: services/files/src/edit.rs
+msgid "Unlock"
+msgstr "Kilidini Aç"
+
+#: services/files/src/edit.rs
+msgid "You can’t undo this action."
+msgstr "Bu işlemi geri alamazsınız."
+
+#: services/files/src/edit.rs
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+#: services/files/src/edit.rs
+msgid "Delete {count} item?"
+msgid_plural "Delete {count} items?"
+msgstr[0] "{count} öge silinsin mi?"
+msgstr[1] "{count} öge silinsin mi?"
+
+#: services/files/src/edit.rs
+msgid "Manual"
+msgstr "Elle"
+
+#: services/files/src/edit.rs
+msgid "No Apps Available"
+msgstr "Kullanılabilir Uygulama Yok"
+
+#: services/files/src/folder.rs
+msgid "This folder doesn’t exist"
+msgstr "Böyle bir klasör yok"
+
+#: services/files/src/folder.rs
+msgid "You don’t have permission to open this folder"
+msgstr "Bu klasörü açma izniniz yok"
+
+#: services/files/src/folder.rs
+msgid "This isn’t a folder"
+msgstr "Bu bir klasör değil"
+
+#: services/files/src/folder.rs
+msgid "This folder can’t be opened: {error}"
+msgstr "Bu klasör açılamıyor: {error}"
+
+#: services/files/src/folder.rs
+msgid "Plain text"
+msgstr "Düz metin"
+
+#: services/files/src/folder.rs
+msgid "PDF document"
+msgstr "PDF belgesi"
+
+#: services/files/src/folder.rs
+msgid "Executable file"
+msgstr "Çalıştırılabilir dosya"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Application"
+msgstr "Uygulama"
+
+#: services/files/src/folder.rs
+msgid "Text document"
+msgstr "Metin belgesi"
+
+#: services/files/src/folder.rs
+msgid "Spreadsheet"
+msgstr "Hesap tablosu"
+
+#: services/files/src/folder.rs
+msgid "Presentation"
+msgstr "Sunu"
+
+#: services/files/src/folder.rs
+#: services/files/src/transfer.rs
+msgctxt "file"
+msgid "Archive"
+msgstr "Arşiv"
+
+#. {format} is something like PNG or MP4
+#: services/files/src/folder.rs
+msgid "{format} image"
+msgstr "{format} görüntüsü"
+
+#: services/files/src/folder.rs
+msgid "{format} video"
+msgstr "{format} videosu"
+
+#: services/files/src/folder.rs
+msgid "{format} audio"
+msgstr "{format} ses dosyası"
+
+#: services/files/src/folder.rs
+msgid "{format} font"
+msgstr "{format} fontu"
+
+#: services/files/src/folder.rs
+msgid "{format} text file"
+msgstr "{format} metin dosyası"
+
+#: services/files/src/folder.rs
+msgid "{format} file"
+msgstr "{format} dosyası"
+
+#: services/files/src/folder.rs
+msgid "Image"
+msgstr "Görüntü"
+
+#: services/files/src/folder.rs
+msgid "Video"
+msgstr "Video"
+
+#: services/files/src/folder.rs
+#: services/files/src/groups.rs
+msgid "Audio"
+msgstr "Ses"
+
+#: services/files/src/folder.rs
+msgid "Text file"
+msgstr "Metin dosyası"
+
+#: services/files/src/folder.rs
+msgid "Today at {time}"
+msgstr "Bugün {time}"
+
+#: services/files/src/folder.rs
+msgid "Yesterday at {time}"
+msgstr "Dün {time}"
+
+#: services/files/src/folder.rs
+#: services/files/src/place.rs
+#: services/files/src/view.rs
+msgid "Home"
+msgstr "Ana Klasör"
+
+#: services/files/src/groups.rs
+msgid "Date Last Opened"
+msgstr "Son Açılma Tarihi"
+
+#: services/files/src/groups.rs
+msgid "Date Added"
+msgstr "Eklenme Tarihi"
+
+#: services/files/src/groups.rs
+msgid "Date Created"
+msgstr "Oluşturulma Tarihi"
+
+#: services/files/src/groups.rs
+msgid "Tags"
+msgstr "Etiketler"
+
+#: services/files/src/groups.rs
+msgid "Images"
+msgstr "Görüntüler"
+
+#: services/files/src/groups.rs
+msgid "Fonts"
+msgstr "Fontlar"
+
+#: services/files/src/groups.rs
+msgid "Archives"
+msgstr "Arşivler"
+
+#: services/files/src/groups.rs
+msgid "Up to 1 KB"
+msgstr "1 KB’ye kadar"
+
+#: services/files/src/groups.rs
+msgid "1 KB to 1 MB"
+msgstr "1 KB - 1 MB"
+
+#: services/files/src/groups.rs
+msgid "1 to 100 MB"
+msgstr "1 - 100 MB"
+
+#: services/files/src/groups.rs
+msgid "100 MB to 1 GB"
+msgstr "100 MB - 1 GB"
+
+#: services/files/src/groups.rs
+msgid "More than 1 GB"
+msgstr "1 GB’den büyük"
+
+#: services/files/src/groups.rs
+msgid "No date"
+msgstr "Tarih yok"
+
+#: services/files/src/groups.rs
+msgid "Previous 7 days"
+msgstr "Son 7 gün"
+
+#: services/files/src/groups.rs
+msgid "Previous 30 days"
+msgstr "Son 30 gün"
+
+#: services/files/src/groups.rs
+msgid "No tags"
+msgstr "Etiket yok"
+
+#: services/files/src/groups.rs
+msgid "Unknown app"
+msgstr "Bilinmeyen uygulama"
+
+#: services/files/src/lib.rs
+msgid "Only folders on this computer can be searched"
+msgstr "Yalnızca bu bilgisayardaki klasörlerde arama yapılabilir"
+
+#: services/files/src/lib.rs
+msgid "Search isn’t available. The search service isn’t running."
+msgstr "Arama kullanılamıyor. Arama servisi çalışmıyor."
+
+#: services/files/src/lib.rs
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Untitled Folder"
+msgstr "Adsız Klasör"
+
+#: services/files/src/lib.rs
+#: services/files/src/view/drawing.rs
+msgid "Search “{name}”"
+msgstr "“{name}” içinde ara"
+
+#. what was searched for, and the name of the folder
+#: services/files/src/lib.rs
+msgid "“{text}” in {name}"
+msgstr "{name} içinde “{text}”"
+
+#: services/files/src/lib.rs
+msgid "“{name}” can’t be opened"
+msgstr "“{name}” açılamıyor"
+
+#: services/files/src/ops.rs
+msgid "Copying"
+msgstr "Kopyalanıyor"
+
+#: services/files/src/ops.rs
+msgid "Moving"
+msgstr "Taşınıyor"
+
+#: services/files/src/ops.rs
+msgid "Deleting"
+msgstr "Siliniyor"
+
+#: services/files/src/ops.rs
+msgid "Extracting"
+msgstr "Arşiv açılıyor"
+
+#: services/files/src/ops.rs
+msgid "Compressing"
+msgstr "Sıkıştırılıyor"
+
+#: services/files/src/ops.rs
+msgid "Creating a folder"
+msgstr "Klasör oluşturuluyor"
+
+#: services/files/src/ops.rs
+msgid "In “{folder}”"
+msgstr "Konum: “{folder}”"
+
+#: services/files/src/ops.rs
+msgid "To Home"
+msgstr "Hedef: Ana klasör"
+
+#: services/files/src/ops.rs
+msgid "To “{folder}”"
+msgstr "Hedef: “{folder}”"
+
+#: services/files/src/ops.rs
+msgid "Copying “{name}”"
+msgstr "“{name}” kopyalanıyor"
+
+#: services/files/src/ops.rs
+msgid "Moving “{name}”"
+msgstr "“{name}” taşınıyor"
+
+#: services/files/src/ops.rs
+msgid "Deleting “{name}”"
+msgstr "“{name}” siliniyor"
+
+#: services/files/src/ops.rs
+msgid "Extracting “{name}”"
+msgstr "“{name}” arşivden çıkarılıyor"
+
+#: services/files/src/ops.rs
+msgid "Compressing “{name}”"
+msgstr "“{name}” sıkıştırılıyor"
+
+#: services/files/src/ops.rs
+msgid "Copying {count} item"
+msgid_plural "Copying {count} items"
+msgstr[0] "{count} öge kopyalanıyor"
+msgstr[1] "{count} öge kopyalanıyor"
+
+#: services/files/src/ops.rs
+msgid "Moving {count} item"
+msgid_plural "Moving {count} items"
+msgstr[0] "{count} öge taşınıyor"
+msgstr[1] "{count} öge taşınıyor"
+
+#: services/files/src/ops.rs
+msgid "Deleting {count} item"
+msgid_plural "Deleting {count} items"
+msgstr[0] "{count} öge siliniyor"
+msgstr[1] "{count} öge siliniyor"
+
+#: services/files/src/ops.rs
+msgid "Extracting {count} item"
+msgid_plural "Extracting {count} items"
+msgstr[0] "{count} öge arşivden çıkarılıyor"
+msgstr[1] "{count} öge arşivden çıkarılıyor"
+
+#: services/files/src/ops.rs
+msgid "Compressing {count} item"
+msgid_plural "Compressing {count} items"
+msgstr[0] "{count} öge sıkıştırılıyor"
+msgstr[1] "{count} öge sıkıştırılıyor"
+
+#. {what} is “Copying”, “Moving 3 items” and so on
+#: services/files/src/ops.rs
+msgid "{what}…"
+msgstr "{what}…"
+
+#: services/files/src/ops.rs
+msgid "{what}, {size} so far…"
+msgstr "{what}, şu ana dek {size}…"
+
+#: services/files/src/ops.rs
+msgid "Can’t move “{name}”: {error}"
+msgstr "“{name}” taşınamıyor: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t rename “{name}”: {error}"
+msgstr "“{name}” yeniden adlandırılamıyor: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t delete “{name}”: {error}"
+msgstr "“{name}” silinemiyor: {error}"
+
+#: services/files/src/ops.rs
+msgid "Can’t copy “{name}”: {error}"
+msgstr "“{name}” kopyalanamıyor: {error}"
+
+#: services/files/src/ops.rs
+msgid "you don’t have permission"
+msgstr "izniniz yok"
+
+#: services/files/src/ops.rs
+msgid "the item no longer exists"
+msgstr "öge artık yok"
+
+#: services/files/src/ops.rs
+msgid "there isn’t enough disk space"
+msgstr "yeterli disk alanı yok"
+
+#: services/files/src/ops.rs
+msgid "the disk is read-only"
+msgstr "disk salt okunur"
+
+#: services/files/src/ops.rs
+msgid "an item with this name already exists"
+msgstr "bu adda bir öge zaten var"
+
+#: services/files/src/ops.rs
+msgid "this name isn’t allowed"
+msgstr "bu ada izin verilmiyor"
+
+#: services/files/src/ops.rs
+msgid "its name isn’t valid"
+msgstr "adı geçerli değil"
+
+#: services/files/src/ops.rs
+msgid "a folder can’t be placed inside itself"
+msgstr "bir klasör kendi içine yerleştirilemez"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied"
+msgstr "kopyalanırken değişti"
+
+#: services/files/src/ops.rs
+msgid "it isn’t a regular file"
+msgstr "normal bir dosya değil"
+
+#: services/files/src/ops.rs
+msgid "it changed while it was being copied, so the original was kept"
+msgstr "kopyalanırken değiştiği için özgün öge tutuldu"
+
+#: services/files/src/panel.rs
+msgid "Extra Small"
+msgstr "Çok Küçük"
+
+#: services/files/src/panel.rs
+msgid "Extra Large"
+msgstr "Çok Büyük"
+
+#: services/files/src/panel.rs
+msgid "Huge"
+msgstr "Çok Büyük"
+
+#: services/files/src/panel.rs
+#: services/files/src/work.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} dosya"
+msgstr[1] "{count} dosya"
+
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Modified"
+msgstr "Değiştirilme"
+
+#: services/files/src/panel.rs
+msgid "Created"
+msgstr "Oluşturulma"
+
+#. the folder that a file is in
+#: services/files/src/panel.rs
+#: services/files/src/view/drawing.rs
+msgid "Where"
+msgstr "Konum"
+
+#. the file that an alias leads to
+#: services/files/src/panel.rs
+msgid "Original"
+msgstr "Özgün Öge"
+
+#: services/files/src/panel.rs
+msgid "Can’t change this file: {error}"
+msgstr "Bu dosya değiştirilemiyor: {error}"
+
+#: services/files/src/panel.rs
+msgid "Remove from Sidebar"
+msgstr "Kenar Çubuğundan Çıkar"
+
+#: services/files/src/panel.rs
+msgid "Restore Default Folders"
+msgstr "Varsayılan Klasörleri Geri Yükle"
+
+#: services/files/src/panel.rs
+msgid "Locations"
+msgstr "Konumlar"
+
+#: services/files/src/panel.rs
+msgid "{size}, {count} file"
+msgid_plural "{size}, {count} files"
+msgstr[0] "{size}, {count} dosya"
+msgstr[1] "{size}, {count} dosya"
+
+#. more files are still being counted
+#: services/files/src/panel.rs
+msgid "{size}, {count} file…"
+msgid_plural "{size}, {count} files…"
+msgstr[0] "{size}, {count} dosya…"
+msgstr[1] "{size}, {count} dosya…"
+
+#: services/files/src/sources.rs
+msgid "A name and password are required"
+msgstr "Ad ve parola gerekiyor"
+
+#: services/files/src/sources.rs
+msgid "A password is required"
+msgstr "Parola gerekiyor"
+
+#: services/files/src/sources.rs
+msgid "This action might not be safe"
+msgstr "Bu işlem güvenli olmayabilir"
+
+#: services/files/src/sources.rs
+msgid "The item no longer exists"
+msgstr "Öge artık yok"
+
+#: services/files/src/sources.rs
+msgid "You don’t have permission to do this"
+msgstr "Bunu yapma izniniz yok"
+
+#: services/files/src/sources.rs
+msgid "No connection"
+msgstr "Bağlantı yok"
+
+#: services/files/src/sources.rs
+msgid "An item with this name already exists"
+msgstr "Bu adda bir öge zaten var"
+
+#: services/files/src/sources.rs
+msgid "Not enough disk space"
+msgstr "Yeterli disk alanı yok"
+
+#: services/files/src/sources.rs
+msgid "This location doesn’t support this action"
+msgstr "Bu konum bu işlemi desteklemiyor"
+
+#: services/files/src/sources.rs
+msgid "Canceled"
+msgstr "Vazgeçildi"
+
+#: services/files/src/sources.rs
+msgid "The file is damaged"
+msgstr "Dosya hasarlı"
+
+#: services/files/src/sources.rs
+msgid "The service that provides these files quit"
+msgstr "Bu dosyaları sağlayan servis kapandı"
+
+#: services/files/src/sources.rs
+msgid "The operation couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: services/files/src/sources.rs
+msgid "The service for this location isn’t running"
+msgstr "Bu konumun servisi çalışmıyor"
+
+#: services/files/src/sources.rs
+msgid "Incorrect password"
+msgstr "Parola yanlış"
+
+#: services/files/src/sources.rs
+msgid "The service that creates archives isn’t running"
+msgstr "Arşiv oluşturan servis çalışmıyor"
+
+#: services/files/src/system.rs
+msgid "Locked"
+msgstr "Kilitli"
+
+#: services/files/src/system.rs
+msgid "Executable"
+msgstr "Çalıştırılabilir"
+
+#: services/files/src/system.rs
+msgid "Windows only allows links to be created in Developer Mode"
+msgstr "Windows yalnızca Geliştirici Modu’nda bağlantı oluşturulmasına izin verir"
+
+#: services/files/src/transfer.rs
+#: services/files/src/work.rs
+msgid "Pasting"
+msgstr "Yapıştırılıyor"
+
+#: services/files/src/transfer.rs
+msgid "{count} item skipped: special files, or files that belong outside this folder"
+msgid_plural "{count} items skipped: special files, or files that belong outside this folder"
+msgstr[0] "{count} öge atlandı: özel dosyalar veya bu klasörün dışına ait dosyalar"
+msgstr[1] "{count} öge atlandı: özel dosyalar veya bu klasörün dışına ait dosyalar"
+
+#: services/files/src/transfer.rs
+msgid "This location has no trash"
+msgstr "Bu konumun çöp sepeti yok"
+
+#: services/files/src/transfer.rs
+msgid "“{name}” can’t be modified"
+msgstr "“{name}” değiştirilemiyor"
+
+#: services/files/src/transfer.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Bir klasör kendi içine yerleştirilemez"
+
+#: services/files/src/transfer.rs
+msgid "Some items couldn’t be copied, so the originals were kept"
+msgstr "Bazı ögeler kopyalanamadığı için özgün ögeler tutuldu"
+
+#: services/files/src/transfer.rs
+msgid "Items can’t be moved between these locations"
+msgstr "Bu konumlar arasında öge taşınamaz"
+
+#: services/files/src/transfer.rs
+msgid "It contains items that can’t be copied"
+msgstr "Kopyalanamayan ögeler içeriyor"
+
+#: services/files/src/transfer.rs
+msgid "This type of archive isn’t supported"
+msgstr "Bu arşiv türü desteklenmiyor"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be extracted to a folder on this computer"
+msgstr "Arşivler yalnızca bu bilgisayardaki bir klasöre açılabilir"
+
+#: services/files/src/transfer.rs
+msgid "This archive is empty"
+msgstr "Bu arşiv boş"
+
+#: services/files/src/transfer.rs
+msgid "Archives can only be created on this computer"
+msgstr "Arşivler yalnızca bu bilgisayarda oluşturulabilir"
+
+#: services/files/src/transfer.rs
+msgid "Copy these items to this computer first"
+msgstr "Önce bu ögeleri bu bilgisayara kopyalayın"
+
+#: services/files/src/view/drawing.rs
+msgid "Sidebar"
+msgstr "Kenar Çubuğu"
+
+#: services/files/src/view/drawing.rs
+msgid "Back and Forward"
+msgstr "Geri ve İleri"
+
+#. a button that goes to the folder that this one is in
+#: services/files/src/view/drawing.rs
+msgid "Enclosing Folder"
+msgstr "Üst Klasör"
+
+#: services/files/src/view/drawing.rs
+msgid "Path"
+msgstr "Yol"
+
+#. as icons, a list and so on
+#: services/files/src/view/drawing.rs
+msgctxt "noun"
+msgid "View"
+msgstr "Görünüş"
+
+#: services/files/src/view/drawing.rs
+msgid "Icons"
+msgstr "Simgeler"
+
+#: services/files/src/view/drawing.rs
+msgid "Tree"
+msgstr "Ağaç"
+
+#: services/files/src/view/drawing.rs
+msgid "Columns"
+msgstr "Sütunlar"
+
+#: services/files/src/view.rs
+msgid "Type to search"
+msgstr "Aramak için yazın"
+
+#: services/files/src/view.rs
+msgid "No matching items"
+msgstr "Eşleşen öge yok"
+
+#: services/files/src/view.rs
+msgid "This folder is empty"
+msgstr "Bu klasör boş"
+
+#: services/files/src/work.rs
+msgid "This is a copy. Changes aren’t saved to “{root}”."
+msgstr "Bu bir kopyadır. Değişiklikler “{root}” konumuna kaydedilmez."
+
+#: services/files/src/work.rs
+msgid "No new folder: {error}"
+msgstr "Yeni klasör oluşturulamadı: {error}"
+
+#: services/files/src/work.rs
+msgid "The original location is unknown. Copy the item to a folder instead."
+msgstr "Özgün konum bilinmiyor. Bunun yerine ögeyi bir klasöre kopyalayın."
+
+#: services/files/src/work.rs
+msgid "Extract To"
+msgstr "Arşivi Şuraya Aç"
+
+#: services/files/src/work.rs
+msgid "Extract"
+msgstr "Arşivi Aç"
+
+#: services/files/src/work.rs
+msgid "Can’t change the sidebar: {error}"
+msgstr "Kenar çubuğu değiştirilemiyor: {error}"
+
+#: services/files/src/work.rs
+msgid "Can’t paste: {error}"
+msgstr "Yapıştırılamıyor: {error}"
+
+#: services/files/src/work.rs
+msgid "it is empty"
+msgstr "boş"
+
+#: services/files/src/work.rs
+msgid "it contains no files"
+msgstr "hiç dosya içermiyor"
+
+#: services/files/src/work.rs
+msgid "Can’t create “{name}”: {error}"
+msgstr "“{name}” oluşturulamıyor: {error}"

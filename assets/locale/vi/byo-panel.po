@@ -1,0 +1,305 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/panel/src/calendar.rs
+msgid "All day"
+msgstr "Cả ngày"
+
+#: apps/panel/src/calendar.rs
+msgid "Event"
+msgstr "Sự kiện"
+
+#: apps/panel/src/calendar.rs
+msgid "No events"
+msgstr "Không có sự kiện"
+
+#: apps/panel/src/calendar.rs
+msgid "Open Calendar"
+msgstr "Mở Lịch"
+
+#: apps/panel/src/controls.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h"
+msgstr "{hours} giờ"
+
+#: apps/panel/src/controls.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+#: apps/panel/src/controls.rs
+msgid "{time} until full"
+msgstr "Còn {time} đến khi sạc đầy"
+
+#: apps/panel/src/controls.rs
+msgid "Charging"
+msgstr "Đang sạc"
+
+#: apps/panel/src/controls.rs
+msgid "Fully charged"
+msgstr "Đã sạc đầy"
+
+#: apps/panel/src/controls.rs
+msgid "Plugged in, not charging"
+msgstr "Đã cắm điện, không sạc"
+
+#: apps/panel/src/controls.rs
+msgid "{time} remaining"
+msgstr "Còn {time}"
+
+#: apps/panel/src/controls.rs
+msgid "On battery power"
+msgstr "Đang dùng pin"
+
+#: apps/panel/src/controls.rs
+msgid "Connecting to {name}…"
+msgstr "Đang kết nối với {name}…"
+
+#: apps/panel/src/controls.rs
+#: apps/panel/src/phone/draw.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: apps/panel/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Không làm phiền"
+
+#: apps/panel/src/controls.rs
+msgid "Low Power"
+msgstr "Nguồn điện thấp"
+
+#: apps/panel/src/controls.rs
+msgid "Balanced"
+msgstr "Cân bằng"
+
+#: apps/panel/src/controls.rs
+msgid "Performance"
+msgstr "Hiệu năng"
+
+#: apps/panel/src/draw.rs
+msgid "A camera is in use"
+msgstr "Một camera đang được sử dụng"
+
+#: apps/panel/src/draw.rs
+msgid "“{name}” is in use"
+msgstr "“{name}” đang được sử dụng"
+
+#: apps/panel/src/draw.rs
+#: apps/panel/src/phone/draw.rs
+msgid "No notifications"
+msgstr "Không có thông báo"
+
+#: apps/panel/src/draw.rs
+msgid "Not playing"
+msgstr "Không phát"
+
+#: apps/panel/src/menus.rs
+msgid "Application"
+msgstr "Ứng dụng"
+
+#: apps/panel/src/menus.rs
+#: apps/panel/src/phone.rs
+msgid "Menu"
+msgstr "Menu"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Menus of {app}"
+msgstr "Menu của {app}"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Dark Mode"
+msgstr "Chế độ tối"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Quiet"
+msgstr "Dịu"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Rotate"
+msgstr "Xoay"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Landscape"
+msgstr "Ngang"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Screenshot"
+msgstr "Ảnh chụp màn hình"
+
+#: apps/panel/src/phone/draw.rs
+msgid "Record"
+msgstr "Ghi"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Sleep"
+msgstr "Ngủ"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Restart…"
+msgstr "Khởi động lại…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Shut Down…"
+msgstr "Tắt máy…"
+
+#: apps/panel/src/phone.rs
+#: apps/panel/src/system.rs
+msgid "Log Out…"
+msgstr "Đăng xuất…"
+
+#: apps/panel/src/system.rs
+msgid "About This Computer"
+msgstr "Giới thiệu về máy tính này"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit…"
+msgstr "Buộc thoát…"
+
+#: apps/panel/src/system.rs
+msgid "Lock Screen"
+msgstr "Khóa màn hình"
+
+#: apps/panel/src/system.rs
+msgid "Restart the computer?"
+msgstr "Khởi động lại máy tính?"
+
+#: apps/panel/src/system.rs
+msgid "All apps will close. Unsaved changes will be lost."
+msgstr "Mọi ứng dụng sẽ đóng. Các thay đổi chưa lưu sẽ bị mất."
+
+#: apps/panel/src/system.rs
+msgid "Restart"
+msgstr "Khởi động lại"
+
+#: apps/panel/src/system.rs
+msgid "Shut down the computer?"
+msgstr "Tắt máy tính?"
+
+#: apps/panel/src/system.rs
+msgid "Shut Down"
+msgstr "Tắt máy"
+
+#: apps/panel/src/system.rs
+msgid "Log out?"
+msgstr "Đăng xuất?"
+
+#: apps/panel/src/system.rs
+msgid "Log Out"
+msgstr "Đăng xuất"
+
+#: apps/panel/src/system.rs
+msgid "Force Quit"
+msgstr "Buộc thoát"
+
+#: apps/panel/src/system.rs
+msgid "If an app isn’t responding, select it and choose Force Quit."
+msgstr "Nếu một ứng dụng không phản hồi, hãy chọn ứng dụng đó rồi chọn Buộc thoát."
+
+#: apps/panel/src/system.rs
+msgid "{app} (not responding)"
+msgstr "{app} (không phản hồi)"
+
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done}/{total}"
+
+#. {unit} is what is counted, such as “files”
+#: apps/panel/src/tasks.rs
+msgid "{done} of {total} {unit}"
+msgstr "{done}/{total} {unit}"
+
+#: apps/panel/src/tasks.rs
+msgid "paused"
+msgstr "đã tạm dừng"
+
+#: apps/panel/src/tasks.rs
+msgid "waiting"
+msgstr "đang chờ"
+
+#. How fast something goes: “3 MB/s”
+#: apps/panel/src/tasks.rs
+msgid "{size}/s"
+msgstr "{size}/giây"
+
+#: apps/panel/src/tasks.rs
+msgid "No tasks"
+msgstr "Không có tác vụ"
+
+#: apps/panel/src/tasks.rs
+msgid "Open Task Manager"
+msgstr "Mở Trình quản lý tác vụ"
+
+#: apps/panel/src/tray.rs
+msgid "Now Playing"
+msgstr "Đang phát"
+
+#: apps/panel/src/tray.rs
+msgid "Tasks"
+msgstr "Nhiệm vụ"
+
+#: apps/panel/src/tray.rs
+msgid "Workspaces"
+msgstr "Không gian làm việc"
+
+#: apps/panel/src/tray.rs
+msgid "Windows"
+msgstr "Cửa sổ"
+
+#: apps/panel/src/tray.rs
+msgid "Quick settings"
+msgstr "Cài đặt nhanh"
+
+#: apps/panel/src/tray.rs
+msgid "Weather"
+msgstr "Thời tiết"
+
+#: apps/panel/src/tray.rs
+msgid "Clipboard"
+msgstr "Bảng nhớ tạm"
+
+#: apps/panel/src/tray.rs
+msgid "Input method"
+msgstr "Bộ gõ"
+
+#: apps/panel/src/weather.rs
+msgid "Open Weather"
+msgstr "Mở Thời tiết"
+
+#. The lowest and highest temperature of a day
+#: apps/panel/src/weather.rs
+msgid "Low {low}, high {high}"
+msgstr "Thấp {low}, cao {high}"
+
+#: apps/panel/src/weather.rs
+msgid "Updated {time}"
+msgstr "Đã cập nhật {time}"
+
+#: apps/panel/src/windows.rs
+msgid "Show All Windows"
+msgstr "Hiển thị tất cả cửa sổ"
+
+#: apps/panel/src/windows.rs
+msgid "Show Windows of This App"
+msgstr "Hiển thị cửa sổ của ứng dụng này"
+
+#: apps/panel/src/windows.rs
+msgid "Show Desktop"
+msgstr "Hiển thị màn hình nền"
+
+#: apps/panel/src/windows.rs
+msgid "New Space"
+msgstr "Không gian mới"
+
+#: apps/panel/src/windows.rs
+msgid "Full Screen"
+msgstr "Toàn màn hình"

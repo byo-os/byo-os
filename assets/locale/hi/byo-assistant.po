@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/assistant/src/agent.rs
+msgid "You aren’t signed in to {name}. Sign in to {name} in Agents."
+msgstr "आप {name} में साइन इन नहीं हैं। “एजेंट” ऐप में {name} में साइन इन करें।"
+
+#: services/assistant/src/agent.rs
+msgid "{name} uses another version of the protocol."
+msgstr "{name} प्रोटोकॉल के किसी दूसरे संस्करण का उपयोग करता है।"
+
+#: services/assistant/src/agent.rs
+msgid "{name} declined to do this."
+msgstr "{name} ने यह करने से इनकार किया।"
+
+#: services/assistant/src/agent.rs
+#: services/assistant/src/local.rs
+msgid "The answer is too long."
+msgstr "जवाब बहुत लंबा है।"
+
+#: services/assistant/src/agent.rs
+msgid "{name} stopped before it was done."
+msgstr "{name} काम पूरा होने से पहले रुक गया।"
+
+#: services/assistant/src/agent.rs
+msgid "{name} isn’t installed."
+msgstr "{name} इंस्टॉल नहीं है।"
+
+#: services/assistant/src/agent.rs
+msgid "The agent quit."
+msgstr "एजेंट बंद हो गया।"
+
+#: services/assistant/src/agent.rs
+msgid "{name} took too long."
+msgstr "{name} ने बहुत ज़्यादा समय लिया।"
+
+#: services/assistant/src/panel.rs
+msgid "Insert Below"
+msgstr "नीचे इंसर्ट करें"
+
+#: services/assistant/src/panel.rs
+msgid "Describe your change"
+msgstr "अपने बदलाव का वर्णन करें"
+
+#: services/assistant/src/panel.rs
+msgid "Working…"
+msgstr "काम चल रहा है…"
+
+#: services/assistant/src/panel.rs
+msgid "No mistakes found"
+msgstr "कोई ग़लती नहीं मिली"
+
+#: services/assistant/src/panel.rs
+msgid "The answer is empty"
+msgstr "जवाब ख़ाली है"
+
+#: services/assistant/src/prompts.rs
+msgid "Proofread"
+msgstr "प्रूफ़रीड करें"
+
+#: services/assistant/src/prompts.rs
+msgid "Rewrite"
+msgstr "दोबारा लिखें"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Concise"
+msgstr "संक्षिप्त बनाएँ"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Friendly"
+msgstr "दोस्ताना बनाएँ"
+
+#: services/assistant/src/prompts.rs
+msgid "Make Professional"
+msgstr "पेशेवर बनाएँ"
+
+#: services/assistant/src/prompts.rs
+msgid "Summarize"
+msgstr "सारांश बनाएँ"
+
+#: services/assistant/src/prompts.rs
+msgid "Translate"
+msgstr "अनुवादक"
+
+#: services/assistant/src/prompts.rs
+msgid "Describe Your Change"
+msgstr "बदलाव का वर्णन करें"
+
+#: services/assistant/src/provider.rs
+msgid "This model runs on servers of Ollama (ollama.com), not on this computer."
+msgstr "यह मॉडल इस कंप्यूटर पर नहीं, Ollama (ollama.com) के सर्वर पर चलता है।"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent with {name}, under your account with {company} or the provider that you have set up there."
+msgstr "इसे {name} के ज़रिए आपके {company} खाते से, या उस प्रदाता से भेजा जाता है जिसे आपने वहाँ सेटअप किया है।"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent to the provider that {name} is set up for."
+msgstr "इसे उस प्रदाता को भेजा जाता है जो {name} में सेटअप है।"
+
+#: services/assistant/src/provider.rs
+msgid "{name} runs on this computer, but can send text to other companies, depending on the model and its settings."
+msgstr "{name} इसी कंप्यूटर पर चलता है, लेकिन मॉडल और सेटिंग्ज़ के आधार पर टेक्स्ट दूसरी कंपनियों को भेज सकता है।"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent over an encrypted connection."
+msgstr "इसे एन्क्रिप्ट किए गए कनेक्शन से भेजा जाता है।"
+
+#: services/assistant/src/provider.rs
+msgid "It is sent without encryption, so others in the network can read it."
+msgstr "इसे बिना एन्क्रिप्शन के भेजा जाता है, इसलिए नेटवर्क में दूसरे लोग इसे पढ़ सकते हैं।"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t responding."
+msgstr "{name} जवाब नहीं दे रहा है।"
+
+#: services/assistant/src/provider.rs
+msgid "{name} isn’t running on this computer, or its server is turned off."
+msgstr "{name} इस कंप्यूटर पर नहीं चल रहा है, या उसका सर्वर बंद है।"
+
+#: services/assistant/src/provider.rs
+msgid "{name} has no models on this computer. Download one in {name} first."
+msgstr "{name} में इस कंप्यूटर पर कोई मॉडल नहीं है। पहले {name} में कोई मॉडल डाउनलोड करें।"
+
+#: services/assistant/src/provider.rs
+msgid "The model “{wanted}” isn’t available in {name}. Choose another one in Settings."
+msgstr "मॉडल “{wanted}” {name} में उपलब्ध नहीं है। सेटिंग्ज़ में कोई दूसरा चुनें।"
+
+#: services/assistant/src/provider.rs
+msgid "It can send text to other companies, depending on its settings."
+msgstr "अपनी सेटिंग्ज़ के आधार पर यह टेक्स्ट दूसरी कंपनियों को भेज सकता है।"
+
+#: services/assistant/src/provider.rs
+msgid "It runs on this computer."
+msgstr "यह इसी कंप्यूटर पर चलता है।"
+
+#: services/assistant/src/provider.rs
+msgid "It has no models on this computer yet."
+msgstr "इसमें इस कंप्यूटर पर अभी कोई मॉडल नहीं है।"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to the provider that {name} is set up for."
+msgstr "टेक्स्ट उस प्रदाता को भेजा जाता है जो {name} में सेटअप है।"
+
+#: services/assistant/src/provider.rs
+msgid "Text is sent to {name}."
+msgstr "टेक्स्ट {name} को भेजा जाता है।"
+
+#: services/assistant/src/web.rs
+msgid "The server requires a key, which isn’t supported yet."
+msgstr "सर्वर के लिए कुंजी ज़रूरी है, जो अभी सपोर्ट नहीं की जाती।"
+
+#: services/assistant/src/web.rs
+msgid "The server answered with status {status}."
+msgstr "सर्वर ने स्थिति {status} के साथ जवाब दिया।"
+
+#: services/assistant/src/web.rs
+msgid "This requires curl, which isn’t installed."
+msgstr "इसके लिए curl ज़रूरी है, जो इंस्टॉल नहीं है।"
+
+#: services/assistant/src/writing/translate.rs
+#: services/assistant/src/writing.rs
+msgid "The answer was empty."
+msgstr "जवाब ख़ाली था।"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools are turned off."
+msgstr "लेखन टूल बंद हैं।"
+
+#: services/assistant/src/writing.rs
+msgid "The text you translate is sent to {name}."
+msgstr "आप जिस टेक्स्ट का अनुवाद करते हैं, वह {name} को भेजा जाता है।"
+
+#: services/assistant/src/writing.rs
+msgid "This also allows Writing Tools to send text when you choose one of them."
+msgstr "इससे लेखन टूल को भी टेक्स्ट भेजने की अनुमति मिलती है, जब आप उनमें से कोई चुनते हैं।"
+
+#: services/assistant/src/writing.rs
+msgid "Writing Tools will send the text you select, or all text in the field if nothing is selected, to {name}."
+msgstr "लेखन टूल आपका चुना गया टेक्स्ट, या कुछ न चुना होने पर फ़ील्ड का पूरा टेक्स्ट, {name} को भेजेंगे।"
+
+#: services/assistant/src/writing.rs
+msgid "Text is only sent when you choose a writing tool or translate something."
+msgstr "टेक्स्ट सिर्फ़ तभी भेजा जाता है जब आप कोई लेखन टूल चुनते हैं या कुछ अनुवाद करते हैं।"
+
+#: services/assistant/src/writing.rs
+msgid "To keep it on this computer, choose a model in an app such as Ollama or LM Studio."
+msgstr "इसे इसी कंप्यूटर पर रखने के लिए Ollama या LM Studio जैसे ऐप में कोई मॉडल चुनें।"
+
+#: services/assistant/src/writing.rs
+msgid "Send text to {name}?"
+msgstr "{name} को टेक्स्ट भेजें?"
+
+#: services/assistant/src/writing.rs
+msgid "Send Text"
+msgstr "टेक्स्ट भेजें"
+
+#: services/assistant/src/writing.rs
+msgid "Use {name} on This Computer"
+msgstr "इस कंप्यूटर पर {name} का उपयोग करें"

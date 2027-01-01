@@ -1,0 +1,177 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: apps/terminal/src/main.rs
+msgid "Share Selection…"
+msgstr "Поширити вибране…"
+
+#: apps/terminal/src/main.rs
+msgctxt "menu"
+msgid "Shell"
+msgstr "Оболонка"
+
+#: apps/terminal/src/main.rs
+msgid "Secure Keyboard Entry"
+msgstr "Захищене введення з клавіатури"
+
+#: apps/terminal/src/main.rs
+msgid "Bigger"
+msgstr "Більший"
+
+#: apps/terminal/src/main.rs
+msgid "Smaller"
+msgstr "Менший"
+
+#: apps/terminal/src/main.rs
+msgid "Default Size"
+msgstr "Типовий розмір"
+
+#: apps/terminal/src/main.rs
+msgid "Show Previous Tab"
+msgstr "Показати попередню вкладку"
+
+#: apps/terminal/src/main.rs
+msgid "Show Next Tab"
+msgstr "Показати наступну вкладку"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Show All Tabs"
+msgstr "Показати всі вкладки"
+
+#: apps/terminal/src/main.rs
+msgid "Secure entry"
+msgstr "Захищене введення"
+
+#: apps/terminal/src/main.rs
+#: apps/terminal/src/touch.rs
+msgid "Terminal"
+msgstr "Термінал"
+
+#: apps/terminal/src/main.rs
+msgid "New Window On"
+msgstr "Нове вікно на"
+
+#: apps/terminal/src/main.rs
+msgid "Close while “{one}” is running?"
+msgstr "Закрити, поки працює «{one}»?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit this program."
+msgstr "Закриття завершить роботу цієї програми."
+
+#: apps/terminal/src/main.rs
+msgid "Close while {count} program is running?"
+msgid_plural "Close while {count} programs are running?"
+msgstr[0] "Закрити, поки працює {count} програма?"
+msgstr[1] "Закрити, поки працюють {count} програми?"
+msgstr[2] "Закрити, поки працюють {count} програм?"
+
+#: apps/terminal/src/main.rs
+msgid "Closing will quit these programs: {programs}"
+msgstr "Закриття завершить роботу цих програм: {programs}"
+
+#: apps/terminal/src/main.rs
+msgid "Crashed: {reason}. Press any key to close."
+msgstr "Збій: {reason}. Натисніть будь-яку клавішу, щоб закрити."
+
+#: apps/terminal/src/main.rs
+msgid "No console available: {error}. Press any key to close."
+msgstr "Консоль недоступна: {error}. Натисніть будь-яку клавішу, щоб закрити."
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for the passphrase…"
+msgstr "Очікування парольної фрази…"
+
+#: apps/terminal/src/main.rs
+msgid "Waiting for “{name}”. Allow access on “{name}” to open a terminal."
+msgstr "Очікування «{name}». Дозвольте доступ на пристрої «{name}», щоб відкрити термінал."
+
+#: apps/terminal/src/main.rs
+msgid "Connecting to “{name}”…"
+msgstr "З’єднання з «{name}»…"
+
+#: apps/terminal/src/main.rs
+msgid "Press Return to reconnect."
+msgstr "Натисніть Return, щоб з’єднатися знову."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start ssh: {error}."
+msgstr "Не вдалося запустити ssh: {error}."
+
+#: apps/terminal/src/main.rs
+msgid "Can’t start {name}: {error}"
+msgstr "Не вдалося запустити {name}: {error}"
+
+#: apps/terminal/src/main.rs
+msgid "Press any key to close"
+msgstr "Натисніть будь-яку клавішу, щоб закрити"
+
+#: apps/terminal/src/main.rs
+msgid "Connection to “{name}” lost."
+msgstr "З’єднання з «{name}» втрачено."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended with code {code}. Press any key to close."
+msgstr "Процес завершився з кодом {code}. Натисніть будь-яку клавішу, щоб закрити."
+
+#: apps/terminal/src/main.rs
+msgid "Process ended. Press any key to close."
+msgstr "Процес завершився. Натисніть будь-яку клавішу, щоб закрити."
+
+#: apps/terminal/src/main.rs
+msgid "In Terminal"
+msgstr "У Терміналі"
+
+#: apps/terminal/src/remote.rs
+msgid "Couldn’t connect to “{name}”."
+msgstr "Не вдалося з’єднатися з «{name}»."
+
+#: apps/terminal/src/settings.rs
+msgid "1,000 lines"
+msgstr "1 000 рядків"
+
+#: apps/terminal/src/settings.rs
+msgid "5,000 lines"
+msgstr "5 000 рядків"
+
+#: apps/terminal/src/settings.rs
+msgid "10,000 lines"
+msgstr "10 000 рядків"
+
+#: apps/terminal/src/settings.rs
+msgid "Scrollback"
+msgstr "Історія виведення"
+
+#: apps/terminal/src/settings.rs
+msgid "Output that you can scroll back to"
+msgstr "Виведення, до якого можна прокрутити назад"
+
+#: apps/terminal/src/settings.rs
+msgid "New windows open in"
+msgstr "Нові вікна відкриваються в"
+
+#: apps/terminal/src/settings.rs
+msgid "Home folder"
+msgstr "Домашня папка"
+
+#: apps/terminal/src/settings.rs
+msgid "Shell"
+msgstr "Оболонка"
+
+#: apps/terminal/src/settings.rs
+msgid "Applies to new tabs"
+msgstr "Застосовується до нових вкладок"
+
+#: apps/terminal/src/settings.rs
+msgid "Confirm before closing"
+msgstr "Підтверджувати закриття"
+
+#: apps/terminal/src/settings.rs
+msgid "When a program is still running"
+msgstr "Коли програма ще працює"

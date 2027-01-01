@@ -1,0 +1,240 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/disk-usage/src/draw.rs
+msgid "New Scan"
+msgstr "Ny genomsökning"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Folder…"
+msgstr "Genomsök mapp …"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Again"
+msgstr "Genomsök igen"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Stop Scanning"
+msgstr "Stoppa genomsökning"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Scan Selected Folder Again"
+msgstr "Genomsök markerad mapp igen"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Copy Path"
+msgstr "Kopiera sökväg"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List and Map"
+msgstr "Lista och karta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map Only"
+msgstr "Endast karta"
+
+#: apps/disk-usage/src/draw.rs
+msgid "List Only"
+msgstr "Endast lista"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Select Enclosing Folder"
+msgstr "Markera överordnad mapp"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Toggle Sidebar"
+msgstr "Visa eller göm sidofältet"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Disk Usage"
+msgstr "Skivanvändning"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Kinds"
+msgstr "Typer"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Map of files"
+msgstr "Karta över filer"
+
+#: apps/disk-usage/src/draw.rs
+msgid "View"
+msgstr "Visning"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Volumes"
+msgstr "Volymer"
+
+#: apps/disk-usage/src/draw.rs
+msgid "No volumes found"
+msgstr "Inga volymer hittades"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scan"
+msgstr "Genomsök"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other folder"
+msgstr "Annan mapp"
+
+#: apps/disk-usage/src/draw.rs
+msgid "{free} available of {total}"
+msgstr "{free} ledigt av {total}"
+
+#: apps/disk-usage/src/draw.rs
+#: apps/disk-usage/src/main.rs
+msgid "Scanning “{name}”"
+msgstr "Genomsöker ”{name}”"
+
+#: apps/disk-usage/src/draw.rs
+msgid "“{name}” couldn’t be read."
+msgstr "Det gick inte att läsa ”{name}”."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Some folders couldn’t be read, so their sizes are missing."
+msgstr "Vissa mappar kunde inte läsas, så deras storlekar saknas."
+
+#: apps/disk-usage/src/draw.rs
+msgid "The scan was stopped, so sizes are incomplete."
+msgstr "Genomsökningen stoppades, så storlekarna är ofullständiga."
+
+#: apps/disk-usage/src/draw.rs
+msgid "Can’t be read"
+msgstr "Kan inte läsas"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Other volume"
+msgstr "Annan volym"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Counted elsewhere"
+msgstr "Räknas på annan plats"
+
+#: apps/disk-usage/src/draw.rs
+msgid "In the cloud"
+msgstr "I molnet"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Not scanned"
+msgstr "Inte genomsökt"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Link"
+msgstr "Länk"
+
+#: apps/disk-usage/src/draw.rs
+msgid "Small files in {path}"
+msgstr "Små filer i {path}"
+
+#: apps/disk-usage/src/history.rs
+msgid "Undo Move to Trash"
+msgstr "Ångra flytt till papperskorgen"
+
+#: apps/disk-usage/src/history.rs
+msgid "Redo Move to Trash"
+msgstr "Gör om flytt till papperskorgen"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t restore “{name}”"
+msgstr "Det gick inte att återställa ”{name}”"
+
+#: apps/disk-usage/src/history.rs
+msgid "Couldn’t move “{name}” to the Trash"
+msgstr "Det gick inte att flytta ”{name}” till papperskorgen"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Audio"
+msgstr "Ljud"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Images"
+msgstr "Bilder"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Archives and disk images"
+msgstr "Arkiv och skivavbilder"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Applications"
+msgstr "Program"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Source code"
+msgstr "Källkod"
+
+#: apps/disk-usage/src/kinds.rs
+msgid "Data"
+msgstr "Data"
+
+#: apps/disk-usage/src/main.rs
+msgid "“{name}” can’t be opened"
+msgstr "”{name}” kan inte öppnas"
+
+#: apps/disk-usage/src/main.rs
+msgid "Its name contains characters that aren’t supported."
+msgstr "Namnet innehåller tecken som inte stöds."
+
+#: apps/disk-usage/src/main.rs
+msgid "Choose Folder"
+msgstr "Välj mapp"
+
+#: apps/disk-usage/src/main.rs
+msgid "Moved “{name}” to the Trash. Empty the Trash to free up its space."
+msgstr "Flyttade ”{name}” till papperskorgen. Töm papperskorgen för att frigöra utrymmet."
+
+#: apps/disk-usage/src/main.rs
+msgid "There’s no app for this kind of file."
+msgstr "Det finns ingen app för den här typen av fil."
+
+#: apps/disk-usage/src/main.rs
+msgid "Couldn’t open the item"
+msgstr "Det gick inte att öppna objektet"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Sizes"
+msgstr "Storlekar"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Size on disk"
+msgstr "Storlek på skivan"
+
+#: apps/disk-usage/src/settings.rs
+msgid "File size"
+msgstr "Filstorlek"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Include other volumes"
+msgstr "Ta med andra volymer"
+
+#: apps/disk-usage/src/settings.rs
+msgid "Applies to the next scan"
+msgstr "Gäller nästa genomsökning"
+
+#: apps/disk-usage/src/words.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} fil"
+msgstr[1] "{count} filer"
+
+#: apps/disk-usage/src/words.rs
+msgid "<{number}%"
+msgstr "< {number} %"
+
+#: apps/disk-usage/src/words.rs
+msgid "{number}%"
+msgstr "{number} %"

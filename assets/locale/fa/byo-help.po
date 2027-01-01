@@ -1,0 +1,162 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/help/src/draw.rs
+msgid "Copy Page"
+msgstr "رونوشت صفحه"
+
+#: apps/help/src/draw.rs
+msgid "Search All Topics"
+msgstr "جستجو در همهٔ موضوع‌ها"
+
+#: apps/help/src/draw.rs
+msgid "Welcome"
+msgstr "خوش آمدید"
+
+#: apps/help/src/draw.rs
+msgid "Topics"
+msgstr "موضوع‌ها"
+
+#: apps/help/src/draw.rs
+msgid "Go"
+msgstr "برو"
+
+#: apps/help/src/draw.rs
+msgid "Contents"
+msgstr "فهرست مطالب"
+
+#: apps/help/src/draw.rs
+#: apps/help/src/lib.rs
+msgid "Manual Pages"
+msgstr "صفحه‌های راهنمای man"
+
+#: apps/help/src/draw.rs
+msgid "Not found"
+msgstr "یافت نشد"
+
+#: apps/help/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number} از {total}"
+
+#: apps/help/src/draw.rs
+msgid "{count} found"
+msgid_plural "{count} found"
+msgstr[0] "{count} مورد یافت شد"
+msgstr[1] "{count} مورد یافت شد"
+
+#: apps/help/src/draw.rs
+msgid "Find on this page"
+msgstr "یافتن در این صفحه"
+
+#: apps/help/src/draw.rs
+msgid "No results for “{text}”"
+msgstr "نتیجه‌ای برای «{text}» نیست"
+
+#: apps/help/src/draw.rs
+msgid "No Pages"
+msgstr "صفحه‌ای نیست"
+
+#: apps/help/src/lib.rs
+msgid "{count} result"
+msgid_plural "{count} results"
+msgstr[0] "{count} نتیجه"
+msgstr[1] "{count} نتیجه"
+
+#: apps/help/src/lib.rs
+msgid "Search Results"
+msgstr "نتایج جستجو"
+
+#: apps/help/src/lib.rs
+msgid "{count} page"
+msgid_plural "{count} pages"
+msgstr[0] "{count} صفحه"
+msgstr[1] "{count} صفحه"
+
+#: apps/help/src/lib.rs
+msgid "Basics"
+msgstr "مقدمات"
+
+#: apps/help/src/lib.rs
+msgid "Apps"
+msgstr "برنامه‌ها"
+
+#: apps/help/src/lib.rs
+msgid "Manual"
+msgstr "دستی"
+
+#: apps/help/src/lib.rs
+msgid "“{name}” couldn’t be opened"
+msgstr "«{name}» باز نشد"
+
+#: apps/help/src/lib.rs
+msgid "The page may be missing or damaged."
+msgstr "شاید صفحه وجود نداشته باشد یا آسیب دیده باشد."
+
+#: apps/help/src/lib.rs
+msgid "Choose a topic from the sidebar, or search for one."
+msgstr "موضوعی را از نوار کناری انتخاب کنید، یا جستجو کنید."
+
+#: apps/help/src/lib.rs
+msgid "No Help for This Topic"
+msgstr "راهنمایی برای این موضوع نیست"
+
+#: apps/help/src/manual.rs
+msgid "Commands"
+msgstr "فرمان‌ها"
+
+#: apps/help/src/manual.rs
+msgid "System Administration"
+msgstr "مدیریت سامانه"
+
+#: apps/help/src/manual.rs
+msgid "File Formats"
+msgstr "قالب‌های پرونده"
+
+#: apps/help/src/manual.rs
+msgid "Overviews and Conventions"
+msgstr "مرورها و قراردادها"
+
+#: apps/help/src/manual.rs
+msgid "Games"
+msgstr "بازی‌ها"
+
+#: apps/help/src/manual.rs
+msgid "System Calls"
+msgstr "فراخوان‌های سیستمی"
+
+#: apps/help/src/manual.rs
+msgid "Library Functions"
+msgstr "توابع کتابخانه‌ای"
+
+#: apps/help/src/manual.rs
+msgid "Kernel Functions"
+msgstr "توابع هسته"
+
+#: apps/help/src/manual.rs
+msgid "Tcl Commands"
+msgstr "فرمان‌های Tcl"
+
+#: apps/help/src/manual.rs
+msgid "Local Pages"
+msgstr "صفحه‌های محلی"
+
+#: apps/help/src/manual.rs
+msgid "There is no such page"
+msgstr "چنین صفحه‌ای وجود ندارد"
+
+#: apps/help/src/manual.rs
+msgid "There is no such file"
+msgstr "چنین پرونده‌ای وجود ندارد"
+
+#: apps/help/src/manual.rs
+msgid "The page is missing or empty"
+msgstr "صفحه وجود ندارد یا خالی است"
+
+#: apps/help/src/manual.rs
+msgid "It took too long"
+msgstr "بیش از حد طول کشید"

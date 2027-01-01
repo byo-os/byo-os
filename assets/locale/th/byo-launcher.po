@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} — จาก {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} — จากโทรศัพท์"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "แอปทั้งหมด"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "อินเทอร์เน็ต"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "สำนักงาน"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "กราฟิก"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "เสียงและวิดีโอ"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "การพัฒนา"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "เกม"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "การศึกษา"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "ยูทิลิตี้"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "ปักหมุดไว้"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "บ้าน"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "เปิดในไฟล์"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "เปิดหน้าต่างของ {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "เลิกจัดกลุ่ม"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "เอาออกจาก Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "เพิ่มไปยัง Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "แสดงหน้าต่างทั้งหมด"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "แสดงคอนโซล"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "เก็บไว้ใน Dock หรือแถบงาน"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "เก็บไว้ใน Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "เก็บไว้ในแถบงาน"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "แสดงเดสก์ท็อป"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "วางไว้ทางซ้าย"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "วางไว้ด้านล่าง"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "วางไว้ทางขวา"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "วางไว้ด้านบน"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "ซ่อนโดยอัตโนมัติ"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "แสดงพื้นหลัง"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "ย่อหน้าต่างลงในไอคอนแอป"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "เอาออกจากแถบงาน"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "แสดงไฟล์บนเดสก์ท็อป"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "ไอคอน"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "โฟลเดอร์"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "ไม่มีแอปที่ปักหมุด"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "ย่อหน้าต่าง"

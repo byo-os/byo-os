@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Bu türde arşiv oluşturulamaz"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Başka bir program aynı anda arşivi değiştirdi"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Bir klasör kendi içine yerleştirilemez"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Bu öge yalnızca başka bir ögenin bağlantısı"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Yeterli disk alanı yok. İçerik {size} gerektiriyor."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "“{name}” yalnızca {small} ama içeriği en az {size} gerektiriyor. Diski doldurmak için hazırlanmış olabilir."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "ZIP arşivi"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z arşivi"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar arşivi"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar arşivi, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "{format} ile sıkıştırılmış"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format} arşivi"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "Bu dosya boş"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Bu arşiv türü desteklenmiyor"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Bu arşiv çok fazla dosya içeriyor"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Bu arşiv türü için libarchive gerekiyor ama yüklü değil"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "Parola korumalı RAR arşivleri desteklenmiyor"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "“{name}” değiştirilemiyor"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Bu ad bir arşivde kullanılamaz"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "Arşiv değişti. Yeniden deneyin."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Bu bir arşiv değil"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Bu arşiv hasarlı veya eksik"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Bu arşiv parola gerektiriyor"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Parola yanlış"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "İşlem tamamlanamadı: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Bu arşiv desteklenmeyen özellikler kullanıyor"

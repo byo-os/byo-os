@@ -1,0 +1,325 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/keyring/src/draw.rs
+msgid "Share Website…"
+msgstr "แชร์เว็บไซต์…"
+
+#: apps/keyring/src/draw.rs
+msgid "New Password"
+msgstr "รหัสผ่านใหม่"
+
+#: apps/keyring/src/draw.rs
+msgid "New Vault…"
+msgstr "ตู้นิรภัยใหม่…"
+
+#: apps/keyring/src/draw.rs
+msgid "Open KeePass File…"
+msgstr "เปิดไฟล์ KeePass…"
+
+#: apps/keyring/src/draw.rs
+msgid "Import Passwords…"
+msgstr "นำเข้ารหัสผ่าน…"
+
+#: apps/keyring/src/draw.rs
+msgid "Change Vault Password…"
+msgstr "เปลี่ยนรหัสผ่านตู้นิรภัย…"
+
+#: apps/keyring/src/draw.rs
+msgid "Lock"
+msgstr "ล็อก"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy User Name"
+msgstr "คัดลอกชื่อผู้ใช้"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Copy Password"
+msgstr "คัดลอกรหัสผ่าน"
+
+#: apps/keyring/src/draw.rs
+msgid "Copy Code"
+msgstr "คัดลอกรหัส"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Open Website"
+msgstr "เปิดเว็บไซต์"
+
+#: apps/keyring/src/draw.rs
+#: apps/keyring/src/main.rs
+msgid "Passwords"
+msgstr "รหัสผ่าน"
+
+#: apps/keyring/src/draw.rs
+msgid "With codes"
+msgstr "มีรหัสยืนยัน"
+
+#: apps/keyring/src/draw.rs
+msgid "Weak or reused"
+msgstr "คาดเดาง่ายหรือใช้ซ้ำ"
+
+#: apps/keyring/src/draw.rs
+msgid "Deleted"
+msgstr "ลบแล้ว"
+
+#: apps/keyring/src/draw.rs
+msgid "Keep your passwords in one place"
+msgstr "เก็บรหัสผ่านของคุณไว้ในที่เดียว"
+
+#: apps/keyring/src/draw.rs
+msgid "Your passwords are kept in an encrypted file on this computer that only you can unlock. Other apps that support KeePass files can use it, too."
+msgstr "รหัสผ่านของคุณจะเก็บอยู่ในไฟล์ที่เข้ารหัสบนคอมพิวเตอร์เครื่องนี้ซึ่งคุณเท่านั้นปลดล็อกได้ แอปอื่นที่รองรับไฟล์ KeePass ก็ใช้ไฟล์นี้ได้เช่นกัน"
+
+#: apps/keyring/src/draw.rs
+msgid "Create Vault"
+msgstr "สร้างตู้นิรภัย"
+
+#: apps/keyring/src/draw.rs
+msgid "Open Existing File…"
+msgstr "เปิดไฟล์ที่มีอยู่…"
+
+#: apps/keyring/src/draw.rs
+msgid "“{name}” is locked"
+msgstr "“{name}” ล็อกอยู่"
+
+#: apps/keyring/src/draw.rs
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+#: apps/keyring/src/draw.rs
+msgid "No Passwords"
+msgstr "ไม่มีรหัสผ่าน"
+
+#: apps/keyring/src/draw.rs
+msgid "No Password Selected"
+msgstr "ไม่ได้เลือกรหัสผ่าน"
+
+#: apps/keyring/src/draw.rs
+msgid "This password is easy to guess. Change it on the website or in the app, then update it here."
+msgstr "รหัสผ่านนี้เดาง่าย เปลี่ยนบนเว็บไซต์หรือในแอป แล้วอัปเดตที่นี่"
+
+#: apps/keyring/src/draw.rs
+msgid "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
+msgstr "คุณใช้รหัสผ่านนี้ที่อื่นด้วย หากมีคนรู้ บัญชีเหล่านี้ทั้งหมดจะมีความเสี่ยง"
+
+#: apps/keyring/src/draw.rs
+msgid "User name"
+msgstr "ชื่อผู้ใช้"
+
+#: apps/keyring/src/draw.rs
+msgid "Website"
+msgstr "เว็บไซต์"
+
+#: apps/keyring/src/draw.rs
+msgid "Notes"
+msgstr "โน้ต"
+
+#: apps/keyring/src/draw.rs
+msgid "You can paste it for 30 seconds."
+msgstr "คุณวางได้ภายใน 30 วินาที"
+
+#: apps/keyring/src/draw.rs
+msgid "Changed on {time}"
+msgstr "เปลี่ยนเมื่อ {time}"
+
+#: apps/keyring/src/draw.rs
+msgid "Code"
+msgstr "รหัส"
+
+#. Seconds that are left
+#: apps/keyring/src/draw.rs
+msgid "{count} s"
+msgstr "{count} วินาที"
+
+#: apps/keyring/src/draw.rs
+msgid "Edit Password"
+msgstr "แก้ไขรหัสผ่าน"
+
+#: apps/keyring/src/draw.rs
+msgid "Generate"
+msgstr "สร้าง"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, {group}"
+msgstr "เช่น {group}"
+
+#: apps/keyring/src/draw.rs
+msgid "For example, Work"
+msgstr "เช่น ที่ทำงาน"
+
+#: apps/keyring/src/draw.rs
+msgid "Website or app"
+msgstr "เว็บไซต์หรือแอป"
+
+#: apps/keyring/src/draw.rs
+msgid "Or email address"
+msgstr "หรือที่อยู่อีเมล"
+
+#: apps/keyring/src/draw.rs
+msgid "Setup key"
+msgstr "กุญแจตั้งค่า"
+
+#: apps/keyring/src/draw.rs
+msgid "Shown by the website with its QR code"
+msgstr "เว็บไซต์แสดงไว้พร้อมกับคิวอาร์โค้ด"
+
+#: apps/keyring/src/draw.rs
+msgid "Group"
+msgstr "กลุ่ม"
+
+#: apps/keyring/src/draw.rs
+msgid "Secret"
+msgstr "ข้อมูลลับ"
+
+#: apps/keyring/src/draw.rs
+msgid "Value"
+msgstr "ค่า"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Field"
+msgstr "เพิ่มช่อง"
+
+#: apps/keyring/src/draw.rs
+msgid "Add Secret Field"
+msgstr "เพิ่มช่องข้อมูลลับ"
+
+#: apps/keyring/src/draw.rs
+msgid "Undo Delete"
+msgstr "เลิกทำการลบ"
+
+#: apps/keyring/src/draw.rs
+msgid "Redo Delete"
+msgstr "ทำการลบกลับมาใหม่"
+
+#: apps/keyring/src/main.rs
+msgid "Permanently delete this password?"
+msgstr "ลบรหัสผ่านนี้อย่างถาวรหรือไม่"
+
+#: apps/keyring/src/main.rs
+msgid "You can’t undo this action."
+msgstr "คุณเลิกทำการทำงานนี้ไม่ได้"
+
+#: apps/keyring/src/main.rs
+msgid "You have unsaved changes"
+msgstr "คุณมีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
+
+#: apps/keyring/src/main.rs
+msgid "Save or cancel your changes first."
+msgstr "บันทึกหรือยกเลิกการเปลี่ยนแปลงก่อน"
+
+#: apps/keyring/src/main.rs
+msgid "CSV files"
+msgstr "ไฟล์ CSV"
+
+#: apps/keyring/src/main.rs
+msgid "Import Passwords"
+msgstr "นำเข้ารหัสผ่าน"
+
+#: apps/keyring/src/main.rs
+msgid "Open KeePass File"
+msgstr "เปิดไฟล์ KeePass"
+
+#: apps/keyring/src/main.rs
+msgid "Passwords {number}"
+msgstr "รหัสผ่าน {number}"
+
+#: apps/keyring/src/main.rs
+msgid "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+msgstr "บริการรหัสผ่านไม่ได้ทำงานอยู่ หรือแอปรหัสผ่านไม่ได้รับอนุญาตให้ใช้บริการนี้"
+
+#: apps/keyring/src/main.rs
+msgid "The item no longer exists."
+msgstr "ไม่มีรายการนี้แล้ว"
+
+#: apps/keyring/src/main.rs
+msgid "The item doesn’t contain this information."
+msgstr "รายการนี้ไม่มีข้อมูลนี้"
+
+#: apps/keyring/src/main.rs
+msgid "The vault no longer exists."
+msgstr "ไม่มีตู้นิรภัยนี้แล้ว"
+
+#: apps/keyring/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "ดำเนินการไม่สำเร็จ"
+
+#: apps/keyring/src/main.rs
+msgid "Imported {count} password"
+msgid_plural "Imported {count} passwords"
+msgstr[0] "นำเข้าแล้ว {count} รหัสผ่าน"
+
+#: apps/keyring/src/main.rs
+msgid "Delete the original file. The passwords in it can be read by anyone."
+msgstr "ลบไฟล์ต้นฉบับ เพราะทุกคนอ่านรหัสผ่านในไฟล์นั้นได้"
+
+#: apps/keyring/src/settings.rs
+msgid "1 minute"
+msgstr "1 นาที"
+
+#: apps/keyring/src/settings.rs
+msgid "5 minutes"
+msgstr "5 นาที"
+
+#: apps/keyring/src/settings.rs
+msgid "10 minutes"
+msgstr "10 นาที"
+
+#: apps/keyring/src/settings.rs
+msgid "30 minutes"
+msgstr "30 นาที"
+
+#: apps/keyring/src/settings.rs
+msgid "1 hour"
+msgstr "1 ชั่วโมง"
+
+#: apps/keyring/src/settings.rs
+msgid "12 characters"
+msgstr "12 อักขระ"
+
+#: apps/keyring/src/settings.rs
+msgid "16 characters"
+msgstr "16 อักขระ"
+
+#: apps/keyring/src/settings.rs
+msgid "20 characters"
+msgstr "20 อักขระ"
+
+#: apps/keyring/src/settings.rs
+msgid "32 characters"
+msgstr "32 อักขระ"
+
+#: apps/keyring/src/settings.rs
+msgid "64 characters"
+msgstr "64 อักขระ"
+
+#: apps/keyring/src/settings.rs
+msgid "Lock automatically after"
+msgstr "ล็อกโดยอัตโนมัติหลังจาก"
+
+#: apps/keyring/src/settings.rs
+msgid "New passwords"
+msgstr "รหัสผ่านใหม่"
+
+#: apps/keyring/src/settings.rs
+msgid "Length"
+msgstr "ความยาว"
+
+#: apps/keyring/src/settings.rs
+msgid "Include symbols"
+msgstr "รวมสัญลักษณ์"
+
+#: apps/keyring/src/settings.rs
+msgid "Avoid similar characters"
+msgstr "เลี่ยงอักขระที่คล้ายกัน"
+
+#: apps/keyring/src/settings.rs
+msgid "Such as 0 and O"
+msgstr "เช่น 0 กับ O"

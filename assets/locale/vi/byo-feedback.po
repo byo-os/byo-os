@@ -1,0 +1,184 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/feedback/src/draw.rs
+msgid "New Feedback"
+msgstr "Phản hồi mới"
+
+#: apps/feedback/src/draw.rs
+msgid "Save to File…"
+msgstr "Lưu vào tệp…"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem Report"
+msgstr "Báo cáo sự cố"
+
+#: apps/feedback/src/draw.rs
+msgid "Feedback Assistant"
+msgstr "Trợ lý phản hồi"
+
+#: apps/feedback/src/draw.rs
+msgid "Related to"
+msgstr "Liên quan đến"
+
+#: apps/feedback/src/draw.rs
+msgid "Included in the report. You can change or delete anything here."
+msgstr "Được đưa vào báo cáo. Bạn có thể thay đổi hoặc xóa bất kỳ nội dung nào ở đây."
+
+#: apps/feedback/src/draw.rs
+msgid "What you were doing when it happened"
+msgstr "Bạn đang làm gì khi sự cố xảy ra"
+
+#: apps/feedback/src/draw.rs
+msgid "What you did, what you expected, and what happened instead"
+msgstr "Bạn đã làm gì, mong đợi điều gì và điều gì đã xảy ra"
+
+#: apps/feedback/src/draw.rs
+msgid "What you want to do, and what could be better"
+msgstr "Bạn muốn làm gì và điều gì có thể tốt hơn"
+
+#: apps/feedback/src/draw.rs
+msgid "Problem"
+msgstr "Sự cố"
+
+#: apps/feedback/src/draw.rs
+msgid "Suggestion"
+msgstr "Đề xuất"
+
+#: apps/feedback/src/draw.rs
+msgid "Collecting details…"
+msgstr "Đang thu thập chi tiết…"
+
+#: apps/feedback/src/draw.rs
+msgid "The service “{name}” quit unexpectedly"
+msgstr "Dịch vụ “{name}” đã thoát đột ngột"
+
+#: apps/feedback/src/draw.rs
+msgid "“{app}” quit unexpectedly"
+msgstr "“{app}” đã thoát đột ngột"
+
+#: apps/feedback/src/draw.rs
+msgid "Describe what happened to help fix this problem."
+msgstr "Mô tả điều đã xảy ra để giúp khắc phục sự cố này."
+
+#: apps/feedback/src/draw.rs
+msgid "Included only if you save the report to a file"
+msgstr "Chỉ được bao gồm nếu bạn lưu báo cáo vào tệp"
+
+#: apps/feedback/src/draw.rs
+msgid "Screenshot"
+msgstr "Ảnh chụp màn hình"
+
+#: apps/feedback/src/draw.rs
+msgid "Remove Screenshot"
+msgstr "Gỡ bỏ ảnh chụp màn hình"
+
+#: apps/feedback/src/draw.rs
+msgid "This report is too long for GitHub. Shorten it by about {count} character, or save it to a file."
+msgid_plural "This report is too long for GitHub. Shorten it by about {count} characters, or save it to a file."
+msgstr[0] "Báo cáo này quá dài đối với GitHub. Hãy rút ngắn khoảng {count} ký tự hoặc lưu vào tệp."
+
+#: apps/feedback/src/draw.rs
+msgid "Nothing is sent until you confirm."
+msgstr "Không có gì được gửi cho đến khi bạn xác nhận."
+
+#: apps/feedback/src/draw.rs
+msgid "Reopen"
+msgstr "Mở lại"
+
+#: apps/feedback/src/draw.rs
+msgid "Report on GitHub"
+msgstr "Báo cáo trên GitHub"
+
+#: apps/feedback/src/main.rs
+msgid "Discard this report?"
+msgstr "Bỏ báo cáo này?"
+
+#: apps/feedback/src/main.rs
+msgid "Your changes will be lost."
+msgstr "Các thay đổi của bạn sẽ bị mất."
+
+#: apps/feedback/src/main.rs
+msgid "Discard"
+msgstr "Bỏ"
+
+#: apps/feedback/src/main.rs
+msgid "The app couldn’t be opened."
+msgstr "Không thể mở ứng dụng."
+
+#: apps/feedback/src/main.rs
+msgid "The page couldn’t be opened. Save the report to a file instead."
+msgstr "Không thể mở trang. Hãy lưu báo cáo vào tệp."
+
+#: apps/feedback/src/main.rs
+msgid "Opened in your browser. Submit the report there."
+msgstr "Đã mở trong trình duyệt. Hãy gửi báo cáo tại đó."
+
+#: apps/feedback/src/main.rs
+msgid "Saved as “{name}”."
+msgstr "Đã lưu dưới tên “{name}”."
+
+#: apps/feedback/src/main.rs
+msgid "The title, description and details are sent to GitHub when the page opens in your browser. The report becomes public when you submit it there, which requires a GitHub account."
+msgstr "Tiêu đề, mô tả và chi tiết được gửi đến GitHub khi trang mở trong trình duyệt. Báo cáo trở thành công khai khi bạn gửi tại đó, việc này cần có tài khoản GitHub."
+
+#: apps/feedback/src/main.rs
+msgid "The screenshot isn’t included."
+msgstr "Ảnh chụp màn hình không được bao gồm."
+
+#: apps/feedback/src/main.rs
+msgid "Open this report on GitHub?"
+msgstr "Mở báo cáo này trên GitHub?"
+
+#: apps/feedback/src/main.rs
+msgid "No app can open websites. Save the report to a file instead."
+msgstr "Không có ứng dụng nào mở được trang web. Hãy lưu báo cáo vào tệp."
+
+#: apps/feedback/src/main.rs
+msgid "Save Report"
+msgstr "Lưu báo cáo"
+
+#: apps/feedback/src/main.rs
+msgid "Add Screenshot"
+msgstr "Thêm ảnh chụp màn hình"
+
+#: apps/feedback/src/main.rs
+msgid "Images"
+msgstr "Hình ảnh"
+
+#: apps/feedback/src/main.rs
+msgid "Only images can be added."
+msgstr "Chỉ có thể thêm hình ảnh."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot isn’t an image."
+msgstr "Ảnh chụp màn hình không phải là hình ảnh."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot no longer exists."
+msgstr "Ảnh chụp màn hình không còn tồn tại."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot is too large."
+msgstr "Ảnh chụp màn hình quá lớn."
+
+#: apps/feedback/src/save.rs
+msgid "The screenshot can’t be opened."
+msgstr "Không thể mở ảnh chụp màn hình."
+
+#: apps/feedback/src/save.rs
+msgid "You don’t have permission to save in this folder."
+msgstr "Bạn không có quyền lưu trong thư mục này."
+
+#: apps/feedback/src/save.rs
+msgid "There isn’t enough space to save the report."
+msgstr "Không đủ dung lượng để lưu báo cáo."
+
+#: apps/feedback/src/save.rs
+msgid "The report couldn’t be saved: {error}"
+msgstr "Không thể lưu báo cáo: {error}"

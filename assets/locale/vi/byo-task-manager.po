@@ -1,0 +1,609 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit…"
+msgstr "Thoát…"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit…"
+msgstr "Buộc thoát…"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+#: apps/task-manager/src/table.rs
+msgid "Apps"
+msgstr "Ứng dụng"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/perf.rs
+#: apps/task-manager/src/settings.rs
+msgid "Processes"
+msgstr "Tiến trình"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Performance"
+msgstr "Hiệu năng"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Energy"
+msgstr "Năng lượng"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+#: apps/task-manager/src/settings.rs
+msgid "Tasks"
+msgstr "Nhiệm vụ"
+
+#: apps/task-manager/src/draw.rs
+msgid "As List"
+msgstr "Dạng danh sách"
+
+#: apps/task-manager/src/draw.rs
+msgid "As Tree"
+msgstr "Dạng cây"
+
+#: apps/task-manager/src/draw.rs
+msgid "Graph for Each Core"
+msgstr "Biểu đồ cho từng nhân"
+
+#: apps/task-manager/src/draw.rs
+msgid "Clear Recent Tasks"
+msgstr "Xóa tác vụ gần đây"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU"
+msgstr "CPU"
+
+#: apps/task-manager/src/draw.rs
+msgid "User"
+msgstr "Người dùng"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/perf.rs
+msgid "Power"
+msgstr "Nguồn điện"
+
+#: apps/task-manager/src/draw.rs
+msgid "Average"
+msgstr "Trung bình"
+
+#: apps/task-manager/src/draw.rs
+msgid "Wake-ups/s"
+msgstr "Lần đánh thức/giây"
+
+#: apps/task-manager/src/draw.rs
+msgid "Energy impact"
+msgstr "Tác động năng lượng"
+
+#: apps/task-manager/src/draw.rs
+#: apps/task-manager/src/main.rs
+msgid "Task Manager"
+msgstr "Trình quản lý tác vụ"
+
+#: apps/task-manager/src/draw.rs
+msgid "Pages"
+msgstr "Trang"
+
+#: apps/task-manager/src/draw.rs
+msgid "View"
+msgstr "Xem"
+
+#: apps/task-manager/src/draw.rs
+msgid "{number}%"
+msgstr "{number}%"
+
+#: apps/task-manager/src/draw.rs
+msgid "Not responding"
+msgstr "Không phản hồi"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} selected"
+msgid_plural "{count} selected"
+msgstr[0] "Đã chọn {count}"
+
+#: apps/task-manager/src/draw.rs
+msgid "{count} process"
+msgid_plural "{count} processes"
+msgstr[0] "{count} tiến trình"
+
+#: apps/task-manager/src/draw.rs
+msgid "CPU {percent}"
+msgstr "CPU {percent}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Memory {part}"
+msgstr "Bộ nhớ {part}"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit “{name}”?"
+msgstr "Buộc thoát “{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit “{name}”?"
+msgstr "Thoát “{name}”?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit {count} process?"
+msgid_plural "Force Quit {count} processes?"
+msgstr[0] "Buộc thoát {count} tiến trình?"
+
+#: apps/task-manager/src/draw.rs
+msgid "Quit {count} process?"
+msgid_plural "Quit {count} processes?"
+msgstr[0] "Thoát {count} tiến trình?"
+
+#: apps/task-manager/src/draw.rs
+msgid "You may be asked to save your changes first."
+msgstr "Trước tiên, bạn có thể được hỏi có lưu các thay đổi không."
+
+#: apps/task-manager/src/draw.rs
+msgid "Unsaved changes will be lost."
+msgstr "Các thay đổi chưa lưu sẽ bị mất."
+
+#: apps/task-manager/src/draw.rs
+msgid "This is part of BYO/OS. Most parts restart automatically, but quitting some of them, such as the compositor, closes all apps. Unsaved changes will be lost."
+msgstr "Đây là một phần của BYO/OS. Hầu hết các phần tự khởi động lại, nhưng việc thoát một số phần, chẳng hạn trình kết hợp, sẽ đóng tất cả ứng dụng. Các thay đổi chưa lưu sẽ bị mất."
+
+#: apps/task-manager/src/draw.rs
+msgid "Force Quit"
+msgstr "Buộc thoát"
+
+#: apps/task-manager/src/draw.rs
+msgid "Process ID"
+msgstr "ID tiến trình"
+
+#: apps/task-manager/src/draw.rs
+msgid "Parent process"
+msgstr "Tiến trình cha"
+
+#: apps/task-manager/src/draw.rs
+msgid "Started"
+msgstr "Đã khởi động"
+
+#: apps/task-manager/src/draw.rs
+msgid "Running for"
+msgstr "Đã chạy được"
+
+#: apps/task-manager/src/draw.rs
+msgid "Read from disk"
+msgstr "Đã đọc từ đĩa"
+
+#: apps/task-manager/src/draw.rs
+msgid "Written to disk"
+msgstr "Đã ghi vào đĩa"
+
+#: apps/task-manager/src/draw.rs
+msgid "Executable"
+msgstr "Thực thi được"
+
+#: apps/task-manager/src/draw.rs
+msgid "Command"
+msgstr "Lệnh"
+
+#: apps/task-manager/src/draw.rs
+msgid "Working folder"
+msgstr "Thư mục làm việc"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} KB"
+msgstr "{size} KB"
+
+#: apps/task-manager/src/machine.rs
+msgid "{size} MB"
+msgstr "{size} MB"
+
+#: apps/task-manager/src/machine.rs
+msgid "Sockets"
+msgstr "Đế cắm CPU"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cores"
+msgstr "Nhân"
+
+#: apps/task-manager/src/machine.rs
+msgid "Logical processors"
+msgstr "Bộ xử lý logic"
+
+#: apps/task-manager/src/machine.rs
+msgid "L{level} cache"
+msgstr "Bộ nhớ đệm L{level}"
+
+#: apps/task-manager/src/machine.rs
+msgid "Performance cores"
+msgstr "Nhân hiệu năng"
+
+#: apps/task-manager/src/machine.rs
+msgid "Efficiency cores"
+msgstr "Nhân tiết kiệm điện"
+
+#: apps/task-manager/src/machine.rs
+msgid "{name} cores"
+msgstr "Nhân {name}"
+
+#: apps/task-manager/src/machine.rs
+msgid "L1 cache per core"
+msgstr "Bộ nhớ đệm L1 mỗi nhân"
+
+#: apps/task-manager/src/machine.rs
+msgid "L2 cache"
+msgstr "Bộ nhớ đệm L2"
+
+#: apps/task-manager/src/machine.rs
+msgid "L3 cache"
+msgstr "Bộ nhớ đệm L3"
+
+#: apps/task-manager/src/machine.rs
+msgid "Cached"
+msgstr "Đã lưu đệm"
+
+#: apps/task-manager/src/machine.rs
+msgid "Committed"
+msgstr "Đã cam kết"
+
+#: apps/task-manager/src/machine.rs
+msgid "Virtual disk"
+msgstr "Đĩa ảo"
+
+#: apps/task-manager/src/machine.rs
+#: apps/task-manager/src/sampler.rs
+msgid "Hard disk"
+msgstr "Đĩa cứng"
+
+#: apps/task-manager/src/machine.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: apps/task-manager/src/main.rs
+msgid "Couldn’t quit “{name}”"
+msgstr "Không thể thoát “{name}”"
+
+#: apps/task-manager/src/main.rs
+msgid "You don’t have permission to quit this process."
+msgstr "Bạn không có quyền thoát tiến trình này."
+
+#: apps/task-manager/src/main.rs
+msgid "Its process couldn’t be found."
+msgstr "Không tìm thấy tiến trình của ứng dụng."
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} GHz"
+msgstr "{number} GHz"
+
+#. such as “Disk 0”
+#: apps/task-manager/src/perf.rs
+msgid "{name} {number}"
+msgstr "{name} {number}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Disk"
+msgstr "Đĩa"
+
+#: apps/task-manager/src/perf.rs
+msgid "GPU"
+msgstr "GPU"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization"
+msgstr "Mức sử dụng"
+
+#: apps/task-manager/src/perf.rs
+msgid "Speed"
+msgstr "Tốc độ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Threads"
+msgstr "Luồng"
+
+#: apps/task-manager/src/perf.rs
+msgid "Uptime"
+msgstr "Thời gian hoạt động"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization (%)"
+msgstr "Mức sử dụng (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Utilization per core (%)"
+msgstr "Mức sử dụng mỗi nhân (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "In use"
+msgstr "Đang dùng"
+
+#: apps/task-manager/src/perf.rs
+msgid "Swap"
+msgstr "Swap"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read (solid), written (dashed)"
+msgstr "Đọc (nét liền), ghi (nét đứt)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time (%)"
+msgstr "Thời gian hoạt động (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Active time"
+msgstr "Thời gian hoạt động"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read"
+msgstr "Đã đọc"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written"
+msgstr "Đã ghi"
+
+#: apps/task-manager/src/perf.rs
+msgid "Capacity"
+msgstr "Dung lượng"
+
+#: apps/task-manager/src/perf.rs
+msgid "Read since startup"
+msgstr "Đã đọc từ khi khởi động"
+
+#: apps/task-manager/src/perf.rs
+msgid "Written since startup"
+msgstr "Đã ghi từ khi khởi động"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received (solid), sent (dashed)"
+msgstr "Nhận (nét liền), gửi (nét đứt)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Interface"
+msgstr "Giao diện"
+
+#: apps/task-manager/src/perf.rs
+msgid "Addresses"
+msgstr "Địa chỉ"
+
+#: apps/task-manager/src/perf.rs
+msgid "MAC address"
+msgstr "Địa chỉ MAC"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total received"
+msgstr "Tổng đã nhận"
+
+#: apps/task-manager/src/perf.rs
+msgid "Total sent"
+msgstr "Tổng đã gửi"
+
+#: apps/task-manager/src/perf.rs
+msgid "Received"
+msgstr "Đã nhận"
+
+#: apps/task-manager/src/perf.rs
+msgid "Sent"
+msgstr "Đã gửi"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge (%)"
+msgstr "Mức pin (%)"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charge"
+msgstr "Mức pin"
+
+#: apps/task-manager/src/perf.rs
+msgid "Charging power"
+msgstr "Công suất sạc"
+
+#: apps/task-manager/src/perf.rs
+msgid "Overall"
+msgstr "Tổng thể"
+
+#: apps/task-manager/src/perf.rs
+msgid "Each core"
+msgstr "Từng nhân"
+
+#: apps/task-manager/src/perf.rs
+msgid "{name}: {power}"
+msgstr "{name}: {power}"
+
+#. {state} is such as “On battery, 2 h 10 min remaining”
+#: apps/task-manager/src/perf.rs
+msgid "{percent}, {state}"
+msgstr "{percent}, {state}"
+
+#: apps/task-manager/src/perf.rs
+msgid "Preventing sleep"
+msgstr "Đang ngăn chế độ ngủ"
+
+#: apps/task-manager/src/perf.rs
+msgid "System power"
+msgstr "Công suất hệ thống"
+
+#: apps/task-manager/src/perf.rs
+msgid "Processor power"
+msgstr "Công suất bộ xử lý"
+
+#: apps/task-manager/src/perf.rs
+msgid "Memory (shared with CPU)"
+msgstr "Bộ nhớ (dùng chung với CPU)"
+
+#: apps/task-manager/src/perf.rs
+msgid "{number} °C"
+msgstr "{number} °C"
+
+#: apps/task-manager/src/perf.rs
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+#: apps/task-manager/src/perf.rs
+msgid "Measured by macOS, only for your own processes."
+msgstr "Do macOS đo, chỉ cho các tiến trình của bạn."
+
+#: apps/task-manager/src/perf.rs
+msgid "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
+msgstr "Được ước tính từ mức sử dụng bộ xử lý, đồ họa và số lần đánh thức. 100 tương đương một nhân ở mức tải tối đa."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. Only administrators can read it on this computer."
+msgstr "Tổng công suất không khả dụng. Trên máy tính này, chỉ quản trị viên mới có thể đọc thông tin này."
+
+#: apps/task-manager/src/power.rs
+msgid "Total power isn’t available. This computer doesn’t report it right now."
+msgstr "Tổng công suất không khả dụng. Máy tính này hiện không báo cáo thông tin này."
+
+#: apps/task-manager/src/power.rs
+msgid "Model"
+msgstr "Kiểu máy"
+
+#: apps/task-manager/src/power.rs
+msgid "Voltage"
+msgstr "Điện áp"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} V"
+msgstr "{number} V"
+
+#: apps/task-manager/src/power.rs
+msgid "Health"
+msgstr "Tình trạng"
+
+#: apps/task-manager/src/power.rs
+msgid "Cycle count"
+msgstr "Số chu kỳ sạc"
+
+#: apps/task-manager/src/power.rs
+msgid "On battery"
+msgstr "Đang dùng pin"
+
+#: apps/task-manager/src/power.rs
+msgid "Plugged in, not charging"
+msgstr "Đã cắm điện, không sạc"
+
+#: apps/task-manager/src/power.rs
+msgid "Charging"
+msgstr "Đang sạc"
+
+#: apps/task-manager/src/power.rs
+msgid "Full"
+msgstr "Đầy"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} mW"
+msgstr "{number} mW"
+
+#: apps/task-manager/src/power.rs
+msgid "{number} W"
+msgstr "{number} W"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} until full"
+msgstr "{state}, còn {time} đến khi đầy"
+
+#: apps/task-manager/src/power.rs
+msgid "{state}, {time} remaining"
+msgstr "{state}, còn {time}"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Available"
+msgstr "Còn trống"
+
+#: apps/task-manager/src/sampler.rs
+msgid "Free"
+msgstr "Trống"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every second"
+msgstr "Mỗi giây"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 2 seconds"
+msgstr "2 giây một lần"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 5 seconds"
+msgstr "5 giây một lần"
+
+#: apps/task-manager/src/settings.rs
+msgid "Every 10 seconds"
+msgstr "10 giây một lần"
+
+#: apps/task-manager/src/settings.rs
+msgid "Open with"
+msgstr "Mở bằng"
+
+#: apps/task-manager/src/settings.rs
+msgid "Update processes"
+msgstr "Cập nhật tiến trình"
+
+#: apps/task-manager/src/settings.rs
+msgid "Ask before quitting apps and processes"
+msgstr "Hỏi trước khi thoát ứng dụng và tiến trình"
+
+#: apps/task-manager/src/table.rs
+msgid "Background"
+msgstr "Nền"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{number} {unit}/s"
+msgstr "{number} {unit}/giây"
+
+#: apps/task-manager/src/tasks.rs
+msgid "{done} of {total}"
+msgstr "{done}/{total}"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Waiting"
+msgstr "Đang chờ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Failed"
+msgstr "Không thành công"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Ended"
+msgstr "Đã kết thúc"
+
+#: apps/task-manager/src/tasks.rs
+msgid "No Tasks"
+msgstr "Không có tác vụ"
+
+#: apps/task-manager/src/tasks.rs
+msgid "Downloads, copies and other long tasks appear here while they’re running."
+msgstr "Các lượt tải về, sao chép và tác vụ dài khác xuất hiện tại đây trong khi chạy."
+
+#. {state} is such as “Done” or “Failed”
+#: apps/task-manager/src/tasks.rs
+msgid "{state} at {time}"
+msgstr "{state} lúc {time}"
+
+#: apps/task-manager/src/words.rs
+msgid "{size}/s"
+msgstr "{size}/giây"
+
+#: apps/task-manager/src/words.rs
+msgid "{seconds} s"
+msgstr "{seconds} giây"
+
+#: apps/task-manager/src/words.rs
+msgid "{minutes} min"
+msgstr "{minutes} phút"
+
+#: apps/task-manager/src/words.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} giờ {minutes} phút"
+
+#: apps/task-manager/src/words.rs
+msgid "{days} d {hours} h"
+msgstr "{days} ngày {hours} giờ"

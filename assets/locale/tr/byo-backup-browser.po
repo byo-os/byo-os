@@ -1,0 +1,798 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location…"
+msgstr "Konum Ekle…"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage…"
+msgstr "Saklama Alanı Sun…"
+
+#: apps/backup/src/draw.rs
+msgid "Save Backup Key…"
+msgstr "Yedekleme Anahtarını Kaydet…"
+
+#: apps/backup/src/draw.rs
+msgid "Choose Password…"
+msgstr "Parola Seç…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "Backup"
+msgstr "Yedekleme"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Now"
+msgstr "Şimdi Yedekle"
+
+#: apps/backup/src/draw.rs
+msgid "Pause for a Day"
+msgstr "Bir Gün Duraklat"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location…"
+msgstr "Konumu Kaldır…"
+
+#: apps/backup/src/draw.rs
+msgctxt "menu"
+msgid "History"
+msgstr "Geçmiş"
+
+#: apps/backup/src/draw.rs
+msgid "Show Files"
+msgstr "Dosyaları Göster"
+
+#: apps/backup/src/draw.rs
+msgid "Earlier"
+msgstr "Daha Eski"
+
+#: apps/backup/src/draw.rs
+msgid "Later"
+msgstr "Daha Yeni"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Restore"
+msgstr "Geri Yükle"
+
+#: apps/backup/src/draw.rs
+msgid "Restore To…"
+msgstr "Şuraya Geri Yükle…"
+
+#: apps/backup/src/draw.rs
+msgid "Restore All Files…"
+msgstr "Tüm Dosyaları Geri Yükle…"
+
+#: apps/backup/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Backups"
+msgstr "Yedekler"
+
+#: apps/backup/src/draw.rs
+msgid "Add Location"
+msgstr "Konum Ekle"
+
+#: apps/backup/src/draw.rs
+msgid "Backed-Up Files"
+msgstr "Yedeklenen Dosyalar"
+
+#: apps/backup/src/draw.rs
+msgid "Backups From Others"
+msgstr "Başkalarının Yedekleri"
+
+#: apps/backup/src/draw.rs
+msgid "Remove Location"
+msgstr "Konumu Kaldır"
+
+#. {progress} is such as 50%
+#: apps/backup/src/draw.rs
+msgid "Backing up… {progress}"
+msgstr "Yedekleniyor… {progress}"
+
+#: apps/backup/src/draw.rs
+msgid "Backing up…"
+msgstr "Yedekleniyor…"
+
+#: apps/backup/src/draw.rs
+msgid "Backup failed"
+msgstr "Yedekleme başarısız"
+
+#: apps/backup/src/draw.rs
+msgid "No backup yet"
+msgstr "Henüz yedek yok"
+
+#: apps/backup/src/draw.rs
+msgid "The backup service isn’t running"
+msgstr "Yedekleme servisi çalışmıyor"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up Anyway"
+msgstr "Yine de Yedekle"
+
+#: apps/backup/src/draw.rs
+msgid "Backup"
+msgstr "Yedekleme"
+
+#: apps/backup/src/draw.rs
+msgid "See your files as they were, and restore them."
+msgstr "Dosyalarınızın eski hâllerini görün ve geri yükleyin."
+
+#: apps/backup/src/draw.rs
+msgid "Earlier versions"
+msgstr "Eski sürümler"
+
+#: apps/backup/src/draw.rs
+msgid "None yet"
+msgstr "Henüz yok"
+
+#: apps/backup/src/draw.rs
+msgid "Last backup"
+msgstr "Son yedekleme"
+
+#: apps/backup/src/draw.rs
+msgid "Paused until {time}"
+msgstr "Duraklatıldı, devam: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Only when you start it"
+msgstr "Yalnızca siz başlattığınızda"
+
+#: apps/backup/src/draw.rs
+msgid "As soon as possible"
+msgstr "En kısa sürede"
+
+#: apps/backup/src/draw.rs
+msgid "Next backup"
+msgstr "Sonraki yedekleme"
+
+#: apps/backup/src/draw.rs
+msgid "Oldest backup"
+msgstr "En eski yedek"
+
+#: apps/backup/src/draw.rs
+msgid "Your files"
+msgstr "Dosyalarınız"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total}"
+msgstr "{free}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Available"
+msgstr "Kullanılabilir"
+
+#: apps/backup/src/draw.rs
+msgid "Your devices can open the backups. The key opens them, too."
+msgstr "Yedekleri aygıtlarınız açabilir. Anahtar da onları açar."
+
+#: apps/backup/src/draw.rs
+msgid "Only this computer can open the backups. If you lose it, you need the key."
+msgstr "Yedekleri yalnızca bu bilgisayar açabilir. Onu kaybederseniz anahtara ihtiyacınız olur."
+
+#: apps/backup/src/draw.rs
+msgid "Backup key"
+msgstr "Yedekleme anahtarı"
+
+#: apps/backup/src/draw.rs
+msgid "Other users or programs don’t allow access to them."
+msgstr "Diğer kullanıcılar veya programlar bunlara erişime izin vermiyor."
+
+#: apps/backup/src/draw.rs
+msgid "Files that weren’t backed up"
+msgstr "Yedeklenmeyen dosyalar"
+
+#: apps/backup/src/draw.rs
+msgid "They were deleted there, not by this computer."
+msgstr "Bu bilgisayar tarafından değil, orada silindiler."
+
+#: apps/backup/src/draw.rs
+msgid "Backups that disappeared"
+msgstr "Kaybolan yedekler"
+
+#: apps/backup/src/draw.rs
+msgid "Someone Has to Confirm"
+msgstr "Birisinin Onaylaması Gerekiyor"
+
+#: apps/backup/src/draw.rs
+msgid "Allow Immediately"
+msgstr "Hemen İzin Ver"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 1 Day"
+msgstr "1 Gün Sonra İzin Ver"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 3 Days"
+msgstr "3 Gün Sonra İzin Ver"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 7 Days"
+msgstr "7 Gün Sonra İzin Ver"
+
+#: apps/backup/src/draw.rs
+msgid "Allow After 14 Days"
+msgstr "14 Gün Sonra İzin Ver"
+
+#: apps/backup/src/draw.rs
+msgid "After account recovery"
+msgstr "Hesap kurtarıldıktan sonra"
+
+#: apps/backup/src/draw.rs
+msgid "If you lose all your devices, the new one on which you recover your account can restore these backups."
+msgstr "Tüm aygıtlarınızı kaybederseniz hesabınızı kurtardığınız yeni aygıt bu yedekleri geri yükleyebilir."
+
+#: apps/backup/src/draw.rs
+msgid "“{device}” wants to read these backups"
+msgstr "“{device}” bu yedekleri okumak istiyor"
+
+#: apps/backup/src/draw.rs
+msgid "Your account was recovered on it."
+msgstr "Hesabınız onda kurtarıldı."
+
+#: apps/backup/src/draw.rs
+msgid "Back up this computer"
+msgstr "Bu bilgisayarı yedekleyin"
+
+#: apps/backup/src/draw.rs
+msgid "Choose where to keep encrypted copies of your files. After that, it’s automatic."
+msgstr "Dosyalarınızın şifreli kopyalarının nerede tutulacağını seçin. Sonrası otomatiktir."
+
+#: apps/backup/src/draw.rs
+msgid "Setting up…"
+msgstr "Ayarlanıyor…"
+
+#: apps/backup/src/draw.rs
+msgid "Disks"
+msgstr "Diskler"
+
+#: apps/backup/src/draw.rs
+msgid "{free} of {total} available"
+msgstr "{free}/{total} kullanılabilir"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/main.rs
+msgid "Use"
+msgstr "Kullan"
+
+#: apps/backup/src/draw.rs
+msgid "A disk that isn’t in this computer is safer."
+msgstr "Bu bilgisayarda olmayan bir disk daha güvenlidir."
+
+#: apps/backup/src/draw.rs
+msgid "Other folder"
+msgstr "Başka bir klasör"
+
+#: apps/backup/src/draw.rs
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+#: apps/backup/src/draw.rs
+msgid "Not enough free space"
+msgstr "Yeterli boş alan yok"
+
+#: apps/backup/src/draw.rs
+msgid "{size} available"
+msgstr "{size} kullanılabilir"
+
+#: apps/backup/src/draw.rs
+msgid "Checking…"
+msgstr "Denetleniyor…"
+
+#: apps/backup/src/draw.rs
+msgid "{person}, {state}"
+msgstr "{person}, {state}"
+
+#: apps/backup/src/draw.rs
+msgid "Install version 0.17 or later."
+msgstr "0.17 veya daha yeni bir sürüm yükleyin."
+
+#: apps/backup/src/draw.rs
+msgid "Backing up to devices needs a newer version of restic"
+msgstr "Aygıtlara yedeklemek için restic’in daha yeni bir sürümü gerekiyor"
+
+#: apps/backup/src/draw.rs
+msgid "Restore from another computer"
+msgstr "Başka bir bilgisayardan geri yükle"
+
+#: apps/backup/src/draw.rs
+msgid "Disk or folder"
+msgstr "Disk veya klasör"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown computer"
+msgstr "Bilinmeyen bilgisayar"
+
+#: apps/backup/src/draw.rs
+msgid "On “{device}”, {size}, {time}"
+msgstr "“{device}” aygıtında, {size}, {time}"
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there."
+msgstr "Oradaki yedekleri geri yüklemeyi isteyebilirsiniz."
+
+#: apps/backup/src/draw.rs
+msgid "You can ask to restore the backups there. That takes {count} day."
+msgid_plural "You can ask to restore the backups there. That takes {count} days."
+msgstr[0] "Oradaki yedekleri geri yüklemeyi isteyebilirsiniz. Bu {count} gün sürer."
+msgstr[1] "Oradaki yedekleri geri yüklemeyi isteyebilirsiniz. Bu {count} gün sürer."
+
+#: apps/backup/src/draw.rs
+msgid "Available from {time}"
+msgstr "Kullanılabileceği zaman: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "One of your devices has refused this."
+msgstr "Aygıtlarınızdan biri bunu reddetti."
+
+#: apps/backup/src/draw.rs
+msgid "Someone has to confirm this computer there first."
+msgstr "Önce orada birisinin bu bilgisayarı onaylaması gerekir."
+
+#: apps/backup/src/draw.rs
+msgid "Ask"
+msgstr "İste"
+
+#: apps/backup/src/draw.rs
+msgid "{size} in {count} file"
+msgid_plural "{size} in {count} files"
+msgstr[0] "{count} dosyada {size}"
+msgstr[1] "{count} dosyada {size}"
+
+#: apps/backup/src/draw.rs
+msgid "Calculating…"
+msgstr "Hesaplanıyor…"
+
+#: apps/backup/src/draw.rs
+msgid "Backed up"
+msgstr "Yedeklenenler"
+
+#: apps/backup/src/draw.rs
+msgid "Home folder"
+msgstr "Ana klasör"
+
+#: apps/backup/src/draw.rs
+msgid "Such as one on another disk"
+msgstr "Örneğin başka bir diskteki bir klasör"
+
+#: apps/backup/src/draw.rs
+msgid "Other folders"
+msgstr "Diğer klasörler"
+
+#: apps/backup/src/draw.rs
+msgid "Also back up"
+msgstr "Bunları da yedekle"
+
+#: apps/backup/src/draw.rs
+msgid "Caches, the trash, and what can be downloaded or built again are never backed up."
+msgstr "Önbellekler, çöp sepeti ve yeniden indirilebilecek veya derlenebilecek şeyler hiçbir zaman yedeklenmez."
+
+#: apps/backup/src/draw.rs
+msgid "Not backed up"
+msgstr "Yedeklenmeyenler"
+
+#: apps/backup/src/draw.rs
+msgid "Leave Out…"
+msgstr "Hariç Tut…"
+
+#: apps/backup/src/draw.rs
+msgid "Your other devices, or people who you trust, can keep their backups on this computer. They’re encrypted, so you can’t read them."
+msgstr "Diğer aygıtlarınız veya güvendiğiniz kişiler yedeklerini bu bilgisayarda tutabilir. Yedekler şifreli olduğu için onları okuyamazsınız."
+
+#: apps/backup/src/draw.rs
+msgid "Storage for Others"
+msgstr "Başkaları için Saklama Alanı"
+
+#: apps/backup/src/draw.rs
+msgid "“{name}” isn’t connected."
+msgstr "“{name}” bağlı değil."
+
+#: apps/backup/src/draw.rs
+msgid "{size} used"
+msgstr "{size} kullanıldı"
+
+#: apps/backup/src/draw.rs
+msgid "Change Size…"
+msgstr "Boyutu Değiştir…"
+
+#: apps/backup/src/draw.rs
+msgid "Stop Offering…"
+msgstr "Sunmayı Durdur…"
+
+#: apps/backup/src/draw.rs
+msgid "No backups yet"
+msgstr "Henüz yedek yok"
+
+#: apps/backup/src/draw.rs
+msgid "Unknown device"
+msgstr "Bilinmeyen aygıt"
+
+#: apps/backup/src/draw.rs
+msgid "{size}, last seen {time}"
+msgstr "{size}, son görülme: {time}"
+
+#: apps/backup/src/draw.rs
+msgid "Restore Deleted…"
+msgstr "Silinenleri Geri Yükle…"
+
+#: apps/backup/src/draw.rs
+msgid "Looking for earlier versions…"
+msgstr "Eski sürümler aranıyor…"
+
+#: apps/backup/src/draw.rs
+msgid "No other versions of this folder"
+msgstr "Bu klasörün başka sürümü yok"
+
+#: apps/backup/src/draw.rs
+msgid "{number} of {total}"
+msgstr "{number}/{total}"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up to “{name}”"
+msgstr "“{name}” Konumuna Yedekle"
+
+#: apps/backup/src/draw.rs
+msgid "Back Up"
+msgstr "Yedekle"
+
+#: apps/backup/src/draw.rs
+msgid "Your own"
+msgstr "Kendi parolanız"
+
+#: apps/backup/src/draw.rs
+msgid "A strong one is created for you."
+msgstr "Sizin için güçlü bir parola oluşturulur."
+
+#: apps/backup/src/draw.rs
+msgid "This password opens your backups if you lose this computer. Keep it somewhere else, and don’t show it to anyone."
+msgstr "Bu parola, bu bilgisayarı kaybederseniz yedeklerinizi açar. Başka bir yerde saklayın ve kimseye göstermeyin."
+
+#: apps/backup/src/draw.rs
+msgid "QR code"
+msgstr "QR kodu"
+
+#: apps/backup/src/draw.rs
+#: apps/backup/src/kit.rs
+#: apps/backup/src/main.rs
+msgid "Backup Key"
+msgstr "Yedekleme Anahtarı"
+
+#: apps/backup/src/draw.rs
+msgid "For"
+msgstr "Kimin için"
+
+#: apps/backup/src/draw.rs
+msgid "Up to"
+msgstr "En fazla"
+
+#: apps/backup/src/draw.rs
+msgid "This computer"
+msgstr "Bu bilgisayar"
+
+#: apps/backup/src/draw.rs
+msgid "{name} ({size} available)"
+msgstr "{name} ({size} kullanılabilir)"
+
+#: apps/backup/src/draw.rs
+msgid "Offer"
+msgstr "Sun"
+
+#: apps/backup/src/draw.rs
+msgid "Offer Storage"
+msgstr "Saklama Alanı Sun"
+
+#: apps/backup/src/kit.rs
+msgid "Password:"
+msgstr "Parola:"
+
+#. instead of a password that can’t be printed as text, above a QR code
+#: apps/backup/src/kit.rs
+msgid "only in the code below"
+msgstr "yalnızca aşağıdaki kodda"
+
+#: apps/backup/src/kit.rs
+msgid "This page opens the backups of your computer if you lose it."
+msgstr "Bilgisayarınızı kaybederseniz bu sayfa yedeklerini açar."
+
+#: apps/backup/src/kit.rs
+msgid "On a new computer, open Backups, choose “Add Location”, and select the disk or device with the backup. Then enter this password, or scan the code."
+msgstr "Yeni bir bilgisayarda Yedekler’i açın, “Konum Ekle”yi seçin ve yedeğin bulunduğu diski veya aygıtı seçin. Sonra bu parolayı girin veya kodu tarayın."
+
+#: apps/backup/src/kit.rs
+msgid "Anyone who has this page and your backup can read your files. Keep it in a safe place."
+msgstr "Bu sayfaya ve yedeğinize sahip olan herkes dosyalarınızı okuyabilir. Güvenli bir yerde saklayın."
+
+#: apps/backup/src/main.rs
+msgid "My Devices"
+msgstr "Aygıtlarım"
+
+#: apps/backup/src/main.rs
+msgid "The backup service isn’t responding."
+msgstr "Yedekleme servisi yanıt vermiyor."
+
+#: apps/backup/src/main.rs
+msgid "The password is wrong"
+msgstr "Parola yanlış"
+
+#: apps/backup/src/main.rs
+msgid "This backup has a password"
+msgstr "Bu yedeğin parolası var"
+
+#: apps/backup/src/main.rs
+msgid "Enter the password from the backup key of the other computer."
+msgstr "Diğer bilgisayarın yedekleme anahtarındaki parolayı girin."
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the backup"
+msgstr "Yedek açılamıyor"
+
+#: apps/backup/src/main.rs
+msgid "Can’t set up backups"
+msgstr "Yedekleme ayarlanamıyor"
+
+#: apps/backup/src/main.rs
+msgid "Can’t restore the files"
+msgstr "Dosyalar geri yüklenemiyor"
+
+#: apps/backup/src/main.rs
+msgid "Can’t show the backup key"
+msgstr "Yedekleme anahtarı gösterilemiyor"
+
+#: apps/backup/src/main.rs
+msgid "It’s used for all backups that you set up from now on. Without it, nobody can open them, so keep it somewhere safe."
+msgstr "Bundan sonra ayarladığınız tüm yedeklemeler için kullanılır. O olmadan yedekleri kimse açamaz, bu yüzden güvenli bir yerde saklayın."
+
+#: apps/backup/src/main.rs
+msgid "Your password is set"
+msgstr "Parolanız ayarlandı"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this password"
+msgstr "Bu parola kullanılamaz"
+
+#: apps/backup/src/main.rs
+msgid "The device is offline."
+msgstr "Aygıt çevrimdışı."
+
+#: apps/backup/src/main.rs
+msgid "You can only change this on the device itself."
+msgstr "Bunu yalnızca aygıtın kendisinde değiştirebilirsiniz."
+
+#: apps/backup/src/main.rs
+msgid "The other device has an older version of BYO/OS."
+msgstr "Diğer aygıtta BYO/OS’nin eski bir sürümü var."
+
+#: apps/backup/src/main.rs
+msgid "The service for connected devices isn’t running."
+msgstr "Bağlı aygıtlar servisi çalışmıyor."
+
+#: apps/backup/src/main.rs
+msgid "Something went wrong. Try again."
+msgstr "Bir sorun oluştu. Yeniden deneyin."
+
+#: apps/backup/src/main.rs
+msgid "{count} file didn’t need to be restored."
+msgid_plural "{count} files didn’t need to be restored."
+msgstr[0] "{count} dosyanın geri yüklenmesine gerek yoktu."
+msgstr[1] "{count} dosyanın geri yüklenmesine gerek yoktu."
+
+#: apps/backup/src/main.rs
+msgid "{count} file got another name, as there’s a different one with the same name."
+msgid_plural "{count} files got another name, as there’s a different one with the same name."
+msgstr[0] "Aynı adda farklı bir dosya olduğu için {count} dosyaya başka bir ad verildi."
+msgstr[1] "Aynı adda farklı dosyalar olduğu için {count} dosyaya başka bir ad verildi."
+
+#: apps/backup/src/main.rs
+msgid "To use the restored settings, log out, and log in again."
+msgstr "Geri yüklenen ayarları kullanmak için oturumu kapatıp yeniden açın."
+
+#: apps/backup/src/main.rs
+msgid "{count} file couldn’t be restored."
+msgid_plural "{count} files couldn’t be restored."
+msgstr[0] "{count} dosya geri yüklenemedi."
+msgstr[1] "{count} dosya geri yüklenemedi."
+
+#: apps/backup/src/main.rs
+msgid "{count} file restored"
+msgid_plural "{count} files restored"
+msgstr[0] "{count} dosya geri yüklendi"
+msgstr[1] "{count} dosya geri yüklendi"
+
+#: apps/backup/src/main.rs
+msgid "Can’t change the size"
+msgstr "Boyut değiştirilemiyor"
+
+#: apps/backup/src/main.rs
+msgid "Enter a whole number of at least 1 GB."
+msgstr "En az 1 GB olan bir tam sayı girin."
+
+#: apps/backup/src/main.rs
+msgid "Choose a Folder for Backups"
+msgstr "Yedekler için Klasör Seçin"
+
+#: apps/backup/src/main.rs
+msgid "Choose a Disk or Folder with a Backup"
+msgstr "Yedek Bulunan Bir Disk veya Klasör Seçin"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out a Folder"
+msgstr "Klasörü Hariç Tut"
+
+#: apps/backup/src/main.rs
+msgid "Leave Out"
+msgstr "Hariç Tut"
+
+#: apps/backup/src/main.rs
+msgid "Add a Folder"
+msgstr "Klasör Ekle"
+
+#: apps/backup/src/main.rs
+msgid "Restore To"
+msgstr "Şuraya Geri Yükle"
+
+#: apps/backup/src/main.rs
+msgid "Can’t use this folder"
+msgstr "Bu klasör kullanılamaz"
+
+#: apps/backup/src/main.rs
+msgid "Choose a folder on this computer."
+msgstr "Bu bilgisayarda bir klasör seçin."
+
+#: apps/backup/src/main.rs
+msgid "Can’t change what happens after account recovery"
+msgstr "Hesap kurtarıldıktan sonra olacaklar değiştirilemiyor"
+
+#: apps/backup/src/main.rs
+msgid "Save Backup Key"
+msgstr "Yedekleme Anahtarını Kaydet"
+
+#: apps/backup/src/main.rs
+msgid "Can’t print the backup key"
+msgstr "Yedekleme anahtarı yazdırılamıyor"
+
+#: apps/backup/src/main.rs
+msgid "Can’t save the backup key"
+msgstr "Yedekleme anahtarı kaydedilemiyor"
+
+#: apps/backup/src/main.rs
+msgid "{size} are used. Enter the new size in GB."
+msgstr "{size} kullanılıyor. Yeni boyutu GB olarak girin."
+
+#: apps/backup/src/main.rs
+msgid "Change the size for “{name}”"
+msgstr "“{name}” için ayrılan boyutu değiştirin"
+
+#: apps/backup/src/main.rs
+msgid "Size in GB"
+msgstr "GB olarak boyut"
+
+#: apps/backup/src/main.rs
+msgid "Change"
+msgstr "Değiştir"
+
+#: apps/backup/src/main.rs
+msgid "Stop storing backups of your devices?"
+msgstr "Aygıtlarınızın yedeklerini saklamaya son verilsin mi?"
+
+#: apps/backup/src/main.rs
+msgid "Stop offering storage to “{name}”?"
+msgstr "“{name}” için saklama alanı sunmaya son verilsin mi?"
+
+#: apps/backup/src/main.rs
+msgid "All of their backups on this computer are permanently deleted."
+msgstr "Bu bilgisayardaki tüm yedekleri kalıcı olarak silinir."
+
+#: apps/backup/src/main.rs
+msgid "Delete Backups"
+msgstr "Yedekleri Sil"
+
+#: apps/backup/src/main.rs
+msgid "Restore deleted backups of “{name}”?"
+msgstr "“{name}” için silinen yedekler geri yüklensin mi?"
+
+#: apps/backup/src/main.rs
+msgid "{count} item that was deleted since {time} comes back. That uses more space, but does no harm."
+msgid_plural "All {count} items that were deleted since {time} come back. That uses more space, but does no harm."
+msgstr[0] "{time} tarihinden beri silinen {count} öge geri gelir. Bu daha çok alan kullanır ama zararı olmaz."
+msgstr[1] "{time} tarihinden beri silinen {count} ögenin tümü geri gelir. Bu daha çok alan kullanır ama zararı olmaz."
+
+#: apps/backup/src/main.rs
+msgid "Delete the backups of “{name}”?"
+msgstr "“{name}” için saklanan yedekler silinsin mi?"
+
+#: apps/backup/src/main.rs
+msgid "They’re permanently deleted. The device can start again with a new backup."
+msgstr "Kalıcı olarak silinirler. Aygıt yeni bir yedekle baştan başlayabilir."
+
+#: apps/backup/src/main.rs
+msgid "Usually, a strong password is made for you. If you choose your own and forget it, nobody can open your backups. It needs at least 12 characters."
+msgstr "Normalde sizin için güçlü bir parola oluşturulur. Kendi parolanızı seçip unutursanız yedeklerinizi kimse açamaz. En az 12 karakter içermelidir."
+
+#: apps/backup/src/main.rs
+msgid "Choose a password for your backups"
+msgstr "Yedekleriniz için parola seçin"
+
+#: apps/backup/src/main.rs
+msgid "Choose"
+msgstr "Seç"
+
+#: apps/backup/src/main.rs
+msgid "Remove “{name}”?"
+msgstr "“{name}” kaldırılsın mı?"
+
+#: apps/backup/src/main.rs
+msgid "Nothing is deleted. You can add it again later."
+msgstr "Hiçbir şey silinmez. Daha sonra yeniden ekleyebilirsiniz."
+
+#: apps/backup/src/main.rs
+msgid "There are no more backups to it. Those that are there aren’t deleted, but you need their password to open them."
+msgstr "Artık oraya yedekleme yapılmaz. Oradaki yedekler silinmez ama açmak için parolaları gerekir."
+
+#: apps/backup/src/main.rs
+msgid "Restore all files from “{name}”?"
+msgstr "“{name}” konumundaki tüm dosyalar geri yüklensin mi?"
+
+#: apps/backup/src/main.rs
+msgid "The newest backup is copied to your home folder. Files that are there stay, but settings are replaced by those from the backup."
+msgstr "En yeni yedek ana klasörünüze kopyalanır. Oradaki dosyalar kalır ama ayarların yerine yedektekiler geçer."
+
+#: apps/backup/src/main.rs
+msgid "Can’t ask for the backups"
+msgstr "Yedekler istenemiyor"
+
+#: apps/backup/src/main.rs
+msgid "Can’t refuse this"
+msgstr "Bu reddedilemiyor"
+
+#: apps/backup/src/main.rs
+msgid "Can’t open the file"
+msgstr "Dosya açılamıyor"
+
+#: apps/backup/src/settings.rs
+msgid "Back up automatically"
+msgstr "Otomatik olarak yedekle"
+
+#: apps/backup/src/settings.rs
+msgid "Back up on battery power"
+msgstr "Pille çalışırken yedekle"
+
+#: apps/backup/src/settings.rs
+msgid "As long as it’s above 50%"
+msgstr "%50’nin üzerinde olduğu sürece"
+
+#: apps/backup/src/settings.rs
+msgid "Use networks that may cost something"
+msgstr "Ücretli olabilecek ağları kullan"
+
+#: apps/backup/src/settings.rs
+msgid "Upload speed"
+msgstr "Karşıya yükleme hızı"
+
+#: apps/backup/src/settings.rs
+msgid "Unlimited"
+msgstr "Sınırsız"
+
+#: apps/backup/src/settings.rs
+msgid "500 KB/s"
+msgstr "500 KB/sn"
+
+#: apps/backup/src/settings.rs
+msgid "1 MB/s"
+msgstr "1 MB/sn"
+
+#: apps/backup/src/settings.rs
+msgid "2 MB/s"
+msgstr "2 MB/sn"
+
+#: apps/backup/src/settings.rs
+msgid "5 MB/s"
+msgstr "5 MB/sn"

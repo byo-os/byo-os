@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From {device}"
+msgstr "{app} – från {device}"
+
+#: apps/launcher/src/continuing.rs
+msgid "{app} — From Phone"
+msgstr "{app} – från telefon"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/icons.rs
+#: apps/launcher/src/start/draw.rs
+#: apps/launcher/src/taskbar.rs
+msgid "All Apps"
+msgstr "Alla appar"
+
+#: apps/launcher/src/draw.rs
+msgid "Internet"
+msgstr "Internet"
+
+#: apps/launcher/src/draw.rs
+msgid "Office"
+msgstr "Kontor"
+
+#: apps/launcher/src/draw.rs
+msgid "Graphics"
+msgstr "Grafik"
+
+#: apps/launcher/src/draw.rs
+msgid "Audio and Video"
+msgstr "Ljud och video"
+
+#: apps/launcher/src/draw.rs
+msgid "Development"
+msgstr "Utveckling"
+
+#: apps/launcher/src/draw.rs
+msgid "Games"
+msgstr "Spel"
+
+#: apps/launcher/src/draw.rs
+msgid "Education"
+msgstr "Utbildning"
+
+#: apps/launcher/src/draw.rs
+msgid "Utilities"
+msgstr "Verktygsprogram"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/start/draw.rs
+msgid "Pinned"
+msgstr "Fästa"
+
+#: apps/launcher/src/draw.rs
+msgid "Home"
+msgstr "Hem"
+
+#: apps/launcher/src/draw.rs
+#: apps/launcher/src/main.rs
+msgid "Open in Files"
+msgstr "Öppna i Filer"
+
+#. a window that is open already, and the name of its app
+#: apps/launcher/src/draw.rs
+msgid "Open window of {app}"
+msgstr "Öppet fönster i {app}"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/start/board.rs
+msgid "Ungroup"
+msgstr "Dela upp gruppen"
+
+#: apps/launcher/src/home.rs
+#: apps/launcher/src/main.rs
+msgid "Remove from Dock"
+msgstr "Ta bort från Dock"
+
+#: apps/launcher/src/home.rs
+msgid "Add to Dock"
+msgstr "Lägg till i Dock"
+
+#: apps/launcher/src/main.rs
+msgid "Show All Windows"
+msgstr "Visa alla fönster"
+
+#: apps/launcher/src/main.rs
+msgid "Show Console"
+msgstr "Visa konsolen"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock or Taskbar"
+msgstr "Behåll i Dock eller aktivitetsfältet"
+
+#: apps/launcher/src/main.rs
+msgid "Keep in Dock"
+msgstr "Behåll i Dock"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Keep in Taskbar"
+msgstr "Behåll i aktivitetsfältet"
+
+#: apps/launcher/src/main.rs
+#: apps/launcher/src/taskbar.rs
+msgid "Show Desktop"
+msgstr "Visa skrivbordet"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Left"
+msgstr "Placera till vänster"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Bottom"
+msgstr "Placera längst ned"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Right"
+msgstr "Placera till höger"
+
+#: apps/launcher/src/main.rs
+msgid "Position on Top"
+msgstr "Placera längst upp"
+
+#: apps/launcher/src/main.rs
+msgid "Automatically Hide"
+msgstr "Göm automatiskt"
+
+#: apps/launcher/src/main.rs
+msgid "Show Background"
+msgstr "Visa bakgrund"
+
+#: apps/launcher/src/main.rs
+msgid "Minimize into App Icon"
+msgstr "Minimera till appsymbolen"
+
+#: apps/launcher/src/main.rs
+msgid "Remove from Taskbar"
+msgstr "Ta bort från aktivitetsfältet"
+
+#: apps/launcher/src/start/board.rs
+msgid "Show Files on Desktop"
+msgstr "Visa filer på skrivbordet"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Icons"
+msgstr "Symboler"
+
+#: apps/launcher/src/start/draw.rs
+msgid "Folders"
+msgstr "Mappar"
+
+#: apps/launcher/src/start/draw.rs
+msgid "No pinned apps"
+msgstr "Inga fästa appar"
+
+#: apps/launcher/src/taskbar.rs
+msgid "Minimize"
+msgstr "Minimera"

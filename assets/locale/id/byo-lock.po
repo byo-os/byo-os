@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: id\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Log In"
+msgstr "Masuk"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "Unlock"
+msgstr "Buka Kunci"
+
+#: services/lock/src/draw.rs
+#: services/lock/src/phone.rs
+msgid "User name"
+msgstr "Nama pengguna"
+
+#: services/lock/src/draw.rs
+msgid "Choose a user"
+msgstr "Pilih pengguna"
+
+#: services/lock/src/draw.rs
+msgid "Switch User"
+msgstr "Ganti Pengguna"
+
+#: services/lock/src/draw.rs
+msgid "Other User…"
+msgstr "Pengguna Lain…"
+
+#: services/lock/src/draw.rs
+msgid "Hide Keyboard"
+msgstr "Sembunyikan Papan Ketik"
+
+#: services/lock/src/draw.rs
+msgid "Show Keyboard"
+msgstr "Tampilkan Papan Ketik"
+
+#: services/lock/src/draw.rs
+msgid "Sleep"
+msgstr "Tidur"
+
+#: services/lock/src/draw.rs
+msgid "Restart"
+msgstr "Mulai Ulang"
+
+#: services/lock/src/draw.rs
+msgid "Shut Down"
+msgstr "Matikan"
+
+#: services/lock/src/greetd.rs
+msgid "Login failed"
+msgstr "Gagal masuk"
+
+#: services/lock/src/greetd.rs
+msgid "The session couldn’t be started"
+msgstr "Sesi tidak dapat dimulai"
+
+#: services/lock/src/main.rs
+msgid "The screen can’t be locked"
+msgstr "Layar tidak dapat dikunci"
+
+#: services/lock/src/main.rs
+msgid "Passwords can’t be checked on this computer."
+msgstr "Kata sandi tidak dapat diperiksa di komputer ini."
+
+#: services/lock/src/main.rs
+msgid "Lock"
+msgstr "Kunci"
+
+#: services/lock/src/main.rs
+msgid "Incorrect password"
+msgstr "Kata sandi salah"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "Kata sandi tidak dapat diperiksa di komputer ini"
+
+#: services/lock/src/pam.rs
+msgid "Passwords can’t be checked on this computer ({result})"
+msgstr "Kata sandi tidak dapat diperiksa di komputer ini ({result})"
+
+#: services/lock/src/pam.rs
+msgid "Too many attempts. Try again later."
+msgstr "Terlalu banyak percobaan. Coba lagi nanti."
+
+#: services/lock/src/pam.rs
+msgid "Authentication failed ({result})"
+msgstr "Autentikasi gagal ({result})"
+
+#: services/lock/src/phone.rs
+msgid "Swipe up to unlock"
+msgstr "Gesek ke atas untuk membuka kunci"

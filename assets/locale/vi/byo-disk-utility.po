@@ -1,0 +1,989 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Open Disk Image…"
+msgstr "Mở ảnh đĩa…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "New Image From Selection…"
+msgstr "Ảnh đĩa mới từ mục đã chọn…"
+
+#: apps/disk-utility/src/draw.rs
+msgctxt "menu"
+msgid "Disk"
+msgstr "Đĩa"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Mount"
+msgstr "Gắn kết"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unlock…"
+msgstr "Mở khóa…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Eject"
+msgstr "Đẩy ra"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "First Aid"
+msgstr "Sơ cứu"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition"
+msgstr "Phân vùng"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Erase…"
+msgstr "Xóa sạch…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image…"
+msgstr "Khôi phục từ ảnh đĩa…"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Disk Utility"
+msgstr "Tiện ích ổ đĩa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock"
+msgstr "Mở khóa"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+msgid "Unmount"
+msgstr "Hủy gắn kết"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Erase"
+msgstr "Xóa sạch"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/words.rs
+msgid "Restore"
+msgstr "Khôi phục"
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is failing. Copy your files to another disk, then replace this disk."
+msgstr "Đĩa này sắp hỏng. Hãy sao chép tệp của bạn sang đĩa khác rồi thay đĩa này."
+
+#: apps/disk-utility/src/draw.rs
+msgid "The disks couldn’t be read"
+msgstr "Không thể đọc các đĩa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "No Disks"
+msgstr "Không có đĩa"
+
+#. which disk a volume is on
+#: apps/disk-utility/src/draw.rs
+msgid "on {disk}"
+msgstr "trên {disk}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by the system. It can’t be erased."
+msgstr "Hệ thống đang sử dụng. Không thể xóa sạch."
+
+#: apps/disk-utility/src/draw.rs
+msgid "In use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "Đang được sử dụng bởi {by, select, swap {hệ thống, làm không gian swap} pool {một pool ZFS} group {một nhóm vùng đĩa} raid {một RAID} btrfs {một hệ thống tệp Btrfs trên nhiều đĩa} other {một thiết bị khác}}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Encrypted"
+msgstr "Đã mã hóa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "{format}, encrypted"
+msgstr "{format}, đã mã hóa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "There is no space for partitions on this disk."
+msgstr "Không có dung lượng cho phân vùng trên đĩa này."
+
+#: apps/disk-utility/src/draw.rs
+msgid "This disk is empty or has an unknown format. Erase the disk to use it."
+msgstr "Đĩa này trống hoặc có định dạng không xác định. Hãy xóa sạch đĩa để sử dụng."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Free space"
+msgstr "Dung lượng trống"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Used"
+msgstr "Đã dùng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Available"
+msgstr "Còn trống"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Solid-state drive"
+msgstr "Ổ đĩa thể rắn"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Hard disk drive"
+msgstr "Ổ đĩa cứng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not available"
+msgstr "Không khả dụng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Verified"
+msgstr "Đã xác minh"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Failing"
+msgstr "Sắp hỏng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Capacity"
+msgstr "Dung lượng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partition map"
+msgstr "Sơ đồ phân vùng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Partitions"
+msgstr "Phân vùng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Connection"
+msgstr "Kết nối"
+
+#: apps/disk-utility/src/draw.rs
+msgid "SMART status"
+msgstr "Trạng thái SMART"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Serial number"
+msgstr "Số sê-ri"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Not mounted"
+msgstr "Chưa gắn kết"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Mount point"
+msgstr "Điểm gắn kết"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Format"
+msgstr "Định dạng"
+
+#: apps/disk-utility/src/draw.rs
+#: apps/disk-utility/src/main.rs
+#: apps/disk-utility/src/model.rs
+msgid "Disk"
+msgstr "Đĩa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Select a partition or free space to change it."
+msgstr "Chọn một phân vùng hoặc dung lượng trống để thay đổi."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Nothing is changed until you choose Apply."
+msgstr "Không có gì thay đổi cho đến khi bạn chọn “Áp dụng”."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Planned changes"
+msgstr "Thay đổi dự kiến"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Undo Last Change"
+msgstr "Hoàn tác thay đổi gần nhất"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition…"
+msgstr "Thêm phân vùng…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize…"
+msgstr "Thay đổi kích cỡ…"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Disk"
+msgstr "Xóa sạch đĩa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase Volume"
+msgstr "Xóa sạch vùng đĩa"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Add Partition"
+msgstr "Thêm phân vùng"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Erase “{name}”"
+msgstr "Xóa sạch “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Up to {size}"
+msgstr "Tối đa {size}"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Unlock “{name}”"
+msgstr "Mở khóa “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter the password of this volume."
+msgstr "Nhập mật khẩu của vùng đĩa này."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Rename “{name}”"
+msgstr "Đổi tên “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Enter a size from {least} to {most}."
+msgstr "Nhập kích cỡ từ {least} đến {most}."
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize “{name}”"
+msgstr "Thay đổi kích cỡ của “{name}”"
+
+#: apps/disk-utility/src/draw.rs
+msgid "Resize"
+msgstr "Thay đổi kích cỡ"
+
+#: apps/disk-utility/src/guard.rs
+msgid "The disk was disconnected or has changed in the meantime. Nothing was changed. Check the disk, then try again."
+msgstr "Đĩa đã bị ngắt kết nối hoặc đã thay đổi trong lúc đó. Không có gì bị thay đổi. Hãy kiểm tra đĩa rồi thử lại."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Your computer is running from this disk."
+msgstr "Máy tính của bạn đang chạy từ đĩa này."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is needed by the system."
+msgstr "Hệ thống cần vùng đĩa này."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk is read-only."
+msgstr "Đĩa này chỉ cho phép đọc."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a volume first."
+msgstr "Trước tiên, hãy chọn một vùng đĩa."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This isn’t supported for this volume."
+msgstr "Việc này không được hỗ trợ cho vùng đĩa này."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk can’t be ejected."
+msgstr "Không thể đẩy đĩa này ra."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This disk has no partition map. Erase the disk to create one."
+msgstr "Đĩa này không có sơ đồ phân vùng. Hãy xóa sạch đĩa để tạo sơ đồ."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Unlock this volume first."
+msgstr "Trước tiên, hãy mở khóa vùng đĩa này."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume has no file system that can be mounted."
+msgstr "Vùng đĩa này không có hệ thống tệp nào có thể gắn kết."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume is already mounted."
+msgstr "Vùng đĩa này đã được gắn kết."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t mounted."
+msgstr "Vùng đĩa này chưa được gắn kết."
+
+#: apps/disk-utility/src/guard.rs
+msgid "This volume isn’t locked."
+msgstr "Vùng đĩa này không bị khóa."
+
+#: apps/disk-utility/src/guard.rs
+msgid "Select a disk or partition first."
+msgstr "Trước tiên, hãy chọn một đĩa hoặc phân vùng."
+
+#: apps/disk-utility/src/image.rs
+msgid "The disk image can’t be on “{disk}” itself. Choose a file on another disk."
+msgstr "Ảnh đĩa không thể nằm trên chính “{disk}”. Hãy chọn một tệp trên đĩa khác."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” no longer exists."
+msgstr "“{name}” không còn tồn tại."
+
+#: apps/disk-utility/src/image.rs
+msgid "You don’t have permission to open “{name}”."
+msgstr "Bạn không có quyền mở “{name}”."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” couldn’t be read: {error}"
+msgstr "Không thể đọc “{name}”: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” isn’t a file."
+msgstr "“{name}” không phải là tệp."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is empty."
+msgstr "“{name}” trống."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is compressed. Extract it first, then restore the image."
+msgstr "“{name}” là tệp nén. Hãy giải nén trước rồi khôi phục ảnh đĩa."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is a virtual disk of {program}. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” là đĩa ảo của {program}. Chỉ có thể khôi phục ảnh đĩa thô, chẳng hạn tệp .iso và .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "“{name}” is an Apple disk image. Only raw images can be restored, such as .iso and .img files."
+msgstr "“{name}” là ảnh đĩa của Apple. Chỉ có thể khôi phục ảnh đĩa thô, chẳng hạn tệp .iso và .img."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading ended after {done} of {total}."
+msgstr "Việc đọc đã kết thúc sau {done}/{total}."
+
+#: apps/disk-utility/src/image.rs
+msgid "Reading failed after {done}: {error}"
+msgstr "Đọc không thành công sau {done}: {error}"
+
+#: apps/disk-utility/src/image.rs
+msgid "There isn’t enough free space for the disk image."
+msgstr "Không đủ dung lượng trống cho ảnh đĩa."
+
+#: apps/disk-utility/src/image.rs
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Writing failed: {error}"
+msgstr "Ghi không thành công: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "EFI System Partition"
+msgstr "Phân vùng hệ thống EFI"
+
+#: apps/disk-utility/src/linux.rs
+msgid "BIOS Boot Partition"
+msgstr "Phân vùng khởi động BIOS"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+msgid "Microsoft Reserved Partition"
+msgstr "Phân vùng dành riêng của Microsoft"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Windows Recovery Partition"
+msgstr "Phân vùng khôi phục Windows"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Boot Loader Partition"
+msgstr "Phân vùng trình khởi động"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/mac.rs
+#: apps/disk-utility/src/model.rs
+msgid "Swap"
+msgstr "Swap"
+
+#: apps/disk-utility/src/linux.rs
+msgid "SD card"
+msgstr "Thẻ SD"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Disk image"
+msgstr "Ảnh đĩa"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Encrypted Volume"
+msgstr "Vùng đĩa được mã hóa"
+
+#: apps/disk-utility/src/linux.rs
+msgid "LVM Volume"
+msgstr "Vùng đĩa LVM"
+
+#: apps/disk-utility/src/linux.rs
+msgid "RAID Volume"
+msgstr "Vùng đĩa RAID"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Bad sectors"
+msgstr "Cung từ hỏng"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "{count} hour"
+msgid_plural "{count} hours"
+msgstr[0] "{count} giờ"
+
+#: apps/disk-utility/src/linux.rs
+msgid "Power-on time"
+msgstr "Thời gian đã bật"
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service isn’t running."
+msgstr "Dịch vụ đĩa không chạy."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password wasn’t entered."
+msgstr "Mật khẩu chưa được nhập."
+
+#: apps/disk-utility/src/linux.rs
+msgid "You don’t have permission to do this."
+msgstr "Bạn không có quyền làm việc này."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is in use. Quit apps that have files open on it, then try again."
+msgstr "Đĩa đang được sử dụng. Hãy thoát các ứng dụng có tệp đang mở trên đĩa rồi thử lại."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It is already mounted."
+msgstr "Đĩa đã được gắn kết."
+
+#: apps/disk-utility/src/linux.rs
+msgid "It isn’t mounted."
+msgstr "Đĩa chưa được gắn kết."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk isn’t responding."
+msgstr "Đĩa không phản hồi."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The disk service didn’t open the disk: {error}"
+msgstr "Dịch vụ đĩa không mở đĩa: {error}"
+
+#: apps/disk-utility/src/linux.rs
+#: apps/disk-utility/src/work.rs
+msgid "The disk was disconnected."
+msgstr "Đĩa đã bị ngắt kết nối."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The password may be incorrect."
+msgstr "Có thể mật khẩu không đúng."
+
+#: apps/disk-utility/src/linux.rs
+msgid "This disk has no partition map."
+msgstr "Đĩa này không có sơ đồ phân vùng."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file system has errors that couldn’t be repaired. Nothing was resized."
+msgstr "Hệ thống tệp có lỗi không thể sửa chữa. Kích cỡ không bị thay đổi."
+
+#: apps/disk-utility/src/linux.rs
+msgid "The file couldn’t be read: {error}"
+msgstr "Không thể đọc tệp: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "APFS Container"
+msgstr "Bộ chứa APFS"
+
+#: apps/disk-utility/src/mac.rs
+msgid "iBoot System Container"
+msgstr "Bộ chứa hệ thống iBoot"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Recovery Container"
+msgstr "Bộ chứa khôi phục"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Boot Partition"
+msgstr "Phân vùng khởi động"
+
+#: apps/disk-utility/src/mac.rs
+msgid "Partition Map"
+msgstr "Sơ đồ phân vùng"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” couldn’t be started: {error}"
+msgstr "Không thể khởi động “{name}”: {error}"
+
+#: apps/disk-utility/src/mac.rs
+msgid "“{name}” quit unexpectedly."
+msgstr "“{name}” đã thoát đột ngột."
+
+#: apps/disk-utility/src/mac.rs
+msgid "The answer of “{name}” couldn’t be read."
+msgstr "Không thể đọc phản hồi của “{name}”."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no output."
+msgstr "“authopen” không có đầu ra."
+
+#: apps/disk-utility/src/mac.rs
+msgid "“authopen” has no input."
+msgstr "“authopen” không có đầu vào."
+
+#: apps/disk-utility/src/mac.rs
+msgid "There is nothing in this image that can be opened."
+msgstr "Không có gì trong ảnh đĩa này có thể mở được."
+
+#: apps/disk-utility/src/mac.rs
+msgid "macOS didn’t write everything to the disk."
+msgstr "macOS không ghi được mọi thứ vào đĩa."
+
+#: apps/disk-utility/src/main.rs
+msgid "Canceling…"
+msgstr "Đang hủy…"
+
+#: apps/disk-utility/src/main.rs
+msgid "Apply or cancel the planned changes first."
+msgstr "Trước tiên, hãy áp dụng hoặc hủy các thay đổi dự kiến."
+
+#: apps/disk-utility/src/main.rs
+msgid "The planned changes were discarded because the disk has changed."
+msgstr "Các thay đổi dự kiến đã bị bỏ vì đĩa đã thay đổi."
+
+#: apps/disk-utility/src/main.rs
+msgid "First Aid found errors on “{name}”."
+msgstr "Sơ cứu đã tìm thấy lỗi trên “{name}”."
+
+#: apps/disk-utility/src/main.rs
+msgid "The disk image couldn’t be opened. {error}"
+msgstr "Không thể mở ảnh đĩa. {error}"
+
+#: apps/disk-utility/src/main.rs
+msgid "Wait until the current operation on this disk is finished."
+msgstr "Hãy đợi cho đến khi thao tác hiện tại trên đĩa này hoàn tất."
+
+#: apps/disk-utility/src/main.rs
+msgid "Opening “{name}”"
+msgstr "Đang mở “{name}”"
+
+#: apps/disk-utility/src/main.rs
+msgid "The programs for creating file systems aren’t installed."
+msgstr "Chưa cài đặt các chương trình để tạo hệ thống tệp."
+
+#: apps/disk-utility/src/main.rs
+msgid "Enter a size, such as 20 GB."
+msgstr "Nhập kích cỡ, chẳng hạn 20 GB."
+
+#: apps/disk-utility/src/main.rs
+msgid "This isn’t a size."
+msgstr "Đây không phải là kích cỡ."
+
+#: apps/disk-utility/src/main.rs
+msgid "This size isn’t possible."
+msgstr "Không thể dùng kích cỡ này."
+
+#: apps/disk-utility/src/main.rs
+msgid "Disk images"
+msgstr "Ảnh đĩa"
+
+#: apps/disk-utility/src/main.rs
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: apps/disk-utility/src/main.rs
+msgid "Open Disk Image"
+msgstr "Mở ảnh đĩa"
+
+#: apps/disk-utility/src/main.rs
+msgid "Restore From Image"
+msgstr "Khôi phục từ ảnh đĩa"
+
+#: apps/disk-utility/src/main.rs
+msgid "Create Disk Image"
+msgstr "Tạo ảnh đĩa"
+
+#: apps/disk-utility/src/main.rs
+msgid "New Image…"
+msgstr "Ảnh đĩa mới…"
+
+#: apps/disk-utility/src/model.rs
+msgid "GUID Partition Map"
+msgstr "Sơ đồ phân vùng GUID"
+
+#: apps/disk-utility/src/model.rs
+msgid "Master Boot Record"
+msgstr "Master Boot Record"
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can have up to {count} character."
+msgid_plural "Names on {format} can have up to {count} characters."
+msgstr[0] "Tên trên {format} có thể có tối đa {count} ký tự."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names on {format} can’t contain “{character}”."
+msgstr "Tên trên {format} không được chứa “{character}”."
+
+#: apps/disk-utility/src/model.rs
+msgid "Names can’t start with “-” or “%”."
+msgstr "Tên không được bắt đầu bằng “-” hoặc “%”."
+
+#. a partition is a part of something else, which uses it
+#: apps/disk-utility/src/model.rs
+msgid "“{name}” is in use by {by, select, swap {the system as swap space} pool {a ZFS pool} group {a volume group} raid {a RAID} btrfs {a Btrfs file system on several disks} other {another device}}."
+msgstr "“{name}” đang được sử dụng bởi {by, select, swap {hệ thống, làm không gian swap} pool {một pool ZFS} group {một nhóm vùng đĩa} raid {một RAID} btrfs {một hệ thống tệp Btrfs trên nhiều đĩa} other {một thiết bị khác}}."
+
+#: apps/disk-utility/src/model.rs
+msgid "Internal"
+msgstr "Trong"
+
+#: apps/disk-utility/src/model.rs
+msgid "External"
+msgstr "Ngoài"
+
+#: apps/disk-utility/src/model.rs
+msgid "Disk Images"
+msgstr "Ảnh đĩa"
+
+#: apps/disk-utility/src/model.rs
+msgid "Virtual"
+msgstr "Ảo"
+
+#: apps/disk-utility/src/plan.rs
+msgid "This partition no longer exists."
+msgstr "Phân vùng này không còn tồn tại."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Delete this new partition, then add one with another size."
+msgstr "Hãy xóa phân vùng mới này rồi thêm phân vùng khác với kích cỡ khác."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions with a file system can be resized."
+msgstr "Chỉ có thể thay đổi kích cỡ của phân vùng có hệ thống tệp."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Resizing {format} partitions isn’t supported on this computer."
+msgstr "Máy tính này không hỗ trợ thay đổi kích cỡ phân vùng {format}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Mount this volume first to find out how small it can be."
+msgstr "Trước tiên, hãy gắn kết vùng đĩa này để biết kích cỡ nhỏ nhất có thể."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There is no free space to resize this partition."
+msgstr "Không có dung lượng trống để thay đổi kích cỡ phân vùng này."
+
+#: apps/disk-utility/src/plan.rs
+msgid "Only partitions can be deleted."
+msgstr "Chỉ có thể xóa phân vùng."
+
+#: apps/disk-utility/src/plan.rs
+msgid "The size must be between {least} and {most}."
+msgstr "Kích cỡ phải từ {least} đến {most}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "A disk with a Master Boot Record can have up to 4 partitions."
+msgstr "Đĩa có Master Boot Record có thể có tối đa 4 phân vùng."
+
+#: apps/disk-utility/src/plan.rs
+msgid "There isn’t enough free space for this partition."
+msgstr "Không đủ dung lượng trống cho phân vùng này."
+
+#: apps/disk-utility/src/plan.rs
+msgid "This disk has an extended partition, which isn’t supported yet."
+msgstr "Đĩa này có một phân vùng mở rộng, hiện chưa được hỗ trợ."
+
+#. {format} is a file system, such as APFS
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires a GUID Partition Map."
+msgstr "{format} yêu cầu sơ đồ phân vùng GUID."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} requires at least {size}."
+msgstr "{format} yêu cầu ít nhất {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "{format} can have up to {size}."
+msgstr "{format} có thể có tối đa {size}."
+
+#: apps/disk-utility/src/plan.rs
+msgid "“{name}” is needed by the system."
+msgstr "Hệ thống cần “{name}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "serial number {number}"
+msgstr "số sê-ri {number}"
+
+#: apps/disk-utility/src/words.rs
+msgid "encrypted"
+msgstr "đã mã hóa"
+
+#. {part} is such as “3.1 of 16.0 GB”
+#: apps/disk-utility/src/words.rs
+msgid "{part} used"
+msgstr "đã dùng {part}"
+
+#: apps/disk-utility/src/words.rs
+msgid "and {count} more volume"
+msgid_plural "and {count} more volumes"
+msgstr[0] "và {count} vùng đĩa khác"
+
+#: apps/disk-utility/src/words.rs
+msgid "You can’t undo this action."
+msgstr "Bạn không thể hoàn tác tác vụ này."
+
+#. {disk} is the disk that a volume is on, with its size and so on
+#: apps/disk-utility/src/words.rs
+msgid "On {disk}."
+msgstr "Trên {disk}."
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounted volumes will be unmounted first."
+msgstr "Các vùng đĩa đã gắn kết sẽ được hủy gắn kết trước."
+
+#: apps/disk-utility/src/words.rs
+msgid "Everything on it will be deleted."
+msgstr "Mọi thứ trên đó sẽ bị xóa."
+
+#: apps/disk-utility/src/words.rs
+msgid "This will be deleted, with all files on it:"
+msgstr "Những mục sau sẽ bị xóa cùng với mọi tệp trên đó:"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erase “{title}”?"
+msgstr "Xóa sạch “{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Replace everything on “{title}” with “{image}”?"
+msgstr "Thay thế mọi thứ trên “{title}” bằng “{image}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "All files on deleted partitions will be lost."
+msgstr "Tất cả các tệp trên phân vùng bị xóa sẽ bị mất."
+
+#: apps/disk-utility/src/words.rs
+msgid "Back up your files first. Don’t disconnect the disk or turn off the computer until this is finished."
+msgstr "Trước tiên, hãy sao lưu các tệp của bạn. Đừng ngắt kết nối đĩa hoặc tắt máy tính cho đến khi hoàn tất."
+
+#: apps/disk-utility/src/words.rs
+msgid "Apply changes to “{title}”?"
+msgstr "Áp dụng thay đổi cho “{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors. The volume may be unavailable until this is finished."
+msgstr "Sơ cứu kiểm tra lỗi trong hệ thống tệp. Vùng đĩa có thể không khả dụng cho đến khi hoàn tất."
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid checks the file system for errors."
+msgstr "Sơ cứu kiểm tra lỗi trong hệ thống tệp."
+
+#: apps/disk-utility/src/words.rs
+msgid "Run First Aid on “{title}”?"
+msgstr "Chạy Sơ cứu trên “{title}”?"
+
+#. the button that starts First Aid
+#: apps/disk-utility/src/words.rs
+msgid "Run"
+msgstr "Chạy"
+
+#: apps/disk-utility/src/words.rs
+msgid "First Aid found errors in the file system. Repairing it can delete damaged files. If you need files on this volume, copy them to another disk first."
+msgstr "Sơ cứu đã tìm thấy lỗi trong hệ thống tệp. Việc sửa chữa có thể xóa các tệp bị hỏng. Nếu bạn cần các tệp trên vùng đĩa này, trước tiên hãy sao chép chúng sang đĩa khác."
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair “{title}”?"
+msgstr "Sửa chữa “{title}”?"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repair"
+msgstr "Sửa chữa"
+
+#: apps/disk-utility/src/words.rs
+msgid "Delete “{name}” ({size})"
+msgstr "Xóa “{name}” ({size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add a partition ({format}, {size})"
+msgstr "Thêm một phân vùng ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Add “{name}” ({format}, {size})"
+msgstr "Thêm “{name}” ({format}, {size})"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resize “{name}” from {old} to {new}"
+msgstr "Thay đổi kích cỡ của “{name}” từ {old} thành {new}"
+
+#: apps/disk-utility/src/words.rs
+msgid "Deleting “{name}”"
+msgstr "Đang xóa “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding a partition"
+msgstr "Đang thêm phân vùng"
+
+#: apps/disk-utility/src/words.rs
+msgid "Adding “{name}”"
+msgstr "Đang thêm “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Resizing “{name}”"
+msgstr "Đang thay đổi kích cỡ của “{name}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Mounting “{title}”"
+msgstr "Đang gắn kết “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unmounting “{title}”"
+msgstr "Đang hủy gắn kết “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Unlocking “{title}”"
+msgstr "Đang mở khóa “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Ejecting “{title}”"
+msgstr "Đang đẩy “{title}” ra"
+
+#: apps/disk-utility/src/words.rs
+msgid "Checking “{title}”"
+msgstr "Đang kiểm tra “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Repairing “{title}”"
+msgstr "Đang sửa chữa “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Renaming “{title}”"
+msgstr "Đang đổi tên “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Erasing “{title}”"
+msgstr "Đang xóa sạch “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Partitioning “{title}”"
+msgstr "Đang phân vùng “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Creating an image of “{title}”"
+msgstr "Đang tạo ảnh đĩa của “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}”"
+msgstr "Đang khôi phục “{title}”"
+
+#: apps/disk-utility/src/words.rs
+msgid "Restoring “{title}” was canceled. The disk has to be erased before it can be used."
+msgstr "Việc khôi phục “{title}” đã bị hủy. Cần xóa sạch đĩa trước khi có thể sử dụng."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was repaired."
+msgstr "“{title}” đã được sửa chữa."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” appears to be OK."
+msgstr "“{title}” có vẻ vẫn ổn."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired. Copy your files to another disk, then erase the volume."
+msgstr "Không thể sửa chữa “{title}”. Hãy sao chép tệp của bạn sang đĩa khác rồi xóa sạch vùng đĩa."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” was created."
+msgstr "Ảnh đĩa của “{title}” đã được tạo."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” was restored."
+msgstr "“{title}” đã được khôi phục."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be mounted."
+msgstr "Không thể gắn kết “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unmounted."
+msgstr "Không thể hủy gắn kết “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be unlocked."
+msgstr "Không thể mở khóa “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be ejected."
+msgstr "Không thể đẩy “{title}” ra."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be checked."
+msgstr "Không thể kiểm tra “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be repaired."
+msgstr "Không thể sửa chữa “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be renamed."
+msgstr "Không thể đổi tên “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be erased."
+msgstr "Không thể xóa sạch “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be partitioned."
+msgstr "Không thể phân vùng “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "The image of “{title}” couldn’t be created."
+msgstr "Không thể tạo ảnh đĩa của “{title}”."
+
+#: apps/disk-utility/src/words.rs
+msgid "“{title}” couldn’t be restored."
+msgstr "Không thể khôi phục “{title}”."
+
+#: apps/disk-utility/src/work.rs
+msgid "The service that manages disks isn’t installed."
+msgstr "Dịch vụ quản lý đĩa chưa được cài đặt."
+
+#: apps/disk-utility/src/work.rs
+msgid "Unmounting “{name}”"
+msgstr "Đang hủy gắn kết “{name}”"
+
+#: apps/disk-utility/src/work.rs
+msgid "“{name}” is still in use. Quit apps that use it, then try again."
+msgstr "“{name}” vẫn đang được sử dụng. Hãy thoát các ứng dụng đang dùng rồi thử lại."
+
+#: apps/disk-utility/src/work.rs
+msgid "Checking the file system"
+msgstr "Đang kiểm tra hệ thống tệp"
+
+#: apps/disk-utility/src/work.rs
+msgid "Repairing the file system"
+msgstr "Đang sửa chữa hệ thống tệp"
+
+#: apps/disk-utility/src/work.rs
+msgid "Erasing"
+msgstr "Đang xóa sạch"
+
+#: apps/disk-utility/src/work.rs
+msgid "Reading"
+msgstr "Đang đọc"
+
+#: apps/disk-utility/src/work.rs
+msgid "The image is {size}, which is larger than “{name}” ({space})."
+msgstr "Ảnh đĩa có kích cỡ {size}, lớn hơn “{name}” ({space})."
+
+#: apps/disk-utility/src/work.rs
+msgid "Writing"
+msgstr "Đang ghi"
+
+#: apps/disk-utility/src/work.rs
+msgid "Finishing"
+msgstr "Đang hoàn tất"
+
+#: apps/disk-utility/src/work.rs
+msgid "Only {done} of {count} change was made."
+msgid_plural "Only {done} of {count} changes were made."
+msgstr[0] "Chỉ thực hiện được {done}/{count} thay đổi."
+
+#: apps/disk-utility/src/work.rs
+msgid "Opening"
+msgstr "Đang mở"

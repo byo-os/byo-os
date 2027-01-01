@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: apps/licenses/src/catalog.rs
+msgid "Code"
+msgstr "कोड"
+
+#: apps/licenses/src/catalog.rs
+msgid "Fonts and Images"
+msgstr "फ़ॉन्ट और इमेज"
+
+#: apps/licenses/src/catalog.rs
+msgid "Data"
+msgstr "डेटा"
+
+#: apps/licenses/src/catalog.rs
+msgid "Optional Software"
+msgstr "वैकल्पिक सॉफ़्टवेयर"
+
+#: apps/licenses/src/catalog.rs
+msgid "Debian Packages"
+msgstr "Debian पैकेज"
+
+#: apps/licenses/src/catalog.rs
+msgid "Alpine Packages"
+msgstr "Alpine पैकेज"
+
+#: apps/licenses/src/catalog.rs
+msgid "{name} (standard text)"
+msgstr "{name} (मानक टेक्स्ट)"
+
+#. {to} is such as “play videos”.
+#: apps/licenses/src/components.rs
+msgid "Used to {to}."
+msgstr "{to} के लिए उपयोग किया जाता है।"
+
+#: apps/licenses/src/data.rs
+msgid "the file is incomplete"
+msgstr "फ़ाइल अधूरी है"
+
+#: apps/licenses/src/data.rs
+msgid "the file is too large"
+msgstr "फ़ाइल बहुत बड़ी है"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Website"
+msgstr "वेबसाइट खोलें"
+
+#: apps/licenses/src/draw.rs
+msgid "Copy License Text"
+msgstr "लाइसेंस टेक्स्ट कॉपी करें"
+
+#: apps/licenses/src/draw.rs
+msgid "Overview"
+msgstr "सारांश"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All Filters"
+msgstr "सभी फ़िल्टर साफ़ करें"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package"
+msgid_plural "{count} packages"
+msgstr[0] "{count} पैकेज"
+msgstr[1] "{count} पैकेज"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "Everything"
+msgstr "सब कुछ"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/rows.rs
+msgid "This Computer"
+msgstr "यह कंप्यूटर"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package, loading…"
+msgid_plural "{count} packages, loading…"
+msgstr[0] "{count} पैकेज, लोड हो रहा है…"
+msgstr[1] "{count} पैकेज, लोड हो रहे हैं…"
+
+#: apps/licenses/src/draw.rs
+msgid "Website"
+msgstr "वेबसाइट"
+
+#: apps/licenses/src/draw.rs
+msgid "Show {count} package"
+msgid_plural "Show {count} packages"
+msgstr[0] "{count} पैकेज दिखाएँ"
+msgstr[1] "{count} पैकेज दिखाएँ"
+
+#: apps/licenses/src/draw.rs
+msgid "Clear All"
+msgstr "सभी साफ़ करें"
+
+#: apps/licenses/src/draw.rs
+msgid "The list of BYO/OS components is missing."
+msgstr "BYO/OS के कॉम्पोनेंट की सूची मौजूद नहीं है।"
+
+#: apps/licenses/src/draw.rs
+msgid "Creating the list of BYO/OS components…"
+msgstr "BYO/OS के कॉम्पोनेंट की सूची बनाई जा रही है…"
+
+#: apps/licenses/src/draw.rs
+msgid "Couldn’t create the list: {error}"
+msgstr "सूची नहीं बनाई जा सकी: {error}"
+
+#: apps/licenses/src/draw.rs
+msgid "Create List"
+msgstr "सूची बनाएँ"
+
+#: apps/licenses/src/draw.rs
+msgid "To create it, run byo-licenses-collect in the source folder."
+msgstr "इसे बनाने के लिए सोर्स फ़ोल्डर में byo-licenses-collect चलाएँ।"
+
+#: apps/licenses/src/draw.rs
+msgid "License unknown"
+msgstr "लाइसेंस अज्ञात"
+
+#: apps/licenses/src/draw.rs
+msgid "Probably {license}"
+msgstr "शायद {license}"
+
+#: apps/licenses/src/draw.rs
+msgid "No license information was found on this computer."
+msgstr "इस कंप्यूटर पर लाइसेंस की कोई जानकारी नहीं मिली।"
+
+#: apps/licenses/src/draw.rs
+msgid "No packages match the filters."
+msgstr "कोई पैकेज फ़िल्टर से मेल नहीं खाता।"
+
+#: apps/licenses/src/draw.rs
+msgid "This package doesn’t include a license text."
+msgstr "इस पैकेज में लाइसेंस टेक्स्ट शामिल नहीं है।"
+
+#: apps/licenses/src/draw.rs
+msgid "The license file can’t be read."
+msgstr "लाइसेंस फ़ाइल नहीं पढ़ी जा सकती।"
+
+#: apps/licenses/src/draw.rs
+msgid "{count} package uses this text."
+msgid_plural "{count} packages use this text."
+msgstr[0] "{count} पैकेज इस टेक्स्ट का उपयोग करता है।"
+msgstr[1] "{count} पैकेज इस टेक्स्ट का उपयोग करते हैं।"
+
+#: apps/licenses/src/draw.rs
+msgid "Only the beginning is shown because the text is very long."
+msgstr "सिर्फ़ शुरुआत दिखाई गई है, क्योंकि टेक्स्ट बहुत लंबा है।"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in all BYO/OS programs"
+msgstr "BYO/OS के सभी प्रोग्राम में उपयोग होता है"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs}"
+msgstr "{programs} में उपयोग होता है"
+
+#: apps/licenses/src/draw.rs
+msgid "Used in {programs} and {count} other"
+msgid_plural "Used in {programs} and {count} others"
+msgstr[0] "{programs} और {count} अन्य में उपयोग होता है"
+msgstr[1] "{programs} और {count} अन्य में उपयोग होता है"
+
+#: apps/licenses/src/draw.rs
+#: apps/licenses/src/installed.rs
+msgid "Copyright"
+msgstr "कॉपीराइट"
+
+#: apps/licenses/src/draw.rs
+msgid "and {count} more"
+msgid_plural "and {count} more"
+msgstr[0] "और {count} अन्य"
+msgstr[1] "और {count} अन्य"
+
+#: apps/licenses/src/draw.rs
+msgid "by {count} copyright holder"
+msgid_plural "by {count} copyright holders"
+msgstr[0] "{count} कॉपीराइट धारक"
+msgstr[1] "{count} कॉपीराइट धारक"
+
+#: apps/licenses/src/draw.rs
+msgid "Top copyright holders"
+msgstr "मुख्य कॉपीराइट धारक"
+
+#: apps/licenses/src/draw.rs
+msgid "< {percent}"
+msgstr "< {percent}"
+
+#: apps/licenses/src/draw.rs
+msgid "About"
+msgstr "परिचय"
+
+#: apps/licenses/src/draw.rs
+msgid "Version {version}"
+msgstr "संस्करण {version}"
+
+#: apps/licenses/src/draw.rs
+msgid "About {name}"
+msgstr "{name} का परिचय"
+
+#: apps/licenses/src/draw.rs
+msgid "Open Source Credits"
+msgstr "ओपन सोर्स श्रेय"
+
+#: apps/licenses/src/lib.rs
+#: apps/licenses/src/rows.rs
+msgid "Licenses"
+msgstr "लाइसेंस"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t start {program}: {error}"
+msgstr "{program} को शुरू नहीं किया जा सका: {error}"
+
+#: apps/licenses/src/lib.rs
+msgid "No reason was given."
+msgstr "कोई कारण नहीं बताया गया।"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open this website"
+msgstr "कोई ऐप यह वेबसाइट नहीं खोल सकता"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t show the file"
+msgstr "फ़ाइल नहीं दिखाई जा सकी"
+
+#: apps/licenses/src/lib.rs
+msgid "No app can open folders."
+msgstr "कोई ऐप फ़ोल्डर नहीं खोल सकता।"
+
+#: apps/licenses/src/lib.rs
+msgid "Creating the license list"
+msgstr "लाइसेंस की सूची बनाई जा रही है"
+
+#: apps/licenses/src/lib.rs
+msgid "Couldn’t open the item"
+msgstr "आइटम नहीं खोला जा सका"
+
+#: apps/licenses/src/rows.rs
+msgid "Copyright holders"
+msgstr "कॉपीराइट धारक"
+
+#: apps/licenses/src/rows.rs
+msgid "More…"
+msgstr "अधिक…"
+
+#: apps/licenses/src/rows.rs
+msgid "Used in"
+msgstr "इनमें उपयोग होता है"
+
+#: apps/licenses/src/spdx.rs
+msgid "Public domain"
+msgstr "पब्लिक डोमेन"
+
+#: apps/licenses/src/spdx.rs
+msgid "Permissive"
+msgstr "परमिसिव"
+
+#: apps/licenses/src/spdx.rs
+msgid "Weak copyleft"
+msgstr "कमज़ोर कॉपीलेफ़्ट"
+
+#: apps/licenses/src/spdx.rs
+msgid "Strong copyleft"
+msgstr "मज़बूत कॉपीलेफ़्ट"
+
+#: apps/licenses/src/spdx.rs
+msgid "No conditions"
+msgstr "कोई शर्त नहीं"
+
+#: apps/licenses/src/spdx.rs
+msgid "Few conditions, such as keeping notices"
+msgstr "कुछ ही शर्तें, जैसे कॉपीराइट सूचनाएँ बनाए रखना"
+
+#: apps/licenses/src/spdx.rs
+msgid "Changes must stay open source"
+msgstr "बदलाव ओपन सोर्स रहने चाहिए"
+
+#: apps/licenses/src/spdx.rs
+msgid "Works that include it must stay open source"
+msgstr "जिन रचनाओं में यह शामिल है, वे ओपन सोर्स रहनी चाहिए"
+
+#: apps/licenses/src/spdx.rs
+msgid "Unknown or custom terms"
+msgstr "अज्ञात या कस्टम शर्तें"

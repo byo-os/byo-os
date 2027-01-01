@@ -1,0 +1,165 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/share/src/content.rs
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count} файл"
+msgstr[1] "{count} файли"
+msgstr[2] "{count} файлів"
+
+#: services/share/src/content.rs
+msgid "No content"
+msgstr "Немає вмісту"
+
+#. The name of a file with something that was shared and has no title
+#: services/share/src/content.rs
+msgid "Shared"
+msgstr "Спільна"
+
+#: services/share/src/give.rs
+msgid "The file couldn’t be read"
+msgstr "Не вдалося прочитати файл"
+
+#: services/share/src/give.rs
+msgid "An error occurred: {error}"
+msgstr "Сталася помилка: {error}"
+
+#: services/share/src/give.rs
+msgid "No app is installed that can do this."
+msgstr "Не встановлено програми, яка може це зробити."
+
+#: services/share/src/give.rs
+msgid "The app couldn’t be opened: {error}"
+msgstr "Не вдалося відкрити програму: {error}"
+
+#: services/share/src/give.rs
+msgid "Save {count} File"
+msgid_plural "Save {count} Files"
+msgstr[0] "Зберегти {count} файл"
+msgstr[1] "Зберегти {count} файли"
+msgstr[2] "Зберегти {count} файлів"
+
+#: services/share/src/give.rs
+msgid "Save Here"
+msgstr "Зберегти тут"
+
+#: services/share/src/give.rs
+msgid "Saving “{name}”"
+msgstr "Збереження «{name}»"
+
+#: services/share/src/give.rs
+msgid "Saving {count} file"
+msgid_plural "Saving {count} files"
+msgstr[0] "Збереження {count} файлу"
+msgstr[1] "Збереження {count} файлів"
+msgstr[2] "Збереження {count} файлів"
+
+#: services/share/src/give.rs
+msgid "“{name}” couldn’t be saved"
+msgstr "Не вдалося зберегти «{name}»"
+
+#: services/share/src/give.rs
+msgid "{count} file couldn’t be saved"
+msgid_plural "{count} files couldn’t be saved"
+msgstr[0] "Не вдалося зберегти {count} файл"
+msgstr[1] "Не вдалося зберегти {count} файли"
+msgstr[2] "Не вдалося зберегти {count} файлів"
+
+#: services/share/src/give.rs
+msgid "The wallpaper couldn’t be changed"
+msgstr "Не вдалося змінити шпалери"
+
+#. {action} is “Copy Link” and so on
+#: services/share/src/give.rs
+msgid "“{action}” couldn’t be completed"
+msgstr "Не вдалося виконати «{action}»"
+
+#: services/share/src/give.rs
+msgid "Couldn’t share with “{name}”"
+msgstr "Не вдалося поділитися з «{name}»"
+
+#: services/share/src/lib.rs
+msgid "Nearby"
+msgstr "Поблизу"
+
+#: services/share/src/lib.rs
+msgid "LocalSend, Not Encrypted"
+msgstr "LocalSend, не зашифровано"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions…"
+msgstr "Редагувати дії…"
+
+#: services/share/src/sheet.rs
+msgid "Drag items to rearrange them"
+msgstr "Перетягуйте елементи, щоб змінити порядок"
+
+#: services/share/src/sheet.rs
+msgid "Edit Actions"
+msgstr "Редагування дій"
+
+#: services/share/src/sheet.rs
+msgid "Send To"
+msgstr "Надіслати до"
+
+#: services/share/src/sheet.rs
+msgid "Contacts…"
+msgstr "Контакти…"
+
+#: services/share/src/sheet.rs
+msgid "All Apps…"
+msgstr "Усі програми…"
+
+#: services/share/src/sheet.rs
+msgid "Open with"
+msgstr "Відкрити в програмі"
+
+#: services/share/src/sheet.rs
+msgid "Show recently used first"
+msgstr "Спочатку показувати нещодавно використані"
+
+#: services/share/src/sheet.rs
+msgid "Apps"
+msgstr "Програми"
+
+#: services/share/src/sheet.rs
+msgid "Actions"
+msgstr "Дії"
+
+#: services/share/src/sheet.rs
+msgid "To add more, put files in ~/.config/byo-os/share"
+msgstr "Щоб додати більше, покладіть файли в ~/.config/byo-os/share"
+
+#: services/share/src/sheet.rs
+msgid "Name or email address"
+msgstr "Ім’я або адреса електронної пошти"
+
+#: services/share/src/target.rs
+msgid "Copy Link"
+msgstr "Копіювати посилання"
+
+#: services/share/src/target.rs
+msgid "Share Folder…"
+msgstr "Поширити папку…"
+
+#: services/share/src/target.rs
+msgid "Send with a Link…"
+msgstr "Надіслати посиланням…"
+
+#: services/share/src/target.rs
+msgid "Save to Files…"
+msgstr "Зберегти у Файли…"
+
+#: services/share/src/target.rs
+msgid "Set as Wallpaper"
+msgstr "Установити як шпалери"
+
+#: services/share/src/target.rs
+msgid "The text is too long."
+msgstr "Текст задовгий."

@@ -1,0 +1,84 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device…"
+msgstr "Aygıt Ekle…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Person…"
+msgstr "Kişi Ekle…"
+
+#: apps/devices/src/draw.rs
+msgctxt "menu"
+msgid "Device"
+msgstr "Aygıt"
+
+#: apps/devices/src/draw.rs
+msgid "Open Files"
+msgstr "Dosyaları Aç"
+
+#: apps/devices/src/draw.rs
+msgid "Open Terminal"
+msgstr "Terminal Aç"
+
+#: apps/devices/src/draw.rs
+msgid "Open Apps"
+msgstr "Uygulamaları Aç"
+
+#: apps/devices/src/draw.rs
+msgid "Show Screen"
+msgstr "Ekranı Göster"
+
+#: apps/devices/src/draw.rs
+msgid "Use as Trackpad and Keyboard"
+msgstr "İzleme Dörtgeni ve Klavye Olarak Kullan"
+
+#: apps/devices/src/draw.rs
+msgid "Ring"
+msgstr "Çaldır"
+
+#: apps/devices/src/draw.rs
+msgid "Lost Device…"
+msgstr "Kayıp Aygıt…"
+
+#: apps/devices/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/devices/src/draw.rs
+msgid "This Device"
+msgstr "Bu Aygıt"
+
+#: apps/devices/src/draw.rs
+msgid "Not confirmed"
+msgstr "Onaylanmadı"
+
+#: apps/devices/src/draw.rs
+msgid "Lost"
+msgstr "Kayıp"
+
+#: apps/devices/src/draw.rs
+msgid "My Devices"
+msgstr "Aygıtlarım"
+
+#: apps/devices/src/draw.rs
+msgid "Shared with Me"
+msgstr "Benimle Paylaşılanlar"
+
+#: apps/devices/src/draw.rs
+msgid "Nearby"
+msgstr "Yakındakiler"
+
+#: apps/devices/src/draw.rs
+msgid "Account…"
+msgstr "Hesap…"
+
+#: apps/devices/src/draw.rs
+msgid "Add Device"
+msgstr "Aygıt Ekle"

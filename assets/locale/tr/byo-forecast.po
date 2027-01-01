@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/forecast/src/consent.rs
+msgid "Search online?"
+msgstr "Çevrimiçi arama yapılsın mı?"
+
+#: apps/forecast/src/consent.rs
+msgid "Get forecasts online?"
+msgstr "Tahminler çevrimiçi alınsın mı?"
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}, a server of the OpenStreetMap Foundation. Nothing is sent until you agree."
+msgstr "Arama metniniz “{text}” ve IP adresiniz, OpenStreetMap Vakfı’nın bir sunucusuna gönderilir: {host}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/forecast/src/consent.rs
+msgid "Your search text “{text}” and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Arama metniniz “{text}” ve IP adresiniz şu sunucuya gönderilir: {host}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}, a server of the Norwegian Meteorological Institute. Nothing is sent until you agree."
+msgstr "Şu yerin yaklaşık bir kilometreye yuvarlanan konumu ve IP adresiniz, Norveç Meteoroloji Enstitüsü’nün bir sunucusuna ({host}) gönderilir: {place}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/forecast/src/consent.rs
+msgid "The location of {place}, rounded to about a kilometer, and your IP address are sent to {host}. Nothing is sent until you agree."
+msgstr "Şu yerin yaklaşık bir kilometreye yuvarlanan konumu ve IP adresiniz {host} sunucusuna gönderilir: {place}. Siz kabul etmeden hiçbir şey gönderilmez."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, this server also receives your later searches. Each request includes the languages you read and the name of this app. Nothing is sent while you type."
+msgstr "Kabul ederseniz bu sunucu sonraki aramalarınızı da alır. Her istek, okuduğunuz dilleri ve bu uygulamanın adını içerir. Siz yazarken hiçbir şey gönderilmez."
+
+#: apps/forecast/src/consent.rs
+msgid "If you agree, forecasts are requested from this server for each place while it’s shown here or in the menu bar, at most every half hour. Requests include the name of this app. The names of your places aren’t sent, and your own location isn’t looked up."
+msgstr "Kabul ederseniz her yerin tahmini, burada veya menü çubuğunda gösterildiği sürece en fazla yarım saatte bir bu sunucudan istenir. İstekler bu uygulamanın adını içerir. Yerlerinizin adları gönderilmez ve kendi konumunuz aranmaz."
+
+#: apps/forecast/src/consent.rs
+msgid "Get Forecast"
+msgstr "Tahmini Al"
+
+#: apps/forecast/src/draw.rs
+msgid "Add Place"
+msgstr "Yer Ekle"
+
+#: apps/forecast/src/draw.rs
+msgid "Remove Place"
+msgstr "Yeri Kaldır"
+
+#: apps/forecast/src/draw.rs
+msgctxt "menu"
+msgid "Place"
+msgstr "Yer"
+
+#: apps/forecast/src/draw.rs
+msgid "Full Screen"
+msgstr "Tam Ekran"
+
+#: apps/forecast/src/draw.rs
+msgid "Show in Menu Bar"
+msgstr "Menü Çubuğunda Göster"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/main.rs
+msgid "Weather"
+msgstr "Hava Durumu"
+
+#: apps/forecast/src/draw.rs
+msgid "The weather service isn’t running"
+msgstr "Hava durumu servisi çalışmıyor"
+
+#: apps/forecast/src/draw.rs
+msgid "No Forecast"
+msgstr "Tahmin Yok"
+
+#: apps/forecast/src/draw.rs
+msgid "Forecasts come from an online server. You have to allow this first."
+msgstr "Tahminler çevrimiçi bir sunucudan gelir. Önce buna izin vermeniz gerekir."
+
+#: apps/forecast/src/draw.rs
+msgid "Get Forecast…"
+msgstr "Tahmini Al…"
+
+#: apps/forecast/src/draw.rs
+msgid "Loading forecast…"
+msgstr "Tahmin yükleniyor…"
+
+#: apps/forecast/src/draw.rs
+msgid "Feels like {temperature}"
+msgstr "Hissedilen {temperature}"
+
+#: apps/forecast/src/draw.rs
+msgid "Low {low}, high {high}"
+msgstr "En düşük {low}, en yüksek {high}"
+
+#: apps/forecast/src/draw.rs
+msgid "{trouble} This is the forecast from {since}."
+msgstr "{trouble} Bu tahminin saati: {since}."
+
+#: apps/forecast/src/draw.rs
+msgid "Forecast updates are turned off."
+msgstr "Tahmin güncellemeleri kapalı."
+
+#: apps/forecast/src/draw.rs
+msgid "Allow…"
+msgstr "İzin Ver…"
+
+#: apps/forecast/src/draw.rs
+msgid "Hourly forecast"
+msgstr "Saatlik tahmin"
+
+#: apps/forecast/src/draw.rs
+msgid "Now"
+msgstr "Şimdi"
+
+#: apps/forecast/src/draw.rs
+msgid "Daily forecast"
+msgstr "Günlük tahmin"
+
+#: apps/forecast/src/draw.rs
+#: apps/forecast/src/settings.rs
+msgid "Wind"
+msgstr "Rüzgâr"
+
+#: apps/forecast/src/draw.rs
+msgid "Rain"
+msgstr "Yağmur"
+
+#: apps/forecast/src/draw.rs
+msgid "Humidity"
+msgstr "Nem"
+
+#: apps/forecast/src/draw.rs
+msgid "Pressure"
+msgstr "Basınç"
+
+#: apps/forecast/src/draw.rs
+msgid "Clear-sky UV index"
+msgstr "Açık gökyüzü UV indeksi"
+
+#: apps/forecast/src/draw.rs
+msgid "Current conditions"
+msgstr "Şu anki durum"
+
+#: apps/forecast/src/draw.rs
+msgid "As of {since}. Values are rounded and summarized by day."
+msgstr "Son güncelleme: {since}. Değerler yuvarlanmış ve günlere göre özetlenmiştir."
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place to see its weather"
+msgstr "Hava durumunu görmek için bir yer ekleyin"
+
+#: apps/forecast/src/draw.rs
+msgid "Add a place"
+msgstr "Yer ekle"
+
+#: apps/forecast/src/draw.rs
+msgid "Enter the name of a town and press Enter. Nothing is sent while you type."
+msgstr "Bir şehir veya ilçe adı yazıp Enter’a basın. Siz yazarken hiçbir şey gönderilmez."
+
+#: apps/forecast/src/draw.rs
+msgid "Lisbon"
+msgstr "İzmir"
+
+#: apps/forecast/src/draw.rs
+msgid "Place"
+msgstr "Yer"
+
+#: apps/forecast/src/draw.rs
+msgid "Results"
+msgstr "Sonuçlar"
+
+#: apps/forecast/src/main.rs
+msgid "The weather service isn’t running, or Weather isn’t allowed to use it."
+msgstr "Hava durumu servisi çalışmıyor veya Hava Durumu’nun onu kullanma izni yok."
+
+#: apps/forecast/src/main.rs
+msgid "This is no longer allowed in Settings."
+msgstr "Buna artık Ayarlar’da izin verilmiyor."
+
+#: apps/forecast/src/main.rs
+msgid "The action couldn’t be completed"
+msgstr "İşlem tamamlanamadı"
+
+#: apps/forecast/src/main.rs
+msgid "Next update at {time}."
+msgstr "Sonraki güncelleme: {time}."
+
+#: apps/forecast/src/main.rs
+msgid "Allowed"
+msgstr "İzin verildi"
+
+#: apps/forecast/src/main.rs
+msgid "The forecast is up to date. {next}"
+msgstr "Tahmin güncel. {next}"
+
+#: apps/forecast/src/main.rs
+msgid "No results for “{text}”"
+msgstr "“{text}” için sonuç yok"
+
+#: apps/forecast/src/main.rs
+msgid "No server is configured for this."
+msgstr "Bunun için yapılandırılmış sunucu yok."
+
+#: apps/forecast/src/main.rs
+msgid "Nothing was sent."
+msgstr "Hiçbir şey gönderilmedi."
+
+#: apps/forecast/src/main.rs
+msgid "Weather in {place}"
+msgstr "Hava durumu: {place}"
+
+#: apps/forecast/src/settings.rs
+msgid "Celsius"
+msgstr "Santigrat"
+
+#: apps/forecast/src/settings.rs
+msgid "Fahrenheit"
+msgstr "Fahrenhayt"
+
+#: apps/forecast/src/settings.rs
+msgid "Knots"
+msgstr "Knot"
+
+#: apps/forecast/src/settings.rs
+msgid "Ask first"
+msgstr "Önce sor"
+
+#: apps/forecast/src/settings.rs
+msgid "Units"
+msgstr "Birimler"
+
+#: apps/forecast/src/settings.rs
+msgid "Temperature"
+msgstr "Sıcaklık"
+
+#: apps/forecast/src/settings.rs
+msgid "Show weather in the menu bar"
+msgstr "Hava durumunu menü çubuğunda göster"
+
+#: apps/forecast/src/settings.rs
+msgid "After you’ve added a place"
+msgstr "Bir yer ekledikten sonra"
+
+#: apps/forecast/src/settings.rs
+msgid "Forecast provider"
+msgstr "Tahmin sağlayıcısı"
+
+#: apps/forecast/src/settings.rs
+msgid "Get forecasts online"
+msgstr "Tahminleri çevrimiçi al"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends the approximate location of your places to a server"
+msgstr "Yerlerinizin yaklaşık konumunu bir sunucuya gönderir"
+
+#: apps/forecast/src/settings.rs
+msgid "Search for places online"
+msgstr "Yerleri çevrimiçi ara"
+
+#: apps/forecast/src/settings.rs
+msgid "Sends your search text to a server"
+msgstr "Arama metninizi bir sunucuya gönderir"
+
+#: apps/forecast/src/words.rs
+msgid "yesterday at {time}"
+msgstr "dün {time}"
+
+#: apps/forecast/src/words.rs
+msgid "The server can’t be reached."
+msgstr "Sunucuya ulaşılamıyor."
+
+#: apps/forecast/src/words.rs
+msgid "The server is busy."
+msgstr "Sunucu meşgul."
+
+#: apps/forecast/src/words.rs
+msgid "The server rejected the request."
+msgstr "Sunucu isteği reddetti."
+
+#: apps/forecast/src/words.rs
+msgid "The server sent an invalid response."
+msgstr "Sunucu geçersiz bir yanıt gönderdi."
+
+#: apps/forecast/src/words.rs
+msgid "No new forecast is available."
+msgstr "Yeni tahmin yok."
+
+#: apps/forecast/src/words.rs
+msgid "km/h"
+msgstr "km/sa"
+
+#: apps/forecast/src/words.rs
+msgid "mph"
+msgstr "mil/sa"
+
+#: apps/forecast/src/words.rs
+msgid "m/s"
+msgstr "m/sn"
+
+#. Knots
+#: apps/forecast/src/words.rs
+msgid "kn"
+msgstr "kn"
+
+#: apps/forecast/src/words.rs
+msgid "mm"
+msgstr "mm"
+
+#. Inches
+#: apps/forecast/src/words.rs
+msgid "in"
+msgstr "inç"
+
+#: apps/forecast/src/words.rs
+msgid "hPa"
+msgstr "hPa"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "N"
+msgstr "K"
+
+#. These are directions, such as north.
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NE"
+msgstr "KD"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "E"
+msgstr "D"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SE"
+msgstr "GD"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "S"
+msgstr "G"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "SW"
+msgstr "GB"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "W"
+msgstr "B"
+
+#: apps/forecast/src/words.rs
+msgctxt "direction"
+msgid "NW"
+msgstr "KB"
+
+#: apps/forecast/src/words.rs
+msgid "Calm"
+msgstr "Sakin"
+
+#. {wind} is a speed, and {from} a direction such as SW.
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}, gusts of {gust}"
+msgstr "{wind}, yön {from}, hamle {gust}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind} from {from}"
+msgstr "{wind}, yön {from}"
+
+#: apps/forecast/src/words.rs
+msgid "{wind}, gusts of {gust}"
+msgstr "{wind}, hamle {gust}"
+
+#: apps/forecast/src/words.rs
+msgctxt "rain"
+msgid "None"
+msgstr "Yok"
+
+#: apps/forecast/src/words.rs
+msgid "{chance} likely"
+msgstr "{chance} olasılık"
+
+#: apps/forecast/src/words.rs
+msgid "{amount}, {chance} likely"
+msgstr "{amount}, {chance} olasılık"
+
+#: apps/forecast/src/words.rs
+msgid "Sunrise"
+msgstr "Gün doğumu"
+
+#: apps/forecast/src/words.rs
+msgid "Sunset"
+msgstr "Gün batımı"
+
+#: apps/forecast/src/words.rs
+msgid "Sun"
+msgstr "Güneş"
+
+#: apps/forecast/src/words.rs
+msgid "Up all day"
+msgstr "Tüm gün ufkun üstünde"
+
+#: apps/forecast/src/words.rs
+msgid "Down all day"
+msgstr "Tüm gün ufkun altında"
+
+#: apps/forecast/src/words.rs
+msgid "Times are in this computer’s time zone, because the time zone of {place} is unknown."
+msgstr "Saatler bu bilgisayarın saat dilimindedir, çünkü bu yerin saat dilimi bilinmiyor: {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Times are local to {place}."
+msgstr "Saatler şu yerin yerel saatidir: {place}."
+
+#: apps/forecast/src/words.rs
+msgid "Today between {low} and {high}"
+msgstr "Bugün {low} ile {high} arası"
+
+#: apps/forecast/src/words.rs
+msgid "Tomorrow between {low} and {high}, {text}"
+msgstr "Yarın {low} ile {high} arası, {text}"

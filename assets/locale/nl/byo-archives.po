@@ -1,0 +1,113 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/archives/src/create.rs
+msgid "Archives of this type can’t be created"
+msgstr "Archieven van dit type kunnen niet worden aangemaakt"
+
+#: services/archives/src/edit.rs
+msgid "Another program changed the archive at the same time"
+msgstr "Een ander programma heeft het archief tegelijkertijd gewijzigd"
+
+#: services/archives/src/edit.rs
+msgid "A folder can’t be placed inside itself"
+msgstr "Een map kan niet in zichzelf worden geplaatst"
+
+#: services/archives/src/extract.rs
+#: services/archives/src/service.rs
+msgid "This item is only a link to another item"
+msgstr "Dit onderdeel is alleen een link naar een ander onderdeel"
+
+#: services/archives/src/extract.rs
+msgid "Not enough disk space. The contents need {size}."
+msgstr "Onvoldoende schijfruimte. De inhoud heeft {size} nodig."
+
+#: services/archives/src/extract.rs
+msgid "“{name}” is only {small}, but its contents need {size} or more. It might have been made to fill the disk."
+msgstr "‘{name}’ is maar {small}, maar de inhoud heeft {size} of meer nodig. Mogelijk is het gemaakt om de schijf te vullen."
+
+#: services/archives/src/formats.rs
+msgid "ZIP archive"
+msgstr "Zip-archief"
+
+#: services/archives/src/formats.rs
+msgid "7z archive"
+msgstr "7z-archief"
+
+#: services/archives/src/formats.rs
+msgid "tar archive"
+msgstr "tar-archief"
+
+#. {format} is how it is compressed, such as “gzip”
+#: services/archives/src/formats.rs
+msgid "tar archive, {format}"
+msgstr "tar-archief, {format}"
+
+#: services/archives/src/formats.rs
+msgid "Compressed with {format}"
+msgstr "Gecomprimeerd met {format}"
+
+#: services/archives/src/formats.rs
+msgid "{format} archive"
+msgstr "{format}-archief"
+
+#: services/archives/src/formats.rs
+msgid "This file is empty"
+msgstr "Dit bestand is leeg"
+
+#: services/archives/src/formats.rs
+msgid "This type of archive isn’t supported"
+msgstr "Dit type archief wordt niet ondersteund"
+
+#: services/archives/src/formats.rs
+msgid "This archive contains too many files"
+msgstr "Dit archief bevat te veel bestanden"
+
+#: services/archives/src/libarchive.rs
+msgid "This type of archive requires libarchive, which isn’t installed"
+msgstr "Voor dit type archief is libarchive nodig, maar dat is niet geïnstalleerd"
+
+#: services/archives/src/libarchive.rs
+msgid "Password-protected RAR archives aren’t supported"
+msgstr "RAR-archieven met een wachtwoord worden niet ondersteund"
+
+#: services/archives/src/service.rs
+msgid "“{name}” can’t be modified"
+msgstr "‘{name}’ kan niet worden gewijzigd"
+
+#: services/archives/src/service.rs
+msgid "This name can’t be used in an archive"
+msgstr "Deze naam kan niet in een archief worden gebruikt"
+
+#: services/archives/src/store.rs
+msgid "The archive has changed. Try again."
+msgstr "Het archief is gewijzigd. Probeer het opnieuw."
+
+#: services/archives/src/store.rs
+msgid "This isn’t an archive"
+msgstr "Dit is geen archief"
+
+#: services/archives/src/trouble.rs
+msgid "This archive is damaged or incomplete"
+msgstr "Dit archief is beschadigd of onvolledig"
+
+#: services/archives/src/trouble.rs
+msgid "This archive requires a password"
+msgstr "Voor dit archief is een wachtwoord nodig"
+
+#: services/archives/src/trouble.rs
+msgid "Incorrect password"
+msgstr "Onjuist wachtwoord"
+
+#: services/archives/src/trouble.rs
+msgid "The operation couldn’t be completed: {error}"
+msgstr "De bewerking kon niet worden voltooid: {error}"
+
+#: services/archives/src/trouble.rs
+msgid "This archive uses features that aren’t supported"
+msgstr "Dit archief gebruikt functies die niet worden ondersteund"
