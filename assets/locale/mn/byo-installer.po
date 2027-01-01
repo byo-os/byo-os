@@ -76,6 +76,10 @@ msgid "Enter a password"
 msgstr "Нууц үг оруулна уу"
 
 #: apps/installer/src/plan.rs
+msgid "This can’t be taken to the new system"
+msgstr "Үүнийг шинэ систем рүү шилжүүлэх боломжгүй"
+
+#: apps/installer/src/plan.rs
 msgid "The disk is no longer connected"
 msgstr "Диск салсан байна"
 
@@ -91,6 +95,40 @@ msgstr "“{name}” дискийг сонгосноос хойш өөрчлөг
 msgid "There is no longer enough free space on the disk"
 msgstr "Диск дээрх сул зай хүрэлцэхээ больсон"
 
+#: apps/installer/src/window/devices.rs
+msgctxt "state"
+msgid "Set up"
+msgstr "Тохируулсан"
+
+#: apps/installer/src/window/devices.rs
+msgctxt "people"
+msgid "None"
+msgstr "Хэн ч байхгүй"
+
+#: apps/installer/src/window/devices.rs
+msgid "Local account"
+msgstr "Локал бүртгэл"
+
+#: apps/installer/src/window/devices.rs
+msgid "Other devices"
+msgstr "Бусад төхөөрөмж"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Device…"
+msgstr "Төхөөрөмж нэмэх…"
+
+#: apps/installer/src/window/devices.rs
+msgid "Family"
+msgstr "Гэр бүл"
+
+#: apps/installer/src/window/devices.rs
+msgid "Add Family Member…"
+msgstr "Гэр бүлийн гишүүн нэмэх…"
+
+#: apps/installer/src/window/devices.rs
+msgid "This account is taken along to the installed system. You can change it in Settings at any time."
+msgstr "Энэ бүртгэл суулгасан систем рүү хамт шилжинэ. Та үүнийг Тохиргоо дотроос хэдийд ч өөрчилж болно."
+
 #: apps/installer/src/window/draw.rs
 msgid "Install {system}"
 msgstr "{system} суулгах"
@@ -100,12 +138,19 @@ msgid "Welcome to {system}"
 msgstr "{system} системд тавтай морилно уу"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Time Zone"
 msgstr "Цагийн бүс"
 
 #: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
 msgid "Your Account"
 msgstr "Таны бүртгэл"
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Your Devices"
+msgstr "Таны төхөөрөмжүүд"
 
 #: apps/installer/src/window/draw.rs
 msgid "Ready to Install"
@@ -150,10 +195,6 @@ msgstr "Ашиглаж эхлэхийн тулд компьютерийг дах
 #: apps/installer/src/window/draw.rs
 msgid "You can also continue to try the system. Changes that you make are lost when you restart."
 msgstr "Мөн системийг үргэлжлүүлэн туршиж болно. Дахин эхлүүлэхэд таны хийсэн өөрчлөлт устана."
-
-#: apps/installer/src/window/draw.rs
-msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
-msgstr "Та {system} системийг энэ компьютер дээр юу ч өөрчлөхгүйгээр туршиж, эсвэл диск дээр суулгаж болно. Туршиж байхдаа хийсэн бүхэн дахин эхлүүлэхэд устана."
 
 #: apps/installer/src/window/draw.rs
 msgid "The language of the system and its apps, and how dates and numbers are written"
@@ -220,10 +261,6 @@ msgid "Nobody can read the files without the password, even if the disk is moved
 msgstr "Дискийг өөр компьютерт шилжүүлсэн ч нууц үггүйгээр хэн ч файлыг унших боломжгүй."
 
 #: apps/installer/src/window/draw.rs
-msgid "Security"
-msgstr "Аюулгүй байдал"
-
-#: apps/installer/src/window/draw.rs
 msgid "Encrypt the disk"
 msgstr "Дискийг шифрлэх"
 
@@ -234,6 +271,15 @@ msgstr "Компьютер эхлэх бүрд үүнийг оруулна. Хэ
 #: apps/installer/src/window/draw.rs
 msgid "Repeat password"
 msgstr "Нууц үгийг давтах"
+
+#: apps/installer/src/window/draw.rs
+msgid "btrfs detects damaged files and can have snapshots. ext4 is simpler and has been around longer."
+msgstr "btrfs гэмтсэн файлыг илрүүлдэг бөгөөд агшны хуулбартай байж болно. ext4 илүү энгийн бөгөөд удаан хугацаанд хэрэглэгдэж ирсэн."
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "File system"
+msgstr "Файлын систем"
 
 #: apps/installer/src/window/draw.rs
 msgid "Full name"
@@ -272,6 +318,90 @@ msgstr "Диск дээр юу ч өөрчлөөгүй байна."
 msgid "Starting"
 msgstr "Эхлүүлж байна"
 
+#: apps/installer/src/window/look.rs
+msgid "Make It Yours"
+msgstr "Өөрийнхөөрөө болго"
+
+#: apps/installer/src/window/look.rs
+msgid "Choose a theme, colors, icons, and a wallpaper in Settings. Windows can go to a dock or to a taskbar."
+msgstr "Тохиргоо дотроос загвар, өнгө, дүрс, дэвсгэр зургаа сонгоорой. Цонхнууд Dock эсвэл даалгаврын мөр рүү орж болно."
+
+#: apps/installer/src/window/look.rs
+msgid "Apps for Every Day"
+msgstr "Өдөр тутмын аппууд"
+
+#: apps/installer/src/window/look.rs
+msgid "Mail, calendars, photos, maps, notes, and many more are already installed."
+msgstr "Шуудан, календарь, зураг, газрын зураг, тэмдэглэл болон бусад олон апп аль хэдийн суусан байгаа."
+
+#: apps/installer/src/window/look.rs
+msgid "Your Devices Work Together"
+msgstr "Таны төхөөрөмжүүд хамтдаа ажиллана"
+
+#: apps/installer/src/window/look.rs
+msgid "Copy on one device and paste on another, send files, and share folders with family and friends."
+msgstr "Нэг төхөөрөмж дээр хуулж, нөгөө дээр буулгаж, файл илгээж, гэр бүл, найзуудтайгаа хавтас хуваалцаарай."
+
+#: apps/installer/src/window/look.rs
+msgid "Private From the Start"
+msgstr "Эхнээсээ хувийн"
+
+#: apps/installer/src/window/look.rs
+msgid "Nothing is sent to an online service before you agree. Other apps ask before they use your calendars, contacts, or screen."
+msgstr "Таныг зөвшөөрөхөөс өмнө онлайн үйлчилгээ рүү юу ч илгээхгүй. Бусад апп таны календарь, харилцагч, дэлгэцийг ашиглахын өмнө асууна."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep Your Files Safe"
+msgstr "Файлаа аюулгүй хадгал"
+
+#: apps/installer/src/window/look.rs
+msgid "Backups copies your files to a disk, a folder, or another device, and shows them as they were before."
+msgstr "Нөөцлөлт таны файлыг диск, хавтас эсвэл өөр төхөөрөмж рүү хуулж, өмнө нь ямар байсныг харуулна."
+
+#: apps/installer/src/window/look.rs
+msgid "Other Apps Fit In"
+msgstr "Бусад апп ч зохицно"
+
+#: apps/installer/src/window/look.rs
+msgid "Apps made for GNOME and KDE get the same colors and controls as the rest of the desktop."
+msgstr "GNOME болон KDE-д зориулсан аппууд ажлын дэлгэцийн бусад хэсэгтэй ижил өнгө, удирдлагатай болно."
+
+#: apps/installer/src/window/look.rs
+msgid "Find Out More"
+msgstr "Дэлгэрэнгүй мэдэх"
+
+#: apps/installer/src/window/look.rs
+msgid "The Help menu of each app explains what it can do. Help also has the manual pages of all commands."
+msgstr "Апп бүрийн Тусламж цэс юу хийж чаддагийг нь тайлбарлана. Тусламжид бүх тушаалын гарын авлагын хуудас бас бий."
+
+#: apps/installer/src/window/look.rs
+msgid "Try it first"
+msgstr "Эхлээд туршаад үзээрэй"
+
+#: apps/installer/src/window/look.rs
+msgid "Everything works from the disc or USB drive. Changes that you make are lost when you restart."
+msgstr "Бүх зүйл диск эсвэл USB драйваас ажиллана. Таны хийсэн өөрчлөлт дахин эхлүүлэхэд устана."
+
+#: apps/installer/src/window/look.rs
+msgid "Install {system} on a disk"
+msgstr "{system} системийг дискэнд суулгах"
+
+#: apps/installer/src/window/look.rs
+msgid "Use all of a disk, or only its free space next to another system. Nothing is changed before you agree at the end."
+msgstr "Дискийг бүхэлд нь эсвэл өөр системийн хажууд зөвхөн сул зайг нь ашиглаарай. Төгсгөлд нь таныг зөвшөөрөхөөс өмнө юу ч өөрчлөгдөхгүй."
+
+#: apps/installer/src/window/look.rs
+msgid "Keep working meanwhile"
+msgstr "Энэ хооронд ажлаа үргэлжлүүлээрэй"
+
+#: apps/installer/src/window/look.rs
+msgid "A few questions, and then the system is copied while you use other apps."
+msgstr "Цөөн хэдэн асуултын дараа таныг бусад апп ашиглаж байх зуур систем хуулагдана."
+
+#: apps/installer/src/window/look.rs
+msgid "Step {step, number} of {count, number}"
+msgstr "{count, number} алхмын {step, number}-р алхам"
+
 #: apps/installer/src/window/work.rs
 msgid "The installer can’t be started: {reason}"
 msgstr "Суулгагчийг эхлүүлэх боломжгүй: {reason}"
@@ -281,8 +411,24 @@ msgid "The installation ended unexpectedly."
 msgstr "Суулгалт гэнэт зогслоо."
 
 #: apps/installer/src/window.rs
+msgid "Welcome"
+msgstr "Тавтай морилно уу"
+
+#: apps/installer/src/window.rs
+msgid "Summary"
+msgstr "Товчоо"
+
+#: apps/installer/src/window.rs
 msgid "The passwords don’t match"
 msgstr "Нууц үг таарахгүй байна"
+
+#: apps/installer/src/window.rs
+msgid "Installation"
+msgstr "Суулгалт"
+
+#: apps/installer/src/window.rs
+msgid "Nothing was installed, as your devices account couldn’t be prepared for it."
+msgstr "Таны төхөөрөмжийн бүртгэлийг бэлтгэж чадаагүй тул юу ч суулгаагүй."
 
 #: apps/installer/src/window.rs
 msgid "The keyboard layout couldn’t be changed."
@@ -309,8 +455,8 @@ msgid "Erase “{name}” and install {system}?"
 msgstr "“{name}” дискийг арилгаж, {system} суулгах уу?"
 
 #: apps/installer/src/window.rs
-msgid "All files and systems on this disk will be deleted. You can’t undo this action."
-msgstr "Энэ диск дээрх бүх файл, систем устана. Үүнийг буцаах боломжгүй."
+msgid "You can’t undo this action."
+msgstr "Үүнийг буцаах боломжгүй."
 
 #: apps/installer/src/window.rs
 msgid "Erase and Install"
@@ -337,5 +483,18 @@ msgid "Account"
 msgstr "Бүртгэл"
 
 #: apps/installer/src/window.rs
+msgid "Not set up"
+msgstr "Тохируулаагүй"
+
+#: apps/installer/src/window.rs
 msgid "Start the computer from a disc or USB drive to install the system."
 msgstr "Системийг суулгахын тулд компьютерийг диск эсвэл USB драйваас эхлүүлнэ үү."
+
+#~ msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+#~ msgstr "Та {system} системийг энэ компьютер дээр юу ч өөрчлөхгүйгээр туршиж, эсвэл диск дээр суулгаж болно. Туршиж байхдаа хийсэн бүхэн дахин эхлүүлэхэд устана."
+
+#~ msgid "Security"
+#~ msgstr "Аюулгүй байдал"
+
+#~ msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+#~ msgstr "Энэ диск дээрх бүх файл, систем устана. Үүнийг буцаах боломжгүй."

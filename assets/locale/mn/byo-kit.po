@@ -407,6 +407,14 @@ msgstr "“{name}” төхөөрөмжтэй холбогдож чадсанг�
 msgid "“{name}” doesn’t allow remote access."
 msgstr "“{name}” алсын хандалтыг зөвшөөрдөггүй."
 
+#: libs/kit/src/live.rs
+msgid "Version {version}, based on {base}"
+msgstr "Хувилбар {version}, {base} дээр суурилсан"
+
+#: libs/kit/src/live.rs
+msgid "Based on {base}"
+msgstr "{base} дээр суурилсан"
+
 #: libs/kit/src/settings.rs
 msgid "{app} Settings"
 msgstr "{app} аппын тохиргоо"
