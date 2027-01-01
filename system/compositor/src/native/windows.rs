@@ -254,7 +254,6 @@ pub fn do_asked(mut asked: MessageReader<Asked>, mut windows: Query<(&WindowOf, 
     }
 }
 
-/// What was said about windows, and which numbers events have
 /// What only the platform knows about a window
 #[derive(Component, Clone, Debug, Default, PartialEq)]
 pub struct Shape {
@@ -303,6 +302,7 @@ pub fn read_theme(
     }
 }
 
+/// What was said about windows, and which numbers events have
 #[derive(Resource, Default)]
 pub struct Told {
     sizes: EntityHashMap<(Vec2, &'static str, Shape)>,

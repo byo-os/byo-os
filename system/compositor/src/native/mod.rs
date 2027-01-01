@@ -11,7 +11,9 @@ use bevy::prelude::*;
 use bevy::ui::UiSystems;
 use byo::Prop;
 
-pub use widgets::{Aria, Measured, Measures, NativeProps, Widget, Widgets, keep_aria};
+pub use widgets::{
+    Aria, Known, Measured, Measures, NativeProps, Placed, Slot, Widget, Widgets, keep_aria,
+};
 pub use windows::{
     Ask, Asked, Shape, Told, WindowOf, WindowProps, is_ask, read_shapes, read_theme,
 };
@@ -66,7 +68,8 @@ pub fn build(app: &mut App) {
         .add_systems(First, windows::tell)
         .add_systems(
             PostUpdate,
-            widgets::measure
+            (widgets::measure, widgets::place)
+                .chain()
                 .after(ObjectsSet)
                 .before(UiSystems::Prepare),
         );

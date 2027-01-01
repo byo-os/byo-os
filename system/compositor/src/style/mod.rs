@@ -1917,11 +1917,15 @@ pub fn inherit_pointer_events(
 ///
 /// Bevy puts it in a grid that is as large as the window or layer. The automatic
 /// minimum size of a grid item would make `w-full h-full` grow with the content.
+/// Widgets of the platform are never there, and say themselves how small they can be.
 #[allow(clippy::type_complexity)]
 pub fn free_root_nodes(
     mut nodes: Query<
         (&mut Node, &ActiveTransitions, Option<&ChildOf>),
-        Or<(Changed<Node>, Changed<ByoNode>)>,
+        (
+            Or<(Changed<Node>, Changed<ByoNode>)>,
+            Without<crate::native::Known>,
+        ),
     >,
     ui: Query<(), With<ComputedNode>>,
 ) {

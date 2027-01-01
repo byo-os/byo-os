@@ -36,7 +36,10 @@ use crate::cursor::Shown;
 use crate::events::config::EventSubscriptions;
 use crate::events::seat::{SEAT, Seats};
 use crate::io::{ByoBatch, Source, StdoutEmitter};
-use crate::native::{self, Ask, Asked, Measures, Surroundings, Types, WindowOf, WindowProps};
+use crate::native::{
+    self, Ask, Asked, Measures, Placed, Surroundings, Types, WindowOf, WindowProps,
+};
+use crate::props::view::ViewProps;
 use crate::tree::ByoNode;
 use crate::wake::Waker;
 use crate::{buffer, font, io, kitty_gfx, plugin, render, resize, scroll, tty};
@@ -69,7 +72,8 @@ pub struct Engine {
     cursor: String,
     is_dark: Option<bool>,
     typing: Typing,
-    sizes: EntityHashMap<Vec2>,
+    /// The windows that the platform knows about
+    told: EntityHashMap<WindowProps>,
 }
 
 /// The parts of Bevy that work without a display, and assets that nobody draws. Tests have them, too.
@@ -234,7 +238,7 @@ impl Engine {
             cursor: String::new(),
             is_dark: None,
             typing: Typing::default(),
-            sizes: EntityHashMap::default(),
+            told: EntityHashMap::default(),
         }
     }
 
@@ -276,7 +280,8 @@ impl Engine {
             }
             Input::Menu { window, at } => {
                 let world = self.app.world_mut();
-                let of = Entity::try_from_bits(window).and_then(|e| world.get::<WindowOf>(e));
+                let mut windows = world.query::<&WindowOf>();
+                let of = windows.iter(world).find(|of| of.object.to_bits() == window);
                 let Some(id) = of.map(|of| of.id.clone()) else {
                     return;
                 };
@@ -288,6 +293,32 @@ impl Engine {
                     .collect();
                 let emitter = world.resource::<StdoutEmitter>();
                 emitter.frame(|em| em.event("menu", seq, &id, &props));
+                return;
+            }
+            Input::Place { node, at, size } => {
+                let entity = Entity::try_from_bits(node);
+                let entity = entity.and_then(|e| self.app.world_mut().get_entity_mut(e).ok());
+                let Some(mut entity) = entity.filter(|e| e.contains::<Node>()) else {
+                    return;
+                };
+                let finite = |v: f32| if v.is_finite() { v } else { 0.0 };
+                let new = at.map(|at| Placed {
+                    at: at.map(finite),
+                    size: size.map(|s| s.map(|s| finite(s).max(0.0))),
+                });
+                match new {
+                    Some(new) if entity.get() == Some(&new) => {}
+                    Some(new) => {
+                        entity.insert(new);
+                    }
+                    None => {
+                        entity.remove::<Placed>();
+                        // Its classes count again.
+                        if let Some(mut view) = entity.get_mut::<ViewProps>() {
+                            view.set_changed();
+                        }
+                    }
+                }
                 return;
             }
             Input::Restyle => {
@@ -420,7 +451,7 @@ impl Engine {
             asked.push((ask.object.to_bits(), WindowAsk::from(ask.ask)));
         }
         frame.asked = asked;
-        let mut objects = world.query::<(Entity, &ByoNode, Ref<NativeProps>)>();
+        let mut objects = world.query::<(Entity, &ByoNode, &NativeProps)>();
         let ids = world.resource::<crate::id_map::IdMap>();
         let mut there = Vec::new();
         for (entity, node, props) in objects.iter(world) {
@@ -428,34 +459,34 @@ impl Engine {
                 continue;
             }
             there.push(entity);
-            let new = WindowProps::new(&props);
-            let known = self.sizes.get(&entity);
-            if known.is_some() && !props.is_changed() {
+            let new = WindowProps::new(props);
+            let known = self.told.get(&entity);
+            if known == Some(&new) {
                 continue;
             }
             let parent = new.parent.as_deref().and_then(|id| ids.get_entity(id));
             frame.windows.push(WindowState {
                 id: entity.to_bits(),
                 name: node.id.clone().unwrap_or_default(),
-                title: new.title,
+                title: new.title.clone(),
                 size: new.size.to_array(),
                 min: new.min.to_array(),
                 max: new.max.to_array().map(|m| m.is_finite().then_some(m)),
                 is_resizable: !new.is_fixed,
                 can_minimize: !new.has_no_minimize,
-                app_id: new.app_id,
+                app_id: new.app_id.clone(),
                 parent: parent.map(Entity::to_bits),
                 is_modal: new.is_modal,
-                decorations: new.decorations,
+                decorations: new.decorations.clone(),
                 has_menu_button: new.has_menu_button,
-                is_new_size: known != Some(&new.size),
+                is_new_size: known.is_none_or(|known| known.size != new.size),
             });
-            self.sizes.insert(entity, new.size);
+            self.told.insert(entity, new);
         }
         // Those with a parent come after it.
         frame.windows.sort_by_key(|w| w.parent.is_some());
         frame.closed.extend(
-            self.sizes
+            self.told
                 .extract_if(|entity, _| !there.contains(entity))
                 .map(|(entity, _)| entity.to_bits()),
         );

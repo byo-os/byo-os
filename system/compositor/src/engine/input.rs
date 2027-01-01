@@ -147,6 +147,16 @@ pub enum Input {
         #[serde(default)]
         palette: BTreeMap<String, String>,
     },
+    /// The platform decides where something is, such as what it has put into its own toolbar or split view. Without `at`, our
+    /// layout does again.
+    Place {
+        node: NodeId,
+        /// How far it is from the left and top of its parent, in the tree of elements
+        at: Option<[f32; 2]>,
+        /// How wide and high. Without a number, it is as large as it wants to be, which its `rect` says then.
+        #[serde(default)]
+        size: [Option<f32>; 2],
+    },
     /// Someone has used a widget. `platforms/WIDGETS.md` has the events and their props.
     Widget {
         node: NodeId,
@@ -171,6 +181,7 @@ impl Input {
             | Self::Covered { window, .. }
             | Self::Close { window }
             | Self::Menu { window, .. }
+            | Self::Place { node: window, .. }
             | Self::Widget { node: window, .. }
             | Self::TakeFocus { node: window } => *window,
             Self::Text { .. }
@@ -398,6 +409,7 @@ pub fn write(world: &mut World, window: Entity, input: Input) {
         Input::Close { .. } => send(world, WindowCloseRequested { window }),
         // These aren't about a window, see `Engine::input`.
         Input::Widget { .. }
+        | Input::Place { .. }
         | Input::Menu { .. }
         | Input::TakeFocus { .. }
         | Input::Text { .. }

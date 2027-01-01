@@ -22,7 +22,7 @@ use super::scene::{
     Look, Mark, NodeId, OutlineLook, Picture, Rgba, Shadow, Text as DrawnText, Widget,
 };
 use crate::events::seat::Seats;
-use crate::native::{Aria, NativeProps, WindowOf};
+use crate::native::{Aria, NativeProps, Slot, WindowOf};
 use crate::props::text::TextProps;
 use crate::props::types::ByoPointerEvents;
 use crate::props::view::ViewProps;
@@ -250,6 +250,7 @@ pub struct Parts<'w, 's> {
     sections: Query<'w, 's, SectionParts>,
     widgets: Query<'w, 's, &'static NativeProps>,
     aria: Query<'w, 's, &'static Aria>,
+    slots: Query<'w, 's, &'static Slot>,
     images: Res<'w, Assets<Image>>,
     focus: Option<Res<'w, Seats>>,
 }
@@ -453,6 +454,7 @@ impl Walk<'_, '_, '_> {
         self.found.push(Element {
             id,
             name: object.and_then(|o| o.id.clone()),
+            slot: self.parts.slots.get(entity).ok().map(|s| s.0.clone()),
             parent: parent.map(|p| p.0),
             children: Vec::new(),
             rect: rect(Rect::from_corners(min, min + place.size), scale),

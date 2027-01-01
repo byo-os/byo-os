@@ -117,6 +117,8 @@ pub struct Element {
     pub id: NodeId,
     /// The ID of its object, if it has one
     pub name: Option<String>,
+    /// What it is in a widget, such as `content`. See `platforms/WIDGETS.md`
+    pub slot: Option<String>,
     /// `None` for that of a window
     pub parent: Option<NodeId>,
     /// From the back to the front, which is also the order for Tab and screen readers unless something has a `z`

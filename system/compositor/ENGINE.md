@@ -21,6 +21,7 @@ First take in `fonts` and `images`, then `windows`, `changed` and `removed`, the
 
 - A **window** has the number of the element with all that is in it. Its `size` counts only with `is_new_size`. When it has its size, and whenever people change it, send `Input::Resize`, also right after it was made. Without that,
   nothing is laid out. If someone wants to close it, send `Input::Close`, and leave it open: it is in `closed` when it is time.
+- `Input::Place` is for what the platform puts somewhere itself, such as into a toolbar of its own. What is in it is still laid out by the engine.
 - What the platform does with a window is `Input::State`, and what it draws on top of it (buttons with `decorations=overlay`, the status bar of a phone, a keyboard) is `Input::Covered`.
 - With **`is_dark`**, widgets and title bars have to be dark or light like everything else.
 - An **element** has all that it is, not only what has changed. Its `rect` is where it is in its parent, and `children` are from the back to the front. Something can move to another parent. Then the old one is in

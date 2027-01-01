@@ -297,6 +297,7 @@ fn what_people_do_is_heard() {
 
     let at = [350.0, -40.0, 34.0, 34.0];
     host.engine.input(Input::Menu { window, at });
+    host.settle();
     let said = host.said();
     assert!(
         said.contains("!menu 0 w:a x=350 y=-40 width=34 height=34"),
@@ -308,6 +309,104 @@ fn what_people_do_is_heard() {
     let said = host.said();
     assert!(said.contains("!close 0 w:a"), "{said}");
     assert_eq!(host.windows.len(), 1, "it is up to whoever has made it");
+}
+
+#[test]
+fn what_the_platform_has_put_somewhere() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:bar class=\"w-full h-10 flex-row px-4\" { \
+            +native a:one widget=button label=Ok class=\"mt-2 self-start\" \
+            +view a:two class=\"flex-1 h-5\" }",
+    );
+    let (one, two) = (host.find("a:one").id, host.find("a:two").id);
+    assert_eq!(host.find("a:one").rect, [16.0, 8.0, 40.0, 24.0]);
+
+    let at = Some([100.0, 4.0]);
+    let size = [None; 2];
+    host.engine.input(Input::Place {
+        node: one,
+        at,
+        size,
+    });
+    let (at, size) = (Some([200.0, 0.0]), [Some(50.0), Some(40.0)]);
+    host.engine.input(Input::Place {
+        node: two,
+        at,
+        size,
+    });
+    host.settle();
+    assert_eq!(host.find("a:one").rect, [100.0, 4.0, 40.0, 24.0]);
+    assert_eq!(host.find("a:two").rect, [200.0, 0.0, 50.0, 40.0]);
+
+    // It still says how large it wants to be.
+    host.send("@native a:one label=Cancel @view a:two class=\"flex-1 h-6\"");
+    assert_eq!(host.find("a:one").rect, [100.0, 4.0, 80.0, 24.0]);
+    assert_eq!(host.find("a:two").rect, [200.0, 0.0, 50.0, 40.0]);
+
+    let (at, size) = (None, [None; 2]);
+    host.engine.input(Input::Place {
+        node: one,
+        at,
+        size,
+    });
+    host.settle();
+    assert_eq!(host.find("a:one").rect, [16.0, 8.0, 80.0, 24.0]);
+}
+
+#[test]
+fn windows_change() {
+    let mut host = Host::new();
+    host.window("");
+    assert_eq!(host.windows[0].decorations, None);
+    host.send("@native-window w:a title=B decorations=overlay menu-button");
+    let window = &host.windows[0];
+    assert_eq!((&*window.title, window.is_new_size), ("B", false));
+    assert_eq!(window.decorations.as_deref(), Some("overlay"));
+    assert!(window.has_menu_button);
+    host.send("@native-window w:a width=500");
+    assert!(host.windows[0].is_new_size);
+}
+
+/// Such as a picture that the platform doesn't have
+#[test]
+fn something_in_a_widget_makes_it_no_smaller() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:bar class=\"w-full flex-row items-start\" { +native a:one widget=button label=Ok { \
+            +view a:pic class=\"absolute inset-0\" } }",
+    );
+    assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
+    host.send("@native a:one label=Cancel");
+    assert_eq!(host.find("a:one").rect, [0.0, 0.0, 80.0, 24.0]);
+    host.send("@native a:one label=Ok");
+    assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
+    // It is only put there later, or taken away.
+    host.send("-view a:pic");
+    assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
+    host.send("@native a:one { +view a:other class=\"absolute inset-0\" }");
+    assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
+}
+
+/// The daemon draws it in another way from now on, and what is in it comes along.
+#[test]
+fn something_becomes_a_widget() {
+    let mut host = Host::new();
+    let inside = "{ +view a:row class=\"flex-1 h-full\" { +view a:app class=\"w-5 h-5\" } }";
+    host.window(&format!(
+        "+view a:body class=\"w-full h-full flex-col\" {{ +view a:bar class=\"w-full h-10 flex-row\" {inside} \
+            +view a:rest class=\"flex-1\" }}",
+    ));
+    assert_eq!(host.find("a:rest").rect, [0.0, 40.0, 400.0, 260.0]);
+    host.send(&format!(
+        "-view a:bar @view a:body {{ +native a:bar widget=toolbar class=\"w-full h-10 flex-row\" {inside} @view a:rest }}"
+    ));
+    host.settle();
+    assert_eq!(host.find("a:bar").rect, [0.0, 0.0, 400.0, 40.0]);
+    assert_eq!(host.find("a:row").rect, [0.0, 0.0, 400.0, 40.0]);
+    assert_eq!(host.find("a:rest").rect, [0.0, 40.0, 400.0, 260.0]);
+    let (bar, rest) = (host.find("a:bar").id, host.find("a:rest").id);
+    assert_eq!(host.find("a:body").children, [bar, rest]);
 }
 
 #[test]

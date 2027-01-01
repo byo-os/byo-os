@@ -58,8 +58,25 @@ impl NativeProps {
 #[derive(Component, Clone, Debug, Default, PartialEq)]
 pub struct Aria(pub BTreeMap<String, String>);
 
+/// The `slot` of an object, which says what it is in a widget
+#[derive(Component, Clone, Debug, PartialEq)]
+pub struct Slot(pub String);
+
 /// Keep what is new of these.
 pub fn keep_aria(world: &mut World, entity: Entity, props: &[Prop], is_all: bool) {
+    let slot = props.iter().rev().find(|p| p.key() == "slot");
+    match slot {
+        Some(Prop::Value { value, .. }) => {
+            let new = Slot(value.to_string());
+            if world.get::<Slot>(entity) != Some(&new) {
+                world.entity_mut(entity).insert(new);
+            }
+        }
+        _ if slot.is_some() || is_all => {
+            world.entity_mut(entity).remove::<Slot>();
+        }
+        _ => {}
+    }
     let mut new = match world.get::<Aria>(entity) {
         Some(old) if !is_all => old.clone(),
         _ => Aria::default(),
@@ -122,11 +139,42 @@ impl Measure for Fixed {
     }
 }
 
+/// The platform has said where something is, instead of our layout, in logical pixels. See [`Input::Place`](crate::engine::Input).
+#[derive(Component, Clone, Copy, Debug, PartialEq)]
+pub struct Placed {
+    pub at: [f32; 2],
+    pub size: [Option<f32>; 2],
+}
+
+/// PostUpdate system: put these where they are, whatever their classes say.
+pub fn place(mut nodes: Query<(&Placed, &mut Node), Or<(Changed<Placed>, Changed<Node>)>>) {
+    for (placed, mut node) in &mut nodes {
+        let [width, height] = placed.size.map(|s| s.map_or(Val::Auto, Val::Px));
+        let new = Node {
+            position_type: PositionType::Absolute,
+            left: Val::Px(placed.at[0]),
+            top: Val::Px(placed.at[1]),
+            right: Val::Auto,
+            bottom: Val::Auto,
+            width,
+            height,
+            min_width: Val::Auto,
+            min_height: Val::Auto,
+            max_width: Val::Auto,
+            max_height: Val::Auto,
+            margin: UiRect::ZERO,
+            ..node.clone()
+        };
+        node.set_if_neq(new);
+    }
+}
+
 /// What was said about a widget the last time
 #[derive(Component, Clone, Copy, PartialEq)]
 pub struct Known {
     measured: Measured,
     scale: f32,
+    is_empty: bool,
 }
 
 /// PostUpdate system: ask how large widgets are that are new or have changed.
@@ -140,7 +188,7 @@ pub fn measure(
         Ref<ViewProps>,
         &ComputedNode,
         &mut Node,
-        Option<&mut ContentSize>,
+        &mut ContentSize,
         Option<&Known>,
     )>,
     scale: Res<crate::scale::Scale>,
@@ -153,12 +201,14 @@ pub fn measure(
         return;
     };
     let scale = scale.drawn;
-    for (entity, own, props, view, _, mut node, size, known) in &mut widgets {
+    for (entity, own, props, view, _, mut node, mut size, known) in &mut widgets {
         if own.kind != "native" {
             continue;
         }
         let is_new = known.is_none_or(|k| k.scale != scale);
-        if !is_new && !props.is_changed() && !view.is_changed() {
+        let is_empty = own.children.is_empty();
+        let is_same = known.is_some_and(|k| k.is_empty == is_empty);
+        if !is_new && is_same && !props.is_changed() && !view.is_changed() {
             continue;
         }
         let measured = match known {
@@ -177,8 +227,30 @@ pub fn measure(
             top,
             bottom,
         };
-        if measured.insets != [0.0; 4] && node.padding != padding {
+        let had_insets = known.is_some_and(|k| k.measured.insets != [0.0; 4]);
+        if (had_insets || measured.insets != [0.0; 4]) && node.padding != padding {
             node.padding = padding;
+        }
+        // Our layout knows how large one is with something in it, but it has to be as large as without that.
+        if !is_empty {
+            let old = known.map(|k| k.measured);
+            let mut least = |side: fn(&mut Node) -> &mut Val, new: f32, old: Option<f32>| {
+                let own = *side(&mut node);
+                if own == Val::Auto || old.is_some_and(|old| own == Val::Px(old)) {
+                    let new = Val::Px(new);
+                    if own != new {
+                        *side(&mut node) = new;
+                    }
+                }
+            };
+            least(
+                |n| &mut n.min_height,
+                measured.height,
+                old.map(|m| m.height),
+            );
+            if measured.min_width.is_none() {
+                least(|n| &mut n.min_width, measured.width, old.map(|m| m.width));
+            }
         }
         // The usual minimum of something in a row is its content.
         if let Some(min) = measured.min_width
@@ -186,24 +258,20 @@ pub fn measure(
         {
             node.min_width = Val::Px(min);
         }
-        let new = Known { measured, scale };
+        let new = Known {
+            measured,
+            scale,
+            is_empty,
+        };
         if known == Some(&new) {
             continue;
         }
         commands.entity(entity).insert(new);
-        if own.children.is_empty() {
+        if is_empty {
             let wanted = Vec2::new(measured.width, measured.height) * scale;
-            let measure = NodeMeasure::Custom(Box::new(Fixed(wanted.ceil())));
-            match size {
-                Some(mut size) => size.set(measure),
-                None => {
-                    let mut size = ContentSize::default();
-                    size.set(measure);
-                    commands.entity(entity).insert(size);
-                }
-            }
+            size.set(NodeMeasure::Custom(Box::new(Fixed(wanted.ceil()))));
         } else {
-            commands.entity(entity).remove::<ContentSize>();
+            size.clear();
         }
     }
 }
