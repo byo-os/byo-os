@@ -72,6 +72,11 @@ import UIKit
   private var typing: Typing?
   private let shot = Shot()
   private lazy var dialogs = Dialogs(host: self)
+  /// `Menus`, if this system has them
+  private lazy var menus: AnyObject? = {
+    if #available(iOS 17.4, *) { return Menus(host: self) }
+    return nil
+  }()
 
   func connect(_ window: UIWindow) {
     self.window = window
@@ -111,6 +116,8 @@ import UIKit
     order.append(state.id)
   }
 
+  func stage(of id: NodeID) -> Stage? { panes[id]?.stage }
+
   func close(_ id: NodeID) {
     dialogs.windowCloses(id)
     panes[id] = nil
@@ -122,6 +129,9 @@ import UIKit
 
   func finish(_ frame: Frame) {
     if let isDark = frame.isDark { window?.overrideUserInterfaceStyle = isDark ? .dark : .light }
+    if #available(iOS 17.4, *), let menus = menus as? Menus {
+      menus.take(frame.menus, gone: frame.menusGone)
+    }
     dialogs.take(frame.dialogs, gone: frame.dialogsGone)
     let hasDialogs: Bool = !frame.dialogs.isEmpty || !frame.dialogsGone.isEmpty
     if !frame.windows.isEmpty || !frame.closed.isEmpty || hasDialogs { arrange() }

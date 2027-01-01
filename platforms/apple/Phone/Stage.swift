@@ -8,6 +8,8 @@ import UIKit
   private weak var session: Session?
   private var fingers: [UITouch: UInt64] = [:]
   private var lastFinger: UInt64 = 0
+  /// Where a finger or the mouse was last
+  private(set) var lastPlace: CGPoint = .zero
   /// The button of a mouse that is down
   private var button: String?
   private let pan = UIPanGestureRecognizer()
@@ -58,6 +60,7 @@ import UIKit
 
   override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
     for touch in touches {
+      lastPlace = touch.location(in: self)
       if touch.type == .indirectPointer {
         let isRight: Bool = event?.buttonMask.contains(.secondary) ?? false
         let name: String = isRight ? "right" : "left"
@@ -81,6 +84,7 @@ import UIKit
   private func tell(_ touches: Set<UITouch>, _ phase: Phase) {
     for touch in touches {
       let place: CGPoint = touch.location(in: self)
+      lastPlace = place
       if touch.type == .indirectPointer {
         session?.send(Input.pointer(id, place))
         if phase != .move, let name = button {

@@ -12,6 +12,8 @@ let widgetTypes: [String] = {
   #if os(iOS)
     // Alerts of UIKit have no checkboxes.
     types += ["tab-bar", "alert", "no-check"]
+    // Before that, only people could open a menu of UIKit.
+    if #available(iOS 17.4, *) { types.append("menu") }
   #else
     types += ["menu", "menu-bar", "app-menu", "alert", "file-dialog"]
   #endif

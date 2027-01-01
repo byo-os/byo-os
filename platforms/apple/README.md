@@ -88,6 +88,9 @@ On a Mac, `Mac/LiveMenu.swift` makes an `NSMenu` of what the engine says, and ch
 - **Edit** is about a field of AppKit, such as the name in a dialog for files, while one of those has the keyboard. `Menus.edit` has AppKit do it then, as the engine knows nothing of those fields.
 - **Other menus** (`Mac/ContextMenus.swift`) open in the next turn of the run loop, as `popUp` only comes back once they are closed, and the engine has to go on until then.
 
+- **On iOS** (`Phone/Menus.swift`), UIKit only opens the menu of a button. So there is one for each that nobody sees, where the menu belongs, which opens it with `performPrimaryAction`. A submenu without anything in it is a
+  `UIDeferredMenuElement`, which waits until the app has filled it. What comes down from the top of a phone with all menus is still ours.
+
 ## Dialogs
 
 None of them has a loop of its own, so the engine goes on. They open in the next turn of the run loop on a Mac.
@@ -135,7 +138,7 @@ If its text size, colors or contrast are others, all widgets are measured again 
 
 ## What is missing
 
-- **Menus of UIKit.** On iOS, menus are still drawn by us.
+- **Menus before iOS 17.4**, where only people could open one of UIKit. We draw them there.
 - **Dialogs for files on iOS** are still drawn by us.
 - **Pictures in menus** that aren't names of symbols, such as `$img(3)`. They are left out. Before macOS 26, menus have no icons at all.
 - **Whether the system is dark**, and its accent color. `is_dark` only goes the other way.
