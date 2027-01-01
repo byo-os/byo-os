@@ -225,9 +225,10 @@ impl Chooser {
     /// The menu with what is needed less often
     fn draw_more(&self, page: &mut Page) {
         let mut props = vec![
-            val("label", "…"),
-            val("variant", "ghost"),
+            val("icon", "sf:ellipsis fd:view-more-symbolic"),
             val("tooltip", "More"),
+            val("variant", "ghost"),
+            val("size", "sm"),
         ];
         flag_if(&mut props, "disabled", self.is_disabled);
         page.put("button", &self.id("more"), &props);

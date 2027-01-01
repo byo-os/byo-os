@@ -201,11 +201,7 @@ fn converted(path: &Path) -> Option<Vec<u8>> {
 pub fn private_folder() -> PathBuf {
     let cache = byo_kit::folders::cache();
     let folder = cache.join("byo-os/pickers");
-    use std::os::unix::fs::{DirBuilderExt as _, PermissionsExt as _};
-    let mut builder = std::fs::DirBuilder::new();
-    let made = builder.recursive(true).mode(0o700).create(&folder);
-    let only_us = std::fs::Permissions::from_mode(0o700);
-    if let Err(e) = made.and_then(|()| std::fs::set_permissions(&folder, only_us)) {
+    if let Err(e) = byo_kit::folders::keep_private(&folder) {
         tracing::warn!("can't make {}: {e}", folder.display());
     }
     folder
