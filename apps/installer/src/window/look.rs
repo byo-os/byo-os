@@ -51,10 +51,10 @@ const FEATURES: [Feature; 7] = [
         title: "Your Devices Work Together",
         text: "Copy on one device and paste on another, send files, and share folders with family and friends.",
         icons: [
-            "app:byo-device-center",
+            "app:byo-remote-desktop",
+            "app:byo-clipboard-history",
             "app:byo-remote-apps",
-            "app:byo-trackpad",
-            "app:byo-chat",
+            "app:byo-explorer",
         ],
     },
     Feature {
@@ -175,8 +175,9 @@ impl Look {
                         &format!("{round} {class}"),
                         |page| {
                             if is_done {
-                                let icon = "sf:checkmark fd:object-select";
-                                page.any_icon(&format!("{id}-done"), icon, 12.0, "text-white");
+                                // The picture is always dark, so this doesn't follow the symbols of the theme.
+                                let class = "text-sm font-bold text-white";
+                                page.text(&format!("{id}-done"), "✓", class);
                                 return;
                             }
                             let color = if is_now {
@@ -212,7 +213,7 @@ impl Look {
             );
             page.view("stage", &class, |page| {
                 // It keeps its shape where there is less space.
-                let class = format!("absolute left-0 top-0 w-[{width}px] h-[{height}px]");
+                let class = "absolute inset-0 rounded-xl bg-cover bg-center";
                 let props = [val("class", class), self.stage.prop("background-image")];
                 page.put("view", "stage-back", &props);
                 page.view("stage-icons", "relative flex-row", |_| ());
@@ -326,7 +327,7 @@ pub fn hints(page: &mut Page) {
             "A few questions, and then the system is copied while you use other apps.",
         ),
     ];
-    page.view("hints", "w-full flex-col gap-4 py-2", |page| {
+    page.view("hints", "w-full flex-col gap-6 pt-4 pb-6", |page| {
         for (i, (icon, title, text)) in hints.iter().enumerate() {
             let id = format!("hint-{i}");
             page.view(&id, "w-full flex-row items-start gap-4", |page| {

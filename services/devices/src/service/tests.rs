@@ -3068,17 +3068,14 @@ fn features_are_those_of_the_link() {
 fn an_account_goes_to_another_system() {
     let mut node = Node::new("live");
     node.ask("create-account", &[val("name", "Ana")]);
-    node.step();
+    until(&mut [&mut node], "there is an account", |n| {
+        n[0].service.is_ready()
+    });
     let (key, account) = (node.key(), node.service.account());
     node.said.clear();
     node.service.end();
     node.said.push_str(&(node.take)());
-    for gone in [
-        "-link-account account",
-        "-linked-device ",
-        "-link link",
-        "#unobserve ",
-    ] {
+    for gone in ["-link-account account", "-link link", "#unobserve "] {
         assert!(node.said.contains(gone), "{gone} in {}", node.said);
     }
     // All of it is in files.

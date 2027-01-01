@@ -419,7 +419,7 @@ mod tests {
     #[test]
     fn accounts_go_and_come_back() {
         let request = |props: &[byo::Prop]| Command::Request {
-            kind: HAND_OVER.into(),
+            kind: byo::protocol::RequestKind::Other(HAND_OVER.into()),
             seq: 7,
             targets: Vec::new(),
             props: props.to_vec(),

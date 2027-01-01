@@ -967,4 +967,28 @@ mod tests {
         );
         assert_eq!(plan.time_zone, "Europe/Lisbon");
     }
+
+    #[test]
+    fn all_pages_can_be_drawn() {
+        let (out, take) = byo_kit::out::test_out();
+        let (sender, _inputs) = mpsc::channel();
+        let mut app = App::new(out, sender);
+        let steps = Step::ASKED.map(|(step, _)| step);
+        // What is in two places stops this.
+        for step in steps
+            .into_iter()
+            .chain([Step::Work, Step::Done, Step::Failed])
+        {
+            app.step = step;
+            app.show();
+        }
+        app.step = Step::Work;
+        app.show();
+        drop(take());
+        app.press("later");
+        app.update();
+        assert!(take().contains("words-title"));
+        // Without the service, there is no step for devices.
+        assert_eq!(app.steps().0.len(), 6);
+    }
 }

@@ -32,7 +32,7 @@ pub fn window(look: &Look, page: &mut Page) {
         page.put_with("view", "body", &body, |page| {
             look.side(page);
             page.view(
-                "main",
+                "page",
                 "flex-1 min-w-0 h-full flex-col gap-3 p-dialog pb-safe-or-5",
                 |_| (),
             );
@@ -108,8 +108,7 @@ pub fn page(app: &mut App, page: &mut Page) {
     }
     page.remove("dialog", "dialog");
     let (names, at) = app.steps();
-    app.look.show_steps(&names, at, page);
-    page.patch_with("view", "main", |page| {
+    page.patch_with("view", "page", |page| {
         dialog.draw(page, |page| {
             if app.step.is_asked() {
                 look::place(&names, at, page);
@@ -146,7 +145,7 @@ fn content(app: &mut App, page: &mut Page) {
             );
             let text = "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark.\n\n\
                         You can also continue to try the system. Changes that you make are lost when you restart.";
-            paragraphs(text, "text-sm text-fg w-full", page);
+            paragraphs(text, "text-sm text-fg text-center w-full", page);
         }
         Step::Failed => {
             look::mark(
@@ -398,6 +397,9 @@ fn summary(app: &App, page: &mut Page) {
 
 /// What can be different while someone stays on a page
 pub fn update(app: &mut App, page: &mut Page) {
+    // Whether there is the service for devices is only known after a moment.
+    let (names, at) = app.steps();
+    app.look.show_steps(&names, at, page);
     let mut old = std::mem::take(&mut app.actions);
     actions(app).update(&mut old, "dialog", page);
     app.actions = old;
