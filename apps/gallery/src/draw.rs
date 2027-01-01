@@ -439,6 +439,11 @@ fn dialogs(page: &mut Page) {
             ("question", "A dangerous question", "Delete and Cancel"),
             ("save", "Saving", "Three buttons"),
             ("name", "A question for a name", "With a field"),
+            (
+                "password",
+                "A question for a password",
+                "With a field and a checkbox",
+            ),
             ("sheet", "A sheet", "With fields and buttons of its own"),
         ] {
             form::row(&format!("about-{name}"), label, what, page, |page| {

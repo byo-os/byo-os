@@ -186,8 +186,13 @@ impl App {
                 let answer = Answer::of(props);
                 self.last = match answer.text {
                     "" => answer.button.to_owned(),
+                    // Passwords aren't shown, not even here.
+                    _ if answer.button == "connect" => "connect, with a password".to_owned(),
                     text => format!("{}: “{text}”", answer.button),
                 };
+                if answer.is_checked {
+                    self.last.push_str(", checked");
+                }
                 self.page(|page| page.remove("alert", "ask"));
             }
             (_, "press" | "activate") => self.press(id),
@@ -247,6 +252,13 @@ fn alert(id: &str) -> Option<Alert> {
         "open-name" => Alert::new("Name of the new folder")
             .field("Folder", "")
             .button("create", "Create")
+            .cancel(),
+        "open-password" => Alert::new("Password for “Office”")
+            .text("It is needed to connect to this network.")
+            .field("", "Password")
+            .with("purpose", "password")
+            .check("Remember password")
+            .button("connect", "Connect")
             .cancel(),
         _ => return None,
     })
