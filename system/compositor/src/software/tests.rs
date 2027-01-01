@@ -216,6 +216,78 @@ fn letters_of_whole_pixels_are_even() {
 }
 
 #[test]
+fn letters_of_whole_pixels_have_no_holes() {
+    use bevy::text::hard::HardCx;
+    for name in ["Inter", "JetBrainsMono", "LiberationSans-Regular"] {
+        let path = format!(
+            "{}/../../assets/fonts/{name}.ttf",
+            env!("CARGO_MANIFEST_DIR")
+        );
+        let data = std::fs::read(path).unwrap();
+        let face = ttf_parser::Face::parse(&data, 0).unwrap();
+        // Regular and bold, as far as the font has that
+        let axes: Vec<_> = face.variation_axes().into_iter().collect();
+        let bold = axes.iter().map(
+            |axis| match axis.tag == ttf_parser::Tag::from_bytes(b"wght") {
+                true => 1 << 13,
+                false => 0,
+            },
+        );
+        let bold: Vec<i16> = bold.collect();
+        for (id, coords) in [(1, &[][..]), (2, &bold[..])] {
+            let mut hard = HardCx::default();
+            for size in 11..=24 {
+                for c in "ABCDEFGHKLMNOPRSTUVWXYZabcdefghklmnopqrstuvwxyz0123456789".chars() {
+                    let glyph = face.glyph_index(c).unwrap().0;
+                    let glyph = hard
+                        .glyph((&data, id, 0), size as f32, coords, glyph)
+                        .unwrap();
+                    // The zero of that one has a line in it.
+                    if (name, c) != ("JetBrainsMono", '0') {
+                        assert_eq!(parts(&glyph), 1, "{name} {coords:?} {size} {c}");
+                    }
+                    // Where slanted strokes of one pixel meet, there are no lumps. That font
+                    // is too narrow for a W without them.
+                    if coords.is_empty()
+                        && size < 17
+                        && name != "JetBrainsMono"
+                        && "NVWvw".contains(c)
+                    {
+                        let width = glyph.width as usize;
+                        let has = |i: usize| glyph.pixels.get(i).is_some_and(|is_on| *is_on);
+                        let is_lump = |i| [i, i + 1, i + width, i + width + 1].into_iter().all(has);
+                        let found = (0..glyph.pixels.len()).any(is_lump);
+                        assert!(!found, "{name} {size} {c}");
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// How many parts of a letter don't touch each other, not even at a corner
+fn parts(glyph: &bevy::text::hard::HardGlyph) -> usize {
+    let (width, height) = (glyph.width as i32, glyph.height as i32);
+    let mut left = glyph.pixels.clone();
+    let mut count = 0;
+    while let Some(first) = left.iter().position(|is_on| *is_on) {
+        count += 1;
+        left[first] = false;
+        let mut next = vec![first as i32];
+        while let Some(at) = next.pop() {
+            let (x, y) = (at % width, at / width);
+            for (x, y) in (y - 1..=y + 1).flat_map(|y| (x - 1..=x + 1).map(move |x| (x, y))) {
+                let is_there = x >= 0 && y >= 0 && x < width && y < height;
+                if is_there && std::mem::take(&mut left[(y * width + x) as usize]) {
+                    next.push(y * width + x);
+                }
+            }
+        }
+    }
+    count
+}
+
+#[test]
 fn flags() {
     let parse = |flags: &str, has_gpu: bool| {
         let args: Vec<String> = flags.split_whitespace().map(str::to_owned).collect();

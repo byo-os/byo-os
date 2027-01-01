@@ -72,7 +72,7 @@
  /// Information about a glyph in an atlas.
 --- a/src/hard.rs
 +++ b/src/hard.rs
-@@ -0,0 +1,318 @@
+@@ -0,0 +1,501 @@
 +//! BYO/OS: letters for screens that only have a few colors, such as e-ink in black and white. Each pixel is part of a letter
 +//! or not, so strokes have to be right at pixels, and can't be lost or twice as wide because of where they happen to be.
 +
@@ -302,6 +302,25 @@
 +        let end = (at..).find(|i| !has(*i))?;
 +        Some((start, end))
 +    }
++
++    /// How far the edge of a stroke goes to the right for each row downwards. `x` is the last point that is still in it.
++    fn slope(&self, x: i32, y: i32, is_left: bool) -> Option<f32> {
++        const ROWS: i32 = 6;
++        let out = if is_left { -1 } else { 1 };
++        let edge = |y: i32| {
++            let limit = ROWS * 3;
++            match self.has(x, y) {
++                true => (0..limit).map(|i| x + i * out).find(|x| !self.has(*x + out, y)),
++                false => (1..limit).map(|i| x - i * out).find(|x| self.has(*x, y)),
++            }
++        };
++        let above = edge(y - ROWS).map(|at| (x - at) as f32 / ROWS as f32);
++        let below = edge(y + ROWS).map(|at| (at - x) as f32 / ROWS as f32);
++        match (above, below) {
++            (Some(a), Some(b)) => Some((a + b) / 2.0),
++            (one, other) => one.or(other),
++        }
++    }
 +}
 +
 +/// Strokes have as many pixels as they are wide, wherever they are. If only the pixels whose middle is in the letter were part
@@ -321,11 +340,21 @@
 +        pixels: vec![false; (width * height) as usize],
 +    };
 +    let usual = stem.round().max(1.0);
-+    let is_stroke = |length: i32| (length as f32 / scale as f32) < usual + 0.9;
++    // How wide a stroke is that is this long in a row and a column. Straight across, slanted ones seem to be wider than they
++    // are, so thin ones would have two pixels next to strokes with one, such as in an N. In bold text, they need these.
++    let thickness = |length: i32, other: i32| {
++        let (length, other) = (length as f32 / scale as f32, other as f32 / scale as f32);
++        match usual < 2.0 && other > 0.0 {
++            true => length * other / length.hypot(other),
++            false => length,
++        }
++    };
++    let is_stroke = |length: i32, other: i32| thickness(length, other) < (usual + 0.9).max(stem + 0.8);
 +    // From which pixel to which a stroke goes
-+    let pixels = |start: i32, end: i32| {
-+        let length = (end - start) as f32 / scale as f32;
-+        let count = match (length - stem).abs() < 0.35 {
++    let pixels = |start: i32, end: i32, other: i32| {
++        let length = thickness(end - start, other);
++        // Hinting can make slanted ones wider than upright ones, so if those have one pixel, all have.
++        let count = match usual < 2.0 || (length - stem).abs() < 0.35 {
 +            true => usual,
 +            false => length.round().max(1.0),
 +        };
@@ -333,6 +362,8 @@
 +        first..first + count as i32
 +    };
 +    let half = scale / 2;
++    // Which pixels are of slanted strokes
++    let mut slanted = vec![false; glyph.pixels.len()];
 +    for (is_column, is_rest) in [(false, false), (true, false), (false, true), (true, true)] {
 +        let (lines, from, until) = match is_column {
 +            true => (left..right, fine.top, fine.top + fine.height),
@@ -361,8 +392,8 @@
 +                    // Where a stroke turns from one direction to the other, it can be missing in both.
 +                    let mut all = start.div_euclid(scale)..=(end - 1).div_euclid(scale);
 +                    let is_there = all.any(|i| index(i).is_some_and(|i| glyph.pixels[i]));
-+                    if is_stroke(length) && length > half && !is_there {
-+                        for i in pixels(start, end).filter_map(index) {
++                    if is_stroke(length, other) && length > half && !is_there {
++                        for i in pixels(start, end, other).filter_map(index) {
 +                            glyph.pixels[i] = true;
 +                        }
 +                    }
@@ -373,15 +404,76 @@
 +                        glyph.pixels[i] = true;
 +                    }
 +                };
++                if usual < 2.0 && !is_column {
++                    let edges = [(start, true), (end - 1, false)];
++                    let slopes = edges.map(|(at, is_left)| fine.slope(at, middle, is_left));
++                    if slopes.iter().flatten().any(|s| (0.1..1.5).contains(&s.abs())) {
++                        let all = start.div_euclid(scale)..=(end - 1).div_euclid(scale);
++                        all.filter_map(index).for_each(|i| slanted[i] = true);
++                    }
++                }
++                // Where two steep strokes meet, as in a V, each goes on as it was until they are one.
++                if usual < 2.0 && !is_column {
++                    let slopes = [fine.slope(start, middle, true), fine.slope(end - 1, middle, false)];
++                    if let [Some(a), Some(b)] = slopes
++                        && a.abs().max(b.abs()) < 1.5
++                        && (a - b).abs() > 0.15
++                    {
++                        let [wide_a, wide_b] = [a, b].map(|slope| stem * slope.hypot(1.0) * scale as f32);
++                        let (a_at, b_at) = (start as f32 + wide_a / 2.0, end as f32 - wide_b / 2.0);
++                        let is_wider = length as f32 > wide_a.max(wide_b) + 0.1 * scale as f32;
++                        if is_wider && length as f32 <= wide_a + wide_b + half as f32 {
++                            let pixel = |at: f32| (at / scale as f32).floor() as i32;
++                            if b_at - a_at >= 1.5 * scale as f32 {
++                                set(pixel(a_at));
++                                set(pixel(b_at));
++                            } else if a.abs() < 0.05 {
++                                set(pixel(a_at));
++                            } else if b.abs() < 0.05 {
++                                set(pixel(b_at));
++                            } else {
++                                set(pixel((a_at + b_at) / 2.0));
++                            }
++                            continue;
++                        }
++                    }
++                }
++                // Where another stroke joins an upright or flat one, both seem to be one that is wider. But that one still has its
++                // straight edge.
++                let width = (stem * scale as f32).round() as i32;
++                if usual < 2.0 && length as f32 > (stem + 0.35) * scale as f32 {
++                    let edges = [-scale, scale].map(|by| {
++                        let inside = [start + half, end - half].map(|at| {
++                            let (x, y) = point(at);
++                            let (x, y) = if is_column { (x + by, y) } else { (x, y + by) };
++                            fine.run(x, y, is_column)
++                        });
++                        let is_same = |a: i32, b: i32| (a - b).abs() <= scale / 16;
++                        let is_left = inside[0].is_some_and(|(a, _)| is_same(a, start));
++                        let is_right = inside[1].is_some_and(|(_, b)| is_same(b, end));
++                        (is_left, is_right)
++                    });
++                    let is_left = edges[0].0 || edges[1].0;
++                    let is_right = edges[0].1 || edges[1].1;
++                    // Both are those of a stroke that is just wider, which is for below.
++                    if is_left != is_right {
++                        let (from, to) = match is_left {
++                            true => (start, start + width),
++                            false => (end - width, end),
++                        };
++                        pixels(from, to, 0).for_each(&mut set);
++                        continue;
++                    }
++                }
 +                // Strokes are only drawn across, so those that are rather flat are for the columns.
 +                let is_across = length < other || (length == other && !is_column);
-+                if is_stroke(length) && is_across {
-+                    pixels(start, end).for_each(&mut set);
++                if is_stroke(length, other) && is_across {
++                    pixels(start, end, other).for_each(&mut set);
 +                } else if !is_column {
 +                    // Where it is no stroke in any direction, such as where two meet
 +                    for i in start.div_euclid(scale)..=end.div_euclid(scale) {
 +                        let across = fine.run(i * scale + half, middle, true);
-+                        if across.is_some_and(|(a, b)| !is_stroke(b - a)) {
++                        if across.is_some_and(|(a, b)| !is_stroke(b - a, length)) {
 +                            set(i);
 +                        }
 +                    }
@@ -389,7 +481,98 @@
 +            }
 +        }
 +    }
++    connect(&mut glyph, |x, y| fine.has(x * scale + half, y * scale + half));
++    if usual < 2.0 {
++        let covered = |x: i32, y: i32| {
++            let rows = (0..scale).map(|row| {
++                let all = (0..scale).filter(|at| fine.has(x * scale + at, y * scale + row));
++                all.count()
++            });
++            rows.sum()
++        };
++        thin(&mut glyph, &slanted, covered);
++    }
 +    glyph
++}
++
++/// Takes pixels away where slanted strokes of one pixel come so close to each other that there are four in a square, as at the
++/// tips of a V. Those closest to the tip go first. `covered` says how much of a pixel is in the letter.
++fn thin(glyph: &mut HardGlyph, slanted: &[bool], covered: impl Fn(i32, i32) -> usize) {
++    let (width, height) = (glyph.width as i32, glyph.height as i32);
++    let corners = |x: i32, y: i32| [(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)];
++    let index = |(x, y): (i32, i32)| (y * width + x) as usize;
++    loop {
++        let count =
++            |(x, y): (i32, i32)| around(glyph, x, y).iter().filter(|is_on| **is_on).count();
++        let squares = (0..height - 1).flat_map(|y| (0..width - 1).map(move |x| corners(x, y)));
++        let squares = squares.filter(|square| {
++            square.iter().all(|at| glyph.pixels[index(*at)])
++                && square.iter().filter(|at| slanted[index(**at)]).count() >= 3
++                // What is that large is an area, such as a dot.
++                && !square.iter().any(|at| count(*at) == 8)
++                // A dot of its own
++                && !square.iter().all(|at| count(*at) == 3)
++        });
++        let least = squares
++            .flatten()
++            .filter(|(x, y)| !is_link(glyph, *x, *y))
++            .min_by_key(|(x, y)| (count((*x, *y)), covered(glyph.left + x, glyph.top + y)));
++        let Some(at) = least else {
++            break;
++        };
++        glyph.pixels[index(at)] = false;
++    }
++}
++
++/// Which of the pixels around this one are set, against the clock from the one on the right
++fn around(glyph: &HardGlyph, x: i32, y: i32) -> [bool; 8] {
++    const AROUND: [(i32, i32); 8] =
++        [(1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1)];
++    let (width, height) = (glyph.width as i32, glyph.height as i32);
++    AROUND.map(|(dx, dy)| {
++        let (x, y) = (x + dx, y + dy);
++        let is_there = x >= 0 && y >= 0 && x < width && y < height;
++        is_there && glyph.pixels[(y * width + x) as usize]
++    })
++}
++
++/// Whether parts of the letter only meet in this pixel
++fn is_link(glyph: &HardGlyph, x: i32, y: i32) -> bool {
++    let has = around(glyph, x, y);
++    let parts = (0..4).filter(|i| {
++        let [a, b, c] = [0, 1, 2].map(|by| has[(i * 2 + by) % 8]);
++        !a && (b || c)
++    });
++    parts.count() != 1
++}
++
++/// Adds what is needed so that a letter hangs together like the real one. `is_in` says whether the middle of a pixel is in it.
++fn connect(glyph: &mut HardGlyph, is_in: impl Fn(i32, i32) -> bool) {
++    let (width, height) = (glyph.width as i32, glyph.height as i32);
++    let mut extra = Vec::new();
++    for y in 0..height {
++        for x in 0..width {
++            let pixel = &mut glyph.pixels[(y * width + x) as usize];
++            if !*pixel && is_in(glyph.left + x, glyph.top + y) {
++                *pixel = true;
++                extra.push((x, y));
++            }
++        }
++    }
++    // All of these go again, except for those without which something would come apart.
++    loop {
++        let before = extra.len();
++        extra.retain(|(x, y)| {
++            let is_needed = is_link(glyph, *x, *y);
++            if !is_needed {
++                glyph.pixels[(y * width + x) as usize] = false;
++            }
++            is_needed
++        });
++        if extra.len() == before {
++            break;
++        }
++    }
 +}
 --- a/src/lib.rs
 +++ b/src/lib.rs

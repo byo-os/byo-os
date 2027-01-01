@@ -65,8 +65,9 @@ without any, and what is different from what it is on stays so. With four grays 
 - Edges aren't smooth, as what is between two colors would only be rough. Round lines have one pixel in each column where they are rather flat, and
   in each row where they are steep, like the circles of Bresenham, so there are never two next to each other.
 - Letters are made for whole pixels, like those of old systems. They are hinted, automatically if the font has no hints, as is the case for
-  most of ours. Each stroke has as many pixels as it is wide, wherever it is, so none is lost or twice as wide as the others, and letters are a
-  whole number of pixels wide, so that the space between them is even. See `third_party/bevy_text/src/hard.rs`. Text can be a bit wider or
+  most of ours. Each stroke has as many pixels as it is wide, wherever it is, so none is lost or twice as wide as the others, also
+  if it is slanted. Where strokes meet, there are neither holes nor lumps. Letters are a whole number of pixels wide, so that the space between
+  them is even. See `third_party/bevy_text/src/hard.rs`. Text can be a bit wider or
   narrower than on other screens because of that.
 - Symbols that are pale, as they are disabled, are every other pixel, as on the first screens with windows. With four grays, they are gray.
 
