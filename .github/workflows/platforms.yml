@@ -6,6 +6,10 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      only:
+        description: One of the jobs, instead of all
+        default: ""
 
 concurrency:
   group: platforms-${{ github.ref }}
@@ -24,6 +28,7 @@ permissions:
 
 jobs:
   linux:
+    if: ${{ !inputs.only || inputs.only == 'linux' }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +65,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    if: ${{ !inputs.only || inputs.only == 'macos' }}
     strategy:
       fail-fast: false
       matrix:
@@ -119,6 +125,7 @@ jobs:
           path: shots
 
   ios:
+    if: ${{ !inputs.only || inputs.only == 'ios' }}
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -149,6 +156,7 @@ jobs:
           path: shots
 
   windows:
+    if: ${{ !inputs.only || inputs.only == 'windows' }}
     runs-on: windows-latest
     defaults:
       run:
@@ -209,7 +217,35 @@ jobs:
           path: shots
           if-no-files-found: error
 
+  winui:
+    if: ${{ !inputs.only || inputs.only == 'winui' }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build -p byo-host-winui --target x86_64-pc-windows-gnu
+      - name: Get the Windows App Runtime
+        run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
+      - name: Start it
+        run: |
+          mkdir shots
+          ./target/x86_64-pc-windows-gnu/debug/byo-host-winui.exe > shots/log.txt 2>&1 &
+          sleep 15
+          powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\window.png')"
+          cat shots/log.txt
+          jobs -r
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winui
+          path: shots
+
   web:
+    if: ${{ !inputs.only || inputs.only == 'web' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
