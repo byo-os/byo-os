@@ -32,9 +32,9 @@ pub fn plus(date: Date, days: i32) -> Date {
 /// `Today`, `Yesterday`, `Tomorrow` or `24 Dec`, and with the year if it is another one
 pub fn day(date: Date, today: Date) -> String {
     let usual = match days_between(today, date) {
-        -1 => return tr!("Yesterday"),
-        0 => return tr!("Today"),
-        1 => return tr!("Tomorrow"),
+        -1 => return tr!("Yesterday").to_owned(),
+        0 => return tr!("Today").to_owned(),
+        1 => return tr!("Tomorrow").to_owned(),
         _ if date.year() == today.year() => "%-d %b",
         _ => "%-d %b %Y",
     };

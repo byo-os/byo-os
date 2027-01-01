@@ -1383,52 +1383,57 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
     };
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            page.put(
+                                "menu-item",
+                                &format!("line-{title}-{i}-{n}"),
+                                &[val("type", "separator")],
+                            );
+                            continue;
+                        }
+                        let is_on = match *name {
+                            "mute" => Some(tab.is_muted),
+                            "mark" => Some(browser.places.is_marked(&tab.url)),
+                            "sidebar" => Some(browser.has_sidebar),
+                            "pin" => Some(tab.is_pinned),
+                            _ => None,
+                        };
+                        let mut props = vec![val("label", *label)];
+                        if let Some(is_on) = is_on {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        flag_if(&mut props, "disabled", !is_possible(name));
+                        page.put("menu-item", &format!("menu-{name}-{n}"), &props);
+                    }
+                    if *title == "Edit" {
+                        text_menu(browser, n, window, page);
+                    }
+                    if *title == "Bookmarks" && !browser.places.marks.is_empty() {
                         page.put(
                             "menu-item",
-                            &format!("line-{title}-{i}-{n}"),
+                            &format!("line-marks-{n}"),
                             &[val("type", "separator")],
                         );
-                        continue;
+                        for (i, mark) in browser.places.marks.iter().enumerate().take(60) {
+                            let label = byo_kit::page::shorten(&mark.title, 50);
+                            page.put(
+                                "menu-item",
+                                &format!("menu-go-{i}-{n}"),
+                                &[val("label", label)],
+                            );
+                        }
                     }
-                    let is_on = match *name {
-                        "mute" => Some(tab.is_muted),
-                        "mark" => Some(browser.places.is_marked(&tab.url)),
-                        "sidebar" => Some(browser.has_sidebar),
-                        "pin" => Some(tab.is_pinned),
-                        _ => None,
-                    };
-                    let mut props = vec![val("label", *label)];
-                    if let Some(is_on) = is_on {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}-{n}"), &props);
-                }
-                if *title == "Edit" {
-                    text_menu(browser, n, window, page);
-                }
-                if *title == "Bookmarks" && !browser.places.marks.is_empty() {
-                    page.put(
-                        "menu-item",
-                        &format!("line-marks-{n}"),
-                        &[val("type", "separator")],
-                    );
-                    for (i, mark) in browser.places.marks.iter().enumerate().take(60) {
-                        let label = byo_kit::page::shorten(&mark.title, 50);
-                        page.put(
-                            "menu-item",
-                            &format!("menu-go-{i}-{n}"),
-                            &[val("label", label)],
-                        );
-                    }
-                }
-            });
+                },
+            );
         })
     });
     all.collect()

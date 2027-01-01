@@ -101,7 +101,7 @@ pub fn all(app: &mut App, page: &mut Page) {
 
     app.bar
         .update_in("toolbar", "bar-top", toolbar(&app.values), page);
-    let menus = menus::draw(&MENUS, |item| match item.name {
+    let menus = menus::draw(byo_kit::here!(), &MENUS, |item| match item.name {
         "last" => item.check(is_on(&app.values, "menu-last", true)),
         "none" => item.disable(true),
         _ => {}

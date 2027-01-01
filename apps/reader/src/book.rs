@@ -1282,17 +1282,22 @@ impl Drawn {
                 "menu-item",
                 book.id(&format!("title-{title}")),
                 |id, page| {
-                    page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                        let look = |name: &str| {
-                            let can = match name {
-                                "larger" => can_grow,
-                                "smaller" => can_shrink,
-                                _ => book.can(name),
+                    page.put_with(
+                        "menu-item",
+                        id,
+                        &byo_kit::bar::title(byo_kit::here!(), title),
+                        |page| {
+                            let look = |name: &str| {
+                                let can = match name {
+                                    "larger" => can_grow,
+                                    "smaller" => can_shrink,
+                                    _ => book.can(name),
+                                };
+                                (label(book, name), can)
                             };
-                            (label(book, name), can)
-                        };
-                        entries(&book.id("menu"), title, all, &look, page);
-                    });
+                            entries(&book.id("menu"), title, all, &look, page);
+                        },
+                    );
                 },
             )
         });

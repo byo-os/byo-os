@@ -16,7 +16,7 @@ pub type Items<'a> = &'a [(&'a str, &'a str, &'a str)];
 /// An item that is about to be drawn, which can be changed before
 pub struct Item<'a> {
     pub name: &'a str,
-    pub label: String,
+    pub label: &'a str,
     /// The name of the standard one whose place it takes, if there is one of that name in this menu
     pub standard: &'a str,
     pub props: Vec<Prop>,
@@ -96,7 +96,7 @@ pub fn items<'a, I>(
             inside: Vec::new(),
         };
         change(&mut item);
-        let mut props = vec![val("label", &*item.label)];
+        let mut props = vec![val("label", item.label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", keys)));
         props.extend(standard(title, item.standard));
         props.extend(item.props);

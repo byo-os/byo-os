@@ -1182,7 +1182,7 @@ fn about(details: &Details) -> Vec<Part> {
 }
 
 fn menus(book: &Book) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         let is_disabled = book.details.as_ref().is_some_and(|d| d.is_disabled);
         item.label = match (name, is_disabled) {

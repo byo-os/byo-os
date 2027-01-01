@@ -120,31 +120,36 @@ fn draw_menus(n: u64, page: &mut Page) {
     page.put_with("menu", &format!("bar{n}"), &bar, |page| {
         for (title, items) in MENUS {
             let id = format!("title{n}-{title}");
-            page.put_with("menu-item", &id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend(name.starts_with('*').then(|| flag("alternate")));
-                    let name = name.trim_start_matches('*');
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    let id = format!("do{n}-{name}");
-                    if name != "stacks" {
-                        page.put("menu-item", &id, &props);
-                        continue;
-                    }
-                    page.put_with("menu-item", &id, &props, |page| {
-                        for (by, label) in STACKS {
-                            let id = format!("do{n}-stack-{by}");
-                            page.put("menu-item", &id, &[val("label", label)]);
+            page.put_with(
+                "menu-item",
+                &id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
+                            continue;
                         }
-                    });
-                }
-            });
+                        let mut props = vec![val("label", *label)];
+                        props.extend(name.starts_with('*').then(|| flag("alternate")));
+                        let name = name.trim_start_matches('*');
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        let id = format!("do{n}-{name}");
+                        if name != "stacks" {
+                            page.put("menu-item", &id, &props);
+                            continue;
+                        }
+                        page.put_with("menu-item", &id, &props, |page| {
+                            for (by, label) in STACKS {
+                                let id = format!("do{n}-stack-{by}");
+                                page.put("menu-item", &id, &[val("label", label)]);
+                            }
+                        });
+                    }
+                },
+            );
         }
     });
 }

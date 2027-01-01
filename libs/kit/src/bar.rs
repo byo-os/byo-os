@@ -43,7 +43,7 @@ const APP: [&str; 3] = ["about", "settings", "quit"];
 /// items of the app are added to. `label` is in English, and was marked with [`trc_later!("menu", …)`](crate::trc_later) by the
 /// program whose texts are in `texts`.
 pub fn title(texts: Domain, label: &str) -> Vec<Prop> {
-    let mut props = vec![val("label", texts.say(Some("menu"), label, &[]))];
+    let mut props = vec![val("label", texts.plain(Some("menu"), label))];
     if let "Edit" | "Window" | "Help" = label {
         props.push(val("standard", label.to_lowercase()));
     }

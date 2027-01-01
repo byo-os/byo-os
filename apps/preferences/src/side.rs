@@ -146,7 +146,11 @@ pub fn draw_menus(page: &mut Page) {
             item(page, ("close", "Close", "Ctrl+W"));
         });
         // What is in it is in `changes.rs`.
-        page.put("menu-item", "title-edit", &byo_kit::bar::title("Edit"));
+        page.put(
+            "menu-item",
+            "title-edit",
+            &byo_kit::bar::title(byo_kit::here!(), "Edit"),
+        );
         page.put_with("menu-item", "title-view", &[val("label", "View")], |page| {
             VIEW.into_iter().for_each(|i| item(page, i));
         });

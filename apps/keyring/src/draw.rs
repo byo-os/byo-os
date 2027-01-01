@@ -717,7 +717,7 @@ fn menus(keyring: &Keyring) -> Vec<Part> {
         "open" => details.is_some_and(|d| !d.entry.url.is_empty()),
         _ => true,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = match (name, is_possible(name)) {
             ("undo", true) => "Undo Delete",

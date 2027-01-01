@@ -1264,7 +1264,7 @@ fn mark(mail: &Mail, name: &str) -> Option<bool> {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(mail: &Mail, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         if let Some(is_on) = mark(mail, item.name) {
             item.check(is_on);
         }
@@ -1294,9 +1294,14 @@ fn items(mail: &Mail, start: &str, title: &str, items: &[Item], page: &mut Page)
 fn titles(mail: &Mail) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(mail, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(mail, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()

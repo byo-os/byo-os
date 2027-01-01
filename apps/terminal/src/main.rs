@@ -719,19 +719,24 @@ impl Terminal {
             page.put_with("menu", &format!("bar{n}"), &bar, |page| {
                 for (title, items) in MENUS {
                     let id = format!("title{n}-{title}");
-                    page.put_with("menu-item", &id, &byo_kit::bar::title(title), |page| {
-                        for (i, item) in items.iter().enumerate() {
-                            self.draw_item(
-                                item,
-                                &format!("{n}-{title}-{i}"),
-                                &format!("do{n}"),
-                                page,
-                            );
-                            if item.0 == "window" {
-                                self.draw_devices(n, page);
+                    page.put_with(
+                        "menu-item",
+                        &id,
+                        &byo_kit::bar::title(byo_kit::here!(), title),
+                        |page| {
+                            for (i, item) in items.iter().enumerate() {
+                                self.draw_item(
+                                    item,
+                                    &format!("{n}-{title}-{i}"),
+                                    &format!("do{n}"),
+                                    page,
+                                );
+                                if item.0 == "window" {
+                                    self.draw_devices(n, page);
+                                }
                             }
-                        }
-                    });
+                        },
+                    );
                 }
             });
         });

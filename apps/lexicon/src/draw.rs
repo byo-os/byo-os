@@ -388,7 +388,7 @@ pub fn ask_to_remove(name: &str, page: &mut Page) {
 }
 
 fn menus(lexicon: &Lexicon) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.disable(!can(lexicon, name));
         if name == "dictionaries" {

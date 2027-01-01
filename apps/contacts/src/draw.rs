@@ -1081,7 +1081,7 @@ pub fn can(contacts: &Contacts, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         if let Some(sort) = item.name.strip_prefix("sort-") {
             item.choose(contacts.sort == sort);
         }
@@ -1104,9 +1104,14 @@ fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &m
 fn titles(contacts: &Contacts) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(contacts, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(contacts, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()

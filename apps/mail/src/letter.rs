@@ -458,24 +458,29 @@ fn titles(c: &Composer) -> Vec<Part> {
             "menu-item",
             c.name(&format!("title-{title}")),
             |id, page| {
-                page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                    for (i, (name, label, keys)) in all.iter().enumerate() {
-                        if *name == "-" {
-                            let line = [val("type", "separator")];
-                            page.put("menu-item", &format!("{id}-line-{i}"), &line);
-                            continue;
+                page.put_with(
+                    "menu-item",
+                    id,
+                    &byo_kit::bar::title(byo_kit::here!(), title),
+                    |page| {
+                        for (i, (name, label, keys)) in all.iter().enumerate() {
+                            if *name == "-" {
+                                let line = [val("type", "separator")];
+                                page.put("menu-item", &format!("{id}-line-{i}"), &line);
+                                continue;
+                            }
+                            let mut props = vec![val("label", *label)];
+                            props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                            props.extend(byo_kit::bar::standard(title, name));
+                            if let Some(is_on) = is_on(c, name) {
+                                props.push(val("type", "checkbox"));
+                                flag_if(&mut props, "checked", is_on);
+                            }
+                            flag_if(&mut props, "disabled", !can(c, name));
+                            page.put("menu-item", &c.name(&format!("menu-{name}")), &props);
                         }
-                        let mut props = vec![val("label", *label)];
-                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                        props.extend(byo_kit::bar::standard(title, name));
-                        if let Some(is_on) = is_on(c, name) {
-                            props.push(val("type", "checkbox"));
-                            flag_if(&mut props, "checked", is_on);
-                        }
-                        flag_if(&mut props, "disabled", !can(c, name));
-                        page.put("menu-item", &c.name(&format!("menu-{name}")), &props);
-                    }
-                });
+                    },
+                );
             },
         )
     });

@@ -764,7 +764,7 @@ pub fn can(app: &App, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn entries(app: &App, start: &str, title: &str, entries: &[Entry], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, entries, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, entries, |item| {
         item.disable(!can(app, item.name));
         match item.name {
             "full" if app.is_full => item.label = "Exit Full Screen",
@@ -778,16 +778,21 @@ fn entries(app: &App, start: &str, title: &str, entries: &[Entry], page: &mut Pa
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                entries(app, "menu", title, all, page);
-                if *title == "List" {
-                    for (i, name) in app.lists.names().enumerate() {
-                        let mut props = vec![val("label", name), val("type", "radio")];
-                        flag_if(&mut props, "checked", i == app.lists.at());
-                        page.put("menu-item", &format!("menu-list-{i}"), &props);
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    entries(app, "menu", title, all, page);
+                    if *title == "List" {
+                        for (i, name) in app.lists.names().enumerate() {
+                            let mut props = vec![val("label", name), val("type", "radio")];
+                            flag_if(&mut props, "checked", i == app.lists.at());
+                            page.put("menu-item", &format!("menu-list-{i}"), &props);
+                        }
                     }
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()

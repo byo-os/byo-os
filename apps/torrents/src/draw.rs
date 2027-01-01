@@ -890,7 +890,7 @@ fn menus(app: &App) -> Vec<Part> {
         "toggle" if one.is_some_and(|t| !t.is_active()) => "Resume",
         _ => usual,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.disable(!is_possible(name));

@@ -896,15 +896,20 @@ pub fn entries(
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                entries(
-                    "menu",
-                    title,
-                    all,
-                    &|name| (label(app, name), app.can(name)),
-                    page,
-                );
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    entries(
+                        "menu",
+                        title,
+                        all,
+                        &|name| (label(app, name), app.can(name)),
+                        page,
+                    );
+                },
+            );
         })
     });
     menus.collect()

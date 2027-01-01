@@ -682,7 +682,7 @@ fn menus(app: &App) -> Vec<Part> {
         "undo" | "redo" => app.history.label(name),
         _ => label,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.standard = match name {

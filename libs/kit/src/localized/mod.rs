@@ -8,7 +8,7 @@
 //! trc!("verb", "Open");                            // if the same word can mean several things
 //! ```
 //!
-//! These are `String`s. The translations are in `assets/locale/<language>/<crate>.po`, which `byo-strings` keeps up to date with
+//! Without arguments, these are `&'static str`, as translations stay in memory. Otherwise, they are a `String`. The translations are in `assets/locale/<language>/<crate>.po`, which `byo-strings` keeps up to date with
 //! the source. Words in `common.po` don't have to be in others. See `LOCALIZATION.md`.
 //!
 //! A table with words as constants has [`tr_later!`](crate::tr_later) around each, which does nothing but to have them found, and
@@ -23,7 +23,7 @@ pub mod po;
 mod pseudo;
 
 use std::cell::RefCell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Display;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock, RwLock};
@@ -48,7 +48,37 @@ struct Language {
     code: String,
     /// The folder with the files, unless it is the language of the source
     folder: Option<PathBuf>,
-    read: RwLock<HashMap<String, Option<Arc<Po>>>>,
+}
+
+/// All files that were read, which are never forgotten, so that texts can be used like those in the source. There are only as many
+/// as someone has chosen languages.
+static READ: LazyLock<RwLock<HashMap<PathBuf, Option<&'static Po>>>> =
+    LazyLock::new(RwLock::default);
+
+fn read_once(path: PathBuf) -> Option<&'static Po> {
+    if let Some(known) = READ.read().ok()?.get(&path) {
+        return *known;
+    }
+    let po = read(&path);
+    let mut all = READ.write().ok()?;
+    // Another thread may have been faster.
+    *all.entry(path)
+        .or_insert_with(|| po.map(|po| &*Box::leak(Box::new(po))))
+}
+
+/// The same for texts that aren't in a file as they are shown
+fn keep(text: String) -> &'static str {
+    static KEPT: LazyLock<RwLock<HashSet<&'static str>>> = LazyLock::new(RwLock::default);
+    if let Ok(all) = KEPT.read()
+        && let Some(known) = all.get(&*text)
+    {
+        return known;
+    }
+    let text: &'static str = Box::leak(text.into_boxed_str());
+    if let Ok(mut all) = KEPT.write() {
+        all.insert(text);
+    }
+    text
 }
 
 /// The one that is used
@@ -136,18 +166,11 @@ pub fn read(path: &Path) -> Option<Po> {
 }
 
 /// Words that are the same in all programs, such as “Cancel”, for programs that bring their own translations
-pub fn common(language: &str) -> Option<Arc<Po>> {
-    static ALL: LazyLock<RwLock<HashMap<String, Option<Arc<Po>>>>> = LazyLock::new(RwLock::default);
-    if let Some(known) = ALL.read().ok()?.get(language) {
-        return known.clone();
-    }
+pub fn common(language: &str) -> Option<&'static Po> {
     let folder = folder();
     let all = in_folder(&folder);
-    let found = closest(language, all.iter().map(String::as_str));
-    let po = found.and_then(|l| read(&folder.join(l).join("common.po")));
-    let po = po.map(Arc::new);
-    ALL.write().ok()?.insert(language.to_owned(), po.clone());
-    po
+    let found = closest(language, all.iter().map(String::as_str))?;
+    read_once(folder.join(found).join("common.po"))
 }
 
 impl Language {
@@ -155,7 +178,6 @@ impl Language {
         Self {
             code: code.to_owned(),
             folder: None,
-            read: RwLock::default(),
         }
     }
 
@@ -170,7 +192,6 @@ impl Language {
                 return Self {
                     code: code.clone(),
                     folder: Some(folder.join(found)),
-                    read: RwLock::default(),
                 };
             }
             if main_part(code) == "en" {
@@ -180,25 +201,18 @@ impl Language {
         Self::source("en")
     }
 
-    fn po(&self, domain: &str) -> Option<Arc<Po>> {
-        let folder = self.folder.as_ref()?;
-        if let Some(known) = self.read.read().ok()?.get(domain) {
-            return known.clone();
-        }
-        let po = read(&folder.join(format!("{domain}.po"))).map(Arc::new);
-        let mut all = self.read.write().ok()?;
-        all.insert(domain.to_owned(), po.clone());
-        po
-    }
-
     fn find(
         &self,
         domain: &str,
         context: Option<&str>,
         id: &str,
         count: Option<f64>,
-    ) -> Option<String> {
-        let of = |domain| Some(self.po(domain)?.find(context, id, count)?.to_owned());
+    ) -> Option<&'static str> {
+        let folder = self.folder.as_ref()?;
+        let of = |domain: &str| {
+            let po = read_once(folder.join(format!("{domain}.po")))?;
+            po.find(context, id, count)
+        };
         of(domain).or_else(|| of(COMMON))
     }
 }
@@ -254,8 +268,21 @@ pub struct Domain(pub &'static str);
 
 impl Domain {
     /// A text that was marked with [`tr_later!`](crate::tr_later)
-    pub fn of(self, text: &str) -> String {
-        self.say(None, text, &[])
+    pub fn of(self, text: &str) -> &str {
+        self.plain(None, text)
+    }
+
+    /// A text without arguments
+    pub fn plain<'a>(self, context: Option<&str>, text: &'a str) -> &'a str {
+        let language = current();
+        let found = language.find(self.0, context, text, None);
+        // In quotes, braces are only text.
+        let is_plain = |t: &str| !t.contains('{') && !t.contains("''");
+        match found {
+            Some(found) if is_plain(found) => found,
+            None if is_plain(text) && !pseudo::is_one(&language.code) => text,
+            _ => keep(self.say(context, text, &[])),
+        }
     }
 
     pub fn say(self, context: Option<&str>, text: &str, arguments: Arguments) -> String {
@@ -307,7 +334,7 @@ impl Domain {
             )
         };
         if let Some(found) = found {
-            if let Some(said) = fill(&found, &language.code) {
+            if let Some(said) = fill(found, &language.code) {
                 return said;
             }
             let (code, domain) = (&language.code, self.0);
@@ -346,6 +373,9 @@ macro_rules! here {
 /// A text in the language of whoever reads it: `tr!("Delete “{name}”?", name)`. See [`crate::localized`].
 #[macro_export]
 macro_rules! tr {
+    ($text:literal $(,)?) => {
+        $crate::here!().plain(None, $text)
+    };
     ($text:literal $(, $name:ident $(= $value:expr)?)* $(,)?) => {
         $crate::here!().say(None, $text, &[$((stringify!($name), &$crate::tr!(@ $name $($value)?))),*])
     };
@@ -356,6 +386,9 @@ macro_rules! tr {
 /// The same, with a word about what it means, if the same text can mean several things: `trc!("verb", "Open")`
 #[macro_export]
 macro_rules! trc {
+    ($context:literal, $text:literal $(,)?) => {
+        $crate::here!().plain(Some($context), $text)
+    };
     ($context:literal, $text:literal $(, $name:ident $(= $value:expr)?)* $(,)?) => {
         $crate::here!().say(Some($context), $text, &[$((stringify!($name), &$crate::tr!(@ $name $($value)?))),*])
     };

@@ -1021,7 +1021,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
         "buildings-3d" => !maps.is_classic() && maps.settings.is("buildings"),
         _ => true,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = match name {
             "favorite" if maps.is_favorite() => "Remove from Favorites",

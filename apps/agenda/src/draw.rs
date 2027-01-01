@@ -1301,7 +1301,7 @@ fn menus(agenda: &Agenda) -> Vec<Part> {
         Mode::Week => "week",
         Mode::Month => "month",
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if matches!(name, "day" | "week" | "month") {
             item.choose(name == mode);

@@ -1182,7 +1182,7 @@ pub fn label(app: &App, name: &str, usual: &'static str) -> &'static str {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(app, name, item.label);
         item.disable(!app.can_do(name));

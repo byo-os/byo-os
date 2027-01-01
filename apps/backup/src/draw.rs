@@ -216,7 +216,7 @@ impl Drawn {
             (title, items.copied().collect::<Vec<_>>())
         });
         let all = all.each_ref().map(|(title, items)| (*title, &items[..]));
-        let titles = menus::draw(&all, |item| {
+        let titles = menus::draw(byo_kit::here!(), &all, |item| {
             item.disable(!can(app, item.name));
             if item.name == "pause" && app.model.main.paused_until.is_some() {
                 item.label = "Resume";

@@ -1022,7 +1022,7 @@ fn mark(reminders: &Reminders, name: &str) -> Option<(&'static str, bool)> {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(reminders: &Reminders, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         let of = item.name;
         item.disable(!can(reminders, of));
         if let Some((kind, is_on)) = mark(reminders, of) {
@@ -1087,9 +1087,14 @@ fn choices(reminders: &Reminders, name: &str) -> Vec<(String, String, Option<boo
 fn titles(reminders: &Reminders) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(reminders, "menu", title, all, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(reminders, "menu", title, all, page);
+                },
+            );
         })
     });
     menus.collect()

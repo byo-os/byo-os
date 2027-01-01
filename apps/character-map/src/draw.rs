@@ -469,7 +469,7 @@ fn menus(map: &Map) -> Vec<Part> {
         "info" => Some(map.has_info),
         _ => None,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.disable(!is_possible(name));
         if let Some(is_on) = is_on(name) {

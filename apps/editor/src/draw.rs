@@ -175,38 +175,43 @@ fn menus(n: u64, tab: &Tab, settings: &Settings, recent: &[String]) -> Vec<Part>
     };
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title{n}-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
-                        continue;
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
+                            continue;
+                        }
+                        if *name == "recent" {
+                            recents(n, label, recent, page);
+                            continue;
+                        }
+                        let is_block = *name == "code-block" || BLOCKS.iter().any(|b| b.0 == *name);
+                        let is_block = is_block && *name != "code";
+                        let is_style = STYLES.contains(name) || is_block || *name == "link";
+                        let label = match *name {
+                            "convert" if is_rich => "Make Plain Text",
+                            _ => *label,
+                        };
+                        let mut props = vec![val("label", label)];
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        let can = is_possible(name)
+                            && (is_rich || !is_style)
+                            && (is_rich || *name != "toolbar");
+                        flag_if(&mut props, "disabled", !can);
+                        if let Some(is_on) = is_checked(name) {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        page.put("menu-item", &format!("do{n}-{name}-m"), &props);
                     }
-                    if *name == "recent" {
-                        recents(n, label, recent, page);
-                        continue;
-                    }
-                    let is_block = *name == "code-block" || BLOCKS.iter().any(|b| b.0 == *name);
-                    let is_block = is_block && *name != "code";
-                    let is_style = STYLES.contains(name) || is_block || *name == "link";
-                    let label = match *name {
-                        "convert" if is_rich => "Make Plain Text",
-                        _ => *label,
-                    };
-                    let mut props = vec![val("label", label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    let can = is_possible(name)
-                        && (is_rich || !is_style)
-                        && (is_rich || *name != "toolbar");
-                    flag_if(&mut props, "disabled", !can);
-                    if let Some(is_on) = is_checked(name) {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    page.put("menu-item", &format!("do{n}-{name}-m"), &props);
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()

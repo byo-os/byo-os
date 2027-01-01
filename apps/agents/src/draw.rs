@@ -717,7 +717,7 @@ fn menus(app: &App) -> Vec<Part> {
         "sign-out" => link.is_some_and(|l| l.can.signs_out),
         _ => true,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if name == "thoughts" {
             item.check(app.settings.is("thoughts"));

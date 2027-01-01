@@ -435,32 +435,37 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
     };
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line-{title}-{i}-{n}"), &line);
-                        continue;
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line-{title}-{i}-{n}"), &line);
+                            continue;
+                        }
+                        let mut props = vec![val("label", *label)];
+                        let is_on = match *name {
+                            "navigation" => Some(app.wants_navigation()),
+                            "hide-title" => Some(app.wants_no_title()),
+                            "follow" => Some(app.follows),
+                            "mute" => Some(window.is_muted),
+                            "full" => Some(window.is_full),
+                            _ => None,
+                        };
+                        if let Some(is_on) = is_on {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(byo_kit::bar::standard(title, name));
+                        flag_if(&mut props, "disabled", !is_possible(name));
+                        page.put("menu-item", &format!("menu-{name}-{n}"), &props);
                     }
-                    let mut props = vec![val("label", *label)];
-                    let is_on = match *name {
-                        "navigation" => Some(app.wants_navigation()),
-                        "hide-title" => Some(app.wants_no_title()),
-                        "follow" => Some(app.follows),
-                        "mute" => Some(window.is_muted),
-                        "full" => Some(window.is_full),
-                        _ => None,
-                    };
-                    if let Some(is_on) = is_on {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(byo_kit::bar::standard(title, name));
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    page.put("menu-item", &format!("menu-{name}-{n}"), &props);
-                }
-            });
+                },
+            );
         })
     });
     all.collect()

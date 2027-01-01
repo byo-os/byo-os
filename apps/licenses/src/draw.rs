@@ -939,16 +939,21 @@ fn maker(i: usize, name: &str, n: usize, percent: f64, is_chosen: bool, page: &m
 fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                draw_items(app, "menu", title, items, page);
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    draw_items(app, "menu", title, items, page);
+                },
+            );
         })
     });
     menus.collect()
 }
 
 fn draw_items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         item.disable(!app.can(item.name));
     });
 }

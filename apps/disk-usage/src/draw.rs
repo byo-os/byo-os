@@ -224,7 +224,7 @@ pub fn show(is_result: bool, view: View, page: &mut Page) {
 // -- Menus and the toolbar --------------------------------------------------------
 
 pub fn menus(app: &App, state: Option<&State>) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = app.label(name).unwrap_or(item.label);
         if let Some(view) = View::parse(name) {

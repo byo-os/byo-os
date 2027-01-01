@@ -248,7 +248,7 @@ fn menus(app: &App) -> Vec<Part> {
         "mount" if app.is_mounted() => "Unmount",
         _ => usual,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.disable(!app.can_act(name));

@@ -93,15 +93,20 @@ fn separator(id: &str, page: &mut Page) {
 pub fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, entry) in all.iter().enumerate() {
-                    if entry.0 == "-" {
-                        separator(&format!("line-{title}-{i}"), page);
-                    } else {
-                        item(app, title, entry, page);
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, entry) in all.iter().enumerate() {
+                        if entry.0 == "-" {
+                            separator(&format!("line-{title}-{i}"), page);
+                        } else {
+                            item(app, title, entry, page);
+                        }
                     }
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()

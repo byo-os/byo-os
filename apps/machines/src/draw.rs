@@ -921,7 +921,7 @@ fn menus(app: &App) -> Vec<Part> {
         "full" if app.is_full => "Exit Full Screen",
         _ => usual,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.disable(!app.can(name));

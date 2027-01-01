@@ -279,33 +279,38 @@ fn menus(n: u64, window: &Window, common: &Common) -> Vec<Part> {
     };
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title{n}-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                for (i, (name, label, keys)) in items.iter().enumerate() {
-                    let standard = byo_kit::bar::standard(title, name);
-                    // While someone writes, these are about the text, and the field knows what can be done.
-                    if is_writing && standard.is_some() {
-                        continue;
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    for (i, (name, label, keys)) in items.iter().enumerate() {
+                        let standard = byo_kit::bar::standard(title, name);
+                        // While someone writes, these are about the text, and the field knows what can be done.
+                        if is_writing && standard.is_some() {
+                            continue;
+                        }
+                        if *name == "-" {
+                            let line = [val("type", "separator")];
+                            page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
+                            continue;
+                        }
+                        if *name == "recent" {
+                            recents(n, label, common.recent, page);
+                            continue;
+                        }
+                        let mut props = vec![val("label", *label)];
+                        props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                        props.extend(standard);
+                        flag_if(&mut props, "disabled", !is_possible(name));
+                        if let Some(is_on) = is_checked(name) {
+                            props.push(val("type", "checkbox"));
+                            flag_if(&mut props, "checked", is_on);
+                        }
+                        page.put("menu-item", &format!("do{n}-{name}-m"), &props);
                     }
-                    if *name == "-" {
-                        let line = [val("type", "separator")];
-                        page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
-                        continue;
-                    }
-                    if *name == "recent" {
-                        recents(n, label, common.recent, page);
-                        continue;
-                    }
-                    let mut props = vec![val("label", *label)];
-                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend(standard);
-                    flag_if(&mut props, "disabled", !is_possible(name));
-                    if let Some(is_on) = is_checked(name) {
-                        props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", is_on);
-                    }
-                    page.put("menu-item", &format!("do{n}-{name}-m"), &props);
-                }
-            });
+                },
+            );
         })
     });
     menus.collect()

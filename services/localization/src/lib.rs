@@ -112,7 +112,7 @@ impl Localization {
         let amount = count.filter(|_| has_plural);
         let common = has_common.then(|| localized::common(&language)).flatten();
         // What was added last is likely to be newer.
-        let mut all = own.iter().rev().map(|po| &**po).chain(common.as_deref());
+        let mut all = own.iter().rev().map(|po| &**po).chain(common);
         let translation = all.find_map(|po| po.find(context, message, amount));
         let source = match get(props, "plural") {
             Some(plural) if count != Some(1.0) => plural,

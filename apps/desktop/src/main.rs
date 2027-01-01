@@ -472,7 +472,7 @@ impl Desktop {
         let bar = [val("window", "all"), flag("desktop")];
         page.put_with("menu", "bar", &bar, |page| {
             for (title, items) in MENUS {
-                let props = byo_kit::bar::title(title);
+                let props = byo_kit::bar::title(byo_kit::here!(), title);
                 page.put_with("menu-item", &format!("title-{title}"), &props, |page| {
                     for (i, item) in items.iter().enumerate() {
                         self.draw_item(&format!("line-{title}-{i}"), item, page);

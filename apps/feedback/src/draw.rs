@@ -69,7 +69,7 @@ pub fn window(n: u32, kind: Kind, page: &mut Page) {
         });
     });
     page.put_with("menu", &id("bar"), &[val("window", id("w"))], |page| {
-        let file = byo_kit::bar::title("File");
+        let file = byo_kit::bar::title(byo_kit::here!(), "File");
         page.put_with("menu-item", &id("file"), &file, |page| {
             for (name, label, keys) in MENU {
                 let props = match name {

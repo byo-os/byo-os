@@ -446,7 +446,7 @@ fn foot(app: &Translate) -> Part {
 
 fn menus(app: &Translate) -> Vec<Part> {
     let is_favorite = app.finished().is_some_and(|e| app.store.is_favorite(&e));
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.disable(!app.can(name));
         if name == "favorite" {

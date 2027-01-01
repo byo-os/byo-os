@@ -681,7 +681,7 @@ pub fn can(app: &App, name: &str) -> bool {
 
 /// `start` is in all IDs, as the same can be in several menus.
 fn items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
-    byo_kit::menus::items(page, start, title, items, |item| {
+    byo_kit::menus::items(byo_kit::here!(), page, start, title, items, |item| {
         item.disable(!can(app, item.name));
         match item.name {
             // “Delete” would say less.
@@ -695,12 +695,17 @@ fn items(app: &App, start: &str, title: &str, items: &[Item], page: &mut Page) {
 fn titles(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
-                items(app, "menu", title, all, page);
-                if *title == "Place" {
-                    places(app, page);
-                }
-            });
+            page.put_with(
+                "menu-item",
+                id,
+                &byo_kit::bar::title(byo_kit::here!(), title),
+                |page| {
+                    items(app, "menu", title, all, page);
+                    if *title == "Place" {
+                        places(app, page);
+                    }
+                },
+            );
         })
     });
     menus.collect()

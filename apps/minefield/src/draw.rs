@@ -374,7 +374,7 @@ fn bar(app: &App) -> Vec<Part> {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         let level = Level::by_name(name);
         let is_on = match name {

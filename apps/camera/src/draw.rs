@@ -805,7 +805,7 @@ fn menus(app: &App) -> Vec<Part> {
         _ if matches!(name, "mirror" | "grid") => Some(("checkbox", app.settings.is(name))),
         _ => None,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         if let Some((kind, is_on)) = mark(name) {

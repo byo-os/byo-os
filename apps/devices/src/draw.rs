@@ -299,7 +299,7 @@ fn toolbar(app: &App) -> Vec<Part> {
 }
 
 fn titles(app: &App) -> Vec<Part> {
-    menus::draw(&MENUS, |item| {
+    menus::draw(byo_kit::here!(), &MENUS, |item| {
         let is_ours = matches!(item.name, "close" | "toolbar" | "full");
         item.disable(!is_ours && !app.pages.can(item.name));
     })

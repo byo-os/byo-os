@@ -853,7 +853,7 @@ fn test(app: &App) -> Vec<Part> {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.disable(!app.can(name));
     })

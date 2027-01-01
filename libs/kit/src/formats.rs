@@ -563,7 +563,7 @@ pub fn count(number: usize, one: &str) -> String {
 /// since 1970. The clocks of two devices are never quite the same, so what is still to come was just now, too.
 pub fn ago(now: i64, then: i64) -> String {
     match now.saturating_sub(then) {
-        ..60 => tr!("just now"),
+        ..60 => tr!("just now").to_owned(),
         s @ 60..3600 => trn!("{count} minute ago", "{count} minutes ago", s / 60),
         s @ 3600..86_400 => trn!("{count} hour ago", "{count} hours ago", s / 3600),
         s @ 86_400..2_592_000 => trn!("{count} day ago", "{count} days ago", s / 86_400),
@@ -671,7 +671,7 @@ pub fn left(seconds: f64) -> Option<String> {
     let days = (seconds / 86400.0).round();
     Some(match seconds {
         s if !s.is_finite() || s > 60.0 * 86400.0 => return None,
-        ..5.5 => tr!("a few seconds remaining"),
+        ..5.5 => tr!("a few seconds remaining").to_owned(),
         ..55.0 => {
             let seconds = (seconds / 5.0).ceil() * 5.0;
             trn!(

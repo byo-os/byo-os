@@ -1042,7 +1042,7 @@ fn composer(app: &App) -> Vec<Part> {
 fn menus(app: &App) -> Vec<Part> {
     let one = app.conversation();
     let can_write = one.is_some_and(|c| !c.is_closed);
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let is_possible = match item.name {
             "attach" => can_write,
             "edit-last" => can_write && app.last_to_edit().is_some(),

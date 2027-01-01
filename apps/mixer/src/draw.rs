@@ -674,7 +674,7 @@ pub fn can(app: &App, name: &str) -> bool {
 }
 
 fn titles(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = match name {
             "full" if app.is_full => "Exit Full Screen",

@@ -642,7 +642,7 @@ fn menus(app: &App) -> Vec<Part> {
         "memory-recall" | "memory-clear" => calculator.memory.is_some(),
         _ => is_programmer || Base::by_name(name).is_none(),
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if let Some(is_on) = is_on(name) {
             let kind = match name {

@@ -6,6 +6,10 @@ pub const ACCENTS: &str = "en-XA";
 /// The same from right to left
 pub const MIRRORED: &str = "ar-XB";
 
+pub fn is_one(language: &str) -> bool {
+    [ACCENTS, MIRRORED].contains(&language)
+}
+
 pub fn pretend(language: &str, message: &str) -> Option<String> {
     let is_mirrored = match language {
         ACCENTS => false,

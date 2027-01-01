@@ -161,7 +161,7 @@ fn is_checked(manager: &Manager, name: &str) -> Option<bool> {
 }
 
 pub fn menus(manager: &Manager) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if name == "cores" {
             item.props.extend(cores_item(manager.performance.each_core));

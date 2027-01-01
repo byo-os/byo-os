@@ -595,7 +595,7 @@ fn menus(app: &App) -> Vec<Part> {
         "details" => Some(app.has_details),
         _ => None,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         if let Some(is_on) = checked(name) {
             item.check(is_on);

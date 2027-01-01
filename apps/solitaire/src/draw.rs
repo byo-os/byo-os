@@ -396,7 +396,7 @@ fn status(app: &mut App, page: &mut Page) {
 }
 
 fn menus(app: &App) -> Vec<Part> {
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         let is_on = match name {
             "status-bar" => Some(app.options.has_status),

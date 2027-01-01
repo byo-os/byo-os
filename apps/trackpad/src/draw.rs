@@ -55,7 +55,7 @@ pub fn window(page: &mut Page) {
 }
 
 pub fn menus(app: &App) -> Vec<Part> {
-    menus::draw(&MENUS, |item| match item.name {
+    menus::draw(byo_kit::here!(), &MENUS, |item| match item.name {
         "keyboard" => {
             item.check(app.has_field);
             item.disable(!app.is_on());

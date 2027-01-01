@@ -286,7 +286,7 @@ fn menus(app: &App) -> Vec<Part> {
         "pause" if app.settings.is_paused => "Resume",
         _ => usual,
     };
-    byo_kit::menus::draw(&MENUS, |item| {
+    byo_kit::menus::draw(byo_kit::here!(), &MENUS, |item| {
         let name = item.name;
         item.label = label(name, item.label);
         item.standard = match name {
