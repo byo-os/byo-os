@@ -442,7 +442,11 @@ impl Bar {
             true => ("h-full", "resize,dragover"),
             false => ("", "resize"),
         };
-        let class = format!("flex-row flex-1 min-w-0 items-center gap-tool {class}");
+        // Without our own title, nothing else would move them to the end.
+        let is_after_title = self.drawn_by == DrawnBy::PlatformWithTitle
+            && !(self.is_open || self.has_flexible || self.head.title.is_empty());
+        let end = if is_after_title { "justify-end" } else { "" };
+        let class = format!("flex-row flex-1 min-w-0 items-center gap-tool {class} {end}");
         [Prop::val("class", class), Prop::val("events", events)]
     }
 
@@ -537,7 +541,8 @@ impl Bar {
     /// Have the button to go back and the title at the start, or don't. `old` is what there was.
     fn draw_head(&self, em: &mut Em, old: &Head) -> io::Result<()> {
         if self.drawn_by == DrawnBy::PlatformWithTitle {
-            return self.patch_root(em, &self.platform_head(), |_| Ok(()));
+            self.patch_root(em, &self.platform_head(), |_| Ok(()))?;
+            return em.patch("view", &self.part("row"), &self.row_props());
         }
         // It is before everything else, whatever order that has.
         let first = || Prop::val("order", "-1");
