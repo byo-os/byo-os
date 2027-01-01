@@ -17,7 +17,7 @@ font=771a34128b1d63ae5086ad20147fc3e53ab1a175f39490be307505f3c95d895b
 icons=ee1d2bc32f156633844035969a5b3e9cf24425c8543ea43f58f01cfd5bcb4941
 wine=f983dad4c9b7e5ebcec8c073d677ff2dd6be37a420999097b7ac04fe66c11889
 # Flat icons, and symbols that are flat or have one color
-flat=abbca0d743531341e899ccc07a0109dacf5526f2161ba7ec8973aed7689f63e5
+flat=416c7e131c7fca292c9dee44b557b4c9cbcf73ba658db333deb31ec8ee23a9cf
 # These came later.
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
 ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
@@ -26,8 +26,8 @@ mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 newest=https://raw.githubusercontent.com/coreh/emoji-font/bcf0d1c693bdb31eabb9ce7a070d04b523664ec4/dist
 signs=https://raw.githubusercontent.com/coreh/emoji-font/c06c2f6a76e5ace3d4fba5afcc570dee7edaa71c/dist
 # The symbols and the flat ones, also by the names of Material and Fluent
-named=https://raw.githubusercontent.com/coreh/emoji-font/3f4f65abdc514f3310970cef1d1086f6a8d99624/dist
-symbols=ff9c34d8d127d20ba6a9e01aa2538bb55caf950954c43b19d65a8ff44f6de4c9
+named=https://raw.githubusercontent.com/coreh/emoji-font/bf628ae03b617bd41835b332b4d63432e69e68c1/dist
+symbols=d7edc1fc6d326eea954df7fd0657d7c803e3807c667e4f4ceb28258da5de4fb7
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 looks=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist

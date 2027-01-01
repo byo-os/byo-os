@@ -807,7 +807,7 @@ md:south_west arrow.down.left
 md:south_west.fill arrow.down.left
 md:space_bar space
 md:space_bar.fill space
-md:speaker_group speaker.2
+md:speaker_group hifispeaker.2
 md:speaker_notes text.bubble
 md:sports_baseball baseball
 md:sports_basketball basketball
