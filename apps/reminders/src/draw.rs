@@ -448,8 +448,6 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
         });
     });
     let is_flagged = reminders.chosen().is_some_and(|t| t.is_flagged);
-    // In a narrow window, there is only the sidebar or the rest.
-    let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
     let new = button("new", "sf:plus fd:list-add", tr!("New Reminder"), false);
     // Translators: The verb: mark a reminder with a flag
     let flag_it = button("flag", "sf:flag", tr!("Flag"), is_flagged);
@@ -465,8 +463,8 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
             false => vec![space, new, search],
         };
     }
-    let rest = [new, flag_it, delete, share, space, search];
-    toggle.into_iter().chain(rest).collect()
+    let toggle = split::toggle("nav");
+    vec![toggle, new, flag_it, delete, share, space, search]
 }
 
 // -- The lists ------------------------------------------------------------------
