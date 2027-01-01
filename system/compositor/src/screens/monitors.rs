@@ -250,6 +250,7 @@ fn wanted_size(args: &[String]) -> Option<(u32, u32)> {
 }
 
 /// Whether one of them has the keyboard
+#[cfg(feature = "windows")]
 pub fn has_focus<'a>(windows: impl IntoIterator<Item = &'a Window>) -> bool {
     windows.into_iter().any(|w| w.focused)
 }

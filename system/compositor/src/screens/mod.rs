@@ -28,9 +28,11 @@ use byo::screens::{self, Place, settle_apart};
 use byo::{FromProps, Prop};
 
 pub use edge::EdgeProps;
+#[cfg(feature = "windows")]
+pub use monitors::has_focus;
 pub use monitors::{
-    FollowsMonitors, ForMonitor, StartScreens, first_window, full_window, has_focus,
-    wanted_windows, window_of_mouse,
+    FollowsMonitors, ForMonitor, StartScreens, first_window, full_window, wanted_windows,
+    window_of_mouse,
 };
 pub use output::{CopyProps, answer_ack, copy_now, is_due};
 pub use plane::{MainCamera, OnAllScreens, Shows, ShowsPart, fit_plane, frame_layers};

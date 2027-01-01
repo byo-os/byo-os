@@ -81,9 +81,15 @@ pub struct Options {
 }
 
 impl Options {
-    /// `None` if there is no `--kms`
-    pub fn from_args(args: &[String]) -> Result<Option<Self>, String> {
-        let mut found: Option<Self> = None;
+    /// `None` if there is no `--kms`. A session says it with `BYO_KMS`, which is `wanted` here: `1` or a path. That only counts
+    /// for the compositor that has the whole screen, as others can be started in the same session.
+    pub fn from_args(args: &[String], wanted: Option<&str>) -> Result<Option<Self>, String> {
+        let is_whole = args.iter().any(|arg| arg == "--fullscreen");
+        let wanted = wanted.filter(|w| is_whole && !matches!(*w, "" | "0"));
+        let mut found = wanted.map(|wanted| Self {
+            path: wanted.starts_with('/').then(|| wanted.into()),
+            ..Self::default()
+        });
         let mut wish = Wish::default();
         let mut args = args.iter();
         while let Some(arg) = args.next() {
@@ -741,7 +747,7 @@ mod tests {
     fn flags() {
         let read = |text: &str| {
             let args: Vec<_> = text.split(' ').map(str::to_owned).collect();
-            Options::from_args(&args)
+            Options::from_args(&args, None)
         };
         assert_eq!(read("--software --mode 800x600"), Ok(None));
         assert_eq!(read("--kms"), Ok(Some(Options::default())));
@@ -752,6 +758,15 @@ mod tests {
         assert_eq!(all.wish.depth, Some(16));
         assert!(read("--kms --mode large").is_err());
         assert!(read("--kms --depth").is_err());
+        let session = |text: &str, wanted| {
+            let args: Vec<_> = text.split(' ').map(str::to_owned).collect();
+            Options::from_args(&args, Some(wanted)).unwrap()
+        };
+        assert_eq!(session("--fullscreen", "1"), Some(Options::default()));
+        let other = session("--fullscreen", "/dev/fb0").unwrap();
+        assert_eq!(other.path.as_deref(), Some(Path::new("/dev/fb0")));
+        assert_eq!(session("--fullscreen", "0"), None);
+        assert_eq!(session("--headless", "1"), None);
     }
 
     #[test]

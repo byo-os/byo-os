@@ -60,13 +60,28 @@ def build():
     if seatd := shutil.which("seatd", path="/usr/sbin:/usr/bin:/sbin"):
         shutil.copy(seatd, image / "bin/seatd")
         needed.update(libraries(seatd))
+    # For libinput, which only takes devices that udev knows
+    udev = pathlib.Path("/usr/lib/systemd/systemd-udevd")
+    if udev.exists():
+        for name, path in [("systemd-udevd", udev), ("udevadm", "/usr/bin/udevadm")]:
+            shutil.copy(path, image / "bin" / name)
+            needed.update(libraries(path))
+        rules = image / "usr/lib/udev/rules.d"
+        rules.mkdir(parents=True)
+        for path in udev.parent.parent.glob("udev/rules.d/*"):
+            if re.search("50-udev-default|60-evdev|60-input-id|70-mouse|70-touchpad|libinput", path.name):
+                shutil.copy(path, rules)
+        for path in udev.parent.parent.glob("udev/libinput*"):
+            shutil.copy(path, image / "usr/lib/udev")
+        if (quirks := pathlib.Path("/usr/share/libinput")).exists():
+            shutil.copytree(quirks, image / "usr/share/libinput")
     for name in ["byo-compositor", "byo-orchestrator"] + os.environ.get("BYO_MORE", "").split():
         target = image / "bin" / name
         subprocess.run(["strip", "-o", target, BIN / name], check=True)
         needed.update(libraries(BIN / name))
     # Those are only loaded if they are there.
     cache = subprocess.run(["ldconfig", "-p"], capture_output=True, text=True, check=True).stdout
-    for name in ["libxkbcommon.so.0", "libseat.so.1"]:
+    for name in ["libxkbcommon.so.0", "libseat.so.1", "libinput.so.10", "libudev.so.1"]:
         for path in re.findall(rf"{re.escape(name)} .*=> (\S+)", cache)[:1]:
             needed.update([path, *libraries(path)])
     for path in needed:
@@ -449,6 +464,20 @@ def seatd(machine):
     assert "no libseat" not in machine.log.read_text()
 
 
+def libinput(machine):
+    """The same with libinput, also with a mouse that comes later"""
+    basics(machine)
+    log = machine.log.read_text()
+    assert "input: " in log and "kms::input::libinput" in log, "it wasn't used"
+    consoles(machine)
+    machine.ask("device_add", driver="usb-mouse", id="later")
+    machine.wait_for("input: QEMU QEMU USB Mouse", 20)
+    machine.ask("device_del", id="later")
+    at = machine.length()
+    machine.keys("a")
+    machine.wait_for("key a", 20, at)
+
+
 TESTS = {
     # name: device, arguments, modules, how
     "bochs": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything),
@@ -466,6 +495,9 @@ TESTS = {
     "tablet": (["-device", "VGA", "-device", "virtio-tablet-pci"], ["--kms"], "bochs virtio_input", tablet),
     "touch": (["-device", "VGA", "-device", "virtio-multitouch-pci"], ["--kms"], "bochs virtio_input", touch),
     "flips": (["-device", "VGA"], ["--kms"], "bochs psmouse", everything, "byo.env=BYO_KMS_COPIES=0"),
+    "libinput": (
+        ["-device", "VGA", "-device", "qemu-xhci"], ["--kms"], "bochs psmouse hid-generic usbhid xhci-pci", libinput, "byo.udev=1",
+    ),
     "seatd": (["-device", "VGA"], ["--kms"], "bochs psmouse", seatd, "byo.seatd=1"),
 }
 

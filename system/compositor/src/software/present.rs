@@ -1,24 +1,18 @@
 //! Puts what was drawn into the windows, and only what of it is new.
 
 use std::collections::{HashMap, VecDeque};
-use std::num::NonZeroU32;
 use std::sync::Arc;
 
 use bevy::camera::RenderTarget;
 use bevy::ecs::entity::EntityHashMap;
 use bevy::prelude::*;
-use bevy::window::{
-    PrimaryWindow, RawHandleWrapper, ThreadLockedRawWindowHandleWrapper, WindowRef,
-};
+use bevy::window::{PrimaryWindow, RawHandleWrapper, WindowRef};
 use byo_raster::{IRect, Paper, Pixmap, Region, Screen, reduce};
-#[cfg(feature = "windows")]
-use softbuffer::{Context, Surface};
 
-use super::output::{Fill, Format, Memory, Output, Outputs};
+use super::output::{Format, Memory, Output, Outputs};
+use super::surface::Surface;
 use crate::pointer::Pointer;
 use crate::screens::{Shows, ShowsPart, to_content, turned_size};
-
-type Handle = ThreadLockedRawWindowHandleWrapper;
 
 /// How many frames old a buffer of a window can be at most, so that only what has changed since then is copied into it
 const MOST_AGE: usize = 4;
@@ -35,7 +29,7 @@ pub struct Windows {
 
 struct Presented {
     /// The window, if it is one of another system. Otherwise, it is among the [`Outputs`].
-    surface: Option<Surface<Handle, Handle>>,
+    surface: Option<Surface>,
     /// What is in the window
     pixels: Pixmap,
     /// What it shows of the picture
@@ -105,7 +99,7 @@ impl Windows {
                 let surface = match handle {
                     _ if own.is_some() => None,
                     None => continue,
-                    Some(handle) => match open(handle) {
+                    Some(handle) => match Surface::new(handle) {
                         Ok(surface) => Some(surface),
                         Err(e) => {
                             error!("can't draw into a window: {e}");
@@ -157,14 +151,6 @@ fn same_pointer(a: &Option<(Arc<Pointer>, IVec2)>, b: &Option<(Arc<Pointer>, IVe
     }
 }
 
-fn open(handle: &RawHandleWrapper) -> Result<Surface<Handle, Handle>, softbuffer::SoftBufferError> {
-    // SAFETY: This is the main thread, as the system that draws isn't used elsewhere.
-    let handles = unsafe { [handle.get_handle(), handle.get_handle()] };
-    let [display, window] = handles;
-    let context = Context::new(display)?;
-    Surface::new(&context, window)
-}
-
 /// What of a part of a window is new, if `damage` of the picture is
 fn place(part: &ShowsPart, damage: &IRect) -> IRect {
     let corner = part.at.min.as_vec2();
@@ -185,7 +171,7 @@ fn place(part: &ShowsPart, damage: &IRect) -> IRect {
 }
 
 impl Presented {
-    fn new(surface: Option<Surface<Handle, Handle>>) -> Self {
+    fn new(surface: Option<Surface>) -> Self {
         Self {
             surface,
             pixels: Pixmap::new(UVec2::ZERO),
@@ -348,37 +334,11 @@ fn store(pixels: &[u32], x: usize, format: Format, to: &mut [u8]) {
     }
 }
 
-impl Output for Surface<Handle, Handle> {
-    fn show(&mut self, size: UVec2, fill: &mut Fill) -> Result<(), String> {
-        let (Some(width), Some(height)) = (NonZeroU32::new(size.x), NonZeroU32::new(size.y)) else {
-            return Ok(());
-        };
-        self.resize(width, height).map_err(|e| e.to_string())?;
-        let mut buffer = self.buffer_mut().map_err(|e| e.to_string())?;
-        let age = usize::from(buffer.age());
-        // SAFETY: Each pixel is four bytes, and any bytes are a pixel.
-        let (_, bytes, _) = unsafe { buffer.align_to_mut::<u8>() };
-        let stride = size.x as usize * 4;
-        let damage = fill(Memory { bytes, stride, age });
-        let rect = |r: &IRect| {
-            Some(softbuffer::Rect {
-                x: r.x0 as u32,
-                y: r.y0 as u32,
-                width: NonZeroU32::new(r.width() as u32)?,
-                height: NonZeroU32::new(r.height() as u32)?,
-            })
-        };
-        let damage: Vec<_> = damage.iter().filter_map(rect).collect();
-        buffer
-            .present_with_damage(&damage)
-            .map_err(|e| e.to_string())
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::screens::Turned;
+    use crate::software::output::Fill;
 
     /// A screen with two buffers
     #[derive(Default)]

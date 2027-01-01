@@ -10,6 +10,7 @@ pub mod output;
 pub mod painter;
 pub mod pictures;
 mod present;
+mod surface;
 #[cfg(test)]
 mod tests;
 

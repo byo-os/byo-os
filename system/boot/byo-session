@@ -2,7 +2,8 @@
 # Run BYO/OS as the whole screen, from a text console or a login manager.
 #
 # cage is a Wayland server that shows a single program. It takes care of the
-# display and of input devices. When the orchestrator ends, so does the session.
+# display and of input devices. Without it, or with BYO_KMS=1, the compositor does that
+# itself, without a GPU. When the orchestrator ends, so does the session.
 set -eu
 
 prefix=$(dirname "$(dirname "$(readlink -f "$0")")")
@@ -28,6 +29,13 @@ fi
 export XDG_CURRENT_DESKTOP=BYO BYO_SESSION=1
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ ! -S "${XDG_RUNTIME_DIR:-}/bus" ]; then
   command -v dbus-run-session >/dev/null && bus="dbus-run-session --"
+fi
+
+[ -n "${BYO_KMS:-}" ] || command -v cage >/dev/null || BYO_KMS=1
+if [ "${BYO_KMS:-0}" != 0 ]; then
+  export BYO_KMS
+  # shellcheck disable=SC2086
+  exec ${bus:-} byo-orchestrator "$@"
 fi
 
 # -s allows switching to another console with Ctrl+Alt+F2 and so on.

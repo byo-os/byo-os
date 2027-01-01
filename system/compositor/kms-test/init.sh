@@ -22,6 +22,9 @@ done
 echo "byo-test: $(cat /sys/class/graphics/fb0/name 2>/dev/null) $(ls /dev/dri 2>/dev/null)" >/dev/ttyS0
 sed -i "s|^args = \[\]|args = [$(for a in $BYO_TEST_ARGS; do printf '"%s",' "$a"; done)]|" /system.toml
 export BYO_CONFIG=/system.toml BYO_ASSETS=/assets RUST_LOG=${BYO_TEST_LOG:-info}
+if [ -n "$BYO_TEST_UDEV" ]; then
+  systemd-udevd --daemon && udevadm trigger && udevadm settle
+fi
 if [ -n "$BYO_TEST_SEATD" ]; then
   seatd >/dev/ttyS0 2>&1 &
   while [ ! -S /run/seatd.sock ]; do sleep 0.1; done

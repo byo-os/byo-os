@@ -5,6 +5,9 @@ mod buffer;
 mod capture;
 #[cfg(feature = "windows")]
 mod clipboard;
+#[cfg(not(feature = "windows"))]
+#[path = "no_clipboard.rs"]
+mod clipboard;
 mod commands;
 mod components;
 mod cursor;
@@ -220,7 +223,8 @@ fn stop(why: &str) -> ! {
 /// Take the console, if someone wants that.
 #[cfg(all(target_os = "linux", feature = "kms"))]
 fn start_kms(args: &[String]) -> Option<kms::Start> {
-    let options = match kms::Options::from_args(args) {
+    let wanted = std::env::var("BYO_KMS").ok();
+    let options = match kms::Options::from_args(args, wanted.as_deref()) {
         Ok(options) => options?,
         Err(flag) => stop(&format!("I don't understand {flag}, see KMS.md")),
     };
