@@ -188,7 +188,7 @@ So a theme has to look right without them, too, such as with a dock instead of a
 | `menu-signs` | `auto`, or `always`, so all menus have space for check marks at the left |
 | `group-look` | `card`, or `etched`: settings are closer together, in a box with the title in its line |
 | `switch-look` | `slide`; `radio`: the radio buttons On and Off, as on nearly all systems before there were phones; `segmented`: On and Off as buttons that touch each other, as in OPEN LOOK; `check`: a checkbox at the end of the row, as in NeXTSTEP; or `button`: one that stays down while it is on, with a light in it, as on workstations of SGI |
-| `tab-look` | `pill`, or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
+| `tab-look` | `pill`, `wide` (the same, but together as wide as the page), or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
 | `navigation-look` | Back and Forward in toolbars: `group`, like all other buttons, or `round`, two round ones with thick arrows and the skins `navigation…`. Toolbars know them by their icons, so apps have nothing to do with it. A single Back, as in narrow windows, is round, too |
 | `stepper-look` | `sides`, or `stacked`: a field with two arrows above each other after it |
 | `select-look` | what opens below a `select`: a `menu`, or a `list` right below it, with the skins `select-list` and `select-list-item` |

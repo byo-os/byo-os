@@ -166,7 +166,7 @@ fn toolbar(values: &Values) -> Vec<Part> {
                 val("placeholder", tr!("Search")),
                 val("purpose", "search"),
                 val("variant", "bubble"),
-                val("class", "w-36 shrink-0"),
+                val("class", "w-36 shrink-0 grow"),
             ];
             page.put("text-field", "find", &props);
         });

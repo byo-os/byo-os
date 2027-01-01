@@ -259,7 +259,7 @@ static KEYS: [Known; 445] = [
         tr_later!("With “always”, menus have space for check marks even if there are none. If empty, the theme decides.")),
     key("appearance", "group-look", "''", &["", "card", "etched"],
         tr_later!("The style of groups of settings: rows on a card, or a more compact group with an outline. If empty, the theme decides.")),
-    key("appearance", "tab-look", "''", &["", "pill", "folder"],
+    key("appearance", "tab-look", "''", &["", "pill", "wide", "folder"],
         tr_later!("The style of tabs in windows and dialogs. If empty, the theme decides.")),
     key("appearance", "select-look", "''", &["", "menu", "list"],
         tr_later!("What pop-up buttons open: a menu, or a list of the same width. If empty, the theme decides.")),

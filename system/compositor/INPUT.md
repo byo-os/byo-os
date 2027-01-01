@@ -17,11 +17,15 @@ It only changes when
 - Tab or Shift+Tab isn't handled by anyone. They go through the `focusable` objects of
   the window, in the order of the tree, and scroll to them. Buttons and other controls are
   only among them with “keyboard navigation”, see below.
-- a client asks for it, with `.focus` or `.blur`.
+- a client asks for it, with `.focus` or `.blur`. With the flag `inside`, that is about the first object in the view that isn't
+  just a control, or the one in it that has the focus. So whoever draws something around a field of others doesn't have to know it.
 - there is a new object with the `autofocus` prop, and nothing has the focus yet. With a
   value, such as `autofocus="compositor:seat"`, it is only for those seats. The text daemon
   uses that to give the focus back after a crash.
 - the object that has it is destroyed.
+
+The object that gets or loses it has a `!focus` or `!blur`. These don't bubble, but what is around it hears of them with
+`events="focus capture,blur capture"`. `target` is the object that they are about.
 
 The compositor makes these objects, and other clients can make more of them:
 

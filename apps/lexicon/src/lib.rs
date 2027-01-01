@@ -416,7 +416,15 @@ impl Lexicon {
     /// The field takes what we say for old, unless it hears back everything that is typed.
     fn set_field(&mut self, text: &str) {
         text.clone_into(&mut self.text);
-        self.page(|page| page.patch("text-field", "find", &[val("value", text)]));
+        // On a phone, one only sees a button while nobody types.
+        let selected = match text.is_empty() {
+            true => Prop::remove("selected"),
+            false => flag("selected"),
+        };
+        self.page(|page| {
+            page.patch("text-field", "find", &[val("value", text)]);
+            page.patch("toolbar-item", "search", &[selected]);
+        });
     }
 
     fn typed(&mut self, text: &str) {

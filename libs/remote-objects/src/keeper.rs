@@ -263,7 +263,7 @@ impl Keeper {
                 target,
                 props,
                 ..
-            } if !self.is_open() => {
+            } if !self.is_open() && !props.iter().any(|p| p.key() == "inside") => {
                 let seat = get(props, "seat").unwrap_or_default().to_owned();
                 self.focus.insert(seat, target.clone());
             }

@@ -280,7 +280,7 @@ fn bar(map: &Map) -> Vec<Part> {
         ];
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
-                val("class", "w-[180px]"),
+                val("class", "w-[180px] grow"),
                 // The arrow down leads to the characters.
                 val("events", "keydown capture"),
             ];
