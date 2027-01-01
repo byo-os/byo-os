@@ -384,7 +384,7 @@ const SIZES: [(&str, f32); 7] = [
 ];
 
 /// How high more things are, for classes such as `h-toolbar`. These stay as they are if text is larger.
-const HEIGHTS: [(&str, f32); 9] = [
+const HEIGHTS: [(&str, f32); 10] = [
     // Of windows with a title and buttons, of simple ones, and of small ones
     ("toolbar", 52.0),
     ("toolbar-md", 48.0),
@@ -392,6 +392,8 @@ const HEIGHTS: [(&str, f32); 9] = [
     // What is in them: as high as it is wide, and the width of one in a group
     ("tool", 32.0),
     ("tool-wide", 40.0),
+    // A field to type into there, which is as high as the others unless a palette says so
+    ("tool-field", 32.0),
     // The bar with the tabs of documents, and one of them
     ("document-bar", 36.0),
     ("document-tab", 28.0),
@@ -489,6 +491,10 @@ impl Theme {
 
     /// What has text in it has to be larger if text is.
     pub fn size(&self, name: &str) -> Option<f32> {
+        let name = match name {
+            "tool-field" if self.length("tool-field-size").is_none() => "tool",
+            _ => name,
+        };
         if let Some(height) = self.named(&HEIGHTS, name, "size") {
             let has_names = self.has_tool_names && !self.is_phone && name.starts_with("toolbar");
             return Some(height + if has_names { TOOL_NAMES } else { 0.0 });

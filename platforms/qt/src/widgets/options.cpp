@@ -223,6 +223,8 @@ protected:
     void paint(QPainter &painter) override
     {
         painter.setFont(font(LIKE));
+        // Fusion fills much more below the one that is chosen, as a `QTabBar` cuts that off.
+        painter.setClipRect(QRect(QPoint(), size()), Qt::IntersectClip);
         // The one that is chosen covers those next to it.
         for (const bool isFront : {false, true}) {
             for (int i = 0; i < optionCount(); ++i) {

@@ -7,7 +7,9 @@
 #include <QFontInfo>
 #include <QIcon>
 #include <QPalette>
+#include <QStyle>
 #include <QStyleHints>
+#include <QStyleOption>
 
 #include <algorithm>
 #include <optional>
@@ -52,12 +54,27 @@ QColor mixed(const QColor &back, const QColor &text, qreal part)
     return QColor(mix(back.red(), text.red()), mix(back.green(), text.green()), mix(back.blue(), text.blue()));
 }
 
-/// How much space the style wants for toolbars, within what themes can say
+/// How high a `QLineEdit` is, as its `sizeHint` says it
+int fieldHeight()
+{
+    const QStyle *style = QApplication::style();
+    QStyleOptionFrame option;
+    option.fontMetrics = QFontMetrics(QApplication::font("QLineEdit"));
+    option.lineWidth = style->pixelMetric(QStyle::PM_DefaultFrameWidth, &option);
+    const int text = qMax(option.fontMetrics.height(), 14) + 2;
+    return style->sizeFromContents(QStyle::CT_LineEdit, &option, QSize(100, text)).height();
+}
+
+/// How much space the style wants for fields and toolbars, within what themes can say
 void addSizes(QJsonObject &all)
 {
     const auto put = [&all](const char *name, int size, int least, int most) {
         all.insert(QLatin1String(name), QString::number(std::clamp(size, least, most)));
     };
+    // Buttons and so on say by themselves how large they are. This is for fields, and for what we draw next to them.
+    const int field = fieldHeight();
+    put("control-size", field, 18, 44);
+    put("tool-field-size", field, 18, 44);
     const QSize tool = toolSize();
     const int around = toolbarMargin();
     // All of them are like that, whatever an app has in them.

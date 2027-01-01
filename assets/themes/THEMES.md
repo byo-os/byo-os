@@ -213,6 +213,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are: usually 52, 48 and 44, depending on the app. Leave a few pixels around `tool-size` |
 | `tool-icon-size` | How large the icons of buttons are that are alone in a toolbar, if they are larger than `tool-size` allows, such as 32. `toolbar-size` has to have space for them |
 | `tool-size`, `tool-wide-size` | How high what is in them is, and how wide a button in a group. Icons get smaller to fit |
+| `tool-field-size` | How high fields are there, if that is something else than `tool-size` |
 | `document-bar-size`, `document-tab-size`, `list-header-size` | heights of the bar with the tabs of documents, of one of them, and of the names of columns |
 | `control-padding`, `field-padding`, `item-padding`, `menu-padding`, `group-padding` | |
 | `control-sm-padding`, `control-lg-padding`, `control-xl-padding`, `toolbar-padding`, `tool-padding`, `sidebar-padding`, `side-item-padding`, `list-padding`, `tab-padding`, `card-padding`, `page-padding`, `dialog-padding`, `buttons-padding`, `status-padding`, `stack-padding`, `document-tab-padding`, `switcher-padding`, `switcher-item-padding`, `shortcut-padding`, `tool-back-padding` | How much space there is in more things, see [the classes](../../system/compositor/THEME.md#corners-and-sizes). `buttons` is between the buttons of a dialog, `tool` between what is in a toolbar, `stack` between a title and its card |

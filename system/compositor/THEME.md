@@ -103,7 +103,7 @@ These have names as well, so that controls look alike wherever they come from:
 | `pl-document-tab`, `p-switcher`, `px-switcher-item`, `pl-shortcut`, `inset-tool-back` | a tab with a document, the switcher and a window in it, before the keys in a menu, and around what is behind a button in a group |
 | `gap-buttons` | between the buttons of a dialog |
 | `h-toolbar`, `h-toolbar-md`, `h-toolbar-sm` | toolbars: 52, 48 and 44 px. Usually as `h-safe-top-or-toolbar` |
-| `h-tool`, `w-tool-wide`, `h-document-bar`, `h-document-tab`, `h-list-header` | what is in toolbars, a button in a group, the tabs of documents and the bar around them, and the names of columns. None of these grow with `text-scale` |
+| `h-tool`, `w-tool-wide`, `h-tool-field`, `h-document-bar`, `h-document-tab`, `h-list-header` | what is in toolbars, a button in a group, a field there, the tabs of documents and the bar around them, and the names of columns. None of these grow with `text-scale` |
 | `h-control`, `h-item`, `w-check` and `h-check`, `h-track` | heights. They grow with `text-scale` |
 | `h-control-sm`, `h-control-lg`, `h-control-xl` | those of controls in other sizes |
 

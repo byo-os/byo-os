@@ -895,7 +895,7 @@ impl Field {
             };
             // A theme where these aren't round has another space at the sides.
             return format!(
-                "relative flex items-center w-full h-tool px-3.5 skin-field-bubble {focus} {search} {faint} {} {class}",
+                "relative flex items-center w-full h-tool-field px-3.5 skin-field-bubble {focus} {search} {faint} {} {class}",
                 self.space()
             );
         }
