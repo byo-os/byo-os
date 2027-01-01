@@ -77,7 +77,7 @@ impl Write for Stash {
 }
 
 /// A file that is only in memory.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "android"))]
 pub fn anonymous() -> io::Result<File> {
     use std::os::fd::FromRawFd as _;
     // SAFETY: The name ends with 0.
@@ -90,7 +90,7 @@ pub fn anonymous() -> io::Result<File> {
 }
 
 /// Not `/tmp`, which is often in memory as well.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "android"))]
 fn on_disk() -> io::Result<File> {
     use std::os::unix::fs::OpenOptionsExt as _;
     let var = |name| std::env::var_os(name).filter(|v| !v.is_empty());
@@ -113,7 +113,7 @@ fn on_disk() -> io::Result<File> {
 }
 
 /// Where others can open it for as long as this process has it open.
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "android"))]
 pub fn path_of(file: &File) -> String {
     use std::os::fd::AsRawFd as _;
     format!("/proc/{}/fd/{}", std::process::id(), file.as_raw_fd())
@@ -137,17 +137,32 @@ fn on_disk() -> io::Result<File> {
     anonymous()
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
+#[cfg(not(any(
+    target_os = "linux",
+    target_os = "android",
+    target_os = "macos",
+    windows
+)))]
 pub fn anonymous() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
+#[cfg(not(any(
+    target_os = "linux",
+    target_os = "android",
+    target_os = "macos",
+    windows
+)))]
 fn on_disk() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos", windows)))]
+#[cfg(not(any(
+    target_os = "linux",
+    target_os = "android",
+    target_os = "macos",
+    windows
+)))]
 pub fn path_of(_: &File) -> String {
     String::new()
 }

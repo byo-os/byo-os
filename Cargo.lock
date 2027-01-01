@@ -3091,6 +3091,7 @@ dependencies = [
 name = "byo-engine"
 version = "0.1.0"
 dependencies = [
+ "android-activity",
  "byo-compositor",
  "serde_json",
  "tracing",

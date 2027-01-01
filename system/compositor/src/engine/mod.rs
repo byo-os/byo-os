@@ -79,6 +79,15 @@ pub struct Engine {
 
 /// The parts of Bevy that work without a display, and assets that nobody draws. Tests have them, too.
 pub(crate) fn parts(app: &mut App, assets: PathBuf, primary: Option<Window>) {
+    // There, Bevy would read them from the package of an app, and only if it had started the app itself.
+    #[cfg(target_os = "android")]
+    {
+        use bevy::asset::AssetApp;
+        use bevy::asset::io::{AssetSourceBuilder, AssetSourceId, file::FileAssetReader};
+        let folder = assets.clone();
+        let source = AssetSourceBuilder::new(move || Box::new(FileAssetReader::new(&folder)));
+        app.register_asset_source(AssetSourceId::Default, source);
+    }
     app.add_plugins((
         MinimalPlugins,
         AssetPlugin {
