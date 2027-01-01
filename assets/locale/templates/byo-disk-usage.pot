@@ -229,6 +229,10 @@ msgstr ""
 msgid "Applies to the next scan"
 msgstr ""
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr ""
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

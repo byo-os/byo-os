@@ -2,13 +2,13 @@
 
 use std::ffi::OsString;
 use std::io::ErrorKind;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
 use std::time::Duration;
 
 use byo_kit::icons::{self, Picture};
-use byo_kit::programs;
 use byo_kit::tr;
+use byo_kit::{folders, programs};
 
 const PATIENCE: Duration = Duration::from_secs(60);
 
@@ -39,28 +39,6 @@ pub fn read(path: &Path) -> Result<Picture, String> {
     system::read(path)
 }
 
-/// Something of our own to write into, which goes away with this
-struct Scratch(PathBuf);
-
-impl Scratch {
-    fn new() -> std::io::Result<Self> {
-        use std::os::unix::fs::DirBuilderExt as _;
-        use std::sync::atomic::{AtomicU32, Ordering};
-        static NEXT: AtomicU32 = AtomicU32::new(0);
-        let number = NEXT.fetch_add(1, Ordering::Relaxed);
-        let name = format!("byo-photos-{}-{number}", std::process::id());
-        let folder = std::env::temp_dir().join(name);
-        std::fs::DirBuilder::new().mode(0o700).create(&folder)?;
-        Ok(Self(folder))
-    }
-}
-
-impl Drop for Scratch {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
-
 /// Run a program that writes the picture into a file, and read that.
 fn convert(
     program: &str,
@@ -71,8 +49,8 @@ fn convert(
         tracing::warn!("can't convert {}: {e}", path.display());
         tr!("The file can’t be converted.").to_owned()
     };
-    let scratch = Scratch::new().map_err(failed)?;
-    let to = scratch.0.join("picture");
+    let scratch = folders::temporary("byo-photos").map_err(failed)?;
+    let to = scratch.join("picture");
     // A name that begins with a dash isn't an option then.
     let path = std::path::absolute(path).map_err(failed)?;
     let mut command = Command::new(program);
@@ -147,14 +125,5 @@ mod tests {
         let error = read(&folder.0.join("b.png")).unwrap_err();
         assert_eq!(error, "The file no longer exists.");
         assert!(read(&folder.0).is_err());
-    }
-
-    #[test]
-    fn scratch_goes_away() {
-        let scratch = Scratch::new().unwrap();
-        let folder = scratch.0.clone();
-        assert!(folder.is_dir());
-        drop(scratch);
-        assert!(!folder.exists());
     }
 }

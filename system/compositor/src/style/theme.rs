@@ -412,7 +412,7 @@ const HEIGHTS: [(&str, f32); 10] = [
 const TOOL_NAMES: f32 = 14.0;
 
 /// How far what is in something is from its edges, for classes such as `px-control`
-const PADDINGS: [(&str, f32); 25] = [
+const PADDINGS: [(&str, f32); 26] = [
     ("control", 12.0),
     ("field", 8.0),
     ("item", 8.0),
@@ -447,6 +447,8 @@ const PADDINGS: [(&str, f32); 25] = [
     ("shortcut", 16.0),
     // Around what is behind a button in a group
     ("tool-back", 4.0),
+    // What scroll bars take from what scrolls, if they have their own space
+    ("scroll-bar", 16.0),
 ];
 
 /// Of the text of controls, which is `text-sm`

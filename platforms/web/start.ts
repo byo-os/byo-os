@@ -10,6 +10,8 @@ interface App {
     look: "byo" | "native";
     /** All that is in `share` */
     files: string[];
+    /** Other names for some of them */
+    links: Record<string, string>;
 }
 
 async function fetched(file: string) {
@@ -48,7 +50,7 @@ async function run(root: HTMLElement) {
     const encoder = new TextEncoder();
     let pending = Promise.resolve();
     const { read, tree, input, send } = compositor({
-        root, look: app.look, files: app.files, base: new URL("./", document.baseURI),
+        root, look: app.look, files: app.files, links: app.links, base: new URL("./", document.baseURI),
         inFragment: root.dataset.address !== "path",
         write(text) {
             pending = pending.then(() => stdin.write(encoder.encode(text))).then(() => undefined, console.error);

@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Der Pfad muss absolut sein"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Es wurde keine Schrift angegeben"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Diese Schrift ist nicht installiert"
 
@@ -129,6 +129,30 @@ msgstr "Eine der Schriften in dieser Datei ist beschädigt"
 msgid "The file doesn’t have this font"
 msgstr "Die Datei enthält diese Schrift nicht"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Schriften werden noch geladen"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Zu viele Anfragen auf einmal. Versuche es gleich erneut"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Es wurden keine Dateien angegeben"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Die Pfade müssen absolut sein"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Es können nur {count} Dateien auf einmal installiert werden"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Schriften werden installiert"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "Der Dateiname enthält nicht unterstützte Zeichen"
@@ -160,30 +184,6 @@ msgstr "„{name}“ wurde nicht in den Papierkorb gelegt"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "„{file}“ ist ein symbolischer Link und kann nicht bewegt werden"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "Schriften werden noch geladen"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Zu viele Anfragen auf einmal. Versuche es gleich erneut"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Es wurden keine Dateien angegeben"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "Die Pfade müssen absolut sein"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "Es können nur {count} Dateien auf einmal installiert werden"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Schriften werden installiert"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

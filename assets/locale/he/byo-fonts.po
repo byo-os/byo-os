@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "הנתיב חייב להיות מוחלט"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "לא צוין גופן"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "הגופן הזה אינו מותקן"
 
@@ -129,6 +129,30 @@ msgstr "אחד הגופנים בקובץ הזה פגום"
 msgid "The file doesn’t have this font"
 msgstr "הגופן הזה לא נמצא בקובץ"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "הגופנים עדיין בטעינה"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "יותר מדי בקשות בבת אחת. נסו שוב בעוד רגע"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "לא צוינו קבצים"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "הנתיבים חייבים להיות מוחלטים"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "ניתן להתקין רק {count} קבצים בבת אחת"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "התקנת גופנים"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "שם הקובץ מכיל תווים שאינם נתמכים"
@@ -160,30 +184,6 @@ msgstr "״{name}״ לא הועבר לפח"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "״{file}״ הוא קישור סימבולי ולא ניתן להעביר אותו"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "הגופנים עדיין בטעינה"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "יותר מדי בקשות בבת אחת. נסו שוב בעוד רגע"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "לא צוינו קבצים"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "הנתיבים חייבים להיות מוחלטים"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "ניתן להתקין רק {count} קבצים בבת אחת"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "התקנת גופנים"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

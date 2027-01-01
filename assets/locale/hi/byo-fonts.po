@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "पाथ पूरा होना चाहिए"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "कोई फ़ॉन्ट नहीं बताया गया"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "यह फ़ॉन्ट इंस्टॉल नहीं है"
 
@@ -129,6 +129,30 @@ msgstr "इस फ़ाइल का एक फ़ॉन्ट ख़राब 
 msgid "The file doesn’t have this font"
 msgstr "फ़ाइल में यह फ़ॉन्ट नहीं है"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "फ़ॉन्ट अभी लोड हो रहे हैं"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "एक साथ बहुत ज़्यादा अनुरोध। थोड़ी देर में फिर से कोशिश करें"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "कोई फ़ाइल नहीं बताई गई"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "पाथ पूरे होने चाहिए"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "एक बार में सिर्फ़ {count} फ़ाइलें इंस्टॉल की जा सकती हैं"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "फ़ॉन्ट इंस्टॉल हो रहे हैं"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "फ़ाइल के नाम में ऐसे वर्ण हैं जो सपोर्ट नहीं किए जाते"
@@ -160,30 +184,6 @@ msgstr "“{name}” को रद्दी में नहीं डाला 
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "“{file}” सिंबॉलिक लिंक है और इसे स्थानांतरित नहीं किया जा सकता"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "फ़ॉन्ट अभी लोड हो रहे हैं"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "एक साथ बहुत ज़्यादा अनुरोध। थोड़ी देर में फिर से कोशिश करें"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "कोई फ़ाइल नहीं बताई गई"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "पाथ पूरे होने चाहिए"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "एक बार में सिर्फ़ {count} फ़ाइलें इंस्टॉल की जा सकती हैं"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "फ़ॉन्ट इंस्टॉल हो रहे हैं"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

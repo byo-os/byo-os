@@ -69,10 +69,12 @@ fn paths(variable: &str, usual: &str) -> Vec<PathBuf> {
 impl Folders {
     pub fn of_user() -> Self {
         let data = folders::data();
-        let is_mac = cfg!(target_os = "macos");
-        let user = match is_mac {
-            true => home().join("Library/Fonts"),
-            false => data.join("fonts"),
+        let is_apple = cfg!(target_vendor = "apple");
+        let user = match std::env::var_os("LOCALAPPDATA") {
+            _ if cfg!(target_os = "macos") => home().join("Library/Fonts"),
+            // Where Windows has those that are for one person
+            Some(local) if cfg!(windows) => PathBuf::from(local).join("Microsoft/Windows/Fonts"),
+            _ => data.join("fonts"),
         };
         let assets = std::env::var_os("BYO_ASSETS").map(PathBuf::from);
         let assets = assets.filter(|a| a.is_absolute()).unwrap_or_else(|| {
@@ -84,8 +86,12 @@ impl Folders {
         // Those of components, such as the one that a theme was made for
         others.push((data.join("byo/fonts"), Owner::Byo));
         others.push((home().join(".fonts"), Owner::User));
-        let system = match is_mac {
+        let system = match is_apple {
             true => vec!["/Library/Fonts".into(), "/System/Library/Fonts".into()],
+            false if cfg!(windows) => {
+                let windows = std::env::var_os("SystemRoot").unwrap_or_else(|| "C:/Windows".into());
+                vec![PathBuf::from(windows).join("Fonts")]
+            }
             false => paths("XDG_DATA_DIRS", "/usr/local/share:/usr/share")
                 .into_iter()
                 .map(|d| d.join("fonts"))

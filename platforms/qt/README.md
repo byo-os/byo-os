@@ -20,7 +20,7 @@ less, and nothing else to install.
 There is only one `QWidget` for each window, and no others in it but its menu bar. Everything is drawn into it from the back to the front, and a widget is just one of the things that are drawn, with `QStyle::drawControl`. So between any two of our own
 views, there can be a widget of the platform, and it is cut off, scrolled, covered and faded like everything else. Real child widgets are always above all that their window draws, so a menu of ours couldn't be on top of a button.
 
-The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. Only menus and dialogs are real ones: `QMenu`, also for a `select`, a `QMenuBar` above the content, and `QMessageBox` and `QFileDialog`.
+The price is that we do what a `QPushButton` does otherwise: whether the pointer is on it, whether it is held, what a screen reader hears. That is in `widgets/widget.cpp`, once for all of them. Only menus and dialogs are real ones: `QMenu`, also for a `select`, a `QMenuBar` above the content, and `QMessageBox`, `QFileDialog`, `QColorDialog` and `QFontDialog`.
 
 ## Files
 
@@ -35,6 +35,7 @@ The price is that we do what a `QPushButton` does otherwise: whether the pointer
 | `widgets/` | A file for each kind of widget |
 | `menus` | Menus and menu bars |
 | `dialogs` | Questions, and dialogs for choosing files |
+| `pickers` | Dialogs for colors and fonts, which stay open and say what is chosen at once |
 | `appearance` | Dark or light |
 | `access` | Screen readers |
 

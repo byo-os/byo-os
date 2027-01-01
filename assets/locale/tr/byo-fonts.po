@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Yolun mutlak olması gerekir"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Font belirtilmedi"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Bu font yüklü değil"
 
@@ -129,6 +129,30 @@ msgstr "Bu dosyadaki fontlardan biri hasarlı"
 msgid "The file doesn’t have this font"
 msgstr "Bu font dosyada yok"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Fontlar hâlâ yükleniyor"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Aynı anda çok fazla istek var. Birazdan yeniden deneyin"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Dosya belirtilmedi"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Yolların mutlak olması gerekir"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Bir defada en fazla {count} dosya yüklenebilir"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Fontlar yükleniyor"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "Dosya adında desteklenmeyen karakterler var"
@@ -160,30 +184,6 @@ msgstr "“{name}” Çöp Sepeti’ne taşınmadı"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "“{file}” bir sembolik bağlantı ve taşınamaz"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "Fontlar hâlâ yükleniyor"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Aynı anda çok fazla istek var. Birazdan yeniden deneyin"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Dosya belirtilmedi"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "Yolların mutlak olması gerekir"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "Bir defada en fazla {count} dosya yüklenebilir"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Fontlar yükleniyor"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

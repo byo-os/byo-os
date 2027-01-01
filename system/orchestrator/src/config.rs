@@ -51,6 +51,9 @@ pub struct ProcessConfig {
     pub command: String,
     #[serde(default)]
     pub args: Vec<String>,
+    /// It also gets what the orchestrator itself was started with, as a session for one app does.
+    #[serde(default)]
+    pub takes_arguments: bool,
     /// Start it again if it crashes, or stops responding. It stays closed if it ends by
     /// itself.
     #[serde(default = "yes")]
@@ -93,6 +96,15 @@ impl Config {
     pub fn load(path: &Path) -> Result<Self, ConfigError> {
         let content = std::fs::read_to_string(path).map_err(ConfigError::Io)?;
         Self::parse(&content)
+    }
+
+    /// Give these to the process that takes them. Without one, they come back.
+    pub fn pass_arguments(&mut self, arguments: Vec<String>) -> Vec<String> {
+        match self.process.iter_mut().find(|p| p.takes_arguments) {
+            Some(process) => process.args.extend(arguments),
+            None => return arguments,
+        }
+        Vec::new()
     }
 
     /// Parse config from a TOML string.
@@ -171,6 +183,18 @@ mod tests {
         assert!(config.process[0].args.is_empty());
         assert_eq!(config.process[1].name, "controls");
         assert!(config.process[0].restart && !config.process[0].essential);
+    }
+
+    #[test]
+    fn arguments_are_for_one_process() {
+        let one = "[[process]]\nname = \"a\"\ncommand = \"a\"\n";
+        let given = || vec!["/notes".to_owned()];
+        let mut config = Config::parse(one).unwrap();
+        assert_eq!(config.pass_arguments(given()), given());
+        let taking = format!("{one}args = [\"-x\"]\ntakes-arguments = true");
+        let mut config = Config::parse(&taking).unwrap();
+        assert!(config.pass_arguments(given()).is_empty());
+        assert_eq!(config.process[0].args, ["-x", "/notes"]);
     }
 
     #[test]

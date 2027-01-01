@@ -231,6 +231,10 @@ msgstr "ほかのボリュームを含める"
 msgid "Applies to the next scan"
 msgstr "次回のスキャンから適用されます"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "ローカルディスク"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

@@ -1738,6 +1738,22 @@ impl Daemon {
         self.emit("activate", &id, &[Prop::val("seat", seat)])
     }
 
+    /// End the app that a window belongs to.
+    fn quit(&mut self, id: &str) -> io::Result<()> {
+        // It knows which processes there are, and what else the app has.
+        if let Some(opener) = self.opener.clone() {
+            let window = [Prop::val("window", self.group(id))];
+            self.quits += 1;
+            let seq = self.quits;
+            return Emitter::new(&mut self.out)
+                .frame(|em| em.request("quit", seq, &opener, &window));
+        }
+        for window in self.same_app(id) {
+            self.emit("close", &window, &[])?;
+        }
+        Ok(())
+    }
+
     /// Keys for windows, before the app gets them.
     fn key(&mut self, id: &str, seat: &str, props: &[Prop]) -> io::Result<bool> {
         let (alt, meta) = (flag(props, "mod-alt"), flag(props, "mod-meta"));
@@ -1763,26 +1779,17 @@ impl Daemon {
                     self.minimize(id, seat)?;
                     return Ok(true);
                 }
-                "q" if meta && !ctrl && !flag(props, "mod-shift") && self.opener.is_some() => {
-                    // It knows which processes there are, and what else the app has.
-                    let opener = self.opener.clone().unwrap_or_default();
-                    let window = [Prop::val("window", self.group(id))];
-                    self.quits += 1;
-                    let seq = self.quits;
-                    Emitter::new(&mut self.out)
-                        .frame(|em| em.request("quit", seq, &opener, &window))?;
+                "q" if meta && !ctrl && !flag(props, "mod-shift") => {
+                    self.quit(id)?;
                     return Ok(true);
                 }
-                "h" | "q" if meta && !ctrl && !flag(props, "mod-shift") => {
+                "h" if meta && !ctrl && !flag(props, "mod-shift") => {
                     let on_phone = |w: &String| self.windows[w].phone.is_some();
                     let mut all = self.same_app(id);
                     let is_here = self.windows.get(id).map(|w| w.phone.is_some());
-                    all.retain(|w| key == "q" || Some(on_phone(w)) == is_here);
+                    all.retain(|w| Some(on_phone(w)) == is_here);
                     for w in all {
-                        match key {
-                            "h" => self.minimize(&w, seat)?,
-                            _ => self.emit("close", &w, &[])?,
-                        }
+                        self.minimize(&w, seat)?;
                     }
                     return Ok(true);
                 }
@@ -1791,6 +1798,12 @@ impl Daemon {
             }
         }
         if self.alone.is_some() {
+            // All windows are ours here, so nobody else has this for something. `byo-menus` shows it.
+            let is_quit = ctrl && !alt && !meta && !flag(props, "mod-shift") && key == "q";
+            if is_quit && self.keys != KeyStyle::Mac {
+                self.quit(id)?;
+                return Ok(true);
+            }
             // The others are about where windows are on a desktop, or the system has them itself.
             return Ok(false);
         }

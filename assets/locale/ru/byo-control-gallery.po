@@ -189,6 +189,10 @@ msgstr ""
 "И еще одна"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "С панелью"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "Другая страница"
 
@@ -231,6 +235,14 @@ msgstr "Запрос имени"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "С полем"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Запрос пароля"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "С полем и флажком"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Иначе они будут потеряны."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Имя новой папки"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Пароль для сети «Офис»"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Он нужен для подключения к этой сети."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Запомнить пароль"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

@@ -19,7 +19,7 @@ use crate::widgets::Props;
 const FIRST: i32 = 100;
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Alert {
+pub struct Alert {
     pub title: String,
     pub text: String,
     sign: Option<Sign>,
@@ -31,7 +31,7 @@ pub(super) struct Alert {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Field {
+pub struct Field {
     pub text: String,
     pub placeholder: String,
     pub is_password: bool,
@@ -39,18 +39,18 @@ pub(super) struct Field {
 }
 
 #[derive(Clone, Debug, PartialEq)]
-pub(super) struct Button {
-    item: NodeId,
+pub struct Button {
+    pub item: NodeId,
     pub label: String,
     pub is_default: bool,
-    is_cancel: bool,
+    pub is_cancel: bool,
     /// What Windows calls it
     pub number: i32,
 }
 
 /// The pictures that Windows has for alerts. It also plays a sound for some.
 #[derive(Clone, Copy, Debug, PartialEq)]
-enum Sign {
+pub enum Sign {
     Warning,
     Error,
     Information,
@@ -58,7 +58,7 @@ enum Sign {
 
 impl Sign {
     /// That of an icon of ours, if it means the same. Windows warns of what destroys something.
-    fn of(icon: &str, has_danger: bool) -> Option<Self> {
+    pub fn of(icon: &str, has_danger: bool) -> Option<Self> {
         let is = |names: &[&str]| names.iter().any(|name| icon.contains(name));
         if is(&["warning", "exclamationmark"]) {
             Some(Self::Warning)
@@ -263,12 +263,12 @@ pub(super) fn show(alert: &Alert, owner: Option<HWND>, name: &str, link: &Arc<Li
 
 unsafe extern "system" fn called(
     window: HWND,
-    what: TASKDIALOG_NOTIFICATIONS,
+    what: u32,
     _: WPARAM,
     _: LPARAM,
     given: isize,
 ) -> HRESULT {
-    if what == TDN_CREATED {
+    if what == TDN_CREATED.0 as u32 {
         // SAFETY: that is what `show` gives, which waits for the dialog.
         let given = unsafe { &*(given as *const Given) };
         let page = Page {

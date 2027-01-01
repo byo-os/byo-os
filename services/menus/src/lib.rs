@@ -665,7 +665,11 @@ impl Menus {
                 (None, None) => Does::Window(all.clone(), "close".into()),
             };
             let label = tr!("Quit {app}", app = name);
-            making.item(page, "app-quit", &label, &keys("Super+Q"), Some(quit));
+            let quits = match is_alone && !is_mac {
+                true => vec![val("shortcut", "Ctrl+Q")],
+                false => keys("Super+Q"),
+            };
+            making.item(page, "app-quit", &label, &quits, Some(quit));
         });
         if let Some(bar) = bar.filter(|b| !b.menu.is_empty()) {
             let priority = if bar.replace { "1" } else { "-1" };

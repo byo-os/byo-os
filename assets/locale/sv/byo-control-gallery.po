@@ -189,6 +189,10 @@ msgstr ""
 "Och en till"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Med en panel"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "En annan sida"
 
@@ -231,6 +235,14 @@ msgstr "En fråga om ett namn"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "Med ett fält"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "En fråga om ett lösenord"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Med ett fält och en kryssruta"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Annars går de förlorade."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Namn på den nya mappen"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Lösenord för ”Kontoret”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Det behövs för att ansluta till det här nätverket."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Kom ihåg lösenord"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

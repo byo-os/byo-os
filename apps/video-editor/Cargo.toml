@@ -10,7 +10,6 @@ byo.workspace = true
 byo-capture = { path = "../../services/capture" }
 byo-kit.workspace = true
 # Pauses ffmpeg
-libc = "0.2"
 serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true

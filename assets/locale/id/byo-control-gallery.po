@@ -189,6 +189,10 @@ msgstr ""
 "Dan satu lagi"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Dengan panel"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "Halaman lain"
 
@@ -231,6 +235,14 @@ msgstr "Pertanyaan untuk nama"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "Dengan bidang"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Pertanyaan untuk kata sandi"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Dengan bidang dan kotak centang"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Jika tidak, perubahan akan hilang."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Nama folder baru"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Kata sandi untuk “Kantor”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Diperlukan untuk terhubung ke jaringan ini."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Ingat kata sandi"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

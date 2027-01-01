@@ -189,6 +189,10 @@ msgstr ""
 "E mais outra"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Com um painel"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "Outra página"
 
@@ -231,6 +235,14 @@ msgstr "Uma pergunta sobre um nome"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "Com um campo"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Uma pergunta por uma palavra-passe"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Com um campo e uma caixa de verificação"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Caso contrário, perder-se-ão."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Nome da nova pasta"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Palavra-passe de “Escritório”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "É necessária para ligar a esta rede."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Memorizar palavra-passe"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

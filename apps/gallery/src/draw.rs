@@ -36,7 +36,7 @@ fn fruits() -> String {
         .join("\n")
 }
 
-pub fn window(page: &mut Page) {
+pub fn window(page: &mut Page, place: Place) {
     let window = [
         val("title", tr!("Control Gallery")),
         val("app-id", APP),
@@ -59,6 +59,7 @@ pub fn window(page: &mut Page) {
                     val("sidebar-title", tr!("Control Gallery")),
                     val("class", "w-full h-full"),
                     val("name", APP),
+                    val("route", place.route()),
                     val("sidebar-width", "190"),
                     flag("collapsible"),
                 ];
@@ -206,7 +207,7 @@ fn stage(app: &App) -> Part {
                     match place {
                         Place::Controls => controls(&values, page),
                         Place::Buttons => buttons(page),
-                        Place::Fields => fields(page),
+                        Place::Fields => fields(&values, page),
                         Place::Dialogs => dialogs(page),
                         Place::Lists => {}
                     }
@@ -237,7 +238,7 @@ fn toggle(kind: &str, id: &str, label: &str, is_checked: bool, more: &[Prop], pa
 }
 
 fn controls(values: &Values, page: &mut Page) {
-    let in_row = "flex-row items-center gap-4";
+    let in_row = "flex-row flex-wrap items-center gap-4";
     form::card("toggles", tr!("On or off"), page, |page| {
         form::row("checks", tr!("Checkboxes"), "", page, |page| {
             page.view("check-row", in_row, |page| {
@@ -377,9 +378,9 @@ fn buttons(page: &mut Page) {
     // As in a calculator
     form::card("stretched", tr!("As large as their place"), page, |page| {
         form::plain_row("stretched-row", page, |page| {
-            let class = "w-full h-20 flex-row gap-3 p-3";
+            let class = "w-full flex-row flex-wrap gap-3 p-3";
             page.view("stretched-in", class, |page| {
-                let fills = val("class", "flex-1 h-full");
+                let fills = val("class", "flex-1 basis-28 h-14");
                 put(
                     "button-tall",
                     tr!("Ordinary"),
@@ -397,7 +398,7 @@ fn buttons(page: &mut Page) {
     });
 }
 
-fn fields(page: &mut Page) {
+fn fields(values: &Values, page: &mut Page) {
     form::card("fields", tr!("Fields"), page, |page| {
         for (name, label, more) in [
             ("plain", tr!("Text"), vec![val("value", tr!("Some text"))]),
@@ -428,6 +429,22 @@ fn fields(page: &mut Page) {
             let text = val("value", tr!("One line\nAnd another one"));
             let props = [flag("multiline"), text, val("class", "w-full h-24")];
             page.put("text-field", "field-long", &props);
+        });
+    });
+    form::card("panels", tr!("With a panel"), page, |page| {
+        form::row("about-color", tr!("Color"), "", page, |page| {
+            let color = value(values, "color", "#336699");
+            page.put("color-well", "color", &[val("label", tr!("Color")), color]);
+        });
+        form::row("about-font", tr!("Font"), "", page, |page| {
+            let of = |key: &str, other: &str| values.get(key).map_or(other, |v| v).to_owned();
+            let (family, size) = (of("font", ""), of("font-size", "14"));
+            let props = [
+                val("label", tr!("Font")),
+                val("family", family),
+                val("size", size),
+            ];
+            page.put("font-well", "font", &props);
         });
     });
 }
@@ -493,6 +510,11 @@ fn dialogs(page: &mut Page) {
             ),
             ("save", tr!("Saving"), tr!("Three buttons")),
             ("name", tr!("A question for a name"), tr!("With a field")),
+            (
+                "password",
+                tr!("A question for a password"),
+                tr!("With a field and a checkbox"),
+            ),
             (
                 "sheet",
                 tr!("A sheet"),

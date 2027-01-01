@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Ścieżka musi być bezwzględna"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Nie podano czcionki"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Ta czcionka nie jest zainstalowana"
 
@@ -129,6 +129,30 @@ msgstr "Jedna z czcionek w tym pliku jest uszkodzona"
 msgid "The file doesn’t have this font"
 msgstr "W pliku nie ma tej czcionki"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Czcionki są jeszcze wczytywane"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Zbyt wiele żądań naraz. Spróbuj ponownie za chwilę"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Nie podano plików"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Ścieżki muszą być bezwzględne"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Liczba plików, które można zainstalować naraz, jest ograniczona: {count}"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Instalowanie czcionek"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "Nazwa pliku zawiera nieobsługiwane znaki"
@@ -160,30 +184,6 @@ msgstr "„{name}” nie przeniesiono do Kosza"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "„{file}” jest łączem symbolicznym i nie można go przenieść"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "Czcionki są jeszcze wczytywane"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Zbyt wiele żądań naraz. Spróbuj ponownie za chwilę"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Nie podano plików"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "Ścieżki muszą być bezwzględne"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "Liczba plików, które można zainstalować naraz, jest ograniczona: {count}"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Instalowanie czcionek"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

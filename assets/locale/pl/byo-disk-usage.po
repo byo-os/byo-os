@@ -231,6 +231,10 @@ msgstr "Uwzględniaj inne woluminy"
 msgid "Applies to the next scan"
 msgstr "Dotyczy następnego skanowania"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Dysk lokalny"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

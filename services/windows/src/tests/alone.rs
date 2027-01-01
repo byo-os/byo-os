@@ -226,6 +226,20 @@ fn dialogs_are_windows_if_the_theme_wants_that() {
 }
 
 #[test]
+fn windows_wait_for_the_boxes_in_them() {
+    let mut t = alone();
+    t.send("+appearance s:look sheet-look=box");
+    t.open("a", "width=600 height=400");
+    let out = t.open("s", "width=300 height=200 parent=a sheet modal");
+    has(&out, "@native-window app_-a-native waiting");
+    let scrim = out.lines().find(|l| l.contains("app_-a-scrim")).unwrap();
+    assert!(!scrim.contains("rounded"), "{scrim}");
+    assert!(!out.contains("app_-s-native"));
+    let out = t.send("-app-window app:s");
+    has(&out, "@native-window app_-a-native for=app:a ~waiting");
+}
+
+#[test]
 fn dialogs_that_are_windows_are_as_high_as_their_content() {
     let mut t = alone();
     t.send("+appearance s:look sheet-look=window");
@@ -359,4 +373,19 @@ fn it_turns_out_to_be_a_phone() {
     let out = shown(&mut t, "a", (0, 390, 844), "main device=phone");
     has(&out, "+native-window native");
     assert!(t.window("a").phone.is_some() && t.window("a").native.is_none());
+}
+
+#[test]
+fn control_q_ends_the_app() {
+    let mut t = plain();
+    t.open("a", "app-id=org.byo.Notes width=400 height=300");
+    t.open("b", "app-id=org.byo.Notes width=400 height=300");
+    let keys = "!keydown 0 app_-a-root key=q code=KeyQ mod-ctrl seat=c:s";
+    t.send("+key-bindings s:keys style=pc");
+    let out = t.send(keys);
+    has(&out, "!close 0 app:a");
+    has(&out, "!close 1 app:b");
+    // With its keys, it is ⌘Q.
+    t.send("+key-bindings s:keys style=mac");
+    has_no(&t.send(keys), "!close");
 }

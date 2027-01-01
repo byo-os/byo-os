@@ -587,11 +587,11 @@ msgstr "यह इमेज मौजूद नहीं है"
 msgid "Canceled"
 msgstr "रद्द किया गया"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "Images"
 msgstr "इमेज"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "All files"
 msgstr "सभी फ़ाइलें"
 

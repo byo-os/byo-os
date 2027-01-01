@@ -17,6 +17,9 @@ use crate::id::QualifiedId;
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::state::Object;
 
+/// How many messages can wait for somebody who handles them. Older ones are dropped.
+const MOST_EARLY: usize = 64;
+
 impl Router {
     /// Register a handler for a (type, request) pair.
     pub(super) fn register_handler(
@@ -594,18 +597,23 @@ impl Router {
         props: &[Prop],
         body: &Option<Vec<Command>>,
     ) {
-        let held = Command::Message {
+        let held = || Command::Message {
             kind: kind.clone(),
             target: target.into(),
             props: props.to_vec(),
             body: body.clone(),
         };
-        if self.may_ask(from, client, kind.as_str(), target, held).0 != Verdict::Yes {
+        let (verdict, _) = self.may_ask(from, client, kind.as_str(), target, held());
+        if verdict != Verdict::Yes {
             return;
         }
         let Some((target_pid, _, dequalified_target)) =
             self.resolve_dot_target(from, client, kind.as_str(), target, props)
         else {
+            if self.early.len() == MOST_EARLY {
+                self.early.pop_front();
+            }
+            self.early.push_back((from, held()));
             return;
         };
 
@@ -618,6 +626,15 @@ impl Router {
                 body: body.clone(),
             }])),
         );
+    }
+
+    /// There are new handlers, so messages that came too early for them go on. Those without one still wait.
+    pub(super) fn deliver_early(&mut self) {
+        for (from, message) in std::mem::take(&mut self.early) {
+            if let Some(client) = self.client_name(from).map(str::to_owned) {
+                self.deliver(from, &client, &message);
+            }
+        }
     }
 
     /// Route a custom response back to the original request sender.

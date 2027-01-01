@@ -7,6 +7,7 @@ mod checkbox;
 mod list_item;
 mod progress;
 mod radio;
+mod scroll_bar;
 mod segmented;
 mod select;
 mod slider;
@@ -322,6 +323,7 @@ fn kind(name: &str) -> Option<Kind> {
         "list-item" => kind!(list_item),
         "progress-bar" => kind!(progress),
         "radio-group" => kind!(radio),
+        "scroll-bar" => kind!(scroll_bar),
         "segmented" => kind!(segmented),
         "select" => kind!(select),
         "slider" => kind!(slider),
@@ -366,6 +368,10 @@ const NEEDED: &[(&str, &Needed)] = &[
         &[(Class::Trackbar, 1, 1), (Class::Trackbar, 3, 1)],
     ),
     ("stepper", &[(Class::Spin, 1, 1), (Class::Spin, 2, 1)]),
+    (
+        "scroll-bar",
+        &[(Class::ScrollBar, 1, 1), (Class::ScrollBar, 3, 1)],
+    ),
     (
         "progress-bar",
         &[(Class::Progress, 1, 1), (Class::Progress, 5, 1)],

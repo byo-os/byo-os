@@ -189,6 +189,10 @@ msgstr ""
 "وسطر آخر"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "مع لوحة"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "صفحة أخرى"
 
@@ -231,6 +235,14 @@ msgstr "سؤال عن اسم"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "مع حقل"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "سؤال عن كلمة سر"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "مع حقل وخانة اختيار"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "وإلا فستُفقد."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "اسم المجلد الجديد"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "كلمة السر لـ «المكتب»"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "مطلوبة للاتصال بهذه الشبكة."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "تذكّر كلمة السر"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

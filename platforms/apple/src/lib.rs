@@ -70,7 +70,8 @@ mod one {
         programs: &'static [(&'static str, Program)],
         look: &str,
     ) -> Result<(isize, isize), String> {
-        let config = Config::parse(session).map_err(|e| e.to_string())?;
+        let mut config = Config::parse(session).map_err(|e| e.to_string())?;
+        config.pass_arguments(std::env::args().skip(1).collect());
         say_where(look).map_err(|e| e.to_string())?;
         let (input, to_engine) = io::pipe().map_err(|e| e.to_string())?;
         let (from_engine, output) = io::pipe().map_err(|e| e.to_string())?;

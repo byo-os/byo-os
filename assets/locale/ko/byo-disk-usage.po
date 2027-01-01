@@ -231,6 +231,10 @@ msgstr "다른 볼륨 포함"
 msgid "Applies to the next scan"
 msgstr "다음 스캔부터 적용됩니다"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "로컬 디스크"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

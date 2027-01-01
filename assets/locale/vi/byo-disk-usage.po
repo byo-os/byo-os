@@ -231,6 +231,10 @@ msgstr "Bao gồm các vùng đĩa khác"
 msgid "Applies to the next scan"
 msgstr "Áp dụng cho lần quét tiếp theo"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Ổ đĩa cục bộ"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

@@ -231,6 +231,10 @@ msgstr "Включать другие тома"
 msgid "Applies to the next scan"
 msgstr "Применяется к следующему сканированию"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Локальный диск"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

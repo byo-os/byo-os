@@ -170,7 +170,8 @@ impl Engine {
         app.insert_resource(font::system_fonts())
             .insert_resource(Waker::new(options.wake))
             .insert_resource(StdoutEmitter::with(options.output))
-            .insert_resource(Source::new(options.input));
+            .insert_resource(Source::new(options.input))
+            .insert_resource(crate::native::windows::IsTold);
         parts(
             &mut app,
             options.assets.unwrap_or_else(font::assets_dir),
@@ -215,6 +216,10 @@ impl Engine {
                 fit_camera
                     .after(crate::screens::fit_plane)
                     .before(bevy::ui::UiSystems::Prepare),
+            )
+            .add_systems(
+                PostUpdate,
+                buffer::soft::convert.before(bevy::asset::AssetEventSystems),
             )
             .add_systems(First, io::Pings::start_update)
             .add_systems(
@@ -483,6 +488,7 @@ impl Engine {
                 is_modal: new.is_modal,
                 decorations: new.decorations.clone(),
                 has_menu_button: new.has_menu_button,
+                is_waiting: new.is_waiting,
                 is_new_size: known.is_none_or(|known| known.size != new.size),
             });
             self.told.insert(entity, new);

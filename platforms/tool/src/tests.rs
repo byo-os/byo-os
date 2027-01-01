@@ -99,14 +99,11 @@ fn the_orchestrator_understands_all_sessions() {
 #[test]
 fn arguments_are_for_the_app() {
     let all = all();
-    let mut session = session(&all, "gtk", "notes");
-    let app = all.app("notes").unwrap();
-    session::add_arguments(&mut session, app, &["--settings".into()]);
-    let own = process(&session, "app-byo-notes").unwrap();
-    assert_eq!(
-        own["args"].as_array().unwrap()[0].as_str(),
-        Some("--settings")
-    );
+    let text = session(&all, "gtk", "notes").to_string();
+    let mut config = byo_orchestrator::config::Config::parse(&text).unwrap();
+    config.pass_arguments(vec!["--settings".to_owned()]);
+    let own = config.process.iter().find(|p| p.name == "app-byo-notes");
+    assert_eq!(own.unwrap().args, ["--settings"]);
 }
 
 #[test]
@@ -180,4 +177,32 @@ fn translations_come_along() {
     let notes = all.apps.iter().find(|a| a.program == "byo-notes").unwrap();
     let entry = notes.translated_entry(&root());
     assert!(entry.contains("\nName=Notes\n") && entry.contains("\nName[ja]="));
+}
+
+#[cfg(unix)]
+#[test]
+fn links_are_only_written_down() {
+    use std::os::unix::fs::symlink;
+    let folder = std::env::temp_dir().join(format!("byo-native-links-{}", std::process::id()));
+    let from = folder.join("from");
+    std::fs::create_dir_all(from.join("actions")).unwrap();
+    std::fs::create_dir(from.join("pictures")).unwrap();
+    std::fs::write(from.join("pictures/a.png"), "a").unwrap();
+    std::fs::write(folder.join("other"), "o").unwrap();
+    symlink("../pictures/a.png", from.join("actions/b.png")).unwrap();
+    // Via another one, and out of the folder
+    symlink("b.png", from.join("actions/c.png")).unwrap();
+    symlink("../../other", from.join("actions/other")).unwrap();
+    let to = folder.join("to");
+    data::put(&from, &to, data::Way::Copy).unwrap();
+    let links = std::fs::read_to_string(to.join("actions").join(data::LINKS)).unwrap();
+    let other = std::fs::read_to_string(to.join("actions/other")).unwrap();
+    let is_there = to.join("actions/b.png").exists();
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert_eq!(
+        links,
+        "b.png\t../pictures/a.png\nc.png\t../pictures/a.png\n"
+    );
+    assert_eq!(other, "o");
+    assert!(!is_there);
 }

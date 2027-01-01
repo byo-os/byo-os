@@ -5,6 +5,7 @@ Builds and starts one of our apps on its own, on any [platform](../PLATFORMS.md)
 ```sh
 cargo run -p byo-native -- run gtk notes          # or `byo-native run gtk notes`, once it is built
 byo-native build win32 notes editor --release
+byo-native build winui notes                      # with the controls of Windows 11
 byo-native run byo notes -- ~/list.md             # with a file for the app
 byo-native run macos notes --look byo
 byo-native apps ios       # what there is, and why the rest isn't
@@ -24,12 +25,14 @@ byo-native entries        # write the .desktop files again
 | `system.toml` | What the orchestrator starts |
 | `notes` or `notes.cmd` | Starts it |
 
+What is made for `winui` needs the Windows App Runtime on the computer where it runs. It isn't in the folder: the app offers to download it if it is missing, see [there](../winui/README.md).
+
 On Apple platforms, this is in an app such as `Notes.app`. For the web, there is an `app.json` for the page, with a list of all files. With `--release`, the folder can be moved to another
 computer. Without, `share` only has links, which is faster.
 
 `system.toml` is made from [that of the desktop](../../system/orchestrator/config/system.toml), so rules are written only once. The app is called `app-<program>`, as in the desktop, and gets the
 same rules and sandbox. Everything ends with it. Services that behave differently for one app are told so with `args` in [`platforms.toml`](../platforms.toml), such as
-`byo-windows --alone`. The host has the look in `BYO_LOOK`.
+`byo-windows --alone`. The host has the look in `BYO_LOOK`. The app gets what its start file was started with, such as `gallery/gallery /lists` or the path of a file.
 
 Settings, notes and so on are the same files as those of the desktop. Services that shouldn't run twice, such as `mail`, `messages`, `devices` and `calendar`, do so if the desktop runs at the same time.
 So end it before you start an app that has one of them.
@@ -45,6 +48,7 @@ So end it before you start an app that has one of them.
 | `start` | Commands of `run` where it doesn't run by itself, such as in a simulator |
 | `target`, `toolchain`, `[env]` | For cargo |
 | `bundle` | `folder`, `app-bundle` or `web`, each is a file in [`src/bundle`](src/bundle) |
+| `icon` | Where the icon of the app goes, as an `.ico` or `.icns`, which is made from ours |
 | `programs` | `processes`, or `threads` of one program |
 | `looks` | `native`, `byo`, the usual one first |
 | `provides`, `[lacks]` | See [`APPS.md`](APPS.md#needs) |

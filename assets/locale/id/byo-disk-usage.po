@@ -231,6 +231,10 @@ msgstr "Sertakan volume lain"
 msgid "Applies to the next scan"
 msgstr "Berlaku untuk pemindaian berikutnya"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Disk Lokal"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

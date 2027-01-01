@@ -104,6 +104,12 @@ impl Gpu {
         self.device.as_ref()
     }
 
+    /// The device that all pictures come from, and those that it has, for a host that shows them by other means
+    pub fn drawing(&mut self) -> Option<(ID2D1Device, Rc<RefCell<Cache>>)> {
+        let device = self.device()?;
+        Some((device.d2d.clone(), device.cache.clone()))
+    }
+
     fn new_device(&self) -> Result<Device> {
         let make = |kind: D3D_DRIVER_TYPE| {
             let mut device = None;

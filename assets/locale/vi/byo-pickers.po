@@ -587,11 +587,11 @@ msgstr "Hình ảnh này không tồn tại"
 msgid "Canceled"
 msgstr "Đã hủy"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "Images"
 msgstr "Hình ảnh"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "All files"
 msgstr "Tất cả tệp"
 

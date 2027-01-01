@@ -1,4 +1,4 @@
-// The dialogs of the platform: questions, and those for choosing files. See “Dialogs” in `platforms/WIDGETS.md`.
+// The dialogs of the platform: questions, and those for choosing files, colors and fonts. See “Dialogs” in `platforms/WIDGETS.md`.
 #pragma once
 
 #include "scene.h"
@@ -68,9 +68,20 @@ private:
     void again(NodeId id, const QString &folder, const QString &name, const QString &filter);
     void select(NodeId id, const QStringList &paths, const QString &filter);
 
+    // For colors and fonts, in `pickers.cpp`
+    static bool isPicker(const Dialog &says);
+    void makePicker(Shown &shown, QWidget *in);
+    void fillPicker(Shown &shown, const Props &before);
+    /// Someone has chosen something in one that stays open.
+    void picks(NodeId id);
+    void tellPicked(NodeId id, bool isDone);
+    void pointerIsUp();
+
     Host &m_host;
     /// Those that nobody has answered yet
     std::map<NodeId, Shown> m_all;
     /// Where files were chosen the last time
     QString m_folder;
+    /// The one in which someone still drags something, or 0. Until they are done, this listens to all events.
+    NodeId m_picking = 0;
 };

@@ -231,6 +231,10 @@ msgstr "Neem andere volumes mee"
 msgid "Applies to the next scan"
 msgstr "Geldt voor de volgende scan"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Lokale schijf"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

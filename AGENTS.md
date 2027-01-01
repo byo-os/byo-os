@@ -310,6 +310,8 @@ wire by the absence of a sequence number — the token after the kind
 name starts with a letter (target ID) rather than a digit (seq).
 Routed using the same 3-tier handler resolution as requests but with
 no response expected. Use cases: `scroll-to`, `focus`, `text`, etc.
+If nobody handles one for an object of the sender yet, such as `focus` before the
+compositor is there, it waits for the next `#handle` that fits.
 
 `?expand` carries the qualified ID and original props (e.g.
 `?expand 0 notes-app:save kind=button label="Save"`). The daemon

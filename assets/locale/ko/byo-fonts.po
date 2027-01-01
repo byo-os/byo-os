@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "경로는 절대 경로여야 합니다"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "글꼴이 지정되지 않았습니다"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "이 글꼴은 설치되어 있지 않습니다"
 
@@ -129,6 +129,30 @@ msgstr "이 파일에 있는 글꼴 중 하나가 손상되었습니다"
 msgid "The file doesn’t have this font"
 msgstr "파일에 이 글꼴이 없습니다"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "글꼴을 아직 로드하고 있습니다"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "동시에 들어온 요청이 너무 많습니다. 잠시 후 다시 시도하세요"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "파일이 지정되지 않았습니다"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "경로는 절대 경로여야 합니다"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "한 번에 파일을 {count}개까지만 설치할 수 있습니다"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "글꼴 설치 중"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "파일 이름에 지원되지 않는 문자가 있습니다"
@@ -160,30 +184,6 @@ msgstr "‘{name}’ 항목이 휴지통으로 이동되지 않았습니다"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "‘{file}’ 항목은 심볼릭 링크이므로 이동할 수 없습니다"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "글꼴을 아직 로드하고 있습니다"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "동시에 들어온 요청이 너무 많습니다. 잠시 후 다시 시도하세요"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "파일이 지정되지 않았습니다"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "경로는 절대 경로여야 합니다"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "한 번에 파일을 {count}개까지만 설치할 수 있습니다"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "글꼴 설치 중"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

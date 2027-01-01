@@ -1,7 +1,6 @@
 //! What was moved to the trash, to undo it, and what that means for the tree.
 
 use std::ffi::OsStr;
-use std::os::unix::ffi::OsStrExt as _;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc::Sender;
 
@@ -201,7 +200,7 @@ pub fn relocate(tree: &mut Tree, from: &Path, to: &Path, node: Option<Id>) -> Op
     let id = tree.find(from).or(node)?;
     tree.detach(id);
     if let Some(name) = to.file_name() {
-        tree.rename(id, name.as_bytes());
+        tree.rename(id, name.as_encoded_bytes());
     }
     if let Some(folder) = to.parent().and_then(|p| tree.folder_at(p)) {
         tree.attach(id, folder);

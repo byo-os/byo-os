@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Đường dẫn phải là đường dẫn tuyệt đối"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Chưa chỉ định phông chữ"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Phông chữ này chưa được cài đặt"
 
@@ -129,6 +129,30 @@ msgstr "Một trong các phông chữ trong tệp này bị hỏng"
 msgid "The file doesn’t have this font"
 msgstr "Tệp không có phông chữ này"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Phông chữ vẫn đang được tải"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Quá nhiều yêu cầu cùng lúc. Hãy thử lại sau giây lát"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Chưa chỉ định tệp nào"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Các đường dẫn phải là đường dẫn tuyệt đối"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Chỉ có thể cài đặt {count} tệp cùng lúc"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Đang cài đặt phông chữ"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "Tên tệp có ký tự không được hỗ trợ"
@@ -160,30 +184,6 @@ msgstr "“{name}” chưa được chuyển vào Thùng rác"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "“{file}” là liên kết tượng trưng và không thể di chuyển"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "Phông chữ vẫn đang được tải"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Quá nhiều yêu cầu cùng lúc. Hãy thử lại sau giây lát"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Chưa chỉ định tệp nào"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "Các đường dẫn phải là đường dẫn tuyệt đối"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "Chỉ có thể cài đặt {count} tệp cùng lúc"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Đang cài đặt phông chữ"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

@@ -206,18 +206,7 @@ impl Control {
     }
 
     pub fn pause(&self, is_paused: bool) {
-        let signal = if is_paused {
-            libc::SIGSTOP
-        } else {
-            libc::SIGCONT
-        };
-        self.with(|child| {
-            // One that has ended but wasn't waited for still has its number, so nobody else can get this.
-            if let (Ok(None), Ok(id)) = (child.try_wait(), i32::try_from(child.id())) {
-                // SAFETY: it only takes numbers.
-                unsafe { libc::kill(id, signal) };
-            }
-        });
+        self.with(|child| programs::pause(child, is_paused));
     }
 
     fn with(&self, f: impl FnOnce(&mut Child)) {

@@ -189,6 +189,10 @@ msgstr ""
 "还有一行"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "带面板"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "另一页"
 
@@ -231,6 +235,14 @@ msgstr "询问名称"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "带输入框"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "询问密码的问题"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "带输入框和复选框"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "否则更改将会丢失。"
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "新文件夹的名称"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“办公室”的密码"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "连接此网络需要密码。"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "记住密码"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Het pad moet absoluut zijn"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Er is geen lettertype opgegeven"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Dit lettertype is niet geïnstalleerd"
 
@@ -129,6 +129,30 @@ msgstr "Een van de lettertypen in dit bestand is beschadigd"
 msgid "The file doesn’t have this font"
 msgstr "Het bestand bevat dit lettertype niet"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Lettertypen worden nog geladen"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Te veel verzoeken tegelijk. Probeer het zo opnieuw"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Er zijn geen bestanden opgegeven"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "De paden moeten absoluut zijn"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "Er kunnen maar {count} bestanden tegelijk worden geïnstalleerd"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Lettertypen installeren"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "De bestandsnaam bevat niet-ondersteunde tekens"
@@ -160,30 +184,6 @@ msgstr "‘{name}’ is niet naar de prullenmand verplaatst"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "‘{file}’ is een symbolische link en kan niet worden verplaatst"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "Lettertypen worden nog geladen"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Te veel verzoeken tegelijk. Probeer het zo opnieuw"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Er zijn geen bestanden opgegeven"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "De paden moeten absoluut zijn"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "Er kunnen maar {count} bestanden tegelijk worden geïnstalleerd"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Lettertypen installeren"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

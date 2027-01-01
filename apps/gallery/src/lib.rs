@@ -110,7 +110,7 @@ impl App {
         byo_kit::formats::observe(&app.out);
         app.page(|page| {
             page.put("app", "main", &[val("app-id", APP)]);
-            draw::window(page);
+            draw::window(page, place);
         });
         app.draw();
         app
@@ -210,11 +210,25 @@ impl App {
                 let answer = Answer::of(props);
                 self.last = match answer.text {
                     "" => answer.button.to_owned(),
+                    // Passwords aren't shown, not even here.
+                    _ if answer.button == "connect" => "connect, with a password".to_owned(),
                     text => format!("{}: “{text}”", answer.button),
                 };
+                if answer.is_checked {
+                    self.last.push_str(", checked");
+                }
                 self.page(|page| page.remove("alert", "ask"));
             }
             (_, "press" | "activate") => self.press(id),
+            ("font", "change") => {
+                let (family, size) = (get(props, "family"), get(props, "size"));
+                for (name, value) in [("font", family), ("font-size", size)] {
+                    let value = value.unwrap_or_default();
+                    self.values.insert(name.to_owned(), value.to_owned());
+                }
+                let all = [family, size].map(Option::unwrap_or_default);
+                self.last = format!("{id}: {}", all.join(" "));
+            }
             (_, "change" | "select") => {
                 let names = ["value", "checked", "selected"];
                 let Some(value) = names.into_iter().find_map(|name| get(props, name)) else {
@@ -270,6 +284,13 @@ fn alert(id: &str) -> Option<Alert> {
         "open-name" => Alert::new(tr!("Name of the new folder"))
             .field(tr!("Folder"), "")
             .button("create", tr!("Create"))
+            .cancel(),
+        "open-password" => Alert::new(tr!("Password for “Office”"))
+            .text(tr!("It is needed to connect to this network."))
+            .field("", tr!("Password"))
+            .with("purpose", "password")
+            .check(tr!("Remember password"))
+            .button("connect", tr!("Connect"))
             .cancel(),
         _ => return None,
     })

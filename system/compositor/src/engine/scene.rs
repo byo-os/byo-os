@@ -83,13 +83,13 @@ pub struct Menu {
     pub items: Vec<MenuItem>,
 }
 
-/// A question, or a dialog for choosing files, that the platform shows
+/// A question, or a dialog for choosing files, a color or a font, that the platform shows
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Dialog {
     pub id: NodeId,
     /// The window that it is about, if there is one
     pub window: Option<NodeId>,
-    /// `alert` or `files`
+    /// `alert`, `files`, `color` or `font`
     pub kind: String,
     pub props: BTreeMap<String, String>,
     /// The buttons of an alert
@@ -139,6 +139,8 @@ pub struct WindowState {
     /// There is a button with the menus of the app next to those of the window, if the platform has `menu-button`. Pressing it
     /// is an [`Input::Menu`](super::Input::Menu).
     pub has_menu_button: bool,
+    /// A dialog in it has to be answered first, so what the platform has around the content is darker, and can't be used.
+    pub is_waiting: bool,
     /// It was made after all others, or its size has changed.
     pub is_new_size: bool,
 }

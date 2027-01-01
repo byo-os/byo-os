@@ -147,7 +147,7 @@ struct Focus {
 #[derive(Debug)]
 struct Alone {
     code: String,
-    since: Instant,
+    since: Duration,
     /// The same one was pressed right before.
     is_second: bool,
 }
@@ -171,7 +171,7 @@ struct Seat {
     /// A modifier that is down, as long as nothing else was pressed with it.
     alone: Option<Alone>,
     /// One that was pressed and released like that, and when it was pressed.
-    last_tap: Option<(String, Instant)>,
+    last_tap: Option<(String, Duration)>,
     /// Shortcuts that want to know when their modifiers are released.
     held: Vec<Entity>,
     /// The last thing that someone did here was with a finger, not with a mouse or the keyboard of the window.
@@ -1482,6 +1482,9 @@ impl Run<'_> {
         if key.repeat {
             return false;
         }
+        // That of the frame, as all that came with it is as old
+        let time = self.world.get_resource::<Time<Real>>();
+        let now = time.map(Time::elapsed).unwrap_or_default();
         let state = self.state(seat);
         let last = state.last_tap.take();
         let alone = state.alone.take();
@@ -1493,11 +1496,11 @@ impl Run<'_> {
             // One of them is the key itself.
             let held = [m.shift, m.ctrl, m.alt, m.meta].into_iter().filter(|h| *h);
             if alone.is_none() && held.count() < 2 {
-                let is_second =
-                    last.is_some_and(|(k, since)| k == key.key && since.elapsed() < TWICE);
+                let is_second = last
+                    .is_some_and(|(k, since)| k == key.key && now.saturating_sub(since) < TWICE);
                 state.alone = Some(Alone {
                     code: key.code.clone(),
-                    since: Instant::now(),
+                    since: now,
                     is_second,
                 });
             }

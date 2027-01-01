@@ -173,7 +173,7 @@ import UIKit
     }
     let last: UIViewController = top
     // Someone has just answered it. This comes again once it is gone.
-    if let old = last.presentedViewController as? UIAlertController, old.isBeingDismissed {
+    if let old = last.presentedViewController, old.isBeingDismissed, !(old is Pane) {
       arrangeSoon()
       return
     }
@@ -181,7 +181,7 @@ import UIKit
       step { (done: @escaping () -> Void) in last.dismiss(animated: true, completion: done) }
     } else if next < wanted.count {
       let new: UIViewController = wanted[next]
-      if new is UIAlertController, last.viewIfLoaded?.window == nil {
+      if !(new is Pane), last.viewIfLoaded?.window == nil {
         // Nothing can be on top of what isn't on the screen yet.
         arrangeSoon()
         return

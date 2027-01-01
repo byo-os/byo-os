@@ -231,6 +231,10 @@ msgstr "รวมโวลุ่มอื่น"
 msgid "Applies to the next scan"
 msgstr "มีผลกับการสแกนครั้งถัดไป"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "ดิสก์ในเครื่อง"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

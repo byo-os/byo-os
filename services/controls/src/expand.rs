@@ -798,6 +798,45 @@ struct BarClasses {
     thumb: String,
 }
 
+/// Where a scroll bar is, and how large. One that takes space is as wide as the theme says.
+pub fn scrollbar_place(state: &ControlState) -> String {
+    let is_vertical = state.is_vertical();
+    let is_classic = state.scrollbar_style() == "classic";
+    let has_corner = is_classic && state.props.contains_key(CORNER);
+    let is_covered = state.props.contains_key(COVERED);
+    let place = match (is_vertical, has_corner, is_covered) {
+        (true, false, false) => "absolute end-0 top-0 bottom-0",
+        (true, true, false) => "absolute end-0 top-0 bottom-scroll-bar",
+        (true, false, true) => "absolute end-safe top-safe bottom-safe",
+        (true, true, true) => "absolute end-safe top-safe bottom-safe-offset-scroll-bar",
+        (false, false, false) => "absolute bottom-0 start-0 end-0",
+        (false, true, false) => "absolute bottom-0 start-0 end-scroll-bar",
+        (false, false, true) => "absolute bottom-safe start-safe end-safe",
+        (false, true, true) => "absolute bottom-safe start-safe end-safe-offset-scroll-bar",
+    };
+    let is_left = state.props.contains_key(AT_LEFT);
+    let place = match (is_left, is_vertical, has_corner) {
+        (true, true, _) => place.replace("end-", "start-"),
+        // The corner is at the other side, too.
+        (true, false, true) => match is_covered {
+            true => "absolute bottom-safe start-safe-offset-scroll-bar end-safe".to_owned(),
+            false => "absolute bottom-0 start-scroll-bar end-0".to_owned(),
+        },
+        _ => place.to_owned(),
+    };
+    let size = match (is_classic, is_vertical) {
+        (true, true) => "w-scroll-bar",
+        (true, false) => "h-scroll-bar",
+        (false, true) => "w-4",
+        (false, false) => "h-4",
+    };
+    let away = match is_classic && state.props.contains_key(AWAY) {
+        true => " hidden",
+        false => "",
+    };
+    format!("{place} {size}{away}")
+}
+
 /// Compute the classes of the parts of a scrollbar.
 ///
 /// The root of a modern one is an invisible area to point at. The track is near its edge, and grows
@@ -806,28 +845,7 @@ struct BarClasses {
 fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
     let is_vertical = state.is_vertical();
     let is_classic = style == "classic";
-    let has_corner = is_classic && state.props.contains_key(CORNER);
-    let is_covered = state.props.contains_key(COVERED);
-    let place = match (is_vertical, has_corner, is_covered) {
-        (true, false, false) => "absolute end-0 top-0 bottom-0",
-        (true, true, false) => "absolute end-0 top-0 bottom-4",
-        (true, false, true) => "absolute end-safe top-safe bottom-safe",
-        (true, true, true) => "absolute end-safe top-safe bottom-safe-offset-4",
-        (false, false, false) => "absolute bottom-0 start-0 end-0",
-        (false, true, false) => "absolute bottom-0 start-0 end-4",
-        (false, false, true) => "absolute bottom-safe start-safe end-safe",
-        (false, true, true) => "absolute bottom-safe start-safe end-safe-offset-4",
-    };
     let is_left = state.props.contains_key(AT_LEFT);
-    let place = match (is_left, is_vertical, has_corner) {
-        (true, true, _) => place.replace("end-", "start-"),
-        // The corner is at the other side, too.
-        (true, false, true) => match is_covered {
-            true => "absolute bottom-safe start-safe-offset-4 end-safe".to_owned(),
-            false => "absolute bottom-0 start-4 end-0".to_owned(),
-        },
-        _ => place.to_owned(),
-    };
     // Those on top of the content keep away from the edge, and from round corners of windows.
     let (track_place, thumb_size) = match is_vertical {
         true if is_left => ("absolute start-0.5 top-1.5 bottom-1.5", "w-full"),
@@ -855,10 +873,6 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         }
         (false, _) => format!("{track_place} {thin} skin-scroll-track-idle"),
     };
-    let away = match is_classic && state.props.contains_key(AWAY) {
-        true => " hidden",
-        false => "",
-    };
     let duration = if is_classic { 100 } else { 300 };
     let skins = scrollbar_thumb_skins(state, style);
     // What is only a line has to know which way it goes.
@@ -881,7 +895,7 @@ fn scrollbar_classes(state: &ControlState, style: &str) -> BarClasses {
         (true, false) => " skin-scroll-bar skin-scroll-bar-horizontal",
     };
     BarClasses {
-        root: format!("{place} {full}{row} pointer-events-none{back}{away}"),
+        root: format!("{}{row} pointer-events-none{back}", scrollbar_place(state)),
         track,
         thumb: format!(
             "absolute {thumb_size}{inside} transition-colors duration-{duration} {skins}"
@@ -1326,8 +1340,12 @@ fn scroll_bars(state: &ControlState) -> (bool, bool) {
 fn scroll_corner_class(state: &ControlState) -> Option<&'static str> {
     let is_wanted = state.props.contains_key(ALWAYS) && scroll_bars(state) == (true, true);
     let class = match state.props.contains_key(AT_LEFT) {
-        true => "absolute start-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
-        false => "absolute end-0 bottom-0 w-4 h-4 pointer-events-none skin-scroll-corner",
+        true => {
+            "absolute start-0 bottom-0 w-scroll-bar h-scroll-bar pointer-events-none skin-scroll-corner"
+        }
+        false => {
+            "absolute end-0 bottom-0 w-scroll-bar h-scroll-bar pointer-events-none skin-scroll-corner"
+        }
     };
     is_wanted.then_some(class)
 }
@@ -1341,11 +1359,11 @@ pub fn scroll_viewport_class(state: &ControlState) -> String {
     let (_, inside) = split_classes(classes);
     let is_left = state.props.contains_key(AT_LEFT);
     let space = match scroll_bars(state) {
-        (true, true) if is_left => "ms-4 mb-4",
-        (true, false) if is_left => "ms-4",
-        (true, true) => "me-4 mb-4",
-        (true, false) => "me-4",
-        (false, true) => "mb-4",
+        (true, true) if is_left => "ms-scroll-bar mb-scroll-bar",
+        (true, false) if is_left => "ms-scroll-bar",
+        (true, true) => "me-scroll-bar mb-scroll-bar",
+        (true, false) => "me-scroll-bar",
+        (false, true) => "mb-scroll-bar",
         (false, false) => "",
     };
     format!("flex-auto min-h-0 min-w-0 {space} {inside}")
@@ -1592,7 +1610,7 @@ mod tests {
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
         for part in [
-            "top-0 bottom-4",
+            "top-0 bottom-scroll-bar",
             "order-1 skin-scroll-button\"",
             "order-2 skin-scroll-button\"",
             "skin-scroll-sign-up\"",
@@ -1870,7 +1888,7 @@ mod tests {
         ]);
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
-        assert!(out.contains("w-4")); // classic: wider
+        assert!(out.contains("w-scroll-bar")); // classic: as wide as the theme says
         assert!(out.contains("w-full h-full skin-scroll-track\"")); // classic: visible track
         assert!(!out.contains("-less"), "{out}");
     }
@@ -1918,7 +1936,7 @@ mod tests {
         assert!(out.contains("style=classic"));
         // It isn't there before anyone knows that there is something to scroll.
         assert!(out.contains(" away"), "{out}");
-        assert!(!out.contains("mr-4"), "{out}");
+        assert!(!out.contains("mr-scroll-bar"), "{out}");
     }
 
     #[test]

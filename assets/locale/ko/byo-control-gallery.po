@@ -189,6 +189,10 @@ msgstr ""
 "그리고 또 한 줄"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "패널 포함"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "다른 페이지"
 
@@ -231,6 +235,14 @@ msgstr "이름을 묻는 질문"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "입력란 포함"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "암호를 묻는 질문"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "입력란 및 체크상자 포함"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "저장하지 않으면 변경 사항이 손실됩니다."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "새 폴더의 이름"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "‘사무실’의 암호"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "이 네트워크에 연결하려면 필요합니다."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "암호 기억"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

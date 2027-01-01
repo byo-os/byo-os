@@ -3,8 +3,8 @@
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-use crate::Result;
 use crate::apps::{folders, name_of};
+use crate::{Result, relocations};
 
 /// How files get to another place
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -65,11 +65,46 @@ pub fn put(from: &Path, to: &Path, way: Way) -> Result<()> {
     if !from.is_dir() {
         return std::fs::copy(from, to).map(drop).map_err(wrong);
     }
+    let root = from.canonicalize().map_err(wrong)?;
+    put_folder(&root, &root, to)
+}
+
+/// What the list of other names for files is called, see `libs/kit/src/links.rs`
+pub const LINKS: &str = "links.txt";
+
+/// Copy a folder inside `root`, which is a real path. Links to files in there are only written down, as not every system can have them,
+/// and there are more of them than files in themes of icons.
+fn put_folder(root: &Path, from: &Path, to: &Path) -> Result<()> {
     crate::make_folder(to)?;
+    let mut links = String::new();
     for path in folders(from)? {
-        put(&path, &to.join(name_of(&path)), Way::Copy)?;
+        let name = name_of(&path);
+        if path.is_symlink()
+            && let Ok(real) = path.canonicalize()
+            && real.is_file()
+            && real.starts_with(root)
+        {
+            links += &format!("{name}\t{}\n", way_to(from, &real));
+        } else if path.is_dir() {
+            put_folder(root, &path, &to.join(name))?;
+        } else {
+            put(&path, &to.join(name), Way::Copy)?;
+        }
     }
-    Ok(())
+    match links.is_empty() {
+        true => Ok(()),
+        false => crate::write(&to.join(LINKS), links),
+    }
+}
+
+/// How one gets from a folder to a file, with `/` everywhere
+fn way_to(folder: &Path, file: &Path) -> String {
+    let same = folder.components().zip(file.components());
+    let same = same.take_while(|(a, b)| a == b).count();
+    let up = folder.components().skip(same).map(|_| "..".to_owned());
+    let down = file.components().skip(same);
+    let down = down.map(|c| c.as_os_str().to_string_lossy().into_owned());
+    up.chain(down).collect::<Vec<_>>().join("/")
 }
 
 /// Put a program somewhere. It must not be a symbolic link, as programs look for files next to themselves.
@@ -81,5 +116,12 @@ pub fn put_program(from: &Path, to: &Path, way: Way) -> Result<()> {
     if way == Way::Link && std::fs::hard_link(from, to).is_ok() {
         return Ok(());
     }
-    put(from, to, Way::Copy)
+    put(from, to, Way::Copy)?;
+    if to.extension().is_some_and(|e| e == "exe") {
+        let mut data = std::fs::read(to).map_err(|e| format!("{}: {e}", to.display()))?;
+        if relocations::repair(&mut data) > 0 {
+            crate::write(to, data)?;
+        }
+    }
+    Ok(())
 }

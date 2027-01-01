@@ -231,6 +231,10 @@ msgstr "包含其他卷"
 msgid "Applies to the next scan"
 msgstr "下次扫描时生效"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "本地磁盘"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

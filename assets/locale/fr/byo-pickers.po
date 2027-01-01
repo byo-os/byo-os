@@ -587,11 +587,11 @@ msgstr "Cette image n’existe pas"
 msgid "Canceled"
 msgstr "Annulé"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "Images"
 msgstr "Images"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "All files"
 msgstr "Tous les fichiers"
 

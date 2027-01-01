@@ -38,6 +38,7 @@ pub struct WindowProps {
     pub has_no_minimize: bool,
     /// The title bar has a button with the menus of the app.
     pub has_menu_button: bool,
+    pub is_waiting: bool,
 }
 
 /// Of windows that don't say how large they want to be
@@ -66,15 +67,17 @@ impl WindowProps {
             decorations: props.get("decorations").map(str::to_owned),
             has_no_minimize: props.get("minimizable") == Some("false"),
             has_menu_button: props.has("menu-button"),
+            is_waiting: props.has("waiting"),
         }
     }
 
-    fn apply(&self, old: Option<&Self>, window: &mut Mut<Window>) {
+    fn apply(&self, old: Option<&Self>, window: &mut Mut<Window>, is_told: bool) {
         if window.title != self.title {
             window.title.clone_from(&self.title);
         }
         // People may have changed it since then.
-        if old.is_none_or(|old| old.size != self.size) {
+        let has_new_size = old.is_none_or(|old| old.size != self.size);
+        if has_new_size && (old.is_none() || !is_told) {
             let size = window.resolution.size();
             if (size - self.size).abs().max_element() > 0.5 {
                 window.resolution.set(self.size.x, self.size.y);
@@ -169,11 +172,16 @@ pub struct Asked {
     pub ask: Ask,
 }
 
+/// Somebody else has the windows, and says how large they really are, which isn't always what was wanted.
+#[derive(Resource)]
+pub struct IsTold;
+
 /// PreUpdate system: a window for each object, as it wants to have it.
 pub fn open_and_close(
     objects: Query<(Entity, &ByoNode, Ref<NativeProps>)>,
     mut windows: Query<(Entity, &WindowOf, &mut Window)>,
     mut known: Local<EntityHashMap<WindowProps>>,
+    is_told: Option<Res<IsTold>>,
     mut commands: Commands,
 ) {
     known.retain(|object, _| objects.contains(*object));
@@ -192,7 +200,9 @@ pub fn open_and_close(
         let new = WindowProps::new(&props);
         let found = windows.iter_mut().find(|(_, of, _)| of.object == object);
         match found {
-            Some((_, _, mut window)) => new.apply(known.get(&object), &mut window),
+            Some((_, _, mut window)) => {
+                new.apply(known.get(&object), &mut window, is_told.is_some());
+            }
             None if !known.contains_key(&object) => {
                 let mut window = Window {
                     resolution: (new.size.x as u32, new.size.y as u32).into(),
@@ -218,7 +228,7 @@ fn fill(props: &WindowProps, window: &mut Window) {
     let mut world = World::new();
     let entity = world.spawn(std::mem::take(window)).id();
     if let Some(mut new) = world.get_mut::<Window>(entity) {
-        props.apply(None, &mut new);
+        props.apply(None, &mut new, false);
         *window = new.clone();
     }
 }

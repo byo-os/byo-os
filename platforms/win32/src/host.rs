@@ -23,7 +23,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{PCWSTR, Result};
 
 use crate::dialogs::{self, Dialogs};
-use crate::draw::{Painter, WHITE};
+use crate::draw::{Native, Painter, WHITE};
 use crate::gpu::{Gpu, Shown};
 use crate::hint::Hint;
 use crate::input::Pointers;
@@ -45,14 +45,16 @@ const TIMER: usize = 1;
 /// A window without content comes after this time anyway.
 const PATIENCE: Duration = Duration::from_millis(500);
 
+// It is there until the program ends. Giving back what Direct3D has can wait forever by then, as its threads are gone, and Windows takes it
+// back anyway.
 thread_local! {
-    static HOST: OnceCell<Rc<Host>> = const { OnceCell::new() };
+    static HOST: OnceCell<&'static Host> = const { OnceCell::new() };
 }
 
 /// The host, once there is one
-pub fn host() -> Option<Rc<Host>> {
+pub fn host() -> Option<&'static Host> {
     // While the program ends, windows still get messages.
-    HOST.try_with(|host| host.get().cloned()).ok().flatten()
+    HOST.try_with(|host| host.get().copied()).ok().flatten()
 }
 
 pub struct Host {
@@ -173,7 +175,7 @@ pub fn run() -> Result<()> {
         has_app_id: false,
         shot: Shot::wanted(),
     };
-    let host = Rc::new(Host {
+    let host: &Host = Box::leak(Box::new(Host {
         engine: RefCell::new(engine),
         state: RefCell::new(state),
         inputs: RefCell::default(),
@@ -189,9 +191,9 @@ pub fn run() -> Result<()> {
         dialogs: Dialogs::default(),
         selects: RefCell::default(),
         is_woken,
-    });
+    }));
     HOST.with(|cell| {
-        let _ = cell.set(host.clone());
+        let _ = cell.set(host);
     });
     host.step();
     host.turn();
@@ -862,7 +864,7 @@ pub struct Parts<'a> {
 }
 
 /// `[height, width]` of the buttons at the top right
-fn cover(window: NodeId, [height, width]: [f32; 2]) -> Input {
+pub fn cover(window: NodeId, [height, width]: [f32; 2]) -> Input {
     Input::Covered {
         window,
         area: [height, 0.0, 0.0, 0.0],
@@ -1003,8 +1005,11 @@ impl State {
             gpu: &self.gpu,
             scene: &self.scene,
             fonts: &self.fonts,
-            theme: &self.theme,
-            widgets: &mut self.widgets,
+            native: Some(Native {
+                theme: &self.theme,
+                widgets: &mut self.widgets,
+            }),
+            clear: None,
             cache: &mut cache,
             target: surface.target()?,
             size,
@@ -1031,8 +1036,11 @@ impl State {
                 gpu: &self.gpu,
                 scene: &self.scene,
                 fonts: &self.fonts,
-                theme: &self.theme,
-                widgets: &mut self.widgets,
+                native: Some(Native {
+                    theme: &self.theme,
+                    widgets: &mut self.widgets,
+                }),
+                clear: None,
                 cache,
                 target,
                 size,

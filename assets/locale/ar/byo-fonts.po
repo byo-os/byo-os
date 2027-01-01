@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "يجب أن يكون المسار مطلقًا"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "لم يُحدد أي خط"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "هذا الخط غير مثبت"
 
@@ -129,6 +129,30 @@ msgstr "أحد الخطوط في هذا الملف تالف"
 msgid "The file doesn’t have this font"
 msgstr "لا يحتوي الملف على هذا الخط"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "لا يزال تحميل الخطوط جاريًا"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "طلبات كثيرة جدًا في وقت واحد. أعد المحاولة بعد قليل"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "لم تُحدد أي ملفات"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "يجب أن تكون المسارات مطلقة"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "لا يمكن تثبيت أكثر من {count} من الملفات دفعة واحدة"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "جارٍ تثبيت الخطوط"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "يحتوي اسم الملف على حروف غير مدعومة"
@@ -160,30 +184,6 @@ msgstr "لم يُنقل \"{name}\" إلى سلة المهملات"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "\"{file}\" رابط رمزي ولا يمكن نقله"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "لا يزال تحميل الخطوط جاريًا"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "طلبات كثيرة جدًا في وقت واحد. أعد المحاولة بعد قليل"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "لم تُحدد أي ملفات"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "يجب أن تكون المسارات مطلقة"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "لا يمكن تثبيت أكثر من {count} من الملفات دفعة واحدة"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "جارٍ تثبيت الخطوط"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

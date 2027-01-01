@@ -32,6 +32,7 @@ use crate::style::edges::Edges;
 use crate::style::gradient::Pattern;
 use crate::text::{Dots, DrawnMarks};
 use crate::tree::ByoNode;
+use bevy::render::render_resource::TextureFormat;
 
 /// What the backend knows
 #[derive(Resource, Default)]
@@ -87,8 +88,14 @@ impl Images {
             return Some(*known);
         }
         let image = images.get(id)?;
-        // Not all kinds of pictures can be changed into this one. Those of screens can't.
-        let all = image.clone().try_into_dynamic().ok()?.to_rgba8();
+        let is_plain = image.texture_descriptor.format == TextureFormat::Rgba8UnormSrgb;
+        let data = image.data.as_ref().filter(|_| is_plain);
+        let size = image.size();
+        let all = match data.and_then(|d| image::RgbaImage::from_raw(size.x, size.y, d.clone())) {
+            Some(all) => all,
+            // Not all kinds of pictures can be changed into this one. Those of screens can't.
+            None => image.clone().try_into_dynamic().ok()?.into_rgba8(),
+        };
         let all = match part {
             Some([x, y, w, h]) => image::imageops::crop_imm(&all, x, y, w, h).to_image(),
             None => all,

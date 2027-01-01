@@ -231,6 +231,10 @@ msgstr "दूसरे वॉल्यूम शामिल करें"
 msgid "Applies to the next scan"
 msgstr "अगले स्कैन से लागू होता है"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "लोकल डिस्क"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

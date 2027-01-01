@@ -23,6 +23,7 @@ add_executable(byo-qt
     src/appearance.cpp
     src/cursor.cpp
     src/dialogs.cpp
+    src/pickers.cpp
     src/drawing.cpp
     src/engine.cpp
     src/glyphs.cpp
@@ -41,6 +42,7 @@ add_executable(byo-qt
     src/widgets/frame.cpp
     src/widgets/options.cpp
     src/widgets/progress.cpp
+    src/widgets/scrollbar.cpp
     src/widgets/select.cpp
     src/widgets/slider.cpp
     src/widgets/source.cpp

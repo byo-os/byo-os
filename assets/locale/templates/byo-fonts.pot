@@ -9,12 +9,12 @@ msgid "The path has to be absolute"
 msgstr ""
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr ""
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr ""
 
@@ -127,6 +127,30 @@ msgstr ""
 msgid "The file doesn’t have this font"
 msgstr ""
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr ""
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr ""
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr ""
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr ""
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr ""
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr ""
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr ""
@@ -157,30 +181,6 @@ msgstr ""
 
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
-msgstr ""
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr ""
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr ""
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr ""
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr ""
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr ""
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
 msgstr ""
 
 #: services/fonts/src/pickers.rs

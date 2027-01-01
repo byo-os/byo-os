@@ -4,10 +4,12 @@
 use std::collections::HashSet;
 use std::fs::Metadata;
 use std::io;
-use std::os::unix::fs::MetadataExt as _;
 use std::path::{Path, PathBuf};
 
+use byo_kit::tr;
 use sysinfo::{DiskRefreshKind, Disks};
+
+use crate::facts;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Volume {
@@ -36,6 +38,13 @@ pub fn volumes() -> Vec<Volume> {
             total: disk.total_space(),
             available: disk.available_space(),
             is_removable: disk.is_removable(),
+        };
+        // What Windows has here is only what people call it, which several can share.
+        let is_place = cfg!(windows);
+        let device = if is_place {
+            volume.path.display().to_string()
+        } else {
+            device
         };
         (device, volume)
     });
@@ -70,6 +79,12 @@ fn name_of(path: &Path, device: &str) -> String {
     if cfg!(target_os = "macos") && !device.is_empty() {
         return device.to_owned();
     }
+    if cfg!(windows) {
+        let letter = path.display().to_string();
+        let name = Some(device).filter(|d| !d.is_empty());
+        let name = name.unwrap_or(tr!("Local Disk"));
+        return format!("{name} ({})", letter.trim_end_matches('\\'));
+    }
     let name = path.file_name().map(|n| n.to_string_lossy().into_owned());
     name.unwrap_or_else(|| "System".to_owned())
 }
@@ -99,10 +114,10 @@ const DATA: &str = "/System/Volumes/Data";
 
 impl Rules {
     pub fn new(root: &Path, crosses: bool) -> io::Result<Self> {
-        let device = std::fs::metadata(root)?.dev();
+        let device = device_of(root)?;
         let mut devices = vec![device];
         if cfg!(target_os = "macos") {
-            let both = ["/", DATA].map(|p| std::fs::metadata(p).map(|i| i.dev()));
+            let both = ["/", DATA].map(|p| device_of(Path::new(p)));
             let both: Vec<u64> = both.into_iter().flatten().collect();
             if both.contains(&device) {
                 devices = both;
@@ -116,21 +131,24 @@ impl Rules {
     }
 
     /// Whether to look into the folder `name` in `parent`
-    pub fn judge(&self, parent: &Path, name: &[u8], info: &Metadata) -> Verdict {
+    pub fn judge(&self, parent: &Path, name: &[u8], info: &Metadata, device: u64) -> Verdict {
         if is_in_cloud(info) {
             return Verdict::Cloud;
         }
-        let path =
-            || parent.join(<std::ffi::OsStr as std::os::unix::ffi::OsStrExt>::from_bytes(name));
+        let path = || parent.join(facts::name(name));
         if cfg!(target_os = "macos") && name == b"Data" && path() == Path::new(DATA) {
             return Verdict::Twice;
         }
-        match self.devices.contains(&info.dev()) {
+        match self.devices.contains(&device) {
             true => Verdict::Read,
             false if self.crosses && !self.unreal.contains(&path()) => Verdict::Read,
             false => Verdict::Elsewhere,
         }
     }
+}
+
+fn device_of(path: &Path) -> io::Result<u64> {
+    Ok(facts::facts(&std::fs::metadata(path)?, b"").device)
 }
 
 /// A folder whose content would be downloaded by looking into it
@@ -141,7 +159,10 @@ fn is_in_cloud(info: &Metadata) -> bool {
     info.st_flags() & DATALESS != 0
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(windows)]
+use facts::is_far as is_in_cloud;
+
+#[cfg(not(any(target_os = "macos", windows)))]
 fn is_in_cloud(_: &Metadata) -> bool {
     false
 }
@@ -208,7 +229,7 @@ fn unescape(path: &str) -> PathBuf {
         rest = if code.is_some() { &after[3..] } else { after };
         bytes.push(code.unwrap_or(*first));
     }
-    <std::ffi::OsString as std::os::unix::ffi::OsStringExt>::from_vec(bytes).into()
+    facts::name(&bytes).into()
 }
 
 #[cfg(test)]
@@ -250,18 +271,25 @@ mod tests {
     fn other_volumes() {
         let root = std::env::temp_dir();
         let info = std::fs::metadata(&root).unwrap();
+        let device = device_of(&root).unwrap();
         let mut rules = Rules::new(&root, false).unwrap();
-        assert_eq!(rules.judge(Path::new("/x"), b"a", &info), Verdict::Read);
-        rules.devices = vec![info.dev() + 1];
         assert_eq!(
-            rules.judge(Path::new("/x"), b"a", &info),
+            rules.judge(Path::new("/x"), b"a", &info, device),
+            Verdict::Read
+        );
+        rules.devices = vec![device + 1];
+        assert_eq!(
+            rules.judge(Path::new("/x"), b"a", &info, device),
             Verdict::Elsewhere
         );
         rules.crosses = true;
         rules.unreal = ["/x/b"].map(PathBuf::from).into();
-        assert_eq!(rules.judge(Path::new("/x"), b"a", &info), Verdict::Read);
         assert_eq!(
-            rules.judge(Path::new("/x"), b"b", &info),
+            rules.judge(Path::new("/x"), b"a", &info, device),
+            Verdict::Read
+        );
+        assert_eq!(
+            rules.judge(Path::new("/x"), b"b", &info, device),
             Verdict::Elsewhere
         );
     }

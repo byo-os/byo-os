@@ -66,6 +66,11 @@ There is the button for the screen if someone has a `capture-tool` with the flag
 .color 0 value="#1d4ed8"
 ```
 
+### Those of the platform
+
+If an app runs [on its own on another platform](../../platforms/PLATFORMS.md), the panel and the sheet are those of that platform, if it has one that can do what the app needs. Apps hear
+the same as from ours. A well with `popover` opens it, too. People who miss something in it can have ours with `panels=byo` in the domain `appearance` of the [settings](../settings/SETTINGS.md).
+
 ### Pieces
 
 An app that wants colors in a window of its own can have all of the above as a `color-picker`, or only what it needs. All of these take

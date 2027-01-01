@@ -56,6 +56,7 @@ impl Is {
             "button" => Self::Button,
             "checkbox" => Self::Checkbox,
             "select" => Self::Select,
+            "scroll-bar" => Self::ScrollBar,
             "slider" => Self::Slider,
             "stepper" => Self::Stepper,
             "progress-bar" => Self::Progress,
@@ -226,9 +227,7 @@ pub fn parent(state: &State, id: NodeId) -> Option<NodeId> {
     let mut next = state.scene.get(id)?.parent;
     while let Some(id) = next {
         let element = state.scene.get(id)?;
-        if element.parent.is_none() {
-            return None;
-        }
+        element.parent?;
         if kind(state, element).is_some() {
             return Some(id);
         }

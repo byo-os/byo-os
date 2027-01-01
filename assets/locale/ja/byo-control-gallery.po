@@ -189,6 +189,10 @@ msgstr ""
 "2行目"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "パネル付き"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "別のページ"
 
@@ -231,6 +235,14 @@ msgstr "名前の入力"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "入力欄付き"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "パスワードを尋ねる質問"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "入力欄とチェックボックス付き"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "保存しないと変更は失われます。"
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "新規フォルダーの名前"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“オフィス”のパスワード"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "このネットワークに接続するために必要です。"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "パスワードを保存"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

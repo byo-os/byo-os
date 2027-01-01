@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Шлях має бути абсолютним"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Не вказано шрифту"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Цей шрифт не встановлено"
 
@@ -129,6 +129,30 @@ msgstr "Один зі шрифтів у цьому файлі пошкоджен
 msgid "The file doesn’t have this font"
 msgstr "У файлі немає цього шрифту"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "Шрифти ще завантажуються"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Забагато запитів одночасно. Спробуйте ще раз за мить"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Не вказано файлів"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "Шляхи мають бути абсолютними"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "За раз можна встановити не більше файлів, ніж {count}"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Установлення шрифтів"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "Назва файлу має непідтримувані символи"
@@ -160,30 +184,6 @@ msgstr "«{name}» не переміщувався у Смітник"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "«{file}» — символічне посилання, його неможливо перемістити"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "Шрифти ще завантажуються"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Забагато запитів одночасно. Спробуйте ще раз за мить"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Не вказано файлів"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "Шляхи мають бути абсолютними"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "За раз можна встановити не більше файлів, ніж {count}"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Установлення шрифтів"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

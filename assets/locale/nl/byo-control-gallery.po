@@ -189,6 +189,10 @@ msgstr ""
 "En nog een"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Met een paneel"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "Nog een pagina"
 
@@ -231,6 +235,14 @@ msgstr "Een vraag om een naam"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "Met een veld"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Een vraag om een wachtwoord"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Met een veld en een aankruisvak"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Anders gaan ze verloren."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Naam van de nieuwe map"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Wachtwoord voor ‘Kantoor’"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Dit is nodig om verbinding te maken met dit netwerk."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Bewaar wachtwoord"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

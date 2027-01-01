@@ -189,6 +189,10 @@ msgstr ""
 "و خطی دیگر"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "با پنل"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "صفحه‌ای دیگر"
 
@@ -231,6 +235,14 @@ msgstr "پرسیدن نام"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "با کادر"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "پرسشی برای گذرواژه"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "با کادر و کادر انتخاب"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "در غیر این صورت از دست می‌روند."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "نام پوشهٔ جدید"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "گذرواژهٔ «دفتر»"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "برای اتصال به این شبکه لازم است."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "به خاطر سپردن گذرواژه"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

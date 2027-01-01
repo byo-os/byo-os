@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "เส้นทางต้องเป็นแบบสัมบูรณ์"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "ไม่ได้ระบุฟอนต์"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "ไม่ได้ติดตั้งฟอนต์นี้"
 
@@ -129,6 +129,30 @@ msgstr "มีฟอนต์ในไฟล์นี้ที่เสียห
 msgid "The file doesn’t have this font"
 msgstr "ไฟล์ไม่มีฟอนต์นี้"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "ยังโหลดฟอนต์ไม่เสร็จ"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "มีคำขอพร้อมกันมากเกินไป ลองอีกครั้งในอีกสักครู่"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "ไม่ได้ระบุไฟล์"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "เส้นทางต้องเป็นแบบสัมบูรณ์"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "ติดตั้งพร้อมกันได้เพียง {count} ไฟล์"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "กำลังติดตั้งฟอนต์"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "ชื่อไฟล์มีอักขระที่ไม่รองรับ"
@@ -160,30 +184,6 @@ msgstr "ไม่ได้ย้าย “{name}” ไปที่ถังข�
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "“{file}” เป็นลิงก์สัญลักษณ์และย้ายไม่ได้"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "ยังโหลดฟอนต์ไม่เสร็จ"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "มีคำขอพร้อมกันมากเกินไป ลองอีกครั้งในอีกสักครู่"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "ไม่ได้ระบุไฟล์"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "เส้นทางต้องเป็นแบบสัมบูรณ์"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "ติดตั้งพร้อมกันได้เพียง {count} ไฟล์"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "กำลังติดตั้งฟอนต์"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

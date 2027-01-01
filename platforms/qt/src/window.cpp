@@ -188,7 +188,10 @@ void Window::stayInMiddle(const QRect &before)
     if (!parentWidget() || m_isUsed || size() == before.size())
         return;
     QRect now = frameGeometry();
-    now.translate(before.center() - geometry().center());
+    // Before it is on the screen, nobody has said where the desktop puts it.
+    const bool isPlaced = windowHandle() && windowHandle()->isExposed();
+    const QPoint middle = isPlaced ? before.center() : parentWidget()->geometry().center();
+    now.translate(middle - geometry().center());
     // Its title has to stay on the screen.
     if (const QScreen *screen = this->screen()) {
         const QRect all = screen->availableGeometry();

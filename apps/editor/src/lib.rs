@@ -226,7 +226,9 @@ struct Tab {
     seat: String,
     /// In characters
     selection: (usize, usize),
-    /// Line and column
+    /// In characters
+    caret: usize,
+    /// Line and column of the caret
     place: (usize, usize),
     counts: Counts,
     look: Look,
@@ -279,6 +281,7 @@ impl Tab {
             round: 0,
             seat: String::new(),
             selection: (0, 0),
+            caret: 0,
             place: (1, 1),
             counts: Counts::default(),
             look: Look::default(),
@@ -306,6 +309,8 @@ impl Tab {
 
     fn count(&mut self) {
         self.counts = text::counts(&self.document.content.text);
+        // Where the caret is comes before the text that someone has typed.
+        self.place = text::place(&self.document.content.text, self.caret);
     }
 
     /// Nothing is lost if it is closed, or nobody minds.
@@ -518,7 +523,7 @@ impl Editor {
         tab.document = document;
         tab.round += 1;
         tab.selection = (0, 0);
-        tab.place = (1, 1);
+        (tab.caret, tab.place) = (0, (1, 1));
         tab.range = (0, 0);
         tab.look = Look::default();
         tab.is_drafted = false;
@@ -1500,7 +1505,8 @@ impl Editor {
                 let at = |name| number(props, name).unwrap_or(0.0) as usize;
                 let (from, to) = (at("from"), at("to"));
                 tab.selection = (from, to.max(from));
-                tab.place = text::place(&tab.document.content.text, at("caret"));
+                tab.caret = at("caret");
+                tab.place = text::place(&tab.document.content.text, tab.caret);
                 if tab.find.is_open {
                     tab.find.at = tab.found();
                 }

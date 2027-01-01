@@ -19,6 +19,8 @@
   that destroy something, but there is a sign for a warning then. Other icons are left out. As a `TaskDialog` can't have a field, those with one are a dialog with controls of Windows, laid out the same way. Both are always light. If only texts change, or whether it is
   checked, they do so in place. Otherwise, the alert opens again.
 - **Dialogs for files** (`dialogs/files.rs`): `IFileDialog`, for files, folders and saving. A name without an ending of the chosen filter gets the first one. If Windows wouldn’t add it, as it knows the ending that is there, the host does, and has Windows look again whether there is such a file.
+- **Colors and fonts** (`dialogs/pickers.rs`): `ChooseColor` and `ChooseFont`, which have no transparency and can't stay open while people work in the window. Windows calls many weights and widths of a family by names of their own, so
+  DirectWrite says which family, weight and width each is.
 - **Threads of dialogs**: these functions of Windows only come back with the answer, so each has a thread of its own, and the loop of the host goes on. Windows keeps the owner from being used, and the host doesn't interfere until the
   thread is done. Only then, the engine gets the answer. A second modal dialog for the same window waits for the first one. If a window closes, it is hidden, and destroyed after its dialogs. News for a dialog are a message to its
   window, which is heard before Windows gets it. `TaskDialogIndirect` is looked up while the program runs, as tests have no manifest, and couldn't start otherwise.

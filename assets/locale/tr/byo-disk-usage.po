@@ -231,6 +231,10 @@ msgstr "Diğer disk bölümlerini dahil et"
 msgid "Applies to the next scan"
 msgstr "Sonraki taramada geçerli olur"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Yerel Disk"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

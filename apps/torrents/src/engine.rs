@@ -2,10 +2,9 @@
 //! password, so one that somebody runs for something else is never touched.
 
 use std::collections::{HashMap, HashSet};
-use std::fs::{self, DirBuilder};
+use std::fs;
 use std::io;
 use std::net::TcpListener;
-use std::os::unix::fs::DirBuilderExt as _;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::LazyLock;
@@ -16,7 +15,7 @@ use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo_kit::component::{self, Component, list};
 use byo_kit::tr;
-use byo_kit::{files, random, trash};
+use byo_kit::{files, folders, random, trash};
 use serde_json::{Value, json};
 
 use crate::model::{DETAILS, Details, FIELDS, Torrent, is_hash};
@@ -163,10 +162,7 @@ impl Daemon {
         if let Some(old) = Self::left_over(folder) {
             return Ok(old);
         }
-        DirBuilder::new()
-            .recursive(true)
-            .mode(0o700)
-            .create(folder)?;
+        folders::make_private(folder)?;
         // Someone else can take the port before it does.
         Self::start_new(program, folder, options)
             .or_else(|_| Self::start_new(program, folder, options))

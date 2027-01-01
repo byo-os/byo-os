@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "路徑必須是絕對路徑"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "未指定字型"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "此字型未安裝"
 
@@ -129,6 +129,30 @@ msgstr "此檔案中有字型已損壞"
 msgid "The file doesn’t have this font"
 msgstr "檔案中沒有此字型"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "仍在載入字型"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "同時要求過多。請稍後再試"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "未指定檔案"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "路徑必須是絕對路徑"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "一次只能安裝 {count} 個檔案"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "正在安裝字型"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "檔案名稱包含不支援的字元"
@@ -160,30 +184,6 @@ msgstr "未將「{name}」丟到垃圾桶"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "「{file}」是符號連結，無法移動"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "仍在載入字型"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "同時要求過多。請稍後再試"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "未指定檔案"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "路徑必須是絕對路徑"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "一次只能安裝 {count} 個檔案"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "正在安裝字型"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "Il percorso deve essere assoluto"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "Nessun font specificato"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "Questo font non è installato"
 
@@ -129,6 +129,30 @@ msgstr "Uno dei font in questo file è danneggiato"
 msgid "The file doesn’t have this font"
 msgstr "Il file non contiene questo font"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "I font sono ancora in fase di caricamento"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "Troppe richieste contemporaneamente. Riprova tra un momento"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "Nessun file specificato"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "I percorsi devono essere assoluti"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "È possibile installare solo {count} file alla volta"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "Installazione dei font"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "Il nome del file contiene caratteri non supportati"
@@ -160,30 +184,6 @@ msgstr "“{name}” non è stato spostato nel Cestino"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "“{file}” è un link simbolico e non può essere spostato"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "I font sono ancora in fase di caricamento"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "Troppe richieste contemporaneamente. Riprova tra un momento"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "Nessun file specificato"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "I percorsi devono essere assoluti"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "È possibile installare solo {count} file alla volta"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "Installazione dei font"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

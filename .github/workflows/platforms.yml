@@ -6,6 +6,13 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      only:
+        description: One of the jobs, instead of all
+        default: ""
+      built:
+        description: For winui, the run that has built the apps, instead of building them again
+        default: ""
 
 concurrency:
   group: platforms-${{ github.ref }}
@@ -16,12 +23,15 @@ env:
   CARGO_INCREMENTAL: 0
   # One with nothing but buttons, and one with a toolbar, a sidebar, menus and fields
   APPS: gallery calculator reminders notes
+  # What to show in the pictures, with the page that it begins with
+  SHOWN: gallery calculator reminders notes gallery/buttons gallery/fields gallery/lists gallery/dialogs
 
 permissions:
   contents: read
 
 jobs:
   linux:
+    if: ${{ !inputs.only || inputs.only == 'linux' }}
     strategy:
       fail-fast: false
       matrix:
@@ -45,9 +55,10 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
-          for app in $APPS; do
-            BYO_HOST_SHOT=$PWD/shots/$app.png BYO_HOST_SHOT_EXIT=1 \
-              timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$app/$app
+          for shown in $SHOWN; do
+            app=${shown%%/*} page=${shown#"${shown%%/*}"}
+            BYO_HOST_SHOT=$PWD/shots/${shown/\//-}.png BYO_HOST_SHOT_EXIT=1 \
+              timeout 60 dbus-run-session xvfb-run -a target/native/${{ matrix.platform }}/$app/$app $page
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -57,6 +68,7 @@ jobs:
           if-no-files-found: error
 
   macos:
+    if: ${{ !inputs.only || inputs.only == 'macos' }}
     strategy:
       fail-fast: false
       matrix:
@@ -74,15 +86,35 @@ jobs:
       - name: Start them
         run: |
           mkdir shots
-          for name in $APPS; do
-            app=$(find target/native/macos/$name -name '*.app' -maxdepth 1 | head -1)
+          press() {
+            osascript -l JavaScript -e "ObjC.import('CoreGraphics'); for (const kind of [\$.kCGEventMouseMoved, \$.kCGEventLeftMouseDown, \$.kCGEventLeftMouseUp]) { \$.CGEventPost(\$.kCGHIDEventTap, \$.CGEventCreateMouseEvent(null, kind, {x: $1, y: $2}, 0)); delay(0.2) }" || true
+          }
+          for shown in $SHOWN; do
+            name=${shown/\//-} page=${shown#"${shown%%/*}"}
+            app=$(find target/native/macos/${shown%%/*} -name '*.app' -maxdepth 1 | head -1)
             program="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
-            RUST_LOG=info,byo_messages=trace BYO_HOST_SHOT=$PWD/shots/$name.png "$program" > shots/$name.log 2>&1 & pid=$!
+            RUST_LOG=info,byo_messages=trace BYO_HOST_SHOT=$PWD/shots/$name.png "$program" $page > shots/$name.log 2>&1 & pid=$!
             for i in $(seq 60); do [ -s shots/$name.png ] && break; kill -0 $pid || break; sleep 1; done
             # If there is none, what it does instead says why.
             [ -s shots/$name.png ] || sample $pid 2 -file shots/$name.txt || true
             # The whole screen also has the menu bar.
             sleep 2; screencapture -x shots/$name-screen.png || true
+            # A question, with the shortcut of its menu item
+            if [ "$page" = /dialogs ]; then
+              for i in $(seq 5); do
+                osascript -e 'tell application "System Events" to keystroke "o" using command down' || true
+                sleep 3; grep -q '"KeyO"' shots/$name.log && break
+                echo "The key hasn't arrived after $i times"
+              done
+              screencapture -x shots/$name-question.png || true
+            fi
+            # The panels of the system for colors and fonts. These are about where their wells are.
+            if [ "$name" = gallery-fields ]; then
+              # Title bars are higher before macOS 26, and the window is further down.
+              down=$([ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ] || echo 22)
+              press 871 $((581 + ${down:-0})); sleep 4; screencapture -x shots/$name-color.png || true
+              press 861 $((630 + ${down:-0})); sleep 6; screencapture -x shots/$name-font.png || true
+            fi
             kill $pid || true; wait $pid || true
             # It can be very long, and what it says at the end is what it never stops with.
             tail -c 2000000 shots/$name.log > shots/log && mv shots/log shots/$name.log
@@ -96,6 +128,7 @@ jobs:
           path: shots
 
   ios:
+    if: ${{ !inputs.only || inputs.only == 'ios' }}
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -109,11 +142,12 @@ jobs:
           mkdir shots
           phone=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
           xcrun simctl boot "$phone" && xcrun simctl bootstatus "$phone" -b
-          for name in $APPS; do
-            app=$(find target/native/ios/$name -name '*.app' -maxdepth 2 | head -1)
+          for shown in $SHOWN; do
+            name=${shown/\//-} page=${shown#"${shown%%/*}"}
+            app=$(find target/native/ios/${shown%%/*} -name '*.app' -maxdepth 2 | head -1)
             xcrun simctl install "$phone" "$app"
             id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
-            xcrun simctl launch --stderr=$PWD/shots/$name.log "$phone" "$id"
+            xcrun simctl launch --stderr=$PWD/shots/$name.log "$phone" "$id" $page
             sleep 20
             xcrun simctl io "$phone" screenshot shots/$name.png
             xcrun simctl terminate "$phone" "$id" || echo "$name has ended by itself"
@@ -125,6 +159,7 @@ jobs:
           path: shots
 
   windows:
+    if: ${{ !inputs.only || inputs.only == 'windows' }}
     runs-on: windows-latest
     defaults:
       run:
@@ -135,17 +170,46 @@ jobs:
       - run: assets/nudge/fetch.sh
       - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
       - uses: Swatinem/rust-cache@v2
-      - run: cargo run -p byo-native -- build win32 $APPS
+      - run: cargo run -p byo-native -- build win32 $APPS disk-usage photos paint
       - name: Start them
         run: |
           mkdir shots
-          for name in $APPS; do
+          screen() {
+            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
+          }
+          cat > press.ps1 <<'END'
+          param([int] $x, [int] $y)
+          Add-Type -Namespace Win -Name Api -MemberDefinition '
+            [DllImport("user32.dll")] public static extern IntPtr FindWindow(string a, string b);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr window, int[] sides);
+            [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] public static extern void mouse_event(int flags, int x, int y, int data, IntPtr more);'
+          $sides = New-Object int[] 4
+          [Win.Api]::GetWindowRect([Win.Api]::FindWindow([NullString]::Value, "Control Gallery"), $sides)
+          [Win.Api]::SetCursorPos($sides[0] + $x, $sides[1] + $y)
+          foreach ($flag in 2, 4) { Start-Sleep -Milliseconds 200; [Win.Api]::mouse_event($flag, 0, 0, 0, [IntPtr]::Zero) }
+          END
+          press() { powershell -ExecutionPolicy Bypass -File press.ps1 $1 $2 || true; }
+          for shown in $SHOWN disk-usage photos paint; do
+            name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
             export BYO_HOST_SHOT="$GITHUB_WORKSPACE/shots/$name.png"
-            (cd target/native/win32/$name && cmd //c $name.cmd)
+            # With two slashes, the shell doesn't make a path of it.
+            (cd target/native/win32/$app && cmd //c $app.cmd ${page:+/$page})
             for i in $(seq 60); do [ -s shots/$name.png ] && break; sleep 1; done
             # The whole screen also has the frame of the window.
             sleep 2
-            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$name-screen.png')" || true
+            screen $name-screen
+            # A question, with the shortcut of its menu item
+            if [ "$page" = /dialogs ]; then
+              powershell -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('^o')" || true
+              sleep 3; screen $name-question
+            fi
+            # The dialogs of Windows for colors and fonts. These are about where their wells are in the window.
+            if [ "$name" = gallery-fields ]; then
+              press 764 548; sleep 4; screen $name-color
+              powershell -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.SendKeys]::SendWait('{ESC}')" || true
+              sleep 2; press 760 594; sleep 4; screen $name-font
+            fi
             taskkill //F //IM byo-orchestrator.exe || true
             [ -s shots/$name.png ]
           done
@@ -156,7 +220,95 @@ jobs:
           path: shots
           if-no-files-found: error
 
+  # Linux is much faster at this, and the job before tests that Windows can build, too.
+  winui-build:
+    if: ${{ (!inputs.only || inputs.only == 'winui') && !inputs.built }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Icons and symbols. Without them, there would be simpler ones.
+      - run: assets/nudge/fetch.sh
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 pkg-config libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
+      - run: rustup toolchain install && rustup target add x86_64-pc-windows-gnu
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p byo-native -- build winui $APPS
+      - run: x86_64-w64-mingw32-strip target/native/winui/*/bin/*.exe
+      # Most files are the same in each app, and links to the same one take no space.
+      - run: hardlink -q target/native/winui && tar -C target/native -I zstd -cf winui.tar.zst winui && ls -lh winui.tar.zst
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winui-apps
+          path: winui.tar.zst
+          retention-days: 1
+          compression-level: 0
+
+  winui:
+    needs: winui-build
+    if: ${{ needs.winui-build.result == 'success' || (always() && inputs.built) }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - run: cp .github/hands.ps1 .
+      - uses: actions/download-artifact@v4
+        with:
+          name: winui-apps
+          run-id: ${{ inputs.built || github.run_id }}
+          github-token: ${{ github.token }}
+      - run: mkdir -p target/native && zstd -dc winui.tar.zst | tar -C target/native -x
+      - name: Get the Windows App Runtime
+        run: curl -fsSL -o runtime.exe https://aka.ms/windowsappsdk/2.6/latest/windowsappruntimeinstall-x64.exe && ./runtime.exe --quiet
+      - name: Start them
+        run: |
+          mkdir shots
+          screen() {
+            powershell -Command "Add-Type -AssemblyName System.Windows.Forms,System.Drawing; \$all = [Windows.Forms.Screen]::PrimaryScreen.Bounds; \$picture = New-Object Drawing.Bitmap \$all.Width, \$all.Height; [Drawing.Graphics]::FromImage(\$picture).CopyFromScreen(0, 0, 0, 0, \$all.Size); \$picture.Save('$GITHUB_WORKSPACE\\shots\\$1.png')" || true
+          }
+          # Use them, too. Nobody checks what comes out of that but those who look at the pictures.
+          hands() { powershell -ExecutionPolicy Bypass -File "$GITHUB_WORKSPACE\\hands.ps1" "$@" || true; }
+          is_good=true
+          for shown in $SHOWN; do
+            name=${shown/\//-} app=${shown%%/*} page=${shown#"${shown%%/*}"}
+            # With two slashes, the shell doesn't make a path of it.
+            (cd target/native/winui/$app && cmd //c $app.cmd ${page:+/$page}) > shots/$name.log 2>&1 < /dev/null
+            for i in $(seq 40); do grep -q "is shown" shots/$name.log && break; sleep 1; done
+            # What the picture has to have comes after that.
+            sleep 6
+            screen $name
+            grep -q "is shown" shots/$name.log || is_good=false
+            case $shown in
+              gallery) hands 'press 843 241' 'press 829 446' 'picture gallery-1' 'press 25 52' 'picture gallery-2' 'keys {ESC}' 'press 815 395' 'picture gallery-3' 'keys {DOWN}{ENTER}' 'picture gallery-4' 'move 500 500' 'wheel -600' 'picture gallery-5' ;;
+              gallery/fields) hands 'press 750 188' 'keys ^aHello, world{!}' 'press 750 290' 'keys secret{TAB}' 'picture fields-1' 'press 840 609' 'picture fields-2' 'keys {ESC}' 'wait 500' 'press 803 658' 'picture fields-3' ;;
+              gallery/dialogs) hands 'press 823 189' 'picture dialogs-1' 'keys {ESC}' 'wait 500' 'press 823 238' 'picture dialogs-2' 'keys {ESC}' 'wait 500' 'press 823 389' 'picture dialogs-3' 'keys {ESC}' 'wait 500' 'press 823 439' 'picture dialogs-4' ;;
+              notes) hands 'keys ^n' 'wait 800' 'keys Hello{ENTER}This is text.' 'picture notes-1' 'press 25 52' 'picture notes-2' ;;
+              gallery/buttons) hands 'keys {TAB}{TAB}{TAB}' 'picture buttons-1' 'press 840 15' 'picture buttons-2' ;;
+              gallery/lists) hands 'press 400 300' 'keys {DOWN}{DOWN}' 'picture lists-1' 'down 400 15' 'move 380 30' 'move 360 60' 'up 340 80' 'picture lists-2' ;;
+              calculator) hands 'keys 12{+}3' 'keys {ENTER}' 'picture calculator-1' ;;
+            esac
+            taskkill //F //IM byo-orchestrator.exe || true
+            sleep 1
+            echo "== $name"; tail -n 40 shots/$name.log
+          done
+          # In the dark
+          reg add 'HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' //v AppsUseLightTheme //t REG_DWORD //d 0 //f
+          (cd target/native/winui/gallery && cmd //c gallery.cmd) > shots/dark.log 2>&1 < /dev/null
+          sleep 15
+          screen dark
+          hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 212' 'wait 500' 'picture dark-2'
+          taskkill //F //IM byo-orchestrator.exe || true
+          $is_good
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winui
+          path: shots
+
   web:
+    if: ${{ !inputs.only || inputs.only == 'web' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

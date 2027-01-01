@@ -3,7 +3,7 @@
 //!
 //! Memory of the GPU is used where it is ([`gpu`]). Otherwise, what is new in a frame is read as soon as the command is processed, so that the program
 //! gets its memory back at once. [`render`] then converts it to a texture that can be shown
-//! like any other image.
+//! like any other image. The engine has no GPU, and does that itself ([`soft`]).
 
 mod format;
 #[cfg(target_os = "linux")]
@@ -13,6 +13,7 @@ mod gpu;
 mod gpu;
 pub mod memory;
 pub mod render;
+pub mod soft;
 
 use bevy::asset::RenderAssetUsages;
 use bevy::platform::collections::HashMap;

@@ -231,6 +231,10 @@ msgstr "در نظر گرفتن حجم‌های دیگر"
 msgid "Applies to the next scan"
 msgstr "از پویش بعدی اعمال می‌شود"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "دیسک محلی"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

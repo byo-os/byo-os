@@ -10,11 +10,11 @@ interface IconIndex {
 declare const iconNames: { roles: Record<string, string>; apps: Record<string, string> };
 type IconService = ReturnType<typeof iconService>;
 
-function iconService(files: string[]) {
+function iconService(files: string[], links: Record<string, string>) {
     const all: IconIndex = { sf: {}, fd: {} };
-    for (const file of files) {
+    for (const [name, file] of [...files.map((f) => [f, f]), ...Object.entries(links)]) {
         const [, symbol, group, icon] =
-            /^share\/(?:symbols\/Nudge\/64\/([^/]+)|icons\/Nudge\/64x64\/([^/]+)\/([^/]+))\.png$/.exec(file) ?? [];
+            /^share\/(?:symbols\/Nudge\/64\/([^/]+)|icons\/Nudge\/64x64\/([^/]+)\/([^/]+))\.png$/.exec(name) ?? [];
         if (symbol) all.sf[symbol] = file;
         // Those have many colors, and are only for where they are named themselves.
         else if (icon && group !== "pictures") all.fd[icon] ??= file;

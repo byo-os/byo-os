@@ -109,6 +109,8 @@ button-danger-label = "text-danger"
 card-button = "border border-control-line bg-control inside-fg-normal"
 focus-ring = "edge-dotted"
 canvas = "bg-field"
+# Lists are on the color of fields, as those of the system are.
+list = "bg-field"
 
 toolbar = "bg-titlebar border-b border-line"
 toolbar-shade = "bg-transparent"
@@ -164,7 +166,7 @@ document-tab = "bg-transparent"
 document-tab-hover = "bg-hover"
 document-tab-selected = "border border-line bg-field"
 
-form-group = "border border-line px-3"
+form-group = "border border-line px-3 pt-1.5 pb-0.5"
 form-group-title = "text-fg"
 form-separator = "bg-line-faint"
 card = "border border-line bg-raised inside-fg-normal"

@@ -189,6 +189,10 @@ msgstr ""
 "ועוד אחת"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "עם חלונית"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "עמוד נוסף"
 
@@ -231,6 +235,14 @@ msgstr "שאלה על שם"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "עם שדה"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "שאלה לקבלת סיסמה"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "עם שדה ותיבת סימון"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "אחרת הם יאבדו."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "שם התיקייה החדשה"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "הסיסמה של ”משרד“"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "היא נדרשת כדי להתחבר לרשת הזו."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "זכירת הסיסמה"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

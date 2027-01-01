@@ -587,11 +587,11 @@ msgstr "이 이미지는 존재하지 않습니다"
 msgid "Canceled"
 msgstr "취소됨"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "Images"
 msgstr "이미지"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "All files"
 msgstr "모든 파일"
 

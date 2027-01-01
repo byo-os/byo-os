@@ -37,6 +37,9 @@ pub struct Data {
     /// Only for apps with this in `data`
     #[serde(rename = "for")]
     pub used_for: Option<String>,
+    /// Platforms that have no use for it
+    #[serde(default)]
+    pub without: Vec<String>,
 }
 
 impl Common {
@@ -59,11 +62,17 @@ impl Common {
         found
     }
 
-    /// The files for an app with these services
-    pub fn data<'a>(&'a self, app: &App, services: &[String]) -> impl Iterator<Item = &'a Data> {
+    /// The files for an app with these services on a platform
+    pub fn data<'a>(
+        &'a self,
+        app: &App,
+        services: &[String],
+        platform: &str,
+    ) -> impl Iterator<Item = &'a Data> {
         self.data.iter().filter(move |data| {
             let has_service = data.service.as_ref().is_none_or(|s| services.contains(s));
-            has_service && data.used_for.as_ref().is_none_or(|f| app.data.contains(f))
+            let is_used = data.used_for.as_ref().is_none_or(|f| app.data.contains(f));
+            has_service && is_used && data.without.iter().all(|p| p != platform)
         })
     }
 }

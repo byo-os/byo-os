@@ -231,6 +231,10 @@ msgstr "Incluir otros volúmenes"
 msgid "Applies to the next scan"
 msgstr "Se aplica al próximo análisis"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Disco local"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

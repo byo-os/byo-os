@@ -4,8 +4,9 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use byo::Prop;
+use byo::{Command, Prop};
 use byo_kit::dialog::{Actions, Dialog};
+use byo_kit::native::{self, Native};
 use byo_kit::objects::{local, owner};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
@@ -28,6 +29,10 @@ const SCREEN: &str = "font-screen";
 /// What it has inside, and the space around that
 const WIDTH: f64 = 276.0;
 const AROUND: f64 = 12.0;
+
+/// What a panel or a sheet is, if we draw it, or if the platform has one. See “Dialogs” in `platforms/WIDGETS.md`.
+const OURS: &str = "app-window";
+const PLATFORM: &str = "native-dialog";
 
 /// The part of the panel with the button to close it
 const BAR: f64 = 36.0;
@@ -54,6 +59,8 @@ struct Object {
     is_hovered: bool,
     /// How high the content of a sheet really is
     height: Option<f64>,
+    /// The platform shows its own sheet.
+    is_native: bool,
 }
 
 /// The panel of an app
@@ -67,6 +74,8 @@ struct Panel {
     at: Option<(f64, f64)>,
     /// Where people have moved it to
     moved: Option<(f64, f64)>,
+    /// It is that of the platform.
+    is_native: bool,
     height: Option<f64>,
 }
 
@@ -133,7 +142,7 @@ fn column(id: &str, class: &str, parts: Vec<Part>, page: &mut Page) {
 impl Object {
     fn new(number: u64, kind: Kind) -> Self {
         let frame = match kind {
-            Kind::Modal => Frame::new("app-window", format!("f{number}-window")),
+            Kind::Modal => Frame::new(OURS, format!("f{number}-window")),
             _ => Frame::new("view", format!("f{number}-root")),
         };
         Self {
@@ -145,6 +154,7 @@ impl Object {
             frame,
             is_hovered: false,
             height: None,
+            is_native: false,
         }
     }
 
@@ -173,6 +183,11 @@ impl Object {
         match self.kind {
             Kind::Well => self.draw_well(is_active),
             Kind::View => self.draw_view(known),
+            Kind::Modal if self.is_native => {
+                let parent = get(&self.props, "parent");
+                let props = self.chooser.platform(&self.title(), parent);
+                (props, Vec::new())
+            }
             Kind::Modal => self.draw_sheet(known),
             Kind::Dialog => (Vec::new(), Vec::new()),
         }
@@ -288,16 +303,19 @@ impl Object {
 }
 
 impl Panel {
-    fn new(number: u64, owner: &str) -> Self {
+    fn new(number: u64, owner: &str, is_native: bool) -> Self {
         let mut chooser = Chooser::new(number);
         chooser.has_bar = true;
+        let kind = if is_native { PLATFORM } else { OURS };
         Self {
             number,
             owner: owner.to_owned(),
             chooser,
-            frame: Frame::new("app-window", format!("f{number}{PANEL}")),
-            at: None,
+            frame: Frame::new(kind, format!("f{number}{PANEL}")),
+            // The platform knows where.
+            at: is_native.then_some((0.0, 0.0)),
             moved: None,
+            is_native,
             height: None,
         }
     }
@@ -313,6 +331,11 @@ impl Panel {
     }
 
     fn draw(&self, title: &str, window: Option<&str>, at: (f64, f64), known: &Known) -> Look {
+        if self.is_native {
+            let mut props = self.chooser.platform(title, window);
+            props.push(flag("modeless"));
+            return (props, Vec::new());
+        }
         let (width, height) = self.size();
         let mut props = vec![
             val("title", title),
@@ -325,6 +348,7 @@ impl Panel {
             val("bar-height", BAR.to_string()),
             val("buttons", "close"),
             flag("fixed"),
+            flag("fit-height"),
             flag("unlisted"),
         ];
         props.extend(window.map(|w| val("parent", w)));
@@ -338,8 +362,13 @@ impl Panel {
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
+                // Without anything in it, it is only there for the buttons of the window, if those are on top of it.
+                let height = match kinds {
+                    Some(_) => format!("h-[{BAR}px]"),
+                    None => "h-safe-top".to_owned(),
+                };
                 let class = format!(
-                    "w-full h-[{BAR}px] shrink-0 flex-row items-center justify-end px-safe-top-or-toolbar"
+                    "w-full {height} shrink-0 flex-row items-center justify-end px-safe-top-or-toolbar"
                 );
                 page.view(&self.id("bar"), &class, |page| {
                     if let Some(kinds) = kinds {
@@ -360,6 +389,8 @@ pub struct Pickers {
     /// By the app that has it
     panels: HashMap<String, Panel>,
     windows: Windows,
+    /// What the platform has itself
+    native: Native,
     screen: (f64, f64),
     next: u64,
     requests: u64,
@@ -382,6 +413,7 @@ impl Pickers {
             objects: HashMap::new(),
             panels: HashMap::new(),
             windows: Windows::default(),
+            native: Native::default(),
             screen: (1280.0, 800.0),
             next: 0,
             requests: 0,
@@ -396,7 +428,7 @@ impl Pickers {
         self.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.handle_many(&HANDLED)?;
-            em.observe_many(&["window-info", "theme"])
+            em.observe_many(&["window-info", "theme", native::TYPE, "appearance"])
         });
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
         let screen = [
@@ -490,6 +522,11 @@ impl Pickers {
     /// An object gets the panel of its app, which comes up if it isn't there yet.
     fn own(&mut self, object: &str) {
         let app = owner(object).to_owned();
+        let is_native = self.can_platform(object);
+        // Ours can do everything, so it stays if it is there.
+        if !is_native && self.panels.get(&app).is_some_and(|p| p.is_native) {
+            self.close(&app, true);
+        }
         match self.panels.get_mut(&app) {
             Some(panel) if panel.owner == object => return,
             Some(panel) => {
@@ -502,8 +539,8 @@ impl Pickers {
             }
             None => {
                 self.next += 1;
-                self.panels
-                    .insert(app.clone(), Panel::new(self.next, object));
+                let panel = Panel::new(self.next, object, is_native);
+                self.panels.insert(app.clone(), panel);
             }
         }
         self.fill(object);
@@ -511,6 +548,12 @@ impl Pickers {
         if self.panels.get(&app).is_some_and(|p| p.at.is_none()) {
             self.open(&app);
         }
+    }
+
+    /// Whether the platform has something to choose what this object wants.
+    fn can_platform(&self, object: &str) -> bool {
+        let limits = self.objects.get(object).map(|o| &o.chooser.limits);
+        limits.is_some_and(|l| l.can_platform(&self.native))
     }
 
     /// Something else has the panel now. A dialog is over then.
@@ -613,7 +656,7 @@ impl Pickers {
         };
         self.asked.retain(|_, a| a != app);
         if panel.at.is_some() {
-            self.page(|page| page.remove("app-window", &panel.frame.id));
+            self.page(|page| page.remove(panel.frame.kind, &panel.frame.id));
         }
         match is_dismissed {
             true => self.let_go(&panel.owner),
@@ -667,6 +710,20 @@ impl Pickers {
         let Some(panel) = self.panels.get_mut(app) else {
             return false;
         };
+        if panel.is_native && matches!(kind, "input" | "change" | "select") {
+            panel.chooser.chosen_there(props, &self.known);
+            // While someone still changes something, what we say would already be old, and take it back. After `select`, it has
+            // closed already.
+            let told = match kind {
+                "input" => Told::Input,
+                _ => Told::Change,
+            };
+            self.chosen(app, told, kind == "change");
+            if kind == "select" {
+                self.close(app, true);
+            }
+            return true;
+        }
         let key = get(props, "key").unwrap_or_default();
         let is_command = has(props, "mod-ctrl") || has(props, "mod-meta");
         match (part, kind) {
@@ -701,16 +758,26 @@ impl Pickers {
                 let Some(told) = told else {
                     return false;
                 };
-                let (owner, choice) = (panel.owner.clone(), panel.chooser.choice.clone());
-                self.redraw_panel(app);
-                if let Some(object) = self.objects.get_mut(&owner) {
-                    object.chooser.choice = choice;
-                }
-                self.redraw(&owner);
-                self.tell(&owner, told);
+                self.chosen(app, told, true);
             }
         }
         true
+    }
+
+    /// Something was chosen in a panel, which is for what has it.
+    fn chosen(&mut self, app: &str, told: Told, has_to_redraw: bool) {
+        let Some(panel) = self.panels.get(app) else {
+            return;
+        };
+        let (owner, choice) = (panel.owner.clone(), panel.chooser.choice.clone());
+        if has_to_redraw {
+            self.redraw_panel(app);
+        }
+        if let Some(object) = self.objects.get_mut(&owner) {
+            object.chooser.choice = choice;
+        }
+        self.redraw(&owner);
+        self.tell(&owner, told);
     }
 
     fn object_event(&mut self, object: &str, kind: &str, part: &str, props: &[Prop]) -> bool {
@@ -733,6 +800,11 @@ impl Pickers {
             }
             (Kind::Modal, "body", "keydown") if key == "Enter" => self.select(object),
             (Kind::Modal, "choose", "press") => self.select(object),
+            // That of the platform. Until then, nothing is chosen.
+            (Kind::Modal, "window", "select") => {
+                this.chooser.chosen_there(props, &self.known);
+                self.select(object);
+            }
             (Kind::Modal, "window", "activate") => {
                 let field = this.chooser.first();
                 let seat = get(props, "seat").unwrap_or_default();
@@ -824,6 +896,14 @@ impl Pickers {
         this.given = given;
         this.chooser.show(choice, &self.known);
         let (kind, is_disabled) = (this.kind, this.is_disabled());
+        let is_native = kind == Kind::Modal
+            && !self.native.has("no-modal")
+            && this.chooser.limits.can_platform(&self.native);
+        if is_native != this.is_native {
+            this.is_native = is_native;
+            let kind = if is_native { PLATFORM } else { OURS };
+            this.frame = Frame::new(kind, this.id("window"));
+        }
         // A dialog isn't in the app, but a window of its own.
         let commands = match kind {
             Kind::Dialog => Vec::new(),
@@ -870,10 +950,17 @@ impl Pickers {
         }
     }
 
+    /// What the platform has, and whether people want that
+    pub fn learn(&mut self, command: &Command) {
+        self.native.learn(command);
+    }
+
     /// An object that this observes is there, or has changed.
     pub fn heard(&mut self, kind: &str, id: &str, props: &[Prop]) {
-        if kind == "window-info" {
-            return self.windows.heard(id, props);
+        match kind {
+            "window-info" => return self.windows.heard(id, props),
+            "theme" => {}
+            _ => return,
         }
         let of = |name, old: &str| get(props, name).unwrap_or(old).to_owned();
         let text = of("font", &self.known.text);

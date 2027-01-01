@@ -189,6 +189,10 @@ msgstr ""
 "और एक और"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "पैनल के साथ"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "दूसरा पेज"
 
@@ -231,6 +235,14 @@ msgstr "नाम पूछने वाला सवाल"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "फ़ील्ड के साथ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "पासवर्ड के लिए सवाल"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "फ़ील्ड और चेकबॉक्स के साथ"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "नहीं तो वे खो जाएँगे।"
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "नए फ़ोल्डर का नाम"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“ऑफ़िस” का पासवर्ड"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "इस नेटवर्क से कनेक्ट करने के लिए यह ज़रूरी है।"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "पासवर्ड याद रखें"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

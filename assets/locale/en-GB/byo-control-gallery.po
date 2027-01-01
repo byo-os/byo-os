@@ -10,6 +10,10 @@ msgstr ""
 msgid "Checkboxes"
 msgstr "Tickboxes"
 
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "With a field and a tickbox"
+
 #: apps/gallery/src/lib.rs
 msgid "Dialogs"
 msgstr "Dialogues"

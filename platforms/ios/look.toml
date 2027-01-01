@@ -47,3 +47,7 @@ danger = "#e5453b"
 on-danger = "#ffffff"
 success = "#30d158"
 warning = "#ff9f0a"
+
+[skins]
+# Without an outline, as in the settings of iOS
+form-group = "rounded-xl bg-raised px-4 py-1"

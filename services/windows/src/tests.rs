@@ -791,7 +791,7 @@ fn a_place_for_the_buttons() {
     assert!(!t.open("a", own).contains("app_-a-buttons"));
     let place = format!("{own} controls=\"8 10 70 26\" buttons=\"close,minimize\"");
     let out = t.open("a", &place);
-    has(&out, "top=11 start=20 width=46 height=24");
+    has(&out, "top=11 left=20 width=46 height=24");
     has(&out, "app_-a-minimize ");
     assert!(!out.contains("app_-a-maximize"), "{out}");
     has(
@@ -2158,7 +2158,7 @@ fn buttons_in_one_strip() {
     // The last one ends before the line at the side, and is round there.
     has(
         &out,
-        "w-[46px] h-[17px] pointer-events-none rounded-br-[3px]",
+        "w-[46px] h-[17px] pointer-events-none rounded-ee-[3px]",
     );
 }
 

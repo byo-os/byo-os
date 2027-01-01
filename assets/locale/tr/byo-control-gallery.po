@@ -189,6 +189,10 @@ msgstr ""
 "Ve bir satır daha"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Panelli"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "Başka bir sayfa"
 
@@ -231,6 +235,14 @@ msgstr "Ad soran bir soru"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "Alanlı"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Parola sorusu"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Alanlı ve onay kutulu"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Aksi hâlde kaybolurlar."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Yeni klasörün adı"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "“Ofis” parolası"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Bu ağa bağlanmak için gerekli."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Parolayı anımsa"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

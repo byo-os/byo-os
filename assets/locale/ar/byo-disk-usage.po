@@ -231,6 +231,10 @@ msgstr "تضمين وحدات التخزين الأخرى"
 msgid "Applies to the next scan"
 msgstr "ينطبق على المسح التالي"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "قرص محلي"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

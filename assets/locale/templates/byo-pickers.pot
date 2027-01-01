@@ -585,11 +585,11 @@ msgstr ""
 msgid "Canceled"
 msgstr ""
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "Images"
 msgstr ""
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "All files"
 msgstr ""
 

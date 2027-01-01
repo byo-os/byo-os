@@ -11,12 +11,12 @@ msgid "The path has to be absolute"
 msgstr "مسیر باید مطلق باشد"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "No font was specified"
 msgstr "قلمی مشخص نشده است"
 
 #: services/fonts/src/answer.rs
-#: services/fonts/src/main.rs
+#: services/fonts/src/lib.rs
 msgid "This font isn’t installed"
 msgstr "این قلم نصب نیست"
 
@@ -129,6 +129,30 @@ msgstr "یکی از قلم‌های این پرونده آسیب دیده است
 msgid "The file doesn’t have this font"
 msgstr "پرونده این قلم را ندارد"
 
+#: services/fonts/src/lib.rs
+msgid "Fonts are still loading"
+msgstr "قلم‌ها هنوز در حال بارگذاری هستند"
+
+#: services/fonts/src/lib.rs
+msgid "Too many requests at once. Try again in a moment"
+msgstr "درخواست‌های هم‌زمان بیش از حد زیاد است. کمی بعد دوباره تلاش کنید"
+
+#: services/fonts/src/lib.rs
+msgid "No files were specified"
+msgstr "پرونده‌ای مشخص نشده است"
+
+#: services/fonts/src/lib.rs
+msgid "The paths have to be absolute"
+msgstr "مسیرها باید مطلق باشند"
+
+#: services/fonts/src/lib.rs
+msgid "Only {count} files can be installed at once"
+msgstr "هم‌زمان فقط {count} پرونده را می‌توان نصب کرد"
+
+#: services/fonts/src/lib.rs
+msgid "Installing fonts"
+msgstr "در حال نصب قلم‌ها"
+
 #: services/fonts/src/library.rs
 msgid "The file name has unsupported characters"
 msgstr "نام پرونده نویسه‌های پشتیبانی‌نشده‌ای دارد"
@@ -160,30 +184,6 @@ msgstr "«{name}» به زباله‌دان منتقل نشد"
 #: services/fonts/src/library.rs
 msgid "“{file}” is a symbolic link and can’t be moved"
 msgstr "«{file}» پیوند نمادین است و نمی‌توان آن را انتقال داد"
-
-#: services/fonts/src/main.rs
-msgid "Fonts are still loading"
-msgstr "قلم‌ها هنوز در حال بارگذاری هستند"
-
-#: services/fonts/src/main.rs
-msgid "Too many requests at once. Try again in a moment"
-msgstr "درخواست‌های هم‌زمان بیش از حد زیاد است. کمی بعد دوباره تلاش کنید"
-
-#: services/fonts/src/main.rs
-msgid "No files were specified"
-msgstr "پرونده‌ای مشخص نشده است"
-
-#: services/fonts/src/main.rs
-msgid "The paths have to be absolute"
-msgstr "مسیرها باید مطلق باشند"
-
-#: services/fonts/src/main.rs
-msgid "Only {count} files can be installed at once"
-msgstr "هم‌زمان فقط {count} پرونده را می‌توان نصب کرد"
-
-#: services/fonts/src/main.rs
-msgid "Installing fonts"
-msgstr "در حال نصب قلم‌ها"
 
 #: services/fonts/src/pickers.rs
 msgid "Fonts"

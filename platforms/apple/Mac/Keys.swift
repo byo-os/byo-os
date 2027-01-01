@@ -47,13 +47,16 @@ import AppKit
     }
     let stage: Stage = pane.stage
     if event.type == .flagsChanged {
-      stage.sendModifier(event)
-      if let key = Keys.modifiers[event.keyCode], key.mask != 0 {
-        let isDown: Bool = event.modifierFlags.rawValue & key.mask != 0
-        down[event.keyCode] = isDown ? key.key : nil
+      if event.keyCode == Keys.capsLock.number {
+        // It is only told once each time.
+        stage.sendKey(Keys.capsLock.key, isDown: true, isRepeated: false)
+        stage.sendKey(Keys.capsLock.key, isDown: false, isRepeated: false)
       }
+      tellModifiers(event, stage)
       return false
     }
+    // Keys from other programs, such as AppleScript, can have some that nobody has pressed.
+    if event.type == .keyDown { tellModifiers(event, stage) }
     if isOfSystem(event) { return false }
     var key: Key = Keys.named(event)
     guard event.type == .keyDown else {
@@ -77,6 +80,23 @@ import AppKit
     return true
   }
 
+  /// Tell the engine about those that are down now, or up again.
+  private func tellModifiers(_ event: NSEvent, _ stage: Stage) {
+    let all: UInt = event.modifierFlags.rawValue
+    for pair in Keys.modifiers {
+      let isOn: Bool = event.modifierFlags.contains(pair.flag)
+      let isRight: Bool = isOn && all & pair.right.mask != 0
+      var isLeft: Bool = isOn && all & pair.left.mask != 0
+      // The left and right ones have bits of their own, but only those of real keyboards.
+      if isOn && !isLeft && !isRight { isLeft = true }
+      for (key, isDown) in [(pair.left, isLeft), (pair.right, isRight)] {
+        if isDown == (down[key.number] != nil) { continue }
+        down[key.number] = isDown ? key.key : nil
+        stage.sendKey(key.key, isDown: isDown, isRepeated: false)
+      }
+    }
+  }
+
   /// Those that are about the system and never about the app, so they also work if that doesn't answer
   private func isOfSystem(_ event: NSEvent) -> Bool {
     let all: NSEvent.ModifierFlags = [.command, .option, .control, .shift]
@@ -92,37 +112,41 @@ import AppKit
   }
 }
 
-extension Stage {
-  func sendModifier(_ event: NSEvent) {
-    guard let key = Keys.modifiers[event.keyCode] else { return }
-    if event.keyCode == 0x39 {
-      // It is only told once each time.
-      sendKey(key.key, isDown: true, isRepeated: false)
-      sendKey(key.key, isDown: false, isRepeated: false)
-      return
-    }
-    // The left and right ones have bits of their own.
-    let isDown: Bool = event.modifierFlags.rawValue & key.mask != 0
-    sendKey(key.key, isDown: isDown, isRepeated: false)
-  }
-}
-
 enum Keys {
   struct Modifier {
+    let number: UInt16
     let key: Key
+    /// Its bit in the flags of an event
     let mask: UInt
+
+    init(number: UInt16, name: String, side: String, mask: UInt) {
+      self.number = number
+      self.key = Key(key: name, code: name + side, text: nil)
+      self.mask = mask
+    }
   }
 
-  static let modifiers: [UInt16: Modifier] = [
-    0x36: Modifier(key: Key(key: "Meta", code: "MetaRight", text: nil), mask: 0x10),
-    0x37: Modifier(key: Key(key: "Meta", code: "MetaLeft", text: nil), mask: 0x08),
-    0x38: Modifier(key: Key(key: "Shift", code: "ShiftLeft", text: nil), mask: 0x02),
-    0x3c: Modifier(key: Key(key: "Shift", code: "ShiftRight", text: nil), mask: 0x04),
-    0x3a: Modifier(key: Key(key: "Alt", code: "AltLeft", text: nil), mask: 0x20),
-    0x3d: Modifier(key: Key(key: "Alt", code: "AltRight", text: nil), mask: 0x40),
-    0x3b: Modifier(key: Key(key: "Control", code: "ControlLeft", text: nil), mask: 0x01),
-    0x3e: Modifier(key: Key(key: "Control", code: "ControlRight", text: nil), mask: 0x2000),
-    0x39: Modifier(key: Key(key: "CapsLock", code: "CapsLock", text: nil), mask: 0),
+  struct Pair {
+    let flag: NSEvent.ModifierFlags
+    let left: Modifier
+    let right: Modifier
+  }
+
+  static let capsLock = Modifier(number: 0x39, name: "CapsLock", side: "", mask: 0)
+
+  static let modifiers: [Pair] = [
+    Pair(
+      flag: .command, left: Modifier(number: 0x37, name: "Meta", side: "Left", mask: 0x08),
+      right: Modifier(number: 0x36, name: "Meta", side: "Right", mask: 0x10)),
+    Pair(
+      flag: .shift, left: Modifier(number: 0x38, name: "Shift", side: "Left", mask: 0x02),
+      right: Modifier(number: 0x3c, name: "Shift", side: "Right", mask: 0x04)),
+    Pair(
+      flag: .option, left: Modifier(number: 0x3a, name: "Alt", side: "Left", mask: 0x20),
+      right: Modifier(number: 0x3d, name: "Alt", side: "Right", mask: 0x40)),
+    Pair(
+      flag: .control, left: Modifier(number: 0x3b, name: "Control", side: "Left", mask: 0x01),
+      right: Modifier(number: 0x3e, name: "Control", side: "Right", mask: 0x2000)),
   ]
 
   /// Those whose name is not what they write

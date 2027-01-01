@@ -15,12 +15,17 @@ pub const TYPE: &str = "native-widgets";
 const LOOK: &str = "look";
 const OURS: &str = "byo";
 
+/// The same for panels that people could miss something in, such as crayons
+const PANELS: &str = "panels";
+
 #[derive(Debug, Clone, Default)]
 pub struct Native {
     /// What each backend has, by the ID of its object
     backends: HashMap<String, HashSet<String>>,
     /// People want our look, whatever there is.
     is_off: bool,
+    /// The same for what [`Self::has_panel`] is about
+    are_panels_ours: bool,
 }
 
 impl Native {
@@ -40,11 +45,20 @@ impl Native {
         match command {
             Command::Upsert { props, .. } if is_look => {
                 self.is_off = get(props, LOOK) == Some(OURS);
+                self.are_panels_ours = get(props, PANELS) == Some(OURS);
             }
-            Command::Patch { props, .. } if is_look && has(props, LOOK) => {
-                self.is_off = get(props, LOOK) == Some(OURS);
+            Command::Patch { props, .. } if is_look => {
+                let is_ours = |name, old| match has(props, name) {
+                    true => get(props, name) == Some(OURS),
+                    false => old,
+                };
+                self.is_off = is_ours(LOOK, self.is_off);
+                self.are_panels_ours = is_ours(PANELS, self.are_panels_ours);
             }
-            Command::Destroy { .. } if is_look => self.is_off = false,
+            Command::Destroy { .. } if is_look => {
+                self.is_off = false;
+                self.are_panels_ours = false;
+            }
             _ if is_look => {}
             Command::Upsert { id, props, .. } => self.set(id, props),
             Command::Patch { id, props, .. } if has(props, "types") => self.set(id, props),
@@ -68,6 +82,11 @@ impl Native {
         !self.is_off
             && !self.backends.is_empty()
             && self.backends.values().all(|types| types.contains(widget))
+    }
+
+    /// The same for a panel for colors or fonts. People can want ours everywhere, whatever else looks like the platform.
+    pub fn has_panel(&self, widget: &str) -> bool {
+        !self.are_panels_ours && self.has(widget)
     }
 
     /// All that it has
@@ -114,6 +133,20 @@ mod tests {
         assert!(learn(&mut native, widgets));
         assert!(learn(&mut native, "-native-widgets host:w"));
         assert!(!native.has("button"));
+    }
+
+    #[test]
+    fn people_can_want_our_panels() {
+        let mut native = Native::default();
+        learn(
+            &mut native,
+            "+native-widgets host:w types=\"button color-dialog\"",
+        );
+        assert!(native.has_panel("color-dialog") && !native.has_panel("font-dialog"));
+        learn(&mut native, "@appearance s:look panels=byo");
+        assert!(!native.has_panel("color-dialog") && native.has("button"));
+        learn(&mut native, "@appearance s:look ~panels");
+        assert!(native.has_panel("color-dialog"));
     }
 
     #[test]

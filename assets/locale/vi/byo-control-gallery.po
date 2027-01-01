@@ -189,6 +189,10 @@ msgstr ""
 "Và một dòng nữa"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "Có bảng điều khiển"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "Một trang khác"
 
@@ -231,6 +235,14 @@ msgstr "Một câu hỏi về tên"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "Có trường nhập"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "Câu hỏi về mật khẩu"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "Có trường nhập và hộp kiểm"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "Nếu không, các thay đổi sẽ bị mất."
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "Tên của thư mục mới"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "Mật khẩu của “Văn phòng”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "Cần có mật khẩu để kết nối với mạng này."
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "Nhớ mật khẩu"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

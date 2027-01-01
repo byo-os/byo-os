@@ -189,6 +189,10 @@ msgstr ""
 "และอีกบรรทัด"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "มีแผง"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "อีกหน้า"
 
@@ -231,6 +235,14 @@ msgstr "คำถามให้ป้อนชื่อ"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "มีช่องข้อความ"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "คำถามเพื่อขอรหัสผ่าน"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "มีช่องข้อความและช่องทำเครื่องหมาย"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "มิฉะนั้นการเปลี่ยนแปลงจะ
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "ชื่อของโฟลเดอร์ใหม่"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "รหัสผ่านของ “สำนักงาน”"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "จำเป็นต้องใช้เพื่อเชื่อมต่อกับเครือข่ายนี้"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "จำรหัสผ่าน"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

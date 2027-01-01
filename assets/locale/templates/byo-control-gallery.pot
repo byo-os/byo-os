@@ -185,6 +185,10 @@ msgid ""
 msgstr ""
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr ""
 
@@ -226,6 +230,14 @@ msgstr ""
 
 #: apps/gallery/src/draw.rs
 msgid "With a field"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr ""
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
 msgstr ""
 
 #: apps/gallery/src/draw.rs
@@ -290,6 +302,18 @@ msgstr ""
 
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
+msgstr ""
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr ""
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr ""
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
 msgstr ""
 
 #: apps/gallery/src/lib.rs

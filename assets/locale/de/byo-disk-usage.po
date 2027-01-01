@@ -231,6 +231,10 @@ msgstr "Andere Volumes einbeziehen"
 msgid "Applies to the next scan"
 msgstr "Gilt ab dem nächsten Scan"
 
+#: apps/disk-usage/src/system.rs
+msgid "Local Disk"
+msgstr "Lokaler Datenträger"
+
 #: apps/disk-usage/src/words.rs
 msgid "{count} file"
 msgid_plural "{count} files"

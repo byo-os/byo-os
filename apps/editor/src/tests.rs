@@ -772,3 +772,17 @@ fn sharing() {
     has(&out, &format!("+share share{n} parent=w{w} paths="));
     has(&t.send("!share 2 main title=x"), "handled=false");
 }
+
+/// A field says first where the caret is, and then what was typed.
+#[test]
+fn the_column_is_that_of_the_new_text() {
+    let mut t = Test::new("column");
+    let path = t.file("a.txt", "");
+    t.open(&path);
+    let n = t.only();
+    t.send(&format!(
+        "!selection 0 text{n}-0 from=5 to=5 caret=5 seat=gpu:s"
+    ));
+    let out = t.send(&format!("!input 0 text{n}-0 value=Hello"));
+    has(&out, "Line 1, column 6");
+}

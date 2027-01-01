@@ -189,6 +189,10 @@ msgstr ""
 "另一行"
 
 #: apps/gallery/src/draw.rs
+msgid "With a panel"
+msgstr "附面板"
+
+#: apps/gallery/src/draw.rs
 msgid "Another page"
 msgstr "另一頁"
 
@@ -231,6 +235,14 @@ msgstr "詢問名稱的問題"
 #: apps/gallery/src/draw.rs
 msgid "With a field"
 msgstr "附欄位"
+
+#: apps/gallery/src/draw.rs
+msgid "A question for a password"
+msgstr "詢問密碼的問題"
+
+#: apps/gallery/src/draw.rs
+msgid "With a field and a checkbox"
+msgstr "附欄位和核取方塊"
 
 #: apps/gallery/src/draw.rs
 msgid "A sheet"
@@ -295,6 +307,18 @@ msgstr "否則更動將會遺失。"
 #: apps/gallery/src/lib.rs
 msgid "Name of the new folder"
 msgstr "新資料夾的名稱"
+
+#: apps/gallery/src/lib.rs
+msgid "Password for “Office”"
+msgstr "「辦公室」的密碼"
+
+#: apps/gallery/src/lib.rs
+msgid "It is needed to connect to this network."
+msgstr "連接此網路需要密碼。"
+
+#: apps/gallery/src/lib.rs
+msgid "Remember password"
+msgstr "記住密碼"
 
 #: apps/gallery/src/lib.rs
 msgid "New Event"

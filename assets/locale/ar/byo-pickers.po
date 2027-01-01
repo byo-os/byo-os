@@ -587,11 +587,11 @@ msgstr "هذه الصورة غير موجودة"
 msgid "Canceled"
 msgstr "أُلغيت العملية"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "Images"
 msgstr "الصور"
 
-#: services/pickers/src/main.rs
+#: services/pickers/src/lib.rs
 msgid "All files"
 msgstr "جميع الملفات"
 
