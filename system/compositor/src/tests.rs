@@ -130,6 +130,35 @@ pub fn find(app: &App, id: &str) -> Option<Entity> {
     app.world().resource::<IdMap>().get_entity(id)
 }
 
+/// Planes that are in front of each other, with what changes, and their order after that, from the back to the front. Each
+/// is at the middle of the screen. Both with and without a GPU, it has to be like this.
+pub const STACKS: [(&str, [&str; 3]); 9] = [
+    (
+        "+layer back width=900 height=500 { +view b class=\"w-full h-full bg-red-500\" }
+         +layer a width=500 height=360 order=3 { +view av class=\"w-full h-full bg-green-500\" }
+         +layer c width=500 height=360 order=3 { +view cv class=\"w-full h-full bg-blue-500\" }",
+        ["back", "a", "c"],
+    ),
+    ("@layer a order=4", ["back", "c", "a"]),
+    ("@layer back order=5", ["c", "a", "back"]),
+    ("@layer c translate-z=100", ["a", "back", "c"]),
+    (
+        "@layer c ~translate-z @layer back order=0",
+        ["back", "c", "a"],
+    ),
+    ("@layer a order=-3", ["a", "back", "c"]),
+    // They are all as far away now.
+    (
+        "@layer a ~order @layer c ~order @layer back ~order",
+        ["back", "a", "c"],
+    ),
+    ("@layer back depth-bias=0.01", ["a", "c", "back"]),
+    (
+        "@layer a order=20 order-mode=depth-bias",
+        ["c", "back", "a"],
+    ),
+];
+
 /// The top-level object `id` and everything in it, as laid out by Bevy.
 fn show(app: &App, id: &str) -> String {
     fn walk(world: &World, entity: Entity, out: &mut String) {
