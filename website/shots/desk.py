@@ -200,7 +200,9 @@ class Desk:
                 left, top, wide, high = self.measure(view)
             if abs(left - x) > 0.6 or abs(top - y) > 0.6:
                 # Above the buttons of its toolbar
-                hold = left + (wide - grip if grip and self.mirrored else grip or wide * 0.42), top + 6
+                hold = grip or wide * 0.42
+                # Not at the middle of the top edge of the screen, where windows are dropped to tile them
+                hold = left + (wide - hold if self.mirrored else hold), top + 6
                 self.drag(*hold, hold[0] + x - left, hold[1] + y - top)
                 left, top, wide, high = self.measure(view)
             if abs(left - x) < 0.7 and abs(top - y) < 0.7 and (not width or abs(wide - width) <= 7 and abs(high - height) <= 7):
