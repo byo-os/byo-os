@@ -1,0 +1,66 @@
+---
+version: "0.1"
+name: Inflate
+summary: The first one. A desktop made of programs that talk in escape sequences, with everything that one needs to live in it.
+cover: ../../assets/shots/desktop-light.png
+coverAlt: The desktop of BYO/OS 0.1 with several windows
+files: []
+---
+import Pic from "../../components/Pic.astro";
+import Wide from "../../components/release/Wide.astro";
+import Side from "../../components/release/Side.astro";
+import Changes from "../../components/release/Changes.astro";
+
+Most first versions begin with one thing and a list of plans. This one begins with a question: what if a window were only text? The answer took a compositor, a router, forty services and fifty apps.
+
+<Wide title="A compositor of our own">
+  It is built on Bevy and wgpu, and keeps the whole interface as a tree. Apps say what has changed, and springs, scrolling and transitions run without them.
+
+  <Pic name="layers" alt="Cards that float in space" />
+</Wide>
+
+<Side name="counter" alt="A window with a button that counts">
+  ## Windows from stdout
+
+  Every app writes escape sequences, and hears what people do on stdin. That works from any language, and over SSH. [The protocol](/protocol/)
+</Side>
+
+<Side name="themes/redmond-classic" alt="The desktop in the theme Redmond Classic" flip>
+  ## Fourteen other looks
+
+  Themes change frames, menus, scroll bars, and even where OK is. Yours is one file, and is on the screen as soon as you save it. [Write one](/developers/reference/themes/)
+</Side>
+
+<Wide title="One bit is enough">
+  The second renderer needs no graphics card. It draws for millions of colors, for 256, for 16, or for ink.
+
+  <Pic name="modes/mono" alt="The desktop in black and white" frame="none" />
+</Wide>
+
+<Side name="phone/home" alt="The Home Screen of a phone" phone>
+  ## It fits in a hand
+
+  The same apps work on a phone, with pages instead of sidebars, and a keyboard that suggests words.
+</Side>
+
+<Changes>
+
+## And also
+
+- **Apps:** Files, Mail, Calendar, Contacts, Photos, Maps, Notes, Terminal, a browser with the engine of Ladybird, a video editor, virtual machines, and about forty more
+- **Your existing apps:** Wayland and X11, with the same clipboard, menus, notifications and input methods
+- **Your devices:** a shared clipboard, files, going on elsewhere, one pointer for several screens, remote apps and desktops
+- **People:** sharing with family and friends, chat, and backups that you keep for each other
+- **Input:** Korean, Japanese, Chinese and U.S. International, a keyboard on the screen, and a focus for each person
+- **Safety:** rules for what a program may do to others, permissions, sandboxes, and accounts with post-quantum keys
+- **BYO Native:** the same apps on Linux, macOS, Windows, iOS, Android and the web
+- **Editions:** Ubuntu, NixOS and Arch, each with a live system and an installer
+
+## What to know before you try it
+
+- It is a first version. Keep backups.
+- The interface is in English. Translations are next.
+- The browser is as far as its engine. Some websites don’t work.
+- On Arch and NixOS, Secure Boot has to be off.
+
+</Changes>

@@ -14,6 +14,7 @@ members = [
     "apps/launcher",
     "apps/panel",
     "apps/player",
+    "apps/playground",
     "apps/preferences",
     "apps/terminal",
     "apps/device-info",

@@ -1,0 +1,45 @@
+---
+// All of them begin with B, so only the rest of the word moves.
+const verbs = ["Build", "Bring", "Bake", "Blend", "Brew", "Bootstrap", "Bundle", "Back Up", "Boot", "Broadcast", "Bench", "Boost", "Be"];
+---
+<h1 class="verbs" aria-label="BYO: Build Your Own">
+  <span aria-hidden="true"><span class="line">B<byo-verbs data-verbs={verbs.map((v) => v.slice(1)).join("|")}><span class="now">uild</span></byo-verbs></span><span class="line">Your Own</span></span>
+</h1>
+<script>
+  class Verbs extends HTMLElement {
+    connectedCallback() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const verbs = this.dataset.verbs!.split("|");
+      let at = 0, paused = false, seen = true;
+      document.addEventListener("byo-pause", (e) => { paused = (e as CustomEvent).detail; });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(this);
+      const next = () => {
+        const wait = at % verbs.length === 0 ? 2600 : 1500;
+        setTimeout(() => {
+          if (paused || !seen || document.hidden) return next();
+          at++;
+          const old = this.querySelector(".now")!, now = document.createElement("span");
+          now.className = "now from";
+          now.textContent = verbs[at % verbs.length];
+          this.append(now);
+          old.className = "old";
+          void now.offsetWidth; // so that it starts below
+          now.classList.remove("from");
+          old.classList.add("to");
+          setTimeout(() => old.remove(), 700);
+          next();
+        }, wait);
+      };
+      next();
+    }
+  }
+  customElements.define("byo-verbs", Verbs);
+</script>
+<style is:global>
+  .verbs { font: 700 clamp(3.5rem, 10.4vw, 8.6rem)/.92 var(--display); letter-spacing: -.035em; margin-left: -.045em; }
+  .verbs .line { display: block; white-space: nowrap; }
+  byo-verbs { display: inline-grid; overflow: clip; overflow-clip-margin: 0; vertical-align: top; padding: .12em .2em .2em 0; margin: -.12em 0 -.2em; }
+  byo-verbs span { grid-area: 1 / 1; transition: transform .62s var(--spring), opacity .4s ease-out; }
+  byo-verbs .from { transform: translateY(.95em); opacity: 0; transition: none; }
+  byo-verbs .to { transform: translateY(-.95em); opacity: 0; }
+</style>

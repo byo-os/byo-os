@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { to } from "../lib/site";
+---
+<Base title="Page Not Found" description="This page isn’t there.">
+  <div class="wide lost">
+    <h1 class="title">There is nothing at this address</h1>
+    <pre><code>!ack get 404 handled=false</code></pre>
+    <p class="links"><a href={to("/")}>Home</a><a href={to("/docs/")}>User Guide</a><a href={to("/developers/")}>Developer docs</a></p>
+  </div>
+</Base>
+<style>.lost { padding-block: 16vh; display: grid; gap: 28px; justify-items: start; }</style>

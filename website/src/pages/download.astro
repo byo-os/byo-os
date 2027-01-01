@@ -1,0 +1,53 @@
+---
+import { releases } from "../lib/releases";
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import Editions from "../components/Editions.astro";
+import { byoTheme } from "../lib/highlight.mjs";
+import { repo, to } from "../lib/site";
+const theme = byoTheme as any;
+const newest = (await releases())[0];
+const out = !!newest?.data.files.length;
+---
+<Base title="Download" description="BYO/OS with Ubuntu, NixOS or Arch below it, or in a window of the system that you have." source="website/src/pages/download.astro">
+  <section class="wide start">
+    <h1 class="title">Three ways down, one desktop</h1>
+    <p class="lead">Each edition starts from a USB drive without touching your disk, and has an installer. The desktop and its apps are the same in all of them. Only what is below differs.</p>
+    {!out && <p class="state"><b>There are no finished images yet.</b> Version {newest?.data.version ?? "0.1"} is still being made. Until then, each edition takes one command to build, with Docker or Podman and about 60 GB of space.</p>}
+  </section>
+  <section class="wide"><Editions /></section>
+  <section class="part tint">
+    <div class="wide two">
+      <div class="words"><h2 class="title">In a window, in a few minutes</h2><p class="lead">You don’t have to install a system to look at one. On Linux and macOS, BYO/OS runs as an ordinary window. It needs Rust, and some patience the first time.</p>
+        <p class="links"><a href={to("/developers/building/")}>What else it needs</a><a href={to("/docs/displays/")}>Other ways to run it</a></p></div>
+      <div class="stack">
+        <Code lang="sh" theme={theme} code={`git clone ${repo}\ncd byo-os\n./update.sh && ./build.sh\n./run.sh`} />
+        <Code lang="sh" theme={theme} code={`./run.sh --phone            # the same, as on a phone\n./run.sh --colors=256       # or with 256 colors\n./run.sh --eink             # or on paper`} />
+      </div>
+    </div>
+  </section>
+  <section class="part wide">
+    <div class="head"><h2 class="title">Then what?</h2></div>
+    <ol class="steps">
+      <li><h3 class="sub">Write it to a USB drive</h3><p>Of 8 GB or more. Everything on it is erased. <a href={to("/docs/try/")}>How to write it</a></p></li>
+      <li><h3 class="sub">Start from it</h3><p>Look around as long as you like. Nothing is kept, and nothing on your disk changes.</p></li>
+      <li><h3 class="sub">Open Install System</h3><p>It can use a whole disk or free space next to another system. <a href={to("/docs/install/")}>What to expect</a></p></li>
+    </ol>
+  </section>
+  <section class="part tint">
+    <div class="wide two">
+      <div class="words"><h2 class="title">Keep your system</h2><p class="lead">The packages of each edition also work alone. Then BYO/OS is one more session on your login screen, next to the desktop that you have.</p>
+        <p class="links"><a href={to("/docs/add-to-your-system/")}>Add it to Ubuntu, NixOS or Arch</a></p></div>
+      <Code lang="nix" theme={theme} code={`inputs.byo-os.url = "github:byo-os/byo-os";\n\n# in the modules of your system\nbyo-os.nixosModules.default\n{ services.byo-os.enable = true; }`} />
+    </div>
+  </section>
+  <section class="part wide own"><h2 class="title">Or bring your own</h2><p class="lead">The name, the logo, the color and what is included are in one file. Change it, run the same script, and you have a distribution with your name on it.</p><p class="links"><a href={to("/developers/distribution/")}>Make your own distribution</a></p></section>
+</Base>
+<style>
+  .start { padding-block: clamp(56px, 9vw, 110px) 56px; display: grid; gap: 18px; } .start .title { font-size: clamp(2.5rem, 6.6vw, 5.2rem); }
+  .state { max-width: 44rem; border-left: 4px solid var(--yellow); padding-left: 16px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vw, 76px); align-items: center; } .words, .own { display: grid; gap: 18px; } .stack { display: grid; gap: 12px; }
+  .steps { list-style: none; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 30px 48px; }
+  .steps li { counter-increment: s; } .steps li::before { content: counter(s); font: 700 3.4rem/1 var(--display); } .steps p { color: var(--soft); margin-top: 6px; } .steps a { color: var(--ink); }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

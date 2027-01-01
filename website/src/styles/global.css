@@ -1,0 +1,79 @@
+@font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Byo Pixel"; src: url("/fonts/byo-pixel.woff2") format("woff2"); font-display: swap; }
+
+/* The colors of the logo are only for what they stand for: what happens (green), what it is (pink), and its name (yellow).
+   They are the same in code, in the balloons and in the logo. Everything else is black, white and gray. */
+:root {
+  --green: #00ff00; --pink: #ff3366; --yellow: #ffcc00;
+  --page: #ffffff; --tint: #f1f3f6; --ink: #0a0b0d; --soft: #555b67; --line: #d9dde4; --link: #c8103f;
+  --sky: linear-gradient(#dfe6ee, #f5f7fa 62%, #ffffff);
+  --string: 60 66 78;
+  --display: "Jost Variable", "Futura", "Century Gothic", sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --pixel: "Byo Pixel", var(--mono);
+  --wide: 1216px; --gutter: clamp(20px, 4.5vw, 56px);
+  --spring: cubic-bezier(.2, .9, .25, 1);
+  color-scheme: light;
+}
+:root[data-look="dark"] {
+  --page: #000000; --tint: #101216; --ink: #f3f4f7; --soft: #a0a7b4; --line: #282c34; --link: #ff6f94;
+  --sky: linear-gradient(#171b22, #08090c 65%, #000000);
+  --string: 214 220 230;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration-color: var(--link); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--link); }
+button { font: inherit; color: inherit; }
+code, pre, kbd { font-family: var(--mono); font-feature-settings: "liga" 0; }
+code { font-size: .88em; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--yellow); color: #000; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--ink); color: var(--page); padding: 8px 14px; }
+.hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wide { width: 100%; max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.part { padding-block: clamp(72px, 11vw, 148px); }
+.tint { background: var(--tint); }
+.black { background: #000; color: #f3f4f7; --page: #000; --tint: #101216; --ink: #f3f4f7; --soft: #a0a7b4; --line: #282c34; --link: #ff6f94; color-scheme: dark; }
+
+.head { display: grid; gap: 18px; max-width: 46rem; margin-bottom: clamp(32px, 5vw, 60px); }
+.title { font: 700 clamp(2.2rem, 5.2vw, 4rem)/1.02 var(--display); letter-spacing: -.022em; }
+.sub { font: 650 1.35rem/1.25 var(--display); letter-spacing: -.005em; }
+.lead { font-size: clamp(1.08rem, 1.5vw, 1.25rem); line-height: 1.55; color: var(--soft); max-width: 40rem; }
+.lead b, .lead strong { color: var(--ink); font-weight: 600; }
+.small { font-size: .9rem; line-height: 1.5; color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-weight: 600; }
+
+.button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 22px; border-radius: 10px; border: 1.5px solid var(--ink);
+  font-weight: 600; text-decoration: none; white-space: nowrap; background: transparent; cursor: pointer; transition: background .18s, color .18s, transform .35s var(--spring); }
+.button:hover { background: var(--ink); color: var(--page); }
+.button:active { transform: scale(.97); }
+.button.main { background: var(--ink); color: var(--page); }
+.button.main:hover { background: var(--pink); border-color: var(--pink); color: #000; }
+
+/* What one types. It is always black, like the logo. */
+pre { background: #000 !important; color: #e9eaee; border-radius: 12px; padding: 20px 22px; overflow-x: auto; font-size: .875rem; line-height: 1.65; margin: 0; tab-size: 2; }
+pre code { font-size: 1em; }
+:root[data-look="dark"] pre, .black pre { box-shadow: inset 0 0 0 1px #282c34; }
+
+table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+th, td { text-align: left; vertical-align: top; padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+
+/* Things that come as one scrolls. Without scripts, they are just there. */
+.moves [data-rise] { opacity: 0; transform: translateY(26px); transition: opacity .7s ease-out, transform .9s var(--spring); transition-delay: var(--wait, 0s); }
+.moves [data-rise].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .moves [data-rise] { opacity: 1; transform: none; transition: none; } .button { transition: none; } }
+@media print { .moves [data-rise] { opacity: 1; transform: none; } }

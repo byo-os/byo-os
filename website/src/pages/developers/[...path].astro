@@ -1,0 +1,9 @@
+---
+import { getCollection } from "astro:content";
+import Manual from "../../layouts/Manual.astro";
+export async function getStaticPaths() {
+  const all = await getCollection("manuals", (e) => e.data.manual === "developers");
+  return all.map((entry) => ({ params: { path: entry.data.path || undefined }, props: { entry } }));
+}
+---
+<Manual entry={Astro.props.entry} />

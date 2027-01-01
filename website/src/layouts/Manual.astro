@@ -1,0 +1,133 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Base from "./Base.astro";
+import { manuals, pages } from "../lib/library.mjs";
+import { repo, to } from "../lib/site";
+interface Props { entry: CollectionEntry<"manuals"> }
+const { entry } = Astro.props;
+const { manual, path, file, title, description } = entry.data;
+const { Content, headings } = await render(entry);
+const all = await getCollection("manuals", (e) => e.data.manual === manual);
+const titles = new Map(all.map((e) => [e.data.path, e.data.title]));
+const at = (p: string) => to(`/${manual}/${p ? p + "/" : ""}`);
+const order = pages(manual), here = order.findIndex((p) => p.path === path);
+const before = order[here - 1], after = order[here + 1];
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const whole = manuals[manual as keyof typeof manuals];
+---
+<Base title={path ? `${title} · ${whole.title}` : whole.title} description={description} source={file}>
+  <div class="wide manual">
+    <nav class="side" aria-label={whole.title}>
+      <details open>
+        <summary>{whole.title}</summary>
+        <div id="search" class="search"></div>
+        <div class="sections">
+          {whole.sections.map((s) => (
+            <details open={s.pages.some(([p]) => p === path) || s === whole.sections[0]}>
+              <summary>{s.title}</summary>
+              <ul>{s.pages.map(([p]) => <li><a href={at(p)} aria-current={p === path ? "page" : undefined}>{titles.get(p)}</a></li>)}</ul>
+            </details>))}
+        </div>
+      </details>
+    </nav>
+    <article class="prose" data-pagefind-body>
+      <h1>{title}</h1>
+      <Content />
+      <div class="next" data-pagefind-ignore>
+        {before && <a href={at(before.path)}><span class="small">Before</span>{titles.get(before.path)}</a>}
+        {after && <a class="after" href={at(after.path)}><span class="small">Next</span>{titles.get(after.path)}</a>}
+      </div>
+      <p class="small" data-pagefind-ignore>Something wrong or missing? <a href={`${repo}/edit/main/${file}`}>Edit this page</a> or <a href={`${repo}/issues/new`}>tell us</a>.</p>
+    </article>
+    <aside class="toc">
+      {toc.length > 1 && <nav aria-label="On this page"><h2>On this page</h2><ul>{toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>}
+    </aside>
+  </div>
+</Base>
+<script>
+  // The index is made when the site is built, and is only loaded once someone searches.
+  const place = document.querySelector<HTMLElement>("#search")!;
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const field = document.createElement("input");
+  field.type = "search"; field.placeholder = "Search"; field.setAttribute("aria-label", "Search the documentation");
+  const list = document.createElement("ul");
+  list.setAttribute("aria-live", "polite");
+  place.append(field, list);
+  let engine: any, turn = 0;
+  const load = async () => engine ??= await import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`).then(async (m) => { await m.init(); return m; }).catch(() => null);
+  field.addEventListener("focus", load);
+  field.addEventListener("input", async () => {
+    const mine = ++turn, text = field.value.trim();
+    place.classList.toggle("busy", !!text);
+    if (!text) return list.replaceChildren();
+    const found = await (await load())?.debouncedSearch(text, {}, 120);
+    if (!found || mine !== turn) return;
+    const results = await Promise.all(found.results.slice(0, 9).map((r: any) => r.data()));
+    if (mine !== turn) return;
+    list.replaceChildren(...results.map((r: any) => {
+      const li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), p = document.createElement("span");
+      a.href = r.sub_results?.[0]?.url ?? r.url; b.textContent = r.meta.title; p.innerHTML = r.excerpt; // from our own pages, and escaped by Pagefind
+      a.append(b, p); li.append(a); return li;
+    }));
+    if (!results.length) { const li = document.createElement("li"); li.textContent = "No results"; li.className = "none"; list.replaceChildren(li); }
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test((e.target as HTMLElement).tagName)) { e.preventDefault(); field.focus(); }
+  });
+  if (innerWidth < 900) document.querySelector(".side > details")!.removeAttribute("open");
+  // Where one is on the page
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+  const heads = [...document.querySelectorAll<HTMLElement>(".prose h2[id], .prose h3[id]")];
+  const mark = () => {
+    const now = heads.filter((h) => h.getBoundingClientRect().top < 130).pop() ?? heads[0];
+    links.forEach((a, id) => id === now?.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", mark, { passive: true }); mark();
+</script>
+<style is:global>
+  .manual { display: grid; grid-template-columns: 230px minmax(0, 1fr) 190px; gap: clamp(28px, 4vw, 60px); align-items: start; padding-top: 34px; padding-bottom: 90px; }
+  .manual .side { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; font-size: .92rem; padding: 2px 6px 20px 12px; margin-left: -12px; }
+  .manual summary { cursor: pointer; list-style: none; }
+  .manual summary::-webkit-details-marker { display: none; }
+  .side > details > summary { font: 650 1.1rem/1.3 var(--display); margin-bottom: 12px; }
+  .sections summary { font-weight: 600; padding: 7px 0; display: flex; justify-content: space-between; }
+  .sections summary::after { content: "+"; color: var(--soft); font-family: var(--mono); }
+  .sections details[open] > summary::after { content: "−"; }
+  .side ul, .toc ul { list-style: none; padding: 0; }
+  .sections li a { display: block; padding: 4px 10px; margin-left: -10px; border-radius: 6px; text-decoration: none; color: var(--soft); }
+  .sections li a:hover { color: var(--ink); }
+  .sections li a[aria-current] { background: var(--ink); color: var(--page); }
+  .sections ul { padding-bottom: 10px; }
+  .search input { width: 100%; font: inherit; color: inherit; background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; }
+  .search.busy ~ .sections { display: none; }
+  .search li a { display: grid; gap: 2px; padding: 9px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .search li span { color: var(--soft); font-size: .84rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .search mark { background: var(--yellow); color: #000; }
+  .search .none { color: var(--soft); }
+  .toc { position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow-y: auto; font-size: .86rem; }
+  .toc h2 { font: 600 .9rem/1.3 var(--body); margin-bottom: 8px; }
+  .toc a { display: block; padding: 3px 0; text-decoration: none; color: var(--soft); line-height: 1.4; }
+  .toc .d3 { padding-left: 12px; }
+  .toc a[aria-current], .toc a:hover { color: var(--ink); }
+  .prose { min-width: 0; max-width: 47rem; }
+  .prose > h1 { font: 700 clamp(2.1rem, 4vw, 3rem)/1.06 var(--display); letter-spacing: -.02em; margin-bottom: 26px; }
+  .prose h2 { font: 650 1.65rem/1.2 var(--display); letter-spacing: -.01em; margin: 2.2em 0 .6em; }
+  .prose h3 { font: 650 1.22rem/1.3 var(--display); margin: 1.9em 0 .5em; }
+  .prose h4 { margin: 1.5em 0 .4em; }
+  .prose :is(p, ul, ol, pre, table, blockquote) { margin-block: 0 1.05em; }
+  .prose :is(ul, ol) { padding-left: 1.35em; } .prose li { margin-block: .32em; } .prose li::marker { color: var(--soft); }
+  .prose :not(pre) > code { background: var(--tint); border-radius: 5px; padding: .12em .36em; overflow-wrap: break-word; }
+  .prose table { display: block; overflow-x: auto; font-size: .93rem; }
+  .prose td :not(pre) > code, .prose td > code { overflow-wrap: normal; }
+  .prose th:empty { padding: 0; }
+  .prose blockquote { border-left: 3px solid var(--line); padding-left: 1em; color: var(--soft); }
+  .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+  .prose .next { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); margin: 64px 0 28px; padding-top: 20px; font-weight: 600; }
+  .prose .next a { display: grid; text-decoration: none; } .prose .next a:hover { text-decoration: underline; } .prose .next .after { text-align: right; margin-left: auto; }
+  @media (max-width: 1180px) { .manual { grid-template-columns: 220px minmax(0, 1fr); } .toc { display: none; } }
+  @media (max-width: 900px) {
+    .manual { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 18px; }
+    .manual .side { position: static; max-height: none; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    .side > details > summary::after { content: " ▾"; } .side > details:not([open]) > summary { margin-bottom: 4px; }
+  }
+</style>

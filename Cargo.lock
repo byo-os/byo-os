@@ -3518,6 +3518,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-playground"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+]
+
+[[package]]
 name = "byo-podcasts"
 version = "0.1.0"
 dependencies = [

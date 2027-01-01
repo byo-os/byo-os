@@ -1,0 +1,33 @@
+---
+import { releases } from "../lib/releases";
+import { repo, to } from "../lib/site";
+const newest = (await releases())[0];
+const files = newest?.data.files ?? [];
+const editions = [
+  { id: "ubuntu", name: "Ubuntu", base: "Ubuntu 26.04 LTS", why: "It changes rarely, and works with Secure Boot. Choose this one if you aren’t sure.", arch: "x86_64 and aarch64", command: "distro/build.sh" },
+  { id: "nixos", name: "NixOS", base: "NixOS unstable", why: "Your whole system in one file, and every older version of it in the boot menu.", arch: "x86_64 and aarch64", command: "distro/build.sh nix" },
+  { id: "arch", name: "Arch", base: "Arch Linux", why: "Everything as new as the day that you update.", arch: "x86_64", command: "distro/build.sh arch" },
+];
+const names: Record<string, string> = { x86_64: "PC (x86_64)", aarch64: "ARM (aarch64)" };
+---
+<div class="editions">
+  {editions.map((e) => {
+    const mine = files.filter((f) => f.edition === e.id);
+    return (
+      <article id={e.id}>
+        <h3>{e.name}</h3>
+        <p class="small">{e.base} · {e.arch}</p>
+        <p>{e.why}</p>
+        {mine.length
+          ? <ul>{mine.map((f) => <li><a class="button main" href={f.url}>Download for {names[f.arch]}</a><p class="small">{f.size} · SHA-256 <code>{f.sha256}</code></p></li>)}</ul>
+          : <div class="none"><p><b>No image yet.</b> Build one from the source:</p><pre><code>{e.command}</code></pre></div>}
+      </article>);
+  })}
+</div>
+<style>
+  .editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 48px; }
+  article { border-top: 3px solid var(--ink); padding-block: 20px 44px; display: grid; gap: 12px; align-content: start; grid-template-rows: auto auto 1fr; }
+  h3 { font: 700 2rem/1.1 var(--display); letter-spacing: -.015em; }
+  ul { list-style: none; padding: 0; display: grid; gap: 12px; } li code { overflow-wrap: anywhere; }
+  .none { display: grid; gap: 10px; }
+</style>

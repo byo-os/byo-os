@@ -1,0 +1,248 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import Balloons from "../components/Balloons.astro";
+import Verbs from "../components/Verbs.astro";
+import Wipe from "../components/Wipe.astro";
+import Pic from "../components/Pic.astro";
+import Languages from "../components/Languages.astro";
+import { byoLanguage, byoTheme } from "../lib/highlight.mjs";
+import { shots } from "../lib/shots";
+import { themes, modes } from "../data/looks";
+import { to } from "../lib/site";
+const theme = byoTheme as any, byo = byoLanguage as any;
+const has = (name: string) => !!shots[name];
+
+const hello = `+app-window main title="Counter" width=280 height=160 {
+  +view page class="w-full h-full flex-col items-center
+      justify-center gap-4 bg-surface" {
+    +text count content="3" class="text-4xl font-bold text-fg"
+    +button add label="Add One" variant=primary
+  }
+}`;
+const card = `+view card class="flex-row items-center gap-3 p-4
+    rounded-card bg-raised border border-line" {
+  +view dot class="w-3 h-3 rounded-full bg-success"
+  +view words class="flex-1 min-w-0 flex-col" {
+    +text title content="Backup complete"
+        class="font-semibold text-fg truncate"
+    +text when content="2 minutes ago" class="text-sm text-fg-muted"
+  }
+  +button show label="Show"
+}`;
+const apps: [string, string, string][] = [
+  ["photos", "Photos", "By time, by place and in albums. Changes never touch the original."],
+  ["notes", "Notes", "Markdown files in folders, so they outlive the app."],
+  ["agenda", "Calendar", "Reads the folders of .ics files that you may already have."],
+  ["preferences", "Settings", "Every switch in there is also one line in a text file."],
+  ["maps", "Maps", "Drawn here from the data of OpenStreetMap, in the colors of your theme."],
+  ["terminal", "Terminal", "With tabs, and a console for each app that you start."],
+  ["task-manager", "Task Manager", "What runs, what it takes, and how to end it."],
+  ["solitaire", "Solitaire", "Of course."],
+].filter(([id]) => has(`apps/${id}`)) as any;
+---
+<Base description="BYO/OS is an open-source desktop in which everything you see is drawn by a program that you can replace. For Ubuntu, NixOS and Arch, or in a window.">
+  <section class="hero">
+    <Balloons first />
+    <div class="wide words">
+      <Verbs />
+      <div class="say">
+        <p class="lead">BYO/OS is an open-source desktop in which <strong>everything you see is drawn by a program that you can replace</strong>. They all talk in plain text. So can yours.</p>
+        <p class="go"><a class="button main" href={to("/download/")}>Download</a><a class="button" href={to("/protocol/")}>How it works</a></p>
+      </div>
+      <button class="still" type="button" aria-pressed="false">Pause motion</button>
+    </div>
+  </section>
+
+  {has("desktop-light") && has("desktop-dark") && (
+  <section class="wide big" data-rise>
+    <Wipe how="two" label="Where light meets dark" width={shots["desktop-light"].width} height={shots["desktop-light"].height} shots={[
+      { image: shots["desktop-dark"], name: "Dark", alt: "The same desktop in dark mode" }, { image: shots["desktop-light"], name: "Light", alt: "A desktop with several windows of BYO/OS, in light mode" }]} />
+  </section>)}
+
+  <section class="part black" id="text">
+    <div class="wide">
+      <div class="head"><h2 class="title">This is a window</h2><p class="lead">An app describes its interface in <strong>escape sequences</strong>, the thing that has made text bold in terminals since the seventies. The Kitty terminal sends images that way. We send buttons, lists, 3D layers and video.</p></div>
+      <div class="pair">
+        <Code code={hello} lang={byo} theme={theme} />
+        <Pic name="counter" alt="A window with the number 3, and a blue button that says Add One" sizes="(min-width: 900px) 560px, 94vw" />
+      </div>
+      <div class="ssh" data-rise>
+        <p class="lead">So an app works wherever a terminal does. Run it on a server, and its window is here, with your theme, your fonts and your clipboard.</p>
+        <pre><code>$ byo-attach <b>ssh server</b> ./counter.py</code></pre>
+      </div>
+      <p class="links"><a href={to("/protocol/")}>The protocol</a><a href={to("/developers/first-app/")}>Your first app in 40 lines</a></p>
+    </div>
+  </section>
+
+  <section class="part wide" id="compositor">
+    <div class="head"><h2 class="title">Drawn by a game engine</h2><p class="lead">The compositor is our own, built on <strong>Bevy</strong> and wgpu. It keeps the whole tree of what is on the screen, so an app says each thing once and then only what changes.</p></div>
+    <Pic name="layers" alt="Cards that float in space next to each other, with light and reflections on them" />
+    <div class="facts">
+      <div data-rise><h3 class="sub">Motion needs nobody’s attention</h3><p>Springs, transitions and scrolling run in the compositor. They stay smooth while the app is busy, far away, or gone.</p></div>
+      <div data-rise style="--wait:.08s"><h3 class="sub">Crashes are short</h3><p>If the compositor ends, it starts again and gets the same tree. Your apps don’t notice, and your windows are where they were.</p></div>
+      <div data-rise style="--wait:.16s"><h3 class="sub">Depth is real</h3><p>Any layer can tilt, glow, bend light like glass or catch it like metal. Wide gamut and HDR go all the way to the display.</p></div>
+    </div>
+  </section>
+
+  <section class="part tint" id="style">
+    <div class="wide pair turned">
+      <Pic name="card" alt="A card that says Backup complete, two minutes ago, with a button" sizes="(min-width: 900px) 560px, 94vw" />
+      <div class="col">
+        <h2 class="title">You know this syntax</h2>
+        <p class="lead">Flexbox for layout, and the class names of <strong>Tailwind CSS</strong> for everything else. Colors say what they are for, so that the same line is right in each theme, in light and in dark.</p>
+        <Code code={card} lang={byo} theme={theme} />
+        <p class="links"><a href={to("/developers/layout-and-style/")}>Layout and style</a></p>
+      </div>
+    </div>
+  </section>
+
+  {themes.length > 1 && (
+  <section class="part" id="themes">
+    <div class="wide">
+      <div class="head"><h2 class="title">Look like any year you want</h2><p class="lead">A theme can change all of it: frames, menus, scroll bars, where OK is, and how windows open. These are the same apps with the same windows, and nothing was started again.</p></div>
+    </div>
+    <div class="wide roomy"><Wipe label="Theme" exact shots={themes} /></div>
+    <p class="wide small center">Our own drawings in the manner of systems that we grew up with. They aren’t made or endorsed by those who made these.</p>
+  </section>)}
+
+  {has("icons") && (
+  <section class="part black" id="icons">
+    <div class="wide">
+      <div class="head"><h2 class="title">Every icon, and every emoji</h2><p class="lead">Nudge is a family of icons and emoji that we drew for this. It comes in several styles, and apps, symbols and emoji can each have another one. Icon themes of other Linux desktops work, too.</p></div>
+      <Pic name="icons" alt="Rows of icons of apps, files and emoji" frame="none" />
+      <p class="links gap"><a href={to("/docs/themes-and-icons/")}>Themes, icons and emoji</a></p>
+    </div>
+  </section>)}
+
+  {modes.length > 1 && (
+  <section class="modes" id="displays">
+    <Wipe how="scroll" label="Display" exact shots={modes}>
+      <div class="wide modehead"><h2 class="title">Any screen you have</h2></div>
+    </Wipe>
+    <div class="wide facts after">
+      <div><h3 class="sub">No graphics card</h3><p>A second renderer draws everything with the processor: glass and blur, or down to a mode without compositing for very slow computers.</p></div>
+      <div><h3 class="sub">Ink</h3><p>On e-ink, nothing fades or moves, and only what has changed is drawn. It takes exactly the inks that a panel has.</p></div>
+      <div><h3 class="sub">Every scale</h3><p>125, 150 or 210 percent: text and lines are drawn at just that size. Each screen can have its own.</p></div>
+    </div>
+  </section>)}
+
+  <section class="part tint phones" id="phone">
+    <div class="wide">
+      <div class="head"><h2 class="title">Also a phone</h2><p class="lead">There is no mobile edition. The same apps notice that the screen is small and that there are fingers. Sidebars become pages, dialogs come from below, and the keyboard suggests the next word.</p></div>
+      <div class="three">
+        <Pic name="phone/home" alt="The Home Screen of a phone with apps" frame="phone" sizes="(min-width: 900px) 300px, 60vw" />
+        <Pic name="phone/app" alt="Notes on a phone" frame="phone" sizes="(min-width: 900px) 300px, 60vw" />
+        <Pic name="phone/keyboard" alt="Writing with the on-screen keyboard" frame="phone" sizes="(min-width: 900px) 300px, 60vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="apps">
+    <div class="wide">
+      <div class="head"><h2 class="title">Fifty apps, in the box</h2><p class="lead">Mail, Calendar, Contacts, Files, Maps, Music and videos, Paint, a video editor, backups, virtual machines. They keep what is yours in ordinary files.</p></div>
+      <div class="apps">{apps.map(([id, name, what], i) => <div class={`a${i}`} data-rise><Pic name={`apps/${id}`} dark={`apps/${id}-dark`} alt={`${name} in BYO/OS`} sizes="(min-width: 900px) 590px, 94vw" /><p><b>{name}</b> {what}</p></div>)}</div>
+      <p class="links gap"><a href={to("/docs/")}>What each of them does</a></p>
+    </div>
+  </section>
+
+  <section class="part tint" id="yours">
+    <div class="wide pair">
+      <div class="col">
+        <h2 class="title">Your apps come along</h2>
+        <p class="lead">Firefox, GIMP, Steam: what is made for <strong>Wayland or X11</strong> runs next to ours. It gets the same windows, clipboard, menus, input methods and notifications, and GTK and Qt even get your theme.</p>
+        <p class="links"><a href={to("/docs/existing-apps/")}>Existing apps</a></p>
+      </div>
+      <Pic name="x11" alt="A program for X11 in a window of BYO/OS" sizes="(min-width: 900px) 560px, 94vw" />
+    </div>
+    <div class="wide browser">
+      <h3 class="sub">And a browser of its own</h3>
+      <p class="lead">With the engine of <a href="https://ladybird.org">Ladybird</a>, which is written from scratch and belongs to no advertiser. It is early, for both of us. Websites can be apps with their own windows, and mail is shown in the same engine with everything turned off that could tell on you.</p>
+    </div>
+  </section>
+
+  <section class="part black" id="together">
+    <div class="wide">
+      <div class="head"><h2 class="title">Your devices know each other.<br />Nobody else has to.</h2><p class="lead">They connect directly, or through a server that you choose, with keys that never leave them, and with encryption that a quantum computer can’t undo later. There is no account with us, as there is no us to have one with.</p></div>
+      <div class="together">
+        <div data-rise><h3>Copy here, paste there</h3><p>The clipboard is one clipboard, between all apps and all your devices. What you copied only leaves a device when you paste it.</p></div>
+        <div data-rise><h3>Go on where you were</h3><p>A note, a page or a route that is open on one is offered on the others. One press, and you are at the same place.</p></div>
+        <div data-rise><h3>Send it</h3><p>Files, text and links to your own devices, to friends, to anyone nearby with LocalSend, or as a link for any browser.</p></div>
+        <div data-rise><h3>Be somewhere else</h3><p>Open an app, a folder or the whole screen of another computer. If it has BYO/OS, you get its objects instead of pictures of them.</p></div>
+        <div data-rise><h3>One pointer</h3><p>Push it over the edge of the screen, and it is on the device next to it. A phone can be the trackpad, and any speaker can play what you hear.</p></div>
+        <div data-rise><h3>Family and friends</h3><p>Share a folder or a printer with a person, not with a server. Chat with them, and keep each other’s backups, which only the owner can read.</p></div>
+      </div>
+      <p class="links gap"><a href={to("/docs/apps/devices/")}>Connect your devices</a><a href={to("/developers/reference/connected/")}>How the keys work</a></p>
+    </div>
+  </section>
+
+  <Languages />
+
+  <section class="part tint" id="native">
+    <div class="wide">
+      <div class="head"><h2 class="title">Leave, and take your app with you</h2><p class="lead">With <strong>BYO Native</strong>, the same source is an app for Linux, macOS, Windows, iOS, Android and the web, with our look or with the real controls of the platform.</p></div>
+      {has("native/gallery-byo") && has("native/gallery-gtk") && <Wipe how="two" label="Where the two pictures meet" width={shots["native/gallery-byo"].width} height={shots["native/gallery-byo"].height} shots={[
+        { image: shots["native/gallery-gtk"], name: "GTK 4", alt: "The Control Gallery with the controls of GNOME" }, { image: shots["native/gallery-byo"], name: "BYO/OS", alt: "The Control Gallery with the controls of BYO/OS" }]} />}
+      <p class="links gap"><a href={to("/native/")}>BYO Native</a></p>
+    </div>
+  </section>
+
+  <section class="part wide" id="code">
+    <div class="pair">
+      <div class="col">
+        <h2 class="title">Any language. Rust first.</h2>
+        <p class="lead">If it can print, it can have a window. All of BYO/OS is written in <strong>Rust</strong>, so that is where the help is: a macro that checks the protocol when you compile, and a kit with everything that our own apps share.</p>
+        <p class="links"><a href={to("/developers/any-language/")}>In any language</a><a href={to("/developers/rust/")}>In Rust</a></p>
+      </div>
+      <div class="langs">
+        <div><span>Shell</span><Code lang="sh" theme={theme} code={`printf '\\e_B +text hi content="Hello" \\e\\\\'`} /></div>
+        <div><span>Python</span><Code lang="python" theme={theme} code={`print('\\x1b_B +text hi content="Hello" \\x1b\\\\', flush=True)`} /></div>
+        <div><span>Go</span><Code lang="go" theme={theme} code={`fmt.Print("\\x1b_B +text hi content=\\"Hello\\" \\x1b\\\\")`} /></div>
+        <div><span>Rust</span><Code lang="rust" theme={theme} code={`byo! { +text hi content="Hello" }`} /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <Balloons over={120} />
+    <div class="wide">
+      <h2 class="title">Now build your own</h2>
+      <p class="lead">Start it from a USB drive without changing anything, in a window of the system that you have, or as a whole system on Ubuntu, NixOS or Arch.</p>
+      <p class="go"><a class="button main" href={to("/download/")}>Download</a><a class="button" href={to("/specs/")}>Tech specs</a></p>
+    </div>
+  </section>
+</Base>
+<script>
+  const still = document.querySelector<HTMLButtonElement>(".still")!;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) still.hidden = true;
+  still.addEventListener("click", () => {
+    const paused = still.getAttribute("aria-pressed") !== "true";
+    still.setAttribute("aria-pressed", String(paused));
+    still.textContent = paused ? "Resume motion" : "Pause motion";
+    document.dispatchEvent(new CustomEvent("byo-pause", { detail: paused }));
+  });
+</script>
+<style>
+  .hero { background: var(--sky); padding-top: clamp(20px, 4vh, 48px); padding-bottom: clamp(44px, 7vw, 92px); }
+  .hero .words { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 64px); align-items: end; position: relative; z-index: 3; pointer-events: none; }
+  .hero .words :global(a), .hero .words button { pointer-events: auto; }
+  .say { display: grid; gap: 22px; } .go { display: flex; flex-wrap: wrap; gap: 12px; }
+  .still { position: absolute; right: var(--gutter); top: -44px; background: none; border: 0; padding: 8px 0; font-size: .84rem; color: var(--soft); cursor: pointer; } .still:hover { color: var(--ink); }
+  .big { padding-block: 0 clamp(56px, 8vw, 110px); }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 68px); align-items: center; }
+  .col { display: grid; gap: 20px; } .gap { margin-top: 44px; } .center { text-align: center; margin-top: 26px; }
+  .ssh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4.5vw, 68px); align-items: center; margin-block: clamp(44px, 6vw, 84px) 40px; } .ssh b { color: var(--yellow); font-weight: 500; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 32px clamp(28px, 4vw, 56px); margin-top: clamp(32px, 4.5vw, 60px); } .facts p { color: var(--soft); margin-top: 8px; }
+  .modes { padding-top: 40px; } .modehead { text-align: center; margin-bottom: 20px; } .modehead .title { font-size: clamp(1.9rem, 4vw, 3.2rem); } .after { padding-bottom: clamp(72px, 10vw, 130px); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: center; gap: clamp(18px, 4vw, 56px); align-items: start; }
+  .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 36px; } .apps p { margin-top: 14px; color: var(--soft); } .apps b { color: var(--ink); font: 650 1.12rem/1.3 var(--display); margin-right: 6px; }
+  .browser { margin-top: clamp(44px, 6vw, 84px); display: grid; gap: 10px; } .browser .lead { max-width: 52rem; }
+  .together { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 44px clamp(28px, 4vw, 60px); } .together h3 { font: 700 1.9rem/1.1 var(--display); letter-spacing: -.015em; } .together p { color: var(--soft); margin-top: 10px; }
+  .langs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; } .langs span { font: 650 1rem/1 var(--display); display: block; margin-bottom: 7px; } .langs :global(pre) { padding: 13px 16px; font-size: .8rem; }
+  .end { background: var(--sky); text-align: center; padding-block: 90px 110px; overflow: clip; } .end .wide { display: grid; gap: 20px; justify-items: center; position: relative; z-index: 3; margin-top: 30px; } .end .title { font-size: clamp(2.6rem, 7vw, 5.6rem); }
+  @media (max-width: 860px) {
+    .still { position: static; justify-self: start; }
+    .hero .words, .pair, .ssh { grid-template-columns: minmax(0, 1fr); } .turned .col { order: -1; } .apps { grid-template-columns: 1fr; }
+    .three { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(64vw, 280px); justify-content: start; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 40px; scroll-snap-type: x proximity; } .three :global(figure) { scroll-snap-align: center; }
+  }
+</style>

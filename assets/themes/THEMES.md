@@ -59,7 +59,7 @@ the specs there, and windows as in pictures of the [desktop mode of Android](htt
   left of a bar is a bit darker, so that one sees it on cards.
 
 It was made for the font Roboto, which the page Appearance in Settings [offers](../../services/COMPONENTS.md). Without it, text has our own. It
-recommends the flat [icons](../../services/icons/ICONS.md#paper) of the same name.
+recommends the flat [icons](../../services/icons/ICONS.md#themes) of the same name.
 
 Most have no switches, so those buttons are our own. The pictures of Mac OS 9 have no button that is held down, so its colors are those
 of other pressed things there.

@@ -1,0 +1,34 @@
+---
+import { render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { day, releases } from "../../lib/releases";
+import { to } from "../../lib/site";
+export async function getStaticPaths() {
+  const all = await releases();
+  return all.map((entry, i) => ({ params: { version: entry.data.version }, props: { entry, newer: all[i - 1], older: all[i + 1] } }));
+}
+const { entry, newer, older } = Astro.props;
+const { version, name, summary, date, cover, coverAlt } = entry.data;
+const { Content } = await render(entry);
+---
+<Base title={`BYO/OS ${version}`} description={summary} source={`website/src/content/releases/${entry.id}.mdx`}>
+  <article class="release">
+    <header class="wide">
+      <p class="when">{day(date)}</p>
+      <h1><span>{version}</span>{name && <i>{name}</i>}</h1>
+      <p class="lead">{summary}</p>
+      <p class="links"><a href={to("/download/")}>Download</a><a href={to("/docs/")}>User Guide</a></p>
+    </header>
+    <div class="wide cover"><Image src={cover} alt={coverAlt} widths={[780, 1216, 2048]} sizes="(min-width: 1300px) 1216px, 94vw" quality={88} loading="eager" /></div>
+    <div class="text"><Content /></div>
+    {(newer || older) && <nav class="wide links">{newer && <a href={to(`/releases/${newer.data.version}/`)}>BYO/OS {newer.data.version}</a>}{older && <a href={to(`/releases/${older.data.version}/`)}>BYO/OS {older.data.version}</a>}</nav>}
+  </article>
+</Base>
+<style>
+  header { padding-block: clamp(50px, 8vw, 100px) 40px; display: grid; gap: 18px; } .when { color: var(--soft); }
+  h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .14em; font: 700 clamp(6rem, 22vw, 17rem)/.8 var(--display); letter-spacing: -.05em; margin-left: -.04em; } h1 i { font: 400 .36em/1 var(--display); letter-spacing: -.02em; }
+  header .lead { max-width: 44rem; margin-top: 22px; } .cover :global(img) { width: 100%; border-radius: 12px; }
+  .text > :global(p) { max-width: calc(44rem + 2 * var(--gutter)); margin-inline: auto; padding: clamp(40px, 6vw, 80px) var(--gutter) 20px; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.5; }
+  nav { padding-bottom: 70px; }
+</style>

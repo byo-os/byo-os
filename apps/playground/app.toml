@@ -1,0 +1,11 @@
+# The playground of our website, see website/README.md. Its page says what to draw.
+id = "org.byo.Playground"
+program = "byo-playground"
+name = "Playground"
+comment = "Try the protocol of BYO/OS"
+categories = ["Development"]
+icon = "applications-development"
+entry = false
+
+services = []
+needs = []

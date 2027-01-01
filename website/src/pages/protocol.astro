@@ -1,0 +1,103 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import { to } from "../lib/site";
+import { byoLanguage, byoTheme } from "../lib/highlight.mjs";
+const code = { lang: byoLanguage as any, theme: byoTheme as any };
+const talk: [string, string, string][] = [
+  ["app", "+button save label=\"Save\"", "There is a button. What it looks like is up to others."],
+  ["desktop", "!press 0 save", "Someone has pressed it."],
+  ["app", "!ack press 0 handled=true\n@button save label=\"Saved\" disabled", "Heard, and here is what has changed: only that."],
+  ["desktop", "!close 0 main", "Someone closes the window."],
+  ["app", "!ack close 0 handled=true\n-app-window main", "It goes away, with everything in it."],
+];
+const signs: [string, string, string][] = [
+  ["+", "Create, or replace all props", "+view list class=\"flex-col\""], ["@", "Change some props", "@view list hidden ~class"],
+  ["-", "Remove, with everything inside", "-view list"], ["{ }", "What is inside", "+view list { +text a content=\"A\" }"],
+  ["::", "A slot of something that others draw", "::footer { +button ok label=\"OK\" }"], ["!", "An event, or its answer", "!press 0 ok"],
+  ["?", "A question", "?measure 0 list"], [".", "An answer, or a message without one", ".measure 0 width=300 height=200"],
+  ["#", "What a program wants to hear about", "#claim org.example.chart"],
+];
+---
+<Base title="The Protocol" description="Apps describe their interface in escape sequences on stdout. That is the whole SDK." source="website/src/pages/protocol.astro">
+  <section class="black top">
+    <div class="wide">
+      <h1 class="title">The SDK is printf</h1>
+      <p class="lead">A program in BYO/OS writes what it wants to have on the screen to stdout, and reads what people do from stdin. There is no library to link, no socket to find, and no binding to wait for.</p>
+      <div class="anatomy" role="img" aria-label="Escape, underscore, B, plus view hello class p-4, escape, backslash">
+        <span class="bit q"><b>ESC _ B</b><i>begins a message</i></span>
+        <span class="bit g"><b>+</b><i>what to do</i></span><span class="bit p"><b>view</b><i>the type</i></span><span class="bit y"><b>hello</b><i>its name</i></span>
+        <span class="bit"><b>class="p-4"</b><i>its props</i></span>
+        <span class="bit q"><b>ESC \</b><i>ends it</i></span>
+      </div>
+      <p class="small">Terminals ignore what they don’t know between <code>ESC _</code> and <code>ESC \</code>. The Kitty graphics protocol uses the same form with <code>G</code>, and BYO/OS understands that, too.</p>
+    </div>
+  </section>
+  <section class="part wide">
+    <div class="head"><h2 class="title">A conversation</h2><p class="lead">This is everything that is said from a button that appears until its window closes.</p></div>
+    <ol class="talk">
+      {talk.map(([who, text, what]) => <li class={who} data-rise><span class="who">{who === "app" ? "App" : "Desktop"}</span><Code code={text} {...code} /><p class="small">{what}</p></li>)}
+    </ol>
+  </section>
+  <section class="part tint">
+    <div class="wide">
+      <div class="head"><h2 class="title">Nine signs</h2><p class="lead">That is all there is to learn. Types are only words, and anyone can add their own.</p></div>
+      <div class="signs">{signs.map(([s, what, e]) => <div><code class="sign">{s}</code><p>{what}</p><Code code={e} {...code} /></div>)}</div>
+    </div>
+  </section>
+  <section class="part wide two">
+    <div>
+      <h2 class="title">Who draws a button?</h2>
+      <p class="lead">Not the app, and not the compositor. A program that has said <code>#claim button</code> is asked what this button consists of, and answers with things that can be drawn.</p>
+      <p class="lead">Exchange that program, and every button in the system is yours. Windows, text fields, lists, icons and menus work like that, too.</p>
+      <p class="links"><a href={to("/developers/daemons/")}>Write a daemon</a></p>
+    </div>
+    <div class="stack">
+      <Code code={`// The compositor is never asked about buttons.\n?expand 0 notes:save kind=button label="Save"`} {...code} />
+      <Code code={`.expand 0 {\n  +view root class="skin-button px-control h-control" {\n    +text label content="Save"\n  }\n}`} {...code} />
+    </div>
+  </section>
+  <section class="part black">
+    <div class="wide two">
+      <div>
+        <h2 class="title">It goes wherever a terminal goes</h2>
+        <p class="lead">What can carry stdin and stdout can carry an app. SSH can. So the app is there, and its window is here: drawn by your computer, in your theme, and as sharp as all others.</p>
+        <p class="links"><a href={to("/developers/remote/")}>Apps over a network</a></p>
+      </div>
+      <div class="stack">
+        <Code code="byo-attach ./my-app" lang="sh" theme={byoTheme as any} />
+        <Code code="byo-attach ssh server ./my-app" lang="sh" theme={byoTheme as any} />
+        <Code code="byo-attach docker run -i my-app" lang="sh" theme={byoTheme as any} />
+      </div>
+    </div>
+  </section>
+  <section class="part wide">
+    <div class="head"><h2 class="title">What follows from it</h2></div>
+    <div class="follows">
+      <div><h3 class="sub">Crashes are boring</h3><p>The orchestrator knows every object and its current props. If the compositor crashes, a new one gets them all, and apps never hear of it.</p></div>
+      <div><h3 class="sub">Changes are whole</h3><p>What is in one message happens in one frame. Nobody sees a window with its new size and its old content.</p></div>
+      <div><h3 class="sub">You can read it</h3><p>To see what a program does, look at its output. To test one, compare text with text.</p></div>
+      <div><h3 class="sub">It has rules</h3><p>A program can only change what is its own. What it may hear of others is in a list that you can read and change.</p></div>
+      <div><h3 class="sub">Several can watch</h3><p>A second compositor, a recorder or a screen reader gets the same tree as the first one.</p></div>
+      <div><h3 class="sub">Large things go around it</h3><p>Frames of videos and games are in shared memory. Only where they are is said in text.</p></div>
+    </div>
+    <p class="links end"><a href={to("/developers/first-app/")}>Write your first app</a><a href={to("/developers/reference/commands/")}>All commands</a><a href={to("/developers/reference/grammar/")}>The grammar</a></p>
+  </section>
+</Base>
+<style>
+  .top { padding-block: clamp(64px, 10vw, 130px) clamp(56px, 8vw, 100px); } .top .wide { display: grid; gap: 26px; }
+  .top .title { font-size: clamp(2.8rem, 8vw, 6.4rem); }
+  .top > .wide > .small { max-width: 44rem; }
+  .anatomy { display: flex; flex-wrap: wrap; gap: 26px clamp(10px, 1.6vw, 22px); font-family: var(--mono); font-size: clamp(1.15rem, 2.55vw, 2.1rem); margin-block: 30px 16px; }
+  .bit b { font-weight: 500; white-space: nowrap; } .bit i { display: block; font: 400 .84rem/1.3 var(--body); color: var(--soft); border-top: 2px solid currentColor; margin-top: 9px; padding-top: 7px; }
+  .bit.g b { color: var(--green); } .bit.p b { color: #ff6f94; } .bit.y b { color: var(--yellow); } .bit.q b { color: #7f8694; }
+  .talk { list-style: none; padding: 0; display: grid; gap: 20px; max-width: 62rem; margin-inline: auto; }
+  .talk li { display: grid; gap: 8px; width: min(100%, 35rem); } .talk .desktop { margin-left: auto; } .who { font: 650 1.05rem/1 var(--display); }
+  .signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 34px 30px; }
+  .signs > div { display: grid; grid-template-columns: 3.2rem 1fr; align-items: center; gap: 8px 6px; } .signs p { font-weight: 600; line-height: 1.35; }
+  .signs :global(pre) { grid-column: 1 / -1; padding: 12px 16px; font-size: .8rem; } .sign { font-size: 2rem; line-height: 1; font-weight: 600; letter-spacing: -.12em; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vw, 76px); align-items: center; } .two > div:first-child { display: grid; gap: 18px; }
+  .stack { display: grid; gap: 12px; } .lead code { color: var(--ink); }
+  .follows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 38px 44px; } .follows p { color: var(--soft); margin-top: 8px; } .end { margin-top: 56px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,110 @@
+---
+import Base from "../layouts/Base.astro";
+import { to } from "../lib/site";
+const specs: [string, [string, string][]][] = [
+  ["What you need", [
+    ["Processor", "64 bits, <code>x86_64</code> or <code>aarch64</code>. The Arch edition is for <code>x86_64</code> only."],
+    ["Graphics", "Any card with a Vulkan driver, or none: then the processor draws everything."],
+    ["Disk", "26 GB or more for a whole system. The NixOS edition needs the internet while it installs."],
+    ["Secure Boot", "Works with the Ubuntu edition. Turn it off for Arch and NixOS."],
+    ["To look at it only", "Linux or macOS, and a window."],
+  ]],
+  ["Display", [
+    ["Compositor", "Bevy and wgpu, on the GPU, or our own renderer for the processor"],
+    ["Runs on", "A Linux console by itself (KMS or a framebuffer), or as a window of Wayland, X11 or macOS"],
+    ["Scale", "Any step, drawn at exactly that size. A scale of its own for each screen"],
+    ["Color", "sRGB, wide gamut, and HDR on the GPU"],
+    ["Few colors", "65,536, 256, 16 or 2 colors, shades of gray, and any list of inks"],
+    ["E-ink", "Draws only what has changed, without motion. The driver of a panel is a separate program"],
+    ["Screens", "Several, real or virtual, and turned"],
+  ]],
+  ["Interface", [
+    ["Layout", "Flexbox and grid, in the syntax of Tailwind CSS"],
+    ["Effects", "Blur, glass, shadows, relief, 3D layers with physically based materials, springs and transitions"],
+    ["Themes", "Ours in light and dark, 14 in the manner of other systems, and your own as one file"],
+    ["Icons", "Our own in several styles, and icon themes of freedesktop.org"],
+    ["Devices", "Desktop, tablet and phone, in the same system"],
+  ]],
+  ["Input", [
+    ["Devices", "Keyboard, mouse, trackpad and touch. Several people can have a pointer and a focus each"],
+    ["Input methods", "Korean, Japanese, Chinese (Pinyin and Zhuyin), U.S. International, and those for Wayland such as Fcitx"],
+    ["On-screen keyboard", "For phones and tablets, with suggestions, and one with all keys for desktops"],
+    ["Text", "Scripts and directions mixed in one line, color emoji, ligatures"],
+  ]],
+  ["Apps", [
+    ["Included", "More than 50, from Files and Mail to a video editor"],
+    ["Wayland and X11", "In the same windows, with the same clipboard, menus and notifications"],
+    ["Browser", "With the engine of Ladybird. It is as young as that is"],
+    ["From other computers", "Single apps or whole sessions, over SSH or a connection of your own devices"],
+  ]],
+  ["Devices and people", [
+    ["Connections", "Directly between devices. A server of your own is possible, and never necessary on a local network"],
+    ["Encryption", "TLS 1.3 with X25519MLKEM768, and accounts with Ed25519 and ML-DSA-87"],
+    ["Together", "Clipboard, files, notifications, what you were doing, settings, printers, pointer, keyboard and sound"],
+  ]],
+  ["Protocol", [
+    ["Transport", "APC escape sequences (ECMA-48) over stdin and stdout"],
+    ["Images", "The Kitty graphics protocol, and shared memory"],
+    ["Languages", "All that can write to stdout. Rust has libraries of ours"],
+  ]],
+  ["License", [["Code", "MIT or Apache 2.0, as you prefer"], ["What others made", "Listed in the app Licenses, with their terms"]]],
+];
+const faq: [string, string, string][] = [
+  ["ready", "Is it ready for every day?", `<p>It is version 0.1, so expect gaps and crashes. If a part crashes, it starts again, and usually gets back what was on the screen. Keep backups, and begin with a <a href="${to("/docs/try/")}">USB drive or a window</a>.</p>`],
+  ["os", "Is it an operating system or a desktop?", `<p>The desktop, its services and its apps are ours. The kernel, drivers and packages are those of Ubuntu, NixOS or Arch. The three <a href="${to("/download/")}">editions</a> put both together. You can also add the desktop to a system that you have.</p>`],
+  ["escape", "Is it really all escape sequences?", `<p>Yes. Apps describe their interface in text on stdout, and get events on stdin. Pixels of videos and games are in shared memory, and only where they are goes through stdout. See <a href="${to("/protocol/")}">the protocol</a>.</p>`],
+  ["slow", "Isn’t text slow?", `<p>An app describes each thing once, and then only says what changes. Scrolling, motion and hovering need no messages at all, as they happen in the compositor. So there is little to read.</p>`],
+  ["wayland", "Is it a Wayland compositor?", `<p>Not at heart. A service, <code>byo-wayland</code>, is one for the apps that need it, and makes ordinary windows of theirs. X11 apps run in the same way.</p>`],
+  ["run", "Will my apps run?", `<p>Most apps for Wayland and X11 do, and Windows programs with Wine. Something that is made for one other desktop, such as its settings or extensions, doesn’t. <a href="${to("/docs/existing-apps/")}">More about existing apps</a></p>`],
+  ["gpu", "Do I need a good graphics card?", `<p>No. Without one, the processor draws the same interface. On slow computers, you can turn off blur, or compositing as a whole.</p>`],
+  ["ladybird", "Is the browser good enough for everything?", `<p>Not yet. Ladybird is a new engine, and some websites don’t work in it. Firefox and Chromium run as usual.</p>`],
+  ["data", "What does it send home?", `<p>Nothing. There is no telemetry. Weather, stocks, maps and others ask before they use a service for the first time, and say what it gets. <a href="${to("/docs/privacy/")}">Privacy</a></p>`],
+  ["language", "Which languages does it speak?", `<p>You can read and write in any script today. The interface of 0.1 itself is in English. Translations, and layouts from right to left, are being worked on.</p>`],
+  ["rust", "Do I have to write Rust?", `<p>No. The <a href="${to("/developers/first-app/")}">first example</a> is in Python, and many are shell scripts. Rust has the most help, as all of BYO/OS is written in it. Building for phones with BYO Native needs Rust for now.</p>`],
+  ["name", "What does BYO mean?", `<p>Build Your Own. Or bring, bake, brew or boot it. Everything that one sees is made by a program that can be exchanged for one of yours.</p>`],
+  ["help", "How can I help?", `<p>Try it, and <a href="https://github.com/byo-os/byo-os/issues">tell us</a> what breaks. Themes, icons, libraries for other languages and packages for other distributions are good first things to make.</p>`],
+];
+---
+<Base title="Tech Specs and FAQ" description="What BYO/OS needs, what it can do, and answers to common questions." source="website/src/pages/specs.astro">
+  <section class="wide start">
+    <h1 class="title">Tech specs</h1>
+    <p class="lead">For version 0.1. <a href="#faq">Skip to common questions</a></p>
+  </section>
+  <section class="wide">
+    {specs.map(([name, rows]) => (
+      <div class="group">
+        <h2 class="sub">{name}</h2>
+        <dl>{rows.map(([k, v]) => <div><dt>{k}</dt><dd set:html={v} /></div>)}</dl>
+      </div>))}
+  </section>
+  <section class="part tint faq" id="faq">
+    <div class="wide">
+      <h2 class="title">Common questions</h2>
+      <div class="all">
+        {faq.map(([id, q, a]) => <details id={id}><summary>{q}</summary><div class="answer" set:html={a} /></details>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  // A link to a question opens it.
+  const open = () => { const e = location.hash && document.getElementById(location.hash.slice(1)); if (e instanceof HTMLDetailsElement) { e.open = true; e.scrollIntoView(); } };
+  addEventListener("hashchange", open); open();
+</script>
+<style>
+  .start { padding-block: clamp(56px, 9vw, 110px) 30px; display: grid; gap: 14px; }
+  .group { display: grid; grid-template-columns: 15rem 1fr; gap: 12px 40px; border-top: 1px solid var(--ink); padding-block: 22px 46px; }
+  dl > div { display: grid; grid-template-columns: 12rem 1fr; gap: 4px 28px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  dl > div:first-child { padding-top: 2px; }
+  dt { font-weight: 600; } dd { color: var(--soft); } dd :global(code) { color: var(--ink); }
+  .faq { margin-top: 50px; }
+  .all { max-width: 52rem; margin-top: 34px; }
+  details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; font: 600 1.18rem/1.4 var(--display); padding: 17px 40px 17px 0; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font: 400 1.4rem/1.3 var(--mono); transition: rotate .3s var(--spring); }
+  details[open] summary::after { rotate: 45deg; }
+  .answer { padding-bottom: 22px; max-width: 44rem; color: var(--soft); } .answer :global(a) { color: var(--ink); }
+  @media (max-width: 860px) { .group { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { dl > div { grid-template-columns: 1fr; } }
+</style>

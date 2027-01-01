@@ -1,0 +1,8 @@
+---
+// A picture of the system by its name. What hasn't been taken yet is only missing, and said when the site is built.
+import Shot from "./Shot.astro";
+import { shots } from "../lib/shots";
+const { name, dark, ...more } = Astro.props;
+if (!shots[name]) console.warn(`There is no picture ${name}. Take it with shots/take.py.`);
+---
+{shots[name] && <Shot src={shots[name]} dark={dark ? shots[dark] : undefined} {...more} />}

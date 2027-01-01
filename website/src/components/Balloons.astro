@@ -1,0 +1,19 @@
+---
+import { to } from "../lib/site";
+interface Props { first?: boolean; over?: number; class?: string }
+const { first, over = 160, class: name } = Astro.props;
+---
+<byo-balloons base={to("/balloons/")} over={over} class={name} aria-hidden="true">
+  {["B", "Y", "O"].map((l) => <img src={to(`/balloons/${l}-12.webp`)} data-letter={l} class={l} width="720" height="720" alt="" draggable="false" loading={first ? "eager" : "lazy"} fetchpriority={first ? "high" : "auto"} />)}
+</byo-balloons>
+<script>import "../scripts/balloons";</script>
+<style is:global>
+  byo-balloons { display: block; position: relative; height: calc(var(--balloon) * 1.02); --balloon: min(39vw, 33rem, 62svh); --string: 90 98 112; z-index: 2; }
+  [data-look="dark"] byo-balloons, .black byo-balloons { --string: 214 220 230; }
+  byo-balloons img { position: absolute; width: var(--balloon); max-width: none; height: var(--balloon); user-select: none; -webkit-user-select: none; }
+  byo-balloons .B { left: calc(50% - var(--balloon) * 1.2); top: 2%; rotate: -5deg; }
+  byo-balloons .Y { left: calc(50% - var(--balloon) * .53); top: -5%; rotate: 3deg; }
+  byo-balloons .O { left: calc(50% + var(--balloon) * .17); top: 5%; rotate: 5deg; }
+  byo-balloons.floats img { visibility: hidden; }
+  byo-balloons canvas { position: absolute; left: 0; width: 100%; pointer-events: none; }
+</style>

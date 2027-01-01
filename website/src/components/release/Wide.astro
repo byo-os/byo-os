@@ -1,0 +1,8 @@
+---
+const { title } = Astro.props;
+---
+<section class="rw"><div class="wide"><h2 class="title">{title}</h2><div class="body"><slot /></div></div></section>
+<style is:global>
+  .rw { padding-block: clamp(60px, 9vw, 120px); } .rw:nth-of-type(odd) { background: var(--tint); }
+  .rw .title { max-width: 46rem; margin-bottom: 16px; } .rw .body > p { max-width: 40rem; font-size: 1.15rem; color: var(--soft); margin-bottom: 36px; }
+</style>

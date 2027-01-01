@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { day, releases } from "../../lib/releases";
+import { repo, to } from "../../lib/site";
+const all = await releases();
+---
+<Base title="Releases" description="What is new in each version of BYO/OS." source="website/src/pages/releases/index.astro">
+  <div class="wide page">
+    <h1 class="title">Releases</h1>
+    {all.map(({ data: r }) => (
+      <a class="one" href={to(`/releases/${r.version}/`)}>
+        <Image src={r.cover} alt="" widths={[600, 1100]} sizes="(min-width: 900px) 600px, 94vw" quality={84} />
+        <div><p class="small">{day(r.date)}</p><h2>{r.version}{r.name && ` ${r.name}`}</h2><p class="lead">{r.summary}</p></div>
+      </a>))}
+    <p class="small">Every change, as it happens: <a href={`${repo}/commits/main`}>commits</a>. New versions are also in a <a href={to("/releases/feed.xml")}>feed</a>.</p>
+  </div>
+</Base>
+<style>
+  .page { padding-block: clamp(50px, 8vw, 100px); display: grid; gap: 48px; }
+  .one { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; text-decoration: none; } .one:hover { color: inherit; } .one:hover h2 { text-decoration: underline; text-decoration-color: var(--pink); }
+  .one :global(img) { border-radius: 10px; width: 100%; } h2 { font: 700 clamp(2.4rem, 5vw, 4rem)/1 var(--display); letter-spacing: -.03em; margin: 6px 0 14px; }
+  @media (max-width: 860px) { .one { grid-template-columns: 1fr; } }
+</style>

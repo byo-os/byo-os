@@ -1,0 +1,63 @@
+---
+import { Code } from "astro:components";
+import Base from "../layouts/Base.astro";
+import Wipe from "../components/Wipe.astro";
+import { byoTheme } from "../lib/highlight.mjs";
+import { repo, to } from "../lib/site";
+import { shots } from "../lib/shots";
+const theme = byoTheme as any;
+const platforms: [string, string, string, string][] = [
+  ["byo", "BYO/OS", "Bevy and wgpu, or the processor", "Linux, macOS, Windows"], ["gtk", "GNOME", "GTK 4 and libadwaita", "Linux"], ["qt", "KDE and others", "Qt 6", "Linux"],
+  ["macos", "macOS", "SwiftUI with AppKit", "macOS"], ["ios", "iOS", "SwiftUI with UIKit", "iPhone and iPad"], ["win32", "Windows", "Common controls and Direct2D", "Windows"],
+  ["winui", "Windows 11", "WinUI 3", "Windows"], ["android", "Android", "Jetpack Compose, Material 3", "phones and tablets"], ["web", "Web", "HTML and CSS", "browsers with threads"],
+];
+const pair = (app: string) => [shots[`native/${app}-byo`], shots[`native/${app}-gtk`]].every(Boolean);
+---
+<Base title="BYO Native" description="Write an app once, and run it on Linux, macOS, Windows, iOS, Android and the web, with our look or that of the platform." source="website/src/pages/native.astro">
+  <section class="wide start">
+    <h1 class="title">Write it once.<br />Let each platform draw it.</h1>
+    <div class="by">
+      <p class="lead">An app for BYO/OS only says that there is a button. So who draws that button can change: our compositor on our desktop, or GTK, SwiftUI, Jetpack Compose, WinUI or a browser elsewhere.</p>
+      <p class="links"><a href={to("/developers/native/")}>Build your first one</a></p>
+    </div>
+  </section>
+  {pair("gallery") && (
+    <section class="wide"><Wipe how="two" label="Where the two pictures meet" width={shots["native/gallery-byo"].width} height={shots["native/gallery-byo"].height} shots={[
+      { image: shots["native/gallery-gtk"], name: "GTK 4", alt: "The same page of the Control Gallery with the controls of GNOME" },
+      { image: shots["native/gallery-byo"], name: "BYO/OS", alt: "A page of the Control Gallery with the controls of BYO/OS" }]} />
+      <p class="small cap">One program, built for two hosts on Linux. Not a line of the app knows which one it runs in.</p></section>)}
+  <section class="part wide two">
+    <div class="words"><h2 class="title">Not a lookalike</h2><p class="lead">With the look of the platform, buttons, switches, fields and menus are its own widgets, not drawings of them. They follow its settings, and have its screen readers and its keyboard habits.</p>
+      <p class="lead">What the platform has no widget for, such as a map, or what isn’t done yet, is drawn by us in colors and sizes that fit. So nothing is ever missing.</p></div>
+    <div class="stack">
+      <Code lang="sh" theme={theme} code={`byo-native run gtk notes             # GNOME’s controls\nbyo-native run gtk notes --look byo  # ours, in any theme\nbyo-native run android notes         # on the phone that is connected\nbyo-native run web notes             # in a browser`} />
+    </div>
+  </section>
+  <section class="part black">
+    <div class="wide">
+      <div class="head"><h2 class="title">Nine hosts, one engine</h2><p class="lead">Layout, focus, scrolling, motion and events are the same code everywhere. Only drawing and widgets are written for a platform, which keeps that part small.</p></div>
+      <table><thead><tr><th>Name</th><th>Looks like</th><th>Made with</th><th>Runs on</th></tr></thead><tbody>
+        {platforms.map(([id, look, what, where]) => <tr><td><code>{id}</code></td><td>{look}</td><td>{what}</td><td>{where}</td></tr>)}
+      </tbody></table>
+      <p class="small">All of this is young. Each host has a list of what it can’t do yet, for example <a href={`${repo}/blob/main/platforms/gtk/README.md#what-isnt-there`}>GTK</a>, <a href={`${repo}/blob/main/platforms/web/README.md#what-is-missing`}>the web</a> and <a href={`${repo}/blob/main/platforms/android/README.md`}>Android</a>.</p>
+    </div>
+  </section>
+  <section class="part wide two">
+    <div class="words"><h2 class="title">One file says it all</h2><p class="lead">The name, the icon, which services the app needs and what it has to ask for. The tool makes a manifest, a property list, an installer or a desktop entry from it, whatever the platform wants.</p><p class="links"><a href={to("/developers/native/apps/")}>All of app.toml</a></p></div>
+    <Code lang="toml" theme={theme} code={`id = "org.example.Recipes"\nprogram = "recipes"\nname = "Recipes"\ncomment = "Keep your recipes"\nservices = ["files"]\nneeds = ["own-files"]`} />
+  </section>
+  <section class="part tint">
+    <div class="wide"><div class="head"><h2 class="title">The desktop comes along, in pieces</h2><p class="lead">An app that runs alone still talks to the same services, through the same orchestrator. Only those that it needs are there. On phones and in browsers, all of them are threads of one process.</p></div>
+      <div class="chain" role="img" aria-label="App, orchestrator, services and host, connected in a row"><span>your app</span><i></i><span>orchestrator</span><i></i><span>controls, text, windows…</span><i></i><span>host</span></div>
+      <p class="links"><a href={to("/developers/native/platforms/")}>How it works</a><a href={to("/developers/native/tool/")}>The tool</a><a href={to("/developers/rust/")}>Apps in Rust</a></p></div>
+  </section>
+</Base>
+<style>
+  .start { padding-block: clamp(56px, 9vw, 120px) clamp(44px, 6vw, 80px); display: grid; gap: 30px; }
+  .start .title { font-size: clamp(2.6rem, 7.4vw, 6.2rem); line-height: .97; } .by { display: grid; gap: 16px; }
+  .cap { margin-top: 16px; text-align: center; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 5vw, 76px); align-items: center; } .words { display: grid; gap: 18px; }
+  .black .small { margin-top: 24px; } .black table { display: block; overflow-x: auto; } .black td { white-space: nowrap; padding-right: 48px; }
+  .chain { display: flex; align-items: center; margin-bottom: 40px; font-family: var(--mono); font-size: .92rem; } .chain span { border: 1.5px solid var(--ink); padding: 14px 18px; border-radius: 8px; background: var(--page); } .chain i { flex: 1; min-width: 14px; height: 1.5px; background: var(--ink); }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .chain { flex-direction: column; align-items: stretch; text-align: center; } .chain i { flex: none; width: 1.5px; height: 18px; align-self: center; } }
+</style>
