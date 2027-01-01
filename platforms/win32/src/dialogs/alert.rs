@@ -263,12 +263,12 @@ pub(super) fn show(alert: &Alert, owner: Option<HWND>, name: &str, link: &Arc<Li
 
 unsafe extern "system" fn called(
     window: HWND,
-    what: TASKDIALOG_NOTIFICATIONS,
+    what: u32,
     _: WPARAM,
     _: LPARAM,
     given: isize,
 ) -> HRESULT {
-    if what == TDN_CREATED {
+    if what == TDN_CREATED.0 as u32 {
         // SAFETY: that is what `show` gives, which waits for the dialog.
         let given = unsafe { &*(given as *const Given) };
         let page = Page {

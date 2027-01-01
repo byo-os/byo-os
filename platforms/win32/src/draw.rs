@@ -117,17 +117,17 @@ fn rect_f([x, y, w, h]: [f32; 4]) -> D2D_RECT_F {
 
 fn matrix(to: &Affine) -> Matrix3x2 {
     Matrix3x2 {
-        M11: to.m[0],
-        M12: to.m[1],
-        M21: to.m[2],
-        M22: to.m[3],
-        M31: to.x,
-        M32: to.y,
+        m11: to.m[0],
+        m12: to.m[1],
+        m21: to.m[2],
+        m22: to.m[3],
+        m31: to.x,
+        m32: to.y,
     }
 }
 
 fn point(x: f32, y: f32) -> Vector2 {
-    Vector2 { X: x, Y: y }
+    Vector2 { x, y }
 }
 
 /// Blue, green, red and alpha, which is multiplied in
