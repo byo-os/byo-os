@@ -24,8 +24,8 @@ any effect as a whole, and if it moves, nothing in it is drawn again.
 
 With `direct`, there is only one picture, as in Windows 95 or X11 before there were compositors. Where something has changed, or was
 covered and isn't any more, everything that one sees there is drawn again, from the front to the back. Whatever moves is copied within
-the picture. Programs don't notice any of it, as the compositor knows the whole tree. It needs the least memory, but effects are only
-about the same:
+the picture. Programs don't notice any of it, as the compositor knows the whole tree. It needs no memory
+for pictures of groups, but is not always faster than `plain`, which can move a whole group at once. Effects are only about the same:
 
 - each view in something with opacity has that opacity itself, so they shine through each other
 - a `drop-shadow` is the shadow of the box
