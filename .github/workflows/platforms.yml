@@ -257,6 +257,41 @@ jobs:
           done
           rm -f shots/log
           [ -z "${is_bad:-}" ]
+      - name: Use one of them
+        run: |
+          id=$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump packagename target/native/android/reminders/*.apk)
+          picture() { sleep 3; adb exec-out screencap -p > "shots/use-$1.png"; }
+          start() { adb shell am force-stop "$id"; adb logcat -c || true; adb shell am start -W -n "$id/org.byo.host.MainActivity"; sleep 12; }
+          # What a screen reader finds there, by its name
+          press() {
+            adb shell uiautomator dump /sdcard/ui.xml > /dev/null; adb exec-out cat /sdcard/ui.xml > shots/ui.xml
+            at=$(python3 -c '
+          import re, sys, xml.etree.ElementTree as tree
+          for node in tree.parse("shots/ui.xml").iter("node"):
+              if sys.argv[1] in (node.get("content-desc"), node.get("text")):
+                  a, b, c, d = map(int, re.findall(r"\d+", node.get("bounds")))
+                  print((a + c) // 2, (b + d) // 2)
+                  break
+          else:
+              sys.exit("nothing is called " + sys.argv[1])' "$1")
+            adb shell input tap $at
+          }
+          adb shell cmd uimode night no
+          start
+          press Search; picture search
+          adb shell input text milk; picture typed
+          # The first one only takes away the keyboard.
+          adb shell input keyevent KEYCODE_BACK; picture back-1
+          adb shell input keyevent KEYCODE_BACK; picture back-2
+          adb shell pidof -s "$id"
+          adb shell settings put system accelerometer_rotation 0
+          adb shell settings put system user_rotation 1; picture turned
+          adb shell settings put system user_rotation 0; picture turned-back
+          adb shell pidof -s "$id"
+          adb shell cmd locale set-app-locales "$id" --locales ar
+          start; picture arabic
+          adb shell pidof -s "$id"
+          adb logcat -d -s byo AndroidRuntime > shots/use.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
