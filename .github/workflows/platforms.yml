@@ -298,7 +298,7 @@ jobs:
           (cd target/native/winui/gallery && cmd //c gallery.cmd) > shots/dark.log 2>&1 < /dev/null
           sleep 15
           screen dark
-          hands 'press 25 52' 'picture dark-1' 'keys {ESC}'
+          hands 'press 25 52' 'picture dark-1' 'keys {ESC}' 'press 60 212' 'wait 500' 'picture dark-2'
           taskkill //F //IM byo-orchestrator.exe || true
           $is_good
       - uses: actions/upload-artifact@v4

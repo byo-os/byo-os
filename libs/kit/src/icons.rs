@@ -597,12 +597,13 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     }
 }
 
-/// A symbol of the system
+/// A symbol of the system, of which only the shape counts
 fn of_system(names: &str, size: u32) -> Option<Picture> {
     #[cfg(target_vendor = "apple")]
-    return decode(&crate::sf_symbols::draw(names, size)?, size);
+    let picture = decode(&crate::sf_symbols::draw(names, size)?, size);
     #[cfg(not(target_vendor = "apple"))]
-    decode(crate::windows_symbols::draw(names)?.as_bytes(), size)
+    let picture = decode(crate::windows_symbols::draw(names)?.as_bytes(), size);
+    Some(picture?.painted([GRAY; 3]))
 }
 
 /// An icon by a name that says which set it is from: `sf:arrow.left` for symbols, `fd:go-previous`
