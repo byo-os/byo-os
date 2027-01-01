@@ -121,11 +121,15 @@ fn style(state: &WindowState) -> WINDOW_STYLE {
     style
 }
 
-/// Dialogs have no icon in their title bar, and no menu bar.
+/// Dialogs have no icon in their title bar, and no menu bar. Those next to a window that can still be used are panels, whose title bar
+/// is smaller.
 fn more_style(state: &WindowState) -> WINDOW_EX_STYLE {
-    match state.parent.is_some() && Frame::of(state, false) == Frame::System {
+    if state.parent.is_none() || Frame::of(state, false) != Frame::System {
+        return WINDOW_EX_STYLE(0);
+    }
+    match state.is_modal {
         true => WS_EX_DLGMODALFRAME,
-        false => WINDOW_EX_STYLE(0),
+        false => WS_EX_TOOLWINDOW,
     }
 }
 
@@ -314,7 +318,7 @@ pub fn set_style(window: HWND, state: &WindowState, owner: Option<HWND>) {
         SetWindowLongPtrW(window, GWL_STYLE, next.0 as isize);
         // Windows has others there, such as whether it is above all windows.
         let now = WINDOW_EX_STYLE(GetWindowLongPtrW(window, GWL_EXSTYLE) as u32);
-        let next = now & !WS_EX_DLGMODALFRAME | more_style(state);
+        let next = now & !(WS_EX_DLGMODALFRAME | WS_EX_TOOLWINDOW) | more_style(state);
         SetWindowLongPtrW(window, GWL_EXSTYLE, next.0 as isize);
         SetWindowLongPtrW(
             window,

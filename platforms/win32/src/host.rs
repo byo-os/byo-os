@@ -498,6 +498,7 @@ impl Host {
         if before.is_resizable != now.is_resizable
             || before.can_minimize != now.can_minimize
             || before.parent != now.parent
+            || before.is_modal != now.is_modal
             || has_other_frame
         {
             let owner = now.parent.and_then(|id| self.handle(id));
