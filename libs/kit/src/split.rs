@@ -165,15 +165,15 @@ pub fn go<I>(page: &mut Page<I>, route: &str) {
 /// which has to be patched if the panes change.
 pub fn side_class(panes: Panes) -> &'static str {
     match panes {
-        Panes::Both => "w-full h-full flex-col bg-raised rounded-l-concentric",
-        _ => "w-full h-full flex-col bg-raised rounded-concentric",
+        Panes::Both => "w-full h-full flex-col skin-sidebar-back rounded-l-concentric",
+        _ => "w-full h-full flex-col skin-sidebar-back rounded-concentric",
     }
 }
 
 fn class_below(panes: Panes) -> &'static str {
     match panes {
-        Panes::Both => "w-full h-full flex-col bg-raised rounded-bl-concentric",
-        _ => "w-full h-full flex-col bg-raised rounded-b-concentric",
+        Panes::Both => "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric",
+        _ => "w-full h-full flex-col skin-sidebar-back rounded-b-concentric",
     }
 }
 

@@ -698,6 +698,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("source-list", ""),
     // All of the pane of a `navigation-view` that this is in
     ("sidebar", ""),
+    // What fills it in most apps, on top of that
+    ("sidebar-back", "bg-raised"),
     ("side-item", "rounded-lg"),
     ("side-item-selected", "bg-control"),
     // The same if the platform draws the row itself: only what colors the things in it have

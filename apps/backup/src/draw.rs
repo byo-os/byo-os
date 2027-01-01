@@ -131,7 +131,7 @@ pub fn window(page: &mut Page) {
             page.put_with("view", "rest", &rest, |page| {
                 page.put_with("navigation-view", "nav", &navigation(None), |page| {
                     page.slot("sidebar", |page| {
-                        let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
+                        let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
                         page.view("side", class, |page| {
                             let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                             page.put("source-list", "places", &list);

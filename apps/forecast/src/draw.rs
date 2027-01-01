@@ -119,7 +119,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
     page.view("side", class, |page| {
         let list = [
             val("count", "0"),

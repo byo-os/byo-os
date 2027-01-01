@@ -230,9 +230,9 @@ pub fn all(book: &mut Book, page: &mut Page) {
     // The kinds of fonts aren't a step of their own.
     split::allow_back(page, false);
     let class = match (is_narrow, has_side) {
-        (true, _) => "w-full h-full flex-col bg-raised rounded-concentric",
+        (true, _) => "w-full h-full flex-col skin-sidebar-back rounded-concentric",
         (_, true) => "w-full h-full flex-col",
-        _ => "w-full h-full flex-col bg-raised rounded-l-concentric",
+        _ => "w-full h-full flex-col skin-sidebar-back rounded-l-concentric",
     };
     page.patch("view", "left", &[val("class", class)]);
     // The grid takes all the space that what is next to it leaves.

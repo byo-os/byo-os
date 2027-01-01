@@ -1222,7 +1222,7 @@ fn draw_window(book: &BookWindow, page: &mut Page) {
             page.put_with("view", &id("rest"), &rest, |page| {
                 page.put_with("navigation-view", &id("nav"), &navigation(book), |page| {
                     page.slot("sidebar", |page| {
-                        page.view(&id("left"), "w-full h-full flex-col bg-raised rounded-bl-concentric", |page| {
+                        page.view(&id("left"), "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric", |page| {
                             page.view(&id("top"), split::ABOVE_LIST, |_| ());
                             let list = [val("class", "w-full flex-1 min-h-0"), val("count", "0")];
                             page.put("source-list", &id("list"), &list);

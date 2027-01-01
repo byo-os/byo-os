@@ -149,7 +149,7 @@ pub fn window(page: &mut Page) {
                 nav.push(val("route", "/"));
                 page.put_with("navigation-view", "nav", &nav, |page| {
                     page.slot("sidebar", |page| {
-                        page.view("side", "w-full h-full flex-col bg-raised rounded-bl-concentric", |page| {
+                        page.view("side", "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric", |page| {
                             let list = [val("class", "w-full flex-1 min-h-0")];
                             page.put("source-list", "places", &list);
                         });

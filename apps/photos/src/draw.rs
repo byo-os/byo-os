@@ -201,7 +201,7 @@ pub fn window(page: &mut Page) {
 }
 
 fn sidebar(page: &mut Page) {
-    let class = "w-full h-full flex-col bg-raised rounded-bl-concentric";
+    let class = "w-full h-full flex-col skin-sidebar-back rounded-bl-concentric";
     page.view("side", class, |page| {
         let class = "w-full flex-1 min-h-0";
         page.put("source-list", "places", &[val("class", class)]);
