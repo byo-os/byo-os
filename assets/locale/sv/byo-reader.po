@@ -642,5 +642,9 @@ msgstr "Läs upp härifrån"
 msgid "Text Appearance"
 msgstr "Textens utseende"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Högdagrar"

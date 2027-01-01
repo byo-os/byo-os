@@ -1,6 +1,8 @@
 //! Shows our apps on Windows with WinUI 3. See `platforms/PLATFORMS.md`.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+#[cfg(windows)]
+mod access;
 #[cfg(any(windows, test))]
 #[cfg_attr(not(windows), allow(dead_code))]
 mod ask;
@@ -45,7 +47,11 @@ mod typing;
 mod values;
 
 #[cfg(windows)]
+mod pane;
+#[cfg(windows)]
 mod sheet;
+#[cfg(windows)]
+mod shot;
 #[cfg(windows)]
 mod signs;
 #[cfg(windows)]

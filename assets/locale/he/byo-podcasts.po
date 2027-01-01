@@ -703,6 +703,10 @@ msgstr "חיפוש ספרי שמע בחינם באינטרנט"
 msgid "Sends your search text to LibriVox"
 msgstr "שולח את טקסט החיפוש שלכם אל LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} דק׳"

@@ -1,0 +1,18 @@
+name = "libfido2"
+to = "use security keys"
+from = "developers.yubico.com/libfido2"
+license = "BSD 2-Clause"
+used-by = ["Lock Screen"]
+# OpenSSH and others use it as well.
+keep = true
+# As in services/lock/src/tokens.rs
+libraries = ["libfido2.so.1", "libfido2.1.dylib"]
+
+[packages]
+apt = "libfido2-1"
+dnf = "libfido2"
+pacman = "libfido2"
+zypper = "libfido2-1"
+apk = "libfido2"
+brew = "libfido2"
+nix = "libfido2"

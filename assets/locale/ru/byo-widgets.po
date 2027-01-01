@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: services/widgets/src/board.rs
+msgid "Change Size"
+msgstr ""
+
+#: services/widgets/src/board.rs
+msgid "Add Widgets"
+msgstr ""
+
+#: services/widgets/src/board.rs
+#: services/widgets/src/lib.rs
+msgid "Edit Widgets"
+msgstr ""
+
+#: services/widgets/src/board.rs
+msgid "Add Widget"
+msgstr ""
+
+#: services/widgets/src/board.rs
+msgid "Add {name}"
+msgstr ""
+
+#: services/widgets/src/lib.rs
+msgid "Not Available"
+msgstr "Недоступно"
+
+#: services/widgets/src/lib.rs
+msgid "No Data"
+msgstr ""
+
+#: services/widgets/src/lib.rs
+msgid "Edit “{name}”…"
+msgstr ""
+
+#: services/widgets/src/lib.rs
+msgid "Remove Widget"
+msgstr ""
+
+#: services/widgets/src/ui.rs
+msgid "{minutes} min"
+msgstr "{minutes} мин"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h"
+msgstr "{hours} ч"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} ч {minutes} мин"
+
+#: services/widgets/src/ui.rs
+msgid "1 day {hours} h"
+msgstr ""
+
+#: services/widgets/src/ui.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} день"
+msgstr[1] "{count} дня"
+msgstr[2] "{count} дней"

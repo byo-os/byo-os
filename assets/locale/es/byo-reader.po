@@ -642,5 +642,9 @@ msgstr "Leer en voz alta desde aquí"
 msgid "Text Appearance"
 msgstr "Aspecto del texto"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Altas luces"

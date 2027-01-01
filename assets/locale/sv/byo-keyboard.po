@@ -22,3 +22,51 @@ msgstr "Skärmtangentbord"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Gå"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Korrekturläs"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Skriv om"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Gör mer kortfattad"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Gör vänligare"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Gör mer professionell"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Flytande"

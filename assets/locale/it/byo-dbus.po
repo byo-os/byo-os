@@ -75,8 +75,8 @@ msgid "PackageKit quit unexpectedly."
 msgstr "PackageKit si è chiuso in modo imprevisto."
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
-msgstr "“{name}” non è stato trovato nelle origini dei pacchetti del sistema. Aggiorna le origini, poi riprova."
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"
@@ -89,3 +89,6 @@ msgstr "Un’app"
 #: services/dbus/src/secrets.rs
 msgid "Passwords"
 msgstr "Password"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "“{name}” non è stato trovato nelle origini dei pacchetti del sistema. Aggiorna le origini, poi riprova."

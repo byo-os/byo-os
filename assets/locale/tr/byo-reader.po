@@ -642,5 +642,9 @@ msgstr "Buradan Seslendir"
 msgid "Text Appearance"
 msgstr "Metin Görünüşü"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Parlak Alanlar"

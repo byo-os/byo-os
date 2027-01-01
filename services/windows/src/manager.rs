@@ -46,6 +46,10 @@ enum At {
 /// How long the buttons of a window stay after their menu is closed, as the pointer may still be there
 const STAYS: Duration = Duration::from_millis(150);
 
+/// What `byo-screensaver` does for a corner
+const SCREENSAVER: &str = "start-screensaver";
+const DISPLAY_OFF: &str = "turn-display-off";
+
 /// The corners of the screen, as in the names of their settings, and where they are. They begin outside of it,
 /// as the pointer can be at exactly 0, and a view doesn't get what is right on its own edge.
 const CORNERS: [(&str, &str); 4] = [
@@ -128,6 +132,11 @@ impl Daemon {
             return self.act_on_phone(s, action, seat);
         }
         match action {
+            SCREENSAVER | DISPLAY_OFF => {
+                let props = (action == DISPLAY_OFF).then(|| Prop::flag("dark"));
+                Emitter::new(&mut self.out)
+                    .frame(|em| em.message("start", "screensaver:all", props.as_slice()))?;
+            }
             "show-windows" => self.toggle_overview(false, seat)?,
             "show-app-windows" => self.toggle_overview(true, seat)?,
             "show-desktop" => self.toggle_desktop(seat)?,
@@ -246,6 +255,8 @@ impl Daemon {
             "windows" => "show-windows",
             "app-windows" => "show-app-windows",
             "desktop" => "show-desktop",
+            "screensaver" => SCREENSAVER,
+            "display-off" => DISPLAY_OFF,
             _ => "",
         };
         if self.manager.corners[at] == action {

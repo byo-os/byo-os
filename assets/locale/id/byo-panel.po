@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "Jangan Ganggu"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "Daya Rendah"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "Keluar dari Akun"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "Paksa Keluar"
 
@@ -258,6 +270,10 @@ msgstr "Jendela"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "Pengaturan cepat"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

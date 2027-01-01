@@ -5,7 +5,9 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, calendar, controls, is, menus, system, tasks, text, tray, weather};
+use crate::{
+    Object, Panel, calendar, controls, is, live, menus, system, tasks, text, tray, weather,
+};
 use byo_kit::tr;
 
 /// Of the bar, in pixels.
@@ -21,6 +23,7 @@ pub const BAR: &str = "
   }
   +view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
   +view clock-place class=hidden
+  +view live-place class=\"absolute left-0 top-0 w-0 h-0\"
 }
 ";
 
@@ -251,6 +254,9 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
         .chain([list])
         .chain(empty)
         .chain(notes);
+    let around = panel
+        .bar_cutout()
+        .and_then(|c| live::around(&live::active(panel), c));
     let places = [
         ("back-place", vec![back]),
         ("under", is_open.then_some(behind).into_iter().collect()),
@@ -258,6 +264,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
         ("notes", notes.collect()),
         (tasks::LIST, rows),
         ("hints", hint.into_iter().collect()),
+        (live::PLACE, around.into_iter().collect()),
     ];
     let places = places.map(|(place, parts)| (place.to_owned(), parts));
     let mut tray = tray::places(&panel.tray, entries, look, clock);
@@ -447,7 +454,15 @@ pub fn any_icon(id: &str, icon: &str, size: u32, class: &str) -> String {
 pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, look: &Look) -> Part {
     let id = format!("tray-{number}");
     let faint = if is_faint { "opacity-50" } else { "" };
-    let icon = tray_picture(object, number, faint, look);
+    let (icon, width) = match is(object, "ui") {
+        // `byo-widgets` draws it.
+        true => {
+            let class = format!("flex flex-row items-center pointer-events-none {faint}");
+            let view = live::view(&format!("ui-{number}"), object, "ui", &class);
+            (view, "min-w-7 max-w-[160px] px-1.5 overflow-clip")
+        }
+        false => (tray_picture(object, number, faint, look), "w-7"),
+    };
     let back = match text(object, "status") {
         "attention" => "bg-red-500",
         _ if is_open => look.open,
@@ -455,7 +470,7 @@ pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, lo
     };
     let commands = format!(
         "+view {id} events=\"click, pointerdown, scroll\"
-            class=\"relative flex items-center justify-center w-7 h-7 skin-menu-bar-item {back}\"
+            class=\"relative flex items-center justify-center {width} h-7 skin-menu-bar-item {back}\"
             {{ {icon} }}"
     );
     Part::new(id, commands)
@@ -500,6 +515,7 @@ pub fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look:
         text(object, "body"),
         &format!("text-sm {}", look.text),
     );
+    column += &live::in_notification(object, number);
     if let Ok(progress) = text(object, "progress").parse::<f32>() {
         let _ = writeln!(
             column,

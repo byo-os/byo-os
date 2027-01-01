@@ -14,6 +14,8 @@ pub const COMMON: &str = "common";
 pub const APPS: &str = "apps";
 /// What is in `services/components/list`
 pub const COMPONENTS: &str = "components";
+/// What is in `services/widgets/widgets`
+pub const WIDGETS: &str = "widgets";
 
 pub struct Project {
     pub root: PathBuf,
@@ -235,6 +237,40 @@ impl Project {
         document
     }
 
+    /// The names of widgets, and what they say about themselves
+    pub fn extract_widgets(&self, common: &Document) -> Document {
+        let mut document = Document::default();
+        let folder = self.root.join("services/widgets/widgets");
+        let files = std::fs::read_dir(&folder).into_iter().flatten().flatten();
+        let mut files: Vec<_> = files.map(|f| f.path()).collect();
+        files.sort();
+        for path in files {
+            let all = self.toml(&path);
+            let all = all.as_ref().and_then(|a| a.get("widget")?.as_array());
+            let place = path.strip_prefix(&self.root).unwrap_or(&path);
+            for widget in all.into_iter().flatten() {
+                let texts = [
+                    ("name", "The name of a widget"),
+                    ("about", "What a widget shows"),
+                ];
+                for (key, comment) in texts {
+                    let text = widget.get(key).and_then(|t| t.as_str());
+                    let entry = Entry {
+                        id: text.unwrap_or_default().to_owned(),
+                        comments: vec![comment.to_owned()],
+                        places: vec![place.to_string_lossy().into_owned()],
+                        ..Entry::default()
+                    };
+                    let is_common = common.entries.iter().any(|c| c.key() == entry.key());
+                    if !entry.id.is_empty() && !is_common {
+                        add(&mut document, entry);
+                    }
+                }
+            }
+        }
+        document
+    }
+
     /// The names of apps and their actions, from the files that the `.desktop` files are made from
     pub fn extract_apps(&self, common: &Document) -> Document {
         let mut document = Document::default();
@@ -302,6 +338,7 @@ impl Project {
         }
         all.insert(APPS.to_owned(), self.extract_apps(&common));
         all.insert(COMPONENTS.to_owned(), self.extract_components(&common));
+        all.insert(WIDGETS.to_owned(), self.extract_widgets(&common));
         for document in all.values_mut() {
             let fields = [
                 ("Project-Id-Version", "BYO/OS"),

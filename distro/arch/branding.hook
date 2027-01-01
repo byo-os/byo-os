@@ -1,0 +1,11 @@
+[Trigger]
+Type = Package
+Operation = Install
+Operation = Upgrade
+Target = filesystem
+Target = byo-os-branding
+
+[Action]
+Description = Setting the name of the system...
+When = PostTransaction
+Exec = /usr/bin/cp -f --remove-destination /usr/share/byo-os/brand/os-release /usr/share/byo-os/brand/issue /etc/

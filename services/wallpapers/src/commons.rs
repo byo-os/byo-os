@@ -98,6 +98,67 @@ fn read_page(page: &Value) -> Option<Picture> {
     })
 }
 
+/// The address for some pictures, with all that has to be known about them
+pub fn query(what: Vec<(&str, String)>, size: (u32, u32)) -> String {
+    let mut all = vec![
+        ("action", "query".to_owned()),
+        ("format", "json".to_owned()),
+        ("formatversion", "2".to_owned()),
+        // It says so if it has too much to do.
+        ("maxlag", "5".to_owned()),
+    ];
+    all.extend(what);
+    all.extend([
+        ("prop", "imageinfo".to_owned()),
+        ("iiprop", "url|size|mime|extmetadata".to_owned()),
+        ("iiurlwidth", width_for(size).to_string()),
+        ("iiextmetadatafilter", FACTS.to_owned()),
+    ]);
+    let all = all.iter();
+    let all: Vec<_> = all
+        .map(|(name, value)| format!("{name}={}", uri::encode(value.as_bytes())))
+        .collect();
+    format!("{API}?{}", all.join("&"))
+}
+
+/// All of an answer, and the pictures in it that can be used
+pub fn read_entries(data: &[u8]) -> Result<(Value, Vec<Entry>), Trouble> {
+    let all: Value = serde_json::from_slice(data).map_err(|_| Trouble::Broken)?;
+    match all["error"]["code"].as_str() {
+        None => {}
+        Some("maxlag" | "ratelimited" | "readonly") => return Err(Trouble::Busy(None)),
+        // The search has too much to do.
+        Some("cirrussearch-too-busy-error") => return Err(Trouble::Busy(Some(60))),
+        Some(code) => {
+            tracing::warn!("Wikimedia Commons says {code}");
+            return Err(Trouble::Broken);
+        }
+    }
+    if !all.is_object() {
+        return Err(Trouble::Broken);
+    }
+    let pages = all["query"]["pages"].as_array();
+    let pictures = pages.into_iter().flatten().filter_map(read_page);
+    let entries = pictures.map(|p| Entry {
+        id: p.id.clone(),
+        picture: Some(p),
+    });
+    let entries = entries.collect();
+    Ok((all, entries))
+}
+
+/// How wide small pictures are. It is one of the sizes that are there already.
+const SMALL: &str = "/500px-";
+
+pub fn small(picture: &Picture) -> String {
+    let widths = WIDTHS.map(|w| format!("/{w}px-"));
+    let found = widths.iter().find(|w| picture.url.contains(w.as_str()));
+    found.map_or_else(
+        || picture.url.clone(),
+        |width| picture.url.replace(width.as_str(), SMALL),
+    )
+}
+
 impl Source for Commons {
     fn name(&self) -> &'static str {
         "commons"
@@ -159,47 +220,15 @@ impl Source for Commons {
                 ]
             }
         };
-        let mut all = vec![
-            ("action", "query".to_owned()),
-            ("format", "json".to_owned()),
-            ("formatversion", "2".to_owned()),
-            // It says so if it has too much to do.
-            ("maxlag", "5".to_owned()),
-        ];
-        all.extend(what);
-        all.extend([
-            ("prop", "imageinfo".to_owned()),
-            ("iiprop", "url|size|mime|extmetadata".to_owned()),
-            ("iiurlwidth", width_for(size).to_string()),
-            ("iiextmetadatafilter", FACTS.to_owned()),
-        ]);
-        let all = all.iter();
-        let all: Vec<_> = all
-            .map(|(name, value)| format!("{name}={}", uri::encode(value.as_bytes())))
-            .collect();
-        format!("{API}?{}", all.join("&"))
+        query(what, size)
+    }
+
+    fn small(&self, picture: &Picture) -> String {
+        small(picture)
     }
 
     fn read_list(&self, topic: &str, from: &str, data: &[u8]) -> Result<Part, Trouble> {
-        let all: Value = serde_json::from_slice(data).map_err(|_| Trouble::Broken)?;
-        match all["error"]["code"].as_str() {
-            None => {}
-            Some("maxlag" | "ratelimited" | "readonly") => return Err(Trouble::Busy(None)),
-            Some(code) => {
-                tracing::warn!("Wikimedia Commons says {code}");
-                return Err(Trouble::Broken);
-            }
-        }
-        if !all.is_object() {
-            return Err(Trouble::Broken);
-        }
-        let pages = all["query"]["pages"].as_array();
-        let pictures = pages.into_iter().flatten().filter_map(read_page);
-        let entries = pictures.map(|p| Entry {
-            id: p.id.clone(),
-            picture: Some(p),
-        });
-        let entries = entries.collect();
+        let (all, entries) = read_entries(data)?;
         let next = match topic {
             // Before that, there were none.
             TODAY => (day(from).filter(|d| d.year() >= 2010))

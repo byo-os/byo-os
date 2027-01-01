@@ -4,7 +4,7 @@
 #   assets/themes/previews/make.sh                       all of them
 #   assets/themes/previews/make.sh ceramic default-dark  only these
 #
-# It needs Xvfb, xdotool and ImageMagick, a driver for Vulkan (such as lavapipe of Mesa), and what ./build.sh has built, or
+# It needs Xvfb, xdotool and ImageMagick, and what ./build.sh has built, or
 # programs in the folder that BYO_BIN says. Nothing of whoever runs it is in the pictures, as it has a home folder of its
 # own. With what assets/nudge/fetch.sh gets, themes that have images look as they do with these.
 #

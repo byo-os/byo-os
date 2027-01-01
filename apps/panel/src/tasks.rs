@@ -8,8 +8,8 @@ use byo_kit::objects::{is, share, text};
 pub use byo_kit::pace::{Pace, runs};
 use byo_kit::tr;
 
-use crate::Object;
 use crate::draw::{Look, Part, quote};
+use crate::{Object, live};
 
 /// The line below the bar
 fn details(task: &Object, pace: &Pace) -> String {
@@ -144,6 +144,7 @@ pub fn row(
     look: &Look,
 ) -> Part {
     let id = format!("task-{number}");
+    let has_ui = is(task, "ui");
     let mut inside = String::new();
     let local = |id: &str| id.rsplit(':').next().unwrap_or(id).to_owned();
     let picture = app.map(|a| format!("app:{}", local(&a.id)));
@@ -205,6 +206,9 @@ pub fn row(
         inside,
         "+view {id}-column class=\"flex flex-col flex-1 min-w-0\" {{ {column} }}"
     );
+    if has_ui {
+        inside.clear();
+    }
     let can = |what| text(task, "can").split_whitespace().any(|c| c == what);
     let is_over = matches!(state, "done" | "failed");
     let is_paused = state == "paused";
@@ -236,6 +240,9 @@ pub fn row(
         false => "",
     };
     let line = if is_first { "" } else { "border-t border-line" };
+    if has_ui {
+        return live::row(task, number, &inside, events, line);
+    }
     let commands = format!(
         "+view {id} {events}
             class=\"flex flex-row items-center gap-2 p-3 w-full {line}\" {{ {inside} }}"

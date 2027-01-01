@@ -14,7 +14,7 @@ use byo_kit::props::number;
 use byo_kit::{tr, tr_later};
 
 use crate::draw::{BAR, FRAME, LOOK, Places, difference, quote};
-use crate::{Object, Panel, apart, is, prop, text};
+use crate::{Object, Panel, apart, is, live, prop, text};
 
 /// How high it is if the screen has nothing at its edge itself
 const HEIGHT: f64 = 44.0;
@@ -148,6 +148,8 @@ struct Shape {
     right: f64,
     /// In the middle
     gap: f64,
+    /// A camera that is there
+    middle: Option<[f64; 4]>,
     /// What a camera at the left or right takes from windows, too
     beside: (f64, f64),
 }
@@ -159,6 +161,7 @@ impl Default for Shape {
             left: MARGIN,
             right: MARGIN,
             gap: CUTOUT,
+            middle: None,
             beside: (0.0, 0.0),
         }
     }
@@ -177,6 +180,7 @@ impl Shape {
                 shape.right = MARGIN.max(width - start + BESIDE);
             } else {
                 // Both sides are as wide as each other.
+                shape.middle = Some([x, y, w, h]);
                 shape.gap = 2.0 * (middle - start).max(end - middle).max(0.0);
             }
             shape.top = HEIGHT.max(y + h);
@@ -219,6 +223,8 @@ impl Shape {
 #[derive(Default)]
 pub struct Phone {
     pub is_on: bool,
+    /// Something goes on that is shown around the camera.
+    has_live: bool,
     /// The pictures for the bar are only needed here, but don't go away.
     pub has_signs: bool,
     /// Where its screen begins
@@ -256,9 +262,20 @@ impl Phone {
         self.is_on && matches!(view, BAR_VIEW | GRIP)
     }
 
-    /// How much space there is next to the cutout
+    /// How much space there is next to the cutout, or what is around it
     fn side(&self) -> f64 {
-        self.shape.side(self.width)
+        let live = if self.has_live { live::SIDE } else { 0.0 };
+        self.shape.side(self.width) - live
+    }
+
+    /// Between what is at both sides of the bar
+    pub fn gap(&self) -> f64 {
+        self.shape.gap
+    }
+
+    /// The camera, if it is in the middle
+    pub fn middle_cutout(&self) -> Option<live::Cutout> {
+        self.shape.middle
     }
 
     fn is_wide(&self) -> bool {
@@ -453,10 +470,7 @@ impl<W: Write> Panel<W> {
             all.collect::<Vec<_>>()
         };
         let top = numbers("safe-area").first().copied().filter(|t| *t > 0.0);
-        let cutout = match numbers("cutout")[..] {
-            [x, y, w, h] if w > 0.0 && h > 0.0 => Some([x, y, w, h]),
-            _ => None,
-        };
+        let cutout = screen.and_then(live::cutout_of);
         // Its views say this a moment later.
         let side = |name| numbers(name).first().copied().filter(|w| *w > 0.0);
         let width = side("width").unwrap_or(self.phone.width);
@@ -506,7 +520,14 @@ impl<W: Write> Panel<W> {
             right,
             gap,
             beside,
+            middle: _,
         } = self.phone.shape;
+        let live = if self.phone.has_live {
+            2.0 * live::SIDE
+        } else {
+            0.0
+        };
+        let gap = gap + live;
         self.phone.top = top;
         let sides = match left == right {
             true => format!("px-[{left}px]"),
@@ -526,14 +547,17 @@ impl<W: Write> Panel<W> {
             "+reserve space {edges} safe{screen}
              @view {BAR_VIEW} class=\"absolute left-0 top-0 w-full h-[{top}px] dir-auto flex flex-row
                 items-center {sides}\"
-             @view phone-gap class=\"w-[{gap}px] shrink-0\""
+             @view phone-gap class=\"w-[{gap}px] h-full shrink-0 flex flex-row items-center
+                justify-center\""
         );
         self.batch(|em| em.raw(space.as_bytes()));
     }
 
     pub fn draw_phone(&mut self) {
         self.place_phone();
-        if self.phone.shape != self.phone_shape() {
+        let has_live = !live::active(self).is_empty();
+        if self.phone.shape != self.phone_shape() || self.phone.has_live != has_live {
+            self.phone.has_live = has_live;
             self.write_reserve();
         }
         self.draw_programs(false);
@@ -613,6 +637,13 @@ impl<W: Write> Panel<W> {
             }
             (_, BAR_VIEW | GRIP | SHEET) => {}
             ("pointerdown", "phone-behind") => self.close_sheet(now),
+            // What goes on is at the top of the notifications.
+            ("click", live::PILL) if self.phone.is_open => self.close_sheet(now),
+            ("click", live::PILL) => {
+                (self.phone.closes_at, self.phone.slide) = (None, None);
+                (self.phone.kind, self.phone.is_open) = (Kind::Notes, true);
+                self.fill_sheet();
+            }
             ("click", _) if view.starts_with("phone-") => self.use_tile(view, props, now),
             ("click", _) => {
                 self.make_way(view, now);
@@ -979,6 +1010,7 @@ impl<W: Write> Panel<W> {
             "phone-wifi" => Some(("ctl-wifi", radio("wifi"))),
             "phone-bluetooth" => Some(("ctl-bluetooth", radio("bluetooth"))),
             "phone-quiet" => Some(("ctl-quiet", self.controls.is_quiet)),
+            "phone-keyboard" => Some(("ctl-keyboard", self.controls.is_keyboard_pinned())),
             _ => None,
         };
         if let Some((control, is_on)) = switch {

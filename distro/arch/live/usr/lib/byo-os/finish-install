@@ -1,0 +1,41 @@
+#!/bin/sh
+# What is different in an installed system, and what makes it start. byo-install-system runs this in the new system, with the
+# variables that INSTALLER.md describes.
+set -eu
+export LC_ALL=C.UTF-8
+
+# As it removes itself, the shell has to have read all of it by then, which it has with one block.
+{
+  sed -i "s/^# *\($LANGUAGE.UTF-8 UTF-8\)/\1/" /etc/locale.gen
+  grep -q "^$LANGUAGE.UTF-8 UTF-8" /etc/locale.gen || echo "$LANGUAGE.UTF-8 UTF-8" >>/etc/locale.gen
+  locale-gen
+  # The group of the account may become root, after a password.
+  echo '%wheel ALL=(ALL:ALL) ALL' >/etc/sudoers.d/wheel
+  chmod 440 /etc/sudoers.d/wheel
+
+  pacman -R --noconfirm byo-os-live
+
+  # There is only one file for this.
+  arguments=
+  if [ -n "$ENCRYPTED" ]; then
+    arguments="rd.luks.name=$(blkid --probe --match-tag UUID --output value "$ENCRYPTED")=byo-root"
+    # dracut would only add these if it sees by itself that the disk is encrypted.
+    mkdir -p /etc/dracut.conf.d
+    echo 'add_dracutmodules+=" crypt systemd-cryptsetup "' >/etc/dracut.conf.d/90-encrypted.conf
+  fi
+  sed -i "s|^GRUB_CMDLINE_LINUX=.*|GRUB_CMDLINE_LINUX=\"$arguments\"|" /etc/default/grub
+
+  /usr/lib/byo-os/kernels
+
+  if [ "$UEFI" = 1 ]; then
+    grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=byo-os
+  fi
+  if [ "$WHOLE_DISK" = 1 ]; then
+    grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --no-nvram
+  fi
+  if [ "$UEFI" = 0 ] || [ "$WHOLE_DISK" = 1 ]; then
+    grub-install --target=i386-pc "$DISK"
+  fi
+  grub-mkconfig -o /boot/grub/grub.cfg
+  exit 0
+}

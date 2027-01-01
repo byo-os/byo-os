@@ -215,7 +215,8 @@ impl Window {
         }
         self.can_have_menus()
             && self.menus() == Menus::Button
-            && self.mode != Mode::Fullscreen
+            // There is no edge of the screen that one of the platform would come back from.
+            && (self.mode != Mode::Fullscreen || self.native.is_some())
             && (self.native.is_some() || self.around_buttons_without_menus() > 0.0)
     }
 

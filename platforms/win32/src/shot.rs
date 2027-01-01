@@ -37,6 +37,10 @@ impl Shot {
         })
     }
 
+    pub fn path(&self) -> &std::path::Path {
+        self.path.as_ref()
+    }
+
     pub fn changed(&mut self) {
         let now = Instant::now();
         let first = self.drawn.map_or(now, |(first, _)| first);

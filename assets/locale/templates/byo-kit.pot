@@ -17,7 +17,7 @@ msgid "Voices"
 msgstr ""
 
 #: libs/kit/src/component/list.rs
-msgid "Speech Models"
+msgid "Models"
 msgstr ""
 
 #: libs/kit/src/component/list.rs
@@ -538,4 +538,24 @@ msgstr ""
 
 #: libs/kit/src/undo.rs
 msgid "Another program has changed this since, so it can’t be undone."
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
 msgstr ""

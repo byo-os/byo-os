@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "Nouvelle note"
 
@@ -112,6 +113,7 @@ msgstr "Supprimer définitivement"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "Notes"
 
@@ -305,6 +307,18 @@ msgstr "Seules les notes supprimées peuvent être supprimées définitivement."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Ce dossier ne peut pas être supprimé."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Aucune note"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Note"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

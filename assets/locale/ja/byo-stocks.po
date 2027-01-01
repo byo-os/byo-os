@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "ウォッチリスト"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "許可済み"
 
@@ -595,6 +596,10 @@ msgstr "90日間の安値"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "前回のレート"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

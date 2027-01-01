@@ -5,7 +5,7 @@ use byo_kit::findable::Item;
 use byo_kit::{here, tr, tr_later, tr_now, trc_later};
 
 use crate::parts::app_icon;
-use crate::{account, components, devices, home, privacy, programs, speech};
+use crate::{account, components, devices, home, privacy, programs, saver, speech, wallpapers};
 
 pub struct Info {
     /// Also in addresses such as `byo-settings:dock`
@@ -91,7 +91,7 @@ pub fn findable(has_account: bool) -> impl Iterator<Item = Item> {
 }
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 45] = [
+pub static PAGES: [Info; 47] = [
     // Without an account, the first of them is the only one, so it can be found with the words of all.
     page(ACCOUNT, account::NAME, tr_later!("Account"), "sf:person.crop.circle.fill fd:avatar-default",
         trc_later!("search", "set up sign in out devices family friends people groups sync share shared folders recovery recover password lost pair connect")),
@@ -109,6 +109,10 @@ pub static PAGES: [Info; 45] = [
     page("", "looks", tr_later!("Appearance"), "sf:paintbrush.fill fd:preferences-desktop-theme", trc_later!("search", "theme look dark light")),
     page("", WORKSPACE, tr_later!("Desktop and Dock"), "sf:menubar.dock.rectangle fd:user-desktop", trc_later!("search", "wallpaper windows menu bar")),
     inside(WORKSPACE, "desktop", tr_later!("Desktop"), "sf:photo fd:preferences-desktop-wallpaper", trc_later!("search", "wallpaper files background")),
+    inside("desktop", wallpapers::NAME, tr_later!("Online Wallpapers"), "sf:photo.on.rectangle fd:folder-pictures",
+        trc_later!("search", "photos paintings commons museum browse download background")),
+    inside(WORKSPACE, saver::NAME, tr_later!("Screen Saver"), "sf:sparkles.tv fd:preferences-desktop-screensaver",
+        trc_later!("search", "screensaver idle animation pipes flying")),
     inside(WORKSPACE, "dock", tr_later!("Dock and Menu Bar"), "sf:menubar.dock.rectangle fd:user-desktop", trc_later!("search", "panel taskbar")),
     inside(WORKSPACE, "windows", tr_later!("Windows"), "sf:rectangle.on.rectangle fd:preferences-system-windows", trc_later!("search", "hot corners")),
     page("", home::NAME, tr_later!("Home Screen"), "sf:square.grid.3x3.fill fd:view-app-grid", trc_later!("search", "apps folders dock reset")),
@@ -157,7 +161,7 @@ pub static PAGES: [Info; 45] = [
         trc_later!("search", "permissions apps sandbox contacts calendars notifications recording")),
     inside(privacy::NAME, privacy::SANDBOXES, tr_later!("Sandboxes"), "sf:shippingbox.fill fd:security-high",
         trc_later!("search", "sandbox restrict files network access apps")),
-    inside(privacy::NAME, "lock", tr_later!("Lock Screen"), "sf:lock.fill fd:system-lock-screen", trc_later!("search", "locking passwords security privacy")),
+    inside(privacy::NAME, "lock", tr_later!("Lock Screen"), "sf:lock.fill fd:system-lock-screen", trc_later!("search", "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy")),
     page(SYSTEM, ACCESSIBILITY, tr_later!("Accessibility"), "sf:accessibility fd:preferences-desktop-accessibility",
         trc_later!("search", "text size contrast motion zoom pointer larger keyboard dictation")),
     inside(ACCESSIBILITY, speech::NAME, tr_later!("Spoken Text"), "sf:waveform fd:preferences-desktop-accessibility",
@@ -305,7 +309,7 @@ impl Place {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 151] = [
+pub static SETTINGS: [Setting; 180] = [
     ("looks", "theme", tr_later!("Theme"), trc_later!("search", "style skin retro classic redmond cupertino paper match")),
     ("looks", "combos", tr_later!("Color scheme"), trc_later!("search", "colors theme combination customize face buttons desert brick high contrast")),
     ("looks", "scheme", tr_later!("Appearance"), trc_later!("search", "dark or light colors mode theme night")),
@@ -313,13 +317,16 @@ pub static SETTINGS: [Setting; 151] = [
     ("looks", "icons", tr_later!("Icon theme"), trc_later!("search", "icons")),
     ("looks", "icon-shape-r", tr_later!("App icon shape"), trc_later!("search", "icons tiles rounded squircle circle ios android squares corners")),
     ("looks", "icon-back-r", tr_later!("App icon background"), trc_later!("search", "icons tiles color white black")),
+    ("looks", "live-icons-r", tr_later!("Live app icons"), trc_later!("search", "widgets dynamic calendar day weather clock changing")),
     ("looks", "icon-shading-r", tr_later!("App icon shading"), trc_later!("search", "icons tiles light shadows depth gradient flat")),
     ("looks", "scroll-bars-r", tr_later!("Scroll bars"), trc_later!("search", "always show hide scrolling overlay")),
     ("looks", "overscroll-r", tr_later!("Overscroll"), trc_later!("search", "at the end when scrolling bounce rubber band spring stretch glow light stop none")),
     ("looks", "titlebars-r", tr_later!("Title bars"), trc_later!("search", "windows always caption")),
     ("looks", "window-animation-r", tr_later!("Window animations"), trc_later!("search", "open close minimize effects zoom fade glass outlines title bar none")),
+    ("looks", "window-drag-r", tr_later!("Moving windows"), trc_later!("search", "move resize drag outline content live wireframe")),
     ("looks", "window-zoom-r", tr_later!("Maximize button"), trc_later!("search", "zoom green full screen fullscreen fit content fill size option window double-click title bar")),
     ("looks", "scale", tr_later!("Text size"), trc_later!("search", "font larger smaller scale zoom")),
+    ("looks", "text-smoothing-r", tr_later!("Smooth text"), trc_later!("search", "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype")),
     ("looks", "contrast-r", tr_later!("Increase contrast"), trc_later!("search", "more high accessibility")),
     ("looks", "reduced-motion-r", tr_later!("Reduce motion"), trc_later!("search", "less animations accessibility")),
     ("desktop", "wall", tr_later!("Wallpaper"), trc_later!("search", "background picture image")),
@@ -327,6 +334,7 @@ pub static SETTINGS: [Setting; 151] = [
     ("desktop", "wall-topic-r", tr_later!("Wallpaper topic"), trc_later!("search", "landscapes animals cities online images")),
     ("desktop", "wall-change-r", tr_later!("Change wallpaper automatically"), trc_later!("search", "every hour day week next rotate slideshow")),
     ("desktop", "wall-dark", tr_later!("Wallpaper in Dark Mode"), trc_later!("search", "when everything is dark background picture image")),
+    ("desktop", "plain", tr_later!("Solid color as wallpaper"), trc_later!("search", "plain background")),
     ("desktop", "fit", tr_later!("Wallpaper scaling"), trc_later!("search", "size of the background fill fit center tile stretch")),
     ("desktop", "wall-color-r", tr_later!("Wallpaper background color"), trc_later!("search", "around")),
     ("desktop", "files-icons-r", tr_later!("Show files on the desktop"), trc_later!("search", "icons hide")),
@@ -365,11 +373,22 @@ pub static SETTINGS: [Setting; 151] = [
     (SPELLING, "spell-add-r", tr_later!("Spelling languages"), trc_later!("search", "of the dictionary")),
     (SPELLING, "dictionaries-more-r", tr_later!("Spelling dictionaries"), trc_later!("search", "for the download install languages hunspell")),
     (SCREEN_KEYS, "screen-keys-show-r", tr_later!("On-screen keyboard"), trc_later!("search", "show touch virtual phone tablet")),
-    (SCREEN_KEYS, "screen-keys-layout-r", tr_later!("On-screen keyboard layout"), trc_later!("search", "language qwerty azerty qwertz add")),
+    (SCREEN_KEYS, "screen-keys-layout-r", tr_later!("Add on-screen keyboard"), trc_later!("search", "layout language qwerty azerty qwertz dvorak japanese chinese korean")),
     (SCREEN_KEYS, "screen-keys-size-r", tr_later!("On-screen key size"), trc_later!("search", "keyboard larger smaller")),
-    (SCREEN_KEYS, "screen-capitals-r", "Auto-capitalization", trc_later!("search", "capital letters sentences on-screen keyboard shift")),
+    (SCREEN_KEYS, "screen-capitals-r", tr_later!("Auto-capitalization"), trc_later!("search", "capital letters sentences on-screen keyboard shift")),
     (SCREEN_KEYS, "screen-full-stops-r", tr_later!("Period shortcut"), trc_later!("search", "full stop double tap space twice on-screen keyboard")),
     (SCREEN_KEYS, "screen-previews-r", tr_later!("Character previews"), trc_later!("search", "pop up letters keys on-screen keyboard")),
+    (SCREEN_KEYS, "screen-place-r", tr_later!("On-screen keyboard position"), trc_later!("search", "one hand left right split floating landscape")),
+    (SCREEN_KEYS, "screen-suggestions-r", tr_later!("Suggestions while typing"), trc_later!("search", "words predictive completions on-screen keyboard")),
+    (SCREEN_KEYS, "screen-corrections-r", tr_later!("Auto-correction"), trc_later!("search", "autocorrect typos mistakes on-screen keyboard")),
+    (SCREEN_KEYS, "screen-swipe-r", tr_later!("Slide to type"), trc_later!("search", "swipe glide gesture on-screen keyboard")),
+    (SCREEN_KEYS, "screen-phrases-r", tr_later!("Suggest phrases"), trc_later!("search", "predict sentences words ai language model on-screen keyboard")),
+    (SCREEN_KEYS, "screen-smart-punctuation-r", tr_later!("Smart punctuation"), trc_later!("search", "quotes dashes on-screen keyboard")),
+    (SCREEN_KEYS, "screen-number-row-r", tr_later!("Number row"), trc_later!("search", "digits on-screen keyboard")),
+    (SCREEN_KEYS, "screen-modifiers-r", tr_later!("On-screen modifier keys"), trc_later!("search", "control option command escape tab terminal code")),
+    (SCREEN_KEYS, "screen-sounds-r", tr_later!("Key clicks"), trc_later!("search", "sound of the on-screen keyboard")),
+    (SCREEN_KEYS, "screen-haptics-r", tr_later!("Vibration of the on-screen keyboard"), trc_later!("search", "haptics haptic feedback touch")),
+    (SCREEN_KEYS, "screen-stickers-r", tr_later!("Stickers"), trc_later!("search", "on-screen keyboard pictures")),
     (SCREEN_KEYS, "screen-panel-r", tr_later!("Show keyboard panel"), trc_later!("search", "on-screen virtual desktop mouse window accessibility")),
     (SCREEN_KEYS, "screen-function-keys-r", tr_later!("Function keys"), trc_later!("search", "f1 f12 escape on-screen keyboard panel")),
     (INPUT, "source-add-r", tr_later!("Input languages"), trc_later!("search", "for typing input method layout japanese chinese korean")),
@@ -417,10 +436,19 @@ pub static SETTINGS: [Setting; 151] = [
     ("display", "neighbors-r", tr_later!("One Keyboard and Pointer for All Devices"), trc_later!("search", "mouse trackpad share control laptop computer next to edge arrangement")),
     ("display", "device-r", tr_later!("Device"), trc_later!("search", "use as phone desktop automatic mode tablet mobile touch")),
     ("display", "display-rendering-r", tr_later!("Fractional scaling"), trc_later!("search", "sizes in between sharp even uniform blurry")),
+    ("display", "display-mode-r", tr_later!("Resolution"), trc_later!("search", "display screen size pixels refresh rate hz mode")),
+    ("display", "display-depth-r", tr_later!("Colors"), trc_later!("search", "display screen color depth bits 16 256 palette")),
+    ("display", "display-renderer-r", tr_later!("Rendering"), trc_later!("search", "gpu graphics processor card software hardware acceleration composited direct simple slow fast")),
+    ("display", "display-colors-r", tr_later!("Limit colors"), trc_later!("search", "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro")),
+    ("display", "display-pixel-size-r", tr_later!("Pixel size"), trc_later!("search", "display screen large pixels double triple retro low resolution integer scaling")),
     ("display", "display-hdr-r", tr_later!("High dynamic range"), trc_later!("search", "hdr brighter than white xdr edr wide gamut colors videos")),
     ("power", "battery", tr_later!("Battery"), trc_later!("search", "charge")),
     ("power", "profile-r", tr_later!("Power mode"), trc_later!("search", "speed low saving high performance balanced fast battery")),
     ("power", "bright", tr_later!("Brightness"), trc_later!("search", "screen display light")),
+    ("power", "display-off-r", tr_later!("Turn the display off"), trc_later!("search", "screen black idle minutes time energy")),
+    ("power", "sleep-battery-r", tr_later!("Sleep on battery power"), trc_later!("search", "suspend idle minutes time standby")),
+    ("power", "sleep-power-r", tr_later!("Sleep automatically"), trc_later!("search", "suspend when plugged in idle minutes time standby")),
+    (saver::NAME, "saver-after-r", tr_later!("Start screen saver"), trc_later!("search", "screensaver idle minutes time never")),
     ("apps", "default-web-r", tr_later!("Default web browser"), trc_later!("search", "websites internet")),
     ("apps", "default-mail-r", tr_later!("Default email app"), trc_later!("search", "for mail")),
     ("together", "together-clipboard-r", tr_later!("Shared Clipboard"), trc_later!("search", "copy paste other devices")),
@@ -451,6 +479,11 @@ pub static SETTINGS: [Setting; 151] = [
     ("writing", "writing-provider-r", tr_later!("Writing Tools provider"), trc_later!("search", "ai language model who local ollama agent claude codex")),
     ("writing", "writing-languages-r", tr_later!("Languages in Translate menu"), trc_later!("search", "translate add language")),
     (privacy::NAME, "dp-receive", tr_later!("Receive from anyone nearby"), trc_later!("search", "files send strangers localsend unknown")),
+    ("lock", "unlock-pin-r", tr_later!("Unlock with a PIN"), trc_later!("search", "passcode digits code")),
+    ("lock", "unlock-pattern-r", tr_later!("Unlock with a pattern"), trc_later!("search", "dots draw gesture")),
+    ("lock", "unlock-fingerprint-r", tr_later!("Unlock with a fingerprint"), trc_later!("search", "finger reader touch biometric")),
+    ("lock", "unlock-key-r", tr_later!("Unlock with a security key"), trc_later!("search", "yubikey fido u2f usb passkey nitrokey")),
+    ("lock", "unlock-face-r", tr_later!("Unlock with your face"), trc_later!("search", "face recognition camera biometric")),
     ("lock", "lock-after-r", tr_later!("Lock the screen automatically"), trc_later!("search", "by itself minutes idle time")),
     ("lock", "lock-sleep-r", tr_later!("Lock the screen before sleep"), trc_later!("search", "sleeping suspend")),
     ("lock", "passwords-r", tr_later!("Lock passwords automatically"), trc_later!("search", "by themselves minutes keyring time")),
@@ -560,7 +593,13 @@ mod tests {
             assert!(info.parent.is_empty() || find(info.parent).is_some());
             // There are two pages above each other in the window, and not more.
             let parent = place.parent().map(|p| p.parent());
-            assert!(parent.is_none_or(|p| p.is_none()), "{}", info.name);
+            // One of them is behind another one, and takes its place.
+            let is_third = info.name == wallpapers::NAME;
+            assert!(
+                parent.is_none_or(|p| p.is_none() || is_third),
+                "{}",
+                info.name
+            );
             // A name of a page never means a single app.
             assert!(
                 SINGLE
@@ -581,6 +620,6 @@ mod tests {
         assert_eq!(app.parent(), Some(Place::page(programs::NAME)));
         assert_eq!(app.root().name, programs::NAME);
         assert_eq!(Place::page("lock").root().name, privacy::NAME);
-        assert_eq!(all_inside(WORKSPACE).len(), 3);
+        assert_eq!(all_inside(WORKSPACE).len(), 4);
     }
 }

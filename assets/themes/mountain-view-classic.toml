@@ -27,6 +27,7 @@ window-button-height = 15
 window-frame-width = 4
 window-frame-corners = "arms"
 window-animation = "minimize-outlines"
+window-drag = "outline"
 # There is no button for it, but two presses on the title do that.
 window-zoom = "fill"
 scroll-bars = "always"

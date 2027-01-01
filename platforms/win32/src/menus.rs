@@ -368,7 +368,7 @@ impl Menus {
     }
 }
 
-fn end_menu() {
+pub fn end_menu() {
     // SAFETY: only a call. This is the thread that has the menu.
     let _ = unsafe { EndMenu() };
 }

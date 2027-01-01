@@ -22,3 +22,51 @@ msgstr "Schermtoetsenbord"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Ga"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Proeflees"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Herschrijf"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Maak beknopt"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Maak vriendelijk"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Maak professioneel"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Zwevend"

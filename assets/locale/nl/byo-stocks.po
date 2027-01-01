@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "Volglijst"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Toegestaan"
 
@@ -596,6 +597,10 @@ msgstr "Laagste in 90 dagen"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "Vorige koers"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

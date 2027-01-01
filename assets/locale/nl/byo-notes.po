@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "Nieuwe notitie"
 
@@ -112,6 +113,7 @@ msgstr "Verwijder definitief"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "Notities"
 
@@ -305,6 +307,18 @@ msgstr "Alleen verwijderde notities kunnen definitief worden verwijderd."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Deze map kan niet worden verwijderd."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Geen notities"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Notitie"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

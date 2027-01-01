@@ -693,6 +693,10 @@ msgstr "Tìm kiếm sách nói miễn phí trực tuyến"
 msgid "Sends your search text to LibriVox"
 msgstr "Gửi nội dung tìm kiếm của bạn đến LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} phút"

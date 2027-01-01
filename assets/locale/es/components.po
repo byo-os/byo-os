@@ -31,6 +31,26 @@ msgid "eSpeak NG is a small speech engine for more than 100 languages. It works 
 msgstr "eSpeak NG es un pequeño motor de voz para más de 100 idiomas. Funciona sin conexión y suena como un robot."
 
 #. The license
+#: services/components/list/face-models.toml
+msgid "Apache 2.0 and MIT"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/face-models.toml
+msgid "Face recognition"
+msgstr ""
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/face-models.toml
+msgid "unlock the screen with your face"
+msgstr ""
+
+#. More about a program or a dictionary
+#: services/components/list/face-models.toml
+msgid "All of it runs on this computer, and no pictures are sent anywhere."
+msgstr ""
+
+#. The license
 #: services/components/list/ffmpeg.toml
 msgid "LGPL or GPL, depending on how it was built"
 msgstr "LGPL o GPL, según cómo se haya compilado"
@@ -57,6 +77,7 @@ msgstr "La versión de RPM Fusion se llama “ffmpeg” y admite más formatos."
 
 #. The license
 #: services/components/list/firewalld.toml
+#: services/components/list/fprintd.toml
 #: services/components/list/lexicon.toml
 #: services/components/list/man.toml
 #: services/components/list/mercurial.toml
@@ -78,6 +99,16 @@ msgstr "elegir a qué pueden conectarse otros"
 #: services/components/list/firewalld.toml
 msgid "It blocks connections from other computers, except to services and ports that you allow."
 msgstr "Bloquea las conexiones de otros ordenadores, salvo a los servicios y puertos que permitas."
+
+#. The name of a program or a dictionary
+#: services/components/list/fprintd.toml
+msgid "fprintd"
+msgstr ""
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/fprintd.toml
+msgid "read fingerprints"
+msgstr ""
 
 #. The license
 #: services/components/list/git.toml
@@ -139,6 +170,7 @@ msgstr "escribir en japonés y chino"
 
 #. The license
 #: services/components/list/jujutsu.toml
+#: services/components/list/language-model.toml
 #: services/components/list/podman.toml
 #: services/components/list/spelling.toml
 msgid "Apache 2.0"
@@ -151,6 +183,7 @@ msgstr "Jujutsu"
 
 #. The license
 #: services/components/list/ladybird.toml
+#: services/components/list/libfido2.toml
 #: services/components/list/restic.toml
 msgid "BSD 2-Clause"
 msgstr "BSD de 2 cláusulas"
@@ -171,6 +204,21 @@ msgid "Ladybird is the engine that displays websites. It’s still an early vers
 msgstr "Ladybird es el motor que muestra los sitios web. Todavía es una versión preliminar, así que no lo uses para nada importante."
 
 #. The name of a program or a dictionary
+#: services/components/list/language-model.toml
+msgid "Language model for typing"
+msgstr ""
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/language-model.toml
+msgid "suggest words that fit what you write on the on-screen keyboard"
+msgstr ""
+
+#. More about a program or a dictionary
+#: services/components/list/language-model.toml
+msgid "This is Granite 4.0 350M by IBM. It works in English, German, Spanish, French, Italian, Portuguese, Dutch, Czech, Arabic, Japanese, Korean and Chinese. It runs on this computer, and nothing you type is sent anywhere."
+msgstr ""
+
+#. The name of a program or a dictionary
 #: services/components/list/lexicon.toml
 msgid "Swedish – English dictionary"
 msgstr "Diccionario sueco-inglés"
@@ -187,6 +235,7 @@ msgstr "Diccionario español-alemán"
 
 #. The license
 #: services/components/list/lexicon.toml
+#: services/components/list/words.toml
 msgid "CC BY-SA 4.0"
 msgstr "CC BY-SA 4.0"
 
@@ -467,6 +516,16 @@ msgstr "consultar palabras"
 #: services/components/list/lexicon.toml
 msgid "It has definitions, examples, synonyms and antonyms."
 msgstr "Tiene definiciones, ejemplos, sinónimos y antónimos."
+
+#. The name of a program or a dictionary
+#: services/components/list/libfido2.toml
+msgid "libfido2"
+msgstr ""
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/libfido2.toml
+msgid "use security keys"
+msgstr ""
 
 #. The name of a program or a dictionary
 #: services/components/list/man.toml
@@ -1393,6 +1452,26 @@ msgstr "UDisks"
 msgid "manage disks"
 msgstr "gestionar discos"
 
+#. The license
+#: services/components/list/wenquanyi.toml
+msgid "GPL 2, with an exception for documents"
+msgstr ""
+
+#. The name of a program or a dictionary
+#: services/components/list/wenquanyi.toml
+msgid "WenQuanYi Bitmap Song"
+msgstr ""
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/wenquanyi.toml
+msgid "make small Chinese text clearer on screens with few colors"
+msgstr ""
+
+#. More about a program or a dictionary
+#: services/components/list/wenquanyi.toml
+msgid "These letters are drawn by hand, and only used for text that isn’t smooth."
+msgstr ""
+
 #. The name of a program or a dictionary
 #: services/components/list/whisper.toml
 msgid "Whisper"
@@ -1407,6 +1486,21 @@ msgstr "El programa whisper.cpp convierte la voz en texto en este ordenador. Fun
 #: services/components/list/whisper.toml
 msgid "Older versions of Debian and Ubuntu don’t have this package."
 msgstr "Las versiones antiguas de Debian y Ubuntu no tienen este paquete."
+
+#. The name of a program or a dictionary
+#: services/components/list/words.toml
+msgid "Common words"
+msgstr ""
+
+#. Comes after “Install ffmpeg to …”, and says what one can do then
+#: services/components/list/words.toml
+msgid "suggest and correct words on the on-screen keyboard"
+msgstr ""
+
+#. More about a program or a dictionary
+#: services/components/list/words.toml
+msgid "These are lists of how common words are, in about 40 languages. They stay on this computer, and nothing you type is sent anywhere."
+msgstr ""
 
 #. The name of a program or a dictionary
 #: services/components/list/xwayland.toml

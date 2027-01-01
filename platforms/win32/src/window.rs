@@ -400,9 +400,12 @@ pub fn limit(shape: Shape, state: &WindowState, info: &mut MINMAXINFO) {
     let dpi = unsafe { GetDpiForWindow(shape.handle) }.max(96);
     let [left, top, right, bottom] = around(shape, dpi);
     let px = |v: f32| (v * dpi as f32 / 96.0).round() as i32;
+    // If everything is large, an app can want more than the screen has.
+    let free = free_area(shape.handle).map(|f| [f.right - f.left, f.bottom - f.top]);
+    let [width, height] = free.unwrap_or([i32::MAX; 2]);
     let least = &mut info.ptMinTrackSize;
-    least.x = least.x.max(px(state.min[0]) + left + right);
-    least.y = least.y.max(px(state.min[1]) + top + bottom);
+    least.x = least.x.max((px(state.min[0]) + left + right).min(width));
+    least.y = least.y.max((px(state.min[1]) + top + bottom).min(height));
     let most = &mut info.ptMaxTrackSize;
     if let Some(width) = state.max[0] {
         most.x = px(width) + left + right;

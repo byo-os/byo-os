@@ -739,6 +739,26 @@ A `buffer` says what its numbers stand for with `color`, such as `bt2020-pq`. Wh
 floating-point numbers, where 1 is the white of everything else. Otherwise, all is converted to sRGB. New passes of the compositor must not cut off
 what is above 1. See [`system/compositor/COLOR.md`](system/compositor/COLOR.md).
 
+### Without a GPU, and e-ink
+
+`byo-compositor --software` draws everything without a GPU, with `libs/raster`, also by itself if there is none. `--software=plain` has no
+blur and reflections, `--software=direct` draws right into the picture of the screen without compositing, as desktops once did, and `--eink` is for
+paper with few colors, which can be a list of inks (`--eink=inks:black,white,orange`). `--colors=565`, `256`, `16` and so on are for old screens: with 256, a part of
+the palette follows what is shown. Photos, videos and plain areas each get another kind of dots. Reverse video is `backdrop-invert`
+for areas and `edges="inverted"` for lines. Letters of whole pixels are made from any font, also with a GPU if
+`text-smoothing` of `appearance` says so, and single ones can be drawn by hand, see
+[`TUNED.md`](https://github.com/byo-os/tuned-fonts/blob/main/tuned/TUNED.md). A new material, effect or pass of the compositor needs its counterpart in `software/collect.rs` and there. See
+[`system/compositor/SOFTWARE.md`](system/compositor/SOFTWARE.md) and [`RASTER.md`](libs/raster/RASTER.md). What draws and how many colors there are can change
+while it runs (`renderer` and `colors` in the domain `display`). Each `screen` says so, and classes such as `few-colors:`, `mono:` and `software:` follow. It can be built without the feature
+`gpu`, so types of Bevy's renderer come from `crate::gpu` there, and only what draws with a GPU may use it directly. How to keep components small is in
+[`MEMORY.md`](system/compositor/MEMORY.md).
+
+### Without another desktop
+
+`byo-compositor --kms` has the whole screen of a Linux console by itself, without winit, a GPU, cage or Wayland: screens on KMS or `/dev/fb0`, input from libinput or the
+kernel, and changing consoles. A screen has `mode` and `depth`, which can change while it runs. What draws only knows an `Output` (`software/output.rs`), which windows
+are, too. `kms-test/run.py` tries all of it in QEMU. See [`system/compositor/KMS.md`](system/compositor/KMS.md).
+
 ### Several screens
 
 Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.
@@ -853,6 +873,16 @@ anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `by
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
+### Widgets, live activities and icons that change
+
+`byo-widgets` shows small pieces of other programs, which say ahead of time what there is to see, and are only started for that: widgets in Control
+Center, icons such as the calendar with its day (wherever there is `app:byo-agenda`), and the `ui` of a `task`, `notification` or `tray-item`. A `task`
+with `ui-leading` and `ui-trailing` is also in the bar, and around the camera of a screen. Each provider has a file in `services/widgets/widgets` or next to the
+person's other settings. In Rust, implement `byo_kit::widgets::Provider`. Ours are in `services/widgets/standard` (a group for each file), `services/widgets/tiny` (a
+program for each) and `widgets.rs` of apps that have a mode `--widgets`. If what an app's widget shows has changed, it says so with `widgets::changed`. Nobody gets to
+know when someone looks at a widget without a `widget-watcher`, which others have to ask for. A new widget that needs something of a daemon needs a profile in `firewall.toml`.
+See [`services/widgets/WIDGETS.md`](services/widgets/WIDGETS.md).
+
 ### GTK, Qt and Wine
 
 `byo-toolkits` makes themes for them that look like our controls, with the colors, corners and
@@ -893,6 +923,17 @@ someone has allowed it, and only while a `weather-viewer` shows it. The app is `
 `byo-wallpapers` gets pictures for the desktop from Wikimedia Commons, the Art Institute of Chicago or The Met, once someone chooses one
 of them, and another one every hour, day or week. They are `wallpaper` objects, with who made them, which has to be shown. See
 [`services/wallpapers/WALLPAPERS.md`](services/wallpapers/WALLPAPERS.md).
+
+They can also be looked at and chosen one by one (`?browse`, `?choose`). `collection` is our own selection of photos.
+
+### Wallpapers and screen savers that are drawn
+
+`libs/scenes` (`byo-scenes`) draws them in software, for any size. A wallpaper is `drawn:<id>` in the setting, which `byo_kit::wallpaper::of` (feature `scenes`)
+takes like a path. Never add pictures to the repository for that. Scenes for Blender are in `assets/wallpapers`. See [`SCENES.md`](libs/scenes/SCENES.md) and
+[`assets/wallpapers/WALLPAPERS.md`](assets/wallpapers/WALLPAPERS.md).
+
+`byo-screensaver` shows a saver, turns displays off and lets the computer sleep while nobody uses it. `byo-lock` shows the same picture while the screen is
+locked. `.start screensaver:all` starts it, and a `screensaver-view` is a small one. See [`SCREENSAVER.md`](services/screensaver/SCREENSAVER.md).
 
 ### Stocks
 
@@ -1041,6 +1082,12 @@ They are off until someone chooses a provider, and nothing is sent to others bef
 `byo-translate` (Translate) is the app for translating, which uses the same provider with `?translate`. See
 [`services/assistant/ASSISTANT.md`](services/assistant/ASSISTANT.md).
 
+### Small language models
+
+`byo-inference` runs them in its own process, in Rust with candle, without a server or a network. A `language-model` object says which there is and what
+it is for, and the keyboard on the screen asks the one for typing what fits a sentence: `?predict 0 inference:typing before="Thank you very " typed=m words="much\nmany"`.
+Without the download, there is no such object, and all has to work without it. See [`services/inference/INFERENCE.md`](services/inference/INFERENCE.md).
+
 ### Reading aloud, and dictation
 
 `byo-speech` reads text with voices that work offline: `.speak speech:main text=…`, with `for=<object>` to hear which word it is at. `byo-dictation` writes what
@@ -1064,6 +1111,17 @@ offer them with `byo_kit::component`. `byo-components` lists, installs and remov
 `installed-items` that they have. See
 [`services/COMPONENTS.md`](services/COMPONENTS.md).
 
+A distribution can come with them: `byo-components --packages apt` and `--download` say and get what there is, and our programs also look in `/usr/lib/byo`, with
+`list::all_folders()`. So never only look in the folder of the user.
+
+### The distribution, and its installer
+
+`distro/build.sh` makes packages and a disc for Ubuntu, and others, in a container, so it also works on a Mac. All names and logos are in `distro/brand.conf`. See
+[`distro/README.md`](distro/README.md). The disc starts a live system, where `byo_kit::live::is_live()` is true, see [`distro/LIVE.md`](distro/LIVE.md).
+`byo-installer` puts it on a disk, with `byo-install-system` as root, see [`apps/installer/INSTALLER.md`](apps/installer/INSTALLER.md). If a program needs
+another package of the system, add it to `services/components/list` if the program works without it, or else to `distro/ubuntu/desktop.list`. New programs also
+have to be in `system/boot/install.sh`.
+
 ### Passwords
 
 `byo-passwords` keeps them in encrypted files, which KeePass and its relatives can open, too, and asks for the password of
@@ -1073,7 +1131,8 @@ those itself. Only programs with the profile `passwords` get what is in them, wi
 ### Locking the screen, and logging in
 
 `byo-lock` makes a `lock`, which hides everything else and gets all input, and asks PAM. With `--greeter`, it is the login screen
-for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
+for greetd. A screen that is locked also opens with a PIN, a pattern, a fingerprint (fprintd), a security key (libfido2) or a face (`libs/faces`, which runs
+models with `rten`), if someone has set that up. Signals from the system bus have to be checked with `bus::is_from`, as anyone can forge them. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 
 ### The browser
 
@@ -1158,7 +1217,8 @@ words for what was typed. Its dictionaries are a download of their own. See
 ### The keyboard on the screen
 
 `byo-keyboard` is for phones and touchscreens. It is an ordinary client with a `keyboard` and an `ime`, comes when something that takes text has the
-focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
+focus, and is a safe area, so what someone types into moves out of its way. On a desktop, it can be a panel with all keys of a computer keyboard.
+It suggests and corrects words with `libs/words`. An app that knows what someone may write, such as answers or names, says so with `+typing-hints h for=<field> words=… phrases=…`. See [`services/keyboard/KEYBOARD.md`](services/keyboard/KEYBOARD.md).
 
 ### Dictionaries
 
@@ -1276,7 +1336,7 @@ wherever the focus is. See
 
 ### Apps on other platforms
 
-Our apps also run on their own on Linux, macOS, Windows, iOS and the web, with the look of the platform or ours, see [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md). There is
+Our apps also run on their own on Linux, macOS, Windows, iOS, Android and the web, with the look of the platform or ours, see [`platforms/PLATFORMS.md`](platforms/PLATFORMS.md). There is
 one version of each. `byo-native run gtk notes` builds and starts one, see [`TOOL.md`](platforms/tool/TOOL.md). All that there is to say about an app is in its `app.toml`, also which services it needs and
 what a platform has to allow. The `.desktop` files are made from that with `byo-native entries`, so never change them by hand. See [`APPS.md`](platforms/tool/APPS.md).
 

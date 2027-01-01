@@ -703,6 +703,10 @@ msgstr "Szukaj darmowych audiobooków online"
 msgid "Sends your search text to LibriVox"
 msgstr "Wysyła szukany tekst do LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} min"

@@ -5,6 +5,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr ""
 
@@ -110,6 +111,7 @@ msgstr ""
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr ""
 
@@ -302,6 +304,18 @@ msgstr ""
 
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
 msgstr ""
 
 #: apps/notes/src/words.rs

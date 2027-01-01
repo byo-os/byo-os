@@ -210,6 +210,8 @@ impl View {
         root.cast::<IPanel>()?.SetBackground(&nothing()?)?;
         let ui = root.ui()?;
         ui.SetIsTabStop(true)?;
+        // Without a name, it has no peer that could point to ours, see `access.rs`. Nobody hears this one.
+        AutomationProperties::SetName(&root.element()?, "content")?;
         ui.SetUseSystemFocusVisuals(false)?;
         // Fingers are for the engine, which scrolls by itself.
         ui.SetManipulationMode(ManipulationModes::None)?;
@@ -224,6 +226,13 @@ impl View {
     /// The control that stands for a widget
     pub fn native(&self, id: NodeId) -> Option<&Native> {
         self.frames.get(&id)?.native.as_ref().map(|(_, n)| n)
+    }
+
+    /// All that have a control
+    pub fn natives(&self) -> impl Iterator<Item = NodeId> {
+        let all = self.frames.iter();
+        all.filter(|(_, shown)| shown.native.is_some())
+            .map(|(id, _)| *id)
     }
 
     /// The graphics card is gone.

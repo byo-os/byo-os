@@ -171,7 +171,7 @@ pub const ICON_SHADING: &str = "app-icon-shading";
 
 /// These always come with a theme, unless someone has chosen something themselves: nothing is in another place then,
 /// and windows of one theme with the dialogs, scroll bars or icons of another look like a mistake.
-const OF_LOOK: [&str; 10] = [
+const OF_LOOK: [&str; 11] = [
     APP_ACCENTS,
     ICONS,
     ICON_SHAPE,
@@ -182,6 +182,7 @@ const OF_LOOK: [&str; 10] = [
     "toolbar-look",
     "scroll-bars",
     "window-animation",
+    "window-drag",
 ];
 
 const SHEET: &str = "match-sheet";
@@ -229,6 +230,7 @@ static GROUPS: [Group; 5] = [
             "toolbar-look",
             "sheet-look",
             "window-animation",
+            "window-drag",
             "window-zoom",
         ],
     },

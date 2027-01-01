@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "관심 목록"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "허용됨"
 
@@ -595,6 +596,10 @@ msgstr "90일 최저가"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "이전 환율"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

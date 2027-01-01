@@ -307,6 +307,8 @@ fn build_into_layout<B: Brush>(
     layout.data.clear();
     layout.data.scale = scale;
     layout.data.quantize = quantize;
+    layout.data.has_whole_advances = lcx.has_whole_advances;
+    layout.data.whole_advances = lcx.whole_advances.clone();
     layout.data.base_level = lcx.bidi.base_level();
     layout.data.text_len = text.len();
 

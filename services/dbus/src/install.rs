@@ -279,10 +279,19 @@ impl PackageKit {
 
     async fn install(&mut self, name: &str) -> Result<(), String> {
         println!("==> {}", tr!("Looking for the package “{name}”", name));
-        let found = self.run("Resolve", &(FILTER, vec![name]), false).await?;
+        let resolve = (FILTER, vec![name]);
+        // Without any lists, as in a system that was just installed, it is an error, or finds nothing.
+        let mut found = self.run("Resolve", &resolve, false).await;
+        let is_known = found.as_ref().is_ok_and(|f| f.find(name).is_some());
+        if !is_known && !self.is_stopped {
+            println!("==> {}", tr!("Reading the package sources"));
+            self.run("RefreshCache", &false, true).await?;
+            found = self.run("Resolve", &resolve, false).await;
+        }
+        let found = found?;
         let Some((id, is_there)) = found.find(name) else {
             return Err(tr!(
-                "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again.",
+                "“{name}” wasn’t found in your system’s package sources.",
                 name
             ));
         };

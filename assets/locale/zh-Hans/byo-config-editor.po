@@ -369,6 +369,10 @@ msgid "Remote Desktop"
 msgstr "远程桌面"
 
 #: apps/config-editor/src/known.rs
+msgid "Screen saver and sleep"
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "File search"
 msgstr "文件搜索"
 
@@ -537,6 +541,10 @@ msgid "With “system”, the pointers of the system’s theme are used."
 msgstr "“system”表示使用系统主题的指针。"
 
 #: apps/config-editor/src/known.rs
+msgid "With “off”, letters are made of whole pixels. With “subpixel”, they use the red, green and blue strips of an LCD, if nothing is drawn with a GPU. A number, such as “18”, is the size in pixels from which on they are smooth."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "The theme: the name of a file in “byo-os/themes” in the data folders. If empty, the default look."
 msgstr "主题：数据文件夹内“byo-os/themes”中的文件名称。如果为空，则使用默认外观。"
 
@@ -663,6 +671,10 @@ msgstr "窗口对话框的显示方式：作为工具栏下方的表单、前方
 #: apps/config-editor/src/known.rs
 msgid "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."
 msgstr "窗口打开、关闭和最小化的方式。“outlines”表示轮廓在图标与窗口之间飞动，“title”表示标题栏在窗口与任务栏之间飞动。如果为空，则由主题决定。"
+
+#: apps/config-editor/src/known.rs
+msgid "What follows the pointer while you move or resize a window: the window itself, an outline, or one that is as wide as the window’s frame. If empty, the theme decides."
+msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "What the button for the size of a window does: full screen, maximize, or fit the window to its content. If empty, the theme decides."
@@ -1125,6 +1137,18 @@ msgid "How fractional scales are drawn. With “mixed”, only apps that draw th
 msgstr "非整数缩放的绘制方式。“mixed”表示仅将自行绘制的应用从整数比例缩小；“composited”表示缩小所有内容。"
 
 #: apps/config-editor/src/known.rs
+msgid "What draws everything: the graphics processor or software, with “plain” without transparency, with “direct” without compositing, and with “simple” also without animations and shadows. With “auto”, it’s what was found at startup."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How many colors everything is shown with. A list of inks also works, such as “inks:black,white,orange”. With “auto”, all that the display has."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How many pixels of the display one that is drawn is, in each direction, from 1 to 4. With 2, everything is drawn with a quarter of the pixels."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "High dynamic range: show videos and pictures that have it brighter than white, if the display can. With “auto”, the display only switches to it while there is something like that."
 msgstr "高动态范围：在显示器支持时，以比白色更亮的方式显示相应的视频和图片。“auto”表示仅在有此类内容时才切换。"
 
@@ -1281,7 +1305,9 @@ msgid "Suggest words that you chose before first."
 msgstr "优先建议你之前选择过的词语。"
 
 #: apps/config-editor/src/known.rs
-msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+#, fuzzy
+#| msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field. “pinned” is always."
 msgstr "屏幕键盘何时显示。“auto”表示在手机上显示；在其他设备上，触摸文本输入框时显示。"
 
 #: apps/config-editor/src/known.rs
@@ -1303,6 +1329,118 @@ msgstr "按两下空格键时插入句点。"
 #: apps/config-editor/src/known.rs
 msgid "Show the letter above your finger while you press a key."
 msgstr "按下按键时在手指上方显示字母。"
+
+#: apps/config-editor/src/known.rs
+msgid "Show words above the keys while you type."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Correct words when you press the space bar."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Learn words that you type. They stay on this device."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Words that are never suggested, one in each line."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest emoji for words."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Suggest words in all languages that there are layouts for."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Write words by sliding from letter to letter."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Use typographic quotes and dashes."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show digits above the letters."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "When there are keys such as Control. “auto” is in terminals and code editors."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show arrow keys below the letters."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Whether the number keyboard has 1 2 3 on top, as on a phone, or 7 8 9."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for dictation, if it’s turned on."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a key for Writing Tools."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Have a page that moves the pointer, as a trackpad does."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show stickers next to emoji, if there are any."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The layouts that have 9 large keys, such as “en japanese”."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "How 9 keys work: the dictionary finds the word, or you press a key until it’s the right letter."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Where the keyboard is."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Where it is while a phone is on its side. “left” and “right” are next to everything else."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Vibrate when you press a key."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Play a click when you press a key."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys on large screens, as on a computer keyboard."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a computer keyboard in a panel on a desktop."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Where that panel is. “screen” fills all of one."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Additional keys of the panel."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show a trackpad below the keys of the panel."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Show F1 to F12 and Escape in the panel."
+msgstr ""
 
 #: apps/config-editor/src/known.rs
 msgid "Use Tab to move between all controls. By default, it’s on with the style “pc” and off with “mac”."
@@ -1661,6 +1799,34 @@ msgid "What happens when another computer requests this screen: people are asked
 msgstr "另一台电脑请求此屏幕时的处理方式：询问用户或拒绝请求。"
 
 #: apps/config-editor/src/known.rs
+msgid "What the screen saver shows. “random” is another one each time."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Start the screen saver after this many minutes of inactivity. With 0, it never starts by itself."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "What the screen saver “Message” shows."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "The folder with images for the screen saver “Pictures”. If empty, your folder for pictures."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Turn the display off after this many minutes of inactivity. With 0, it stays on."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it’s plugged in. With 0, it never sleeps by itself."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
+msgid "Put the computer to sleep after this many minutes of inactivity while it uses its battery. With 0, it never sleeps by itself."
+msgstr ""
+
+#: apps/config-editor/src/known.rs
 msgid "Search the contents of files, not only their names."
 msgstr "搜索文件内容，而不仅是文件名称。"
 
@@ -1961,7 +2127,9 @@ msgid "Show keys below the trackpad."
 msgstr "在触控板下方显示按键。"
 
 #: apps/config-editor/src/known.rs
-msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+#, fuzzy
+#| msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+msgid "Who online wallpapers come from: our own selection from Wikimedia Commons, all of it, the Art Institute of Chicago or The Met. The source can see your IP address."
 msgstr "在线壁纸的来源：维基共享资源、芝加哥艺术博物馆或大都会艺术博物馆。来源可以看到你的 IP 地址。"
 
 #: apps/config-editor/src/known.rs
@@ -2017,19 +2185,27 @@ msgid "Apps whose menus are next to each other or behind a button, if the theme 
 msgstr "菜单并排显示或收在按钮中的应用（前提是主题未作规定），例如 byo-notes=bar byo-paint=button。"
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "左上角的触发角：显示所有窗口、应用的窗口或桌面。"
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "右上角的触发角：显示所有窗口、应用的窗口或桌面。"
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "左下角的触发角：显示所有窗口、应用的窗口或桌面。"
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "右下角的触发角：显示所有窗口、应用的窗口或桌面。"
 
 #: apps/config-editor/src/known.rs
@@ -2283,3 +2459,21 @@ msgstr "“{text}”不是数字"
 msgid "{count} key"
 msgid_plural "{count} keys"
 msgstr[0] "{count} 个键"
+
+#~ msgid "When the on-screen keyboard appears. “auto” is on phones, and elsewhere if you touch a text field."
+#~ msgstr "屏幕键盘何时显示。“auto”表示在手机上显示；在其他设备上，触摸文本输入框时显示。"
+
+#~ msgid "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."
+#~ msgstr "在线壁纸的来源：维基共享资源、芝加哥艺术博物馆或大都会艺术博物馆。来源可以看到你的 IP 地址。"
+
+#~ msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "左上角的触发角：显示所有窗口、应用的窗口或桌面。"
+
+#~ msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "右上角的触发角：显示所有窗口、应用的窗口或桌面。"
+
+#~ msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "左下角的触发角：显示所有窗口、应用的窗口或桌面。"
+
+#~ msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "右下角的触发角：显示所有窗口、应用的窗口或桌面。"

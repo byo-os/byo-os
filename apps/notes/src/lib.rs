@@ -11,6 +11,7 @@ mod note;
 mod search;
 mod settings;
 mod store;
+mod widgets;
 mod words;
 
 use std::collections::HashMap;
@@ -168,6 +169,8 @@ struct Notes {
     exports_plain: bool,
     purged: Option<Instant>,
     drawn: draw::Drawn,
+    /// What widgets show, as it was when they heard of it
+    told: String,
 }
 
 /// Names of commands, and what they are for `.format`
@@ -239,6 +242,7 @@ impl Notes {
             exports_plain: false,
             purged: None,
             drawn: draw::Drawn::default(),
+            told: String::new(),
         }
     }
 
@@ -266,6 +270,15 @@ impl Notes {
 
     fn draw(&mut self) {
         if self.is_open {
+            let version = widgets::version(&self.store);
+            if version != self.told {
+                self.page(|page| {
+                    widgets::KINDS
+                        .iter()
+                        .for_each(|k| byo_kit::widgets::changed(page, k, &version))
+                });
+                self.told = version;
+            }
             let mut page = Page::new(());
             // It is only away while someone looks at the rest.
             let mut drawn = std::mem::take(&mut self.drawn);
@@ -1807,6 +1820,9 @@ fn watch(root: &Path, sender: Sender<Input>) -> Option<Watch> {
 
 /// Until its last window is closed
 pub fn run(io: Io, args: Vec<String>) -> i32 {
+    if args.first().is_some_and(|a| a == "--widgets") {
+        return byo_kit::widgets::run(io, "notes", widgets::Widgets::default());
+    }
     let (sender, inputs) = mpsc::channel();
     let store = Store::new(Store::folder());
     let _watcher = watch(store.root(), sender.clone());

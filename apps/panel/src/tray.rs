@@ -14,7 +14,7 @@ use byo_kit::{tr_later, tr_now};
 
 use crate::draw::{self, HEIGHT, LOOK, Look, Part, Places};
 use crate::taskbar::{Area, Side};
-use crate::{Object, Panel, controls, is, prop, tasks, text, weather, windows};
+use crate::{Object, Panel, controls, is, live, prop, tasks, text, weather, windows};
 
 /// The settings, in the domain `panel`
 const ORDER: &str = "tray-order";
@@ -130,6 +130,12 @@ const CONTROLS: Own = Own(
     tr_later!("Quick settings"),
     "sf:slider.horizontal.3 fd:preferences-system",
     Mode::Show,
+);
+const LIVE: Own = Own(
+    "live",
+    tr_later!("Live Activities"),
+    "sf:timer fd:appointment-soon",
+    Mode::Needed,
 );
 const SCHEME: Own = Own(
     "scheme",
@@ -678,6 +684,11 @@ impl<W: Write> Panel<W> {
                 part: None,
             });
         }
+        // They are around the camera, if there is one.
+        let live = match self.bar_cutout() {
+            None => live::in_bar(&live::active(self)),
+            Some(_) => None,
+        };
         let all = self.all("task");
         let button = (!all.is_empty()).then(|| tasks::button(&all, self.are_tasks_open, look));
         entries.push(tray.own(&TASKS, |mode| {
@@ -685,6 +696,7 @@ impl<W: Write> Panel<W> {
                 empty("tasks", TASKS.2, self.are_tasks_open, look)
             })
         }));
+        entries.push(tray.own(&LIVE, |mode| live.filter(|_| mode != Mode::Hide)));
         let count = self.all("notification").len();
         let bell = (count > 0).then(|| draw::bell(count, look));
         entries.push(tray.own(&NOTIFICATIONS, |mode| {
@@ -710,9 +722,7 @@ impl<W: Write> Panel<W> {
             Mode::Hide => false,
         };
         let button = controls::button(&self.controls, &self.tree, is_shown, look);
-        if let Some(button) = button {
-            entries.push(tray.plain(&CONTROLS, button));
-        }
+        entries.push(tray.plain(&CONTROLS, button));
         if self.look().is_some() {
             entries.push(tray.plain(&SCHEME, draw::scheme(look)));
         }
@@ -1086,11 +1096,12 @@ impl<W: Write> Panel<W> {
 }
 
 /// What nothing else may be called
-const OWN_NAMES: [&str; 11] = [
+const OWN_NAMES: [&str; 12] = [
     MEDIA.0,
     TASKS.0,
     NOTIFICATIONS.0,
     SPACES.0,
+    LIVE.0,
     WINDOWS.0,
     CONTROLS.0,
     SCHEME.0,

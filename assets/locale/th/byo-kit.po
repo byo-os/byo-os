@@ -19,8 +19,8 @@ msgid "Voices"
 msgstr "เสียงพูด"
 
 #: libs/kit/src/component/list.rs
-msgid "Speech Models"
-msgstr "โมเดลเสียงพูด"
+msgid "Models"
+msgstr ""
 
 #: libs/kit/src/component/list.rs
 msgid "Fonts"
@@ -529,3 +529,26 @@ msgstr "ไม่มีอะไรให้เลิกทำ"
 #: libs/kit/src/undo.rs
 msgid "Another program has changed this since, so it can’t be undone."
 msgstr "โปรแกรมอื่นได้เปลี่ยนรายการนี้ไปแล้ว จึงเลิกทำไม่ได้"
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Mini"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Small"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Medium"
+msgstr ""
+
+#: libs/kit/src/widgets.rs
+msgctxt "size"
+msgid "Large"
+msgstr ""
+
+#~ msgid "Speech Models"
+#~ msgstr "โมเดลเสียงพูด"

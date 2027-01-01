@@ -22,3 +22,51 @@ msgstr "Bàn phím trên màn hình"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Đi"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Sửa lỗi"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Viết lại"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Viết súc tích"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Viết thân thiện"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Viết chuyên nghiệp"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Nổi"

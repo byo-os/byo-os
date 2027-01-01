@@ -9,7 +9,7 @@ use byo_kit::{formats, tr, tr_now};
 use super::{BANNER_WIDTH, ENDS, Kind, Page, Phone, SHEET_WIDTH};
 use crate::controls::{self, device, first, network, radio, slider};
 use crate::draw::{Look, Part, Places, notification, quote, tray_picture};
-use crate::{Object, Panel, calendar, is, tasks, text};
+use crate::{Object, Panel, calendar, is, live, tasks, text};
 
 /// The bar is in front of everything but the lock screen, also of windows in the full screen, and so is what comes from it.
 /// Notifications that have just come are below the bar.
@@ -113,10 +113,12 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look, now: Instant) -> Pl
         }
     };
     let hint = controls::hint(&panel.controls, &panel.tree, look);
+    let live = live::on_phone(&live::active(panel), phone.middle_cutout(), phone.gap());
     let places = [
         ("phone-over", sheet(phone, now)),
         ("notes", vec![kept("notes-in", banners)]),
         ("phone-left", vec![clock(panel)]),
+        ("phone-gap", live.into_iter().collect()),
         ("phone-third", menus(panel).into_iter().collect()),
         ("phone-right", vec![status(panel)]),
         ("notes-in", banner),
@@ -548,7 +550,9 @@ const ON: &str = "skin-tile skin-tile-on";
 /// The ways to end everything
 fn ends() -> Part {
     let mut inside = String::new();
-    for (name, label, icon) in ENDS {
+    let is_live = byo_kit::live::is_live();
+    let all = ENDS.into_iter();
+    for (name, label, icon) in all.filter(|e| crate::system::is_offered(e.0, is_live)) {
         inside += &wide_button(
             &format!("phone-end-{name}"),
             icon,
@@ -615,18 +619,24 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
         parts.push(row("phone-radios", &radios));
     }
 
-    let mut others = small(
+    let mut others = vec![small(
         "phone-dark",
         "sf:circle.lefthalf.filled fd:weather-clear-night",
         tr!("Dark Mode"),
         panel.is_dark(),
-    );
-    others += &small(
+    )];
+    others.push(small(
         "phone-quiet",
         "sf:bell.slash.fill fd:notifications-disabled",
         tr!("Quiet"),
         controls.is_quiet,
-    );
+    ));
+    others.push(small(
+        "phone-keyboard",
+        "sf:keyboard fd:input-keyboard-virtual",
+        tr!("Keyboard"),
+        controls.is_keyboard_pinned(),
+    ));
     if panel.own_settings().is_some() {
         let (icon, label) = match panel.has_sensor() {
             true => (
@@ -635,19 +645,27 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
             ),
             false => ("sf:rectangle fd:video-display", tr!("Landscape")),
         };
-        others += &small("phone-turn", icon, label, panel.is_rotation_on());
+        others.push(small("phone-turn", icon, label, panel.is_rotation_on()));
     }
     if !tree.objects_of_type("capture-tool").is_empty() {
         let camera = "sf:camera.fill fd:camera-photo";
-        others += &small("phone-picture", camera, tr!("Screenshot"), false);
+        others.push(small("phone-picture", camera, tr!("Screenshot"), false));
     }
     let record = "sf:record.circle fd:media-record";
     if panel.own_recording().is_some() {
-        others += &small("phone-stop", record, tr!("Stop"), true);
+        others.push(small("phone-stop", record, tr!("Stop"), true));
     } else if !tree.objects_of_type("capture-tool").is_empty() {
-        others += &small("phone-video", record, tr!("Record"), false);
+        others.push(small("phone-video", record, tr!("Record"), false));
     }
-    parts.push(row("phone-switches", &others));
+    // More than that are too narrow for what they are called.
+    let most = if others.len() > 5 {
+        others.len().div_ceil(2)
+    } else {
+        5
+    };
+    for (tiles, id) in others.chunks(most).zip(["phone-switches", "phone-more"]) {
+        parts.push(row(id, &tiles.concat()));
+    }
 
     if let Some(output) = device(tree, "output") {
         let volume = controls.level(output, "volume");
@@ -671,6 +689,9 @@ fn tiles<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
     }
 
     parts.extend(tray(panel, look));
+    let board = "+view phone-widgets class=\"w-full\" {
+        +widget-board ctl-widgets place=control-center class=\"w-full\" }";
+    parts.push(kept("phone-widgets", board.to_owned()));
 
     let battery = first(tree, "battery").map(|b| {
         let level = formats::percent(level_of(b) / 100.0);

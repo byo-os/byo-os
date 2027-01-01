@@ -21,6 +21,7 @@ mod manager;
 mod menubar;
 mod morph;
 mod origin;
+mod outlines;
 mod overview;
 mod panels;
 mod phone;
@@ -31,6 +32,7 @@ mod remote;
 mod samples;
 mod screens;
 mod scrims;
+mod shrunk;
 mod signs;
 mod spaces;
 mod swipe;
@@ -144,6 +146,10 @@ struct Drag {
     courses: [Course; 2],
     /// It has got to another screen.
     has_crossed: bool,
+    /// It filled nothing when that began.
+    was_floating: bool,
+    /// What is there while the window itself doesn't move yet
+    outline: Option<outlines::Outline>,
 }
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
@@ -178,6 +184,8 @@ struct Reserve {
     is_safe: bool,
     /// It is a keyboard on the screen, which comes and goes.
     is_keyboard: bool,
+    /// A finger has hold of it.
+    is_pulled: bool,
 }
 
 struct Daemon {
@@ -233,6 +241,7 @@ struct Daemon {
     quits: u64,
     zooms: zoom::Zooms,
     flights: flights::Flights,
+    outlines: outlines::Outlines,
     /// What brings the title bar of a window in the full screen
     full_edges: fullbar::FullEdges,
     /// How many screens show their number, and until when
@@ -366,6 +375,7 @@ impl Daemon {
         self.draw_panels()?;
         self.draw_samples()?;
         self.draw_scrims()?;
+        self.end_outlines()?;
         self.write_natives()?;
         self.tell()
     }
@@ -404,6 +414,7 @@ impl Daemon {
             quits: 0,
             zooms: Default::default(),
             flights: Default::default(),
+            outlines: Default::default(),
             full_edges: Default::default(),
             identified: None,
             proxies: proxy::Proxies::default(),
@@ -1763,7 +1774,9 @@ impl Daemon {
             self.act("show-desktop", seat)?;
             return Ok(true);
         }
-        if ctrl && meta && !alt && key == "f" {
+        let is_pc = self.alone.is_some() && self.keys != KeyStyle::Mac;
+        let is_f11 = is_pc && key == "F11" && !(ctrl || meta || alt || flag(props, "mod-shift"));
+        if is_f11 || (ctrl && meta && !alt && key == "f") {
             match self.windows.get(id).map(|w| w.mode) {
                 Some(Mode::Fullscreen) => self.leave_full_screen(id)?,
                 _ => self.set_mode(id, Mode::Fullscreen)?,
@@ -1800,7 +1813,7 @@ impl Daemon {
         if self.alone.is_some() {
             // All windows are ours here, so nobody else has this for something. `byo-menus` shows it.
             let is_quit = ctrl && !alt && !meta && !flag(props, "mod-shift") && key == "q";
-            if is_quit && self.keys != KeyStyle::Mac {
+            if is_quit && is_pc {
                 self.quit(id)?;
                 return Ok(true);
             }
@@ -1883,6 +1896,7 @@ impl Daemon {
     fn change_screens(&mut self) -> io::Result<()> {
         if self.read_screens()? {
             self.follow_screens()?;
+            self.follow_insets()?;
             self.arrange_all()?;
             self.show_active();
         }
@@ -1922,6 +1936,7 @@ impl Daemon {
         if self.read_screens()? {
             self.follow_screens()?;
         }
+        self.follow_insets()?;
         self.arrange_all()?;
         // Until there was a screen, nobody could have the focus.
         match is_first {

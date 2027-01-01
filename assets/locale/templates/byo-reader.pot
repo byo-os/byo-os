@@ -639,3 +639,7 @@ msgstr ""
 #: apps/reader/src/text.rs
 msgid "Text Appearance"
 msgstr ""
+
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""

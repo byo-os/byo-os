@@ -1,0 +1,332 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/installer/src/disks.rs
+msgid "External disk"
+msgstr ""
+
+#: apps/installer/src/disks.rs
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Disk"
+msgstr "Disk"
+
+#: apps/installer/src/disks.rs
+msgid "In use"
+msgstr "Kullanılan"
+
+#: apps/installer/src/disks.rs
+msgid "Too small"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Preparing the disk"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Installing the system"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Copying the system"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Setting up your account"
+msgstr ""
+
+#: apps/installer/src/engine.rs
+msgid "Making the disk start up"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "Enter an account name"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "Use only lowercase letters, digits, - and _, beginning with a letter"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The account name is too long"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The system uses this account name"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "Use only letters, digits and - in the computer name"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "The name can’t contain “:”, “,” or “=”"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+#: apps/installer/src/window.rs
+msgid "Enter a password"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "The disk is no longer connected"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” can’t be used: {why}"
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "“{name}” has changed since you chose it. Nothing was written to it."
+msgstr ""
+
+#: apps/installer/src/plan.rs
+msgid "There is no longer enough free space on the disk"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Install {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Welcome to {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Time Zone"
+msgstr "Saat Dilimi"
+
+#: apps/installer/src/window/draw.rs
+msgid "Your Account"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Ready to Install"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Installing {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Is Installed"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{system} Couldn’t Be Installed"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Try {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep Trying"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart Now"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Keep the computer on and connected to power. You can use other apps in the meantime."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Restart the computer to use it. Remove the disc or USB drive when the screen turns dark."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "You can also continue to try the system. Changes that you make are lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "You can try {system} without changing anything on this computer, or install it on a disk. Anything that you do while trying is lost when you restart."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "The language of the system and its apps, and how dates and numbers are written"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Language and region"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose the layout that matches what is printed on your keyboard."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Layouts"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Choose a city in your time zone."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Search Cities"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Type here to try the current layout"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Erase {name}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{name}, erased"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{size} of free space on {name}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "{path} has no partitions."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "This deletes everything on {path}: {names}."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "What is on {path} stays there: {names}."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "There is no disk that can be used. One with at least 26 GB is needed, and nothing on it may be in use. Connect another disk, and choose Refresh."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Where to install {system}"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Nobody can read the files without the password, even if the disk is moved to another computer."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Security"
+msgstr "Güvenlik"
+
+#: apps/installer/src/window/draw.rs
+msgid "Encrypt the disk"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "You enter it each time the computer starts. If you forget it, your files can’t be recovered."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Repeat password"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Full name"
+msgstr "Tam ad"
+
+#: apps/installer/src/window/draw.rs
+msgid "Also the name of your home folder"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Account name"
+msgstr "Hesap adı"
+
+#: apps/installer/src/window/draw.rs
+msgid "How other devices see this computer"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+#: apps/installer/src/window.rs
+msgid "Computer name"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Without asking for the password when the computer starts"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Log in automatically"
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Nothing has been changed on the disk yet."
+msgstr ""
+
+#: apps/installer/src/window/draw.rs
+msgid "Starting"
+msgstr ""
+
+#: apps/installer/src/window/work.rs
+msgid "The installer can’t be started: {reason}"
+msgstr ""
+
+#: apps/installer/src/window/work.rs
+msgid "The installation ended unexpectedly."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The passwords don’t match"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The keyboard layout couldn’t be changed."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "The desktop starts again with this layout. Save your work in other apps first. The installer then continues from here."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Use this keyboard layout?"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Use Layout"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Erase “{name}” and install {system}?"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "All files and systems on this disk will be deleted. You can’t undo this action."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Erase and Install"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Install {system} on “{name}”?"
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "New partitions are made in the free space. What else is on the disk stays there."
+msgstr ""
+
+#: apps/installer/src/window.rs
+msgid "Time zone"
+msgstr "Saat dilimi"
+
+#: apps/installer/src/window.rs
+msgid "Encryption"
+msgstr "Şifreleme"
+
+#: apps/installer/src/window.rs
+msgid "Account"
+msgstr "Hesap"
+
+#: apps/installer/src/window.rs
+msgid "Start the computer from a disc or USB drive to install the system."
+msgstr ""

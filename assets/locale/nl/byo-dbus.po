@@ -75,8 +75,8 @@ msgid "PackageKit quit unexpectedly."
 msgstr "PackageKit is onverwacht gestopt."
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
-msgstr "‘{name}’ is niet gevonden in de pakketbronnen van je systeem. Vernieuw de bronnen en probeer het opnieuw."
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"
@@ -89,3 +89,6 @@ msgstr "Een app"
 #: services/dbus/src/secrets.rs
 msgid "Passwords"
 msgstr "Wachtwoorden"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "‘{name}’ is niet gevonden in de pakketbronnen van je systeem. Vernieuw de bronnen en probeer het opnieuw."

@@ -92,9 +92,9 @@ impl Pinyin {
 
     fn key_first(&mut self, key: &Key) -> Option<String> {
         let was_after_digit = std::mem::take(&mut self.punctuation.is_after_digit);
-        let typed = key.typed()?;
+        let typed = nine(key).or_else(|| key.typed())?;
         match typed {
-            'a'..='z' => {
+            'a'..='z' | '②'..='⑨' => {
                 self.typed.push(typed);
                 self.look_up();
                 Some(String::new())
@@ -141,8 +141,9 @@ impl Pinyin {
             "ArrowUp" | "PageUp" | "-" => self.turn(false),
             "ArrowRight" | "Home" | "End" | "Delete" | "Insert" | "0" => {}
             _ => {
-                let typed = key.typed()?;
-                if typed.is_ascii_alphabetic() || (typed == '\'' && !self.typed.ends_with('\'')) {
+                let typed = nine(key).or_else(|| key.typed())?;
+                let is_letter = typed.is_ascii_alphabetic() || nine(key).is_some();
+                if is_letter || (typed == '\'' && !self.typed.ends_with('\'')) {
                     self.typed.push(typed);
                     self.look_up();
                 } else if typed != '\'' {
@@ -187,6 +188,13 @@ impl Pinyin {
             words.learn(typed, text);
         }
     }
+}
+
+/// A key with several letters, as `byo-keyboard` has them: from `②` for a, b and c to `⑨`
+fn nine(key: &Key) -> Option<char> {
+    let mut chars = key.key.chars();
+    let one = chars.next().filter(|c| ('②'..='⑨').contains(c));
+    one.filter(|_| chars.next().is_none())
 }
 
 impl Engine for Pinyin {

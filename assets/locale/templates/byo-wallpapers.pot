@@ -4,6 +4,42 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Space"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr ""
+
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
 msgid "Unknown author"
@@ -78,6 +114,18 @@ msgstr ""
 
 #: services/wallpapers/src/main.rs
 msgid "The image couldn’t be saved: {error}"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
 msgstr ""
 
 #: services/wallpapers/src/memory.rs

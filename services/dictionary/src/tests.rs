@@ -35,6 +35,7 @@ fn start(ids: &[&str]) -> Test {
     let jobs = Rc::new(RefCell::new(Vec::new()));
     let folders = Folders {
         own: PathBuf::from("/nowhere"),
+        shared: Vec::new(),
         system: Vec::new(),
     };
     let given = jobs.clone();

@@ -1,6 +1,7 @@
 //! Knows everything of others that our programs can use: whether it is there, how large it is and who needs it. Installs it,
 //! and removes it again. See `../COMPONENTS.md`.
 
+mod bundle;
 mod look;
 mod managers;
 #[cfg(test)]
@@ -75,7 +76,13 @@ impl Work for Worker {
     fn check(&mut self, entry: &'static Entry, parent: String) {
         let inputs = self.0.clone();
         std::thread::spawn(move || {
-            let there = look::look(entry, &list::own_folder(), Entry::path, &Here);
+            let there = look::look(
+                entry,
+                &list::own_folder(),
+                &list::shared_folders(),
+                Entry::path,
+                &Here,
+            );
             let result = look::may_remove(&there, &Here);
             let _ = inputs.send(Input::Checked(Checked {
                 entry,
@@ -264,6 +271,7 @@ fn row(t: &There) -> [String; COLUMNS.len()] {
                 By::Nobody => "",
                 By::Download { .. } => "download",
                 By::Package(package) => package.manager.key(),
+                By::System => "system",
                 By::Other => "other",
             },
             "removable" if t.is_removable => "yes",
@@ -720,6 +728,10 @@ impl Components {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let arguments: Vec<String> = std::env::args().skip(1).collect();
+    if !arguments.is_empty() {
+        std::process::exit(bundle::run(&arguments));
+    }
     let (sender, inputs) = mpsc::channel();
     let out = SharedOut::new(io::stdout());
     let mut components = Components::new(out, Box::new(Worker(sender.clone())));

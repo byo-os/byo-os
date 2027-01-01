@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "قائمة المتابعة"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "مسموح به"
 
@@ -600,6 +601,10 @@ msgstr "الأدنى خلال 90 يومًا"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "السعر السابق"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

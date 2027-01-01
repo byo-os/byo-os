@@ -1,6 +1,6 @@
 //! Icons for everyone, by name. See `ICONS.md`.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::Write;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -15,12 +15,14 @@ use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
 mod apps;
+mod calendar;
 mod list;
 mod mirrored;
 mod tiles;
 mod tint;
 
 use apps::Apps;
+use tiles::{Shape, Tiles};
 use tint::Tint;
 
 /// So many pictures stay in memory that nobody shows now.
@@ -29,7 +31,10 @@ const SPARE: usize = 200;
 /// Names after that aren't looked for.
 const MOST_NAMES: usize = 16;
 
-const OBSERVED: [&str; 2] = ["appearance", apps::KIND];
+const OBSERVED: [&str; 3] = ["appearance", apps::KIND, LIVE];
+
+/// An app that has an icon which `byo-widgets` draws, see `WIDGETS.md`
+const LIVE: &str = "live-icon";
 
 /// The object that others ask about what there is
 const ALL: &str = "all";
@@ -44,9 +49,18 @@ const LARGEST: u32 = 1024;
 const OPENING: Duration = Duration::from_secs(5);
 
 /// A name with its prefix, as in `sf:arrow.left`, how large it is on the screen, and whether it
-/// has the accent color. If it isn't from the themes that people have chosen, the names of others
-type Key = (String, u32, bool, Themes);
+/// has the accent color. If it isn't from the themes that people have chosen, the names of others, and what it is on if it is
+/// for an app
+type Key = (String, u32, bool, Themes, Option<Tile>);
 type Themes = [Option<String>; 2];
+
+/// An icon that looks like those of apps, with the `tile` of people
+#[derive(Debug, Clone, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
+struct Tile {
+    /// Another one than that of people
+    shape: Option<String>,
+    background: Option<[u8; 3]>,
+}
 
 struct Known {
     /// `None` if there is no such icon
@@ -66,6 +80,7 @@ struct Shown {
     themes: Themes,
     /// Another shape of the tile of an app
     shape: Option<String>,
+    tile: Option<Tile>,
     class: String,
     is_hidden: bool,
 }
@@ -80,6 +95,8 @@ enum Found {
     Text(String),
     /// It is there, but still has to be drawn.
     Later,
+    /// Someone else draws it, and keeps it up to date.
+    Live(String),
 }
 
 struct Icons {
@@ -92,6 +109,12 @@ struct Icons {
     has_own_colors: bool,
     /// What counts of these two
     tint: Option<Tint>,
+    /// The apps whose icons change by themselves, by the IDs of the objects that say so
+    live: HashMap<String, String>,
+    /// The numbers of what is shown with one of these
+    drawn_live: HashSet<u64>,
+    /// What tiles of apps look like
+    shape: String,
     /// By the ID of the object of the app
     shown: HashMap<String, Shown>,
     next: u64,
@@ -130,6 +153,9 @@ impl Icons {
             accent: None,
             has_own_colors: false,
             tint: None,
+            live: HashMap::new(),
+            drawn_live: HashSet::new(),
+            shape: String::new(),
             shown: HashMap::new(),
             next: 0,
             clock: 0,
@@ -173,6 +199,19 @@ impl Icons {
                 self.draw_apps(&gone.0);
                 gone.1.into_iter().for_each(|i| self.out.lock().forget(i));
             }
+            Command::Upsert { kind, id, props } if kind == LIVE => {
+                let app = get(&props, "for").unwrap_or_default().to_owned();
+                let old = self.live.insert(id.to_string(), app.clone());
+                if old.as_ref() != Some(&app) {
+                    old.iter().for_each(|old| self.draw_apps(old));
+                    self.draw_apps(&app);
+                }
+            }
+            Command::Destroy { kind, id } if kind == LIVE => {
+                if let Some(app) = self.live.remove(id.as_ref()) {
+                    self.draw_apps(&app);
+                }
+            }
             Command::Upsert {
                 ref kind,
                 ref props,
@@ -189,8 +228,20 @@ impl Icons {
                     self.version += 1;
                     self.load_again(|_| true, |_| true);
                 }
-                if self.apps.follow(props, is_patch) || has_themes {
+                let has_tiles = self.apps.follow(props, is_patch);
+                if has_tiles || has_themes {
                     self.apps.load_again();
+                }
+                if has_tiles && !has_themes {
+                    self.load_again(|key| key.4.is_some(), |shown| shown.tile.is_some());
+                }
+                let shape = get(props, "app-icon-shape").map(str::to_owned);
+                let shape = shape.or_else(|| (!is_patch).then(String::new));
+                if let Some(shape) = shape.filter(|s| *s != self.shape) {
+                    self.shape = shape;
+                    let live = std::mem::take(&mut self.drawn_live);
+                    self.drawn_live.clone_from(&live);
+                    self.draw_again(|shown| live.contains(&shown.number));
                 }
                 if let Some(accent) = get(props, "accent") {
                     self.accent = Tint::new(accent);
@@ -202,13 +253,15 @@ impl Icons {
                 if self.tint != tint {
                     self.tint = tint;
                     self.load_again(
-                        |(_, _, has_accent, _)| *has_accent,
+                        |(_, _, has_accent, ..)| *has_accent,
                         |shown| shown.has_accent,
                     );
                 }
             }
             Command::Destroy { id, .. } => {
-                self.shown.remove(id.as_ref());
+                if let Some(shown) = self.shown.remove(id.as_ref()) {
+                    self.drawn_live.remove(&shown.number);
+                }
             }
             _ => {}
         }
@@ -275,13 +328,19 @@ impl Icons {
             self.next += 1;
             self.next
         });
+        let shape = get(props, "app-icon-shape").map(str::to_owned);
+        let tile = has(props, "tile").then(|| Tile {
+            shape: shape.clone(),
+            background: get(props, "background").and_then(tiles::color_of),
+        });
         let shown = Shown {
             number,
             names: names_of(get(props, "name").unwrap_or_default()),
             size: size.unwrap_or(16u32).clamp(8, 512),
             has_accent: has(props, "accent"),
             themes: ["icon-theme", "symbol-theme"].map(|n| get(props, n).map(str::to_owned)),
-            shape: get(props, "app-icon-shape").map(str::to_owned),
+            shape,
+            tile,
             class: get(props, "class").unwrap_or_default().to_owned(),
             is_hidden: has(props, "hidden"),
         };
@@ -314,7 +373,9 @@ impl Icons {
             .collect();
         let mut page = Page::new(());
         for shown in &shown {
-            page.remove("view", &format!("i{}-in", shown.number));
+            let was_live = self.drawn_live.contains(&shown.number);
+            let kind = if was_live { "widget-view" } else { "view" };
+            page.remove(kind, &format!("i{}-in", shown.number));
             self.draw(shown, &mut page);
         }
         page.send(&self.out);
@@ -331,6 +392,11 @@ impl Icons {
         let found = self.find(shown);
         let id = format!("i{}", shown.number);
         let key = self.key_of(shown);
+        match found {
+            Some(Found::Live(_)) => self.drawn_live.insert(shown.number),
+            _ => self.drawn_live.remove(&shown.number),
+        };
+        let shape = shown.shape.as_ref().unwrap_or(&self.shape);
         page.put_with("view", &id, &props, |page| {
             let id = format!("{id}-in");
             let class = "w-full h-full items-center justify-center";
@@ -338,7 +404,7 @@ impl Icons {
                 Some(Found::Picture {
                     image,
                     is_shape,
-                    key: (name, ..),
+                    key: (name, .., tile),
                 }) => {
                     // The compositor knows which way lines go around it.
                     let class = match mirrored::is(&name) {
@@ -348,7 +414,7 @@ impl Icons {
                     let mut props = vec![val("class", class), image];
                     if is_shape {
                         props.push(val("background-image-color", color_of(&shown.class)));
-                    } else if is_symbol(&name) {
+                    } else if tile.is_none() && is_symbol(&name) {
                         props.push(val("background-image-key", key));
                     }
                     page.put("view", &id, &props);
@@ -360,6 +426,15 @@ impl Icons {
                     page.text(&format!("{id}-text"), &text, &class);
                 }),
                 Some(Found::Later) => page.view(&id, class, |_| ()),
+                Some(Found::Live(app)) => {
+                    let props = [
+                        val("icon", app),
+                        val("size", &*size),
+                        val("shape", &**shape),
+                        val("class", class),
+                    ];
+                    page.put("widget-view", &id, &props);
+                }
                 // What whoever wants the icon has put there
                 None => page.view(&id, class, |page| {
                     page.write(|em| {
@@ -383,6 +458,10 @@ impl Icons {
     fn find(&mut self, shown: &Shown) -> Option<Found> {
         self.clock += 1;
         let (size, has_accent) = (shown.size, shown.has_accent);
+        if let Some(tile) = &shown.tile {
+            let all = shown.names.join(" ");
+            return self.picture((all, size, false, shown.themes.clone(), Some(tile.clone())));
+        }
         let mut rest = shown.names.as_slice();
         while let [name, others @ ..] = rest {
             rest = others;
@@ -393,6 +472,10 @@ impl Icons {
                 if !self.apps.has(app) {
                     continue;
                 }
+                // Those of another theme are to see what that looks like.
+                if shown.themes[0].is_none() && self.live.values().any(|l| l == app) {
+                    return Some(Found::Live(app.to_owned()));
+                }
                 let Some(image) = self.apps.picture(app, size, &shown.themes[0], &shown.shape)
                 else {
                     return Some(Found::Later);
@@ -400,7 +483,7 @@ impl Icons {
                 return Some(Found::Picture {
                     image: image.prop("background-image"),
                     is_shape: false,
-                    key: (name.clone(), size, false, Themes::default()),
+                    key: (name.clone(), size, false, Themes::default(), None),
                 });
             }
             let mut all = name.clone();
@@ -413,7 +496,7 @@ impl Icons {
                 // Themes of others only know those.
                 all = names_joined(name, others);
             }
-            if let Some(found) = self.picture((all, size, has_accent, shown.themes.clone())) {
+            if let Some(found) = self.picture((all, size, has_accent, shown.themes.clone(), None)) {
                 return Some(found);
             }
         }
@@ -422,11 +505,17 @@ impl Icons {
 
     fn picture(&mut self, key: Key) -> Option<Found> {
         if !self.known.contains_key(&key) {
-            let (name, size, has_accent, themes) = &key;
+            let (name, size, has_accent, themes, tile) = &key;
             // Twice as large, for screens with a higher resolution
-            let (mut picture, is_monochrome) = icons::with_themes(themes, || {
-                (icons::by_name(name, size * 2), icons::is_monochrome())
-            });
+            let (mut picture, is_monochrome) = match tile {
+                Some(tile) => (
+                    on_tile(name, size * 2, themes, tile, self.apps.tiles()),
+                    false,
+                ),
+                None => icons::with_themes(themes, || {
+                    (icons::by_name(name, size * 2), icons::is_monochrome())
+                }),
+            };
             if picture.is_none() {
                 tracing::debug!("there is no icon {name}");
             }
@@ -462,7 +551,7 @@ impl Icons {
             return;
         }
         let shown: Vec<_> = self.shown.values().cloned().collect();
-        let mut needed = std::collections::HashSet::new();
+        let mut needed = HashSet::new();
         for shown in shown {
             if let Some(Found::Picture { key, .. }) = self.find(&shown) {
                 needed.insert(key);
@@ -478,6 +567,43 @@ impl Icons {
             }
         }
     }
+}
+
+/// The first of some names as the icon of an app. It is one, so the theme for these counts, also for symbols: others have those
+/// in one color, and only know the names of `fd:`.
+fn on_tile(
+    names: &str,
+    size: u32,
+    themes: &Themes,
+    tile: &Tile,
+    mut tiles: Tiles,
+) -> Option<Picture> {
+    if let Some(shape) = &tile.shape {
+        tiles.shape = Shape::parse(shape);
+    }
+    let theme = themes[0].clone().unwrap_or_else(icons::chosen);
+    let is_ours = icons::is_our_theme(&theme);
+    let mut names: Vec<&str> = names.split(' ').collect();
+    if !is_ours {
+        names.sort_by_key(|n| !n.starts_with("fd:"));
+    }
+    let symbols = if is_ours {
+        theme.clone()
+    } else {
+        icons::USUAL.to_owned()
+    };
+    // What is behind it takes some of the space, but it should be sharp, too.
+    let large = size * 2;
+    let picture = icons::with_themes(&[Some(theme), Some(symbols)], || {
+        names
+            .into_iter()
+            .find_map(|name| match name.strip_prefix("calendar:") {
+                Some(day) => calendar::sheet(day, large),
+                // Newer themes only have those of one color, which are no icons for apps.
+                None => icons::by_name(name, large).filter(|p| is_ours || !p.is_one_color()),
+            })
+    });
+    Some(tiles.draw(picture?, tile.background, size))
 }
 
 type Answer = (Vec<Prop>, Option<File>);

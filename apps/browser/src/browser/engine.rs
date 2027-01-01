@@ -309,7 +309,7 @@ impl Browser {
             }
             "view_state_changed" => {
                 let state = value.get("state");
-                let old = (tab.takes_text(), tab.is_secret());
+                let old = (tab.takes_text(), tab.purpose());
                 let before = (
                     tab.url.clone(),
                     tab.title.clone(),
@@ -333,7 +333,7 @@ impl Browser {
                 );
                 let is_other = before.0 != after.0;
                 let (was_loading, is_loading) = (before.2, after.2);
-                let (takes_text, is_secret) = (tab.takes_text(), tab.is_secret());
+                let (takes_text, purpose) = (tab.takes_text(), tab.purpose());
                 if is_other && !was_loading && !is_loading {
                     // It has done that by itself, without a new document.
                     self.leaves(t, false);
@@ -341,12 +341,12 @@ impl Browser {
                 if !is_loading && (was_loading || is_other) {
                     self.learn_step(t);
                 }
-                if old != (takes_text, is_secret) {
+                if old != (takes_text, purpose) {
                     self.page(|page| {
                         page.patch(
                             "view",
                             &format!("page-{t}"),
-                            &crate::cards::input(takes_text, is_secret),
+                            &crate::cards::input(takes_text, purpose),
                         )
                     });
                     // The engine shows the menu before it says what is typed in the field that was pressed.
@@ -355,7 +355,7 @@ impl Browser {
                         self.show_context(t);
                     }
                 }
-                if before != after || old != (takes_text, is_secret) {
+                if before != after || old != (takes_text, purpose) {
                     self.draw(n);
                 }
                 self.go_on_filling(t);

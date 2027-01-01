@@ -661,7 +661,8 @@ struct ClickState {
 
 /// Maximum distance (logical px) pointer can move between press and release to count as click.
 const CLICK_DISTANCE_THRESHOLD: f64 = 10.0;
-/// Maximum time between press and release to count as click.
+/// Maximum time between press and release to count as click for fingers, as holding them means something else. With a
+/// mouse, it doesn't matter how long someone takes, or how long a slow computer draws in between.
 const CLICK_TIME_THRESHOLD: Duration = match cfg!(test) {
     false => Duration::from_millis(500),
     true => Duration::from_secs(60),
@@ -1229,9 +1230,9 @@ impl Engine {
         } = event;
         let near =
             |x: f64, y: f64, max: f64| (pointer.client_x - x).hypot(pointer.client_y - y) <= max;
-        if !near(press.client_x, press.client_y, CLICK_DISTANCE_THRESHOLD)
-            || at.saturating_duration_since(press.pressed_at) > CLICK_TIME_THRESHOLD
-        {
+        let is_held = pointer.pointer_type != PointerType::Mouse
+            && at.saturating_duration_since(press.pressed_at) > CLICK_TIME_THRESHOLD;
+        if !near(press.client_x, press.client_y, CLICK_DISTANCE_THRESHOLD) || is_held {
             return Vec::new();
         }
 
@@ -1657,6 +1658,20 @@ mod tests {
         assert_eq!(t.sent(), ["pointerup 0 a:b"]);
         t.ack(EventKind::PointerUp, 0, true, false);
         assert_eq!(t.sent(), ["click 0 a:b"]);
+    }
+
+    #[test]
+    fn only_fingers_have_to_be_quick() {
+        for (kind, clicks) in [(PointerType::Mouse, 1), (PointerType::Touch, 0)] {
+            let mut t = Test::new();
+            let mut down = event(EventKind::PointerDown, &[]);
+            let mut up = release(&[], &["a:b"]);
+            (down.pointer.pointer_type, up.pointer.pointer_type) = (kind, kind);
+            up.at = down.at + CLICK_TIME_THRESHOLD * 2;
+            t.pointer(down);
+            t.pointer(up);
+            assert_eq!(t.sent().len(), clicks, "{kind:?}");
+        }
     }
 
     #[test]

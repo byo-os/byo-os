@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "新增備忘錄"
 
@@ -112,6 +113,7 @@ msgstr "永久刪除"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "備忘錄"
 
@@ -305,6 +307,18 @@ msgstr "只有已刪除的備忘錄可以永久刪除。"
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "無法刪除此資料夾。"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "沒有附註"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "附註"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

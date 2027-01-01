@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "Catatan Baru"
 
@@ -112,6 +113,7 @@ msgstr "Hapus Permanen"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "Catatan"
 
@@ -305,6 +307,18 @@ msgstr "Hanya catatan yang telah dihapus yang dapat dihapus permanen."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Folder ini tidak dapat dihapus."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Tidak Ada Catatan"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Catatan"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

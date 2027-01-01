@@ -889,7 +889,7 @@ impl BracketStack {
     }
 }
 
-// BYO/OS: cargo shows warnings of copies.
+// BYO/OS: nobody sees warnings of crates from crates.io, but those of copies.
 #[allow(deprecated)]
 const fn mask(t: BidiClass) -> u32 {
     1 << (t.to_icu4c_value() as u32)

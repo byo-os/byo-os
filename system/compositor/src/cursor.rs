@@ -1,5 +1,6 @@
 //! What the mouse pointer looks like: the `cursor` prop of what it is over, or of what
 //! that is in. Its shapes are ours, from `byo-pointers`. It grows when someone shakes it, to be found.
+//! In a window that stands for a phone, it is round, as it is a finger there.
 
 use std::collections::{HashMap, VecDeque};
 use std::time::Duration;
@@ -22,7 +23,7 @@ use crate::events::observers::pointer_id_to_i64;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::scale;
-use crate::screens::window_of_mouse;
+use crate::screens::{RemoteHand, Screens, window_of_mouse};
 use crate::style::resolve_view_props;
 use crate::style::theme::{AppearanceProps, Made};
 
@@ -75,11 +76,11 @@ fn system_icon(name: &str) -> Option<SystemCursorIcon> {
 }
 
 /// How much smaller the pointers of programs have to be. They draw them for the whole scale that they
-/// are told, but the size of the UI is not that of pointers.
-fn shrinking(window: &Window) -> f32 {
+/// are told, but the size of the UI is not that of pointers. Each pixel of the UI is `zoom` of the window.
+fn shrinking(window: &Window, zoom: f32) -> f32 {
     let resolution = &window.resolution;
     match resolution.scale_factor_override() {
-        Some(shown) => (resolution.base_scale_factor() / scale::whole(shown)).min(1.0),
+        Some(shown) => (resolution.base_scale_factor() / scale::whole(shown / zoom)).min(1.0),
         None => 1.0,
     }
 }
@@ -260,16 +261,16 @@ impl Shapes {
                     *color = (u32::from(*color) * 255 / alpha).min(255) as u8;
                 }
             }
-            let size = bevy::render::render_resource::Extent3d {
+            let size = wgpu_types::Extent3d {
                 width: picture.width,
                 height: picture.height,
                 ..default()
             };
             let image = Image::new(
                 size,
-                bevy::render::render_resource::TextureDimension::D2,
+                wgpu_types::TextureDimension::D2,
                 pixels,
-                bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
+                wgpu_types::TextureFormat::Rgba8UnormSrgb,
                 bevy::asset::RenderAssetUsages::MAIN_WORLD,
             );
             let (x, y) = picture.hotspot;
@@ -344,7 +345,13 @@ pub struct Pointers<'w, 's> {
 }
 
 impl Pointers<'_, '_> {
-    fn icon(&mut self, icon: CursorIcon, density: f32, images: &mut Assets<Image>) -> CursorIcon {
+    fn icon(
+        &mut self,
+        icon: CursorIcon,
+        is_finger: bool,
+        density: f32,
+        images: &mut Assets<Image>,
+    ) -> CursorIcon {
         let last = self.appearances.iter().max_by_key(|(_, made)| made.0);
         let props = last.map(|(props, _)| props.clone()).unwrap_or_default();
         let now = self.time.elapsed();
@@ -352,12 +359,14 @@ impl Pointers<'_, '_> {
             self.shaking.moved(moved.position.x, now);
         }
         let (mut larger, is_moving) = self.shaking.grow(now, self.time.delta());
-        if props.pointer_shake.as_deref() == Some("off") {
+        // Fingers go back and forth to scroll and to write, and nobody loses them.
+        if is_finger || props.pointer_shake.as_deref() == Some("off") {
             larger = 1.0;
         } else if is_moving {
             self.redraw.write(RequestRedraw);
         }
         let name = match icon {
+            _ if is_finger => byo_pointers::FINGER,
             CursorIcon::System(_)
                 if props.pointer_theme.as_deref() == Some("system") && larger == 1.0 =>
             {
@@ -410,7 +419,7 @@ pub fn update_cursor(
     mut known: Local<KnownImages>,
     mut images: ResMut<Assets<Image>>,
     parents: Query<&ChildOf>,
-    (drags, captures): (Res<Drags>, Res<CaptureState>),
+    (drags, captures, screens): (Res<Drags>, Res<CaptureState>, Option<Res<Screens>>),
     buttons: Res<ButtonInput<MouseButton>>,
     mut pressed: Local<Option<Entity>>,
     mut pointers: Pointers,
@@ -422,6 +431,7 @@ pub fn update_cursor(
         Has<PrimaryWindow>,
     )>,
     mut shown: Option<ResMut<Shown>>,
+    hand: Option<Res<RemoteHand>>,
 ) {
     let all = windows
         .iter()
@@ -449,7 +459,10 @@ pub fn update_cursor(
             && (props.cursor.is_some() || props.class.is_some())
             && let Some(name) = resolve_view_props(props).cursor
         {
-            let by = found.as_ref().map_or(1.0, |w| shrinking(w.1));
+            let by = found.as_ref().map_or(1.0, |w| {
+                let zoom = screens.as_ref().map_or(1.0, |s| s.zoom_of(w.0));
+                shrinking(w.1, zoom)
+            });
             cursor = parse(&name, &ids, &pictures, by, &mut known, &mut images);
             break;
         }
@@ -466,14 +479,17 @@ pub fn update_cursor(
     let Some((in_window, window, icon, mut options, _)) = found else {
         return;
     };
-    let visible = cursor != Cursor::Hidden;
+    let is_ours = hand.is_some_and(|h| h.is_drawn);
+    let visible = cursor != Cursor::Hidden && !is_ours;
     if options.visible != visible {
         options.visible = visible;
     }
     if let Cursor::Icon(new) = cursor {
         // Pointers have a size of their own, whatever that of the rest is.
         let density = window.resolution.base_scale_factor();
-        let new = pointers.icon(new, density, &mut images);
+        let phone = |s: &Res<Screens>| s.is_simulated_phone(in_window, window);
+        let is_finger = screens.as_ref().is_some_and(phone);
+        let new = pointers.icon(new, is_finger, density, &mut images);
         if icon != Some(&new) {
             commands.entity(in_window).insert(new);
         }
@@ -487,23 +503,25 @@ mod tests {
     #[test]
     fn pointers_of_programs_keep_their_size() {
         let mut window = Window::default();
-        assert_eq!(shrinking(&window), 1.0);
+        assert_eq!(shrinking(&window, 1.0), 1.0);
         let resolution = &mut window.resolution;
         resolution.set_scale_factor_override(Some(1.5));
-        assert_eq!(shrinking(&window), 0.5);
+        assert_eq!(shrinking(&window, 1.0), 0.5);
+        window.resolution.set_scale_factor_override(Some(2.0));
+        assert_eq!(shrinking(&window, 2.0), 1.0);
         window.resolution.set_scale_factor_override(Some(0.75));
-        assert_eq!(shrinking(&window), 1.0);
+        assert_eq!(shrinking(&window, 1.0), 1.0);
 
-        let extent = bevy::render::render_resource::Extent3d {
+        let extent = wgpu_types::Extent3d {
             width: 4,
             height: 2,
             ..default()
         };
         let image = Image::new(
             extent,
-            bevy::render::render_resource::TextureDimension::D2,
+            wgpu_types::TextureDimension::D2,
             [200, 100, 0, 255].repeat(8),
-            bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
+            wgpu_types::TextureFormat::Rgba8UnormSrgb,
             bevy::asset::RenderAssetUsages::MAIN_WORLD,
         );
         let (new, hotspot) = resized(&image, (3, 1), 0.5).unwrap();

@@ -598,6 +598,26 @@ msgid "icons;symbols;pictograms;theme;names;design"
 msgstr "आइकन;चिह्न;थीम;नाम;डिज़ाइन;icons;symbols"
 
 #. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr ""
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr ""
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr ""
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr ""
+
+#. The name of an app
 #: apps/keyring/app.toml
 msgid "Passwords"
 msgstr "पासवर्ड"
@@ -920,7 +940,9 @@ msgstr "अपना सिस्टम कस्टमाइज़ करें
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#, fuzzy
+#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
 msgstr "प्राथमिकताएँ;खाता;परिवार;लोग;समूह;सिंक;थीम;डार्क;गहरा;हल्का;रंग;कंट्रास्ट;कीबोर्ड;शॉर्टकट;वॉलपेपर;dock;पॉइंटर;नेटवर्क;वाई-फ़ाई;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;settings;wifi;bluetooth;wallpaper"
 
 #. The name of an app
@@ -1296,3 +1318,6 @@ msgstr "वेब ऐप"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "ऐप के रूप में इंस्टॉल की गई वेबसाइटें चलाता है"
+
+#~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#~ msgstr "प्राथमिकताएँ;खाता;परिवार;लोग;समूह;सिंक;थीम;डार्क;गहरा;हल्का;रंग;कंट्रास्ट;कीबोर्ड;शॉर्टकट;वॉलपेपर;dock;पॉइंटर;नेटवर्क;वाई-फ़ाई;ब्लूटूथ;ध्वनि;बैटरी;स्क्रीनशॉट;settings;wifi;bluetooth;wallpaper"

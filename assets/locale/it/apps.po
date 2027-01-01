@@ -598,6 +598,26 @@ msgid "icons;symbols;pictograms;theme;names;design"
 msgstr "icone;simboli;pittogrammi;tema;nomi;design"
 
 #. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr ""
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr ""
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr ""
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr ""
+
+#. The name of an app
 #: apps/keyring/app.toml
 msgid "Passwords"
 msgstr "Password"
@@ -920,7 +940,9 @@ msgstr "Personalizza il sistema"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#, fuzzy
+#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
 msgstr "preferenze;account;famiglia;persone;gruppi;sincronizzazione;tema;scuro;chiaro;colore;contrasto;movimento;tastiera;scorciatoie;sfondo;dock;puntatore;mouse;rete;wi-fi;bluetooth;suono;batteria;schermate"
 
 #. The name of an app
@@ -1296,3 +1318,6 @@ msgstr "App web"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Esegue i siti web installati come app"
+
+#~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#~ msgstr "preferenze;account;famiglia;persone;gruppi;sincronizzazione;tema;scuro;chiaro;colore;contrasto;movimento;tastiera;scorciatoie;sfondo;dock;puntatore;mouse;rete;wi-fi;bluetooth;suono;batteria;schermate"

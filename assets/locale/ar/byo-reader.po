@@ -650,5 +650,9 @@ msgstr "النطق من هنا"
 msgid "Text Appearance"
 msgstr "مظهر النص"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "المناطق الساطعة"

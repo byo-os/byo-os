@@ -297,8 +297,8 @@ that takes text (`dead_keys.rs`):
   `textinput`, and there is no `keydown` for it. Something that takes keys, but no text, gets that with the `text`.
 - Backspace and Escape drop the accent. Any other key that isn't for text inserts it first, and so does losing the focus.
 
-The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`
-or `number`. With `password`, they don't get to see any of it. Only a [keyboard on the screen](../../services/keyboard/KEYBOARD.md), which
+The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`,
+`number`, `social`, `code` or `terminal`. All of them are in [`KEYBOARD.md`](../../services/keyboard/KEYBOARD.md#keys). With `password`, they don't get to see any of it. Only a [keyboard on the screen](../../services/keyboard/KEYBOARD.md), which
 is an `ime` with the flag `on-screen`, is told that such a field has the focus, but not what is typed there.
 
 ## Input methods
@@ -317,6 +317,9 @@ the apps. It makes an `ime`, and gets the events for it:
 - `focus` and `blur` tell it which objects it serves. Only those that take text count.
 - `focus` has the flag `touch` if someone has used a finger last, not a mouse or the keyboard of the window. An `ime` that is
   `on-screen` gets it again if a finger touches what has the focus already.
+- `pull` tells one that is `on-screen` that a finger scrolls something and has got to its keys, so that it can go down with the finger:
+  `!pull 0 k:ime client-y=612 type=start`, then `type=move`, and `type=end` with the `speed` in pixels per second, which is more than 0 if it went down.
+  The keys are all views of the same client. What is below goes on scrolling meanwhile.
 - It gets keys before the app does. `handled=true` keeps them from it, along with
   their releases.
 - `.compose` and `.text` become the events above. They go to the object that they name:
@@ -338,7 +341,7 @@ the apps. It makes an `ime`, and gets the events for it:
   ```
 
   With `around=200`, `before` and `after` have at most so many characters, as a text can be long. The flag `multiline` says that there can be
-  several lines, and `enter` and `capitals` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
+  several lines, and `enter`, `capitals` and `spelling` are those of the field. If nothing can be typed there, the answer has `error`. It can still have
   `selected` and `caret`, which dictionaries use.
 
 - It draws its own candidates. `?measure` of the caret says where, with `index` if there is a
@@ -378,7 +381,7 @@ history in it.
 | `submit`        | With several lines, Enter is for the app, and Shift and Enter breaks the line       |
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
 | `enter`         | What Enter does, for the key of a keyboard on the screen: `return`, `search`, `go`, `send`, `next` or `done` |
-| `capitals`      | With `none`, a keyboard on the screen doesn't begin sentences with a capital letter |
+| `capitals`      | What a keyboard on the screen begins with a capital letter: `sentences`, as without it, `words`, such as for names, `all` for every letter, or `none` |
 | `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |
 | `menu`          | With `none`, the app shows a menu for the right button itself                       |
 | `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor. `bubble` is for toolbars, next to buttons that are bubbles. One can drag the window there until it has the focus, which it gets with a click |
@@ -414,6 +417,11 @@ send those as messages:
 `by` is `character`, `word`, `line`, `paragraph` (up to a line break), `block` (up to an empty line) or `all`, and
 with several lines also `row` (up or down) and `page`. `to` is `forward` or `backward`:
 `.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+`.move` also has `to=left` and `right`, as AppKit has `moveLeft:` next to `moveBackward:`. This is where the caret goes for the eye, and what the arrow keys do.
+In text with Hebrew or Arabic, that isn't the same: a character at a time, it goes through what one sees, and by words or to the end of a line, the direction of
+the paragraph says which way is forward. What is selected is always one part of the text, which can be several places on the screen. ⌃F and ⌃B on a Mac stay
+`forward` and `backward`.
 
 If `events` has `selection`, `!selection 0 name from=3 to=6 caret=6` says where a seat is, in characters.
 
@@ -548,6 +556,9 @@ Remote desktops and so on can use the pointer that people have at the computer. 
 is meant without one, `right`, `middle`, `back` and `forward`. `.scroll` is to the right and down, and can have the `phase` `start` or `end`. Whoever has pressed a button has to release it,
 also if whoever wanted that has gone. Keys are for a [seat](#seats), with `.keydown` and `.keyup`.
 
+With the flag `shown`, `.point` has the compositor draw a pointer there until a mouse moves it again, as that of the system stays where it is. The trackpad in the panel of the
+[keyboard on the screen](../../services/keyboard/KEYBOARD.md) uses that. Those who show this screen elsewhere draw one themselves.
+
 With the flag `remote`, in these messages or on a `keyboard`, it is a hand at another device, which people here haven't let in completely, such as a
 [trackpad](../../services/reach/REACH.md): it does nothing while the screen is locked, and its events have the flag, too. The orchestrator doesn't pass those on to
 anything with `only-people`.
@@ -569,7 +580,9 @@ It takes the same messages as `compositor:pointer`, but only from its client. It
 `.point`. It is over something, presses, clicks, captures and drags by itself, and what it presses gets the focus of its seat. Its events have that `seat`, and always a
 `pointer-id`, which is from 2 to 99.
 
-- `seat` has to be one of the same client. Without one, there is no pointer.
+- `seat` has to be one of the same client, or `compositor:seat`. Without one, there is no pointer.
+- With `seat=compositor:seat`, it is one more pointer of whoever is here. What it presses gets their focus. A trackpad on the screen of a phone has one,
+  so that it can be moved with a mouse, too, if that is the finger.
 - Shift, Ctrl, Alt and Meta are those that are held on the keyboards of that seat, not on the one here. Escape there cancels what it drags.
 - It is gone with its object, its seat or its client, and with `disabled`. What it has pressed gets `!pointercancel`, and what it drags is cancelled, not dropped.
 - While the screen is locked, there are none.

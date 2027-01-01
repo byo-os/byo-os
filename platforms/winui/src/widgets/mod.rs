@@ -4,6 +4,7 @@ pub mod button;
 mod checks;
 mod choices;
 pub mod colors;
+mod group;
 mod range;
 mod select;
 mod sizes;
@@ -11,6 +12,7 @@ mod source_item;
 mod stepper;
 mod text_frame;
 
+use std::cell::OnceCell;
 use std::rc::Rc;
 
 use byo_compositor::engine::{Input, NodeId, Widget};
@@ -50,14 +52,14 @@ pub fn types() -> impl Iterator<Item = String> {
     NAMES.into_iter().chain(STYLES).map(str::to_owned)
 }
 
-/// Whether something of XAML stands for it
-pub fn is_native(name: &str) -> bool {
-    NAMES.contains(&name)
+/// Whether something of XAML stands for it. Of a `button-group`, that is its name.
+pub fn is_native(name: &str, props: Props) -> bool {
+    NAMES.contains(&name) || name == "button-group" && group::has_caption(props)
 }
 
 /// Whether that gets its own pointers. Those of the others go to the engine, as anything can be in them.
 pub fn takes_pointers(name: &str) -> bool {
-    is_native(name) && !is_container(name)
+    NAMES.contains(&name) && !is_container(name)
 }
 
 /// What all of them have to know
@@ -68,6 +70,8 @@ pub struct Env {
     pub pictures: Rc<Pictures>,
     pub is_dark: bool,
     pub accent: [u8; 3],
+    /// What screen readers call the arrows of a `stepper`, once Windows has said it
+    pub arrows: Rc<OnceCell<[String; 2]>>,
 }
 
 /// Where our layout has space in a widget for what it shows: `x y width height`. None if the app has something there.
@@ -148,7 +152,8 @@ fn style(name: &str, props: Props, env: &Env) -> String {
     match name {
         "button" => button::style(props, env),
         "stepper" => stepper::style(props, env),
-        "source-item" => colors::style(env),
+        "source-item" | "button-group" => colors::style(env),
+        "slider" => range::style(props, env),
         _ => String::new(),
     }
 }
@@ -167,7 +172,8 @@ impl Native {
             "radio-group" => Box::new(choices::Radio::new(node)?),
             "segmented" => Box::new(choices::Segmented::new(node)?),
             "select" => Box::new(select::Select::new(node)?),
-            "slider" => Box::new(range::Slide::new(node)?),
+            "slider" => Box::new(range::Slide::new(node, &style, env)?),
+            "button-group" => Box::new(group::Group::new()?),
             "progress-bar" => Box::new(range::Progress::new()?),
             "stepper" => Box::new(stepper::Stepper::new(node, &style, env)?),
             "source-item" => Box::new(source_item::SourceItem::new(env)?),

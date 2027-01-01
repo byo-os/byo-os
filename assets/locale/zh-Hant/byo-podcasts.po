@@ -693,6 +693,10 @@ msgstr "在線上搜尋免費有聲書"
 msgid "Sends your search text to LibriVox"
 msgstr "將你的搜尋文字傳送到 LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} 分鐘"

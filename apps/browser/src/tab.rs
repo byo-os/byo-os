@@ -153,6 +153,11 @@ impl Tab {
         self.ime = Some(state.get("input_method_state").clone());
     }
 
+    /// What the field that has the focus is for, if it isn't ordinary text
+    pub fn purpose(&self) -> &'static str {
+        self.ime.as_ref().map_or("", crate::cards::purpose)
+    }
+
     pub fn takes_text(&self) -> bool {
         self.ime
             .as_ref()

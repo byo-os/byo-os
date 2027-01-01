@@ -22,3 +22,51 @@ msgstr "Teclado en pantalla"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Ir"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Corregir"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Reescribir"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Hacer más conciso"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Hacer más cercano"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Hacer más profesional"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Flotantes"

@@ -1,0 +1,7 @@
+post_install() {
+  systemd-sysusers byo-os.conf
+  systemd-tmpfiles --create byo-os.conf || true
+  systemctl preset greetd.service NetworkManager.service bluetooth.service firewalld.service byo-os.service sshd.service
+  systemctl enable systemd-resolved.service systemd-timesyncd.service
+  systemctl set-default graphical.target
+}

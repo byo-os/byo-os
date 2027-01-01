@@ -171,21 +171,41 @@ msgid "The color of rising prices. Falling prices have the other color."
 msgstr "The colour of rising prices. Falling prices have the other colour."
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the top left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "The hot corner at the top left: show all windows, the windows of the app or the desktop."
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the top right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "The hot corner at the top right: show all windows, the windows of the app or the desktop."
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the bottom left: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "The hot corner at the bottom left: show all windows, the windows of the app or the desktop."
 
 #: apps/config-editor/src/known.rs
-msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#, fuzzy
+#| msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+msgid "The hot corner at the bottom right: show all windows, the windows of the app or the desktop, start the screen saver, or turn the display off."
 msgstr "The hot corner at the bottom right: show all windows, the windows of the app or the desktop."
 
 #: apps/config-editor/src/known.rs
 msgid "What rewrites and translates text: “off”, “server”, or an engine or agent such as “engine:ollama” or “agent:claude”."
 msgstr "What rewrites and translates text: “off”, “server” or an engine or agent such as “engine:ollama” or “agent:claude”."
+
+#~ msgid "The hot corner at the top left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "The hot corner at the top left: show all windows, the windows of the app or the desktop."
+
+#~ msgid "The hot corner at the top right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "The hot corner at the top right: show all windows, the windows of the app or the desktop."
+
+#~ msgid "The hot corner at the bottom left: show all windows, the windows of the app, or the desktop."
+#~ msgstr "The hot corner at the bottom left: show all windows, the windows of the app or the desktop."
+
+#~ msgid "The hot corner at the bottom right: show all windows, the windows of the app, or the desktop."
+#~ msgstr "The hot corner at the bottom right: show all windows, the windows of the app or the desktop."

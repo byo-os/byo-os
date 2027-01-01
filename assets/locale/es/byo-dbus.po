@@ -75,8 +75,8 @@ msgid "PackageKit quit unexpectedly."
 msgstr "PackageKit se ha cerrado inesperadamente."
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
-msgstr "No se ha encontrado “{name}” en las fuentes de paquetes de tu sistema. Actualiza las fuentes y vuelve a intentarlo."
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"
@@ -89,3 +89,6 @@ msgstr "Una app"
 #: services/dbus/src/secrets.rs
 msgid "Passwords"
 msgstr "Contraseñas"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "No se ha encontrado “{name}” en las fuentes de paquetes de tu sistema. Actualiza las fuentes y vuelve a intentarlo."

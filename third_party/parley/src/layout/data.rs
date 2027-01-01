@@ -270,6 +270,9 @@ pub(crate) struct LayoutData<B: Brush> {
     pub(crate) scale: f32,
     /// Whether metrics should be quantized to pixel boundaries
     pub(crate) quantize: bool,
+    /// BYO/OS: see `LayoutContext::has_whole_advances`
+    pub(crate) has_whole_advances: bool,
+    pub(crate) whole_advances: Option<alloc::sync::Arc<dyn crate::context::WholeAdvances>>,
     /// The `BiDi` base level
     pub(crate) base_level: u8,
     /// The length of the text in the layout
@@ -319,6 +322,8 @@ impl<B: Brush> Default for LayoutData<B> {
         Self {
             scale: 1.,
             quantize: true,
+            has_whole_advances: false,
+            whole_advances: None,
             base_level: 0,
             text_len: 0,
             width: 0.,
@@ -348,6 +353,8 @@ impl<B: Brush> LayoutData<B> {
     pub(crate) fn clear(&mut self) {
         self.scale = 1.;
         self.quantize = true;
+        self.has_whole_advances = false;
+        self.whole_advances = None;
         self.base_level = 0;
         self.text_len = 0;
         self.width = 0.;
@@ -482,6 +489,20 @@ impl<B: Brush> LayoutData<B> {
         }
         let glyph_positions = glyph_buffer.glyph_positions();
         let scale_factor = font_size / units_per_em;
+        // BYO/OS: see `LayoutContext::has_whole_advances`
+        let advances = self.has_whole_advances.then(|| {
+            let advances = glyph_positions.iter();
+            let mut advances: Vec<f32> = advances
+                .map(|p| ((p.x_advance as f32) * scale_factor).round())
+                .collect();
+            if let Some(known) = &self.whole_advances {
+                let glyphs: Vec<u32> = glyph_infos.iter().map(|g| g.glyph_id).collect();
+                let coords = &self.coords[coords_start..coords_end];
+                let font = &self.fonts[font_index];
+                known.change(font, font_size, coords, &glyphs, &mut advances);
+            }
+            advances
+        });
         let cluster_range_start = self.clusters.len();
         let is_rtl = bidi_level & 1 == 1;
         if !is_rtl {
@@ -490,6 +511,7 @@ impl<B: Brush> LayoutData<B> {
                 &mut self.clusters,
                 &mut self.glyphs,
                 scale_factor,
+                advances.as_deref(),
                 glyph_infos,
                 glyph_positions,
                 char_infos,
@@ -501,6 +523,7 @@ impl<B: Brush> LayoutData<B> {
                 &mut self.clusters,
                 &mut self.glyphs,
                 scale_factor,
+                advances.as_deref(),
                 glyph_infos,
                 glyph_positions,
                 char_infos,
@@ -525,7 +548,10 @@ impl<B: Brush> LayoutData<B> {
     pub(crate) fn finish(&mut self) {
         for run in &self.runs {
             let word = run.word_spacing;
-            let letter = run.letter_spacing;
+            let letter = match self.has_whole_advances {
+                true => run.letter_spacing.round(),
+                false => run.letter_spacing,
+            };
             if nearly_zero(word) && nearly_zero(letter) {
                 continue;
             }
@@ -643,6 +669,7 @@ impl<B: Brush> LayoutData<B> {
 /// ## Input Parameters:
 /// * `direction` - Direction of the text.
 /// * `scale_factor` - Scaling factor used to convert font units to the target size.
+/// * `advances` - How wide the glyphs are, if that isn't what the font says.
 /// * `glyph_infos` - `HarfRust` glyph information in visual order.
 /// * `glyph_positions` - `HarfRust` glyph positioning data in visual order.
 /// * `char_infos` - Character information from text analysis, indexed by cluster ID.
@@ -653,6 +680,7 @@ fn process_clusters<I: Iterator<Item = (usize, char)>>(
     clusters: &mut Vec<ClusterData>,
     glyphs: &mut Vec<Glyph>,
     scale_factor: f32,
+    advances: Option<&[f32]>,
     glyph_infos: &[harfrust::GlyphInfo],
     glyph_positions: &[harfrust::GlyphPosition],
     char_infos: &[(CharInfo, u16)],
@@ -707,7 +735,9 @@ fn process_clusters<I: Iterator<Item = (usize, char)>>(
         Direction::Rtl => char_infos.len() as u32,
     };
 
-    for (glyph_info, glyph_pos) in glyph_infos.iter().zip(glyph_positions.iter()) {
+    for (index, (glyph_info, glyph_pos)) in
+        glyph_infos.iter().zip(glyph_positions.iter()).enumerate()
+    {
         // Flush previous cluster if we've reached a new cluster
         if cluster_id != glyph_info.cluster {
             run_advance += cluster_advance;
@@ -785,7 +815,10 @@ fn process_clusters<I: Iterator<Item = (usize, char)>>(
             x: (glyph_pos.x_offset as f32) * scale_factor,
             // Convert from font space (Y-up) to layout space (Y-down)
             y: -(glyph_pos.y_offset as f32) * scale_factor,
-            advance: (glyph_pos.x_advance as f32) * scale_factor,
+            advance: match advances {
+                Some(advances) => advances[index],
+                None => (glyph_pos.x_advance as f32) * scale_factor,
+            },
         };
         cluster_advance += glyph.advance;
         // Push any pending glyph. If it was a zero-offset, single glyph cluster, it would

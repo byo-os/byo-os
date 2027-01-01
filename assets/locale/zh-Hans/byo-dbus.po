@@ -73,8 +73,8 @@ msgid "PackageKit quit unexpectedly."
 msgstr "PackageKit 意外退出。"
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
-msgstr "系统的软件源中未找到“{name}”。请刷新软件源，然后重试。"
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"
@@ -87,3 +87,6 @@ msgstr "某个应用"
 #: services/dbus/src/secrets.rs
 msgid "Passwords"
 msgstr "密码"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "系统的软件源中未找到“{name}”。请刷新软件源，然后重试。"

@@ -5,7 +5,7 @@
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 
-use byo::screens::Screens;
+use byo::screens::{Colors, Screens};
 use byo::{Command, Prop};
 
 use crate::props::{get, number};
@@ -83,6 +83,32 @@ pub fn from_edge(props: &[Prop]) -> Option<f64> {
     }
 }
 
+/// How a screen is drawn
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Drawn {
+    pub colors: Colors,
+    /// Without a GPU, so large things that move are slow
+    pub is_software: bool,
+    /// Nothing is blurred or mirrored behind glass.
+    pub is_flat: bool,
+    /// It is e-ink, where each step of something that moves leaves traces.
+    pub is_paper: bool,
+}
+
+/// How everything is drawn now, for those who have sent `#observe screen` and [`learn_screen`]. Most don't need it, as there are
+/// classes such as `few-colors:border`. It is for pictures of one's own, or to leave out an animation.
+pub fn drawn() -> Drawn {
+    SCREENS.with_borrow(|all| {
+        let main = all.iter().find(|s| s.is_main).or_else(|| all.iter().next());
+        main.map_or_else(Drawn::default, |screen| Drawn {
+            colors: screen.palette(),
+            is_software: screen.is_software(),
+            is_flat: screen.is_flat(),
+            is_paper: screen.is_paper,
+        })
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -115,6 +141,17 @@ mod tests {
         assert_eq!(from_edge(&at("5012")), Some(12.0));
         let [x, y] = at("5385");
         assert_eq!(from_edge(&[x, y, crate::out::flag("rtl")]), Some(5.0));
+    }
+
+    #[test]
+    fn colors_change_while_it_runs() {
+        assert_eq!(drawn(), Drawn::default());
+        let learn = |text: &str| parse(text).unwrap().iter().all(learn_screen);
+        assert!(learn("+screen c:a main colors=mono renderer=plain paper"));
+        let now = drawn();
+        assert!(now.colors.is_mono() && now.is_software && now.is_flat && now.is_paper);
+        assert!(learn("+screen c:a main colors=all renderer=gpu"));
+        assert_eq!(drawn(), Drawn::default());
     }
 
     #[test]

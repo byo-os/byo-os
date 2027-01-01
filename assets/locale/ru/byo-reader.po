@@ -644,5 +644,9 @@ msgstr "Озвучить отсюда"
 msgid "Text Appearance"
 msgstr "Вид текста"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Светлые участки"

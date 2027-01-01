@@ -43,6 +43,10 @@ You can also drag symbols to change their order. If you have several lists, choo
 
 Press ⌘, to choose the currency for crypto and exchange rates, and whether gains are green or red.
 
+## See prices in Control Center
+
+Add the [widget](help:widgets) Stocks to see one of your lists. It only asks sources that you have allowed.
+
 ## What is sent to servers
 
 | Prices | Server | What it gets |

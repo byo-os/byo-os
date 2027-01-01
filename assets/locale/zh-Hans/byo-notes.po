@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "新建备忘录"
 
@@ -112,6 +113,7 @@ msgstr "永久删除"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "备忘录"
 
@@ -305,6 +307,18 @@ msgstr "只有已删除的备忘录才能永久删除。"
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "此文件夹无法删除。"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "无备注"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "附注"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

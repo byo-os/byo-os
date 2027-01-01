@@ -718,6 +718,10 @@ msgstr "البحث عن كتب صوتية مجانية عبر الإنترنت"
 msgid "Sends your search text to LibriVox"
 msgstr "يرسل نص بحثك إلى LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} د"

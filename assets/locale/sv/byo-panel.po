@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "Stör ej"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "Låg strömförbrukning"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "Logga ut"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "Tvångsavsluta"
 
@@ -258,6 +270,10 @@ msgstr "Fönster"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "Snabbinställningar"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

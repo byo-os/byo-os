@@ -56,7 +56,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Linux dependencies
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libx11-dev libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev dbus-daemon libfido2-1
+      - run: rustup toolchain install # version pinned in rust-toolchain.toml
+      - uses: Swatinem/rust-cache@v2
+      - run: assets/fonts/fetch-tuned.sh
+      - run: cargo test --workspace --no-fail-fast
+
+  without-gpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
         run: sudo apt-get update && sudo apt-get install -y pkg-config libx11-dev libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libfontconfig1-dev
       - run: rustup toolchain install # version pinned in rust-toolchain.toml
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --workspace --no-fail-fast
+      - run: assets/fonts/fetch-tuned.sh
+      - run: cargo test -p byo-compositor --no-default-features --features kms

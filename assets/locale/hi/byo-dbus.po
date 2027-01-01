@@ -75,8 +75,8 @@ msgid "PackageKit quit unexpectedly."
 msgstr "PackageKit अचानक बंद हो गया।"
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
-msgstr "“{name}” आपके सिस्टम के पैकेज स्रोतों में नहीं मिला। स्रोतों को रीफ़्रेश करें, फिर दोबारा कोशिश करें।"
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"
@@ -89,3 +89,6 @@ msgstr "कोई ऐप"
 #: services/dbus/src/secrets.rs
 msgid "Passwords"
 msgstr "पासवर्ड"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "“{name}” आपके सिस्टम के पैकेज स्रोतों में नहीं मिला। स्रोतों को रीफ़्रेश करें, फिर दोबारा कोशिश करें।"

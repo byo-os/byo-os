@@ -598,6 +598,26 @@ msgid "icons;symbols;pictograms;theme;names;design"
 msgstr "biểu tượng;ký hiệu;hình tượng;icon;chủ đề;tên;thiết kế"
 
 #. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr ""
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr ""
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr ""
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr ""
+
+#. The name of an app
 #: apps/keyring/app.toml
 msgid "Passwords"
 msgstr "Mật khẩu"
@@ -920,7 +940,9 @@ msgstr "Tùy chỉnh hệ thống của bạn"
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#, fuzzy
+#| msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
 msgstr "tùy chọn;tài khoản;gia đình;người;nhóm;đồng bộ hóa;chủ đề;tối;sáng;màu nhấn;độ tương phản;chuyển động;bàn phím;phím tắt;hình nền;dock;con trỏ;mạng;bluetooth;âm thanh;pin;ảnh chụp màn hình"
 
 #. The name of an app
@@ -1296,3 +1318,6 @@ msgstr "Ứng dụng web"
 #: apps/web-app/app.toml
 msgid "Runs websites that were installed as apps"
 msgstr "Chạy các trang web đã được cài đặt làm ứng dụng"
+
+#~ msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+#~ msgstr "tùy chọn;tài khoản;gia đình;người;nhóm;đồng bộ hóa;chủ đề;tối;sáng;màu nhấn;độ tương phản;chuyển động;bàn phím;phím tắt;hình nền;dock;con trỏ;mạng;bluetooth;âm thanh;pin;ảnh chụp màn hình"

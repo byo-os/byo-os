@@ -410,11 +410,6 @@ impl View {
         self.ime.get("is_enabled").flag()
     }
 
-    /// A password is typed there.
-    pub fn is_secret(&self) -> bool {
-        self.takes_text() && self.ime.get("is_sensitive").flag()
-    }
-
     /// How many presses there were in the same place
     pub fn count(&mut self, props: &[Prop], now: Instant) -> i32 {
         let side = |name| number(props, name).unwrap_or(0.0);
@@ -469,7 +464,7 @@ impl View {
                 flag("focusable"),
                 val("cursor", &*self.cursor),
             ];
-            let mut input = cards::input(self.takes_text(), self.is_secret());
+            let mut input = cards::input(self.takes_text(), cards::purpose(&self.ime));
             if self.title_bar().is_some() {
                 // The window would take these for its own at this height.
                 let events = get(&input, "events").unwrap_or_default();

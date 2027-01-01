@@ -399,6 +399,10 @@ impl Hardware {
         }
     }
 
+    pub fn has_battery(&self) -> bool {
+        !self.all("battery").is_empty()
+    }
+
     fn draw_power(&self, page: &mut Page) {
         let battery = self.all("battery").first().copied();
         let profile = self.all("power-profile").first().copied();

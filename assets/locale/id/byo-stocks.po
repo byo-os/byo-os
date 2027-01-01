@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "Daftar Pantauan"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Diizinkan"
 
@@ -595,6 +596,10 @@ msgstr "Terendah 90 hari"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "Kurs sebelumnya"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

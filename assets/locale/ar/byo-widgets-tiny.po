@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "لا توجد صور"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "المؤقت"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr ""
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr ""
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr ""
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr ""
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr ""
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr ""

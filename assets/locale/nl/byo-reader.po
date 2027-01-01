@@ -642,5 +642,9 @@ msgstr "Lees voor vanaf hier"
 msgid "Text Appearance"
 msgstr "Weergave van tekst"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Markeringen"

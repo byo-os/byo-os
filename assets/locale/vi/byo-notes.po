@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "Ghi chú mới"
 
@@ -112,6 +113,7 @@ msgstr "Xóa vĩnh viễn"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "Ghi chú"
 
@@ -305,6 +307,18 @@ msgstr "Chỉ có thể xóa vĩnh viễn các ghi chú đã xóa."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Không thể xóa thư mục này."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Không có ghi chú"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Ghi chú"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

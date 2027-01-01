@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "勿扰模式"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "低电量"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "退出登录"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "强制退出"
 
@@ -258,6 +270,10 @@ msgstr "窗口"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "快速设置"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

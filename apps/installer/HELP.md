@@ -1,0 +1,35 @@
+<!-- org.byo.Installer | sf:externaldrive.badge.plus | install, setup, live, disk, encrypt, dual boot, partition, try -->
+# Install the System
+
+Try the system from a disc or USB drive, and install it on this computer.
+
+## Try it first
+
+Nothing on the computer changes while you try the system. All that you do is lost when you restart. To install it later, choose *Install…* in the system menu.
+
+## Install it
+
+1. Back up the files on the computer that you need.
+2. Connect the computer to power.
+3. Choose your language, keyboard layout and time zone. If you choose another layout, the desktop starts again with it, so that you type your password with the right keys.
+4. Choose a disk. **Erasing deletes everything on it, and can’t be undone.**
+5. Enter your name and a password.
+6. Check the summary, and choose *Install…*. Until then, nothing has been written to the disk.
+
+## Keep another system
+
+If a disk has at least 26 GB that no partition uses, you can install into that space. Everything else on the disk stays. To make space, shrink a partition in the other system first. On Windows, this is in *Disk Management*.
+
+## Encrypt the disk
+
+You enter the password each time the computer starts. Without it, nobody can read your files. **Nobody can recover it for you.**
+
+## The disk isn’t in the list
+
+- It is smaller than 26 GB.
+- Something on it is in use, such as an open folder. Eject it in Files, and choose *Refresh*.
+- It is the disc or drive that the computer was started from.
+
+## It doesn’t start from the USB drive
+
+Open the boot menu while the computer starts, usually with F12, F10 or Esc. If the screen stays black, choose *Basic Graphics* in the first menu.

@@ -644,5 +644,9 @@ msgstr "Czytaj od tego miejsca"
 msgid "Text Appearance"
 msgstr "Wygląd tekstu"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Wyróżnienia"

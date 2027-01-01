@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: services/widgets/src/board.rs
+msgid "Change Size"
+msgstr ""
+
+#: services/widgets/src/board.rs
+msgid "Add Widgets"
+msgstr ""
+
+#: services/widgets/src/board.rs
+#: services/widgets/src/lib.rs
+msgid "Edit Widgets"
+msgstr ""
+
+#: services/widgets/src/board.rs
+msgid "Add Widget"
+msgstr ""
+
+#: services/widgets/src/board.rs
+msgid "Add {name}"
+msgstr ""
+
+#: services/widgets/src/lib.rs
+msgid "Not Available"
+msgstr "Não Disponível"
+
+#: services/widgets/src/lib.rs
+msgid "No Data"
+msgstr ""
+
+#: services/widgets/src/lib.rs
+msgid "Edit “{name}”…"
+msgstr ""
+
+#: services/widgets/src/lib.rs
+msgid "Remove Widget"
+msgstr ""
+
+#: services/widgets/src/ui.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h"
+msgstr "{hours} h"
+
+#: services/widgets/src/ui.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+#: services/widgets/src/ui.rs
+msgid "1 day {hours} h"
+msgstr ""
+
+#: services/widgets/src/ui.rs
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] "{count} dia"
+msgstr[1] "{count} dias"

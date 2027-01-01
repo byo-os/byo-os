@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "مزاحم نشوید"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "کم‌مصرف"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "خروج از حساب"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "خروج اجباری"
 
@@ -258,6 +270,10 @@ msgstr "پنجره‌ها"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "تنظیمات سریع"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

@@ -4,6 +4,7 @@ use bevy::prelude::*;
 use bevy::window::RequestRedraw;
 
 use crate::components::LayerPlane;
+use crate::gpu::{MeshMaterial3d, StandardMaterial};
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::window::WindowProps;
@@ -15,7 +16,7 @@ use super::state::ActiveTransitions;
 /// Maximum delta time per tick frame. Prevents transitions from jumping or
 /// completing in a single frame when the app wakes after a long idle in
 /// `desktop_app()` reactive mode.
-const MAX_TICK_DELTA: f32 = 1.0 / 30.0; // ~33ms, ensures at least ~30 visual steps
+pub const MAX_TICK_DELTA: f32 = 1.0 / 30.0; // ~33ms, ensures at least ~30 visual steps
 
 /// Keep drawing while something moves. This runs after transitions were started,
 /// too, because otherwise nothing would wake us up to advance them.

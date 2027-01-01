@@ -693,6 +693,10 @@ msgstr "無料のオーディオブックをオンラインで検索"
 msgid "Sends your search text to LibriVox"
 msgstr "検索テキストをLibriVoxに送信します"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes}分"

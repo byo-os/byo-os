@@ -73,7 +73,7 @@ msgid "PackageKit quit unexpectedly."
 msgstr ""
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+msgid "“{name}” wasn’t found in your system’s package sources."
 msgstr ""
 
 #: services/dbus/src/install.rs

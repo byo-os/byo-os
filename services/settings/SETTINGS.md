@@ -117,7 +117,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
 | `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
 | `region`     | `region settings:region`      | `country`, `clock`, `date`, `first-day`, `temperature`, `units` and `language`, see below. It is always there |
-| `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
+| `display`    | `display-settings settings:display` | `scale` and `rendering`, see [`SCALE.md`](../../system/compositor/SCALE.md), `renderer` and `colors`, see [`SOFTWARE.md`](../../system/compositor/SOFTWARE.md#while-it-runs), `pixel-size`, see [`SCALE.md`](../../system/compositor/SCALE.md#larger-pixels), and `hdr`, see [`COLOR.md`](../../system/compositor/COLOR.md). It is only there if one of them is set |
 |              | `screen-settings settings:screen-<name>` | One for each entry of the list `screens`, such as `dp-1 x=0 y=0 scale=1.5 main` or `dsi-1 device=desktop`, and for each other screen that is a phone, see [`SCREENS.md`](../../system/compositor/SCREENS.md). `.turn` changes its [`orientation`](../../system/compositor/SCREENS.md#orientation) |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
@@ -140,6 +140,8 @@ The logo at the start of the menu bar has the color of text. `byo-settings write
 gives it its own colors. `windows` has the
 [buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
+`live-icons` in the domain `widgets` says whether [icons of apps](../widgets/WIDGETS.md#icons-of-apps) may change by themselves, `true` or `false`.
+
 The domain `launcher` is about the [menu with all apps](../../apps/launcher/ALL-APPS.md): `style`, `view`, `pinned` and `on-desktop`.
 
 These are about [phones](../PHONES.md) and touchscreens:
@@ -150,12 +152,13 @@ These are about [phones](../PHONES.md) and touchscreens:
 | `home pages` | the apps on the [home screen](../../apps/launcher/HOME.md), a list with a line for each page. `byo-settings delete home pages` goes back to how it was at first |
 | `home dock-size` | how many of the apps kept in the dock are there, `0` to `4` |
 | `sidebars navigation-tabs` | where apps show their sidebar on a phone: `tabs` or `pages`, and `org.example.App=tabs` for single apps, with spaces between them |
-| `keyboard show` | when the [keyboard on the screen](../keyboard/KEYBOARD.md) is there: `auto`, `always` or `never` |
-| `keyboard layouts` | `auto`, or those that people want, such as `en de` |
+| `keyboard show` | when the [keyboard on the screen](../keyboard/KEYBOARD.md) is there: `auto`, `always`, `pinned` or `never` |
+| `keyboard layouts` | `auto`, or those that people want, such as `en de+dvorak` |
 | `keyboard size` | `small`, `normal` or `large` |
 | `keyboard capitals`, `full-stops`, `previews` | whether sentences begin with a capital letter, two spaces make a full stop, and letters are shown above the finger |
 | `keyboard panel` | whether the [keyboard on a desktop](../keyboard/KEYBOARD.md#on-a-desktop) is shown, `true` or `false` |
 | `keyboard panel-width`, `function-keys` | how wide that is in pixels, and whether it has F1 and so on |
+| others in `keyboard` | words, keys, where it is and so on, see [`KEYBOARD.md`](../keyboard/KEYBOARD.md) |
 
 ## Themes
 
@@ -172,7 +175,7 @@ files, and makes these objects:
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
   has some of the colors, to draw a small picture with, and what it says about the settings that people have themselves, too: `window-buttons`, `scroll-bars`, `scroll-bar-side`, `overscroll`,
-  `titlebars`, `toolbar-look`, `window-animation`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `app-accents`. `accents` has a line for each accent
+  `titlebars`, `toolbar-look`, `window-animation`, `window-drag`, `window-zoom`, `sheet-look`, `menu-bar`, `menu-bar-style`, `panel-look`, `dock-look`, `launcher-look`, `dock-side`, `desktop-look` and `app-accents`. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
   `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
   `wallpaper` is the path of its own wallpaper, if it has one.
@@ -213,8 +216,8 @@ menus somewhere else only because they like other colors. So the app Settings (`
 that change by itself:
 
 - For each of the settings above, it shows what counts now. There is no value for “as the theme says”.
-- Dialogs, title bars, scroll bars, window animations, icons and accent colors of apps (`sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars`,
-  `window-animation`, `icon-theme`, `symbol-theme`, `app-icon-shape`, `app-icon-shading` and `app-accents`) belong to the look. They
+- Dialogs, title bars, scroll bars, window animations, how windows are moved, icons and accent colors of apps (`sheet-look`, `titlebars`, `toolbar-look`, `scroll-bars`,
+  `window-animation`, `window-drag`, `icon-theme`, `symbol-theme`, `app-icon-shape`, `app-icon-shading` and `app-accents`) belong to the look. They
   change with the theme, unless someone has chosen something themselves.
 - For the others, when someone chooses another theme, it writes what would be different into the domain `appearance`, in the same `.set` as the
   theme, so nobody sees anything else in between: `.set settings:look theme=redmond-classic dock-look=dock menu-bar=global`.

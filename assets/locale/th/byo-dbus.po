@@ -73,8 +73,8 @@ msgid "PackageKit quit unexpectedly."
 msgstr "PackageKit หยุดทำงานกะทันหัน"
 
 #: services/dbus/src/install.rs
-msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
-msgstr "ไม่พบ “{name}” ในแหล่งแพ็กเกจของระบบ รีเฟรชแหล่งแพ็กเกจแล้วลองอีกครั้ง"
+msgid "“{name}” wasn’t found in your system’s package sources."
+msgstr ""
 
 #: services/dbus/src/install.rs
 msgid "Can’t connect to the system D-Bus: {error}"
@@ -87,3 +87,6 @@ msgstr "แอป"
 #: services/dbus/src/secrets.rs
 msgid "Passwords"
 msgstr "รหัสผ่าน"
+
+#~ msgid "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
+#~ msgstr "ไม่พบ “{name}” ในแหล่งแพ็กเกจของระบบ รีเฟรชแหล่งแพ็กเกจแล้วลองอีกครั้ง"

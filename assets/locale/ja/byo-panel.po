@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "おやすみモード"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "低電力"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "ログアウト"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "強制終了"
 
@@ -258,6 +270,10 @@ msgstr "ウィンドウ"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "クイック設定"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

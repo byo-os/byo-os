@@ -15,16 +15,17 @@ use bevy::picking::pointer::{Location, PointerAction, PointerButton, PointerId, 
 use bevy::prelude::*;
 use bevy::ui::ScrollPosition;
 use bevy::window::RequestRedraw;
-use byo::protocol::EventKind;
+use byo::protocol::{EventKind, Prop};
 
-use super::engine::Button;
+use super::engine::{Button, EngineHandle, EngineInput};
 use super::gesture::{self, Fingers};
 use super::observers::{self, Dispatcher, FrameCaptures, PointerEnterState, Scrolling};
-use super::seat::SeatInput;
+use super::seat::{SeatInput, SeatMember};
 use crate::props::view::ViewProps;
 use crate::render::splash::Press;
 use crate::screens::Screens;
 use crate::scroll::{FLICK_DECAY, FingerPhase, ScrollPhysics, VELOCITY_THRESHOLD};
+use crate::tree::ByoNode;
 
 /// How far a finger moves by accident, in logical pixels
 const STILL: f32 = 8.0;
@@ -155,6 +156,8 @@ pub struct Strokes {
     all: Vec<Stroke>,
     flicks: Vec<Flick>,
     tell: Vec<Tell>,
+    /// The finger that pulls the keyboard on the screen away, and the `ime` of that
+    pull: Option<(PointerId, String, f32)>,
     /// Fingers that were lifted, which aren't over anything any more
     gone: Vec<Stroked>,
 }
@@ -183,7 +186,7 @@ pub fn build(app: &mut App) {
         .init_resource::<HeldBack>()
         .add_systems(
             PreUpdate,
-            (follow_fingers, tell_objects)
+            (follow_fingers, pull_keyboard, tell_objects)
                 .chain()
                 .after(observers::apply_pointer_captures)
                 .after(gesture::track_fingers)
@@ -530,6 +533,79 @@ fn follow_fingers(
     held_back.pointers.clear();
     let quiet = strokes.all.iter().filter(|s| s.used != Use::Press);
     held_back.pointers.extend(quiet.map(|s| s.pointer));
+}
+
+/// A finger that scrolls something, and gets to a keyboard on the screen, takes that along. It hears of this with `!pull` for
+/// its `ime`.
+fn pull_keyboard(
+    mut strokes: ResMut<Strokes>,
+    hover: Res<HoverMap>,
+    nodes: Query<&ByoNode>,
+    members: Query<(&ByoNode, &SeatMember)>,
+    parents: Query<&ChildOf>,
+    engine: Res<EngineHandle>,
+    time: Res<Time>,
+) {
+    let strokes = &mut *strokes;
+    let tell = |ime: &str, stroke: &Stroke, phase: &str, speed: Option<f32>| {
+        let mut props = vec![
+            Prop::val("client-y", stroke.at.position.y.to_string()),
+            Prop::val("type", phase),
+        ];
+        props.extend(speed.map(|s| Prop::val("speed", format!("{s:.0}"))));
+        engine.send(EngineInput::Direct {
+            kind: EventKind::Other("pull".into()),
+            id: ime.to_owned(),
+            props,
+        });
+    };
+    if let Some((pointer, ime, last)) = &mut strokes.pull {
+        let Some(stroke) = strokes.all.iter().find(|s| s.pointer == *pointer) else {
+            strokes.pull = None;
+            return;
+        };
+        if matches!(stroke.used, Use::Scroll(_)) {
+            if std::mem::replace(last, stroke.at.position.y) != stroke.at.position.y {
+                tell(ime, stroke, "move", None);
+            }
+            return;
+        }
+        let speed = stroke.speed(time.elapsed_secs_f64()).y;
+        tell(ime, stroke, "end", Some(speed));
+        strokes.pull = None;
+        return;
+    }
+    // Whose objects it is on, as there can be others in them
+    let is_of = |entity: Entity, client: &str| {
+        let mut around = std::iter::once(entity).chain(parents.iter_ancestors(entity));
+        around.any(|e| {
+            let id = nodes.get(e).ok().and_then(|n| n.id.as_deref());
+            id.and_then(|id| id.split_once(':'))
+                .is_some_and(|(c, _)| c == client)
+        })
+    };
+    for stroke in strokes
+        .all
+        .iter()
+        .filter(|s| matches!(s.used, Use::Scroll(_)))
+    {
+        let Some(front) = gesture::front(&hover, &stroke.pointer) else {
+            continue;
+        };
+        let mut keyboards = members
+            .iter()
+            .filter(|(node, m)| node.kind == "ime" && m.on_screen);
+        let ime = keyboards.find_map(|(node, _)| {
+            let id = node.id.as_deref()?;
+            let (client, _) = id.split_once(':')?;
+            (is_of(front, client) && !is_of(stroke.entity, client)).then(|| id.to_owned())
+        });
+        if let Some(ime) = ime {
+            tell(&ime, stroke, "start", None);
+            strokes.pull = Some((stroke.pointer, ime.to_owned(), stroke.at.position.y));
+            return;
+        }
+    }
 }
 
 /// Tell the objects what we have found out.

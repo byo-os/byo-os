@@ -6,6 +6,7 @@ mod bus;
 mod clock;
 #[cfg(target_os = "macos")]
 mod core_audio;
+mod feel;
 #[cfg(any(test, target_os = "macos"))]
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 mod host;
@@ -45,6 +46,7 @@ use zbus::Connection;
 
 use bluetooth::Agent;
 use bus::{Change, Service, Source};
+use feel::Feel;
 use network::{Network, Saved};
 use power::Backlight;
 use sound::Sound;
@@ -60,6 +62,8 @@ pub enum Input {
     Sound(Option<sound::News>),
     /// What a thread with this name has found, instead of what it had before
     Others(&'static str, Vec<Shown>),
+    /// Who has the motor of a phone vibrate
+    Motor(Connection),
     /// The languages that are installed
     #[cfg_attr(target_os = "macos", allow(dead_code))]
     Languages(Vec<String>),
@@ -127,6 +131,7 @@ struct Hardware {
     saved: HashMap<String, Saved>,
     asked: HashSet<String>,
     sound: Sound,
+    feel: Feel,
     backlight: Option<Backlight>,
     agent: Agent,
     /// Numbers for what has an ID that isn't one for us
@@ -154,6 +159,7 @@ impl Hardware {
             saved: HashMap::new(),
             asked: HashSet::new(),
             sound: Sound::default(),
+            feel: Feel::default(),
             backlight: Backlight::find(),
             numbers: HashMap::new(),
             networks: Vec::new(),
@@ -181,6 +187,7 @@ impl Hardware {
     /// All there is now
     fn objects(&mut self) -> Vec<Shown> {
         let mut all = self.sound.objects();
+        all.extend(self.feel.show());
         let on = |is_on: bool| is_on.then(|| flag("on"));
         let wifi = &self.services[NETWORKS];
         if network::has_wifi(wifi) {
@@ -266,6 +273,7 @@ impl Hardware {
             }
             Input::Sound(objects) => self.sound.change(objects),
             Input::Others(name, found) => drop(self.others.insert(name, found)),
+            Input::Motor(connection) => self.feel.set_motor(connection),
             Input::Languages(all) => self.languages = all,
             Input::Saved(path, saved) => drop(self.saved.insert(path, saved)),
             Input::Bus(index, change) => {
@@ -578,6 +586,9 @@ impl Hardware {
     fn message(&mut self, kind: &str, target: &str, props: &[Prop]) {
         let level = get(props, "level").and_then(|l| l.parse::<f64>().ok());
         let on = get(props, "on").map(|on| on == "true");
+        if (kind, target) == ("tap", feel::KIND) {
+            return self.feel.tap(props);
+        }
         if self.sound.message(kind, target, props) {
             return;
         }
@@ -727,6 +738,7 @@ async fn main() {
     }
 
     let mut hardware = Hardware::new(SharedOut::new(io::stdout()), sender, connection);
+    hardware.feel = Feel::start(hardware.sender.clone());
     let (sender, minutes) = (hardware.sender.clone(), |n: u64| {
         Duration::from_secs(n * 60)
     });

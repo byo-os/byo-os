@@ -1,0 +1,9 @@
+command = "byo-widget-timer"
+
+[[widget]]
+id = "timer"
+name = "Timer"
+about = "Start a timer. While it runs, it is also in the menu bar and among the tasks."
+icon = "sf:timer fd:chronometer"
+sizes = ["small", "medium"]
+settings = true

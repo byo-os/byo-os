@@ -642,5 +642,9 @@ msgstr "Falar a partir Daqui"
 msgid "Text Appearance"
 msgstr "Aparência do Texto"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "Realces"

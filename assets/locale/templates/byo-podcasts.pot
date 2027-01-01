@@ -696,6 +696,10 @@ msgstr ""
 msgid "Sends your search text to LibriVox"
 msgstr ""
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr ""

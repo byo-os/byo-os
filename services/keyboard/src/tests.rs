@@ -3,6 +3,7 @@ use std::time::{Duration, Instant};
 use byo::parser::parse;
 
 use crate::service::Service;
+use crate::words::Library;
 
 struct Test<F> {
     service: Service,
@@ -14,7 +15,8 @@ struct Test<F> {
 /// On a phone, with nothing in the focus yet
 fn start() -> Test<impl Fn() -> String> {
     let (out, take) = byo_kit::out::test_out();
-    let mut service = Service::new(out, String::new(), "en_US.UTF-8".to_owned());
+    let library = Library::new(Box::new(|_| ()), None);
+    let mut service = Service::new(out, String::new(), "en_US.UTF-8".to_owned(), library);
     service.start();
     let mut test = Test {
         service,
@@ -60,11 +62,15 @@ impl<F: Fn() -> String> Test<F> {
 
     /// The field says what is before the caret.
     fn say(&mut self, before: &str) -> String {
+        self.say_more(before, "")
+    }
+
+    fn say_more(&mut self, before: &str, more: &str) -> String {
         let asked = self.wait(100);
         let (_, rest) = asked.rsplit_once("?text-context ").expect("it asks");
         let seq = rest.split(' ').next().unwrap();
         self.send(&format!(
-            ".text-context {seq} before=\"{before}\" selected='' after='' caret=text:t1 caret-index=0 multiline"
+            ".text-context {seq} before=\"{before}\" selected='' after='' caret=text:t1 caret-index=0 multiline for=app:f1 {more}"
         ))
     }
 
@@ -202,11 +208,11 @@ fn it_is_only_on_the_phone_next_to_a_monitor() {
     let out = t.send("@window-info w:i screen=c:big ~device") + &t.wait(700);
     let out = t.send(&is_at(&out, 300));
     has(&out, "-reserve space");
-    has(&out, "translate-y=269 transition=none");
+    has(&out, "translate-y=357 transition=none");
     // A finger can still bring it there.
     let out = t.focus("touch");
     let out = t.send(&is_at(&out, 300));
-    has(&out, "+reserve space bottom=269 keyboard screen=c:big");
+    has(&out, "+reserve space bottom=357 keyboard screen=c:big");
     // The monitor is unplugged.
     let out = t.send("-screen c:big @appearance settings:look device=phone");
     has(&out, "+reserve space bottom=273 keyboard");
@@ -361,6 +367,24 @@ fn sentences() {
 }
 
 #[test]
+fn names_and_codes_have_other_capitals() {
+    let mut t = start();
+    let asks = |t: &mut Test<_>, capitals: &str| {
+        t.focus("");
+        let asked = t.wait(1100);
+        let (_, rest) = asked.rsplit_once("?text-context ").expect("it asks");
+        let seq = rest.split(' ').next().unwrap();
+        t.send(&format!(
+            ".text-context {seq} before='' selected='' after='' capitals={capitals}"
+        ));
+    };
+    asks(&mut t, "words");
+    assert_eq!(typed(&t.type_in("Ana Le")), "Ana Le");
+    asks(&mut t, "characters");
+    assert_eq!(typed(&t.type_in("AB")), "AB");
+}
+
+#[test]
 fn nothing_is_corrected_in_other_fields() {
     let mut t = start();
     // One that doesn't say what is in it, such as a terminal
@@ -426,7 +450,7 @@ fn moving_the_caret() {
     // The letters are gone meanwhile.
     has(&t.wait(500), "-text key-");
     let out = t.pointer("move", 1, (at.0 - 20.0, at.1));
-    let step = ".move text:f1-root by=character to=backward seat=c:s";
+    let step = ".move text:f1-root by=character to=left seat=c:s";
     assert_eq!(out.matches(step).count(), 2, "{out}");
     let out = t.pointer("move", 1, (at.0 - 20.0, at.1 + 25.0));
     has(&out, ".move text:f1-root by=row to=forward");
@@ -590,7 +614,7 @@ fn emoji() {
     let out = t.tap("emoji");
     has(&out, "+view emoji");
     has(&out, "focus-over");
-    has(&out, "category=emoji-smileys");
+    has(&out, "category=recent sideways=");
     has(&t.tap("🍔"), "category=emoji-food");
     let out = t.send("!open 0 characters text=🍕 name=Pizza");
     has(&out, ".text text:f1-root text=🍕 seat=c:s");
@@ -632,6 +656,34 @@ impl<F: Fn() -> String> Test<F> {
     fn hit(&mut self, code: &str) -> String {
         self.desk("down", code) + &self.desk("up", code)
     }
+}
+
+#[test]
+fn shift_that_stays_selects_with_arrows() {
+    // On a phone, where nothing else is Shift, and on the large keys, where Caps Lock isn't
+    let mut t = start();
+    t.focus("");
+    t.set("arrows", "true");
+    t.tap("shift");
+    t.tap("shift");
+    for _ in 0..2 {
+        has(&t.tap("left"), "key=ArrowLeft code=ArrowLeft mod-shift");
+    }
+    t.tap("shift");
+    lacks(&t.tap("left"), "mod-shift");
+    let (mut t, _) = start_desk();
+    t.focus("");
+    t.hit("ShiftLeft");
+    t.hit("ShiftLeft");
+    for _ in 0..2 {
+        has(
+            &t.hit("ArrowLeft"),
+            "key=ArrowLeft code=ArrowLeft mod-shift",
+        );
+    }
+    t.hit("ShiftLeft");
+    t.hit("CapsLock");
+    lacks(&t.hit("ArrowLeft"), "mod-shift");
 }
 
 #[test]
@@ -747,4 +799,468 @@ fn a_phone_has_no_panel() {
     lacks(&out, "floating-panel");
     lacks(&out, "tray-item");
     has(&t.focus(""), "+reserve space");
+}
+
+#[test]
+fn addresses_have_latin_letters() {
+    let mut t = start();
+    t.set("layouts", "ru");
+    t.focus("");
+    assert!(t.service.has_key("ж"));
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.focus("purpose=email");
+    assert!(t.service.has_key("q") && !t.service.has_key("ж"));
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.focus("");
+    assert!(t.service.has_key("ж"));
+}
+
+// -- Words ------------------------------------------------------------------------------------
+
+/// A few English words, the most common ones first
+fn with_words() -> Test<impl Fn() -> String> {
+    let mut t = start();
+    let words = [
+        "the", "hello", "help", "held", "good", "home", "gone", "morning", "world", "pizza",
+        "word", "in",
+    ];
+    let counts: String = (words.iter().enumerate())
+        .map(|(i, w)| format!("{w} {}\n", 1_000_000 / (i + 1)))
+        .collect();
+    t.service.set_emoji("🍕\tpizza cheese\n".to_owned());
+    t.focus("");
+    t.service
+        .loaded("en", Some(byo_words::Words::new(&counts, &[])));
+    t.say("x ");
+    t
+}
+
+#[test]
+fn words_are_offered_and_corrected() {
+    let mut t = with_words();
+    // P is next to O, and nobody writes hellp.
+    let out = t.type_in("hellp");
+    has(&out, "content=hello");
+    assert_eq!(typed(&out), "hellp");
+    // A space makes the word of it, and Backspace what was typed.
+    assert_eq!(typed(&t.tap("space")), "<Backspace>o ");
+    let out = t.tap("backspace");
+    assert_eq!(typed(&out), "<Backspace><Backspace>p");
+    // So it stays like that.
+    assert_eq!(typed(&t.tap("space")), " ");
+    // Names with their own capitals, and words that are right, aren't touched.
+    assert_eq!(typed(&t.type_in("held ")), "held ");
+}
+
+#[test]
+fn a_word_is_chosen() {
+    let mut t = with_words();
+    t.type_in("morn");
+    let out = t.tap("word-0");
+    assert_eq!(typed(&out), "ing ");
+    // The space was ours, so a comma goes before it.
+    t.tap("other");
+    assert_eq!(typed(&t.tap(",")), "<Backspace>,");
+}
+
+#[test]
+fn emoji_are_offered() {
+    let mut t = with_words();
+    has(&t.type_in("pizza"), "🍕");
+}
+
+#[test]
+fn nothing_is_offered_in_other_fields() {
+    let mut t = with_words();
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.wait(200);
+    t.focus("purpose=password");
+    lacks(&t.type_in("hellp"), "content=hello");
+    assert_eq!(typed(&t.tap("space")), " ");
+    t.send("!blur 0 screen-ime target=text:f1-root seat=c:s");
+    t.wait(200);
+    t.focus("");
+    t.say_more("x ", "spelling=off");
+    t.type_in("hellp");
+    assert_eq!(typed(&t.tap("space")), " ");
+}
+
+#[test]
+fn a_word_that_nobody_wants() {
+    let mut t = with_words();
+    t.type_in("morn");
+    let at = t.at("word-0");
+    t.pointer("down", 1, at);
+    has(&t.wait(500), "Don’t Suggest Again");
+    // The list is right above the finger.
+    let out = t.pointer("move", 1, (at.0, at.1 - 50.0)) + &t.pointer("up", 1, (at.0, at.1 - 50.0));
+    has(&out, ".set set-never value=morning");
+    t.set("never", "morning");
+    lacks(&t.type_in("i"), "content=morning");
+}
+
+#[test]
+fn words_that_are_drawn() {
+    let mut t = with_words();
+    let draw = |t: &mut Test<_>, word: &str| {
+        let points: Vec<(f64, f64)> = word.chars().map(|c| t.at(&c.to_string())).collect();
+        let mut out = t.pointer("down", 1, points[0]);
+        for pair in points.windows(2) {
+            for i in 1..=8 {
+                let part = f64::from(i) / 8.0;
+                let between = |a: f64, b: f64| a + (b - a) * part;
+                let at = (between(pair[0].0, pair[1].0), between(pair[0].1, pair[1].1));
+                out += &t.pointer("move", 1, at);
+            }
+        }
+        out + &t.pointer("up", 1, *points.last().unwrap())
+    };
+    let out = draw(&mut t, "world");
+    has(&out, "trail");
+    assert_eq!(typed(&out), "world");
+    // The next one has a space before it by itself.
+    assert_eq!(typed(&draw(&mut t, "morning")), " morning");
+    // So does one that is typed, and a full stop doesn't.
+    assert_eq!(typed(&t.type_in("i")), " i");
+}
+
+// -- Pads, modifiers and so on ------------------------------------------------------------------
+
+#[test]
+fn a_few_keys() {
+    let mut t = with_words();
+    t.set("pads", "en");
+    // 4663 is good, home, gone or hone.
+    for id in ["ghi", "mno", "mno"] {
+        has(&t.tap(id), ".compose text:f1-root");
+    }
+    has(&t.tap("def"), ".compose text:f1-root text=good");
+    has(&t.tap("next"), "text=home");
+    has(&t.tap("space"), ".text text:f1-root text=\"home \"");
+    // Without guessing, each letter is pressed until it is the right one.
+    t.set("pad-typing", "multitap");
+    assert_eq!(typed(&t.tap("abc")), "a");
+    assert_eq!(typed(&t.tap("abc")), "<Backspace>b");
+    t.wait(1000);
+    assert_eq!(typed(&t.tap("abc")), "a");
+}
+
+#[test]
+fn shortcuts() {
+    let mut t = start();
+    t.set("modifiers", "always");
+    t.focus("");
+    t.say("x");
+    let out = t.tap("ctrl") + &t.tap("c");
+    has(&out, "keydown screen-keys key=c code=KeyC mod-ctrl");
+    lacks(&out, "text=c");
+    // It was only for that one.
+    assert_eq!(typed(&t.tap("c")), "c");
+}
+
+#[test]
+fn deleting_forwards() {
+    let mut t = start();
+    t.focus("");
+    t.say("some text");
+    t.tap("shift");
+    let out = t.tap("backspace");
+    assert_eq!(typed(&out), "<Delete>");
+    lacks(&out, "mod-shift");
+}
+
+#[test]
+fn selecting_with_another_finger() {
+    let mut t = start();
+    t.focus("");
+    t.say("some text");
+    let at = t.at("space");
+    t.pointer("down", 1, at);
+    t.wait(500);
+    // While it is there, the first one selects.
+    let other = (at.0 + 60.0, at.1 - 80.0);
+    t.pointer("down", 2, other);
+    has(
+        &t.pointer("move", 1, (at.0 - 20.0, at.1)),
+        "by=character to=left seat=c:s extend",
+    );
+    t.wait(400);
+    t.pointer("up", 2, other);
+    // Taps select more each time.
+    for by in ["word", "line", "paragraph", "all"] {
+        t.pointer("down", 2, other);
+        t.wait(50);
+        has(
+            &t.pointer("up", 2, other),
+            &format!(".select text:f1-root by={by}"),
+        );
+        t.wait(50);
+    }
+}
+
+#[test]
+fn where_it_is() {
+    let mut t = start();
+    t.set("place", "left");
+    let out = t.focus("");
+    has(&out, "+reserve space bottom=");
+    let hide = t.at("hide");
+    t.pointer("down", 1, hide);
+    let out = t.wait(500);
+    for name in ["Full Width", "Left-Handed", "Right-Handed"] {
+        has(&out, name);
+    }
+    lacks(&out, "Floating");
+    t.pointer("up", 1, hide);
+    // It stays until one is chosen.
+    has(&t.send("!click 0 popup-2"), ".set set-place value=right");
+}
+
+#[test]
+fn what_an_app_offers() {
+    let mut t = with_words();
+    // Others can't say what someone writes there.
+    t.send("+typing-hints bad:h for=app:f1 words='Morbid'");
+    t.send("+typing-hints app:h for=f1 words='Mordor'");
+    has(&t.type_in("mor"), "Mordor");
+    t.send("-typing-hints app:h");
+    lacks(&t.type_in("n"), "Mordor");
+}
+
+#[test]
+fn the_screen_ends_above_one_that_is_always_there() {
+    let mut t = start();
+    let out = t.set("show", "pinned");
+    has(&out, "+screen-inset inset bottom=273");
+    has(&out, "+reserve space bottom=0 keyboard");
+    // It can't be pulled down.
+    let top = t.service.board_top();
+    let out = t.send(&format!(
+        "!pull 0 screen-ime client-y={} type=move",
+        top + 60.0
+    ));
+    lacks(&out, "translate-y=60");
+    lacks(&out, "screen-inset");
+    let out = t.set("show", "always");
+    has(&out, "-screen-inset inset");
+    // Nothing has the focus, so it doesn't stay for a moment.
+    has(&out, "-reserve space");
+    lacks(&t.focus(""), "screen-inset");
+}
+
+#[test]
+fn what_the_screen_has_taken_away_is_not_reserved_twice() {
+    let mut t = start();
+    t.set("show", "pinned");
+    t.focus("touch");
+    let screen = "+screen c:phone x=0 y=0 width=390 height=571 main device=phone";
+    t.send(&format!("{screen} inset-bottom=273"));
+    let out = t.set("show", "auto");
+    has(&out, "-screen-inset inset");
+    lacks(&out, "bottom=273");
+    let out = t.send("+screen c:phone x=0 y=0 width=390 height=844 main device=phone");
+    has(&out, "+reserve space bottom=273 keyboard");
+}
+
+#[test]
+fn a_trackpad_with_a_pointer_of_its_own() {
+    let mut t = start();
+    t.set("trackpad", "true");
+    t.focus("");
+    let out = t.tap("track");
+    has(&out, "+pointer track-pointer seat=compositor:seat");
+    has(&out, ".point track-pointer x=195 ");
+    // The mouse is a finger in a window with a phone.
+    let at = |kind: &str, x: f64, more: &str| {
+        format!("!{kind} 0 track x={x} y=50 pointer-type=mouse pointer-id=1 {more}")
+    };
+    has(&t.send(&at("pointerdown", 50.0, "")), "capture");
+    let out = t.send(&at("pointermove", 80.0, ""));
+    has(&out, ".point track-pointer dx=");
+    lacks(&out, "compositor:pointer");
+    t.send(&at("pointerup", 80.0, ""));
+    t.send(&at("pointerdown", 50.0, ""));
+    has(
+        &t.send(&at("pointerup", 50.0, "")),
+        ".press track-pointer button=left",
+    );
+    // It can't move itself.
+    let own = "x=50 y=50 pointer-type=mouse pointer-id=7";
+    t.send(&format!("!pointerdown 0 track {own}"));
+    let own = "x=90 y=50 pointer-type=mouse pointer-id=7";
+    lacks(&t.send(&format!("!pointermove 0 track {own}")), ".point");
+    has(&t.tap("letters"), "-pointer track-pointer");
+}
+
+#[test]
+fn pulling_it_down() {
+    let mut t = start();
+    t.focus("");
+    t.say("");
+    let top = t.service.board_top();
+    let pull = |down: f64, more: &str| format!("!pull 0 screen-ime client-y={} {more}", top + down);
+    has(&t.send(&pull(10.0, "type=start")), "translate-y=10");
+    let out = t.send(&pull(60.0, "type=move"));
+    has(&out, "translate-y=60");
+    // What is above it comes along.
+    has(&out, "+reserve space bottom=213 keyboard pulled");
+    // Not far enough, and then quickly
+    let out = t.send(&pull(60.0, "type=end speed=0"));
+    has(&out, "translate-y=0");
+    has(&out, "+reserve space bottom=273 keyboard");
+    lacks(&out, "pulled");
+    t.send(&pull(20.0, "type=start"));
+    let out = t.send(&pull(40.0, "type=end speed=900"));
+    lacks(&out, "translate-y=0");
+    has(&out, "translate-y=");
+    has(&out, "-reserve space");
+}
+
+/// Someone has downloaded a language model.
+fn with_model() -> Test<impl Fn() -> String> {
+    let mut t = with_words();
+    t.send("+language-model inference:typing name=Small languages='en de'");
+    t
+}
+
+impl<F: Fn() -> String> Test<F> {
+    /// The last question about what fits is answered.
+    fn fits(&mut self, asked: &str, props: &str) -> String {
+        let (_, rest) = asked.rsplit_once("?predict ").expect("it asks");
+        let seq = rest.split(' ').next().unwrap().to_owned();
+        self.send(&format!(".predict {seq} {props}"))
+    }
+}
+
+#[test]
+fn drawn_words_become_what_fits() {
+    let mut t = with_model();
+    let draw = |t: &mut Test<_>| {
+        let points = ["h", "e", "l", "p"].map(|c| t.at(c));
+        let mut out = t.pointer("down", 1, points[0]);
+        for pair in points.windows(2) {
+            for i in 1..=8 {
+                let part = f64::from(i) / 8.0;
+                let between = |a: f64, b: f64| a + (b - a) * part;
+                let at = (between(pair[0].0, pair[1].0), between(pair[0].1, pair[1].1));
+                out += &t.pointer("move", 1, at);
+            }
+        }
+        out + &t.pointer("up", 1, points[3])
+    };
+    let out = draw(&mut t);
+    // L is on the way to O, which is next to P.
+    assert_eq!(typed(&out), "hello");
+    let same = t.fits(&out, "words='hello\nhelp' scores='-4 -9'");
+    assert_eq!(typed(&same), "");
+    assert!(t.service.offered_texts().contains(&"help".to_owned()));
+    let help = "words='hello\nhelp' scores='-30 -0.1'";
+    let out = draw(&mut t);
+    assert_eq!(typed(&t.fits(&out, help)), "<Backspace><Backspace>p");
+    assert_eq!(t.service.offered_texts()[0], "hello");
+    // Someone has already read it.
+    let out = draw(&mut t);
+    t.now += Duration::from_secs(1);
+    assert_eq!(typed(&t.fits(&out, help)), "");
+}
+
+#[test]
+fn what_fits_the_sentence_comes_first() {
+    let mut t = with_model();
+    let out = t.type_in("he");
+    has(&out, "inference:typing before=\"x \" typed=he");
+    lacks(&out, "phrase");
+    // It is the most common one.
+    assert_eq!(t.service.offered_texts()[0], "hello");
+    let words = "words='hello\nhelp\nheld' scores='-9 -2 -8'";
+    has(&t.fits(&out, words), "content=help");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    // What was said about another text doesn't count.
+    let late = t.type_in("l");
+    t.type_in("d");
+    t.fits(&late, "words='hello\nhelp' scores='-1 -20'");
+    assert_ne!(t.service.offered_texts()[0], "hello");
+}
+
+#[test]
+fn words_do_not_change_twice_for_a_letter() {
+    let mut t = with_model();
+    let out = t.type_in("h");
+    t.fits(&out, "words='hello\nhelp\nheld' scores='-9 -2 -8'");
+    let out = t.type_in("e");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    t.fits(&out, "words='hello\nhelp\nheld' scores='-9 -2 -8'");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    // Nobody waits longer than a moment for an answer.
+    t.type_in("l");
+    assert_eq!(t.service.offered_texts()[0], "help");
+    t.wait(100);
+    assert_ne!(t.service.offered_texts()[0], "help");
+}
+
+#[test]
+fn what_comes_next() {
+    let mut t = with_model();
+    let out = t.type_in("good ");
+    let next = "next='morning\nzzyx\nhome\nworld' next-scores='-0.5 -0.9 -2 -9'";
+    t.fits(&out, next);
+    // One isn't a word of ours, and another one isn't likely.
+    assert_eq!(t.service.offered_texts(), ["morning", "home"]);
+    assert_eq!(typed(&t.tap("word-0")), "morning ");
+}
+
+#[test]
+fn several_words_at_once() {
+    let mut t = with_model();
+    let answer = "words='good\ngone' scores='-1 -5' phrase='good morning world'";
+    let out = t.type_in("go");
+    t.fits(&out, answer);
+    assert!(!t.service.offered_texts().iter().any(|w| w.contains(' ')));
+    t.set("phrases", "true");
+    let out = t.type_in("o");
+    has(&out, "phrase");
+    t.fits(&out, answer);
+    // It has the space of two words.
+    let offered = t.service.offered_texts();
+    assert_eq!(offered.last().unwrap(), "good morning world");
+    assert!(offered.len() <= 3);
+    let last = format!("word-{}", offered.len() - 1);
+    assert_eq!(typed(&t.tap(&last)), "d morning world ");
+}
+
+#[test]
+fn only_mistakes_are_corrected_to_what_fits() {
+    let mut t = with_model();
+    let out = t.type_in("hekp");
+    t.fits(&out, "words='help\nheld\nhello' scores='-3 -2 -9'");
+    assert_eq!(typed(&t.tap("space")), "<Backspace><Backspace>lp ");
+    let out = t.type_in("held");
+    t.fits(&out, "words='held\nhello' scores='-20 -0.1'");
+    assert_eq!(typed(&t.tap("space")), " ");
+}
+
+#[test]
+fn nobody_else_is_asked_about_secrets() {
+    let mut t = with_model();
+    t.send("!focus 0 screen-ime target=text:f2-root seat=c:s purpose=password");
+    lacks(&t.type_in("hel"), "?predict");
+    t.send("!blur 0 screen-ime target=text:f2-root seat=c:s");
+    t.say("x ");
+    t.send("-language-model inference:typing");
+    lacks(&t.type_in("he"), "?predict");
+    assert_eq!(t.service.offered_texts()[0], "hello");
+}
+
+#[test]
+fn a_busy_field_does_not_undo_letters() {
+    let mut t = with_words();
+    t.type_in("hell");
+    // It hasn't got the last one yet.
+    t.say("x hel");
+    assert_eq!(typed(&t.type_in("o ")), "o ");
+    // Someone else has deleted something, and so it stays like that.
+    for _ in 0..5 {
+        t.say("x hell");
+    }
+    assert!(t.service.offered_texts().iter().any(|w| w == "hell"));
 }

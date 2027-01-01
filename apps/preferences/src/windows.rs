@@ -13,12 +13,15 @@ use crate::parts::{
 };
 use crate::settings::Settings;
 
-const ACTIONS: [(&str, &str); 5] = [
+const ACTIONS: [(&str, &str); 8] = [
     ("none", tr_later!("None")),
     ("-", ""),
     ("windows", tr_later!("All windows")),
     ("app-windows", tr_later!("App windows")),
     ("desktop", tr_later!("Show desktop")),
+    ("-", ""),
+    ("screensaver", tr_later!("Start screen saver")),
+    ("display-off", tr_later!("Turn display off")),
 ];
 
 /// The corners at the top and bottom: their names, and what a mark there looks like

@@ -229,6 +229,8 @@ fn own(folder: &Path) -> Option<Dictionary> {
 pub struct Folders {
     /// One folder for each, which we have downloaded, or someone has put there
     pub own: PathBuf,
+    /// The same for everyone, which came with the system
+    pub shared: Vec<PathBuf>,
     /// Those with folders of the system in them, such as `/usr/share`
     pub system: Vec<PathBuf>,
 }
@@ -248,6 +250,10 @@ impl Folders {
         }
         Self {
             own: own.join("byo/lexicon"),
+            shared: byo_kit::component::list::shared_folders()
+                .into_iter()
+                .map(|f| f.join("lexicon"))
+                .collect(),
             system,
         }
     }
@@ -255,6 +261,16 @@ impl Folders {
     /// All that are there: those of the user first
     pub fn scan(&self) -> Vec<Dictionary> {
         let mut all: Vec<Dictionary> = entries(&self.own).iter().filter_map(|f| own(f)).collect();
+        for dictionary in self
+            .shared
+            .iter()
+            .flat_map(|f| entries(f))
+            .filter_map(|f| own(&f))
+        {
+            if all.iter().all(|d| d.id != dictionary.id) {
+                all.push(dictionary);
+            }
+        }
         let mut add = |kind: Kind, path: PathBuf| {
             let name = path.file_stem().unwrap_or_default().to_string_lossy();
             let id: String = name
@@ -504,6 +520,7 @@ mod tests {
         let folder = folder("kinds");
         let folders = Folders {
             own: folder.join("own"),
+            shared: Vec::new(),
             system: vec![folder.join("usr")],
         };
         crate::wordnet::tests::write(&folders.own.join("english"));
@@ -577,6 +594,7 @@ mod tests {
         std::fs::write(own.join("about.toml"), "name = ").unwrap();
         let folders = Folders {
             own: folder.clone(),
+            shared: Vec::new(),
             system: Vec::new(),
         };
         let all = folders.scan();

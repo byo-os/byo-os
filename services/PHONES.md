@@ -14,7 +14,7 @@ A phone can have a monitor, whose windows work like on any desktop. So this is a
 byo-settings write appearance device phone
 ```
 
-`device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px. Each other screen has its own, in the list
+`device` is `auto`, `desktop` or `phone`, for the main screen. With `auto`, it is a phone if the shorter side of that has less than 500 px, and it isn't an old monitor on [KMS](../system/compositor/KMS.md). Each other screen has its own, in the list
 `screens` of the domain `display` (`dp-2 device=desktop`), or goes by its size in the same way. The window of an app on [another platform](../platforms/PLATFORMS.md) is a `screen`, too, but never a
 phone, however small it is, unless the host sets `BYO_DEVICE=auto`, as on iOS, where all windows are as large as the screen. People choose all of them in Settings > Display. The `screen`
 objects say what comes out of that, and `appearance` what the main one is:
@@ -30,6 +30,8 @@ there after it was handed over.
 
 To try it on a computer, `./run.sh --phone` opens a window with the size of one (`byo-compositor --size 390x844`), and
 `./run.sh --phone-and-desktop` one more for a desktop next to it. ⌃⇧F7 turns the phone, see [On its side](#on-its-side).
+The mouse is a finger in such a window, so it is a circle there, whatever it is over. A mouse that is connected to a real phone, where the compositor
+has the whole display (`--fullscreen`), is an arrow as usual, as is the pointer of the keyboard's trackpad.
 
 ## What apps can do
 
@@ -149,7 +151,7 @@ a window that is still on its way. Programs go home with `.go-home windows:manag
 ## The status bar
 
 It has the clock at the left, and networks, battery and so on at the right, in the color that fits what is below. The middle stays empty, as many phones have a
-camera there. Each third of it has something else to pull down: the menus of the app at the left, which pressing it shows as well, notifications in the middle, and
+camera there, but what [goes on](widgets/WIDGETS.md#live-activities), such as a timer, is around it. Each third of it has something else to pull down: the menus of the app at the left, which pressing it shows as well, notifications in the middle, and
 the controls at the right, such as brightness, volume and networks. The left third only has menus if there is a small arrow next to the clock. On the home screen, it has
 the notifications, too. The dock and the menu bar aren't there. See
 [`PHONE.md`](../apps/panel/PHONE.md).

@@ -640,5 +640,9 @@ msgstr "여기부터 읽어주기"
 msgid "Text Appearance"
 msgstr "텍스트 모양"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "하이라이트"

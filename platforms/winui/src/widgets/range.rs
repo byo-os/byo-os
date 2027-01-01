@@ -7,10 +7,10 @@ use byo_host_win32::widgets::Props;
 use byo_winui_bindings::*;
 use windows_core::{EventRevoker, Interface, Result};
 
-use super::{Env, Kind, Words, tell};
+use super::{Env, Kind, Words, colors, tell};
 use crate::host::host;
-use crate::values::{Drag, between_ticks};
-use crate::xaml::{Xaml, hear_pointer};
+use crate::values::{Drag, between_ticks, filled, way_to};
+use crate::xaml::{Xaml, brush, corners, edges, hear_pointer};
 
 const WIDTH: f32 = 160.0;
 const SLIDER: f32 = 32.0;
@@ -122,8 +122,148 @@ impl Value {
     }
 }
 
+/// How wide the thumb of a slider is. Its middle is at the value, so there is half of it at both ends.
+const THUMB: f64 = 18.0;
+/// Lines at a value are as long as those of WinUI, and as far from the track.
+const TICK: f64 = 4.0;
+const LINE: f64 = 1.0;
+
+/// What a `Slider` can't show: that it is filled from some value, and a line at one. Both are behind it, and its own track is invisible
+/// then. Columns say where things are, so that they stay right in any width.
+struct Behind {
+    grid: Grid,
+    /// Before the filled part, that, and after it
+    fill: Option<(Border, Border, [ColumnDefinition; 3])>,
+    /// Before the line, and after it
+    mark: Option<([Border; 2], [ColumnDefinition; 2])>,
+    is_dark: bool,
+}
+
+/// Which of both it needs, and their colors
+pub fn style(props: Props, env: &Env) -> String {
+    let names = ["from", "mark"].into_iter();
+    let has: Vec<&str> = names.filter(|name| props.number(name).is_some()).collect();
+    match has.is_empty() {
+        true => String::new(),
+        false => format!("{} {}", has.join(" "), colors::style(env)),
+    }
+}
+
+fn bar(height: f64, radius: f64) -> Result<Border> {
+    let bar = Border::new()?;
+    bar.SetCornerRadius(corners(radius))?;
+    let place = bar.framework()?;
+    place.SetHeight(height)?;
+    place.SetVerticalAlignment(VerticalAlignment::Center)?;
+    Ok(bar)
+}
+
+/// Some columns, as wide as the track is
+fn columns<const N: usize>(around: &Grid) -> Result<(Grid, [ColumnDefinition; N])> {
+    let grid = Grid::new()?;
+    let place = grid.framework()?;
+    place.SetMargin(edges([THUMB / 2.0, 0.0, THUMB / 2.0, 0.0]))?;
+    let all = grid.ColumnDefinitions()?;
+    let mut made = Vec::with_capacity(N);
+    for _ in 0..N {
+        let column = column(GridUnitType::Star)?;
+        all.Append(&column)?;
+        made.push(column);
+    }
+    around.children()?.Append(&grid.element()?)?;
+    let made = made.try_into();
+    Ok((grid, made.map_err(|_| windows_core::Error::empty())?))
+}
+
+fn share(columns: &[ColumnDefinition], parts: &[f64]) -> Result<()> {
+    for (column, part) in columns.iter().zip(parts) {
+        column.SetWidth(GridLength {
+            value: *part,
+            grid_unit_type: GridUnitType::Star,
+        })?;
+    }
+    Ok(())
+}
+
+impl Behind {
+    fn new(style: &str, slider: &Slider, env: &Env) -> Result<Self> {
+        let has = |name: &str| style.split(' ').any(|word| word == name);
+        let grid = Grid::new()?;
+        grid.ui()?.SetIsHitTestVisible(false)?;
+        let mut fill = None;
+        if has("from") {
+            let none = Color::default();
+            let states = ["", "PointerOver", "Pressed", "Disabled"];
+            let names = ["SliderTrackFill", "SliderTrackValueFill"].into_iter();
+            let own = names.flat_map(|name| states.map(|state| (format!("{name}{state}"), none)));
+            colors::recolor(&slider.element()?, &own.collect())?;
+            let track = bar(f64::from(BAR), f64::from(BAR) / 2.0)?;
+            grid.children()?.Append(&track.element()?)?;
+            let (inner, parts) = columns::<3>(&grid)?;
+            let filled = bar(f64::from(BAR), 0.0)?;
+            Grid::SetColumn(&filled.cast::<FrameworkElement>()?, 1)?;
+            inner.children()?.Append(&filled.element()?)?;
+            fill = Some((track, filled, parts));
+        }
+        let mut mark = None;
+        if has("mark") {
+            let (inner, [before, line, after]) = columns::<3>(&grid)?;
+            line.SetWidth(GridLength {
+                value: LINE,
+                grid_unit_type: GridUnitType::Pixel,
+            })?;
+            // So that the middle of the line is at the value
+            let around = (THUMB - LINE) / 2.0;
+            inner
+                .framework()?
+                .SetMargin(edges([around, 0.0, around, 0.0]))?;
+            let make = |above: f64, below: f64| {
+                let line = bar(TICK, 0.0)?;
+                // It is moved by half of that.
+                let edges = edges([0.0, above, 0.0, below]);
+                line.framework()?.SetMargin(edges)?;
+                Grid::SetColumn(&line.cast::<FrameworkElement>()?, 1)?;
+                inner.children()?.Append(&line.element()?)?;
+                Ok::<_, windows_core::Error>(line)
+            };
+            // Above and below the track
+            let lines = [make(0.0, 4.0 * TICK)?, make(4.0 * TICK, 0.0)?];
+            mark = Some((lines, [before, after]));
+        }
+        Ok(Self {
+            grid,
+            fill,
+            mark,
+            is_dark: env.is_dark,
+        })
+    }
+
+    fn set(&self, props: Props, [min, value, max]: [f64; 3], env: &Env) -> Result<()> {
+        let is_disabled = props.has("disabled");
+        let line = brush(colors::line(self.is_dark, is_disabled))?;
+        if let Some((track, filled_part, parts)) = &self.fill {
+            track.SetBackground(&line)?;
+            filled_part.SetBackground(&brush(match is_disabled {
+                true => colors::off(self.is_dark),
+                false => colors::solid(env.accent),
+            })?)?;
+            let from = props.number("from").unwrap_or(min);
+            share(parts, &filled([min, max], from, value))?;
+        }
+        if let Some((lines, parts)) = &self.mark {
+            for shown in lines {
+                shown.SetBackground(&line)?;
+            }
+            let at = way_to([min, max], props.number("mark").unwrap_or(min));
+            share(parts, &[at, 1.0 - at])?;
+        }
+        Ok(())
+    }
+}
+
 pub struct Slide {
     stack: StackPanel,
+    behind: Option<Behind>,
     line: Line,
     slider: Slider,
     value: Value,
@@ -134,10 +274,22 @@ pub struct Slide {
 const FINE: f64 = 1000.0;
 
 impl Slide {
-    pub fn new(node: NodeId) -> Result<Self> {
+    pub fn new(node: NodeId, style: &str, env: &Env) -> Result<Self> {
         let slider = Slider::new()?;
         let line = Line::new()?;
-        let stack = below(&line, &slider.element()?)?;
+        let behind = match style {
+            "" => None,
+            style => Some(Behind::new(style, &slider, env)?),
+        };
+        let stack = match &behind {
+            Some(behind) => {
+                let both = Grid::new()?;
+                both.children()?.Append(&behind.grid.element()?)?;
+                both.children()?.Append(&slider.element()?)?;
+                below(&line, &both.element()?)?
+            }
+            None => below(&line, &slider.element()?)?,
+        };
         let value = Value {
             node,
             now: Arc::default(),
@@ -169,6 +321,7 @@ impl Slide {
         }
         Ok(Self {
             stack,
+            behind,
             line,
             slider,
             value,
@@ -206,10 +359,13 @@ impl Kind for Slide {
         Ok(vec![self.slider.element()?])
     }
 
-    fn set(&self, props: Props, _env: &Env) -> Result<()> {
+    fn set(&self, props: Props, env: &Env) -> Result<()> {
         self.line.set(slider_texts(props))?;
         let (min, max) = props.range();
         let value = props.number("value").unwrap_or(min).clamp(min, max);
+        if let Some(behind) = &self.behind {
+            behind.set(props, [min, value, max], env)?;
+        }
         let range = self.slider.cast::<IRangeBase>()?;
         if self.value.lock().begin() {
             // It changes its value by itself if that doesn't fit its limits or steps.

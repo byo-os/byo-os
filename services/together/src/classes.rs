@@ -41,7 +41,7 @@ const fn domain(
 
 /// Everything that `apps/config-editor/src/known.rs` has. A key that isn't here is only for the device.
 #[rustfmt::skip]
-static DOMAINS: [Domain; 65] = [
+static DOMAINS: [Domain; 66] = [
     domain("agents", "thoughts notify", "", "agent folder"),
     domain("appearance",
         "color-scheme accent app-accents icon-colors contrast reduced-motion icon-theme app-icon-shape app-icon-background \
@@ -50,10 +50,10 @@ static DOMAINS: [Domain; 65] = [
          colors-mountain-view-studio colors-workstation-classic colors-redwood-classic colors-menlo-classic colors-ceramic \
          titlebars toolbar-look window-buttons titlebar-shape titlebar-raise menu-bar menu-bar-style menu-bar-height panel-look \
          launcher-look scroll-bar-side window-frame-bottom dock-side window-title search-sign panel-logo window-signs \
-         window-frame-corners sheet-look button-order dialog-buttons window-animation window-zoom titlebar-height window-button-width window-button-gap \
+         window-frame-corners sheet-look button-order dialog-buttons window-animation window-drag window-zoom titlebar-height window-button-width window-button-gap \
          window-close-width window-button-height window-frame-width window-frame-top window-box-width scroll-bars overscroll \
          scroll-arrows pixel-fonts menu-look menu-signs group-look tab-look select-look navigation-look stepper-look switch-look",
-        "text-scale pointer-size", "device"),
+        "text-scale text-smoothing pointer-size", "device"),
     domain("audio-recorder", "quality", "", "input folder"),
     // Turned off on one device, it must not end the backups of the others.
     domain("backup", "", "", "automatic on-battery on-metered upload-limit include exclude folders"),
@@ -72,7 +72,7 @@ static DOMAINS: [Domain; 65] = [
     domain("dictation", "language", "shortcut", "enabled engine model live-model address online-model allowed"),
     domain("dictionary", "", "", "order off"),
     domain("disk-usage", "size other-volumes view", "", ""),
-    domain("display", "", "", "scale rendering hdr screens"),
+    domain("display", "", "", "scale rendering renderer colors pixel-size hdr screens"),
     domain("dock", "",
         "style position autohide minimize-into-app background previews taskbar-pinned taskbar-group apps", ""),
     domain("editor", "wrap font-family open-in-tabs", "font-size", "recent"),
@@ -81,7 +81,11 @@ static DOMAINS: [Domain; 65] = [
     domain("global", "", "", ""),
     domain("home", "", "pages dock-size", ""),
     domain("input", "sources predictions wide-space shift-switches wide-punctuation similar-sounds learn", "", ""),
-    domain("keyboard", "", "show layouts size capitals full-stops previews", ""),
+    domain("keyboard",
+        "never suggestions corrections learn emoji-suggestions multilingual swipe smart-punctuation stickers pad-typing",
+        "show layouts size capitals full-stops previews number-row modifiers arrows number-pad \
+         dictation-key writing-tools trackpad pads place place-sideways haptics sounds",
+        "moved panel panel-width panel-place panel-keys panel-trackpad large-keys function-keys"),
     domain("keys", "", "keyboard-navigation style text-editing", ""),
     domain("launcher", "", "on-desktop pinned style view", ""),
     domain("lock", "", "", "after keys sleep"),
@@ -100,6 +104,7 @@ static DOMAINS: [Domain; 65] = [
     domain("region", "locale language clock date short-date first-day numbers digits currency temperature units", "", ""),
     domain("reminders", "start sort completed remind-at", "", "list"),
     domain("remote-desktop", "", "", "clipboard screens share"),
+    domain("screensaver", "saver text", "after display-off sleep-power sleep-battery", "folder"),
     domain("search", "content", "", "devices excluded pause sources-off"),
     domain("share", "recent-first", "", "order hidden shown"),
     domain("shelf", "", "show side shortcut", ""),

@@ -143,27 +143,7 @@ impl Typing {
             row("source-add-r", tr!("Add language"), "", page, |page| {
                 select("source-add", &others.join("\n"), "", page);
             });
-            let missing = self.method("missing");
-            if !missing.is_empty() {
-                let is_busy = self
-                    .methods
-                    .as_ref()
-                    .is_some_and(|(_, m)| has(m, "fetching"));
-                let trouble = self.method("trouble");
-                let note = match trouble {
-                    "" =>
-                    // Translators: {languages} is such as “Japanese, Chinese”.
-                    {
-                        tr!("Required for typing {languages}", languages = missing)
-                    }
-                    trouble => trouble.to_owned(),
-                };
-                row("input-words", tr!("Dictionaries"), &note, page, |page| {
-                    let mut props = vec![val("label", tr!("Download")), val("size", "sm")];
-                    flag_if(&mut props, "disabled", is_busy);
-                    page.put("button", "input-fetch", &props);
-                });
-            }
+            self.draw_missing("input-words", "input-fetch", page);
         });
         if self.sources.len() > 1 && devices::on_desktop() {
             let footer =
@@ -194,6 +174,25 @@ impl Typing {
                 let props = [val("label", tr!("Clear")), val("size", "sm")];
                 page.put("button", "input-forget", &props);
             });
+        });
+    }
+
+    /// A row to get the dictionaries that are still needed, if any. The button has its own ID on each page.
+    pub fn draw_missing(&self, id: &str, button: &str, page: &mut Page) {
+        let missing = self.method("missing");
+        if missing.is_empty() {
+            return;
+        }
+        let methods = self.methods.as_ref();
+        let is_busy = methods.is_some_and(|(_, m)| has(m, "fetching"));
+        let note = match self.method("trouble") {
+            "" => tr!("Required for typing {languages}", languages = missing),
+            trouble => trouble.to_owned(),
+        };
+        row(id, tr!("Dictionaries"), &note, page, |page| {
+            let mut props = vec![val("label", tr!("Download")), val("size", "sm")];
+            flag_if(&mut props, "disabled", is_busy);
+            page.put("button", button, &props);
         });
     }
 
@@ -236,9 +235,9 @@ impl Typing {
                 self.sources = sources.map(str::to_owned).collect();
                 self.set_sources(out);
             }
-            ("press", "input-fetch" | "input-forget") => {
+            ("press", "input-fetch" | "screen-fetch" | "input-forget") => {
                 if let Some((object, _)) = &self.methods {
-                    let what = id.trim_start_matches("input-");
+                    let what = id.split_once('-').map_or(id, |(_, what)| what);
                     out.batch(|em| em.message(what, object, &[]));
                 }
             }

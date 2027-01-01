@@ -119,6 +119,13 @@ fn split_at(text: &str, count: usize) -> (&str, &str) {
 }
 
 /// What a key that isn't a letter or a digit types
+fn kana_of(key: &Key) -> Option<char> {
+    let mut chars = key.key.chars();
+    let one = chars.next().filter(|_| chars.next().is_none())?;
+    let is_kana = matches!(one, 'ぁ'..='ゖ' | 'ァ'..='ヺ' | 'ー' | '、' | '。' | '「' | '」');
+    is_kana.then_some(one)
+}
+
 fn symbol(typed: char) -> String {
     match typed {
         ',' => "、".into(),
@@ -193,6 +200,10 @@ impl Japanese {
     // -- Typing ------------------------------------------------------------------
 
     fn key_first(&mut self, key: &Key) -> Option<String> {
+        if let Some(kana) = kana_of(key) {
+            self.put_kana(kana);
+            return Some(String::new());
+        }
         let typed = key.typed()?;
         let is_wide = self.mode.id == "wide-latin";
         match typed {
@@ -208,6 +219,12 @@ impl Japanese {
             }
             _ => Some(self.shown(&symbol(typed))),
         }
+    }
+
+    /// Keyboards on a screen have kana on their keys.
+    fn put_kana(&mut self, kana: char) {
+        self.reading.put(&kana.to_string(), kana);
+        self.predict();
     }
 
     fn type_in(&mut self, typed: char) {
@@ -287,9 +304,14 @@ impl Japanese {
             " " | "Convert" => self.convert(),
             "PageUp" | "PageDown" | "Insert" => {}
             _ => {
-                let typed = key.typed()?;
+                let kana = kana_of(key);
+                let typed = kana.or_else(|| key.typed())?;
                 if self.offered.is_some() {
                     return self.finish_and(key, typed);
+                }
+                if let Some(kana) = kana {
+                    self.put_kana(kana);
+                    return Some(String::new());
                 }
                 self.type_in(typed);
             }
@@ -547,7 +569,7 @@ impl Japanese {
             // Back to the kana
             "Escape" | "Backspace" => self.conversion = None,
             "Delete" | "Insert" => {}
-            _ => return self.finish_and(key, key.typed()?),
+            _ => return self.finish_and(key, kana_of(key).or_else(|| key.typed())?),
         }
         Some(String::new())
     }
@@ -903,6 +925,26 @@ mod tests {
         // Enter is the app's if nothing is being composed.
         assert_eq!(j.key(&key("Enter")), None);
         assert_eq!(j.key(&key("Backspace")), None);
+    }
+
+    #[test]
+    fn kana_from_a_screen() {
+        let (mut japanese, _) = start();
+        let mut press = |name: &str| {
+            let key = Key {
+                key: name.to_owned(),
+                ..Key::default()
+            };
+            japanese.key(&key)
+        };
+        for kana in ["に", "ほ", "ん", "か"] {
+            assert_eq!(press(kana), Some(String::new()));
+        }
+        assert_eq!(press("Backspace"), Some(String::new()));
+        press("が");
+        assert_eq!(press("Enter"), Some("にほんが".to_owned()));
+        // Without anything before it
+        assert_eq!(press("、"), Some(String::new()));
     }
 
     #[test]

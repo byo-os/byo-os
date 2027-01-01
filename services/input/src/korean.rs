@@ -33,6 +33,14 @@ impl Engine for Korean {
         if key.key == "Backspace" {
             return self.syllable.pop().then(String::new);
         }
+        // Keyboards on a screen can have the letters themselves, or the three strokes that all vowels are made of.
+        if let Some(letter) = hangul::on_screen(&key.key) {
+            let done = match letter {
+                Letter::Vowel(stroke) => self.syllable.push_stroke(stroke),
+                letter => self.syllable.push(letter),
+            };
+            return Some(done.unwrap_or_default());
+        }
         let place = key.place()?;
         if !self.has_three_sets {
             let letter = hangul::two_sets(place)?;
@@ -86,6 +94,25 @@ mod tests {
         assert_eq!(type_in(&mut korean, " dlfma.<Enter>"), "어 이름.\n");
         assert!(korean.composition().is_empty());
         assert_eq!(type_in(&mut korean, "123"), "123");
+    }
+
+    #[test]
+    fn strokes() {
+        let mut korean = Korean::new(false);
+        let mut type_all = |keys: &str| {
+            let keys = keys.chars().map(|c| Key {
+                key: c.to_string(),
+                ..Key::default()
+            });
+            let mut done: String = keys.filter_map(|k| korean.key(&k)).collect();
+            done.push_str(&korean.finish());
+            done
+        };
+        assert_eq!(type_all("ㅎㅣㆍㄴㄱㅡㆍㄱㅇㆍㅣ"), "한국어");
+        assert_eq!(type_all("ㅇㆍㅡㅣㆍㅣ"), "왜");
+        assert_eq!(type_all("ㅇㅡㆍㆍㅣㅣ"), "웨");
+        assert_eq!(type_all("ㅇㆍㆍㅣㄱㅣㆍ"), "여가");
+        assert_eq!(type_all("ㅇㅡㅣㅅㅣㆍ"), "의사");
     }
 
     #[test]

@@ -1,0 +1,16 @@
+# Chinese letters that someone has drawn for small sizes, by the project itself. They aren't a part of BYO/OS because of their license.
+# `tuned/stand-ins.txt` of byo-os/tuned-fonts says which sizes the compositor uses, and the script has these. A system can also come with the same
+# files in `/usr/share/byo/fonts/wenquanyi`.
+name = "WenQuanYi Bitmap Song"
+to = "make small Chinese text clearer on screens with few colors"
+why = "These letters are drawn by hand, and only used for text that isn’t smooth."
+from = "wenq.org"
+license = "GPL 2, with an exception for documents"
+size = "4 MB"
+kind = "font"
+used-by = ["Text without smooth edges"]
+there = "fonts/wenquanyi"
+files = ["fonts/wenquanyi"]
+
+[download]
+script = "wenquanyi"

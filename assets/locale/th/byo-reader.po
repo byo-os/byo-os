@@ -640,5 +640,9 @@ msgstr "อ่านออกเสียงจากตรงนี้"
 msgid "Text Appearance"
 msgstr "รูปลักษณ์ข้อความ"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "ส่วนสว่าง"

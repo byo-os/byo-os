@@ -784,6 +784,8 @@ impl Menus {
             if !is_phone {
                 let mut props = on(is_full);
                 props.extend(keys("Control+Super+F"));
+                // That of Windows, GNOME and KDE. On our own desktop, apps from elsewhere may want it.
+                props.extend((is_alone && !is_mac).then(|| val("shortcut", "F11")));
                 let full = tell(if is_full {
                     "unfullscreen"
                 } else {

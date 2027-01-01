@@ -42,6 +42,16 @@ texts = ["$RUST/licenses/MIT.txt", "$RUST/licenses/Apache-2.0.txt"]
 # Fonts and pictures
 
 [[entry]]
+name = "Material Symbols"
+group = "art"
+license = "Apache-2.0"
+in = ["byo-icons"]
+authors = ["Google"]
+homepage = "https://fonts.google.com/icons"
+summary = "Symbols for apps on Android."
+texts = ["assets/symbols/Material/LICENSE"]
+
+[[entry]]
 name = "Comfortaa"
 group = "art"
 license = "OFL-1.1"
@@ -126,6 +136,42 @@ in = ["byo-compositor"]
 homepage = "https://fontsarena.com/w95fa-by-alina-sava/"
 summary = "A font made of pixels, for a theme."
 texts = ["assets/fonts/LICENSE-ByoPixelSans.txt"]
+
+[[entry]]
+name = "BYO Pixel JP, SC and TC 12 (Fusion Pixel)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/TakWolf/fusion-pixel-font"
+summary = "Chinese and Japanese on screens with few colors."
+texts = ["assets/fonts/LICENSE-FusionPixel.txt"]
+
+[[entry]]
+name = "BYO Pixel KR (Galmuri)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://quiple.dev/galmuri"
+summary = "Korean on screens with few colors."
+texts = ["assets/fonts/LICENSE-Galmuri.txt"]
+
+[[entry]]
+name = "BYO Pixel JP 14 and 16 (Shinonome)"
+group = "art"
+license = "public-domain"
+in = ["byo-compositor"]
+homepage = "http://openlab.ring.gr.jp/efont/shinonome/"
+summary = "Japanese on screens with few colors."
+texts = ["assets/fonts/LICENSE-Shinonome.txt"]
+
+[[entry]]
+name = "BYO Pixel Han 16 (GNU Unifont)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://unifoundry.com/unifont/"
+summary = "Chinese on screens with few colors."
+texts = ["assets/fonts/LICENSE-Unifont.txt"]
 
 [[entry]]
 name = "Signika"
@@ -291,7 +337,7 @@ name = "Pictures from Wikimedia Commons and museums"
 group = "data"
 in = ["byo-wallpapers"]
 homepage = "https://commons.wikimedia.org"
-summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them."
+summary = "Wallpapers from Wikimedia Commons, the Art Institute of Chicago and The Met, once someone has chosen one of them. Our own selection is from Wikimedia Commons, too."
 note = "They are not a part of BYO/OS. Each has a license of its own, which “About This Picture” in the menu of the desktop shows."
 
 [[entry]]
@@ -394,5 +440,23 @@ homepage = "https://sourceforge.net/projects/open-gram/"
 summary = "Which Chinese words follow each other."
 note = "It was changed: sequences of three words are left out, and numbers are rounded. It is a file of its own, which has to stay under this license."
 downloads = ["byo/input/licences/open-gram.txt"]
+
+[[entry]]
+name = "wordfreq"
+group = "data"
+license = "Apache-2.0 AND CC-BY-SA-4.0"
+in = ["byo-keyboard"]
+homepage = "https://github.com/rspeer/wordfreq"
+summary = "How common words are in many languages."
+note = "By Robyn Speer. The lists are under CC BY-SA 4.0, with data from Wikipedia, OpenSubtitles, Google Books, SUBTLEX and others, which its readme names."
+downloads = ["byo/words/LICENSE", "byo/words/README"]
+
+[[entry]]
+name = "xkeyboard-config"
+group = "data"
+license = "MIT"
+in = ["byo-keyboard"]
+homepage = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/"
+summary = "What is on the keys of computer keyboards in many countries."
 
 # What our programs work with, but which isn't in the installation, is in services/components/list.

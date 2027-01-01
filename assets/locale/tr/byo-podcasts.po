@@ -698,6 +698,10 @@ msgstr "Ücretsiz sesli kitapları çevrimiçi ara"
 msgid "Sends your search text to LibriVox"
 msgstr "Arama metninizi LibriVox’a gönderir"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} dk"

@@ -19,7 +19,13 @@ The compositor has a `screen` object for each one, also if there is only one:
 | `of`                          | It is the one of this `virtual-screen`, so nobody at this computer sees it     |
 | `device`                      | What it is used as, such as `phone`. There is nothing for a desktop, see [`DEVICES.md`](../../services/DEVICES.md) |
 | `hdr-capable`, `hdr`, `headroom`, `gamut` | Whether it can show more than white, and does, see [`COLOR.md`](COLOR.md#what-programs-hear) |
+| `inset-bottom`                | How much below `height` belongs to a keyboard that is always there, see [below](#a-part-that-is-taken-away) |
 | `cutout`                      | Where a camera is: `x y width height`, in logical pixels on this screen        |
+| `mode`, `modes`, `depth`, `depths` | How many pixels and colors it shows, and could show. Only if that can be changed, see [`KMS.md`](KMS.md#screens) |
+| `pixel-size`                  | How many pixels of the display are one of `pixels`, in each direction, if that is [more than one](SCALE.md#larger-pixels) |
+| `renderer`, `renderers`       | What draws now, `gpu`, `software`, `plain`, `direct` or `simple`, and what [someone could choose](SOFTWARE.md#while-it-runs) |
+| `colors`                      | With how many colors: a name of [`--colors`](SOFTWARE.md#few-colors), or `all`. In Rust, `screen.palette()` has the number |
+| `paper`                       | The screen is e-ink, see [`SOFTWARE.md`](SOFTWARE.md#e-ink). Everything is light then, unless someone chooses dark |
 
 Others see the ID with the name of the compositor, as in `compositor:dp-1`, and use it like that. In Rust, `byo::screens::Screens` knows
 them all, with one line for each command.
@@ -46,6 +52,22 @@ can be as large as all screens together, or have one view for each.
 With a single screen, everything is drawn right into its window, as if none of this existed. With several, all of it is drawn into one picture, and
 each window shows a part of that. The same is done while a screen shows [HDR](COLOR.md#how-it-is-drawn). It has as many pixels as the screen with the largest `scale` needs, so others look like something
 that was scaled down.
+
+## A part that is taken away
+
+A keyboard that is always there takes the lower part of a screen away from everything else:
+
+```
++screen-inset inset bottom=273 screen=compositor:dp-1
+```
+
+For all others, the screen ends above it: its `height` is that much lower, and `h-full`, `bottom-0` and so on are those of what is left. So the home screen,
+the dock, panels, sheets and windows in the full screen make space for it without knowing about it. What the client of the `screen-inset` has at the top level is
+still on all of the screen, as is a view with the flag `whole-screen`, such as the wallpaper. In Rust, `Screen::whole` is the place with that part, for
+those who need to know how screens are next to each other.
+
+Without `screen`, it is the main one. At least a quarter of the screen stays for the others. If there are several on a screen, the highest one counts. It ends with
+its object, and while the screen is locked, there is none. Only the [keyboard](../../services/keyboard/KEYBOARD.md) may have one.
 
 ## A phone among them
 
@@ -79,8 +101,9 @@ and makes an object of each, which the compositor observes:
 Only where they are to each other matters. They are moved so that there is no gap, and none covers another one
 (`byo::screens::settle`). One that isn't in the list is to the right of the others. `scale` is as in [`SCALE.md`](SCALE.md), instead of that for all, and so is `hdr` (see [`COLOR.md`](COLOR.md#the-setting)).
 
-An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. Without `device`, `byo-settings` says that a
-screen is a phone if its shorter side has less than 500 px, also for those that have no entry.
+An entry can also have `device=phone` or `device=desktop`, and `cutout=130,0,130,40`, with commas as it can have no spaces. `mode=1024x768@60` and `depth=16` are for
+[screens of our own](KMS.md#screens). Without `device`, `byo-settings` says that a
+screen is a phone if its shorter side has less than 500 px, also for those that have no entry. A monitor with 640 × 480 on [KMS](KMS.md) isn't.
 The name is that of the plug, as we don't get to know which monitor it is: two that are swapped get the settings of each other.
 
 ## Orientation
@@ -123,8 +146,8 @@ People and programs with the profile `hardware` turn it with a message to the se
 When it changes, the last picture stays until nobody has anything more to say, for 350 ms at most. Then it turns within the display, gets the shape of the new one on the way, and
 fades into it. Without motion, it only fades. `screens/turn.rs` has the steps.
 
-In a window on a computer, the display lies there like a phone on a table, so what is in it is on its side. ⌃⇧F7 turns a phone to the left. With `--turn-window`
-(`./run.sh --phone --turn-window`), the window gets the other shape instead, and everything stays upright, without the motion. `--size 844x390` is one that was built wide.
+In a window on a computer, the display lies there like a phone on a table, so what is in it is on its side. ⌃⇧F7 turns a phone to the left. With `--turn-window`,
+as `./run.sh --phone` has it, the window gets the other shape instead, and everything stays upright, without the motion. `./run.sh --phone --turn-inside` is for looking at that. `--size 844x390` is one that was built wide.
 
 ## In a window
 

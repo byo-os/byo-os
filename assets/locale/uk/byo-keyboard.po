@@ -22,3 +22,51 @@ msgstr "Екранна клавіатура"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Перейти"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Вичитати"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Переписати"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Зробити стислішим"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Зробити дружнішим"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Зробити професійнішим"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "На рухомій панелі"

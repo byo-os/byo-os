@@ -314,6 +314,7 @@ function classDeclarations(word: string): Declarations | undefined {
             const much = classNumber(name.slice(18));
             return one("--byo-saturate", much === undefined ? undefined : `saturate(${much}%)`);
         }
+        if (name === "backdrop-invert" || name === "backdrop-invert-0") return { "--byo-invert": `invert(${name.endsWith("0") ? 0 : 1})` };
         const stop = { from: "--byo-from", via: "--byo-via", to: "--byo-to" }[key];
         if (stop) {
             const color = classColor(rest);
@@ -372,8 +373,9 @@ const classParts: [RegExp, Declarations][] = [
         "--byo-shadow": "0 0 #0000", "--byo-edge": "0 0 #0000", "--byo-ring-width": "0px", "--byo-ring-color": "",
         "box-shadow": "var(--byo-edge),0 0 0 var(--byo-ring-width) var(--byo-ring-color),var(--byo-shadow)",
     }],
-    [/^--byo-(?:blur|saturate)$/, {
-        "--byo-blur": "blur(0px)", "--byo-saturate": "saturate(100%)", "backdrop-filter": "var(--byo-blur) var(--byo-saturate)",
+    [/^--byo-(?:blur|saturate|invert)$/, {
+        "--byo-blur": "blur(0px)", "--byo-saturate": "saturate(100%)", "--byo-invert": "invert(0)",
+        "backdrop-filter": "var(--byo-blur) var(--byo-saturate) var(--byo-invert)",
     }],
     [/^--byo-[xy]$/, { "--byo-x": "0px", "--byo-y": "0px", translate: "var(--byo-x) var(--byo-y)" }],
     [/^--byo-scale-/, { "--byo-scale-x": "1", "--byo-scale-y": "1", scale: "var(--byo-scale-x) var(--byo-scale-y)" }],

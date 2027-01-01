@@ -174,6 +174,11 @@ const WIDGETS: &[(&str, &str)] = &[
         "keyboard",
         "bg-surface border-t border-line shadow-lg inside-fg-normal",
     ),
+    // On top of it where it isn't at the edge of the screen: floating, at one side, or in two parts
+    (
+        "keyboard-loose",
+        "rounded-2xl border border-line overflow-clip shadow-xl",
+    ),
     (
         "keyboard-key",
         "rounded-lg bg-raised dark:bg-control border border-control-line shadow-sm inside-fg-normal",
@@ -222,6 +227,17 @@ const WIDGETS: &[(&str, &str)] = &[
         "px-3 py-1 rounded-2xl bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
     ),
     ("tile-line", "hidden"),
+    // Widgets often have a color of their own on top of this one.
+    (
+        "widget",
+        "bg-linear-to-b from-[#f9fafd] to-[#e6eaf3] dark:from-[#353945] dark:to-[#262932] border border-black/10 dark:border-white/10 relief-[0.25] shadow-md",
+    ),
+    ("widget-shape", "rounded-[20px]"),
+    // The round buttons at the corners of one while widgets are changed
+    (
+        "widget-corner",
+        "w-6 h-6 rounded-full bg-control border border-line relief-[0.1] shadow-md",
+    ),
     // What one pulls down from the top of a phone. With less, all of it is gray if something bright is behind it.
     (
         "pull-down",
@@ -703,7 +719,7 @@ const WIDGETS: &[(&str, &str)] = &[
     // What fills it in most apps, on top of that
     ("sidebar-back", "bg-raised"),
     ("side-item", "rounded-lg"),
-    ("side-item-selected", "bg-control"),
+    ("side-item-selected", "bg-row-selected"),
     // The same if the platform draws the row itself: only what colors the things in it have
     ("side-item-selected-inside", ""),
     ("tab-page", ""),
@@ -868,18 +884,18 @@ pub fn usual(name: &str) -> &'static str {
 mod tests {
     use super::*;
     use crate::props::text::TextProps;
-    use crate::props::view::ViewProps;
+    use crate::props::view::ViewFields;
     use crate::style::tailwind::{apply_classes, apply_text_classes};
 
     const VARIANTS: [&str; 5] = ["light", "dark", "multicolor", "contrast-more", "rtl"];
 
     /// Whether a view or a text looks different with a class
     fn does_something(class: &str) -> bool {
-        let mut view = ViewProps::default();
+        let mut view = ViewFields::default();
         apply_classes(&mut view, class);
         let mut text = TextProps::default();
         apply_text_classes(&mut text, class);
-        format!("{view:?}") != format!("{:?}", ViewProps::default())
+        format!("{view:?}") != format!("{:?}", ViewFields::default())
             || format!("{text:?}") != format!("{:?}", TextProps::default())
     }
 

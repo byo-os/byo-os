@@ -16,6 +16,7 @@ mod pages;
 mod play;
 mod settings;
 mod tags;
+mod widgets;
 mod words;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -92,6 +93,8 @@ pub enum Tab {
 
 pub struct App {
     out: SharedOut,
+    /// What widgets show, as it was when they heard of it
+    told: String,
     settings: Settings,
     library: Library,
     books: Books,
@@ -183,6 +186,7 @@ impl App {
         }
         Self {
             out,
+            told: String::new(),
             settings,
             library,
             books,
@@ -268,6 +272,11 @@ impl App {
         // It is only away while someone looks at the rest.
         let mut drawn = std::mem::take(&mut self.drawn);
         drawn.update(self, &mut page);
+        let version = widgets::version(&self.library);
+        if version != self.told {
+            widgets::tell(&mut page, &version);
+            self.told = version;
+        }
         page.send(&self.out);
         self.drawn = drawn;
         self.show_position();
@@ -1305,6 +1314,10 @@ fn now() -> i64 {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    if std::env::args().nth(1).is_some_and(|a| a == "--widgets") {
+        let io = byo::pipes::Io::of_process("podcasts");
+        std::process::exit(byo_kit::widgets::run(io, "podcasts", widgets::Widgets));
+    }
     let (sender, inputs) = mpsc::channel();
     let news = sender.clone();
     let online = Workers::new(move |n| drop(news.send(Input::News(n))));

@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use bevy::prelude::*;
 use byo::{FromProps, Prop};
+use byo_raster::Screen;
 
 use super::breakpoint::Around;
 use super::images::{Files, SkinImage};
@@ -21,6 +22,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::scale::Scale;
 use crate::screens::Screens;
+use crate::software::Software;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
@@ -32,6 +34,18 @@ pub struct Theme {
     /// How much larger all text is
     pub text_scale: f32,
     pub has_reduced_motion: bool,
+    /// Nothing fades, either, as on e-ink, where each step would be seen.
+    pub is_still: bool,
+    /// There are only black and white, or a few inks. Everything else would be dots.
+    pub is_bare: bool,
+    /// There are too few colors for smooth edges, so letters are made of whole pixels.
+    pub is_hard: bool,
+    /// How everything is drawn
+    pub drawn: Drawn,
+    /// The same as [`Self::is_hard`] for text that is smaller than this, in pixels of the display, as someone wants that.
+    smooth_from: f32,
+    /// Letters use the strips that pixels consist of. With `true`, the blue one is the first.
+    pub subpixels: Option<bool>,
     /// Everything is for fingers, see `PHONES.md`. It is about the main screen, or about something that isn't on the same
     /// kind of device, see [`within`].
     pub is_phone: bool,
@@ -50,6 +64,49 @@ pub struct Theme {
     has_app_accents: bool,
     /// Which of those of the theme that is
     own_palette: Option<usize>,
+}
+
+/// What draws, and in which colors, for classes such as `mono:border-2`
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Drawn {
+    /// There is no GPU, or it isn't used.
+    pub is_software: bool,
+    /// Nothing is blurred or mirrored behind glass.
+    pub is_flat: bool,
+    pub is_eink: bool,
+    /// There are no colors, but only grays.
+    pub is_gray: bool,
+    /// There are only two colors.
+    pub is_mono: bool,
+}
+
+impl Drawn {
+    const USUAL: Self = Self {
+        is_software: false,
+        is_flat: false,
+        is_eink: false,
+        is_gray: false,
+        is_mono: false,
+    };
+
+    fn new(software: &Software) -> Self {
+        let is_gray = |color: u32| {
+            let [b, g, r, _] = color.to_le_bytes();
+            r == g && g == b
+        };
+        let is_gray = match software.paper {
+            Some(Screen::Mono | Screen::Gray(_)) => true,
+            Some(Screen::Inks(inks)) => inks.all().iter().all(|i| is_gray(i.color)),
+            _ => false,
+        };
+        Self {
+            is_software: true,
+            is_flat: software.is_plain || software.is_direct,
+            is_eink: software.is_eink,
+            is_gray,
+            is_mono: software.is_mono(),
+        }
+    }
 }
 
 /// When text has the `pixel-font` of a theme
@@ -73,6 +130,12 @@ const DEFAULT: Theme = Theme {
     has_contrast: false,
     text_scale: 1.0,
     has_reduced_motion: false,
+    is_still: false,
+    is_bare: false,
+    is_hard: false,
+    drawn: Drawn::USUAL,
+    smooth_from: 0.0,
+    subpixels: None,
     is_phone: false,
     is_rtl: false,
     language: None,
@@ -179,6 +242,15 @@ const GRAYS: [(&str, [u16; 4]); 17] = [
 ];
 
 impl Theme {
+    /// For text of this size
+    pub fn smoothing(&self, size: f32) -> bevy::text::FontSmoothing {
+        // A size that is as large as the limit is smooth, also if it was rounded on the way.
+        match self.is_hard || size * self.density + 0.01 < self.smooth_from {
+            true => bevy::text::FontSmoothing::None,
+            false => bevy::text::FontSmoothing::default(),
+        }
+    }
+
     fn palette(&self) -> Option<&Palette> {
         let look = self.look.as_deref()?;
         Some(match self.own_palette {
@@ -300,6 +372,37 @@ impl Theme {
 
     /// A color by its name. `None` if it isn't one of these.
     pub fn color(&self, name: &str) -> Option<Color> {
+        if self.is_bare {
+            let (paper, ink) = match self.is_light {
+                true => (Color::WHITE, Color::BLACK),
+                false => (Color::BLACK, Color::WHITE),
+            };
+            match name {
+                // One dot in eight, so that text on it is still easy to read
+                "hover" if self.is_light => return Some(Color::srgb_u8(0xf0, 0xf0, 0xf0)),
+                "hover" => return Some(Color::srgb_u8(0x63, 0x63, 0x63)),
+                "surface"
+                | "raised"
+                | "field"
+                | "tooltip"
+                | "titlebar"
+                | "titlebar-end"
+                | "titlebar-inactive"
+                | "titlebar-inactive-end"
+                | "control" => return Some(paper),
+                "fg"
+                | "fg-muted"
+                | "fg-faint"
+                | "on-field"
+                | "on-tooltip"
+                | "on-titlebar"
+                | "on-titlebar-inactive"
+                | "line"
+                | "line-strong"
+                | "control-line" => return Some(ink),
+                _ => {}
+            }
+        }
         if let Some(color) = self.palette().and_then(|p| p.color(name)) {
             return Some(color);
         }
@@ -333,6 +436,9 @@ impl Theme {
                 let alpha = if self.is_light { 0.3 } else { 0.5 };
                 self.accent().with_alpha(alpha)
             }
+            // A row in a sidebar. Controls are as white as paper if there are no grays, but have an outline.
+            "row-selected" if self.is_bare => self.color("hover")?,
+            "row-selected" => self.color("control")?,
             // One sees through it, so what is on it keeps its color.
             "highlight" => match (self.is_multicolor(), self.has_contrast) {
                 (true, true) => self.color("control-hover")?,
@@ -513,13 +619,14 @@ impl Theme {
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 30] = [
+const OTHERS: [&str; 31] = [
     "accent",
     "accent-hover",
     "accent-pressed",
     "accent-light",
     "on-accent",
     "selected",
+    "row-selected",
     "highlight",
     "danger",
     "danger-hover",
@@ -643,6 +750,8 @@ pub struct AppearanceProps {
     pub app_accents: bool,
     pub contrast: Option<String>,
     pub text_scale: Option<f32>,
+    /// `off`, or from how many pixels on it is smooth
+    pub text_smoothing: Option<String>,
     pub reduced_motion: bool,
     /// `rtl` if the language is written from right to left
     pub direction: Option<String>,
@@ -682,6 +791,20 @@ impl Theme {
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
+            is_still: false,
+            is_bare: false,
+            is_hard: false,
+            drawn: Drawn::USUAL,
+            smooth_from: match props.text_smoothing.as_deref() {
+                Some("off") => f32::INFINITY,
+                Some(size) => size.parse().unwrap_or(0.0),
+                None => 0.0,
+            },
+            subpixels: match props.text_smoothing.as_deref() {
+                Some("subpixel") => Some(false),
+                Some("subpixel-bgr") => Some(true),
+                _ => None,
+            },
             is_phone: props.device.as_deref().is_some_and(byo::screens::is_phone),
             is_rtl: props.direction.as_deref() == Some("rtl"),
             language: props.language.as_deref().map(Into::into),
@@ -715,7 +838,7 @@ pub fn update_theme(
     palettes: Query<(&PaletteProps, &Made)>,
     skins: Query<(&SkinProps, &Made)>,
     changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
-    (scale, screens): (Res<Scale>, Option<Res<Screens>>),
+    (scale, screens, software): (Res<Scale>, Option<Res<Screens>>, Option<Res<Software>>),
     mut gone: (
         RemovedComponents<PaletteProps>,
         RemovedComponents<SkinProps>,
@@ -747,6 +870,18 @@ pub fn update_theme(
     // The appearance only says what is there for everyone. Without a screen, nobody else knows.
     if let Some(main) = screens.as_ref().and_then(|s| s.main()) {
         theme.is_phone = main.is_phone();
+    }
+    if let Some(software) = software {
+        theme.has_reduced_motion |= software.is_simple;
+        theme.is_still = software.is_simple;
+        // Faint lines and gray text would only be a few dots.
+        let is_rough = software.paper.is_some_and(|p| !p.is_smooth());
+        theme.has_contrast |= software.is_eink || is_rough;
+        // Paper is white. `byo-settings` knows that, too, so this is only for as long as there is nobody who says it.
+        theme.is_light |= software.is_eink && last.is_none();
+        theme.is_bare = matches!(software.paper, Some(Screen::Mono | Screen::Inks(_)));
+        theme.is_hard = is_rough;
+        theme.drawn = Drawn::new(&software);
     }
     if theme == *shown.get_or_insert(DEFAULT) {
         return;
@@ -790,6 +925,34 @@ mod tests {
         assert_eq!(phone.size("control"), Some(34.0));
         assert_eq!(phone.size("item"), Some(60.0));
         assert_eq!(phone.text_size("sm"), Some(16.0));
+    }
+
+    #[test]
+    fn small_text_of_whole_pixels() {
+        use bevy::text::FontSmoothing::{AntiAliased, None as Whole};
+        let with = |smoothing: &str, density| {
+            let props = AppearanceProps {
+                text_smoothing: Some(smoothing.into()),
+                ..AppearanceProps::default()
+            };
+            Theme::new(&props, density, None)
+        };
+        for (value, density, size, is) in [
+            ("18", 1.0, 17.0, Whole),
+            ("18", 1.0, 18.0, AntiAliased),
+            ("18", 2.0, 13.0, AntiAliased),
+            ("off", 1.0, 900.0, Whole),
+            ("on", 1.0, 9.0, AntiAliased),
+            ("much", 1.0, 9.0, AntiAliased),
+        ] {
+            assert_eq!(with(value, density).smoothing(size), is, "{value}, {size}");
+        }
+        // With few colors, there is no choice.
+        let few = Theme {
+            is_hard: true,
+            ..with("on", 1.0)
+        };
+        assert_eq!(few.smoothing(40.0), Whole);
     }
 
     #[test]

@@ -318,6 +318,41 @@ fn panels_keep_their_space() {
     has(&t.send("-reserve w:panels"), "width=1000 height=764");
 }
 
+/// A keyboard that is always there makes the screen lower.
+#[test]
+fn windows_get_lower_above_a_keyboard() {
+    let screen = |t: &mut Test, height: u32, inset: u32| {
+        let inset_prop = if inset > 0 {
+            format!("inset-bottom={inset}")
+        } else {
+            String::new()
+        };
+        t.send(&format!(
+            "!resize 0 screen width=1000 height={height} \
+             +screen c:s name=S x=0 y=0 width=1000 height={height} scale=1 main {inset_prop}"
+        ))
+    };
+    let mut t = Test::new();
+    screen(&mut t, 800, 0);
+    t.open("a", "width=400 height=600 x=100 y=136");
+    t.open("small", "width=400 height=100 x=100 y=136");
+    t.open("moved", "width=400 height=600 x=100 y=136");
+    let out = screen(&mut t, 400, 400);
+    has(&out, "width=400 height=364");
+    assert_eq!(t.at("a"), (100.0, 0.0));
+    assert_eq!(t.at("small"), (100.0, 100.0));
+    for name in ["a", "moved"] {
+        t.send(&format!("@app-window app:{name} width=400 height=364"));
+    }
+    t.0.windows.get_mut("app:moved").unwrap().at.x = 300.0;
+    let out = screen(&mut t, 800, 0);
+    has(&out, "width=400 height=600");
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    // Someone wanted that one there.
+    assert_eq!(t.at("moved"), (300.0, 0.0));
+    assert!(t.window("moved").shrunk.is_none());
+}
+
 #[test]
 fn super_moves_windows() {
     let mut t = Test::new();
@@ -3183,6 +3218,63 @@ fn outlines_come_out_of_icons() {
     let out = t.open("a", &format!("{props} from=\"10 20 64 64\""));
     assert!(!out.contains("flight"), "{out}");
     has(&t.send(".minimize app:a"), "+view flight1-0 ");
+}
+
+#[test]
+fn only_an_outline_follows_the_pointer() {
+    let mut t = Test::new();
+    t.send(&format!(
+        "+appearance settings:look {SQUARES} window-drag=frame"
+    ));
+    t.open("a", "width=400 height=300 x=100 y=136");
+    let start = t.at("a");
+    t.pointer("pointerdown", "app_-a-bar", 150, 120);
+    let out = t.pointer("pointermove", "app_-a-root", 160, 140);
+    has(&out, "+view outline1 ");
+    has(
+        &out,
+        "edges=\"dotted inverted, dotted inverted, dotted inverted, dotted inverted\"",
+    );
+    let out = t.pointer("pointermove", "app_-a-root", 180, 150);
+    has(&out, "@view outline1 ");
+    assert!(!out.contains("app_-a-root"), "{out}");
+    assert_eq!(t.at("a"), start);
+    let out = t.pointer("pointerup", "app_-a-root", 180, 150);
+    has(&out, "-view outline1");
+    assert_eq!(t.at("a"), (start.0 + 30.0, start.1 + 30.0));
+
+    // The app only hears of the size that it gets in the end.
+    let start = t.at("a");
+    t.pointer("pointerdown", "app_-a-top-left", 130, 150);
+    t.pointer("pointermove", "app_-a-root", 130, 150);
+    let out = t.pointer("pointermove", "app_-a-root", 90, 130);
+    has(&out, "view outline2 ");
+    assert!(!out.contains("!configure"), "{out}");
+    let out = t.pointer("pointerup", "app_-a-root", 90, 130);
+    has(&out, "-view outline2");
+    has(&out, "width=440 height=320");
+    assert_eq!(t.at("a"), start);
+    t.open("a", "width=440 height=320 x=100 y=136");
+    assert_eq!(t.at("a"), (start.0 - 40.0, start.1 - 20.0));
+}
+
+#[test]
+fn outlines_go_with_their_window() {
+    let mut t = Test::new();
+    t.send("+appearance settings:look window-drag=outline");
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.pointer("pointerdown", "app_-a-bar", 150, 110);
+    let out = t.pointer("pointermove", "app_-a-root", 190, 190);
+    has(&out, "edges=\"dotted inverted\"");
+    has(&t.send("-app-window app:a"), "-view outline1");
+    // What filled the screen is there below the pointer at once.
+    t.open("b", "width=400 height=300 x=100 y=136");
+    t.send(".maximize app:b");
+    t.open("b", "width=1000 height=764");
+    t.pointer("pointerdown", "app_-b-bar", 150, 10);
+    t.pointer("pointermove", "app_-b-root", 190, 90);
+    let out = t.pointer("pointermove", "app_-b-root", 200, 120);
+    assert!(!out.contains("view outline"), "{out}");
 }
 
 #[test]

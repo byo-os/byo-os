@@ -1,0 +1,20 @@
+# What a computer needs to start, and what the installer runs. A container with the desktop needs none of it.
+linux-generic
+linux-firmware
+firmware-sof-signed
+wireless-regdb
+iw
+dracut
+cryptsetup
+systemd-cryptsetup
+# The layout of the keyboard for consoles, and for the password of the disk in the boot screen
+console-setup
+squashfs-tools
+fdisk
+e2fsprogs
+dosfstools
+mtools
+efibootmgr
+kmod
+udev
+init

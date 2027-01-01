@@ -20,11 +20,16 @@ to get it: `byo_kit::component`.
 | sherpa-onnx and live models | [`byo-dictation`](dictation/DICTATION.md#live), to write while someone speaks | downloads: a library from PyPI, and files from Hugging Face |
 | Dictionaries | [`byo-input`](input/INPUT_METHODS.md) for Japanese and Chinese | a download |
 | Dictionaries to look up words | [`byo-dictionary`](dictionary/DICTIONARY.md). `byo-lexicon` offers them | downloads, one for each |
+| Lists of common words | [`byo-keyboard`](keyboard/KEYBOARD.md#words), to suggest and correct words | a download, one for all languages |
+| A language model for typing | [`byo-inference`](inference/INFERENCE.md), for suggestions of the keyboard that fit the sentence | a download from Hugging Face |
 | Dictionaries for spelling | the text daemon. [`byo-preferences`](../system/compositor/INPUT.md#spelling) offers them | downloads, one for each language |
 | libarchive | [`byo-archives`](archives/ARCHIVES.md) for RAR and CAB | macOS and most Linux systems have it. It only says that it is missing |
 | OpenSSH Server | [`byo-remote-shell`](remote/REMOTE.md#linked-devices) | a package |
 | firewalld, OpenSnitch | [`byo-rules`](network-firewall/NETWORK-FIREWALL.md) on Linux | a package. `byo-network-firewall` installs it, as the app is in a sandbox |
 | Fonts of themes, such as Roboto for “Paper” and Go for “Cupertino Pinstripe” | the compositor and [`byo-fonts`](fonts/FONTS.md) find them in `~/.local/share/byo/fonts`. The page Appearance in Settings offers them | downloads |
+| libfido2, fprintd | [`byo-lock`](lock/LOCK.md#other-ways-to-unlock) for security keys and fingerprints | a package |
+| Models for faces | [`byo-lock`](lock/LOCK.md#face-recognition), with [`byo-faces`](../libs/faces/FACES.md) | a download |
+| WenQuanYi Bitmap Song | the compositor, for small Chinese text [without smooth edges](https://github.com/byo-os/tuned-fonts/blob/main/tuned/TUNED.md#chinese-japanese-and-korean) | a download |
 | Xwayland | `byo-wayland` on Linux, for X11 apps | a package |
 | Coding agents | [`byo-agents`](../apps/agents/AGENTS-APP.md) | they have a list of their own, which people can add to |
 
@@ -74,6 +79,9 @@ checked. If it is stopped, it removes what is there. `systems = ["linux x86_64"]
 `there` is the file or folder in `~/.local/share/byo` that says that it is installed, and `files` is all that belongs to it there. Only what
 the project offers itself is downloaded, never builds of others.
 
+**Fonts** can also come with the system, such as with a distribution that has more licenses than we do: those in `/usr/share/byo/fonts` count as well, with the
+same folders as in `~/.local/share/byo/fonts`. They can't be removed here.
+
 If there is a download for this computer, it counts first, and then the first package whose package manager is there, in the order above.
 One that we can start counts more than one whose command has to be typed.
 
@@ -112,6 +120,22 @@ polkit, whose question [`byo-permissions`](permissions/POLKIT.md) shows, or that
 No checks of a package manager are turned off anywhere, also not after something failed. Once packages are being installed, it can be too late
 to stop that. What runs as root doesn't listen to us at all, and the button says so.
 
+## For everyone on the computer
+
+What is a download can also be in `/usr/local/lib/byo` and `/usr/lib/byo`, or `byo` in a folder of `$XDG_DATA_DIRS`. Our programs look in the folder of the
+user first, and then in these (`list::all_folders()` and `list::place()`), so a distribution can come with them. Settings shows those as part of the system,
+and can't remove them. If someone gets a newer version, it is in their own folder, and is used instead.
+
+Whoever makes a system asks `byo-components` what belongs into it, so the list here is the only one:
+
+```sh
+byo-components --list                                    # the ID, the kind, and the ways to get it
+byo-components --packages apt opensnitch                 # names of packages, without those for opensnitch
+byo-components --download /tmp/image/usr/lib/byo piper   # what has no package, with the same checks as always
+```
+
+[`distro`](../distro/README.md) does that.
+
 ## The service
 
 `byo-components` knows which of them are there, how large they are, and what would still need them. **Settings > Components** shows that, by kind and
@@ -127,7 +151,7 @@ on its way, it has `busy=<id>`, `doing=install` or `remove`, `progress` from 0 t
 | | |
 |---|---|
 | `states` | `missing`, `installed`, or `old` if there are only files of an older version |
-| `by` | Who has installed it: `download`, `apt`, `brew` and so on, or `other` if that isn't known, such as something that was built here |
+| `by` | Who has installed it: `download`, `apt`, `brew` and so on, `system` if it came with the system as above, or `other` if that isn't known, such as something that was built here |
 | `removable` | `yes` or `no` |
 | `ways` | How a missing one can be installed: `install`, `type` if someone has to type the command, or `none` |
 | `commands` | The command for that |

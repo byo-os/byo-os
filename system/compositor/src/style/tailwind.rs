@@ -1,7 +1,7 @@
 //! Tailwind CSS class parser for BYO/OS compositor.
 //!
 //! Splits a `class` string on whitespace and applies each recognized utility
-//! class by setting the corresponding field on [`ViewProps`]. Unknown classes
+//! class by setting the corresponding field on [`ViewFields`]. Unknown classes
 //! are silently ignored.
 
 use std::borrow::Cow;
@@ -11,7 +11,7 @@ use bevy::prelude::*;
 
 use crate::props::text::{Shade, TextProps};
 use crate::props::types::*;
-use crate::props::view::ViewProps;
+use crate::props::view::ViewFields;
 use crate::style::breakpoint::Around;
 use crate::style::color::parse_color;
 use crate::style::palette::tailwind_color;
@@ -113,6 +113,13 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
             "desktop" => !theme.is_phone,
             "rtl" => around.is_rtl(),
             "ltr" => !around.is_rtl(),
+            "gpu" => !theme.drawn.is_software,
+            "software" => theme.drawn.is_software,
+            "flat" => theme.drawn.is_flat,
+            "eink" => theme.drawn.is_eink,
+            "few-colors" => theme.is_hard,
+            "gray" => theme.drawn.is_gray,
+            "mono" => theme.drawn.is_mono,
             _ => match around.applies(variant) {
                 Some(applies) => applies,
                 None => break,
@@ -127,7 +134,7 @@ fn without_variants<'a>(mut class: &'a str, theme: &Theme, around: Around) -> Op
 }
 
 /// Apply all Tailwind utility classes in `class_str` to `props`.
-pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
+pub fn apply_classes(props: &mut ViewFields, class_str: &str) {
     applicable(class_str, props.around, |class| {
         let class = match class.strip_prefix("chrome:") {
             Some(class) if props.safe.is_chrome => class,
@@ -151,7 +158,7 @@ pub fn apply_text_classes(props: &mut TextProps, class_str: &str) {
 }
 
 /// It isn't `hidden` any more, as in `hidden md:flex`.
-fn show(props: &mut ViewProps, display: ByoDisplay) {
+fn show(props: &mut ViewFields, display: ByoDisplay) {
     if matches!(props.display, Some(ByoDisplay::None)) {
         props.hidden = false;
     }
@@ -185,6 +192,11 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
         }
         "text-right" => {
             props.text_align = Some(ByoTextAlign::Right);
+            return;
+        }
+        // Where one begins to read it, which is at the right in Arabic or Hebrew
+        "text-start" => {
+            props.text_align = Some(ByoTextAlign::Start);
             return;
         }
         "text-justify" => {
@@ -545,7 +557,7 @@ fn ensure_rect(opt: &mut Option<ByoRect>) -> &mut UiRect {
 // Main class application
 // ---------------------------------------------------------------------------
 
-fn apply_class(props: &mut ViewProps, class: &str) {
+fn apply_class(props: &mut ViewFields, class: &str) {
     let ink = props.ink;
     if super::safe::apply_class(props, class) {
         return;
@@ -1106,6 +1118,10 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         props.backdrop_saturate = arbitrary_or(rest, |v| Some(v.parse::<f32>().ok()? / 100.0));
         return;
     }
+    if let "backdrop-invert" | "backdrop-invert-0" = class {
+        props.backdrop_invert = Some(class == "backdrop-invert");
+        return;
+    }
     if let Some(rest) = class.strip_prefix("backdrop-blur") {
         let named = |v: &str| {
             Some(match v {
@@ -1422,7 +1438,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
 }
 
 /// Parse classes for margins, offsets and `order`. Returns whether it is one.
-fn apply_position_class(props: &mut ViewProps, class: &str, sign: f32) -> bool {
+fn apply_position_class(props: &mut ViewFields, class: &str, sign: f32) -> bool {
     let Some((name, value)) = class.split_once('-') else {
         return false;
     };
@@ -2278,8 +2294,8 @@ pub fn apply_tty_classes(class_str: &str, around: Around) -> TtyClassProps {
 mod tests {
     use super::*;
 
-    fn props_from(classes: &str) -> ViewProps {
-        let mut props = ViewProps::default();
+    fn props_from(classes: &str) -> ViewFields {
+        let mut props = ViewFields::default();
         apply_classes(&mut props, classes);
         props
     }
@@ -2748,6 +2764,10 @@ mod tests {
         let p = props_from("backdrop-blur-md backdrop-saturate-150 refraction-[30px] bevel-[24]");
         assert_eq!(p.backdrop_blur, Some(12.0));
         assert_eq!(p.backdrop_saturate, Some(1.5));
+        assert_eq!(p.backdrop_invert, None);
+        let inverted = |class| props_from(class).backdrop_invert;
+        assert_eq!(inverted("backdrop-invert"), Some(true));
+        assert_eq!(inverted("backdrop-invert backdrop-invert-0"), Some(false));
         assert_eq!(p.refraction, Some(30.0));
         assert_eq!(p.bevel, Some(24.0));
         assert_eq!(props_from("backdrop-blur").backdrop_blur, Some(8.0));
@@ -3519,7 +3539,7 @@ mod tests {
         assert_eq!(props_from("splash splash-none").splash, Some(Color::NONE));
         assert_eq!(props_from("splashing").splash, None);
         assert_eq!(props_from("chrome:relief-2").relief, None);
-        let mut props = ViewProps::default();
+        let mut props = ViewFields::default();
         props.safe.is_chrome = true;
         apply_classes(&mut props, "chrome:relief-2");
         assert_eq!(props.relief, Some(2.0));

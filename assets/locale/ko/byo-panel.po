@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "방해금지 모드"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "저전력"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "로그아웃"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "강제 종료"
 
@@ -258,6 +270,10 @@ msgstr "창"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "빠른 설정"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

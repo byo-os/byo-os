@@ -354,7 +354,7 @@ fn page_class(is_seen: bool) -> Prop {
 fn page(t: u64, page: &mut Page) {
     let mut props = vec![page_class(false), flag("focusable")];
     props.extend(
-        cards::input(false, false)
+        cards::input(false, "")
             .into_iter()
             .filter(|p| !matches!(p, Prop::Remove { .. })),
     );

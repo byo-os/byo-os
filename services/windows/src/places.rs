@@ -25,6 +25,7 @@ impl Daemon {
             over: text(panel, "over").parse().unwrap_or(0.0_f64).max(0.0),
             is_safe: is(panel, "safe"),
             is_keyboard: is(panel, "keyboard"),
+            is_pulled: is(panel, "pulled"),
         });
         let reserves: Vec<Reserve> = reserves.collect();
         let start = |daemon: &Self, w: &Window| daemon.free(w.space).at.x;

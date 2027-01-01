@@ -3,22 +3,30 @@
 
 mod bus;
 mod draw;
+mod face;
+mod fingers;
 mod greetd;
 // The same as in `byo-keyboard`, which has more keys than we need.
 #[allow(dead_code)]
 #[path = "../../keyboard/src/layouts.rs"]
 mod layouts;
 mod pam;
+mod pattern;
 mod people;
 mod phone;
+mod readers;
+mod setup;
 mod talk;
 #[cfg(test)]
 mod tests;
+mod tokens;
+mod ways;
 
 use std::collections::HashMap;
 use std::io;
 use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
@@ -28,20 +36,28 @@ use byo_kit::icons::Picture;
 use byo_kit::keys::KeyStyle;
 use byo_kit::motion::FIRM;
 use byo_kit::out::{Image, SharedOut, flag, val};
-use byo_kit::page::{Page, Parts};
+use byo_kit::page::{Page, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::tr;
 use byo_kit::wallpaper::{self, Fit};
 
 use bus::{Event, Tell};
+use pattern::{Drawn, Pattern};
 use people::{Person, Session};
 use phone::{Act, Board, Keys};
+use readers::{Read, Reader, Task};
+use setup::{Around, Setup};
 use talk::{Asker, Say, Secret, Talk};
+use ways::{Hash, Way, Ways};
 
 const SEAT: &str = "compositor:seat";
 
 /// How long it can be seen when nobody does anything
 const DARK_AFTER: Duration = Duration::from_secs(60);
+
+/// Someone who has just locked the screen is still in front of the camera. It only looks for them after nobody has done anything for that
+/// long, and someone has then.
+const LEFT: Duration = Duration::from_secs(3);
 
 /// How far it moves to the side if a password is wrong, one after the other
 const SHAKES: [i32; 7] = [-14, 12, -9, 7, -4, 2, 0];
@@ -66,6 +82,15 @@ pub enum Input {
     Bus(Event),
     /// The wallpaper, and which one it is
     Wall(Wall, Picture),
+    /// From the reader with this number
+    Read(u64, Read),
+    /// Whether a PIN or pattern was right, and the number of the check
+    Checked(u64, bool),
+    /// A new one, for the step of the sheet with this number
+    Hashed(u64, Hash),
+    Around(Around),
+    /// About the component with this number, which is on its way
+    News(u64, byo_kit::component::News),
     End,
 }
 
@@ -81,6 +106,9 @@ pub struct Wall {
 
 /// Starts a conversation with someone.
 type Begin = Box<dyn Fn(&Person, Option<&Session>, u64) -> Talk>;
+
+/// Starts to read a finger and so on. `None` if that can't work here
+type Begins = Box<dyn Fn(Task, u64) -> Option<Reader>>;
 
 /// Whoever can log in here, or that there is only one who may open it
 pub enum Mode {
@@ -108,10 +136,31 @@ pub struct Screen {
     chosen: serde_json::Map<String, serde_json::Value>,
     memory: Option<PathBuf>,
 
+    /// The ways to unlock besides the password, and what there is for them
+    pub ways: Ways,
+    pub around: Around,
+    look: Arc<dyn Fn() -> Around + Send + Sync>,
+    read: Begins,
+    /// What someone enters
+    pub way: Way,
+    pub pattern: Pattern,
+    /// Those that wait for someone, with their numbers
+    readers: Vec<(Way, u64, Reader)>,
+    /// Those of them that would hear someone now
+    waits: Vec<Way>,
+    reads: u64,
+    checks: u64,
+    /// The requests that say when someone has left, and is back
+    left: u64,
+    back: u64,
+    setup: Option<Setup>,
+
     /// Counts how often it was locked, as each has its own object.
     pub number: u64,
     pub is_shown: bool,
     pub is_dark: bool,
+    /// What `byo-screensaver` has for that: the buffer, and how large it is
+    pub saver: Option<(String, f64, f64)>,
     pub person: Option<Person>,
     /// Someone who isn't in the list types who they are.
     pub is_other: bool,
@@ -177,6 +226,7 @@ impl Screen {
                 "appearance",
                 "key-bindings",
                 "screen",
+                "screensaver",
                 "wallpaper",
                 "window-manager",
             ])?;
@@ -212,9 +262,23 @@ impl Screen {
             is_session_chosen: false,
             chosen: serde_json::Map::new(),
             memory: None,
+            ways: Ways::default(),
+            around: Around::default(),
+            look: Arc::new(Around::default),
+            read: Box::new(|_, _| None),
+            way: Way::Password,
+            pattern: Pattern::default(),
+            readers: Vec::new(),
+            waits: Vec::new(),
+            reads: 0,
+            checks: 0,
+            left: 0,
+            back: 0,
+            setup: None,
             number: 0,
             is_shown: false,
             is_dark: false,
+            saver: None,
             person: None,
             is_other: false,
             talk: None,
@@ -398,6 +462,8 @@ impl Screen {
         if self.is_waiting_for_use {
             // Someone is back.
             self.is_dark = false;
+            self.start_readers();
+            self.look_for_face();
             self.draw();
             self.focus();
             return self.wait_for_nobody();
@@ -407,14 +473,22 @@ impl Screen {
             return;
         }
         if self.is_shown {
-            self.is_dark = true;
-            self.lower();
-            self.draw();
-            self.is_waiting_for_use = true;
-            self.idle = self.request("active", SEAT, &[]);
+            self.go_dark();
         } else if !self.lock() {
             self.wait_for_nobody();
+        } else if self.saver.is_some() {
+            // It goes on, as nobody is there who would want to see something else.
+            self.go_dark();
         }
+    }
+
+    fn go_dark(&mut self) {
+        self.is_dark = true;
+        self.stop_readers();
+        self.lower();
+        self.draw();
+        self.is_waiting_for_use = true;
+        self.idle = self.request("active", SEAT, &[]);
     }
 
     // Locking
@@ -439,7 +513,11 @@ impl Screen {
         {
             tracing::warn!("can't write {}: {e}", marker.display());
         }
+        // Whoever locks it in between has left.
+        self.end_setup();
         self.show();
+        self.start_readers();
+        self.wait_for_face();
         if let Some(bus) = &self.bus {
             let _ = bus.send(Tell::IsLocked(true));
         }
@@ -452,6 +530,9 @@ impl Screen {
         self.parts = Parts::default();
         self.message = Default::default();
         self.person = None;
+        self.checks += 1;
+        self.pattern.clear();
+        self.way = self.first_way();
         self.keys.set_layouts(&self.settings["layouts"]);
         self.on.clear();
         if self.is_mixed() {
@@ -478,6 +559,10 @@ impl Screen {
 
     /// It was them.
     fn open(&mut self) {
+        self.stop_readers();
+        self.pattern.clear();
+        self.checks += 1;
+        self.is_busy = false;
         (self.is_shown, self.is_ready, self.is_dark) = (false, false, false);
         self.note.clear();
         (self.talk, self.ask, self.early) = (None, None, None);
@@ -503,9 +588,11 @@ impl Screen {
         self.lifted = None;
         self.keys.take();
         self.keys.board = match &*self.settings["keys"] {
+            _ if self.way == Way::Pin => Board::Digits,
             "digits" => Board::Digits,
             _ => Board::Letters,
         };
+        self.keys.is_pin = self.way == Way::Pin;
     }
 
     fn raise(&mut self) {
@@ -565,7 +652,7 @@ impl Screen {
             _ => None,
         };
         // Whoever has a password with only digits wants these the next time as well.
-        if let Some(kind) = kind.filter(|k| *k != self.settings["keys"]) {
+        if let Some(kind) = kind.filter(|k| self.way != Way::Pin && *k != self.settings["keys"]) {
             self.settings.insert("keys", kind.to_owned());
             self.page(|page| page.message("set", "keys", &[val("value", kind)]));
         }
@@ -583,9 +670,15 @@ impl Screen {
             ("keydown", "screen") if !self.is_up => self.raise(),
             ("pointerdown", "enter") => self.type_key(Act::Enter),
             ("pointerdown", _) if id.starts_with("key-") => match self.keys.find(id) {
-                Some(act) => self.type_key(act),
+                Some(act) => {
+                    self.type_key(act);
+                    if matches!(act, Act::Type(_)) && !self.is_busy {
+                        self.keys.press(id, Instant::now());
+                    }
+                }
                 None => return false,
             },
+            ("pointerup" | "pointercancel", _) if id.starts_with("key-") => self.keys.lift(id),
             ("textinput", "typed") => {
                 if !self.is_busy {
                     self.keys.insert(get(props, "text").unwrap_or_default());
@@ -626,6 +719,17 @@ impl Screen {
     }
 
     fn start_talk(&mut self) {
+        if matches!(self.mode, Mode::Lock) && self.ways.has_others() {
+            // PAM only hears of it once there is a password. Conversations that nobody finishes would count as wrong passwords.
+            self.talks += 1;
+            self.field += 1;
+            (self.talk, self.ask, self.is_ready) = (None, None, false);
+            return;
+        }
+        self.start_talk_now();
+    }
+
+    fn start_talk_now(&mut self) {
         let Some(person) = &self.person else {
             return;
         };
@@ -640,7 +744,7 @@ impl Screen {
     }
 
     pub fn heard(&mut self, talk: u64, say: Say) {
-        if talk != self.talks || self.talk.is_none() {
+        if self.setup_heard(talk, &say) || talk != self.talks || self.talk.is_none() {
             return;
         }
         match say {
@@ -665,7 +769,10 @@ impl Screen {
                 // greetd starts the session once we have ended.
                 std::process::exit(0);
             }
-            Say::End(Ok(())) if self.has_asked => return self.open(),
+            Say::End(Ok(())) if self.has_asked => {
+                self.ways.opens(Way::Password);
+                return self.open();
+            }
             // Someone without a password still has to want it.
             Say::End(Ok(())) => (self.is_ready, self.is_busy) = (true, false),
             Say::End(Err(error)) => {
@@ -691,7 +798,11 @@ impl Screen {
             return self.open();
         }
         if text.is_empty() || self.is_busy {
-            return;
+            // Whoever presses Enter is there.
+            return self.look_for_face();
+        }
+        if self.way != Way::Password {
+            return self.check(text);
         }
         self.message = Default::default();
         self.is_busy = true;
@@ -700,10 +811,250 @@ impl Screen {
             (Some(_), None) => self.early = Some(text),
             (None, _) => {
                 self.early = Some(text);
-                self.start_talk();
+                self.start_talk_now();
             }
         }
         self.draw();
+    }
+
+    // The other ways
+
+    /// Whether this opens the screen now. If the device is lost, only the password does.
+    pub fn allows(&self, way: Way) -> bool {
+        matches!(self.mode, Mode::Lock)
+            && !self.is_broken
+            && self.note.is_empty()
+            && self.ways.counts(way)
+    }
+
+    fn first_way(&self) -> Way {
+        let first = self.ways.first();
+        if self.allows(first) {
+            first
+        } else {
+            Way::Password
+        }
+    }
+
+    /// Someone wants to enter something else.
+    fn use_way(&mut self, way: Way) {
+        if self.is_busy || way != Way::Password && !self.allows(way) {
+            return;
+        }
+        self.switch_to(way);
+        self.draw();
+        self.focus();
+    }
+
+    fn switch_to(&mut self, way: Way) {
+        self.way = way;
+        self.field += 1;
+        self.message = Default::default();
+        self.pattern.clear();
+        let (is_up, wants_keys) = (self.is_up, self.wants_keys);
+        self.lower();
+        (self.is_up, self.wants_keys) = (is_up, wants_keys && way != Way::Pattern);
+    }
+
+    /// A PIN or pattern was entered.
+    fn check(&mut self, text: Secret) {
+        let way = self.way;
+        let hash = match way {
+            Way::Pin => self.ways.pin.clone(),
+            Way::Pattern => self.ways.pattern.clone(),
+            _ => None,
+        };
+        let Some(hash) = hash.filter(|_| self.allows(way)) else {
+            return self.use_way(Way::Password);
+        };
+        if way == Way::Pin && !text.bytes().all(|b| b.is_ascii_digit()) {
+            // It was meant for something else.
+            self.message = (tr!("A PIN has only digits").to_owned(), true);
+            self.field += 1;
+            self.draw();
+            return self.focus();
+        }
+        self.message = Default::default();
+        self.is_busy = true;
+        self.ways.tries(way);
+        self.checks += 1;
+        let number = self.checks;
+        self.draw();
+        self.work(move || Input::Checked(number, hash.is(&text)));
+    }
+
+    fn checked(&mut self, number: u64, is_right: bool) {
+        if number != self.checks || !self.is_shown {
+            return;
+        }
+        self.is_busy = false;
+        if is_right {
+            self.ways.opens(self.way);
+            return self.open();
+        }
+        let message = match self.way {
+            Way::Pattern => tr!("Incorrect pattern"),
+            _ => tr!("Incorrect PIN"),
+        };
+        self.was_wrong(message);
+    }
+
+    /// Someone isn't who they should be.
+    fn was_wrong(&mut self, message: &str) {
+        self.message = (message.to_owned(), true);
+        self.field += 1;
+        self.keys.take();
+        self.pattern.clear();
+        self.shaken = Some((0, Instant::now()));
+        if self.ways.is_shut() {
+            self.stop_readers();
+            self.switch_to(Way::Password);
+            self.message = (
+                tr!("Too many attempts. Enter your password.").to_owned(),
+                true,
+            );
+        }
+        self.draw();
+        self.focus();
+    }
+
+    /// Readers and keys wait as long as someone could be there.
+    fn start_readers(&mut self) {
+        if !self.is_shown || self.is_dark {
+            return;
+        }
+        for way in [Way::Fingerprint, Way::Key] {
+            self.start_reader(way);
+        }
+    }
+
+    fn start_reader(&mut self, way: Way) {
+        if !self.allows(way) || self.readers.iter().any(|r| r.0 == way) {
+            return;
+        }
+        self.reads += 1;
+        let reader = (self.read)(Task::Verify(way, self.ways.clone()), self.reads);
+        if let Some(reader) = reader {
+            self.readers.push((way, self.reads, reader));
+        }
+    }
+
+    fn stop_reader(&mut self, way: Way) {
+        self.waits.retain(|w| *w != way);
+        let count = self.readers.len();
+        self.readers.retain(|r| r.0 != way);
+        if way == Way::Face && self.readers.len() != count {
+            self.camera_is_off();
+        }
+    }
+
+    fn stop_readers(&mut self) {
+        (self.left, self.back) = (0, 0);
+        for way in [Way::Fingerprint, Way::Key, Way::Face] {
+            self.stop_reader(way);
+        }
+    }
+
+    /// It looks at whoever comes back, but not at whoever leaves.
+    fn wait_for_face(&mut self) {
+        if self.allows(Way::Face) {
+            let after = val("after", LEFT.as_millis().to_string());
+            self.left = self.request("idle", SEAT, &[after, flag("only-input")]);
+        }
+    }
+
+    fn look_for_face(&mut self) {
+        if self.is_shown && !self.is_dark {
+            (self.left, self.back) = (0, 0);
+            self.start_reader(Way::Face);
+            self.draw();
+        }
+    }
+
+    pub fn is_looking(&self) -> bool {
+        self.readers.iter().any(|r| r.0 == Way::Face)
+    }
+
+    /// Everyone can see that it is on, as long as it is.
+    fn camera_is_on(&self, name: &str) {
+        let props = [val("camera", name), val("app-name", tr!("Lock Screen"))];
+        self.page(|page| page.put("camera-use", "camera", &props));
+    }
+
+    fn camera_is_off(&self) {
+        self.page(|page| page.remove("camera-use", "camera"));
+    }
+
+    fn has_read(&mut self, number: u64, read: Read) {
+        if self.setup_has_read(number, &read) {
+            return;
+        }
+        let Some(way) = self.readers.iter().find(|r| r.1 == number).map(|r| r.0) else {
+            return;
+        };
+        match read {
+            Read::Camera(name) => return self.camera_is_on(&name),
+            Read::Waits if self.waits.contains(&way) => return,
+            Read::Waits => self.waits.push(way),
+            Read::Hint(hint) => self.message = (hint, false),
+            Read::Right if self.allows(way) => {
+                self.ways.opens(way);
+                return self.open();
+            }
+            Read::Right => self.stop_reader(way),
+            Read::Wrong => {
+                self.ways.tries(way);
+                if way == Way::Face || !self.allows(way) {
+                    self.stop_reader(way);
+                }
+                let message = match (way, self.allows(way)) {
+                    (_, false) => match self.way {
+                        Way::Pin => tr!("Too many attempts. Enter your PIN."),
+                        Way::Pattern => tr!("Too many attempts. Draw your pattern."),
+                        _ => tr!("Too many attempts. Enter your password."),
+                    },
+                    (Way::Face, _) => tr!("Face not recognized"),
+                    _ => tr!("Fingerprint not recognized"),
+                };
+                // What someone types meanwhile stays.
+                self.message = (message.to_owned(), true);
+                self.shaken = Some((0, Instant::now()));
+            }
+            Read::Nobody => {
+                self.stop_reader(way);
+                self.wait_for_face();
+            }
+            Read::Ended(why) => {
+                tracing::info!("{}: {why}", way.name());
+                self.stop_reader(way);
+                if way == Way::Face {
+                    self.message = (why, false);
+                }
+            }
+            // These are only for the sheet.
+            Read::Step(_) | Read::NeedsPin(_) | Read::Fingers | Read::Key(_) | Read::Face(_) => {}
+        }
+        self.draw();
+    }
+
+    /// What to do besides typing, for people
+    pub fn hint(&self) -> &'static str {
+        let waits = |way| self.waits.contains(&way);
+        match (waits(Way::Fingerprint), waits(Way::Key)) {
+            _ if self.is_looking() => tr!("Looking for your face…"),
+            (true, true) => tr!("Touch the fingerprint reader or your security key"),
+            (true, false) => tr!("Touch the fingerprint reader"),
+            (false, true) => tr!("Touch your security key"),
+            (false, false) => "",
+        }
+    }
+
+    /// Something that takes a moment. What comes out of it is an input.
+    fn work(&mut self, job: impl FnOnce() -> Input + Send + 'static) {
+        match self.inputs.clone() {
+            Some(inputs) => drop(std::thread::spawn(move || inputs.send(job()))),
+            None => drop(self.input(job())),
+        }
     }
 
     // Who logs in
@@ -827,6 +1178,7 @@ impl Screen {
             // Real keys show what is below the clock, too.
             () if self.is_phone() && !self.is_up => format!("screen-{}", self.number),
             () if self.is_ready => format!("ready-{}", self.field),
+            () if self.way == Way::Pattern => format!("screen-{}", self.number),
             () if self.is_phone() && (self.asks_who() || self.person.is_some()) => {
                 format!("typed-{}", self.field)
             }
@@ -860,14 +1212,24 @@ impl Screen {
             }
             self.ask_again = None;
             self.is_dark = false;
+            self.start_readers();
             self.wait_for_nobody();
         }
         if !self.is_shown {
             return Duration::from_secs(3600);
         }
+        self.keys.wait(now);
         self.draw();
         let second = jiff::Zoned::now().second();
-        Duration::from_secs(60 - second.clamp(0, 59) as u64)
+        let minute = Duration::from_secs(60 - second.clamp(0, 59) as u64);
+        let due = self.keys.due();
+        due.map_or(minute, |at| minute.min(at.saturating_duration_since(now)))
+    }
+
+    fn saver_changed(&mut self) {
+        if self.is_shown && self.is_dark {
+            self.draw();
+        }
     }
 
     fn draw_wall(&mut self) {
@@ -934,13 +1296,41 @@ impl Screen {
 
     // Input
 
+    /// Returns whether there can be more.
+    pub fn input(&mut self, input: Input) -> bool {
+        match input {
+            Input::Commands(commands) => {
+                let is_new = byo_kit::formats::is_new(&commands);
+                commands.into_iter().for_each(|c| self.command(c));
+                if is_new {
+                    self.draw();
+                }
+            }
+            Input::Say(number, say) => self.heard(number, say),
+            Input::Bus(event) => self.bus(&event),
+            Input::Wall(wall, picture) => self.painted(&wall, &picture),
+            Input::Read(number, read) => self.has_read(number, read),
+            Input::Checked(number, is_right) => self.checked(number, is_right),
+            Input::Hashed(number, hash) => self.setup_hashed(number, hash),
+            Input::Around(around) => self.is_around(around),
+            Input::News(number, news) => self.setup_news(number, news),
+            Input::End => return false,
+        }
+        true
+    }
+
     pub fn bus(&mut self, event: &Event) {
         match event {
             Event::Lock => drop(self.lock()),
             Event::Unlock if self.is_shown => self.open(),
             Event::Unlock => {}
-            Event::Wake => self.draw(),
+            Event::Wake => {
+                self.start_readers();
+                self.look_for_face();
+                self.draw();
+            }
             Event::Sleep => {
+                self.stop_readers();
                 if self.settings["sleep"] != "false" && self.lock() {
                     // Nobody should see what was there when it wakes up.
                     self.may_sleep = true;
@@ -961,6 +1351,18 @@ impl Screen {
         }
         let is_whole = matches!(command, Command::Upsert { .. });
         match command {
+            Command::Upsert { kind, id, props } if kind == "screensaver" => {
+                let side = |name| number(&props, name).unwrap_or(0.0).max(1.0);
+                let of = id.rsplit_once(':').map(|(of, _)| of);
+                let buffer = get(&props, "buffer").zip(of);
+                let buffer = buffer.map(|(name, of)| format!("$buf({of}:{name})"));
+                self.saver = buffer.map(|b| (b, side("width"), side("height")));
+                self.saver_changed();
+            }
+            Command::Destroy { kind, .. } if kind == "screensaver" => {
+                self.saver = None;
+                self.saver_changed();
+            }
             Command::Upsert { kind, id, props } if kind == "wallpaper" => {
                 self.from_web.insert(id.to_string(), props);
                 self.draw_wall();
@@ -1001,22 +1403,37 @@ impl Screen {
                 props,
             } => {
                 let is_handled = self.event(kind.as_str(), &id, &props);
-                self.out.batch(|em| {
-                    em.ack(
-                        kind.as_str(),
-                        seq,
-                        &[val("handled", is_handled.to_string())],
-                    )
-                });
+                let mut answer = vec![val("handled", is_handled.to_string())];
+                // The key hears when the finger is lifted, wherever that is then.
+                let is_key = kind.as_str() == "pointerdown" && id.starts_with("key-");
+                flag_if(&mut answer, "capture", is_handled && is_key);
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
             Command::Message { kind, .. } if kind.as_str() == "lock" => drop(self.lock()),
             // Only `byo-devices` may say this, as the firewall knows.
             Command::Message { kind, props, .. } if kind.as_str() == "note" => {
                 self.note = draw::note(get(&props, "text").unwrap_or_default());
                 if self.is_shown {
+                    if self.note.is_empty() {
+                        self.start_readers();
+                    } else {
+                        // Whoever has it could have seen the PIN, or has a finger to press onto it.
+                        self.stop_readers();
+                        self.checks += 1;
+                        // Passwords are still being checked.
+                        self.is_busy &= self.way == Way::Password;
+                        self.use_way(Way::Password);
+                    }
                     self.draw();
                 }
             }
+            Command::Message { kind, props, .. } if kind.as_str() == "set-up" => {
+                self.set_up(&props)
+            }
+            Command::Message { kind, props, .. } if kind.as_str() == "forget" => {
+                self.forget_way(&props);
+            }
+            Command::Message { kind, .. } if kind.as_str() == "look" => self.look_around(),
             Command::Request {
                 kind: RequestKind::Other(kind),
                 seq,
@@ -1035,6 +1452,11 @@ impl Screen {
                     self.ask_again = Some(Instant::now() + Duration::from_secs(2));
                 }
                 "idle" | "active" if seq == self.idle => self.nobody_there(),
+                "idle" if seq == self.left && !has(&props, "error") => {
+                    self.left = 0;
+                    self.back = self.request("active", SEAT, &[]);
+                }
+                "active" if seq == self.back && !has(&props, "error") => self.look_for_face(),
                 "frame" if std::mem::take(&mut self.may_sleep) => {
                     if let Some(bus) = &self.bus {
                         let _ = bus.send(Tell::MaySleep);
@@ -1047,7 +1469,7 @@ impl Screen {
     }
 
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
-        if self.phone_event(kind, id, props) {
+        if self.setup_event(kind, id, props) || self.phone_event(kind, id, props) {
             return true;
         }
         let (name, number_of) = id.rsplit_once('-').unwrap_or((id, ""));
@@ -1105,6 +1527,35 @@ impl Screen {
             ("change", _) if id == "who" && has(props, "entered") => {
                 self.choose_named(get(props, "value").unwrap_or_default().trim());
             }
+            (_, "pattern") if number_of == self.number.to_string() => {
+                if self.is_busy || self.way != Way::Pattern || self.is_dark {
+                    return true;
+                }
+                match self.pattern.event(kind, props) {
+                    Drawn::Nothing => {}
+                    Drawn::Done if self.pattern.count() < ways::DOTS => {
+                        // Nobody has one that is so short, so it was by accident.
+                        self.pattern.clear();
+                        self.draw();
+                    }
+                    Drawn::Done => self.check(self.pattern.text()),
+                    Drawn::Changed => {
+                        if kind == "pointerdown" {
+                            self.message = Default::default();
+                            self.page(|page| setup::capture(id, props, page));
+                        }
+                        self.draw();
+                    }
+                }
+            }
+            ("press", "use") => match number_of {
+                "face" => self.look_for_face(),
+                "password" => self.use_way(Way::Password),
+                name => match Way::of_name(name) {
+                    Some(way) if way.is_entered() => self.use_way(way),
+                    _ => return false,
+                },
+            },
             ("press", "ready") => self.submit(Secret::default()),
             ("pointerdown", "one") => {
                 if let Some(person) = number_of
@@ -1172,7 +1623,7 @@ fn paint(wall: &Wall) -> Picture {
     let file = wall
         .path
         .as_ref()
-        .and_then(|p| wallpaper::of_file(p, wall.size, Fit::parse(&wall.fit), back));
+        .and_then(|p| wallpaper::of(p, wall.size, Fit::parse(&wall.fit), back, wall.is_light));
     match (file, wall.color) {
         (Some(picture), _) => picture,
         (None, Some([r, g, b])) if wall.path.is_none() => Picture {
@@ -1279,6 +1730,18 @@ fn main() {
     } else {
         screen.people = people::me().into_iter().collect();
         screen.is_broken = !pam::is_there();
+        if let Some(me) = people::me() {
+            screen.ways = Ways::read(&Ways::file());
+            let (says, user) = (sender.clone(), me.user.clone());
+            screen.read = Box::new(move |task, number| {
+                let says = says.clone();
+                let tell = move |read| drop(says.send(Input::Read(number, read)));
+                readers::start(task, &user, Box::new(tell))
+            });
+            screen.look = Arc::new(move || Around::look(&me.user));
+            screen.tell_ways();
+            screen.look_around();
+        }
         let to_us = sender.clone();
         screen.bus = Some(bus::start(move |event| drop(to_us.send(Input::Bus(event)))));
         let folder = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
@@ -1299,18 +1762,13 @@ fn main() {
     loop {
         let wait = screen.tick(Instant::now());
         match inputs.recv_timeout(wait) {
-            Ok(Input::Commands(commands)) => {
-                let is_new = byo_kit::formats::is_new(&commands);
-                commands.into_iter().for_each(|c| screen.command(c));
-                if is_new {
-                    screen.draw();
+            Ok(input) => {
+                if !screen.input(input) {
+                    return;
                 }
             }
-            Ok(Input::Say(number, say)) => screen.heard(number, say),
-            Ok(Input::Bus(event)) => screen.bus(&event),
-            Ok(Input::Wall(wall, picture)) => screen.painted(&wall, &picture),
             Err(RecvTimeoutError::Timeout) => {}
-            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => return,
+            Err(RecvTimeoutError::Disconnected) => return,
         }
     }
 }

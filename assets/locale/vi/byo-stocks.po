@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "Danh sách theo dõi"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Được cho phép"
 
@@ -595,6 +596,10 @@ msgstr "Thấp nhất 90 ngày"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "Tỷ giá trước"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

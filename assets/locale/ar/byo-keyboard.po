@@ -22,3 +22,51 @@ msgstr "لوحة المفاتيح على الشاشة"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "انتقال"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "تدقيق"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "إعادة صياغة"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "صياغة أكثر إيجازًا"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "صياغة أكثر ودية"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "صياغة أكثر مهنية"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "عائمة"

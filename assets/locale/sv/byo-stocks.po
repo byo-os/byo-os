@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "Bevakningslista"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Tillåtet"
 
@@ -596,6 +597,10 @@ msgstr "Lägsta på 90 dagar"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "Föregående kurs"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

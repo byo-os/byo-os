@@ -63,7 +63,14 @@ fn windows_fill_a_phone() {
     let out = t.send("+reserve keys:space bottom=273 keyboard");
     has(&out, "safe-area=\"44 0 273 0\"");
     has_no(&out, "device=phone width=");
-    has(&t.send("-reserve keys:space"), "safe-area=\"44 0 20 0\"");
+    has(&out, "transition=\"safe-area physics-spring");
+    // What is at the bottom goes down with a finger that pulls it, and then as fast as the keyboard.
+    let out = t.send("+reserve keys:space bottom=100 keyboard pulled");
+    has(&out, "safe-area=\"44 0 100 0\"");
+    has_no(&out, "transition=\"safe-area");
+    let out = t.send("-reserve keys:space");
+    has(&out, "safe-area=\"44 0 20 0\"");
+    has(&out, "transition=\"safe-area physics-spring");
 }
 
 #[test]
@@ -204,6 +211,12 @@ fn dialogs_come_from_below() {
     t.send("+reserve keys:space bottom=273 keyboard");
     let place = t.window("b").phone.as_ref().expect("on a phone").place;
     assert_eq!(place.frame.at.y, 844.0 - 273.0 - 220.0);
+    let out = t.send("+reserve keys:space bottom=200 keyboard pulled");
+    has_no(&out, "top physics-spring");
+    has(
+        &t.send("+reserve keys:space bottom=273 keyboard"),
+        "top physics-spring",
+    );
     t.send("-app-window app:b");
     assert!(t.window("a").active);
     assert_eq!(t.window("a").shift.scale, 1.0);

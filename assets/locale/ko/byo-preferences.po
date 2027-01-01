@@ -435,14 +435,66 @@ msgid "Red"
 msgstr "빨간색"
 
 #: apps/preferences/src/desktop.rs
-#: apps/preferences/src/pages.rs
-#: apps/preferences/src/undo.rs
-msgid "Wallpaper"
-msgstr "배경화면"
+msgid "Graphite"
+msgstr ""
 
 #: apps/preferences/src/desktop.rs
-msgid "Image"
-msgstr "이미지"
+msgid "Silver"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+msgid "Teal"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+msgid "Navy"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Purple"
+msgstr "보라색"
+
+#: apps/preferences/src/desktop.rs
+msgid "Plum"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pointer.rs
+msgid "Orange"
+msgstr "주황색"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/looks.rs
+msgid "Yellow"
+msgstr "노란색"
+
+#: apps/preferences/src/desktop.rs
+msgid "Brown"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+msgid "On This Computer"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+msgid "Changes with Dark Mode"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+msgid "Drawn for your display"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+#, fuzzy
+#| msgid "Your Own Image"
+msgid "Your image"
+msgstr "내 이미지"
+
+#: apps/preferences/src/desktop.rs
+msgid "Choose File…"
+msgstr ""
 
 #: apps/preferences/src/desktop.rs
 msgid "Use Default"
@@ -467,6 +519,23 @@ msgstr "크기 조정"
 #: apps/preferences/src/desktop.rs
 msgid "Background color"
 msgstr "배경 색상"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Wallpaper"
+msgstr "배경화면"
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/saver.rs
+msgid "Matches {theme}"
+msgstr ""
+
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "색상"
 
 #: apps/preferences/src/desktop.rs
 #: apps/preferences/src/pages.rs
@@ -515,6 +584,18 @@ msgid "More languages"
 msgstr "더 많은 언어"
 
 #: apps/preferences/src/display.rs
+msgid "{scale} (Recommended)"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "{scale} ({own} recommended)"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Looks like {width} × {height}"
+msgstr ""
+
+#: apps/preferences/src/display.rs
 msgid "More space"
 msgstr "공간 확대"
 
@@ -556,6 +637,76 @@ msgstr "선명하게"
 msgid "Uniform"
 msgstr "균일하게"
 
+#: apps/preferences/src/display.rs
+msgid "Graphics Processor"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Software"
+msgstr "소프트웨어"
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Transparency"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Software, without Compositing"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Software, Simplified"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Millions"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Thousands"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "16 Grays"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "4 Grays"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/screens.rs
+msgid "Black and White"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Normal"
+msgstr "보통"
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Rendering"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Show everything with fewer colors"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Limit colors"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+msgid "Draw fewer, larger pixels, as on old displays"
+msgstr ""
+
+#: apps/preferences/src/display.rs
+#: apps/preferences/src/pages.rs
+msgid "Pixel size"
+msgstr ""
+
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
 msgid "Dock"
@@ -576,6 +727,7 @@ msgid "Icons on desktop"
 msgstr "바탕 화면의 아이콘"
 
 #: apps/preferences/src/dock.rs
+#: apps/preferences/src/screen_keys.rs
 #: apps/preferences/src/windows.rs
 msgid "Position"
 msgstr "위치"
@@ -637,6 +789,7 @@ msgstr "창 안"
 
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/matching.rs
+#: apps/preferences/src/screen_keys.rs
 msgid "Floating"
 msgstr "떠 있음"
 
@@ -760,6 +913,14 @@ msgstr "파일 찾는 중…"
 msgid "{count} file remaining"
 msgid_plural "{count} files remaining"
 msgstr[0] "파일 {count}개 남음"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show Less"
+msgstr "간략히 보기"
+
+#: apps/preferences/src/gallery.rs
+msgid "Show All {count, number}"
+msgstr ""
 
 #: apps/preferences/src/hardware.rs
 msgid "Incorrect password"
@@ -917,14 +1078,6 @@ msgid "Brightness"
 msgstr "밝기"
 
 #: apps/preferences/src/home.rs
-msgid "English (US)"
-msgstr "영어(미국)"
-
-#: apps/preferences/src/home.rs
-msgid "English (UK)"
-msgstr "영어(영국)"
-
-#: apps/preferences/src/home.rs
 msgid "The first apps kept in the dock are shown"
 msgstr "Dock에 유지된 앱 중 처음 몇 개가 표시됩니다"
 
@@ -946,62 +1099,6 @@ msgstr "기본 레이아웃"
 #: apps/preferences/src/pages.rs
 msgid "Reset Home Screen"
 msgstr "홈 화면 재설정"
-
-#: apps/preferences/src/home.rs
-msgid "For phones and touchscreens"
-msgstr "휴대전화 및 터치스크린용"
-
-#: apps/preferences/src/home.rs
-msgid "On phones, and elsewhere when you select a text field"
-msgstr "휴대전화에서는 항상, 다른 기기에서는 텍스트 입력란을 선택할 때"
-
-#: apps/preferences/src/home.rs
-msgid "Layout"
-msgstr "배열"
-
-#: apps/preferences/src/home.rs
-msgid "Automatic follows the keyboard and language of the system"
-msgstr "자동은 시스템의 키보드와 언어를 따릅니다"
-
-#: apps/preferences/src/home.rs
-msgid "Add layout"
-msgstr "배열 추가"
-
-#: apps/preferences/src/home.rs
-msgid "Key size"
-msgstr "키 크기"
-
-#: apps/preferences/src/home.rs
-msgid "Auto-capitalization"
-msgstr "자동 대문자"
-
-#: apps/preferences/src/home.rs
-#: apps/preferences/src/pages.rs
-msgid "Period shortcut"
-msgstr "마침표 단축키"
-
-#: apps/preferences/src/home.rs
-msgid "Press the space bar twice to insert a period"
-msgstr "스페이스 바를 두 번 누르면 마침표가 삽입됩니다"
-
-#: apps/preferences/src/home.rs
-#: apps/preferences/src/pages.rs
-msgid "Character previews"
-msgstr "문자 미리보기"
-
-#: apps/preferences/src/home.rs
-msgid "A keyboard for the mouse, in a panel that you can move and resize"
-msgstr "이동하고 크기를 조절할 수 있는 패널에 표시되는 마우스용 키보드"
-
-#: apps/preferences/src/home.rs
-#: apps/preferences/src/pages.rs
-msgid "Show keyboard panel"
-msgstr "키보드 패널 표시"
-
-#: apps/preferences/src/home.rs
-#: apps/preferences/src/pages.rs
-msgid "Function keys"
-msgstr "기능 키"
 
 #: apps/preferences/src/home.rs
 msgid "Reset the home screen?"
@@ -1072,21 +1169,8 @@ msgid "Multicolor"
 msgstr "여러 색상"
 
 #: apps/preferences/src/looks.rs
-msgid "Purple"
-msgstr "보라색"
-
-#: apps/preferences/src/looks.rs
 msgid "Pink"
 msgstr "분홍색"
-
-#: apps/preferences/src/looks.rs
-#: apps/preferences/src/pointer.rs
-msgid "Orange"
-msgstr "주황색"
-
-#: apps/preferences/src/looks.rs
-msgid "Yellow"
-msgstr "노란색"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -1168,6 +1252,23 @@ msgstr "움직이는 제목 막대"
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
+msgid "Moving windows"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Show content"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Show outline"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Show frame"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
 msgid "Maximize button"
 msgstr "최대화 버튼"
 
@@ -1213,6 +1314,15 @@ msgid "App and file icons"
 msgstr "앱 및 파일 아이콘"
 
 #: apps/preferences/src/looks.rs
+msgid "Such as Calendar with the day on it"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Live app icons"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
 #: apps/preferences/src/matching.rs
 msgid "Toolbar icons"
 msgstr "도구 막대 아이콘"
@@ -1247,6 +1357,14 @@ msgid "App icon shading"
 msgstr "앱 아이콘 음영"
 
 #: apps/preferences/src/looks.rs
+msgid "Sharper on LCDs"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "Only large text"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
 msgid "Accessibility"
 msgstr "접근성"
@@ -1255,6 +1373,15 @@ msgstr "접근성"
 #: apps/preferences/src/pages.rs
 msgid "Text size"
 msgstr "텍스트 크기"
+
+#: apps/preferences/src/looks.rs
+#: apps/preferences/src/pages.rs
+msgid "Smooth text"
+msgstr ""
+
+#: apps/preferences/src/looks.rs
+msgid "From {value} pixels"
+msgstr ""
 
 #: apps/preferences/src/looks.rs
 #: apps/preferences/src/pages.rs
@@ -1760,6 +1887,7 @@ msgid "After 1 hour"
 msgstr "1시간 후"
 
 #: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
 msgid "After {count} minute"
 msgid_plural "After {count} minutes"
 msgstr[0] "{count}분 후"
@@ -1769,6 +1897,7 @@ msgid "Lock screen"
 msgstr "잠금 화면"
 
 #: apps/preferences/src/others.rs
+#: apps/preferences/src/saver.rs
 msgid "When the computer isn’t in use"
 msgstr "컴퓨터를 사용하지 않을 때"
 
@@ -1958,6 +2087,26 @@ msgstr "배경화면 창 메뉴 막대"
 msgctxt "search"
 msgid "wallpaper files background"
 msgstr "배경화면 파일 배경"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/wallpapers.rs
+msgid "Online Wallpapers"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "photos paintings commons museum browse download background"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle animation pipes flying"
+msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgid "Dock and Menu Bar"
@@ -2150,6 +2299,7 @@ msgid "recordings videos screen capture"
 msgstr "화면 기록 녹화 동영상 화면 캡처"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
 msgid "Writing Tools"
 msgstr "글쓰기 도구"
 
@@ -2210,8 +2360,8 @@ msgstr "화면 잠금"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "locking passwords security privacy"
-msgstr "잠금 비밀번호 암호 보안 개인정보"
+msgid "locking unlocking passwords pin pattern fingerprint security key yubikey face recognition privacy"
+msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2274,6 +2424,11 @@ msgstr "아이콘 타일 색상 흰색 검은색"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "widgets dynamic calendar day weather clock changing"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "icons tiles light shadows depth gradient flat"
 msgstr "아이콘 타일 빛 그림자 깊이 그라데이션 플랫"
 
@@ -2299,6 +2454,11 @@ msgstr "열기 닫기 최소화 효과 확대 페이드 유리 윤곽선 제목 
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
+msgid "move resize drag outline content live wireframe"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
 msgid "zoom green full screen fullscreen fit content fill size option window double-click title bar"
 msgstr "확대 초록색 전체 화면 내용 맞추기 채우기 크기 option 창 더블 클릭 제목 막대"
 
@@ -2306,6 +2466,11 @@ msgstr "확대 초록색 전체 화면 내용 맞추기 채우기 크기 option 
 msgctxt "search"
 msgid "font larger smaller scale zoom"
 msgstr "글꼴 폰트 글자 크게 작게 배율 확대"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "font antialiasing anti-aliased smoothing pixels sharp crisp cleartype"
+msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2357,6 +2522,15 @@ msgstr "다크 모드의 배경화면"
 msgctxt "search"
 msgid "when everything is dark background picture image"
 msgstr "어두울 때 배경 그림 사진 이미지"
+
+#: apps/preferences/src/pages.rs
+msgid "Solid color as wallpaper"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "plain background"
+msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgid "Wallpaper scaling"
@@ -2638,13 +2812,15 @@ msgid "show touch virtual phone tablet"
 msgstr "표시 터치 가상 휴대폰 휴대전화 태블릿"
 
 #: apps/preferences/src/pages.rs
-msgid "On-screen keyboard layout"
+#, fuzzy
+#| msgid "On-screen keyboard layout"
+msgid "Add on-screen keyboard"
 msgstr "화면 키보드 배열"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
-msgid "language qwerty azerty qwertz add"
-msgstr "언어 qwerty azerty qwertz 두벌식 추가"
+msgid "layout language qwerty azerty qwertz dvorak japanese chinese korean"
+msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgid "On-screen key size"
@@ -2656,9 +2832,19 @@ msgid "keyboard larger smaller"
 msgstr "키보드 크게 작게"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "자동 대문자"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "capital letters sentences on-screen keyboard shift"
 msgstr "대문자 문장 화면 키보드 shift"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "마침표 단축키"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -2666,14 +2852,136 @@ msgid "full stop double tap space twice on-screen keyboard"
 msgstr "마침표 두 번 탭 스페이스 두 번 화면 키보드"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Character previews"
+msgstr "문자 미리보기"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "pop up letters keys on-screen keyboard"
 msgstr "팝업 글자 키 화면 키보드"
 
 #: apps/preferences/src/pages.rs
+msgid "On-screen keyboard position"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "one hand left right split floating landscape"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Suggestions while typing"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "words predictive completions on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-correction"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "autocorrect typos mistakes on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide to type"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "swipe glide gesture on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest phrases"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "predict sentences words ai language model on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Smart punctuation"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "quotes dashes on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Number row"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "digits on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "On-screen modifier keys"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "control option command escape tab terminal code"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Key clicks"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "sound of the on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Vibration of the on-screen keyboard"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "haptics haptic feedback touch"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Stickers"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "on-screen keyboard pictures"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Show keyboard panel"
+msgstr "키보드 패널 표시"
+
+#: apps/preferences/src/pages.rs
 msgctxt "search"
 msgid "on-screen virtual desktop mouse window accessibility"
 msgstr "화면 가상 바탕 화면 마우스 창 접근성"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Function keys"
+msgstr "기능 키"
 
 #: apps/preferences/src/pages.rs
 msgctxt "search"
@@ -3061,6 +3369,36 @@ msgstr "중간 크기 선명하게 균일하게 흐림"
 
 #: apps/preferences/src/pages.rs
 #: apps/preferences/src/screens.rs
+msgid "Resolution"
+msgstr "해상도"
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen size pixels refresh rate hz mode"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth bits 16 256 palette"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "gpu graphics processor card software hardware acceleration composited direct simple slow fast"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen color depth 16 256 thousands millions grayscale black white monochrome palette retro"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "display screen large pixels double triple retro low resolution integer scaling"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
 msgid "High dynamic range"
 msgstr "HDR(High Dynamic Range)"
 
@@ -3083,6 +3421,45 @@ msgstr "속도 저전력 절약 고성능 균형 빠름 배터리"
 msgctxt "search"
 msgid "screen display light"
 msgstr "화면 디스플레이 밝기 빛"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Turn the display off"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screen black idle minutes time energy"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/saver.rs
+msgid "Sleep on battery power"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend idle minutes time standby"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Sleep automatically"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "suspend when plugged in idle minutes time standby"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/windows.rs
+msgid "Start screen saver"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "screensaver idle minutes time never"
+msgstr ""
 
 #: apps/preferences/src/pages.rs
 msgid "Default web browser"
@@ -3300,6 +3677,51 @@ msgid "files send strangers localsend unknown"
 msgstr "파일 보내기 모르는 사람 localsend 알 수 없는"
 
 #: apps/preferences/src/pages.rs
+msgid "Unlock with a PIN"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "passcode digits code"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a pattern"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "dots draw gesture"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a fingerprint"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "finger reader touch biometric"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with a security key"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "yubikey fido u2f usb passkey nitrokey"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgid "Unlock with your face"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
+msgctxt "search"
+msgid "face recognition camera biometric"
+msgstr ""
+
+#: apps/preferences/src/pages.rs
 msgid "Lock the screen automatically"
 msgstr "화면 자동 잠금"
 
@@ -3483,6 +3905,357 @@ msgstr "별도의 페이지"
 msgid "Search apps"
 msgstr "앱 검색"
 
+#: apps/preferences/src/saver.rs
+msgid "After {count} hour"
+msgid_plural "After {count} hours"
+msgstr[0] ""
+
+#: apps/preferences/src/saver.rs
+msgid "When the computer isn’t in use. Videos and presentations keep it awake."
+msgstr ""
+
+#: apps/preferences/src/saver.rs
+msgid "Display and Sleep"
+msgstr ""
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep when plugged in"
+msgstr ""
+
+#: apps/preferences/src/saver.rs
+msgid "Sleep"
+msgstr "잠자기"
+
+#: apps/preferences/src/saver.rs
+msgid "Random"
+msgstr ""
+
+#: apps/preferences/src/saver.rs
+msgid "Another one each time."
+msgstr ""
+
+#: apps/preferences/src/saver.rs
+msgid "Start Now"
+msgstr "지금 시작"
+
+#: apps/preferences/src/saver.rs
+msgid "Message"
+msgstr "메시지"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder…"
+msgstr ""
+
+#: apps/preferences/src/saver.rs
+msgid "Start"
+msgstr "시작"
+
+#: apps/preferences/src/saver.rs
+msgid "Choose Folder"
+msgstr "폴더 선택"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows several words at once if they are likely to come next"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Suggestions"
+msgstr "제안"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Shows words above the keys. Touch and hold one to remove it"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggest emoji"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Combine languages"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Suggests words in all languages that you have added"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Slide from letter to letter to write a word"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Learn new words"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Words stay on this device"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "스페이스 바를 두 번 누르면 마침표가 삽입됩니다"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Uses typographic quotes and dashes"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Arrow keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dictation key"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Vibration"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On devices that can vibrate"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Width"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Left Hand"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Right Hand"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Split"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (US)"
+msgstr "영어(미국)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "English (UK)"
+msgstr "영어(영국)"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Bulgarian (Phonetic)"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Serbian (Latin)"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Simplified"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Chinese, Traditional"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Japanese"
+msgstr "일본어"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Korean"
+msgstr "한국어"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Romaji"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Dubeolsik"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Full Keyboard"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "9 Keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keyboards"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Always there for addresses and passwords"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Add keyboard"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Predictive"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press Repeatedly"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing with 9 keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "To switch between keyboards, press the globe key."
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "For phones and touchscreens"
+msgstr "휴대전화 및 터치스크린용"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On phones, and elsewhere when you select a text field"
+msgstr "휴대전화에서는 항상, 다른 기기에서는 텍스트 입력란을 선택할 때"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Stays on the screen, even if nothing takes text"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In Text Fields"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Key size"
+msgstr "키 크기"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "While a phone is on its side"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Position in landscape"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Typing"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download the most common words of about 40 languages"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Word lists"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Get…"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Download a language model that suggests words that fit the sentence. Nothing you type leaves this device"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Smarter suggestions"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/typing.rs
+msgid "Learned words"
+msgstr "학습한 단어"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Removed suggestions"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Restore"
+msgstr "복원"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Keys"
+msgstr "키"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "In terminals and code editors"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Modifier keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "1 2 3 on Top"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "7 8 9 on Top"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Number keyboard"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Moves a pointer with your finger"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+#: apps/preferences/src/undo.rs
+msgid "Trackpad"
+msgstr "트랙패드"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "On large screens"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Navigation Keys and Number Pad"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Feedback"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "A computer keyboard for the mouse or a touchscreen"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Docked"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Entire Screen"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Panel position"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Additional panel keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Trackpad below the keys"
+msgstr ""
+
+#: apps/preferences/src/screen_keys.rs
+msgid "When the panel is docked or fills a screen"
+msgstr ""
+
 #: apps/preferences/src/screens.rs
 msgid "Arrangement"
 msgstr "정렬"
@@ -3581,6 +4354,20 @@ msgstr "동영상과 그림의 밝은 부분이 흰색보다 밝게 표시되지
 #: apps/preferences/src/screens.rs
 msgid "High dynamic range on {display}"
 msgstr "{display}의 HDR"
+
+#: apps/preferences/src/screens.rs
+msgid "The previous resolution will be restored in {count} second unless you keep the new one."
+msgid_plural "The previous resolution will be restored in {count} seconds unless you keep the new one."
+msgstr[0] ""
+
+#: apps/preferences/src/screens.rs
+msgid "Keep This Resolution?"
+msgstr ""
+
+#: apps/preferences/src/screens.rs
+#: apps/preferences/src/sheet.rs
+msgid "Keep"
+msgstr "유지"
 
 #: apps/preferences/src/sheet.rs
 msgid "Encrypted, no password"
@@ -3865,14 +4652,6 @@ msgid "Keep New Network Settings?"
 msgstr "새 네트워크 설정을 유지하겠습니까?"
 
 #: apps/preferences/src/sheet.rs
-msgid "Keep"
-msgstr "유지"
-
-#: apps/preferences/src/sheet.rs
-msgid "Restore"
-msgstr "복원"
-
-#: apps/preferences/src/sheet.rs
 msgid "Couldn’t join the network"
 msgstr "네트워크에 연결할 수 없습니다"
 
@@ -4019,6 +4798,7 @@ msgid "Server"
 msgstr "서버"
 
 #: apps/preferences/src/speech.rs
+#: apps/preferences/src/unlock.rs
 msgid "Set Up…"
 msgstr "설정…"
 
@@ -4314,11 +5094,6 @@ msgstr "z와 zh, n과 ng처럼 비슷한 소리를 같은 것으로 처리합니
 msgid "Words that you chose before are suggested first"
 msgstr "이전에 선택한 단어를 먼저 제안합니다"
 
-#. {languages} is such as “Japanese, Chinese”.
-#: apps/preferences/src/typing.rs
-msgid "Required for typing {languages}"
-msgstr "{languages} 입력에 필요합니다"
-
 #: apps/preferences/src/typing.rs
 msgid "⌃Space switches to the previous language, and ⌃⌥Space to the next one."
 msgstr "⌃Space는 이전 언어로, ⌃⌥Space는 다음 언어로 전환합니다."
@@ -4328,8 +5103,8 @@ msgid "Japanese and Chinese"
 msgstr "일본어 및 중국어"
 
 #: apps/preferences/src/typing.rs
-msgid "Learned words"
-msgstr "학습한 단어"
+msgid "Required for typing {languages}"
+msgstr "{languages} 입력에 필요합니다"
 
 #: apps/preferences/src/undo.rs
 msgid "Accent Color"
@@ -4338,6 +5113,10 @@ msgstr "강조 색상"
 #: apps/preferences/src/undo.rs
 msgid "Text Size"
 msgstr "텍스트 크기"
+
+#: apps/preferences/src/undo.rs
+msgid "Text Smoothing"
+msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "App and File Icons"
@@ -4358,6 +5137,10 @@ msgstr "앱 아이콘 배경"
 #: apps/preferences/src/undo.rs
 msgid "App Icon Shading"
 msgstr "앱 아이콘 음영"
+
+#: apps/preferences/src/undo.rs
+msgid "Live App Icons"
+msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Toolbar Icon Colors"
@@ -4410,6 +5193,10 @@ msgstr "도구 막대 스타일"
 #: apps/preferences/src/undo.rs
 msgid "Window Animations"
 msgstr "창 애니메이션"
+
+#: apps/preferences/src/undo.rs
+msgid "Moving Windows"
+msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "Maximize Button"
@@ -4486,6 +5273,14 @@ msgstr "배경화면 변경 간격"
 #: apps/preferences/src/undo.rs
 msgid "Fractional Scaling"
 msgstr "소수점 배율 조정"
+
+#: apps/preferences/src/undo.rs
+msgid "Limit Colors"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Pixel Size"
+msgstr ""
 
 #: apps/preferences/src/undo.rs
 msgid "High Dynamic Range"
@@ -4596,6 +5391,90 @@ msgid "Keyboard Panel"
 msgstr "키보드 패널"
 
 #: apps/preferences/src/undo.rs
+msgid "Auto-Correction"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Learning Words"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Removed Suggestions"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Emoji Suggestions"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Combining Languages"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Slide to Type"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Suggest Phrases"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Smart Punctuation"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Number Row"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Modifier Keys"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Arrow Keys"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Number Keyboard"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Dictation Key"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Writing Tools Key"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Typing with 9 Keys"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Keyboard Position"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Key Clicks"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Keys"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Position"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Additional Panel Keys"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Panel Trackpad"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
 msgid "Function Keys"
 msgstr "기능 키"
 
@@ -4669,6 +5548,26 @@ msgid "Pause Indexing"
 msgstr "색인 생성 일시 정지"
 
 #: apps/preferences/src/undo.rs
+msgid "Screen Saver Time"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Message"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Screen Saver Folder"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Display Off Time"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
+msgid "Sleep Time"
+msgstr ""
+
+#: apps/preferences/src/undo.rs
 msgid "Lock Time"
 msgstr "잠금 시간"
 
@@ -4721,10 +5620,6 @@ msgid "Media Controls"
 msgstr "미디어 제어"
 
 #: apps/preferences/src/undo.rs
-msgid "Suggestions"
-msgstr "제안"
-
-#: apps/preferences/src/undo.rs
 msgid "Full-Width Spaces"
 msgstr "전각 공백"
 
@@ -4750,6 +5645,62 @@ msgstr "제공업체"
 msgid "Effort"
 msgstr "추론 강도"
 
+#: apps/preferences/src/unlock.rs
+msgid "PIN"
+msgstr "PIN"
+
+#: apps/preferences/src/unlock.rs
+msgid "4 to 16 digits"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Pattern"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Fingerprint"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Security key"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Such as a YubiKey, connected with USB"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Face recognition"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Less safe than a PIN. A good photo of you may be enough."
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Your password always works, too, and is needed to add any of these. After 5 wrong attempts, only the password works."
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Unlock with"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "No fingerprint reader was found"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "No camera was found"
+msgstr ""
+
+#: apps/preferences/src/unlock.rs
+msgid "Passwords can’t be checked on this computer"
+msgstr "이 컴퓨터에서는 암호를 확인할 수 없습니다"
+
 #: apps/preferences/src/wallpapers.rs
 msgid "Every hour"
 msgstr "1시간마다"
@@ -4767,8 +5718,8 @@ msgid "Manually"
 msgstr "수동으로"
 
 #: apps/preferences/src/wallpapers.rs
-msgid "Images come from {server}, which can see your IP address"
-msgstr "이미지를 {server}에서 가져오며, 이 서버는 사용자의 IP 주소를 볼 수 있습니다"
+msgid "Online wallpapers aren’t available because byo-wallpapers isn’t running"
+msgstr ""
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Online sources can see your IP address"
@@ -4779,12 +5730,48 @@ msgid "Source"
 msgstr "소스"
 
 #: apps/preferences/src/wallpapers.rs
-msgid "Your Own Image"
-msgstr "내 이미지"
-
-#: apps/preferences/src/wallpapers.rs
 msgid "Topic"
 msgstr "주제"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Nothing is downloaded before you press this button"
+msgstr ""
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images from {source}"
+msgstr ""
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Show Images"
+msgstr ""
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Downloading…"
+msgstr "다운로드 중…"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "No images fit this display"
+msgstr ""
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Choose an image to use it as your wallpaper"
+msgstr ""
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Load More"
+msgstr ""
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Web Page"
+msgstr "웹 페이지"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Images come from {server}, which can see your IP address"
+msgstr "이미지를 {server}에서 가져오며, 이 서버는 사용자의 IP 주소를 볼 수 있습니다"
+
+#: apps/preferences/src/wallpapers.rs
+msgid "Your Choice"
+msgstr ""
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Change image"
@@ -4799,20 +5786,12 @@ msgid "Different image on each display"
 msgstr "디스플레이마다 다른 이미지"
 
 #: apps/preferences/src/wallpapers.rs
-msgid "Downloading…"
-msgstr "다운로드 중…"
-
-#: apps/preferences/src/wallpapers.rs
 msgid "Next image"
 msgstr "다음 이미지"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "Next Picture"
 msgstr "다음 그림"
-
-#: apps/preferences/src/wallpapers.rs
-msgid "Web Page"
-msgstr "웹 페이지"
 
 #: apps/preferences/src/wallpapers.rs
 msgid "License"
@@ -4829,6 +5808,10 @@ msgstr "앱 창"
 #: apps/preferences/src/windows.rs
 msgid "Show desktop"
 msgstr "바탕 화면 보기"
+
+#: apps/preferences/src/windows.rs
+msgid "Turn display off"
+msgstr ""
 
 #: apps/preferences/src/windows.rs
 msgid "In full screen, swipe it up to show all windows, or sideways to switch spaces"
@@ -4934,6 +5917,35 @@ msgstr "글쓰기 도구를 선택할 때만 텍스트가 전송됩니다"
 #: apps/preferences/src/writing.rs
 msgid "Allowed to receive text"
 msgstr "텍스트 수신 허용됨"
+
+#~ msgid "Image"
+#~ msgstr "이미지"
+
+#~ msgid "Layout"
+#~ msgstr "배열"
+
+#~ msgid "Automatic follows the keyboard and language of the system"
+#~ msgstr "자동은 시스템의 키보드와 언어를 따릅니다"
+
+#~ msgid "Add layout"
+#~ msgstr "배열 추가"
+
+#~ msgid "A keyboard for the mouse, in a panel that you can move and resize"
+#~ msgstr "이동하고 크기를 조절할 수 있는 패널에 표시되는 마우스용 키보드"
+
+#~ msgctxt "search"
+#~ msgid "locking passwords security privacy"
+#~ msgstr "잠금 비밀번호 암호 보안 개인정보"
+
+#~ msgid "On-screen keyboard layout"
+#~ msgstr "화면 키보드 배열"
+
+#~ msgctxt "search"
+#~ msgid "language qwerty azerty qwertz add"
+#~ msgstr "언어 qwerty azerty qwertz 두벌식 추가"
+
+#~ msgid "Your Own Image"
+#~ msgstr "내 이미지"
 
 #~ msgctxt "search"
 #~ msgid "the of their dock application"

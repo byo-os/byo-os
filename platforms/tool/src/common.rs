@@ -37,6 +37,9 @@ pub struct Data {
     /// Only for apps with this in `data`
     #[serde(rename = "for")]
     pub used_for: Option<String>,
+    /// The platforms that it is for, if not all
+    #[serde(default)]
+    pub only: Vec<String>,
     /// Platforms that have no use for it
     #[serde(default)]
     pub without: Vec<String>,
@@ -72,7 +75,8 @@ impl Common {
         self.data.iter().filter(move |data| {
             let has_service = data.service.as_ref().is_none_or(|s| services.contains(s));
             let is_used = data.used_for.as_ref().is_none_or(|f| app.data.contains(f));
-            has_service && is_used && data.without.iter().all(|p| p != platform)
+            let is_for = data.only.is_empty() || data.only.iter().any(|p| p == platform);
+            has_service && is_used && is_for && data.without.iter().all(|p| p != platform)
         })
     }
 }

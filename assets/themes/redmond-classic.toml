@@ -23,6 +23,7 @@ window-button-width = 16
 window-button-height = 14
 window-frame-width = 4
 window-animation = "title"
+window-drag = "frame"
 window-zoom = "fill"
 scroll-bars = "always"
 overscroll = "off"

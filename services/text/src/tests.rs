@@ -1021,6 +1021,18 @@ fn search_fields_have_a_sign_in_some_themes() {
 }
 
 #[test]
+fn screen_readers_hear_what_a_field_is() {
+    let mut t = Test::new("placeholder=Name disabled");
+    let out = t.send("?expand 1 app:g kind=text-field placeholder=Name disabled");
+    has(&out, "role=textbox aria-label=Name aria-disabled=true");
+    // Nobody has written that.
+    has(&out, "aria-hidden=true");
+    let out = t.send("?expand 2 app:g kind=text-field placeholder=Name value=Ana");
+    has(&out, "role=textbox aria-label=Name");
+    has_not(&out, "aria-hidden");
+}
+
+#[test]
 fn fields_that_become_passwords_arent_saved() {
     let mut t = Test::new("");
     has(&t.event("textinput", "text=hunter2"), "@state app_-f-state");
@@ -1125,4 +1137,49 @@ fn whoever_shows_a_field_can_edit_its_text() {
     let out = t.send("+native-widgets c:w types=text-edit");
     has(&out, "-view app_-f-line");
     has(&out, "value=new");
+}
+
+#[test]
+fn left_and_right_are_for_the_eye() {
+    // All of it is read from the right.
+    let mut t = Test::new("default-value=\"אבג\" events=\"input,selection\"");
+    t.event("focus", "");
+    t.event("keydown", "key=Home");
+    has(&t.event("keydown", "key=ArrowLeft"), "marks=\"1 bg-fg\"");
+    has(&t.event("keydown", "key=ArrowRight"), "marks=\"0 bg-fg\"");
+    // One can also ask for the order of the text.
+    has(
+        &t.send(".move app_-f-root to=forward seat=c:s"),
+        "marks=\"1 bg-fg\"",
+    );
+    has(
+        &t.send(".move app_-f-root to=right seat=c:s"),
+        "marks=\"0 bg-fg\"",
+    );
+
+    // Both: only the compositor knows.
+    let mut t = Test::new("default-value=\"abc אבג def\" events=\"input,selection\"");
+    t.event("focus", "");
+    t.event("keydown", "key=Home");
+    let out = t.event("keydown", "key=ArrowRight");
+    has(&out, "text=text:app_-f-t0 index=0 by=character to=right");
+    has_not(&out, "!ack keydown");
+    let out = t.send(".text-move 0 target=text:app_-f-t0 index=7 upstream");
+    has(&out, "marks=\"7 bg-fg upstream\"");
+    has(&out, "!ack keydown");
+    let out = t.event("keydown", "key=ArrowRight");
+    has(&out, "index=7 by=character to=right upstream");
+    t.send(".text-move 1 target=text:app_-f-t0 index=6");
+    // It stays at what someone types.
+    has(
+        &t.event("textinput", "text=ה"),
+        "marks=\"7 bg-fg upstream\"",
+    );
+    has(
+        &t.send(".move app_-f-root to=backward seat=c:s"),
+        "marks=\"6 bg-fg\"",
+    );
+    // Words are as in the paragraph, which begins at the left.
+    let out = t.event("keydown", "key=ArrowRight mod-ctrl");
+    has_not(&out, "?text-move");
 }

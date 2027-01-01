@@ -124,7 +124,7 @@ impl Source {
         let picture = match back {
             Back::Color(_) => None,
             Back::File(path, fit) => {
-                let read = wallpaper::of_file(Path::new(path), PIXELS, *fit, [0; 3]);
+                let read = wallpaper::of(Path::new(path), PIXELS, *fit, [0; 3], is_light);
                 Some(read.unwrap_or_else(ours))
             }
             Back::Ours => Some(ours()),
@@ -292,10 +292,9 @@ impl Scene<'_> {
             ] {
                 self.icon(id, name, 18.0, page);
             }
-            let format = formats::shown("%H:%M");
-            let time = jiff::Zoned::now().strftime(&format);
+            let time = formats::time(&jiff::Zoned::now(), "%H:%M");
             let class = format!("text-sm whitespace-nowrap {label}");
-            page.text(&self.part("clock"), &time.to_string(), &class);
+            page.text(&self.part("clock"), &time, &class);
         });
     }
 

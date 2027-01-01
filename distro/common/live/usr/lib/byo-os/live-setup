@@ -1,0 +1,65 @@
+#!/bin/sh
+# Makes a live system out of one that is ready to be installed: with someone who is logged in, and an installer. All that this
+# writes is only in memory, so what is copied to a disk has nothing of it. See LIVE.md.
+set -eu
+
+user=live
+
+# Tells everyone that this is a live system, and byo-install-system that it may do something
+mkdir -p /run/byo-os/system.d
+: >/run/byo-os/live
+
+if ! id "$user" >/dev/null 2>&1; then
+  useradd --create-home --shell /bin/bash --comment "Live User" "$user"
+  # Without a password. There is nothing to protect, as anyone at this computer could start it again. SSH doesn't accept that.
+  passwd --delete "$user" >/dev/null
+fi
+for group in sudo wheel video render input audio; do
+  ! getent group "$group" >/dev/null || usermod --append --groups "$group" "$user"
+done
+
+mkdir -p /etc/sudoers.d /etc/polkit-1/rules.d /etc/byo-os/settings
+printf '%s ALL=(ALL:ALL) NOPASSWD: ALL\n' "$user" >/etc/sudoers.d/live
+chmod 440 /etc/sudoers.d/live
+cat >/etc/polkit-1/rules.d/10-live.rules <<END
+// Nobody has a password in a live system.
+polkit.addRule(function (action, subject) {
+  if (subject.user === "$user" && subject.local) return polkit.Result.YES;
+});
+END
+chmod 644 /etc/polkit-1/rules.d/10-live.rules
+
+# Logged in from the start, and again if the session ends
+cat >/etc/byo-os/greetd.toml <<END
+[terminal]
+vt = 1
+
+[initial_session]
+command = "byo-session"
+user = "$user"
+
+[default_session]
+command = "byo-session"
+user = "$user"
+END
+
+# Nobody could unlock it. The installer comes by itself, and is one of the apps, too.
+cat >/run/byo-os/system.d/50-live.toml <<END
+remove = ["lock"]
+
+[[process]]
+name = "installer"
+command = "byo-installer"
+END
+
+# A computer that sleeps may not find its disc again.
+mkdir -p /run/systemd/logind.conf.d /run/systemd/sleep.conf.d
+printf '[Login]\nIdleAction=ignore\nHandleLidSwitch=ignore\n' >/run/systemd/logind.conf.d/live.conf
+printf '[Sleep]\nAllowSuspend=no\nAllowHibernation=no\n' >/run/systemd/sleep.conf.d/live.conf
+
+# The installer is hidden in a system that is installed already.
+entry=/usr/share/applications/byo-installer.desktop
+if [ -f "$entry" ]; then
+  mkdir -p /usr/local/share/applications
+  grep -v '^NoDisplay=' "$entry" >/usr/local/share/applications/byo-installer.desktop
+fi

@@ -8,9 +8,15 @@
 use std::collections::HashMap;
 
 use bevy::prelude::*;
+use bevy::window::RequestRedraw;
 
 use crate::props::types::{ByoRect, ByoVal, parse_f32};
-use crate::props::view::ViewProps;
+use crate::props::view::{ViewFields, ViewProps};
+use crate::transition::config::{
+    SAFE_AREA_PROPS, TransitionConfig, TransitionProperty, parse_transition_prop,
+};
+use crate::transition::state::{ActiveTransitions, AnimatableValue};
+use crate::transition::systems::MAX_TICK_DELTA;
 
 /// How much is covered, in logical pixels
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -148,7 +154,7 @@ impl<'a> Class<'a> {
 }
 
 /// Apply a class about safe areas. Returns whether it is one.
-pub fn apply_class(props: &mut ViewProps, class: &str) -> bool {
+pub fn apply_class(props: &mut ViewFields, class: &str) -> bool {
     let Some(class) = Class::parse(class) else {
         return false;
     };
@@ -216,7 +222,7 @@ impl Class<'_> {
 
 /// What is still covered for those inside of a view: what it says itself, without what it has
 /// made space for
-fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
+fn inside(props: &ViewFields, around: SafeArea) -> SafeArea {
     let mut area = around;
     if area != SafeArea::default() {
         let classes = props.class.as_deref().unwrap_or_default();
@@ -264,7 +270,7 @@ fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
 }
 
 /// If `start` is before the values, those for the left are about where lines begin. These pairs are next to each other.
-fn from_start(values: &mut [f32; 4], prop: &str, props: &ViewProps, pairs: [(usize, usize); 2]) {
+fn from_start(values: &mut [f32; 4], prop: &str, props: &ViewFields, pairs: [(usize, usize); 2]) {
     let Some(prop) = prop.trim_start().strip_prefix("start ") else {
         return set(values, prop);
     };
@@ -278,9 +284,27 @@ fn from_start(values: &mut [f32; 4], prop: &str, props: &ViewProps, pairs: [(usi
     turn(values);
 }
 
-/// What is covered in those that are inside of each view, unless that is nothing
 #[derive(Default)]
-pub struct Insides(HashMap<Entity, SafeArea>);
+pub struct Insides {
+    /// What is covered in those that are inside of each view, unless that is nothing
+    areas: HashMap<Entity, SafeArea>,
+    /// The `safe-area` of views that say one, on its way to what they say
+    moving: HashMap<Entity, ActiveTransitions>,
+}
+
+/// Where the edges of `area` are now, if the view has a transition for its `safe-area`. All that is inside moves together
+/// then, such as what a keyboard pushes up.
+fn on_its_way(active: &mut ActiveTransitions, props: &ViewProps, mut area: SafeArea) -> SafeArea {
+    let mut rules = parse_transition_prop(props.transition.as_deref().unwrap_or_default());
+    // `all` is about the view itself.
+    rules.retain(|r| r.property != TransitionProperty::All);
+    let targets = SAFE_AREA_PROPS.into_iter().zip(area.edges);
+    let targets = targets.map(|(prop, edge)| (prop, AnimatableValue::F32(edge)));
+    let config = TransitionConfig { rules };
+    active.set_targets(&config, targets.collect(), |_, value, _| value.clone());
+    area.edges = SAFE_AREA_PROPS.map(|prop| active.f32(prop).max(0.0));
+    area
+}
 
 /// Tell each view what is covered around it, before the classes are looked at.
 #[allow(clippy::type_complexity)]
@@ -292,11 +316,22 @@ pub fn inherit_safe_areas(
     parents: Query<&ChildOf>,
     children: Query<&Children>,
     mut insides: Local<Insides>,
+    time: Res<Time>,
+    mut redraw: MessageWriter<RequestRedraw>,
 ) {
-    let insides = &mut insides.0;
+    let Insides {
+        areas: insides,
+        moving,
+    } = &mut *insides;
     let mut stack: Vec<_> = queries.p0().iter().map(|entity| (entity, None)).collect();
     let mut views = queries.p1();
     insides.retain(|entity, _| views.contains(*entity));
+    moving.retain(|entity, _| views.contains(*entity));
+    let delta = time.delta_secs().min(MAX_TICK_DELTA);
+    for (entity, active) in moving.iter_mut().filter(|(_, a)| a.is_running()) {
+        active.tick(delta);
+        stack.push((*entity, None));
+    }
     while let Some((entity, around)) = stack.pop() {
         if !views.contains(entity) {
             // There can still be some in it.
@@ -314,7 +349,12 @@ pub fn inherit_safe_areas(
         if props.safe != around {
             props.safe = around;
         }
-        let new = inside(&props, around);
+        let mut new = inside(&props, around);
+        if props.safe_area.is_some() {
+            new = on_its_way(moving.entry(entity).or_default(), &props, new);
+        } else {
+            moving.remove(&entity);
+        }
         let old = match new == SafeArea::default() {
             true => insides.remove(&entity),
             false => insides.insert(entity, new),
@@ -322,6 +362,9 @@ pub fn inherit_safe_areas(
         if old.unwrap_or_default() != new {
             stack.extend(children.of(entity).map(|c| (c, Some(new))));
         }
+    }
+    if moving.values().any(ActiveTransitions::is_running) {
+        redraw.write(RequestRedraw);
     }
 }
 
@@ -346,8 +389,8 @@ mod tests {
         is_chrome: false,
     };
 
-    fn with(class: &str) -> ViewProps {
-        let props = ViewProps {
+    fn with(class: &str) -> ViewFields {
+        let props = ViewFields {
             safe: AREA,
             class: Some(class.into()),
             ..default()
@@ -389,7 +432,7 @@ mod tests {
 
     #[test]
     fn only_once() {
-        let mut props = ViewProps {
+        let mut props = ViewFields {
             class: Some("pt-safe".into()),
             ..default()
         };
@@ -412,7 +455,7 @@ mod tests {
         let bar = with("h-safe-top-or-11 px-safe-top-or-2");
         assert_eq!(bar.height.as_ref().unwrap().0, Val::Px(80.0));
         assert_eq!(bar.padding.as_ref().unwrap().0.top, Val::Px(36.0));
-        let props = ViewProps {
+        let props = ViewFields {
             class: Some("h-safe-top-or-11".into()),
             ..default()
         };

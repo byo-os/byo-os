@@ -3,6 +3,7 @@
 use std::fmt::Write;
 
 use byo::Prop;
+use byo_kit::live;
 use byo_kit::opening::asked_by;
 use byo_kit::{tr, tr_later, tr_now};
 
@@ -17,8 +18,10 @@ pub const ID: &str = "system";
 pub const MENU: &str = "system-items";
 
 /// An item: its name, what it says, and its keys. Without a name it is a line.
-const ITEMS: [(&str, &str, &str); 12] = [
+const ITEMS: [(&str, &str, &str); 14] = [
     ("about", tr_later!("About This Computer"), ""),
+    ("", "", ""),
+    ("install", "", ""),
     ("", "", ""),
     ("settings", tr_later!("Settings…"), ""),
     ("", "", ""),
@@ -31,6 +34,16 @@ const ITEMS: [(&str, &str, &str); 12] = [
     ("lock", tr_later!("Lock Screen"), ""),
     ("logout", tr_later!("Log Out…"), ""),
 ];
+
+/// Whether something is there. If someone only tries the system, nobody has a password to come back with, and sleep could lose the
+/// disc that it runs from.
+pub fn is_offered(name: &str, is_live: bool) -> bool {
+    match name {
+        "install" => is_live,
+        "sleep" | "lock" | "logout" => !is_live,
+        _ => true,
+    }
+}
 
 /// Something that ends everything: its name, a question, what else there is to say, a button,
 /// and the command. Without one, it is up to the orchestrator.
@@ -71,9 +84,31 @@ pub fn menu() -> String {
     format!("\n+system-menu {ID} menu={MENU} {{ +menu {MENU} {{ {items} }} }}\n")
 }
 
+/// An item with the place that it has in the list
+type Shown = (usize, &'static (&'static str, &'static str, &'static str));
+
+/// The items that there are
+fn shown(is_live: bool) -> Vec<Shown> {
+    let mut all: Vec<Shown> = Vec::new();
+    for (i, item) in ITEMS.iter().enumerate() {
+        // A line is only between two items.
+        let is_line = item.0.is_empty();
+        let is_after_line = all.last().is_none_or(|(_, last): &Shown| last.0.is_empty());
+        if is_offered(item.0, is_live) && !(is_line && is_after_line) {
+            all.push((i, item));
+        }
+    }
+    all.pop_if(|(_, last)| last.0.is_empty());
+    all
+}
+
 fn items() -> String {
     let mut out = String::new();
-    for (i, (name, label, keys)) in ITEMS.iter().enumerate() {
+    for (i, (name, label, keys)) in shown(live::is_live()) {
+        let label = match *name {
+            "install" => tr!("Install {system}…", system = live::system_name()),
+            _ => tr_now!(label).to_owned(),
+        };
         let _ = match *name {
             "" => writeln!(out, "+menu-item sys-line{i} type=separator"),
             name => {
@@ -81,8 +116,7 @@ fn items() -> String {
                     "" => String::new(),
                     keys => format!(" shortcut={}", quote(keys)),
                 };
-                let label = quote(tr_now!(label));
-                writeln!(out, "+menu-item sys-{name} label={label}{keys}")
+                writeln!(out, "+menu-item sys-{name} label={}{keys}", quote(&label))
             }
         };
     }
@@ -122,7 +156,15 @@ pub struct System {
 /// What is asked before something ends: the question, what else there is to say, and the button
 pub fn question(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
     let end = ENDS.iter().find(|e| e.0 == name)?;
-    Some((tr_now!(end.1), tr_now!(end.2), tr_now!(end.3)))
+    Some((tr_now!(end.1), text_of(end), tr_now!(end.3)))
+}
+
+/// What else there is to say
+fn text_of(end: &End) -> &'static str {
+    match live::is_live() {
+        true => tr!("All files and settings of this session will be lost."),
+        false => tr_now!(end.2),
+    }
 }
 
 /// Escape goes back, Enter does it.
@@ -142,6 +184,7 @@ impl<W: std::io::Write> Panel<W> {
         let seat = prop(by, "seat");
         match name {
             "about" => self.show_app("about", "org.byo.About", by),
+            "install" => self.show_app("installer", "org.byo.Installer", by),
             "settings" => self.show_app("preferences", "org.byo.Preferences", by),
             "force" => self.open_programs(seat),
             "sleep" => self.run("systemctl suspend"),
@@ -452,5 +495,21 @@ impl<W: std::io::Write> Panel<W> {
             _ => return false,
         }
         true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn what_there_is_to_choose() {
+        let names = |is_live| {
+            let all = shown(is_live).into_iter().map(|(_, i)| i.0);
+            all.collect::<Vec<_>>().join(",")
+        };
+        let usual = "about,,settings,,force,,sleep,restart,off,,lock,logout";
+        assert_eq!(names(false), usual);
+        assert_eq!(names(true), "about,,install,,settings,,force,,restart,off");
     }
 }

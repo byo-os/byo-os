@@ -6,6 +6,42 @@ msgstr ""
 "Language: th\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Space"
+msgstr "ช่องว่าง"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr ""
+
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
 msgid "Unknown author"
@@ -81,6 +117,18 @@ msgstr "รูปภาพนี้ไม่ได้เป็นภาพพื
 #: services/wallpapers/src/main.rs
 msgid "The image couldn’t be saved: {error}"
 msgstr "บันทึกรูปภาพไม่ได้: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr ""
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

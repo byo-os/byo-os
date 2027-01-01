@@ -126,10 +126,25 @@ name = "together"
 command = "cargo run -p byo-together"
 profile = "together"
 
+# Widgets, and icons of apps that change by themselves. It starts the programs that say what is in them.
+[[process]]
+name = "widgets"
+command = "cargo run -p byo-widgets"
+rules = [
+  "allow claim widget-board,widget-view",
+  "allow make live-icon",
+  "allow observe widget-provider,widget-content,widget-settings,widget-watcher",
+  "allow ask widget-provider?*",
+  "allow event widget-provider!*",
+  "allow start *",
+  "allow end *",
+]
+
 [[process]]
 name = "icons"
 command = "cargo run -p byo-icons"
-rules = ["allow claim icon", "allow observe app-icon"]
+profile = "widgets"
+rules = ["allow claim icon", "allow observe app-icon,live-icon"]
 
 [[process]]
 name = "preview"
@@ -224,7 +239,23 @@ profile = "input"
 [[process]]
 name = "keyboard"
 command = "cargo run -p byo-keyboard"
-rules = ["allow make ime,keyboard", "allow ask view,text,layer,tty?text,focus,text-context,move,reveal"]
+rules = [
+  "allow make   ime,keyboard,pointer,screen-inset",
+  "allow ask    view,text,layer,tty?text,compose,focus,text-context,move,select,reveal,paste",
+  # Its trackpad is the mouse of this computer, or has a pointer of its own.
+  "allow ask    pointer?point,press,release,scroll to compositor",
+  "allow ask    writing-tools?write",
+  "allow ask    dictation?start,stop",
+  "allow observe typing-hints",
+  "allow ask    key-feedback?tap",
+  "allow ask    language-model?predict",
+]
+
+# Small language models on this computer. It only answers, and knows nothing but what it is asked about.
+[[process]]
+name = "inference"
+command = "cargo run -p byo-inference"
+rules = ["allow make language-model", "allow handle language-model?predict"]
 
 # Reads text aloud
 [[process]]
@@ -344,20 +375,26 @@ command = "cargo run -p byo-passwords"
 [[process]]
 name = "hardware"
 command = "cargo run -p byo-hardware"
-rules = ["allow make orientation-sensor"]
+rules = ["allow make orientation-sensor,key-feedback"]
 
 # Shows them, and the time
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
 rules = ["allow start *", "allow end *", "allow ask status-area?*", "allow ask window-manager?opens", "allow observe device-use"]
-profile = ["hardware", "calendar", "weather"]
+profile = ["hardware", "calendar", "weather", "widgets"]
+
+# Screen savers, and turning off the display and sleep when nobody is there
+[[process]]
+name = "screensaver"
+command = "cargo run -p byo-screensaver"
+rules = ["allow claim screensaver-view", "allow make screensaver,screensavers", "allow ask seat?idle,active"]
 
 # Pictures from the web for the desktop. It asks nobody before someone has chosen a source.
 [[process]]
 name = "wallpapers"
 command = "cargo run -p byo-wallpapers"
-rules = ["allow make wallpaper,wallpapers", "allow observe network"]
+rules = ["allow make wallpaper,wallpapers,wallpaper-choice", "allow observe network"]
 
 # The wallpaper, and the files in the folder Desktop
 [[process]]
@@ -394,7 +431,7 @@ profile = ["console", "linked-shells"]
 # Settings has pages for that.
 [[match]]
 process = "app-byo-preferences*"
-profile = ["hardware", "search-source", "search-settings"]
+profile = ["hardware", "search-source", "search-settings", "learned-words"]
 
 # The app for calendars
 [[match]]

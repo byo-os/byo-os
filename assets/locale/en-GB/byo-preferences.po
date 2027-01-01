@@ -43,6 +43,12 @@ msgstr "Grey"
 msgid "Background color"
 msgstr "Background colour"
 
+#: apps/preferences/src/desktop.rs
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screens.rs
+msgid "Colors"
+msgstr "Colours"
+
 #: apps/preferences/src/dock.rs
 #: apps/preferences/src/pages.rs
 msgid "Minimize windows into app icon"
@@ -52,19 +58,6 @@ msgstr "Minimise windows into app icon"
 #: apps/preferences/src/pages.rs
 msgid "Show logo in color"
 msgstr "Show logo in colour"
-
-#: apps/preferences/src/home.rs
-msgid "Auto-capitalization"
-msgstr "Auto-capitalisation"
-
-#: apps/preferences/src/home.rs
-#: apps/preferences/src/pages.rs
-msgid "Period shortcut"
-msgstr "Full stop shortcut"
-
-#: apps/preferences/src/home.rs
-msgid "Press the space bar twice to insert a period"
-msgstr "Press the space bar twice to insert a full stop"
 
 #: apps/preferences/src/looks.rs
 msgid "Multicolor"
@@ -169,6 +162,16 @@ msgid "buttons of windows side left right close minimize title bar"
 msgstr "buttons of windows side left right close minimize minimise title bar"
 
 #: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Auto-capitalization"
+msgstr "Auto-capitalisation"
+
+#: apps/preferences/src/pages.rs
+#: apps/preferences/src/screen_keys.rs
+msgid "Period shortcut"
+msgstr "Full stop shortcut"
+
+#: apps/preferences/src/pages.rs
 msgid "Pointer color"
 msgstr "Pointer colour"
 
@@ -185,6 +188,10 @@ msgstr "hdr brighter than white xdr edr wide gamut colors colours videos"
 #: apps/preferences/src/pointer.rs
 msgid "Their size and color can’t be changed"
 msgstr "Their size and colour can’t be changed"
+
+#: apps/preferences/src/screen_keys.rs
+msgid "Press the space bar twice to insert a period"
+msgstr "Press the space bar twice to insert a full stop"
 
 #: apps/preferences/src/undo.rs
 msgid "Accent Color"

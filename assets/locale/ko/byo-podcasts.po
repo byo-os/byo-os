@@ -693,6 +693,10 @@ msgstr "온라인으로 무료 오디오북 검색"
 msgid "Sends your search text to LibriVox"
 msgstr "검색어를 LibriVox로 보냅니다"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes}분"

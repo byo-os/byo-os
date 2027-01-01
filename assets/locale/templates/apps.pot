@@ -596,6 +596,26 @@ msgid "icons;symbols;pictograms;theme;names;design"
 msgstr ""
 
 #. The name of an app
+#: apps/installer/app.toml
+msgid "Install System"
+msgstr ""
+
+#. What kind of app it is
+#: apps/installer/app.toml
+msgid "System Installer"
+msgstr ""
+
+#. What an app is for
+#: apps/installer/app.toml
+msgid "Install this system on a disk"
+msgstr ""
+
+#. Words that people may search for to find this app, with semicolons between them. Others can be added
+#: apps/installer/app.toml
+msgid "install;setup;disk;live;linux"
+msgstr ""
+
+#. The name of an app
 #: apps/keyring/app.toml
 msgid "Passwords"
 msgstr ""
@@ -918,7 +938,7 @@ msgstr ""
 
 #. Words that people may search for to find this app, with semicolons between them. Others can be added
 #: apps/preferences/app.toml
-msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots"
+msgid "preferences;account;family;people;groups;sync;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;screensaver;sleep"
 msgstr ""
 
 #. The name of an app

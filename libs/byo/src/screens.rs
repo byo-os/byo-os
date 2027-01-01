@@ -46,6 +46,16 @@ pub fn is_phone(device: &str) -> bool {
     matches!(device, "phone" | "watch")
 }
 
+/// Whether it is a width and height in pixels, and how often there is a new picture, such as `1024x768@59.94` or `1024x768`
+pub fn is_mode(text: &str) -> bool {
+    let (size, rate) = text.split_once('@').unwrap_or((text, "60"));
+    let is_side = |side: &str| side.parse::<u16>().is_ok_and(|s| s > 0);
+    let is_size = size
+        .split_once('x')
+        .is_some_and(|(w, h)| is_side(w) && is_side(h));
+    is_size && rate.parse::<f32>().is_ok_and(|r| r > 0.0 && r < 1000.0)
+}
+
 /// Whether that says when a screen shows things that are brighter than white
 pub fn is_hdr(name: &str) -> bool {
     matches!(name, "auto" | "on" | "off")
@@ -261,7 +271,10 @@ pub struct Screen {
     pub id: String,
     /// What people call it
     pub name: String,
+    /// Without what a keyboard that is always there takes of it, see [`whole`](Self::whole)
     pub place: Place,
+    /// How much that is, at the bottom
+    pub inset: f64,
     /// Pixels of the screen for a logical one
     pub scale: f64,
     /// The same if everything had its normal size
@@ -273,6 +286,8 @@ pub struct Screen {
     pub of: Option<String>,
     /// It is a window, which people can close
     pub is_window: bool,
+    /// It is e-ink or so: white without any light, and slow
+    pub is_paper: bool,
     /// What it is on, such as `phone`. There is nothing for a desktop.
     pub device: Option<String>,
     /// Where a camera is, in logical pixels on this screen
@@ -287,14 +302,120 @@ pub struct Screen {
     pub headroom: f64,
     /// The colors that it has: `display-p3` or `bt2020`. There is nothing if it is `srgb`, or if nobody knows.
     pub gamut: Option<String>,
+    /// How many pixels it shows, and how often, such as `1024x768@60`, if that can be changed
+    pub mode: Option<String>,
+    /// All that it can show, and the best one first
+    pub modes: Vec<String>,
+    /// How many bits each pixel has, if that can be changed
+    pub depth: Option<u32>,
+    pub depths: Vec<u32>,
+    /// What draws: `gpu`, `software`, `plain`, `direct` or `simple`. See `SOFTWARE.md` of the compositor.
+    pub renderer: Option<String>,
+    /// All that someone could choose now
+    pub renderers: Vec<String>,
+    /// The name of the colors that everything is drawn with, such as `256`, see [`Colors::parse`]
+    pub colors: Option<String>,
+}
+
+/// How many colors there are, for those who want to draw something else with only a few
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Colors {
+    /// `u32::MAX` if it is all of them
+    pub count: u32,
+    /// There are only black, white and what is in between.
+    pub is_gray: bool,
+}
+
+impl Default for Colors {
+    fn default() -> Self {
+        Self {
+            count: u32::MAX,
+            is_gray: false,
+        }
+    }
+}
+
+impl Colors {
+    /// Reads what is in `colors` of a `screen`. What isn't known is as if it were all of them.
+    pub fn parse(name: &str) -> Self {
+        let of = |count, is_gray| Self { count, is_gray };
+        let number = |text: &str| text.parse::<u32>().ok();
+        match name {
+            "mono" => of(2, true),
+            "cga" => of(4, false),
+            "inks" => of(6, false),
+            "332" => of(256, false),
+            "444" => of(4096, false),
+            "555" => of(32_768, false),
+            "565" => of(65_536, false),
+            "8" | "16" | "64" | "256" => of(number(name).unwrap_or(u32::MAX), false),
+            _ => {
+                if let Some(count) = name.strip_prefix("gray").and_then(number) {
+                    return of(count, true);
+                }
+                if let Some(steps) = name.strip_prefix("color").and_then(number) {
+                    return of(steps.saturating_pow(3), false);
+                }
+                let Some(inks) = name.strip_prefix("inks:") else {
+                    return Self::default();
+                };
+                let mut all = inks.split(',').map(|ink| ink.trim_start_matches('#'));
+                let is_gray = |ink: &str| {
+                    let part = |at| ink.get(at..at + 2);
+                    part(0) == part(2) && part(2) == part(4)
+                };
+                let count = all.clone().count() as u32;
+                of(count, all.all(is_gray))
+            }
+        }
+    }
+
+    /// So few that there are no smooth edges, and most colors are a pattern of dots. That is what `few-colors:` is for.
+    pub fn is_few(self) -> bool {
+        self.count < if self.is_gray { 8 } else { 256 }
+    }
+
+    pub fn is_mono(self) -> bool {
+        self.count <= 2
+    }
 }
 
 impl Screen {
+    /// The colors that everything on it is drawn with
+    pub fn palette(&self) -> Colors {
+        self.colors
+            .as_deref()
+            .map(Colors::parse)
+            .unwrap_or_default()
+    }
+
+    /// Whether it is drawn without a GPU, so that large things that move are slow
+    pub fn is_software(&self) -> bool {
+        self.renderer.as_deref().is_some_and(|r| r != "gpu")
+    }
+
+    /// Nothing is blurred or mirrored behind glass.
+    pub fn is_flat(&self) -> bool {
+        matches!(
+            self.renderer.as_deref(),
+            Some("plain" | "direct" | "simple")
+        )
+    }
+
     /// The ID without the name of the compositor. Settings know it by this.
     pub fn key(&self) -> &str {
         self.id
             .split_once(':')
             .map_or(self.id.as_str(), |(_, id)| id)
+    }
+
+    /// All of it, also what a keyboard takes that is always there. It says how screens are next to each other, and what
+    /// kind of device it is.
+    pub fn whole(&self) -> Place {
+        Place {
+            height: self.place.height + self.inset,
+            ..self.place
+        }
     }
 
     pub fn is_phone(&self) -> bool {
@@ -303,7 +424,7 @@ impl Screen {
 
     /// It is wider than high now.
     pub fn is_wide(&self) -> bool {
-        self.place.width > self.place.height
+        self.place.width > self.whole().height
     }
 
     fn set(&mut self, props: &[Prop]) {
@@ -325,6 +446,7 @@ impl Screen {
                 "y" => self.place.y = number().unwrap_or(0.0),
                 "width" => self.place.width = number().unwrap_or(0.0),
                 "height" => self.place.height = number().unwrap_or(0.0),
+                "inset-bottom" => self.inset = number().unwrap_or(0.0),
                 "scale" => self.scale = number().unwrap_or(1.0),
                 "pixel-ratio" => self.base = number().unwrap_or(1.0),
                 "pixels" => {
@@ -334,6 +456,7 @@ impl Screen {
                 }
                 "main" => self.is_main = is_set,
                 "window" => self.is_window = is_set,
+                "paper" => self.is_paper = is_set,
                 "of" => self.of = value.map(str::to_owned),
                 "device" => self.device = value.and_then(device).map(str::to_owned),
                 "cutout" => self.cutout = value.and_then(|v| Place::parse(v, ' ')),
@@ -342,6 +465,22 @@ impl Screen {
                 }
                 "hdr-capable" => self.is_hdr_capable = is_set,
                 "hdr" => self.is_hdr = is_set,
+                "mode" => self.mode = value.filter(|v| is_mode(v)).map(str::to_owned),
+                "modes" => {
+                    let all = value.unwrap_or_default().split_whitespace();
+                    self.modes = all.filter(|m| is_mode(m)).map(str::to_owned).collect();
+                }
+                "depth" => self.depth = value.and_then(|v| v.parse().ok()),
+                "depths" => {
+                    let all = value.unwrap_or_default().split_whitespace();
+                    self.depths = all.filter_map(|d| d.parse().ok()).collect();
+                }
+                "renderer" => self.renderer = value.map(str::to_owned),
+                "renderers" => {
+                    let all = value.unwrap_or_default().split_whitespace();
+                    self.renderers = all.map(str::to_owned).collect();
+                }
+                "colors" => self.colors = value.map(str::to_owned),
                 "headroom" => self.headroom = number().unwrap_or(1.0).max(1.0),
                 "gamut" => {
                     let wide = value.filter(|v| matches!(*v, "display-p3" | "bt2020"));
@@ -372,6 +511,10 @@ pub struct Wanted {
     pub orientation: Option<String>,
     /// Instead of the one for all: `auto`, `on` or `off`
     pub hdr: Option<String>,
+    /// Instead of the best one, such as `1024x768@60`
+    pub mode: Option<String>,
+    /// How many bits each pixel should have
+    pub depth: Option<u32>,
 }
 
 impl Wanted {
@@ -403,6 +546,10 @@ impl Wanted {
                 .and_then(orientation)
                 .map(str::to_owned),
             hdr: value("hdr").filter(|h| is_hdr(h)).map(str::to_owned),
+            mode: value("mode").filter(|m| is_mode(m)).map(str::to_owned),
+            depth: value("depth")
+                .and_then(|d| d.parse().ok())
+                .filter(|d| (1..=32).contains(d)),
         })
     }
 
@@ -435,6 +582,12 @@ impl std::fmt::Display for Wanted {
         }
         if let Some(hdr) = &self.hdr {
             write!(f, " hdr={hdr}")?;
+        }
+        if let Some(mode) = &self.mode {
+            write!(f, " mode={mode}")?;
+        }
+        if let Some(depth) = self.depth {
+            write!(f, " depth={depth}")?;
         }
         Ok(())
     }
@@ -545,6 +698,35 @@ mod tests {
     }
 
     #[test]
+    fn how_many_colors() {
+        for (name, count, is_gray, is_few) in [
+            ("all", u32::MAX, false, false),
+            ("mono", 2, true, true),
+            ("gray4", 4, true, true),
+            ("gray16", 16, true, false),
+            ("color16", 4096, false, false),
+            ("16", 16, false, true),
+            ("256", 256, false, false),
+            ("565", 65_536, false, false),
+            ("inks:#000000,#ffffff,#ff8000", 3, false, true),
+            ("inks:#000000,#ffffff", 2, true, true),
+            ("something", u32::MAX, false, false),
+        ] {
+            let colors = Colors::parse(name);
+            assert_eq!(colors, Colors { count, is_gray }, "{name}");
+            assert_eq!(colors.is_few(), is_few, "{name}");
+        }
+        let mut screens = Screens::default();
+        let commands = "+screen c:a colors=mono renderer=plain renderers='gpu software plain'";
+        for command in crate::parser::parse(commands).unwrap() {
+            screens.apply(&command);
+        }
+        let screen = screens.iter().next().unwrap();
+        assert!(screen.palette().is_mono() && screen.is_software() && screen.is_flat());
+        assert_eq!(screen.renderers.len(), 3);
+    }
+
+    #[test]
     fn good_places_stay() {
         let mut places = [
             Place::new(0.0, 0.0, 1000.0, 600.0),
@@ -575,6 +757,18 @@ mod tests {
             assert!(same.iter().skip(i + 1).all(|b| !a.overlaps(b)), "{same:?}");
             assert!(same.iter().any(|b| a.touches(b)), "{same:?}");
         }
+    }
+
+    #[test]
+    fn a_keyboard_takes_a_part_of_a_screen() {
+        let mut screens = Screens::default();
+        let text = "+screen s x=0 y=0 width=600 height=400 inset-bottom=300 main";
+        for command in parse(text).unwrap() {
+            screens.apply(&command);
+        }
+        let screen = screens.main().unwrap();
+        assert_eq!(screen.place, Place::new(0.0, 0.0, 600.0, 400.0));
+        assert_eq!(screen.whole(), Place::new(0.0, 0.0, 600.0, 700.0));
     }
 
     #[test]
@@ -724,6 +918,23 @@ mod tests {
         let line = "dp-1 scale=2 hdr=auto";
         assert_eq!(Wanted::parse(line).unwrap().to_string(), line);
         assert_eq!(Wanted::parse("dp-1 hdr=bright").unwrap().hdr, None);
+    }
+
+    #[test]
+    fn sizes_and_colors() {
+        let mut screens = Screens::default();
+        let commands = "+screen c:a mode=1024x768@60 modes=\"1024x768@60 640x480@59.94 wrong\" depth=16 depths=\"32 16 8\"";
+        for command in parse(commands).unwrap() {
+            assert!(screens.apply(&command));
+        }
+        let a = screens.get("c:a").unwrap();
+        assert_eq!(a.mode.as_deref(), Some("1024x768@60"));
+        assert_eq!(a.modes, ["1024x768@60", "640x480@59.94"]);
+        assert_eq!((a.depth, &*a.depths), (Some(16), &[32, 16, 8][..]));
+        let line = "vga-1 mode=640x480@59.94 depth=8";
+        assert_eq!(Wanted::parse(line).unwrap().to_string(), line);
+        let wrong = Wanted::parse("vga-1 mode=large depth=0").unwrap();
+        assert_eq!((wrong.mode, wrong.depth), (None, None));
     }
 
     #[test]

@@ -1023,6 +1023,8 @@ mod tests {
             (Ask, "link", "grant"),
             (Ask, "link", "pass"),
             (Ask, "locker", "note"),
+            (Ask, "locker", "set-up"),
+            (Ask, "locker", "forget"),
             (Start, "foot", ""),
             (End, "app-x", ""),
             (Set, "PATH", ""),
@@ -1085,6 +1087,8 @@ mod tests {
             ("folders", "share"),
             ("backup", "restore"),
             ("locker", "note"),
+            ("locker", "set-up"),
+            ("locker", "forget"),
         ] {
             assert!(!app.may("p", Ask, what, part, "x"), "{what}?{part}");
         }
@@ -1127,6 +1131,9 @@ mod tests {
         let settings = access("app-byo-preferences");
         assert!(settings.may("p", Ask, "link", "grant", "devices"));
         assert!(!settings.may("p", Make, "elevation", "", ""));
+        assert!(settings.may("p", Ask, "locker", "set-up", "lock"));
+        assert!(!settings.may("p", Ask, "locker", "note", "lock"));
+        assert!(!center.may("p", Ask, "locker", "set-up", "lock"));
     }
 
     #[test]

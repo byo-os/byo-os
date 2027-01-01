@@ -26,7 +26,7 @@ const AROUND: f32 = 11.0;
 const LEAST: f32 = 40.0;
 const SIGN: f32 = 12.0;
 
-/// The arrows, and what `NumberBox` calls them
+/// The arrows, and what they are called as long as `NumberBox` hasn’t said it in the language of Windows, see [`super::Bench`]
 const PARTS: [(&str, &str, bool); 2] = [
     ("\u{e70e}", "Increase", true),
     ("\u{e70d}", "Decrease", false),
@@ -158,7 +158,12 @@ impl Kind for Stepper {
         }
     }
 
-    fn set(&self, props: Props, _env: &Env) -> Result<()> {
+    fn set(&self, props: Props, env: &Env) -> Result<()> {
+        if let Some(names) = env.arrows.get() {
+            for (button, name) in self.buttons.iter().zip(names) {
+                AutomationProperties::SetName(&button.element()?, name)?;
+            }
+        }
         let text = props.get("text");
         self.has_field.set(Some(text.is_some()));
         self.field.SetText(text.unwrap_or_default())?;

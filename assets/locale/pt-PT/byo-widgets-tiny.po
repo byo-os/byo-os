@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_PT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/tiny/src/moon.rs
+msgid "New Moon"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Crescent"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "First Quarter"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waxing Gibbous"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full Moon"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Gibbous"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Last Quarter"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Waning Crescent"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "{share} illuminated"
+msgstr ""
+
+#: services/widgets/tiny/src/moon.rs
+msgid "Full moon in {count} day"
+msgid_plural "Full moon in {count} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/widgets/tiny/src/photo.rs
+msgid "No Photos"
+msgstr "Nenhuma fotografia"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Timer"
+msgstr "Temporizador"
+
+#: services/widgets/tiny/src/timer.rs
+msgid "The timer for {count} minute has ended."
+msgid_plural "The timer for {count} minutes has ended."
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Time’s Up"
+msgstr ""
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Start Again"
+msgstr ""
+
+#: services/widgets/tiny/src/timer.rs
+msgid "Button {number, number}"
+msgstr ""
+
+#: services/widgets/tiny/src/timer.rs
+msgctxt "minutes"
+msgid "min"
+msgstr ""
+
+#: services/widgets/tiny/src/word.rs
+msgid "WORD OF THE DAY"
+msgstr ""
+
+#: services/widgets/tiny/src/word.rs
+msgid "Get a dictionary in the app Dictionary to see what it means."
+msgstr ""

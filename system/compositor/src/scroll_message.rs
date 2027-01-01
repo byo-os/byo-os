@@ -160,7 +160,7 @@ fn reveal(
             && let Ok((props, block, node, transform)) = texts.get(entity)
         {
             let content = props.content.as_deref().unwrap_or_default();
-            rect = caret_in_window(content, block, node, transform, index);
+            rect = caret_in_window(content, block, node, transform, (index, false));
         }
         let positions = || -> Vec<Vec2> {
             let all = parents.iter_ancestors(entity);

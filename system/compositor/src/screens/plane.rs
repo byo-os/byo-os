@@ -5,20 +5,20 @@
 
 use bevy::app::Propagate;
 use bevy::camera::{Hdr, RenderTarget, RenderTargetInfo};
-use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::entity::EntityHashMap;
 use bevy::math::Affine2;
-use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
 use bevy::reflect::structs::Struct;
-use bevy::render::render_resource::{TextureFormat, TextureUsages};
 use bevy::ui::{
     CalculatedClip, ComputedUiRenderTargetInfo, ComputedUiTargetCamera, UiGlobalTransform,
 };
 use bevy::window::{PrimaryWindow, RequestRedraw, WindowRef};
+use wgpu_types::{TextureFormat, TextureUsages};
 
 use super::{BEYOND, Plane, Screen, Screens, Source, Turned, Turns};
+use crate::gpu::{HasBloom, only_ui};
 use crate::plugin::WorldScale;
+use crate::props::view::ViewProps;
 use crate::render::detail::{Drawing, Raster};
 use crate::render::group::aabb;
 use crate::render::layer::LayerRender;
@@ -59,7 +59,7 @@ impl ShowsPart {
         Self {
             at,
             offset: screen.drawn(plane.density).min - plane.min.as_vec2(),
-            ratio: plane.density / screen.shown,
+            ratio: plane.density / screen.in_window(),
             most: if plane.is_hdr {
                 screen.light.limit()
             } else {
@@ -84,7 +84,7 @@ pub fn fit_plane(
             &mut Camera,
             Option<&mut RenderTarget>,
             Option<&Drawing>,
-            (Has<Hdr>, Has<Bloom>),
+            (Has<Hdr>, HasBloom),
         ),
         With<MainCamera>,
     >,
@@ -213,9 +213,7 @@ pub fn fit_plane(
     for (window, shows) in wanted {
         commands.spawn((
             Camera2d,
-            Tonemapping::None,
-            DebandDither::Disabled,
-            Msaa::Off,
+            only_ui(),
             Camera {
                 // After the main one
                 order: 10,
@@ -237,7 +235,7 @@ fn format(is_hdr: bool) -> TextureFormat {
 
 /// What the main camera draws into. It is also copied from, for those who get pictures.
 fn picture(size: UVec2, format: TextureFormat) -> Image {
-    use bevy::render::render_resource::{Extent3d, TextureDimension};
+    use wgpu_types::{Extent3d, TextureDimension};
     let size = Extent3d {
         width: size.x.max(1),
         height: size.y.max(1),
@@ -256,34 +254,48 @@ fn picture(size: UVec2, format: TextureFormat) -> Image {
     image
 }
 
+/// What something at the top level says about that itself, and whether it is on all screens
+type On<'a> = (Option<&'a ViewProps>, bool);
+
 /// Which pixels something at the top level is laid out in
-fn space(screens: &Screens, plane: &Plane, node: Option<&ByoNode>, is_everywhere: bool) -> Rect {
-    if is_everywhere {
+fn space(screens: &Screens, plane: &Plane, node: Option<&ByoNode>, on: On) -> Rect {
+    if on.1 {
         return plane.rect();
     }
     let screen = screens.of(node);
-    screen.map_or_else(|| plane.rect(), |s| s.drawn(plane.density))
+    screen.map_or_else(|| plane.rect(), |s| left_for(s, node, on, plane.density))
+}
+
+/// What something at the top level has of its screen, in pixels that are drawn
+fn left_for(screen: &Screen, node: Option<&ByoNode>, on: On, density: f32) -> Rect {
+    let mut rect = screen.drawn(density);
+    if !on.0.is_some_and(|v| v.whole_screen) && !screen.is_whole_for(node) {
+        rect.max.y = (screen.rest().bottom() * f64::from(density)).round() as f32;
+    }
+    rect
 }
 
 /// PostUpdate system: Bevy has just said that what is at the top level has all that is drawn. It
-/// only has its screen.
+/// only has its screen, or what is left of that above a keyboard.
 pub fn fit_roots(
     screens: Res<Screens>,
     mut roots: Query<(
         &Propagate<ComputedUiTargetCamera>,
         &mut Propagate<ComputedUiRenderTargetInfo>,
         Option<&ByoNode>,
-        Has<OnAllScreens>,
+        (Option<&ViewProps>, Has<OnAllScreens>),
     )>,
 ) {
-    let Some(plane) = screens.plane() else {
-        return;
-    };
-    for (camera, mut info, node, is_everywhere) in &mut roots {
+    let only = screens.main().filter(|main| main.inset.is_some());
+    for (camera, mut info, node, on) in &mut roots {
         if camera.0.get() != screens.camera {
             continue;
         }
-        let size = space(&screens, plane, node, is_everywhere).size();
+        let size = match (screens.plane(), only) {
+            (Some(plane), _) => space(&screens, plane, node, on).size(),
+            (None, Some(only)) if !on.1 => left_for(only, node, on, only.shown).size(),
+            _ => continue,
+        };
         // Bevy has no other way to do this.
         let info = &mut info.bypass_change_detection().0;
         let field = info.field_mut("physical_size");
@@ -316,7 +328,7 @@ pub fn shift(
             Entity,
             &Propagate<ComputedUiTargetCamera>,
             Option<&ByoNode>,
-            Has<OnAllScreens>,
+            (Option<&ViewProps>, Has<OnAllScreens>),
         ),
         With<Node>,
     >,
@@ -326,8 +338,8 @@ pub fn shift(
 ) {
     let mut old = std::mem::take(&mut shifts.0);
     if let Some(plane) = screens.plane() {
-        for (root, camera, node, is_everywhere) in &roots {
-            let by = space(&screens, plane, node, is_everywhere).min;
+        for (root, camera, node, on) in &roots {
+            let by = space(&screens, plane, node, on).min;
             if camera.0.get() != screens.camera || by == Vec2::ZERO {
                 continue;
             }
@@ -440,7 +452,7 @@ pub(super) struct Anchor(String);
 
 /// From the middle of the main screen to that of something else, in 3D space
 fn away(main: &Screen, middle: Vec2, scale: f32) -> Vec3 {
-    let by = middle - Vec2::new(main.width(), main.height()) / 2.0;
+    let by = middle - Vec2::new(main.width(), main.rest().height as f32) / 2.0;
     Vec3::new(by.x, -by.y, 0.0) * scale
 }
 
@@ -459,7 +471,7 @@ pub fn place_layers(
     };
     let place = |s: &Screen| {
         let corner = Vec2::new(s.place.x as f32, s.place.y as f32);
-        let middle = corner + Vec2::new(s.width(), s.height()) / 2.0;
+        let middle = corner + Vec2::new(s.width(), s.rest().height as f32) / 2.0;
         Transform::from_translation(away(main, middle, scale.0))
     };
     for (_, anchor, mut transform) in &mut anchors {
@@ -518,8 +530,14 @@ pub fn frame_layers(
             let middle = rect.center() / plane.density;
             (rect.height() / plane.density, away(main, middle, scale.0))
         }
-        _ => match windows.single() {
-            Ok(window) => (window.height(), Vec3::ZERO),
+        (_, main) => match windows.single() {
+            Ok(window) => {
+                let middle = main.map_or(Vec3::ZERO, |main| {
+                    let whole = Vec2::new(main.width(), main.height());
+                    away(main, whole / 2.0, scale.0)
+                });
+                (window.height(), middle)
+            }
             Err(_) => return,
         },
     };

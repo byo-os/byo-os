@@ -28,6 +28,7 @@ window-button-height = 18
 window-frame-width = 4
 window-frame-corners = "notches"
 window-animation = "none"
+window-drag = "frame"
 window-zoom = "fill"
 scroll-bars = "always"
 overscroll = "off"

@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "Lista de seguimiento"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Permitido"
 
@@ -596,6 +597,10 @@ msgstr "Mínimo en 90 días"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "Tipo anterior"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

@@ -6,6 +6,7 @@ use std::sync::Arc;
 use byo_compositor::engine::{BoxLook, Element, Look, NodeId, Rgba, Text};
 use byo_host_win32::geometry::Rounded;
 use byo_host_win32::scene::Scene;
+use byo_host_win32::widgets::Props;
 
 use crate::plan::{Item, Node, Portion, Rect, union};
 use crate::widgets;
@@ -105,7 +106,7 @@ pub fn node(element: &Element) -> Node {
         }
         Look::Text(text) => node.below = letters(text),
         Look::Widget(widget) => {
-            node.is_native = widgets::is_native(&widget.name);
+            node.is_native = widgets::is_native(&widget.name, Props(&widget.props));
             node.takes_pointers = widgets::takes_pointers(&widget.name);
         }
     }

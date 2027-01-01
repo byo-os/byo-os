@@ -164,6 +164,8 @@ struct Keyboard {
     height: f64,
     /// So much of that at its top is for candidates. It can be 0.
     strip: f64,
+    /// Where that is on the screen, and how wide, if it isn't right above the bottom
+    at: Option<[f64; 3]>,
 }
 
 pub struct Service {
@@ -1264,6 +1266,9 @@ impl Service {
                     if has(&props, "keyboard") {
                         let side = |name| number(&props, name).unwrap_or(0.0);
                         let (height, strip) = (side("bottom"), side("candidates"));
+                        let at = get(&props, "candidates-at").unwrap_or_default();
+                        let at: Vec<f64> = at.split(' ').filter_map(|n| n.parse().ok()).collect();
+                        let at = <[f64; 3]>::try_from(at).ok();
                         let id = id.to_string();
                         let screen = get(&props, "screen").unwrap_or_default().to_owned();
                         self.keyboard = Some(Keyboard {
@@ -1271,6 +1276,7 @@ impl Service {
                             screen,
                             height,
                             strip,
+                            at,
                         });
                     }
                 }
@@ -1378,9 +1384,12 @@ impl Service {
         let covered = keyboard.map_or(0.0, |k| k.height);
         let area = area_of(screens, on, main);
         let strip = keyboard.filter(|k| k.strip > 0.0).map(|k| Strip {
-            y: area.y + (area.height - covered).max(0.0) - corner.1,
+            y: area.y + k.at.map_or((area.height - covered).max(0.0), |at| at[1]) - corner.1,
             height: k.strip,
-            across: has_several.then_some((area.x - corner.0, area.width)),
+            across: match k.at {
+                Some([x, _, width]) => Some((area.x + x - corner.0, width)),
+                None => has_several.then_some((area.x - corner.0, area.width)),
+            },
             device: device_of(screens, on),
         });
         // The one that a caret is on, if that can be another one than that of the keyboard

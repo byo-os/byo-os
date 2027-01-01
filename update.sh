@@ -26,6 +26,7 @@ cd "$(dirname "$0")"
   # Everything works without these, such as when there is no network.
   echo "==> Fonts and icons"
   sh assets/fonts/fetch.sh || echo "Going on without these fonts." >&2
+  sh assets/fonts/fetch-tuned.sh || echo "Going on without letters in whole pixels." >&2
   if sh assets/nudge/fetch.sh; then
     link=${XDG_DATA_HOME:-$HOME/.local/share}/icons/Nudge
     if [ -n "$user" ] || [ "$(readlink "$link" || :)" = "$PWD/assets/nudge/icons/Nudge" ]; then

@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "परेशान न करें"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "कम पावर"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "लॉग आउट करें"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "ज़बरदस्ती बंद करें"
 
@@ -258,6 +270,10 @@ msgstr "विंडो"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "क्विक सेटिंग्ज़"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

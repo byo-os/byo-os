@@ -37,6 +37,8 @@ const MAX_SIDE: u32 = 16384;
 /// The theme that people have chosen, or that of the system until someone says so
 static CHOSEN: RwLock<String> = RwLock::new(String::new());
 const DEFAULT: &str = "Nudge";
+/// Our own theme, which has everything
+pub const USUAL: &str = DEFAULT;
 
 /// The same for symbols, such as those in toolbars, which is a choice of its own
 static SYMBOLS: RwLock<String> = RwLock::new(String::new());
@@ -146,14 +148,21 @@ impl Index {
     }
 }
 
+/// Whether a theme for apps has symbols in the same style, in several colors
+pub fn is_our_theme(theme: &str) -> bool {
+    [DEFAULT, FLAT].contains(&theme)
+}
+
 /// Whether people have chosen symbols of one color, that of the text around them
 pub fn is_monochrome() -> bool {
-    chosen_symbols() == MONOCHROME || system_symbols().is_some()
+    let name = chosen_symbols();
+    let is_symbolic = |(folder, _): &(PathBuf, u32)| folder.ends_with("symbolic");
+    name == MONOCHROME || system_symbols().is_some() || symbols(&name).iter().any(is_symbolic)
 }
 
 /// The theme that symbols are from, if it isn't one of ours, but one of freedesktop.org. What it lacks is as in ours with one color.
 fn system_symbols() -> Option<String> {
-    Some(chosen_symbols()).filter(|name| !name.starts_with(DEFAULT))
+    Some(chosen_symbols()).filter(|name| !name.starts_with(DEFAULT) && symbols(name).is_empty())
 }
 
 /// Where such a theme has one of these names of an icon, such as `sf:plus fd:list-add`. Those that the program gives count more than
@@ -511,13 +520,13 @@ pub fn themes_for_files() -> Vec<String> {
 
 /// The same for symbols
 pub fn themes_of_symbols() -> Vec<String> {
-    let first = match system_symbols() {
-        Some(_) => MONOCHROME.to_owned(),
-        None => chosen_symbols(),
-    };
-    let mut all = vec![first];
-    if all[0] != DEFAULT {
-        all.push(DEFAULT.to_owned());
+    let mut all = Vec::new();
+    all.extend(system_symbols().is_none().then(chosen_symbols));
+    // What another theme lacks should have one color, too.
+    for (name, counts) in [(MONOCHROME, is_monochrome()), (DEFAULT, true)] {
+        if counts && !all.iter().any(|t| t == name) {
+            all.push(name.to_owned());
+        }
     }
     all
 }
@@ -910,14 +919,36 @@ fn decode_pixels(data: &[u8]) -> Result<Picture, Box<dyn std::error::Error>> {
     Ok(image.into())
 }
 
+/// A drawing of someone else, an SVG with `size` pixels at its longer side. It can't have pictures in it, as it could say
+/// which files there are otherwise.
+pub fn drawing(svg: &str, size: u32) -> Option<Picture> {
+    let resolvers = usvg::Resolvers {
+        image_href: usvg::ImageHrefResolver {
+            resolve_data: Box::new(|_, _, _, _| None),
+            resolve_string: Box::new(|_, _, _| None),
+        },
+    };
+    let options = usvg::Options::default();
+    let tree = usvg::Tree::from_data(svg.as_bytes(), &options, &resolvers).ok()?;
+    draw_tree(&tree, size, false).ok()
+}
+
 fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn std::error::Error>> {
     let tree = usvg::Tree::from_data(data, &usvg::Options::default(), &Default::default())?;
+    draw_tree(&tree, size, is_symbolic)
+}
+
+fn draw_tree(
+    tree: &usvg::Tree,
+    size: u32,
+    is_symbolic: bool,
+) -> Result<Picture, Box<dyn std::error::Error>> {
     let scale = size as f32 / tree.size().width().max(tree.size().height());
     let side = |length: f32| (length * scale).round().max(1.0) as u32;
     let (width, height) = (side(tree.size().width()), side(tree.size().height()));
     let mut pixels = tiny_skia::Pixmap::new(width, height).ok_or("too large")?;
     let transform = tiny_skia::Transform::from_scale(scale, scale);
-    resvg::render(&tree, transform, &mut pixels.as_mut());
+    resvg::render(tree, transform, &mut pixels.as_mut());
     // Such as one that is only text, which isn't drawn. Something else is better than nothing.
     if pixels.pixels().iter().all(|pixel| pixel.alpha() == 0) {
         return Err("nothing in it can be drawn".into());

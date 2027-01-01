@@ -22,3 +22,51 @@ msgstr "Tastiera su schermo"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Vai"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Correggi"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Riscrivi"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Rendi conciso"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Rendi amichevole"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Rendi professionale"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Mobile"

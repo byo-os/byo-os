@@ -642,5 +642,9 @@ msgstr "यहाँ से बोलें"
 msgid "Text Appearance"
 msgstr "टेक्स्ट का रूप"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "हाइलाइट"

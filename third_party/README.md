@@ -11,8 +11,11 @@ own licenses.
   seemed to be longer than it is. The change is in `src/measurement.rs`, and used in `src/widget/text.rs` and
   `src/layout/ui_surface.rs`, marked with `BYO/OS`.
   What begins at the right (`direction`) also scrolled to the wrong side, which is repaired in `src/layout/mod.rs`.
+- `bevy_text` also draws letters whose pixels are all or nothing if `font_smoothing` is `None`, for screens with few
+  colors. See `src/hard.rs` and `src/tuned.rs`, which are only ours.
 - `parley` 0.11.1: a line with several fonts was measured too short if a later one has ligatures, such as “مُشغَّلاً” after an
-  Arabic word, as the letters of others were skipped. The change is in `src/layout/line_break.rs`, marked with `BYO/OS`.
+  Arabic word, as the letters of others were skipped. The change is in `src/layout/line_break.rs`, marked with `BYO/OS`. With
+  `LayoutContext::has_whole_advances`, glyphs are as wide as a whole number of pixels, for letters without smooth edges.
 
 Each copy is the published crate with `<name>.patch`, made by `patch.sh`. After changing a copy, run `./patch.sh --save`,
 which writes its patch again. `./patch.sh --check` says whether both are the same, also in CI. For a new version of Bevy or Parley,

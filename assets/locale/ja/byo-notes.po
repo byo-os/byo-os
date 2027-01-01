@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "新規メモ"
 
@@ -112,6 +113,7 @@ msgstr "完全に削除"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "メモ"
 
@@ -305,6 +307,18 @@ msgstr "完全に削除できるのは、削除済みのメモだけです。"
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "このフォルダーは削除できません。"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "メモなし"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "メモ"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

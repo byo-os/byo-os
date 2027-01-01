@@ -9,9 +9,10 @@ use byo_kit::out::{SharedOut, options, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 use byo_kit::tr;
+use byo_kit::tr_later;
 
 use crate::looks::percent;
-use crate::parts::{card, select, slider_with_mark, wide_row};
+use crate::parts::{card, row, select, slider_with_mark, wide_row};
 use crate::screens::Displays;
 use crate::settings::Settings;
 
@@ -75,14 +76,21 @@ fn ends(real: Option<Real>) -> (f64, f64) {
 pub fn note(real: Option<Real>, scale: f64) -> String {
     let own = recommended(real);
     let shown = match (scale - own).abs() <= CLOSE {
-        true => format!("{} (Recommended)", percent(scale)),
-        false => format!("{} ({} recommended)", percent(scale), percent(own)),
+        true => tr!("{scale} (Recommended)", scale = percent(scale)),
+        false => tr!(
+            "{scale} ({own} recommended)",
+            scale = percent(scale),
+            own = percent(own)
+        ),
     };
     match real {
         Some((width, height, _)) => {
             let side = |pixels: f64| (pixels / scale).round();
             let (width, height) = (side(width), side(height));
-            format!("{shown}\nLooks like {width} × {height}")
+            format!(
+                "{shown}\n{}",
+                tr!("Looks like {width} × {height}", width, height)
+            )
         }
         None => shown,
     }
@@ -173,8 +181,94 @@ pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mu
                 select("opt-display-rendering", options, chosen, page);
             },
         );
+        screens.draw_modes(settings, page);
+        draw_renderer(screens, settings, page);
         screens.draw_hdr(settings, page);
     });
+}
+
+/// The names of what can draw, and of colors, as they are kept
+const RENDERERS: [(&str, &str); 5] = [
+    ("gpu", tr_later!("Graphics Processor")),
+    ("software", tr_later!("Software")),
+    ("plain", tr_later!("Software, without Transparency")),
+    ("direct", tr_later!("Software, without Compositing")),
+    ("simple", tr_later!("Software, Simplified")),
+];
+const COLORS: [(&str, &str); 9] = [
+    ("auto", tr_later!("Automatic")),
+    ("all", tr_later!("Millions")),
+    ("565", tr_later!("Thousands")),
+    ("256", "256"),
+    ("16", "16"),
+    ("cga", "4"),
+    ("gray16", tr_later!("16 Grays")),
+    ("gray4", tr_later!("4 Grays")),
+    ("mono", tr_later!("Black and White")),
+];
+
+const SIZES_OF_PIXELS: [(&str, &str); 4] = [
+    ("1", tr_later!("Normal")),
+    ("2", "2 × 2"),
+    ("3", "3 × 3"),
+    ("4", "4 × 4"),
+];
+
+/// What draws everything, and how many colors it has. Both change at once.
+fn draw_renderer(screens: &Displays, settings: &Settings, page: &mut Page) {
+    let possible = screens.renderers();
+    if possible.is_empty() {
+        // The compositor doesn't know about it.
+        return;
+    }
+    let list = |all: &[(&str, &str)]| {
+        let lines: Vec<_> = all
+            .iter()
+            .map(|(key, name)| format!("{key}={name}"))
+            .collect();
+        lines.join("\n")
+    };
+    let mut all = vec![("auto", tr!("Automatic"))];
+    let known = RENDERERS
+        .iter()
+        .filter(|(key, _)| possible.iter().any(|p| p == key));
+    all.extend(known);
+    let chosen = |key: &str, all: &[(&str, &str)]| {
+        let own = settings.get(key);
+        let known = all.iter().find(|(key, _)| *key == own);
+        known.unwrap_or(&all[0]).0.to_owned()
+    };
+    let now = chosen("display-renderer", &all);
+    row("display-renderer-r", tr!("Rendering"), "", page, |page| {
+        select("opt-display-renderer", &list(&all), &now, page);
+    });
+    let now = chosen("display-colors", &COLORS);
+    let about = tr!("Show everything with fewer colors");
+    row(
+        "display-colors-r",
+        tr!("Limit colors"),
+        about,
+        page,
+        |page| {
+            select("opt-display-colors", &list(&COLORS), &now, page);
+        },
+    );
+    let now = chosen("display-pixel-size", &SIZES_OF_PIXELS);
+    let about = tr!("Draw fewer, larger pixels, as on old displays");
+    row(
+        "display-pixel-size-r",
+        tr!("Pixel size"),
+        about,
+        page,
+        |page| {
+            select(
+                "opt-display-pixel-size",
+                &list(&SIZES_OF_PIXELS),
+                &now,
+                page,
+            );
+        },
+    );
 }
 
 /// While someone moves the slider. Everything changes with it, so that has to wait until it is let go.

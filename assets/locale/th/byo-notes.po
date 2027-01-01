@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "โน้ตใหม่"
 
@@ -112,6 +113,7 @@ msgstr "ลบถาวร"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "โน้ต"
 
@@ -305,6 +307,18 @@ msgstr "ลบถาวรได้เฉพาะโน้ตที่ลบแ
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "ลบโฟลเดอร์นี้ไม่ได้"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "ไม่มีโน้ต"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "โน้ต"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

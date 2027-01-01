@@ -249,3 +249,105 @@ fn one_can_be_from_another_theme() {
     assert!(other.contains("background-image-color"), "{other}");
     assert_ne!(icons::chosen_symbols(), "NudgeMonochrome");
 }
+
+#[test]
+fn some_are_drawn_by_others() {
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    say(
+        &mut icons,
+        "+app-icon apps:app-icon-clock name='fd:clock' ?expand 0 a:x kind=icon name=app:clock size=32",
+    );
+    assert!(written().contains("+view i1-in"));
+    say(&mut icons, "+live-icon widgets:live-clock for=clock");
+    let live = written();
+    assert!(live.contains("-view i1-in"), "{live}");
+    assert!(
+        live.contains("+widget-view i1-in icon=clock size=32"),
+        "{live}"
+    );
+    // Another theme shows what it has itself.
+    say(
+        &mut icons,
+        "?expand 1 a:y kind=icon name=app:clock size=32 icon-theme=Nudge",
+    );
+    assert!(!written().contains("widget-view"));
+    say(&mut icons, "+appearance x:look app-icon-shape=circle");
+    let round = written();
+    assert!(
+        round.contains("-widget-view i1-in") && round.contains("shape=circle"),
+        "{round}"
+    );
+    say(&mut icons, "-live-icon widgets:live-clock");
+    let usual = written();
+    assert!(
+        usual.contains("-widget-view i1-in") && usual.contains("+view i1-in"),
+        "{usual}"
+    );
+}
+
+#[test]
+fn others_can_have_icons_on_tiles() {
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    // What is inside is there without the sets, and tiles are for pictures only.
+    say(
+        &mut icons,
+        "?expand 0 w:a kind=icon name='calendar:40+JAN' size=32 tile",
+    );
+    assert!(written().contains("::_ {"));
+    say(
+        &mut icons,
+        "?expand 1 w:b kind=icon name=mime:text/plain size=32 tile background='#102030'",
+    );
+    let plain = written();
+    assert!(
+        plain.contains("s=64,v=64") && !plain.contains("background-image-"),
+        "{plain}"
+    );
+    // It gets the shape of people, as those of apps.
+    say(&mut icons, "+appearance x:look app-icon-shape=circle");
+    let round = written();
+    assert!(
+        round.contains("s=64,v=64") && round.contains("+view i2-in"),
+        "{round}"
+    );
+}
+
+/// Draws some for people to look at: `BYO_LOOK=<folder> cargo test -p byo-icons -- --ignored look`
+#[test]
+#[ignore]
+fn look_at_tiles() {
+    let folder = std::path::PathBuf::from(std::env::var_os("BYO_LOOK").expect("a folder"));
+    let names = [
+        "calendar:1+JAN",
+        "calendar:31+DEC",
+        "calendar:17+JUL",
+        "calendar:8+MAY",
+        "calendar:28+FEB",
+        "sf:sun.max.fill fd:weather-clear",
+        "sf:cloud.moon.rain.fill fd:weather-showers-scattered",
+        "sf:cloud.bolt.rain.fill fd:weather-storm",
+        "sf:cloud.fog.fill fd:weather-fog",
+    ];
+    for theme in ["Nudge", "NudgeFlat", "Adwaita"] {
+        for shape in [Shape::None, Shape::Squircle] {
+            for (i, name) in names.iter().enumerate() {
+                let themes = [Some(theme.to_owned()), None];
+                let back = (i > 4).then_some([0x3f, 0x8f, 0xe0]);
+                let tile = Tile {
+                    shape: None,
+                    background: back,
+                };
+                let tiles = Tiles {
+                    shape,
+                    is_shaded: true,
+                    ..Tiles::default()
+                };
+                let picture = on_tile(name, 128, &themes, &tile, tiles).expect(name);
+                let file = folder.join(format!("{theme}-{shape:?}-{i}.png"));
+                std::fs::write(file, picture.to_png().unwrap()).unwrap();
+            }
+        }
+    }
+}

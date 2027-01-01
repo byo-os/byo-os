@@ -15,6 +15,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 | `accent` | in the accent color, if people have chosen one, as in toolbars |
 | `icon-theme`, `symbol-theme` | other [themes](#themes) for this one, to show what they look like |
 | `app-icon-shape` | another [shape](#shapes) for this one |
+| `tile`, `background` | it [looks like that of an app](#icons-that-look-like-those-of-apps), and the color behind it |
 | `hidden` | |
 
 ## Names
@@ -53,6 +54,9 @@ the folder can be `symbolic`, for SVG files in one color, or `scalable`, for SVG
 picture: an app could be on a [tile](#shapes), so whoever wants its icon makes an `icon` object. In Rust, `Page::any_icon` takes both names and pictures
 like `$img(…)`, which windows have if their app isn't known.
 
+Some apps have icons that change by themselves, such as Calendar with its day. `byo-widgets` says which with `live-icon` objects, and draws them in
+a `widget-view` in the place of the picture, see [`WIDGETS.md`](../widgets/WIDGETS.md#icons-of-apps). An icon with an `icon-theme` of its own is always the usual one.
+
 What these are drawn from is in `app-icon` objects of `byo-apps`. Only `byo-icons` may observe them, and only `byo-apps` may make them (`firewall.toml`):
 
 ```
@@ -77,6 +81,12 @@ Phones have all icons in the same shape. People can have that, too, which is in 
 - An icon that is a tile already, with one color all around, only gets the other shape. Its own color goes up to the edges, whatever people have chosen.
 - Files, folders and symbols never have tiles, nor do windows whose app isn't known.
 
+### Icons that look like those of apps
+
+With `tile`, an `icon` is drawn as if it was that of an app: from the icon theme, also if it is a symbol, and on the tile that people have chosen, with
+`background` behind it instead of a color that is found. This is for icons of apps that change, see [`WIDGETS.md`](../widgets/WIDGETS.md#icons-of-apps).
+Here, `calendar:17+JUL` is a sheet of a calendar, too: that of the day from the set (`sf:17.calendar`), with the month written into its red bar (`calendar.rs`).
+
 ## Themes
 
 People choose icons for two things in the settings, which are in the [`appearance`](../DESKTOP.md) object. Which one counts follows from the name:
@@ -84,7 +94,7 @@ People choose icons for two things in the settings, which are in the [`appearanc
 | | For | Names | Ours |
 |---|---|---|---|
 | `icon-theme` | apps, files and folders | `app:`, `mime:`, and `fd:` for those | `Nudge`, `NudgeFlat` |
-| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome` |
+| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome`, `Material` |
 
 - An icon theme can be any that is installed. Whatever it doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at
   a time, and then in the usual ones. The theme Nudge has its own order.
@@ -94,6 +104,8 @@ People choose icons for two things in the settings, which are in the [`appearanc
 - On macOS and iOS, `symbol-theme=System` has the SF Symbols of the system, which that draws for us (`sf_symbols` in `libs/kit`). Apps there use it in the look
   of the platform. None of them are in our files, as Apple only allows them on its own systems. On Windows, it has those of the font `Segoe Fluent Icons`
   (`windows_symbols`), in the same way.
+- `symbol-theme=Material` has the Material Symbols of Google, for apps on Android. `assets/symbols/material.txt` says which stand for which names, and
+  `make.py` there makes the files.
 - Symbols that a theme doesn't have are those of Nudge, in one color if the theme isn't ours.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
   (`same_icons` in `libs/kit`).

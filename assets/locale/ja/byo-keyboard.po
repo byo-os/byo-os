@@ -22,3 +22,51 @@ msgstr "画面キーボード"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "実行"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "校正"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "書き直す"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "簡潔にする"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "親しみやすくする"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "ビジネス向けにする"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "フローティング"

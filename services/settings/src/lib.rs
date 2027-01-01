@@ -55,7 +55,11 @@ fn usual_device(screen: &Screen) -> Option<&'static str> {
     if is_window_there && std::env::var_os(DEVICE_THERE).is_none_or(|d| d != "auto") {
         return None;
     }
-    (screen.place.width.min(screen.place.height) < PHONE_WIDTH).then_some("phone")
+    // Old monitors show 640 × 480. Phones have their display built in, and it is high.
+    let is_monitor = screen.mode.is_some() && !screen.key().starts_with("dsi") && screen.is_wide();
+    let whole = screen.whole();
+    let is_small = whole.width.min(whole.height) < PHONE_WIDTH;
+    (is_small && !is_monitor).then_some("phone")
 }
 
 /// Which keys people are used to
@@ -440,10 +444,12 @@ impl Settings {
         props.extend(first.map(|l| val("language", l)));
     }
 
-    /// In another system, everything is as dark as there, unless someone has chosen something else for our apps.
+    /// In another system, everything is as dark as there, and on e-ink it is light, unless someone has chosen something else.
     fn take_scheme(&self, props: &mut Vec<Prop>) {
         let key = "color-scheme";
-        let around = get(&self.around, key).filter(|_| !self.store.is_written("appearance", key));
+        let is_paper = self.screens.main().is_some_and(|s| s.is_paper);
+        let around = get(&self.around, key).or(is_paper.then_some("light"));
+        let around = around.filter(|_| !self.store.is_written("appearance", key));
         if let Some(scheme) = around {
             props.retain(|p| p.key() != key);
             props.push(val(key, scheme));
@@ -557,6 +563,8 @@ impl Settings {
             props.extend(screen.cutout.map(|c| val("cutout", c.to_prop())));
             props.extend(screen.orientation.map(|o| val("orientation", o)));
             props.extend(screen.hdr.map(|h| val("hdr", h)));
+            props.extend(screen.mode.map(|m| val("mode", m)));
+            props.extend(screen.depth.map(|d| val("depth", d.to_string())));
             new.insert(format!("screen-{}", screen.name), props);
         }
         for id in self
@@ -666,10 +674,11 @@ impl Settings {
         let new = is_set.then(|| {
             let value = get(props, "value").unwrap_or_default();
             let kind = get(props, "type").and_then(kind_of);
-            // A text that looks like a number stays a text.
-            let kind = kind.or(old.map(|o| o.kind));
-            let default = || Setting::guess(get(&wish.props, "default").unwrap_or(value));
-            Setting::new(kind.unwrap_or_else(default), value)
+            let default = get(&wish.props, "default").map(Setting::guess);
+            // A text that looks like a number stays a text, also if someone has written it as a number elsewhere.
+            let kind = kind.or(default.filter(|kind| *kind == "string"));
+            let kind = kind.or(old.map(|o| o.kind)).or(default);
+            Setting::new(kind.unwrap_or_else(|| Setting::guess(value)), value)
         });
         let is_more = new.as_ref().is_some_and(|n| has_more(&n.value, &before));
         if key == ALLOWED && is_more && !is_of(id, &domain) {
@@ -1009,6 +1018,10 @@ mod tests {
             out.contains("dock:s value=64"),
             "that isn't a number: {out}"
         );
+        send("+setting p:colors domain=display key=colors default=auto");
+        let out = send(".set settings:display colors=256 .set p:colors value=mono");
+        assert!(out.contains("colors=mono"), "{out}");
+        send(".unset p:colors -setting p:colors");
         let out = send("-setting a:x .unset dock:s");
         assert!(!out.contains("a:x"), "{out}");
         std::fs::remove_dir_all(folder).unwrap();
@@ -1058,7 +1071,11 @@ mod tests {
             !out.contains(" device=") && !out.contains("screen-settings"),
             "{out}"
         );
-        let out = send("+screen c:dsi-1 width=390 height=844");
+        // An old monitor is none, either.
+        let out = send("+screen c:vga-1 width=640 height=480 mode=640x480@60");
+        assert!(!out.contains("screen-settings"), "{out}");
+        send("-screen c:vga-1");
+        let out = send("+screen c:dsi-1 width=390 height=844 mode=390x844@60");
         has(
             &out,
             "+screen-settings screen-dsi-1 name=dsi-1 device=phone",
@@ -1113,6 +1130,24 @@ mod tests {
         // One for all, as with `--phone`, and one that someone sees far away
         assert_eq!(device("main window"), Some("phone"));
         assert_eq!(device("of=remote:s"), Some("phone"));
+    }
+
+    #[test]
+    fn paper_is_light() {
+        let folder = std::env::temp_dir().join(format!("byo-paper-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        let out = send("+screen c:s width=800 height=600 main paper");
+        assert!(out.contains("color-scheme=light"), "{out}");
+        // Someone may still want it dark.
+        let out = send(".set settings:look color-scheme=dark");
+        assert!(out.contains("color-scheme=dark"), "{out}");
+        std::fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]

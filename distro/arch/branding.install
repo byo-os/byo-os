@@ -1,0 +1,16 @@
+set_menu() {
+  sed -i -e "/^GRUB_$1=/d" /etc/default/grub
+  echo "GRUB_$1=\"$2\"" >>/etc/default/grub
+}
+
+post_install() {
+  plymouth-set-default-theme @ID@
+  if [ -f /etc/default/grub ]; then
+    set_menu DISTRIBUTOR "@NAME@"
+    set_menu TIMEOUT_STYLE hidden
+    set_menu TIMEOUT 0
+    set_menu CMDLINE_LINUX_DEFAULT "quiet splash"
+    set_menu THEME "/usr/share/grub/themes/@ID@/theme.txt"
+    set_menu DISABLE_OS_PROBER false
+  fi
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=Prepare the system for someone who only tries it
+ConditionKernelCommandLine=rd.live.image
+DefaultDependencies=no
+After=systemd-remount-fs.service systemd-sysusers.service systemd-tmpfiles-setup.service local-fs.target
+Before=sysinit.target greetd.service polkit.service display-manager.service
+Conflicts=shutdown.target
+Before=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/lib/byo-os/live-setup
+
+[Install]
+WantedBy=sysinit.target

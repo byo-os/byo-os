@@ -79,7 +79,7 @@ pub fn overlay(tool: &Tool, page: &mut Page) {
     page.put_with("view", "overlay", &overlay_props(tool), |_| ());
 }
 
-pub fn overlay_props(tool: &Tool) -> [Prop; 5] {
+pub fn overlay_props(tool: &Tool) -> [Prop; 6] {
     let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
     [
         val("class", class),
@@ -91,6 +91,8 @@ pub fn overlay_props(tool: &Tool) -> [Prop; 5] {
         ),
         // The app keeps its focus, so that menus stay open and a caret is on the picture.
         flag("focus-over"),
+        // A keyboard that is always there can be on a picture, too.
+        flag("whole-screen"),
     ]
 }
 

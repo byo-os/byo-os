@@ -326,7 +326,7 @@ impl Service {
                 offset: number(props, "offset").unwrap_or(0.0),
                 size: known.or_else(|| old.and_then(|o| self.neighbors[o].size)),
             };
-            new.settle(&screen.place);
+            new.settle(&screen.whole());
             match old {
                 Some(at) => self.neighbors[at] = new,
                 None => self.neighbors.push(new),
@@ -461,7 +461,7 @@ impl Service {
             neighbor.size = Some(size);
             let mut screens = self.world.screens.iter();
             if let Some(screen) = screens.find(|s| s.key() == neighbor.of) {
-                neighbor.settle(&screen.place);
+                neighbor.settle(&screen.whole());
             }
             self.save(page);
         }
@@ -569,7 +569,7 @@ impl Service {
         page.remove("view", "grab");
         let screen = self.world.screens.iter().find(|s| s.key() == exit.of);
         if let Some(screen) = screen {
-            let (x, y) = exit.side.inside(&screen.place, exit.at);
+            let (x, y) = exit.side.inside(&screen.whole(), exit.at);
             let to = [val("x", format!("{x:.1}")), val("y", format!("{y:.1}"))];
             page.message("point", &self.world.pointer(), &to);
         }
@@ -846,7 +846,10 @@ impl Service {
             let Some(screen) = screen.filter(|s| is_free && !self.world.is_full(&s.id)) else {
                 continue;
             };
-            if let Some((from, to)) = neighbor.edge(&screen.place).filter(|_| ready == Ready::Yes) {
+            if let Some((from, to)) = neighbor
+                .edge(&screen.whole())
+                .filter(|_| ready == Ready::Yes)
+            {
                 let props = vec![
                     val("of", screen.id.as_str()),
                     val("side", neighbor.side.name()),

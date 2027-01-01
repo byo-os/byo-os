@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "รายการที่ติดตาม"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "อนุญาตแล้ว"
 
@@ -595,6 +596,10 @@ msgstr "ต่ำสุดใน 90 วัน"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "อัตราก่อนหน้า"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs

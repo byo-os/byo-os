@@ -698,6 +698,10 @@ msgstr "Zoek online naar gratis luisterboeken"
 msgid "Sends your search text to LibriVox"
 msgstr "Stuurt je zoektekst naar LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} min"

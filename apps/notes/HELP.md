@@ -29,3 +29,7 @@ Open Recently Deleted in the sidebar, select the note, and choose *Note › Put 
 ## Use notes in other apps
 
 Each note is a Markdown file, which other apps can open and change. To save a copy, choose *File › Export as Markdown…* or *File › Export as Text…*.
+
+## See notes in Control Center
+
+Add the [widget](help:widgets) Recent Notes to have your latest notes at hand, or Note to always see the same one.

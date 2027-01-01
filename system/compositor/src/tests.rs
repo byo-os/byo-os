@@ -15,6 +15,7 @@ use byo_orchestrator::state::{Author, Changes, ObjectTree};
 use byo_orchestrator::view::View;
 
 use crate::components::LayerPlane;
+use crate::gpu::StandardMaterial;
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::kitty_gfx::store::KittyGfxImageStore;
@@ -24,7 +25,7 @@ use crate::tree::ByoNode;
 use crate::*;
 
 /// The compositor, minus what needs a display: Bevy's layout only.
-fn app() -> App {
+pub fn app() -> App {
     app_with_emitter(io::StdoutEmitter::new())
 }
 
@@ -119,13 +120,13 @@ fn queue(app: &mut App, payload: &str) {
     app.world_mut().write_message(ByoBatch(commands));
 }
 
-fn send(app: &mut App, payload: &str) {
+pub fn send(app: &mut App, payload: &str) {
     queue(app, payload);
     app.update();
     app.update();
 }
 
-fn find(app: &App, id: &str) -> Option<Entity> {
+pub fn find(app: &App, id: &str) -> Option<Entity> {
     app.world().resource::<IdMap>().get_entity(id)
 }
 
@@ -1170,7 +1171,7 @@ fn removed_props_are_reset() {
         Transform::IDENTITY
     );
     let material = &world
-        .get::<MeshMaterial3d<StandardMaterial>>(layer.plane)
+        .get::<crate::gpu::MeshMaterial3d<StandardMaterial>>(layer.plane)
         .unwrap()
         .0;
     let material = world
@@ -1296,7 +1297,7 @@ fn order_at_the_top_level_decides_what_is_on_top() {
     // In a parent, siblings are sorted instead.
     send(&mut app, "@view p { +view a order=10 +view d order=20 }");
     let a = app.world().resource::<IdMap>().get_entity("a").unwrap();
-    assert!(!app.world().entity(a).contains::<ZIndex>());
+    assert_eq!(app.world().entity(a).get::<ZIndex>().map(|z| z.0), Some(0));
 }
 
 #[test]
@@ -1307,11 +1308,11 @@ fn in_front_of_siblings() {
         let entity = app.world().resource::<IdMap>().get_entity(id).unwrap();
         app.world().get::<ZIndex>(entity).map(|z| z.0)
     };
-    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), None));
+    assert_eq!((z(&app, "a"), z(&app, "b")), (Some(1), Some(0)));
     // It is still the first one in the layout.
     assert_eq!(show(&app, "p"), "p(a b l)");
     send(&mut app, "@view a ~z");
-    assert_eq!(z(&app, "a"), None);
+    assert_eq!(z(&app, "a"), Some(0));
     send(&mut app, "@view a z=3 +view q { +view a z=3 }");
     assert_eq!(z(&app, "a"), Some(3));
 }
@@ -1398,7 +1399,7 @@ fn pointer_events_are_inherited() {
     );
     let ignored = |app: &App| {
         let ids = ["a", "b", "c", "d", "e"];
-        ids.map(|id| has::<Pickable>(app, id))
+        ids.map(|id| !get::<Pickable>(app, id).is_hoverable)
     };
     assert_eq!(ignored(&app), [true, true, true, false, false]);
     // Into it, out of it, and changed.
@@ -2872,6 +2873,80 @@ fn moving_in_text() {
 }
 
 #[test]
+fn moving_where_text_changes_its_direction() {
+    let (mut app, output) = app_with_output();
+    // Hebrew in Latin text, and the other way around
+    send(
+        &mut app,
+        "+view v width=300 height=200 class=\"flex-col items-stretch\" {
+            +text a class=\"text-sm text-start\" content=\"abc אבג def\" marks=\"2-6 bg-selected\"
+            +text b class=\"text-sm text-start\" content=\"אבג abc דה\"
+        }",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let mut ask = |payload: &str| {
+        queue(&mut app, payload);
+        app.update();
+        output.take()
+    };
+    let mut place = |text: &str, (index, more): (usize, &str)| {
+        value(
+            &ask(&format!("?measure 0 {text} index={index} {more}")),
+            "x",
+        )
+    };
+    // The start of a paragraph is where one begins to read it.
+    assert!(place("a", (0, "")) < 5.0);
+    assert!(place("b", (0, "")) > 295.0);
+    let mut walk = |text: &str, from: (usize, &'static str), to: &str, count: usize| {
+        let mut at = from;
+        let mut places = vec![];
+        for _ in 0..count {
+            let (index, more) = at;
+            let out = ask(&format!(
+                "?text-move 0 v text={text} index={index} by=character to={to} {more}"
+            ));
+            assert!(out.contains(&format!("target={text}")), "{out}");
+            let more = if out.contains(" upstream") {
+                "upstream"
+            } else {
+                ""
+            };
+            at = (value(&out, "index") as usize, more);
+            let out = ask(&format!("?measure 0 {text} index={} {more}", at.0));
+            places.push(value(&out, "x"));
+        }
+        (at, places)
+    };
+    for text in ["a", "b"] {
+        let length = if text == "a" { 11 } else { 10 };
+        let (left, right) = match text {
+            "a" => ((0, ""), (11, "")),
+            _ => ((10, ""), (0, "")),
+        };
+        let (end, places) = walk(text, left, "right", length);
+        assert!(places.is_sorted_by(|a, b| a < b), "{text}: {places:?}");
+        assert_eq!(end.0, right.0);
+        let (end, places) = walk(text, end, "left", length);
+        assert!(places.is_sorted_by(|a, b| a > b), "{text}: {places:?}");
+        assert_eq!(end.0, left.0);
+    }
+    // To the next one where it ends
+    let out = ask("?text-move 0 v text=a index=11 by=character to=right");
+    assert!(out.contains("target=b index=0"), "{out}");
+    let out = ask("?text-move 0 v text=b index=0 by=character to=right");
+    assert!(out.contains("target=a index=11"), "{out}");
+    // `c `, and two letters that are at the other end of the word
+    let a = find(&app, "a").unwrap();
+    let drawn = &app.world().get::<text::DrawnMarks>(a).unwrap().0;
+    assert_eq!(drawn.len(), 2, "{drawn:?}");
+    assert!(drawn[0].rect.max.x + 3.0 < drawn[1].rect.min.x, "{drawn:?}");
+}
+
+#[test]
 fn reveal_scrolls_as_little_as_possible() {
     let (mut app, output) = app_with_output();
     send(
@@ -3124,6 +3199,30 @@ fn cursor_over(app: &mut App, id: &str) -> (bevy::window::CursorIcon, bool) {
     let mut window = world.query_filtered::<(&CursorIcon, &CursorOptions), With<PrimaryWindow>>();
     let (icon, options) = window.single(world).unwrap();
     (icon.clone(), options.visible)
+}
+
+#[test]
+fn a_mouse_that_is_a_finger_is_round() {
+    use bevy::window::{MonitorSelection, PrimaryWindow, WindowMode};
+    let mut app = app();
+    send(&mut app, "+view t cursor=text +view v +view n cursor=none");
+    let arrow = cursor_over(&mut app, "v");
+    assert_ne!(cursor_over(&mut app, "t"), arrow);
+    send(&mut app, "+appearance a device=phone");
+    let finger = cursor_over(&mut app, "v");
+    assert!(finger != arrow && finger.1);
+    assert_eq!(
+        cursor_over(&mut app, "t"),
+        finger,
+        "it is the same everywhere"
+    );
+    assert!(!cursor_over(&mut app, "n").1);
+    // It is a mouse if someone connects one to a real phone.
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<&mut Window, With<PrimaryWindow>>();
+    windows.single_mut(world).unwrap().mode =
+        WindowMode::BorderlessFullscreen(MonitorSelection::Current);
+    assert_eq!(cursor_over(&mut app, "v"), arrow);
 }
 
 #[test]
@@ -3601,7 +3700,7 @@ fn classes_depend_on_the_appearance() {
 
 /// The material of what has edges
 fn edges_of(app: &App, id: &str) -> Handle<render::edges::EdgesMaterial> {
-    type Node = bevy::ui_render::prelude::MaterialNode<render::edges::EdgesMaterial>;
+    type Node = crate::gpu::MaterialNode<render::edges::EdgesMaterial>;
     get::<Node>(app, id).0.clone()
 }
 
@@ -3805,8 +3904,8 @@ fn edges_come_and_go() {
 
 #[test]
 fn ink_spreads_from_where_it_is_pressed() {
+    use crate::gpu::MaterialNode;
     use ButtonState::{Pressed, Released};
-    use bevy::ui_render::prelude::MaterialNode;
     use render::splash::{SplashMaterial, Spreading};
     let (mut app, output) = app_with_output();
     send(
@@ -4123,6 +4222,38 @@ fn safe_areas() {
         );
         assert_eq!(padding(&app, id)[0], 0.0);
     }
+}
+
+/// What a keyboard pushes up goes back down together with it.
+#[test]
+fn safe_areas_with_a_transition() {
+    let mut app = app();
+    let bottom = |app: &App| get::<ComputedNode>(app, "foot").padding.max_inset.y;
+    send(
+        &mut app,
+        "+view w class='absolute w-[400px] h-[300px] transition-all' safe-area='0 0 200' {
+           +view foot class='w-full pb-safe' }",
+    );
+    // Only with a transition of its own
+    send(&mut app, "@view w safe-area='0 0 100' transition=none");
+    assert_eq!(bottom(&app), 100.0);
+    send(
+        &mut app,
+        "@view w safe-area='0 0 20' transition='safe-area 60ms linear'",
+    );
+    assert!(bottom(&app) > 20.0, "{}", bottom(&app));
+    let mut steps = vec![bottom(&app)];
+    for _ in 0..100 {
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        app.update();
+        steps.push(bottom(&app));
+        if bottom(&app) == 20.0 {
+            break;
+        }
+    }
+    assert!(steps.is_sorted_by(|a, b| a >= b), "{steps:?}");
+    assert!(steps.iter().any(|s| (25.0..95.0).contains(s)), "{steps:?}");
+    assert_eq!(steps.last(), Some(&20.0));
 }
 
 /// Corners with the center of those of the closest rounded thing around them
@@ -4481,6 +4612,47 @@ fn list_for_fingers() -> (App, Output) {
     );
     output.take_now();
     (app, output)
+}
+
+#[test]
+fn a_finger_pulls_the_keyboard_away() {
+    use bevy::input::touch::TouchPhase::{Ended, Moved, Started};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view list width=200 height=100 class=\"overflow-y-scroll\" {
+            +view row width=200 height=300 flex-shrink=0
+         }
+         +ime k:ime on-screen
+         +view k:keys class=\"absolute left-0 top-[60px] w-[200px] h-[40px] overflow-y-scroll\" {
+            +view k:tall width=200 height=90 flex-shrink=0
+         }",
+    );
+    output.take_now();
+    let pulls = |app: &mut App, phase, y| {
+        finger(app, 1, phase, 100.0, y);
+        app.update();
+        app.update();
+        let out = output.take();
+        let all = out.lines().filter(|l| l.contains("!pull"));
+        all.map(|l| l.trim().to_owned())
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    for y in [20.0, 35.0, 50.0] {
+        let phase = if y == 20.0 { Started } else { Moved };
+        assert_eq!(pulls(&mut app, phase, y), "");
+    }
+    let out = pulls(&mut app, Moved, 70.0);
+    assert!(out.contains("k:ime client-y=70 type=start"), "{out}");
+    let out = pulls(&mut app, Moved, 90.0);
+    assert!(out.contains("client-y=90 type=move"), "{out}");
+    let out = pulls(&mut app, Ended, 90.0);
+    assert!(out.contains("type=end speed="), "{out}");
+    // What is in the keyboard itself only scrolls.
+    for (phase, y) in [(Started, 95.0), (Moved, 80.0), (Moved, 70.0), (Ended, 70.0)] {
+        assert_eq!(pulls(&mut app, phase, y), "");
+    }
 }
 
 /// Move a finger, and return which events there were.
@@ -4913,7 +5085,7 @@ fn the_size_of_everything() {
 #[test]
 fn a_screen_shows_hdr_while_there_is_some() {
     use bevy::camera::Hdr;
-    use bevy::render::render_resource::TextureFormat;
+    use wgpu_types::TextureFormat;
     let (mut app, output) = app_with_output();
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -4979,6 +5151,34 @@ fn a_screen_shows_hdr_while_there_is_some() {
 }
 
 /// Open one more window next to the first one, and have the camera draw both.
+/// Each pixel that is drawn is four of the window, and pointers are still where they are seen.
+#[test]
+fn larger_pixels() {
+    let mut app = app();
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera>>();
+    let camera = cameras.iter(world).next().unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+    send(&mut app, "+display-settings d pixel-size=2");
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    let only = screens.main().unwrap();
+    assert_eq!((only.pixels, only.shown), (UVec2::new(640, 360), 1.0));
+    assert_eq!((only.place.width, only.place.height), (640.0, 360.0));
+    assert!(screens.plane().is_some_and(|p| p.density == 1.0));
+    let world = app.world_mut();
+    let mut windows = world.query::<&Window>();
+    assert_eq!(windows.single(world).unwrap().scale_factor(), 2.0);
+    let mut shows = world.query::<&screens::Shows>();
+    let parts = &shows.single(world).unwrap().parts;
+    assert_eq!((parts[0].ratio, parts[0].offset), (0.5, Vec2::ZERO));
+    send(&mut app, "@display-settings d ~pixel-size");
+    app.update();
+    let screens = app.world().resource::<screens::Screens>();
+    assert_eq!(screens.main().unwrap().pixels, UVec2::new(1280, 720));
+    assert!(screens.plane().is_none());
+}
+
 fn second_screen(app: &mut App) -> Entity {
     let world = app.world_mut();
     let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
@@ -5016,8 +5216,10 @@ fn several_screens() {
     // Nothing is new about the first one.
     let told = output.take_now();
     assert_eq!(told.matches("+screen ").count(), 1, "{told}");
-    let second = "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" window";
+    let second =
+        "x=1280 y=0 width=800 height=600 scale=1 pixel-ratio=1 pixels=\"800 600\" renderer=gpu";
     assert!(told.contains(second), "{told}");
+    assert!(told.contains(" colors=all window"), "{told}");
     let place = |app: &App, id: &str| {
         let middle = get::<bevy::ui::UiGlobalTransform>(app, id).translation;
         (middle, get::<ComputedNode>(app, id).size())
@@ -5164,6 +5366,75 @@ fn an_accent_for_a_part() {
     send(&mut app, "@view a ~accent");
     app.update();
     assert_eq!(all(&app), ["#111111"; 4]);
+}
+
+/// Have the camera draw all screens, as in the real compositor.
+fn main_camera(app: &mut App) {
+    let world = app.world_mut();
+    let mut cameras = world.query_filtered::<Entity, With<Camera2d>>();
+    let camera = cameras.single(world).unwrap();
+    world.entity_mut(camera).insert(screens::MainCamera);
+}
+
+/// A keyboard that is always there takes a part of the screen away from all others.
+#[test]
+fn a_screen_that_ends_above_a_keyboard() {
+    let (mut app, output) = app_with_output();
+    main_camera(&mut app);
+    let size = |app: &mut App, id: &str| {
+        let size = get::<ComputedNode>(app, id).size();
+        (size.x, size.y)
+    };
+    let (w, h) = (1280.0, 720.0);
+    let full = "class='absolute inset-0'";
+    send(
+        &mut app,
+        &format!("+view a:app {full} +view k:keys {full} +view d:wall {full} whole-screen"),
+    );
+    assert_eq!(size(&mut app, "a:app"), (w, h));
+    output.take_now();
+    send(&mut app, "+screen-inset k:i bottom=200");
+    app.update();
+    let out = output.take_now();
+    assert!(
+        out.contains("height=520") && out.contains("inset-bottom=200"),
+        "{out}"
+    );
+    assert_eq!(size(&mut app, "a:app"), (w, h - 200.0));
+    assert_eq!(size(&mut app, "k:keys"), (w, h));
+    assert_eq!(size(&mut app, "d:wall"), (w, h));
+    // Something always stays for the others.
+    send(&mut app, "+screen-inset k:i bottom=5000");
+    app.update();
+    assert_eq!(size(&mut app, "a:app"), (w, h / 4.0));
+    // All of it is locked.
+    send(&mut app, "+lock l:lock class='absolute inset-0'");
+    app.update();
+    assert_eq!(size(&mut app, "l:lock"), (w, h));
+    send(&mut app, "@lock l:lock open -lock l:lock");
+    send(&mut app, "-screen-inset k:i");
+    app.update();
+    assert_eq!(size(&mut app, "a:app"), (w, h));
+}
+
+/// The same with several screens, where everything is drawn into one picture
+#[test]
+fn one_of_several_screens_ends_above_a_keyboard() {
+    let mut app = app();
+    main_camera(&mut app);
+    let full = "class='absolute inset-0'";
+    send(
+        &mut app,
+        &format!(
+            "+virtual-screen v:s width=400 height=300 +screen-inset k:i bottom=100 screen=c:virtual-v-s
+             +view a:one {full} +view a:two {full} screen=c:virtual-v-s +view k:keys {full} screen=c:virtual-v-s"
+        ),
+    );
+    app.update();
+    let height = |app: &mut App, id: &str| get::<ComputedNode>(app, id).size().y;
+    assert_eq!(height(&mut app, "a:one"), 720.0);
+    assert_eq!(height(&mut app, "a:two"), 200.0);
+    assert_eq!(height(&mut app, "k:keys"), 300.0);
 }
 
 /// A phone next to a computer: nothing goes from one to the other.
@@ -5336,6 +5607,37 @@ fn a_mouse_from_somewhere_else() {
     send(&mut app, ".release compositor:pointer");
     app.update();
     assert!(output.take_now().contains("!pointerup 0 a"));
+}
+
+#[test]
+fn a_trackpad_on_the_screen_has_a_pointer() {
+    let mut app = app();
+    send(&mut app, ".point compositor:pointer x=20 y=30");
+    app.update();
+    assert_eq!(count::<screens::guests::Drawn>(&mut app), 0);
+    send(&mut app, ".point compositor:pointer dx=5 dy=0 shown");
+    app.update();
+    let world = app.world_mut();
+    let mut all = world.query_filtered::<&Node, With<screens::guests::Drawn>>();
+    assert_eq!(all.single(world).unwrap().left, Val::Px(25.0));
+    app.update();
+    assert_eq!(count::<screens::guests::Drawn>(&mut app), 1);
+    // A mouse
+    let window = world_window(&mut app);
+    app.world_mut().write_message(bevy::window::CursorMoved {
+        window,
+        position: Vec2::new(4.0, 4.0),
+        delta: None,
+    });
+    app.update();
+    app.update();
+    assert_eq!(count::<screens::guests::Drawn>(&mut app), 0);
+}
+
+fn world_window(app: &mut App) -> Entity {
+    let world = app.world_mut();
+    let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+    windows.single(world).unwrap()
 }
 
 /// Bevy only draws what has changed. The camera of a view at the top changes twice in each frame if it is in a
@@ -5618,7 +5920,7 @@ fn nobody_gets_a_pointer_with_the_seat_of_another() {
         &mut app,
         "+seat b:ana +seat c:eve
          +pointer b:none name=\"x\"
-         +pointer b:ours seat=compositor:seat +pointer b:theirs seat=c:eve +pointer b:gone seat=no",
+         +pointer b:theirs seat=c:eve +pointer b:gone seat=no",
     );
     assert!(guests(&mut app).is_empty());
     send(&mut app, "@pointer b:none seat=ana");
@@ -5630,6 +5932,26 @@ fn nobody_gets_a_pointer_with_the_seat_of_another() {
     // Whoever isn't here can't do anything while the screen is locked.
     send(&mut app, "+lock compositor:l");
     assert!(guests(&mut app).is_empty());
+}
+
+/// A trackpad on a screen has one, while the mouse is the finger on it.
+#[test]
+fn another_pointer_of_whoever_is_here() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(&mut app, "+pointer b:p seat=compositor:seat");
+    assert_eq!(guests(&mut app).len(), 1);
+    output.take_now();
+    for step in [".point b:p x=25 y=25", ".press b:p", ".release b:p"] {
+        send(&mut app, step);
+        app.update();
+    }
+    let out = output.take_now();
+    let focus = out.split('!').find(|e| e.starts_with("focus"));
+    assert!(
+        focus.is_some_and(|e| e.contains("seat=compositor:seat")),
+        "{out}"
+    );
 }
 
 #[test]
@@ -5712,7 +6034,7 @@ fn a_view_can_be_copied() {
     assert_eq!(hidden, [Rect::new(10.0, 20.0, 60.0, 50.0)]);
     let image = app.world().resource::<Assets<Image>>().get(&mirror.image);
     let usage = image.unwrap().texture_descriptor.usage;
-    assert!(usage.contains(bevy::render::render_resource::TextureUsages::COPY_SRC));
+    assert!(usage.contains(wgpu_types::TextureUsages::COPY_SRC));
 
     // Where the pointer is on it, unless something else is in front
     let point = |app: &mut App, at: &str| {

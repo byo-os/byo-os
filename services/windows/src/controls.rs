@@ -217,6 +217,18 @@ pub enum Opening {
     Glass,
 }
 
+/// What follows the pointer while someone moves or resizes a window
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Moving {
+    /// The window
+    #[default]
+    Live,
+    /// Only a thin line around it
+    Outline,
+    /// One that is as wide as its frame
+    Frame,
+}
+
 /// What is the same for the controls of all windows
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Look {
@@ -225,6 +237,7 @@ pub struct Look {
     pub corners: Corners,
     pub sheets: Sheets,
     pub opening: Opening,
+    pub moving: Moving,
     pub zoom: Zoom,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
@@ -504,6 +517,11 @@ impl Look {
                 "minimize-outlines" => Opening::MinimizeOutlines,
                 "title" => Opening::Title,
                 _ => Opening::Zoom,
+            },
+            moving: match value("window-drag") {
+                "outline" => Moving::Outline,
+                "frame" => Moving::Frame,
+                _ => Moving::Live,
             },
             zoom: match value("window-zoom") {
                 "fit" => Zoom::Fit,

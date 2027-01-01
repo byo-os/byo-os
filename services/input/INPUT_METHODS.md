@@ -162,6 +162,9 @@ a finger can move them. They have no numbers, as there are no keys for those.
 With several [screens](../../system/compositor/SCREENS.md), such as a phone next to a monitor, that is only so for fields on the `screen` of the `reserve`.
 What someone types elsewhere has its candidates at the caret, on the screen that this is on.
 
+Its keys with several letters, for `pinyin` and `pinyin-traditional`, send `②` to `⑨` for abc to wxyz, which are any of these letters, see
+[`CONVERSION.md`](../../libs/conversion/CONVERSION.md#chinese). Kana and Hangul come as they are, as the keyboard has put them together itself.
+
 ## What is kept
 
 - What someone is composing goes to the app only, and is in no log.

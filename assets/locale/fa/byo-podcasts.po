@@ -698,6 +698,10 @@ msgstr "جستجوی آنلاین کتاب‌های صوتی رایگان"
 msgid "Sends your search text to LibriVox"
 msgstr "متن جستجوی شما را به LibriVox می‌فرستد"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} دقیقه"

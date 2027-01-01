@@ -6,6 +6,42 @@ msgstr ""
 "Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: services/wallpapers/src/collection.rs
+msgid "BYO/OS Collection"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Familiar Places"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "California"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Sample Pictures"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Deserts"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Space"
+msgstr "Пробел"
+
+#: services/wallpapers/src/collection.rs
+msgid "Sky and Weather"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Quiet Landscapes"
+msgstr ""
+
+#: services/wallpapers/src/collection.rs
+msgid "Animals with Character"
+msgstr ""
+
 #: services/wallpapers/src/commons.rs
 #: services/wallpapers/src/source.rs
 msgid "Unknown author"
@@ -81,6 +117,18 @@ msgstr "Это изображение больше не используется
 #: services/wallpapers/src/main.rs
 msgid "The image couldn’t be saved: {error}"
 msgstr "Не удалось сохранить изображение: {error}"
+
+#: services/wallpapers/src/main.rs
+msgid "The source isn’t known"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "The image isn’t there anymore"
+msgstr ""
+
+#: services/wallpapers/src/main.rs
+msgid "Another image was chosen"
+msgstr ""
 
 #: services/wallpapers/src/memory.rs
 msgid "Picture"

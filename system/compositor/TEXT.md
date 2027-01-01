@@ -45,6 +45,29 @@ The file is read when the object is made or changed, not later. If it isn't a fo
 After fonts were installed or removed, `font-library` objects have another `version`, and the compositor looks for
 all fonts of the system again. Text that uses them changes without anyone doing something for it.
 
+### Without smooth edges
+
+With `text-smoothing=off` of [`appearance`](../../services/DESKTOP.md#appearance), letters are made of whole pixels, as they always are on
+[screens with few colors](SOFTWARE.md#e-ink). With a number, only those of text that is smaller than that many pixels of the display are: `18` is about
+what Windows and Mac OS did when they began to have smooth text. This works with and without a GPU, and only makes sense on displays that aren't sharp. Text can become a bit wider
+or narrower, as each letter is a whole number of pixels wide. Text that is scaled or turned looks rough.
+
+### With the strips of an LCD
+
+A pixel of most LCDs is a red, a green and a blue strip next to each other. With `text-smoothing=subpixel`, letters have another edge for each of them, which makes
+them sharper from left to right, as ClearType of Windows did. `subpixel-bgr` is for displays whose blue strip is the first. Nothing finds that out, so it is never
+on by itself. It makes sense for displays that aren't sharp and have such strips, which most OLEDs and everything that is turned on its side don't.
+
+It only works [without a GPU](SOFTWARE.md). With one, text is as usual, as Bevy gives each pixel of a letter one alpha, and another one for each color would need another
+way to blend, and groups that know it, too. Letters are as usual, too, where the strips would be at the wrong places:
+
+- if a picture is made smaller for the display, or pixels are [larger](SCALE.md#larger-pixels), or the screen or the text is turned
+- in parts of groups with nothing opaque behind them, as there is only one alpha
+- on paper and with few colors
+
+Each letter begins at a third of a pixel, so the space between them is more even. What a third covers is spread over five of them, as in FreeType, as one would see colors otherwise.
+A screenshot has the colors, too, which look wrong if it is enlarged.
+
 ## Marks
 
 What is drawn behind or over text without changing where anything is:
@@ -79,6 +102,13 @@ into the view) or `edge`, for the start or end of a line. `to` is `forward` or `
 
 Give it that `x` the next time, so that the caret stays in its column when it goes through short lines. With the flag
 `end`, there was nothing further.
+
+With `by=character`, `to` is `left` or `right`: where the next place for a caret is for the eye, which only the compositor knows in text with
+Hebrew or Arabic. Where text changes its direction, one index is at two places: next to the character before it, and next to the one after it. The flag `upstream`
+means the first one. `.text-move` and `.text-hit` have it in their answers, `?text-move` and `?measure` with `index` take it, and a mark with the class
+`upstream` is drawn there. Without it, it is the second one.
+
+Lines begin where the direction of their paragraph does with `text-start`, and at the left otherwise.
 
 Text with the class `select-none`, such as numbers of lines, is left out of all this.
 

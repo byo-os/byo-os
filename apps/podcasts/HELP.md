@@ -45,6 +45,10 @@ Press ⌘D to add a bookmark. The bookmarks and chapters of a book are on its pa
 
 To find free audiobooks, choose *File › Find Free Audiobooks…*. They are read by volunteers of LibriVox.
 
+## See new episodes in Control Center
+
+Add the [widget](help:widgets) Episodes to go on with an episode, or to start a new one.
+
 ## What is sent to servers
 
 | Action | Server | What it gets |

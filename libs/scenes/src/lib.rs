@@ -1,0 +1,19 @@
+//! Pictures that are drawn by code: [`walls`] for behind everything, and [`savers`] for when nobody is there.
+//!
+//! It knows nothing about the protocol, files or the network, so the same code draws them full screen, in the
+//! settings, and in the tests. See `SCENES.md`.
+
+/// A text for people, which `byo-strings` finds by this. Whoever shows it gets the translation from the domain `byo-scenes`.
+macro_rules! tr_later {
+    ($text:literal) => {
+        $text
+    };
+}
+
+pub mod draw;
+pub mod logo;
+pub mod noise;
+pub mod savers;
+pub mod solid;
+pub mod text;
+pub mod walls;

@@ -18,6 +18,9 @@ These are for what is inside of the view, not for itself. A value can be `inheri
 the others. With `start` before the values, such as `start 88 0 0 0`, those for the left are about the side where lines begin,
 which is the right one in Arabic and Hebrew.
 
+If that changes, it does so at once, or with a transition of its own, such as `transition="safe-area 200ms ease-out"`. All that is inside
+moves together then, as above a keyboard that comes or leaves. `all` isn't about it.
+
 ## Making space
 
 All that is inside inherits it, no matter which client it is from. So a `file-browser` has the

@@ -12,10 +12,11 @@
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
-use bevy::ui_render::prelude::MaterialNode;
 
 use crate::events::engine::{EngineHandle, EngineInput};
+use crate::gpu::MaterialNode;
 use crate::id_map::IdMap;
+use crate::parts;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::types::{ByoPointerEvents, Focusable};
@@ -70,6 +71,7 @@ impl ByoNode {
 /// It is destroyed, but still drawn until its transitions are over. Nobody else can tell that it is
 /// there.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct Leaving {
     /// How much longer it can take, in seconds
     left: f32,
@@ -124,10 +126,7 @@ pub fn lift(world: &mut World, entity: Entity) {
     if z == had || world.get::<Node>(entity).is_none() {
         return;
     }
-    match z {
-        0 => world.entity_mut(entity).remove::<ZIndex>(),
-        z => world.entity_mut(entity).insert(ZIndex(z)),
-    };
+    world.entity_mut(entity).insert(ZIndex(z));
 }
 
 /// Make `child` the last child of `parent`, taking it out of the parent it has.
@@ -141,11 +140,8 @@ pub fn attach(world: &mut World, child: Entity, parent: Entity) {
         node.parent = Some(parent);
     }
     let container = container(world, parent, child);
-    // Among siblings, `sort_children` does what this does for the top level.
-    world
-        .entity_mut(child)
-        .remove::<ZIndex>()
-        .insert(ChildOf(container));
+    world.entity_mut(child).insert(ChildOf(container));
+    // At the top level, it was about the order, which `sort_children` is for among siblings.
     lift(world, child);
     place_layer(world, child);
 }
@@ -178,12 +174,7 @@ pub fn place_layer(world: &mut World, layer: Entity) {
             entity.remove::<LayerRender>().insert((
                 NestedLayer,
                 Node::default(),
-                BackgroundColor::default(),
-                BorderColor::default(),
-                BoxShadow::default(),
-                BackgroundGradient::default(),
-                Effects::default(),
-                ActiveTransitions::default(),
+                parts::box_parts(),
             ));
         } else {
             entity.remove::<(
@@ -309,6 +300,7 @@ fn children_of(world: &World, entity: Entity) -> Vec<Entity> {
 
 /// It is only drawn from now on. The images in it stay, whatever happens to those they came from.
 #[derive(Component)]
+#[component(storage = "SparseSet")]
 pub struct Retired;
 
 /// Forget the ID of something that is only drawn from now on, and whatever it would react to.

@@ -8,8 +8,25 @@ use crate::transition::config::{EaseFn, TransitionProperty};
 
 /// Persistent component storing all BYO props for a `view` entity.
 /// Reconciliation systems watch `Changed<ViewProps>` to update Bevy UI.
-#[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
-pub struct ViewProps {
+///
+/// They are in memory of their own. The ECS has a table for each set of components, with room for many entities, and none
+/// of these gets smaller again. So each byte of a component is there several times, and there are about 1600 of these.
+#[derive(Component, Debug, Default, Clone, Deref, DerefMut)]
+pub struct ViewProps(Box<ViewFields>);
+
+impl FromProps for ViewProps {
+    fn from_props(props: &[byo::Prop]) -> Self {
+        Self(Box::new(ViewFields::from_props(props)))
+    }
+
+    fn apply_props(&mut self, props: &[byo::Prop]) {
+        self.0.apply_props(props);
+    }
+}
+
+/// What is in [`ViewProps`], and what these are once all classes are looked up
+#[derive(Debug, Default, Clone, FromProps, ToProps)]
+pub struct ViewFields {
     pub class: Option<String>,
     pub width: Option<ByoVal>,
     pub height: Option<ByoVal>,
@@ -60,6 +77,8 @@ pub struct ViewProps {
     // What is seen through it (logical px, except for the factor `saturate`)
     pub backdrop_blur: Option<f32>,
     pub backdrop_saturate: Option<f32>,
+    // Whether that gets its opposite colors
+    pub backdrop_invert: Option<bool>,
     pub refraction: Option<f32>,
     pub bevel: Option<f32>,
     // How far it is raised, in logical px
@@ -155,6 +174,8 @@ pub struct ViewProps {
     pub pointer_lock: bool,
     // As long as it has the mouse, shortcuts of others don't take keys from it, unless they are for `always`
     pub all_keys: bool,
+    // At the top level: also below the keyboard that takes a part of the screen (`screen-inset`, see SCREENS.md)
+    pub whole_screen: bool,
     // Someone who presses it may be about to drag it (see INPUT.md)
     pub draggable: bool,
     // What fingers do on it: `none` if it handles all of that, `scroll` if it scrolls by itself

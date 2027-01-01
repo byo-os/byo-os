@@ -254,7 +254,8 @@ fn show(
     phone: Option<(String, String)>,
 ) {
     let file = wanted.path.as_ref().and_then(|path| {
-        let picture = wallpaper::of_file(path, wanted.size, wanted.fit, wanted.back());
+        let (size, back) = (wanted.size, wanted.back());
+        let picture = wallpaper::of(path, size, wanted.fit, back, wanted.is_light);
         if picture.is_none() {
             tracing::warn!("can't show {}", path.display());
         }
@@ -370,6 +371,8 @@ impl Desktop {
             val("order", ORDER),
             // Whoever uses the files uses the desktop, too.
             val("events", "resize, pointerdown capture"),
+            // The wallpaper goes on below a keyboard that is always there.
+            flag("whole-screen"),
         ];
         page.put_with("view", "all", &props, |page| {
             page.view("wall", "absolute inset-0 pointer-events-none", |_| ());
@@ -756,6 +759,7 @@ impl Desktop {
                 val("order", ORDER),
                 val("screen", id),
                 val("events", "resize, pointerdown capture"),
+                flag("whole-screen"),
             ];
             page.put_with("view", &format!("{OTHER}{key}"), &props, |page| {
                 page.view(
@@ -851,6 +855,8 @@ impl Desktop {
             let its = self.reserved.values().filter(|(_, screen)| is_here(screen));
             let most = |i: usize| its.clone().map(|(r, _)| r[i]).fold(0.0, f64::max);
             let [top, right, bottom, left] = [0, 1, 2, 3].map(|i| most(i) + 4.0);
+            // Files aren't below that keyboard, and the dock is above it.
+            let bottom = bottom + self.screens.get(own).map_or(0.0, |s| s.inset);
             let class = format!(
                 "absolute dir-auto left-[{left}px] right-[{right}px] top-[{top}px] bottom-[{bottom}px]"
             );

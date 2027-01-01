@@ -703,6 +703,10 @@ msgstr "Шукати безкоштовні аудіокниги онлайн"
 msgid "Sends your search text to LibriVox"
 msgstr "Надсилає ваш пошуковий запит до LibriVox"
 
+#: apps/podcasts/src/widgets.rs
+msgid "No New Episodes"
+msgstr ""
+
 #: apps/podcasts/src/words.rs
 msgid "{minutes} min"
 msgstr "{minutes} хв"

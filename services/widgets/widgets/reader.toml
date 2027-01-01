@@ -1,0 +1,9 @@
+command = "byo-reader --widgets"
+app = "byo-reader"
+
+[[widget]]
+id = "book"
+name = "Continue Reading"
+about = "The book that you read last, and how far you are."
+icon = "sf:book.fill fd:accessories-dictionary"
+sizes = ["small", "medium"]

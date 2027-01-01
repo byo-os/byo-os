@@ -22,3 +22,51 @@ msgstr "Papan Ketik di Layar"
 #: services/keyboard/src/draw.rs
 msgid "Go"
 msgstr "Mulai"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Proofread"
+msgstr "Periksa Tulisan"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Rewrite"
+msgstr "Tulis Ulang"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Concise"
+msgstr "Buat Ringkas"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Friendly"
+msgstr "Buat Ramah"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Make Professional"
+msgstr "Buat Profesional"
+
+#: services/keyboard/src/service/helping.rs
+msgid "Sticker"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Don’t Suggest Again"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Full Width"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Left-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Right-Handed"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Split"
+msgstr ""
+
+#: services/keyboard/src/service/touching.rs
+msgid "Floating"
+msgstr "Mengambang"

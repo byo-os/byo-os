@@ -1,0 +1,9 @@
+command = "byo-podcasts --widgets"
+app = "byo-podcasts"
+
+[[widget]]
+id = "episodes"
+name = "Episodes"
+about = "New episodes, and those you have started."
+icon = "sf:antenna.radiowaves.left.and.right fd:podcast"
+sizes = ["medium", "small", "large"]

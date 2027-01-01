@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "नया नोट"
 
@@ -112,6 +113,7 @@ msgstr "हमेशा के लिए डिलीट करें"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "नोट्स"
 
@@ -305,6 +307,18 @@ msgstr "सिर्फ़ डिलीट किए गए नोट हमे�
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "यह फ़ोल्डर डिलीट नहीं किया जा सकता।"
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "कोई नोट नहीं"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "नोट"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

@@ -36,6 +36,11 @@ pub enum AnimatableProp {
     Top,
     Bottom,
     FlexBasis,
+    // What is covered (`safe-area`), for all that is inside
+    SafeTop,
+    SafeRight,
+    SafeBottom,
+    SafeLeft,
     // View colors (Color)
     BackgroundColor,
     BorderColor,
@@ -94,6 +99,14 @@ pub const TRANSFORM_3D_PROPS: &[AnimatableProp] = &[
     AnimatableProp::ScaleX,
     AnimatableProp::ScaleY,
     AnimatableProp::ScaleZ,
+];
+
+/// The edges of a safe area, in the order of [`SafeArea::edges`](crate::style::safe::SafeArea)
+pub const SAFE_AREA_PROPS: [AnimatableProp; 4] = [
+    AnimatableProp::SafeTop,
+    AnimatableProp::SafeRight,
+    AnimatableProp::SafeBottom,
+    AnimatableProp::SafeLeft,
 ];
 
 /// Specifies which properties a transition rule applies to.
@@ -325,7 +338,8 @@ impl TransitionConfig {
                 | AnimatableProp::BackdropBlur
                 | AnimatableProp::BoxShadow
         );
-        if !is_fade && crate::style::theme::current().has_reduced_motion {
+        let theme = crate::style::theme::current();
+        if theme.is_still || (!is_fade && theme.has_reduced_motion) {
             return None;
         }
         self.rules.iter().find(|r| match &r.property {
@@ -360,7 +374,6 @@ impl TransitionConfig {
 /// Also supports `"property spring(k,d) [delay]"` where the spring
 /// determines its own duration from the parameters, and
 /// `"property physics-spring(k,d)"` for velocity-based springs.
-#[cfg(test)]
 pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
     parse_rules(value, false)
 }
@@ -533,6 +546,7 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
             AnimatableProp::MarginBottom,
             AnimatableProp::MarginLeft,
         ],
+        "safe-area" => SAFE_AREA_PROPS.to_vec(),
         "border-width" => vec![
             AnimatableProp::BorderWidthTop,
             AnimatableProp::BorderWidthRight,

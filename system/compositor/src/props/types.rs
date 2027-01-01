@@ -3,6 +3,7 @@
 //! We can't impl `ReadProp` on `bevy::Val` directly (orphan rule), so each
 //! Bevy type gets a newtype wrapper that knows how to parse from BYO props.
 
+use crate::gpu::AlphaMode;
 use bevy::prelude::*;
 use byo::Prop;
 use byo::props::{ReadProp, WriteProp};
@@ -438,6 +439,7 @@ byo_enum! {
         Left => "left" => bevy::text::Justify::Left,
         Center => "center" => bevy::text::Justify::Center,
         Right => "right" => bevy::text::Justify::Right,
+        Start => "start" => bevy::text::Justify::Start,
         Justified => "justify" => bevy::text::Justify::Justified,
     }
 }
@@ -480,8 +482,8 @@ pub enum ByoTextureFormat {
 }
 
 impl ByoTextureFormat {
-    pub fn to_wgpu(&self) -> bevy::render::render_resource::TextureFormat {
-        use bevy::render::render_resource::TextureFormat;
+    pub fn to_wgpu(&self) -> wgpu_types::TextureFormat {
+        use wgpu_types::TextureFormat;
         match self {
             Self::Rgba8UnormSrgb => TextureFormat::Rgba8UnormSrgb,
             Self::Rgba8Unorm => TextureFormat::Rgba8Unorm,
@@ -498,7 +500,7 @@ impl ByoTextureFormat {
 }
 
 // ---------------------------------------------------------------------------
-// ByoCullMode — maps to Option<bevy::render::render_resource::Face>
+// ByoCullMode — maps to Option<wgpu_types::Face>
 // ---------------------------------------------------------------------------
 
 /// Controls face culling on layer materials.
@@ -514,11 +516,11 @@ pub enum ByoCullMode {
 }
 
 impl ByoCullMode {
-    pub fn to_face(&self) -> Option<bevy::render::render_resource::Face> {
+    pub fn to_face(&self) -> Option<wgpu_types::Face> {
         match self {
             Self::None => None,
-            Self::Front => Some(bevy::render::render_resource::Face::Front),
-            Self::Back => Some(bevy::render::render_resource::Face::Back),
+            Self::Front => Some(wgpu_types::Face::Front),
+            Self::Back => Some(wgpu_types::Face::Back),
         }
     }
 }

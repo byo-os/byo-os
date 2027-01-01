@@ -7,6 +7,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
 msgid "New Note"
 msgstr "Yeni Not"
 
@@ -112,6 +113,7 @@ msgstr "Kalıcı Olarak Sil"
 #: apps/notes/src/draw.rs
 #: apps/notes/src/lib.rs
 #: apps/notes/src/settings.rs
+#: apps/notes/src/widgets.rs
 msgid "Notes"
 msgstr "Notlar"
 
@@ -305,6 +307,18 @@ msgstr "Yalnızca silinen notlar kalıcı olarak silinebilir."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Bu klasör silinemez."
+
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Not Yok"
+
+#: apps/notes/src/widgets.rs
+msgid "Newest Note"
+msgstr ""
+
+#: apps/notes/src/widgets.rs
+msgid "Note"
+msgstr "Not"
 
 #: apps/notes/src/words.rs
 msgid "No notes"

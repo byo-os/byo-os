@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Installs NixOS with BYO/OS into the folder $TARGET, where the disk is mounted. byo-install-system runs this with the variables
+# that INSTALLER.md describes, and gives it user:password as its input.
+set -euo pipefail
+read -r login
+
+nixos-generate-config --root "$TARGET"
+folder=$TARGET/etc/nixos
+# As it is on this disc, so that nothing of it has to be built again. `nix flake update` gets a newer one, once its address is that
+# of the repository.
+cp -rL --no-preserve=mode /etc/byo-os-source "$folder/byo-os"
+
+# A text for Nix, where quotes, backslashes and ${ mean something
+quoted() {
+  local text=${1//\\/\\\\}
+  text=${text//\"/\\\"}
+  printf '"%s"' "${text//\$/\\\$}"
+}
+
+if [ "$UEFI" = 1 ]; then
+  loader='boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi.efiSysMountPoint = "/boot/efi";'
+else
+  loader="boot.loader.grub.device = $(quoted "$DISK");"
+fi
+user=
+[ "$LOGS_IN" = 0 ] || user="user = $(quoted "$ACCOUNT");"
+
+cat >"$folder/flake.nix" <<END
+{
+  inputs.byo-os.url = "path:./byo-os";
+  outputs = { byo-os, ... }: {
+    nixosConfigurations.$(quoted "$COMPUTER") = byo-os.inputs.nixpkgs.lib.nixosSystem {
+      modules = [ byo-os.nixosModules.default ./configuration.nix ];
+    };
+  };
+}
+END
+cat >"$folder/configuration.nix" <<END
+{ pkgs, ... }:
+{
+  imports = [ ./hardware-configuration.nix ];
+  services.byo-os = { enable = true; $user };
+
+  $loader
+  networking.hostName = $(quoted "$COMPUTER");
+  time.timeZone = $(quoted "$TIME_ZONE");
+  i18n.defaultLocale = $(quoted "$LANGUAGE.UTF-8");
+  services.xserver.xkb.layout = $(quoted "$KEYBOARD_LAYOUT");
+  services.xserver.xkb.variant = $(quoted "$KEYBOARD_VARIANT");
+  console.useXkbConfig = true;
+  users.users.$(quoted "$ACCOUNT") = {
+    isNormalUser = true;
+    description = $(quoted "$FULL_NAME");
+    extraGroups = [ "wheel" "networkmanager" ];
+  };
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nixpkgs.config.allowUnfree = true;
+  system.stateVersion = $(quoted "$(nixos-version | cut -d. -f1,2)");
+}
+END
+
+export NIX_CONFIG='extra-experimental-features = nix-command flakes'
+nixos-install --root "$TARGET" --flake "$folder#$COMPUTER" --no-root-password
+printf '%s\n' "$login" | nixos-enter --root "$TARGET" -- chpasswd

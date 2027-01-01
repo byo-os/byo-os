@@ -566,7 +566,7 @@ fn wallpapers_from_the_web() {
     has(&out, "+select opt-wallpapers-source");
     has(
         &out,
-        "off=Your Own Image\\ncommons=Wikimedia Commons\\nmet=The Met",
+        "off=Your Choice\\ncommons=Wikimedia Commons\\nmet=The Met",
     );
     has(&out, "can see your IP address");
     let out = t.send("!change 0 opt-wallpapers-source value=met");
@@ -588,6 +588,74 @@ fn wallpapers_from_the_web() {
 }
 
 #[test]
+fn looking_for_wallpapers() {
+    let mut t = Test::with_settings();
+    let about = "sources='collection=Ours\nmet=The Met'";
+    t.send(&format!("+wallpapers w:all state=off {about}"));
+    let out = t.send("!activate 3 to-desktop !press 0 link-online-wallpapers");
+    has(&out, "+view page-online-wallpapers");
+    // Nobody is asked before someone wants that.
+    has_not(&out, "?browse");
+    let out = t.send("!change 0 web-source value=met");
+    has(&out, "Images from The Met");
+    has_not(&out, "?browse");
+    has(
+        &t.send("!press 1 web-show"),
+        "?browse 1 w:all source=met topic=\"\"",
+    );
+    let shown = "browse-source=met browse-topics='a=Art\nb=Birds' browse-topic=a browse-more";
+    let out = t.send(&format!(
+        "+wallpapers w:all state=off {about} {shown} browse-state=ok
+         +wallpaper-choice w:met-7 n=0 path=/c/7.jpg title=Wheat by=Vincent date=1889 license=CC0 url='https://a.org/7'",
+    ));
+    has(&out, "content=Wheat");
+    has(&out, "content=\"Vincent · 1889 · CC0\"");
+    has(
+        &t.send("!change 1 web-topic value=b"),
+        "?browse 2 w:all source=met topic=b",
+    );
+    has(&t.send("!press 2 web-more"), "?browse 3 w:all more");
+    has(
+        &t.send("+opener a:opener !pointerdown 0 web-page-0"),
+        "https://a.org/7",
+    );
+    let out = t.send("!pointerdown 1 web-pick-0");
+    has(&out, "?choose 4 w:all picture=met-7");
+    has(&out, "content=Downloading…");
+    let out = t.send(".choose 4 error='The image is too large'");
+    has(&out, "The image is too large");
+    has(&t.send("!activate 4 to-looks"), "?browse 5 w:all\n");
+}
+
+#[test]
+fn drawn_wallpapers_and_screen_savers() {
+    let mut t = Test::with_settings();
+    let out = t.send("!activate 3 to-desktop");
+    has(&out, "+button gallery-all-abstract");
+    let out = t.send("!pointerdown 0 wall-pick-abstract-bloom");
+    has(&out, ".set set-desktop-wallpaper value=drawn:bloom");
+    has(&out, ".set set-wallpapers-source value=off");
+    has(&out, "content=Bloom");
+    // It has a size of its own, so nothing has to be scaled.
+    has_not(&out, "opt-desktop-fit");
+    let out = t.send("!pointerdown 1 wall-plain-4");
+    has(&out, ".set set-desktop-color value=\"#008080\"");
+    has(&out, ".set set-desktop-wallpaper value=\"\"");
+
+    let out = t.send("!activate 4 to-screensaver");
+    has(&out, "+screensaver-view saver-live saver=aurora");
+    let out = t.send("!pointerdown 2 saver-pick-classic-pipes !press 0 saver-start");
+    has(&out, ".set set-screensaver-saver value=pipes");
+    has(&out, ".start screensaver:all");
+    let out = t.send("!pointerdown 3 saver-pick-basic-message");
+    has(&out, "+text-field opt-screensaver-text");
+    // They are also there without a battery.
+    let out = t.send("!activate 5 to-power");
+    has(&out, "+select opt-screensaver-display-off");
+    has_not(&out, "opt-screensaver-sleep-battery");
+}
+
+#[test]
 fn desktop_dock_and_windows() {
     let mut t = Test::with_settings();
     let out = t.send("!activate 3 to-desktop");
@@ -605,7 +673,7 @@ fn desktop_dock_and_windows() {
     let out = t.send("!select 0 file-wallpaper paths=\"/a/b c.png\"");
     has(&out, "-file-dialog file-wallpaper");
     has(&out, ".set set-desktop-wallpaper value=\"/a/b c.png\"");
-    has(&out, "note=\"b c.png\"");
+    has(&out, "content=\"b c.png\"");
     has(&out, "+select opt-desktop-fit");
     has_not(&out, "wall-color");
     let out = t.send("!change 0 opt-desktop-fit value=contain !pointerdown 4 wall-color-1");
@@ -714,9 +782,9 @@ fn addresses() {
     has(&out, "+view page-dock");
     has(&out, ".activate settings seat=c:s");
     // It comes once the computer has it.
-    t.send("!open 1 main url=byo-settings:power !open 2 main url=byo-settings:nothing");
+    t.send("!open 1 main url=byo-settings:bluetooth !open 2 main url=byo-settings:nothing");
     assert_eq!(t.0.entered.name(), "looks");
-    has(&t.send(HARDWARE), "+view page-power");
+    has(&t.send(HARDWARE), "+view page-bluetooth");
     // The arrows go through what is in the sidebar.
     let out = t.send("!activate 0 to-lock !activate 1 do-previous");
     has(&out, "+view page-lock");
@@ -796,6 +864,16 @@ fn several_displays() {
     has(&t.send("!press 0 screens-add"), ".add c:b");
     let out = t.send("!change 0 screens-main value=b");
     has(&out, ".set set-display-screens");
+    // Another resolution only stays if someone sees it.
+    t.send("@screen c:b mode=500x400@60 modes='500x400@60 320x200@60'");
+    let out = t.send("!change 0 screen-mode-b value=320x200@60");
+    has(&out, "mode=320x200@60");
+    has(&out, "+alert mode-keep");
+    has(&out, "+timer mode-time delay=15000");
+    let out = t.send("!fire 0 mode-time");
+    has(&out, ".set set-display-screens");
+    has(&out, "-alert mode-keep");
+    has_not(&out, "mode=320x200");
 }
 
 #[test]
@@ -824,7 +902,7 @@ fn all_pages() {
     ));
     t.send("@appearance s:look theme=old");
     t.send(ENTRIES);
-    t.send("+screen c:a name=Display width=1000 height=800 main hdr-capable");
+    t.send("+screen c:a name=Display width=1000 height=800 main hdr-capable mode=1000x800@60 modes=\"1000x800@60 800x600@60\" depth=32 depths=\"32 16\" renderers=\"gpu software plain\"");
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+writing-tools a:writing !change 0 write-provider value=engine:ollama");
@@ -840,6 +918,7 @@ fn all_pages() {
     );
     t.send("!change 3 set-appearance-app-icon-shape value=circle");
     t.send(ACCOUNT);
+    t.send("+locker lock:screen ways=\"pin=none\\npattern=none\\nfingerprint=none\\nkey=none\\nface=none\" keys=\"\"");
     for &(page, row, label, _) in &pages::SETTINGS {
         // Only a phone has it.
         device::set(WINDOW, page == home::NAME);
@@ -1504,6 +1583,33 @@ fn speech() {
 }
 
 #[test]
+fn ways_to_unlock() {
+    let mut t = Test::with_settings();
+    t.send("!activate 0 to-lock");
+    let ways = "pin=set\\npattern=none\\nfingerprint=unavailable\\nkey=set\\nface=missing";
+    let out = t.send(&format!(
+        "+locker lock:screen ways=\"{ways}\" keys=\"01ff=YubiKey 5\""
+    ));
+    has(&out, "+button unlock-off-pin");
+    has(&out, "No fingerprint reader was found");
+    has_not(&out, "unlock-set-fingerprint");
+    has(&out, "YubiKey 5");
+    let out = t.send("!press 0 unlock-set-face seat=c:s");
+    has(&out, ".set-up lock:screen way=face");
+    has(&out, ":settings");
+    has(
+        &t.send("!press 0 unlock-off-pin"),
+        ".forget lock:screen way=pin",
+    );
+    has(
+        &t.send("!press 0 unlock-gone-01ff"),
+        ".forget lock:screen way=key key=01ff",
+    );
+    let out = t.send("@locker lock:screen ways=\"pin=none\" keys=\"\"");
+    has_not(&out, "+button unlock-off-pin");
+}
+
+#[test]
 fn writing_tools() {
     let mut t = Test::with_settings();
     t.send("!activate 0 to-writing");
@@ -1763,14 +1869,64 @@ fn a_phone() {
 #[test]
 fn the_keyboard_on_the_screen() {
     let mut t = Test::with_settings();
-    has(&t.send("!activate 0 to-screen-keys"), "+select screen-add");
+    // What there is without anyone having chosen it is in the list as well.
+    let out = t.send("!activate 0 to-screen-keys");
+    has(&out, "+select screen-add");
+    has(
+        &out,
+        "+form-row screen-layout-en-row label=\"English (US)\"",
+    );
+    let out = t.send("!press 0 screen-remove-en");
+    assert!(!out.contains(".set"), "{out}");
     let out = t.send("!change 0 screen-add value=de");
-    has(&out, ".set set-keyboard-layouts value=de");
+    has(&out, ".set set-keyboard-layouts value=\"en de\"");
     has(&out, "+button screen-remove-de");
+    let order = "screen-layout-de-row\\nscreen-layout-en-row\\nscreen-keys-layout-r-row";
+    let out = t.send(&format!(
+        "!reorder 0 screen-layouts order=\"{order}\" item=screen-layout-de-row"
+    ));
+    has(&out, ".set set-keyboard-layouts value=\"de en\"");
+    has(&t.send("!press 0 screen-remove-en"), "value=de");
     let out = t.send("!change 0 screen-add value=en !press 0 screen-remove-de");
     has(&out, ".set set-keyboard-layouts value=\"de en\"");
-    has(&out, ".set set-keyboard-layouts value=en");
-    has(&t.send("!press 0 screen-remove-en"), "value=auto");
+    has(&out, ".set set-keyboard-layouts value=auto");
+    let out = t.send("!change 0 screen-add value=pt-br !press 0 screen-remove-pt-br");
+    has(&out, "full=ABNT2");
+    // Other places for the letters, or a few large keys
+    let out = t.send("!change 0 screen-keys-of-en value=dvorak");
+    has(&out, ".set set-keyboard-layouts value=en+dvorak");
+    let out = t.send("!change 0 screen-keys-of-en value=pad");
+    has(&out, ".set set-keyboard-layouts value=auto");
+    has(&out, ".set set-keyboard-pads value=en");
+    has(&out, "opt-keyboard-pad-typing");
+    has(
+        &t.send("!press 0 screen-forget"),
+        ".forget keyboard:screen-keys",
+    );
+    // Without Latin letters, English is there as well.
+    let out = t.send("!change 0 screen-add value=ru !press 0 screen-remove-en");
+    has(&out, ".set set-keyboard-layouts value=ru");
+    has(&out, "Always there for addresses");
+    // Those of `byo-input` are in the same list.
+    let out =
+        t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\" missing=Japanese");
+    has(&out, "japanese=Japanese");
+    let out = t.send("!change 0 screen-add value=japanese");
+    has(
+        &out,
+        ".set set-input-sources value=\"abc\\njapanese\" type=list",
+    );
+    has(&out, "+form-row screen-source-japanese-row");
+    has(&t.send("!press 0 screen-fetch"), ".fetch i:all");
+    let order = "screen-source-japanese-row\\nscreen-layout-ru-row";
+    let out = t.send(&format!(
+        "!reorder 1 screen-layouts order=\"{order}\" item=screen-layout-ru-row"
+    ));
+    has(&out, ".set set-input-sources value=\"japanese\\nabc\"");
+    has(
+        &t.send("!press 0 screen-remove-ru"),
+        ".set set-input-sources value=japanese",
+    );
     let out = t.send("!change 0 opt-keyboard-previews checked=false");
     has(&out, ".set set-keyboard-previews value=false");
     let out = t.send("!change 1 opt-keyboard-panel checked=true");
@@ -1851,4 +2007,14 @@ fn pages_have_an_address() {
     let out = t.send("!navigate 1 nav route=\"/nothing\"");
     has_not(&out, "handled=true");
     assert_eq!(t.0.route(), "/general");
+}
+
+/// Each page is there together with the one before.
+#[test]
+fn a_page_before_anyone_has_said_something() {
+    let (out, take) = test_out();
+    let mut app = App::new(out);
+    app.go_to_address("byo-settings:screen-keys");
+    app.open(None);
+    has(&take(), "+text nobody-screen-keys");
 }

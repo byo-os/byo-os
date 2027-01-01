@@ -105,7 +105,7 @@ pub type Made = (
     &'static str,
     &'static [(&'static str, &'static str)],
 );
-pub static MADE: [Made; 6] = [
+pub static MADE: [Made; 7] = [
     (
         "scroll-bars",
         tr_later!("Scroll bars"),
@@ -154,6 +154,15 @@ pub static MADE: [Made; 6] = [
         ],
     ),
     (
+        "window-drag",
+        tr_later!("Moving windows"),
+        &[
+            ("live", tr_later!("Show content")),
+            ("outline", tr_later!("Show outline")),
+            ("frame", tr_later!("Show frame")),
+        ],
+    ),
+    (
         "window-zoom",
         tr_later!("Maximize button"),
         &[
@@ -180,7 +189,7 @@ fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
         if devices::on_phone()
             && matches!(
                 *name,
-                "titlebars" | "toolbar-look" | "window-animation" | "window-zoom"
+                "titlebars" | "toolbar-look" | "window-animation" | "window-drag" | "window-zoom"
             )
         {
             continue;
@@ -296,6 +305,14 @@ pub fn draw(
             });
         }
         draw_tiles(get("app-icon-background"), theme, settings, page);
+        let note = tr!("Such as Calendar with the day on it");
+        row("live-icons-r", tr!("Live app icons"), note, page, |page| {
+            switch(
+                "opt-widgets-live-icons",
+                settings.is("widgets-live-icons"),
+                page,
+            );
+        });
         let options = later(matching::values(SYMBOLS));
         row("symbols", tr!("Toolbar icons"), "", page, |page| {
             let chosen = matching::effective(SYMBOLS, theme, settings);
@@ -380,6 +397,15 @@ const CUSTOM: &str = "custom";
 /// The one to begin with
 const FIRST_BACK: &str = "#3b82f6";
 
+/// From how many pixels on text is large enough to be smooth, as on old systems
+const LARGE_TEXT: &str = "18";
+const SMOOTHING: [(&str, &str); 4] = [
+    ("on", tr_later!("Always")),
+    ("subpixel", tr_later!("Sharper on LCDs")),
+    (LARGE_TEXT, tr_later!("Only large text")),
+    ("off", tr_later!("Never")),
+];
+
 /// What makes everything easier to see, also on the page for that
 pub fn reading(look: &[Prop], page: &mut Page) {
     let get = |name| get(look, name).unwrap_or_default();
@@ -387,6 +413,17 @@ pub fn reading(look: &[Prop], page: &mut Page) {
         let scale = get("text-scale").parse().unwrap_or(1.0);
         row("scale", tr!("Text size"), &percent(scale), page, |page| {
             slider("text-scale", SCALES, scale, page);
+        });
+        row("text-smoothing-r", tr!("Smooth text"), "", page, |page| {
+            let value = match get("text-smoothing") {
+                "" => "on",
+                value => value,
+            };
+            // Someone may have another size in the file.
+            let size = value.parse::<f32>().ok().filter(|_| value != LARGE_TEXT);
+            let more = size.map(|_| format!("\n{value}={}", tr!("From {value} pixels")));
+            let options = format!("{}{}", later(&SMOOTHING), more.unwrap_or_default());
+            select("text-smoothing", &options, value, page);
         });
         let boxes = [
             (
@@ -434,6 +471,10 @@ pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Pr
             let value = (value * 10.0).round() / 10.0;
             Some(val("text-scale", value.to_string()))
         }
+        ("change", "text-smoothing") => Some(match value {
+            "on" | "" => Prop::remove("text-smoothing"),
+            _ => val("text-smoothing", value),
+        }),
         ("change", "icon-theme" | SYMBOLS | APP_ACCENTS | ICON_SHAPE) => Some(val(id, value)),
         ("change", "icon-back" | "icon-back-well") => Some(match value {
             "auto" | "" => Prop::remove("app-icon-background"),

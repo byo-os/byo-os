@@ -64,6 +64,9 @@ pub struct Host {
     /// The window that only gets messages
     pub hub: HWND,
     is_stepping: Cell<bool>,
+    /// Whether the engine has to go on after the step that there is now
+    is_missed: Cell<bool>,
+    is_over: Cell<bool>,
     is_moving: Cell<bool>,
     /// Someone moves a window or has a menu open, so Windows has its own loop.
     pub is_modal: Cell<bool>,
@@ -181,6 +184,8 @@ pub fn run() -> Result<()> {
         inputs: RefCell::default(),
         hub,
         is_stepping: Cell::new(false),
+        is_missed: Cell::new(false),
+        is_over: Cell::new(false),
         is_moving: Cell::new(false),
         is_modal: Cell::new(false),
         planned: Cell::new(None),
@@ -214,6 +219,9 @@ impl Host {
                     let _ = TranslateMessage(&message);
                     DispatchMessageW(&message);
                 }
+            }
+            if self.is_over.get() {
+                return;
             }
             if self.is_moving.get() {
                 let is_paced = self.step();
@@ -255,7 +263,8 @@ impl Host {
     /// Let the engine go on, and show what is different. Says whether that has waited for the display.
     pub fn step(&self) -> bool {
         if self.is_stepping.replace(true) {
-            // We are in the middle of one, whose end looks for more input.
+            // We are in the middle of one, such as while a menu is open. What the orchestrator has said waits for its end.
+            self.is_missed.set(true);
             return false;
         }
         let mut is_paced = false;
@@ -270,6 +279,9 @@ impl Host {
                 (engine.update(), engine.is_over())
             };
             if is_over {
+                // A menu that is open has a loop of its own, which may keep the message for itself.
+                self.is_over.set(true);
+                crate::menus::end_menu();
                 // SAFETY: only a call
                 unsafe { PostQuitMessage(0) };
                 break;
@@ -300,7 +312,7 @@ impl Host {
             }
         }
         self.is_stepping.set(false);
-        if !self.inputs.borrow().is_empty() {
+        if self.is_missed.take() || !self.inputs.borrow().is_empty() {
             self.soon();
         }
         self.plan();

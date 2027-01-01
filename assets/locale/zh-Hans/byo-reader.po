@@ -640,5 +640,9 @@ msgstr "从此处开始朗读"
 msgid "Text Appearance"
 msgstr "文本外观"
 
+#: apps/reader/src/widgets.rs
+msgid "Open a book in Reader"
+msgstr ""
+
 #~ msgid "Highlights"
 #~ msgstr "高光"

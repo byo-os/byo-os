@@ -1,0 +1,497 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BYO/OS\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing Playing"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "No Tasks"
+msgstr "Geen taken"
+
+#: services/widgets/standard/src/apps.rs
+msgid "{count} task"
+msgid_plural "{count} tasks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Failed"
+msgstr "Mislukt"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Nothing copied yet"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "App {number, number}"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Screen"
+msgstr "Scherm"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Selection"
+msgstr "Selectie"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Window"
+msgstr "Venster"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Record"
+msgstr "Neem op"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Recording…"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backups aren’t set up"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backing Up…"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Failed"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backup Is Old"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Backed Up"
+msgstr ""
+
+#: services/widgets/standard/src/apps.rs
+msgid "Back Up Now"
+msgstr "Maak nu reservekopie"
+
+#: services/widgets/standard/src/apps.rs
+msgid "Choose a source for wallpapers in Settings"
+msgstr ""
+
+#: services/widgets/standard/src/calendar.rs
+msgid "New Event"
+msgstr "Nieuwe activiteit"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All day"
+msgstr "Hele dag"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "No Upcoming Events"
+msgstr ""
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Reminders"
+msgstr "Herinneringen"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Overdue"
+msgstr "Verlopen"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "All Done"
+msgstr ""
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Week starts on"
+msgstr ""
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Monday"
+msgstr "Maandag"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Sunday"
+msgstr "Zondag"
+
+#: services/widgets/standard/src/calendar.rs
+msgid "Saturday"
+msgstr "Zaterdag"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Anchorage"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Los Angeles"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Denver"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Mexico City"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Chicago"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "New York"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Toronto"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "São Paulo"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Buenos Aires"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Reykjavík"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lisbon"
+msgstr "Lissabon"
+
+#: services/widgets/standard/src/clock.rs
+msgid "London"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Lagos"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Paris"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Berlin"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Kyiv"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Cairo"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Nairobi"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Istanbul"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dubai"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Delhi"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Dhaka"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Bangkok"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Shanghai"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Singapore"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Seoul"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Tokyo"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Sydney"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "The Day"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "New Year"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "{count} day left"
+msgid_plural "{count} days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "is today"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "day until"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "day since"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "days since"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "days until"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Local Time"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Show seconds"
+msgstr "Toon seconden"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City {number, number}"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Such as 2027-06-21"
+msgstr ""
+
+#: services/widgets/standard/src/clock.rs
+msgid "Orange"
+msgstr "Oranje"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Blue"
+msgstr "Blauw"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Green"
+msgstr "Groen"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Pink"
+msgstr "Roze"
+
+#: services/widgets/standard/src/clock.rs
+msgid "City"
+msgstr "Plaats"
+
+#: services/widgets/standard/src/clock.rs
+msgid "Clock face"
+msgstr ""
+
+#: services/widgets/standard/src/controls.rs
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Do Not Disturb"
+msgstr "Niet storen"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Dark Mode"
+msgstr "Donkere modus"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Microphone"
+msgstr "Microfoon"
+
+#: services/widgets/standard/src/controls.rs
+msgid "No sound output"
+msgstr ""
+
+#: services/widgets/standard/src/controls.rs
+msgid "Volume"
+msgstr "Volume"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Brightness"
+msgstr "Helderheid"
+
+#: services/widgets/standard/src/controls.rs
+msgid "Not Connected"
+msgstr ""
+
+#: services/widgets/standard/src/controls.rs
+msgid "Ethernet"
+msgstr "Ethernet"
+
+#: services/widgets/standard/src/files.rs
+msgid "The folder doesn’t exist"
+msgstr ""
+
+#: services/widgets/standard/src/files.rs
+msgid "{name} is empty"
+msgstr ""
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Fully charged"
+msgstr "Volledig opgeladen"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Plugged in, not charging"
+msgstr "Aangesloten, laadt niet op"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} until full"
+msgstr "{time} tot vol"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "Charging"
+msgstr "Laadt op"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "{time} remaining"
+msgstr "nog {time}"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "On battery"
+msgstr "Op batterij"
+
+#: services/widgets/standard/src/hardware.rs
+msgid "This computer has no battery"
+msgstr ""
+
+#: services/widgets/standard/src/hardware.rs
+msgid "No batteries found"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "Add an account in Mail"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread email} other {Unread emails}}"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox"
+msgstr "Inkomend"
+
+#: services/widgets/standard/src/people.rs
+msgid "Inbox · {count, number} unread"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "No Mail"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "{count, plural, one {Unread message} other {Unread messages}}"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "No Messages"
+msgstr "Geen berichten"
+
+#: services/widgets/standard/src/people.rs
+msgid "In {count} day"
+msgid_plural "In {count} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: services/widgets/standard/src/people.rs
+msgid "No birthdays soon"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "{day} · turns {age}"
+msgstr ""
+
+#: services/widgets/standard/src/people.rs
+msgid "Birthdays"
+msgstr "Verjaardagen"
+
+#: services/widgets/standard/src/people.rs
+msgid "Turns {age}"
+msgstr ""
+
+#: services/widgets/standard/src/system.rs
+msgid "{used} of {total}"
+msgstr "{used} van {total}"
+
+#: services/widgets/standard/src/system.rs
+msgid "{size}/s"
+msgstr "{size}/s"
+
+#: services/widgets/standard/src/system.rs
+msgid "No disks found"
+msgstr ""
+
+#: services/widgets/standard/src/system.rs
+msgid "free on {name}"
+msgstr ""
+
+#: services/widgets/standard/src/system.rs
+msgid "{size} free"
+msgstr "{size} vrij"
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t set today"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "The sun doesn’t rise today"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "Nobody knows when the sun sets here"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunrise"
+msgstr "Zonsopkomst"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset was at"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "Sunset"
+msgstr "Zonsondergang"
+
+#: services/widgets/standard/src/weather.rs
+msgid "Open Weather to turn on forecasts"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "The weather isn’t available"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "Add a place in Weather"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "Same as in the Menu Bar"
+msgstr ""
+
+#: services/widgets/standard/src/weather.rs
+msgid "Location"
+msgstr "Locatie"

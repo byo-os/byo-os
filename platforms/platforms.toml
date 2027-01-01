@@ -45,7 +45,7 @@ other-devices = "Connected devices of the same person or others"
 
 # Files that programs look for, with the place in the folder `share` next to them. `*` is the same name in both. With `service`, it is only
 # there with that one, and with `for`, if it is in `data` of the app. `without` are platforms that have no use for it: the page on the web
-# takes letters from the browser, and has one size of icons.
+# takes letters from the browser, and has one size of icons. `only` are those that it is for.
 [[data]]
 from = "assets/fonts/*.ttf"
 to = "byo-os/assets/fonts/*.ttf"
@@ -70,7 +70,7 @@ without = ["web"]
 [[data]]
 from = "assets/fonts/noto"
 to = "byo-os/assets/fonts/noto"
-without = ["web", "gtk", "qt", "win32", "winui", "macos", "ios"]
+without = ["web", "gtk", "qt", "win32", "winui", "macos", "ios", "android"]
 
 [[data]]
 from = "assets/nudge/NudgeEmoji.ttf"
@@ -98,6 +98,11 @@ without = ["web"]
 from = "assets/nudge/flat/symbols/NudgeMonochrome"
 to = "symbols/NudgeMonochrome"
 without = ["web"]
+
+[[data]]
+from = "assets/symbols/Material"
+to = "symbols/Material"
+only = ["android"]
 
 [[data]]
 from = "assets/themes"

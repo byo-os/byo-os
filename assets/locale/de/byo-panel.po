@@ -72,6 +72,10 @@ msgid "Do Not Disturb"
 msgstr "Nicht stören"
 
 #: apps/panel/src/controls.rs
+msgid "Always Show Keyboard"
+msgstr ""
+
+#: apps/panel/src/controls.rs
 msgid "Low Power"
 msgstr "Stromsparen"
 
@@ -198,6 +202,14 @@ msgid "Log Out"
 msgstr "Abmelden"
 
 #: apps/panel/src/system.rs
+msgid "Install {system}…"
+msgstr ""
+
+#: apps/panel/src/system.rs
+msgid "All files and settings of this session will be lost."
+msgstr ""
+
+#: apps/panel/src/system.rs
 msgid "Force Quit"
 msgstr "Sofort beenden"
 
@@ -258,6 +270,10 @@ msgstr "Fenster"
 #: apps/panel/src/tray.rs
 msgid "Quick settings"
 msgstr "Schnelleinstellungen"
+
+#: apps/panel/src/tray.rs
+msgid "Live Activities"
+msgstr ""
 
 #: apps/panel/src/tray.rs
 msgid "Weather"

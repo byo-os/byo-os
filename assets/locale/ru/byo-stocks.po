@@ -203,6 +203,7 @@ msgid "Watchlist"
 msgstr "Список наблюдения"
 
 #: apps/stocks/src/main.rs
+#: apps/stocks/src/widgets.rs
 msgid "Allowed"
 msgstr "Разрешено"
 
@@ -597,6 +598,10 @@ msgstr "Минимум за 90 дней"
 #: apps/stocks/src/sources/ecb.rs
 msgid "Previous rate"
 msgstr "Предыдущий курс"
+
+#: apps/stocks/src/widgets.rs
+msgid "Add symbols in Stocks"
+msgstr ""
 
 #. Trillions (a million millions), as short as possible
 #: apps/stocks/src/words.rs
