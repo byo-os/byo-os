@@ -165,7 +165,6 @@ struct App {
     out: SharedOut,
     is_open: bool,
     is_full: bool,
-    width: f64,
     /// What there is at the side is shown, if there isn't space for both.
     is_choosing: bool,
     tree: ObjectTree,
@@ -246,7 +245,6 @@ impl App {
             out,
             is_open: false,
             is_full: false,
-            width: 0.0,
             is_choosing: false,
             tree: ObjectTree::new(),
             model: Model::default(),
@@ -388,10 +386,6 @@ impl App {
                 self.ask(SERVICE, "space", &props, Asked::Space(device));
             }
         }
-    }
-
-    fn is_narrow(&self) -> bool {
-        self.width > 0.0 && self.width < draw::NARROW
     }
 
     /// Those who don't have storage here yet: IDs and names
@@ -1382,10 +1376,6 @@ impl App {
                 self.page(|page| page.resize("w", props));
             }
             ("w", "activate") => self.page(|page| page.focus("places", seat)),
-            ("body", "resize") => {
-                self.width = number(props, "width").unwrap_or(0.0);
-                self.draw();
-            }
             ("body", "keydown") => return self.key(props, seat),
             ("nav", "navigate") => {
                 return self.navigate(get(props, "route").unwrap_or_default());

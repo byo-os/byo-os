@@ -321,6 +321,26 @@ fn tabs_can_stick_out_of_the_page() {
 }
 
 #[test]
+fn tabs_can_be_as_wide_as_their_page() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:t kind=tabs options=\"a=One\nb=Two\"");
+    has(&out, "justify-center shrink-0 pb-3");
+    has(&out, "flex-auto");
+    let out = t.send("@appearance settings:look tab-look=wide");
+    has(
+        &out,
+        "@view app_-t-top class=\"w-full flex-row shrink-0 pb-3\"",
+    );
+    has(&out, "flex-1 items-center justify-center px-tab skin-tab");
+    has_not(&out, "max-w-full");
+    let out = t.send("@appearance settings:look tab-look=folder");
+    has(&out, "skin-tab-left");
+    let out = t.send("@appearance settings:look ~tab-look");
+    has(&out, "max-w-full");
+    has(&out, "flex-auto");
+}
+
+#[test]
 fn steppers_can_have_arrows_above_each_other() {
     let mut t = Test::new();
     t.send("?expand 0 app:n kind=stepper min=0 max=3 default-value=0");

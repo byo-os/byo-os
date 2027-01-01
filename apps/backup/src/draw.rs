@@ -16,9 +16,6 @@ use jiff::{Timestamp, Zoned};
 use super::model::{Before, Device, Offer, Place, Recovery};
 use super::{APP, App, Look, OWN, Offering, SetUp, Shown, Source};
 
-/// A `navigation-view` has only one of its two parts below that.
-pub const NARROW: f64 = 672.0;
-
 const LINE: (&str, &str, &str) = ("-", "", "");
 pub static MENUS: [(&str, Items); 4] = [
     (
@@ -120,7 +117,7 @@ pub fn window(page: &mut Page) {
     ];
     let body = [
         val("class", byo_kit::page::WINDOW),
-        val("events", "keydown,resize"),
+        val("events", "keydown"),
         flag("focusable"),
     ];
     let rest = byo_kit::page::below_toolbar();
@@ -244,7 +241,7 @@ fn toolbar(app: &App) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
+    let toggle = split::toggle("nav");
     let space = Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);
     });
@@ -266,7 +263,7 @@ fn toolbar(app: &App) -> Vec<Part> {
             button("remove", REMOVE, tr!("Remove Location")),
         ],
     };
-    toggle.into_iter().chain(rest).collect()
+    [toggle].into_iter().chain(rest).collect()
 }
 
 /// The same names as in Devices

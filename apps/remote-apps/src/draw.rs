@@ -184,16 +184,15 @@ fn toolbar(app: &App) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
-    let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
-    let rest = [
+    vec![
+        split::toggle("nav"),
         button("add", ADD, tr!("Add Computer")),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
         button("run", RUN, tr!("Run Command")),
         button("files", FILES, tr!("Show in Files")),
-    ];
-    toggle.into_iter().chain(rest).collect()
+    ]
 }
 
 fn side(i: usize, computer: &Computer) -> Part {

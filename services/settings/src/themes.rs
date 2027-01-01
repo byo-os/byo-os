@@ -104,7 +104,7 @@ const STRUCTURE: [(&str, &[&str]); 41] = [
         "switch-look",
         &["slide", "button", "radio", "segmented", "check"],
     ),
-    ("tab-look", &["pill", "folder"]),
+    ("tab-look", &["pill", "wide", "folder"]),
     ("stepper-look", &["sides", "stacked"]),
     ("select-look", &["menu", "list"]),
     ("navigation-look", &["group", "round"]),
