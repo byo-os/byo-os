@@ -259,7 +259,7 @@ fn content(page: &mut Page) {
                 // Anything that can be done by swiping is in the menu of a reminder, too.
                 val(
                     "swipe",
-                    "delete=Delete,sf:trash fd:user-trash,danger\nflag=Flag,sf:flag fd:emblem-important",
+                    "delete=Delete,sf:trash fd:user-trash,danger\nflag=Flag,sf:flag",
                 ),
                 val("swipe-start", "done=Done,sf:checkmark fd:emblem-default"),
                 val("tap", "open"),
@@ -429,7 +429,7 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
     let new = button("new", "sf:plus fd:list-add", "New Reminder", false);
-    let flag_it = button("flag", "sf:flag fd:emblem-important", "Flag", is_flagged);
+    let flag_it = button("flag", "sf:flag", "Flag", is_flagged);
     let delete = button("delete", "sf:trash fd:edit-delete", "Delete", false);
     let share = share::button("do-share", can(reminders, "share"));
     let space = Part::new("toolbar-space", "space", |id, page| {
@@ -454,7 +454,7 @@ fn about<'a>(reminders: &'a Reminders, place: &'a Place) -> (&'a str, &'a str) {
         Place::Today => ("Today", "sf:calendar fd:x-office-calendar"),
         Place::Scheduled => ("Scheduled", "sf:calendar.badge.clock fd:appointment-soon"),
         Place::All => ("All", "sf:tray.full fd:folder-documents"),
-        Place::Flagged => ("Flagged", "sf:flag.fill fd:emblem-important"),
+        Place::Flagged => ("Flagged", "sf:flag.fill"),
         Place::Completed => ("Completed", "sf:checkmark.circle.fill fd:emblem-default"),
         Place::List(id) => match reminders.list(id) {
             Some(list) => (&list.label, icon_of(list)),
@@ -760,7 +760,7 @@ fn todo(reminders: &Reminders, i: usize, todo: &Todo, depth: usize) -> Part {
                     });
                 });
                 if todo.is_flagged {
-                    let name = "sf:flag.fill fd:emblem-important";
+                    let name = "sf:flag.fill";
                     icon(&format!("{id}-flag"), name, "14", "shrink-0", page);
                 }
                 if is_chosen && reminders.is_stepping() {

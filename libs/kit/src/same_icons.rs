@@ -176,7 +176,8 @@ sf:arrowshape.turn.up.right mail-forward
 sf:paperplane mail-send
 sf:paperclip mail-attachment
 sf:tray.and.arrow.down mail-send-receive
-sf:flag mail-mark-important emblem-important
+sf:flag flag mail-flag
+sf:exclamationmark.circle emblem-important mail-mark-important
 sf:xmark.bin mail-mark-junk
 sf:person avatar-default
 sf:person.2 system-users

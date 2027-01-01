@@ -15,8 +15,8 @@ use crate::props::get;
 /// dark and light.
 const GRAY: u8 = 145;
 
-/// The same in Breeze, which has a color there that others should replace.
-const BREEZE: (&str, &str) = ("#232629", "#919191");
+/// Themes for KDE have a color with this name there, which others should replace.
+const KDE_TEXT: &str = ".ColorScheme-Text";
 
 /// Icons are shown small. This is enough for a scale of 2.
 pub const SIZE: u32 = 64;
@@ -144,13 +144,55 @@ impl Index {
 
 /// Whether people have chosen symbols of one color, that of the text around them
 pub fn is_monochrome() -> bool {
-    chosen_symbols() == MONOCHROME
+    chosen_symbols() == MONOCHROME || system_symbols().is_some()
+}
+
+/// The theme that symbols are from, if it isn't one of ours, but one of freedesktop.org. What it lacks is as in ours with one color.
+fn system_symbols() -> Option<String> {
+    Some(chosen_symbols()).filter(|name| !name.starts_with(DEFAULT))
+}
+
+/// Where such a theme has one of these names of an icon, such as `sf:plus fd:list-add`. Those that the program gives count more than
+/// what we think is the same.
+fn system_symbol(names: &str, size: u32) -> Option<PathBuf> {
+    let themes: Vec<_> = chain_of(system_symbols()?)
+        .iter()
+        .map(|t| theme(t))
+        .collect();
+    let names = names.split(' ');
+    let own = names.clone().filter_map(|n| n.strip_prefix("fd:"));
+    let same: Vec<String> = names
+        .filter(|n| n.starts_with("sf:"))
+        .flat_map(crate::same_icons::of)
+        .collect();
+    let same = same.iter().filter_map(|n| n.strip_prefix("fd:"));
+    let is_symbol = |path: &PathBuf| {
+        let name = path.file_stem().and_then(|n| n.to_str());
+        name.is_some_and(|n| n.ends_with("-symbolic")) || is_action(path)
+    };
+    own.chain(same).find_map(|name| {
+        let name = name.trim_end_matches("-symbolic");
+        let names = [format!("{name}-symbolic"), name.to_owned()];
+        themes.iter().find_map(|theme| {
+            let mut files = names.iter().filter_map(|n| find_in(n, theme, size));
+            files.find(is_symbol)
+        })
+    })
+}
+
+/// Whether a file of a theme is for what one can do
+fn is_action(path: &Path) -> bool {
+    path.parent().and_then(context_of).as_deref() == Some("actions")
 }
 
 /// The theme that people have chosen, and those that it builds on
 fn chain() -> Vec<String> {
+    chain_of(chosen())
+}
+
+fn chain_of(first: String) -> Vec<String> {
     const MOST: usize = 16;
-    let mut all = vec![chosen()];
+    let mut all = vec![first];
     let mut at = 0;
     while at < all.len() && all.len() < MOST {
         // What comes after ours is in `THEMES`, as is `hicolor`.
@@ -465,7 +507,11 @@ pub fn themes_for_files() -> Vec<String> {
 
 /// The same for symbols
 pub fn themes_of_symbols() -> Vec<String> {
-    let mut all = vec![chosen_symbols()];
+    let first = match system_symbols() {
+        Some(_) => MONOCHROME.to_owned(),
+        None => chosen_symbols(),
+    };
+    let mut all = vec![first];
     if all[0] != DEFAULT {
         all.push(DEFAULT.to_owned());
     }
@@ -549,7 +595,8 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
 
 /// An icon by a name that says which set it is from: `sf:arrow.left` for symbols, `fd:go-previous`
 /// for those of icon themes, or `mime:image/png` for kinds of files. There can be several of
-/// `mime:`. Without a prefix, it is in a theme or a symbol. See `ICONS.md`.
+/// `mime:`, and others after one of `sf:`, which only count if symbols are from a theme that doesn't know these. Without a
+/// prefix, it is in a theme or a symbol. See `ICONS.md`.
 pub fn by_name(name: &str, size: u32) -> Option<Picture> {
     let in_theme = |name: &str| {
         let is_name = !name.contains('/') && !name.starts_with("file:");
@@ -559,7 +606,11 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
         load(name, None, size).filter(|_| is_name)
     };
     match name.split_once(':') {
-        Some(("sf", name)) => symbol(name, size),
+        Some(("sf", names)) => {
+            let file = system_symbol(name, size);
+            let system = file.and_then(|file| read(&file, size).ok());
+            system.or_else(|| symbol(names.split(' ').next()?, size))
+        }
         Some(("fd", name)) => in_theme(name),
         Some(("emoji", text)) => emoji(text, size),
         Some(("mime", _)) => Some(of_file(&kinds_in(name), size)),
@@ -571,11 +622,14 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
 /// Our icons for actions are symbols, too. So where people have chosen others for these, this is the one that means the
 /// same there.
 fn instead(name: &str, size: u32) -> Option<Picture> {
+    let system = system_symbol(&format!("fd:{name}"), size).filter(|f| is_action(f));
+    if let Some(picture) = system.and_then(|file| read(&file, size).ok()) {
+        return Some(picture);
+    }
     let symbols = chosen_symbols();
     let path = find(name, None, size)?;
     let is_of = |theme: &str| path.iter().any(|part| part == theme);
-    let is_action = path.parent().and_then(context_of).as_deref() == Some("actions");
-    if !is_action || !(is_of(DEFAULT) || is_of(FLAT)) || is_of(&symbols) {
+    if !is_action(&path) || !(is_of(DEFAULT) || is_of(FLAT)) || is_of(&symbols) {
         return None;
     }
     let name = path.file_stem()?.to_str()?;
@@ -726,7 +780,7 @@ fn kinds_in(name: &str) -> Vec<String> {
 pub fn file_of(name: &str, size: u32) -> Option<PathBuf> {
     let symbol = |name: &str| symbol_files(name, size).into_iter().find(|f| f.is_file());
     match name.split_once(':') {
-        Some(("sf", name)) => symbol(name),
+        Some(("sf", own)) => system_symbol(name, size).or_else(|| symbol(own)),
         Some(("fd", name)) => find(name, None, size),
         Some(("mime", _)) => files_of_kind(&kinds_in(name), size).next(),
         Some(_) => None,
@@ -801,12 +855,25 @@ fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
         return Ok(decode_pixels(&data)?.shrink(size));
     }
     let data = match std::str::from_utf8(&data) {
-        Ok(text) if text.contains("ColorScheme-Text") => text.replace(BREEZE.0, BREEZE.1).into(),
+        Ok(text) => with_gray_text(text).map_or(data, String::into_bytes),
         _ => data,
     };
     // These have a single color, which should be that of the text around them.
     let is_symbolic = path.to_string_lossy().contains("symbolic");
     draw(&data, size.min(MOST_DRAWN), is_symbolic)
+}
+
+/// The text of an SVG for KDE, with gray instead of the color of text. `None` if it doesn't have that.
+fn with_gray_text(svg: &str) -> Option<String> {
+    let rule = svg.find(KDE_TEXT)?;
+    let color = rule + svg[rule..].find("color:")? + "color:".len();
+    let end = color + svg[color..].find([';', '}'])?;
+    let old = svg[color..end].trim();
+    if !old.starts_with('#') {
+        return None;
+    }
+    // Older ones also have it where it is used.
+    Some(svg.replace(old, &format!("#{GRAY:02x}{GRAY:02x}{GRAY:02x}")))
 }
 
 fn decode_pixels(data: &[u8]) -> Result<Picture, Box<dyn std::error::Error>> {
@@ -1042,6 +1109,14 @@ mod tests {
         assert_eq!(Picture::from_argb(2, 1, &[9, 1, 2, 3]), None);
         let large = Picture::from_argb(128, 64, &[255; 128 * 64 * 4]).unwrap();
         assert_eq!((large.width, large.height), (64, 32));
+    }
+
+    #[test]
+    fn text_of_kde() {
+        let svg = ".ColorScheme-Text {\n color:#eff0f1;\n } <path fill=\"#eff0f1\"/>";
+        let gray = ".ColorScheme-Text {\n color:#919191;\n } <path fill=\"#919191\"/>";
+        assert_eq!(with_gray_text(svg).unwrap(), gray);
+        assert_eq!(with_gray_text("<svg/>"), None);
     }
 
     #[test]

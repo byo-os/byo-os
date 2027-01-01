@@ -459,17 +459,14 @@ impl Settings {
         let is_chosen = named.and_then(|t| t.has_chosen_accent(&accent));
         let has_one = named.is_none_or(|t| t.has_one_accent());
         settle_accents(props, is_chosen, has_one);
-        match theme {
-            Some(theme) => {
-                let has_contrast = get(props, "contrast") == Some("high");
-                new.extend(theme.objects(&accent, has_contrast));
-                if byo_kit::props::has(props, APP_ACCENTS) {
-                    let base = self.themes.get(&id).unwrap_or(&theme);
-                    new.extend(base.accent_objects(&theme, has_contrast));
-                }
-                theme.apply(props, own);
+        if let Some(theme) = theme {
+            let has_contrast = get(props, "contrast") == Some("high");
+            new.extend(theme.objects(&accent, has_contrast));
+            if byo_kit::props::has(props, APP_ACCENTS) {
+                let base = self.themes.get(&id).unwrap_or(&theme);
+                new.extend(base.accent_objects(&theme, has_contrast));
             }
-            None => {}
+            theme.apply(props, own);
         }
         // Ours has no name. It also counts if the file isn't there any more.
         if self.themes.get(&id).is_none() {

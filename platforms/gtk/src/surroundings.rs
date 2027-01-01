@@ -39,6 +39,7 @@ pub fn watch() {
     }
     if let Some(settings) = gtk::Settings::default() {
         settings.connect_gtk_font_name_notify(|_| tell(&adw::StyleManager::default()));
+        settings.connect_gtk_icon_theme_name_notify(|_| tell(&adw::StyleManager::default()));
     }
     tell(&manager);
 }
@@ -83,6 +84,23 @@ const MIXED: [(&str, f32); 10] = [
     ("line-strong", 0.3),
 ];
 
+/// How high title bars and the buttons in them are, which our toolbars have to be as well. Nobody sees this one.
+fn bar_sizes() -> [(&'static str, i32); 4] {
+    let bar = adw::HeaderBar::new();
+    bar.add_css_class("flat");
+    let button = gtk::Button::from_icon_name("open-menu-symbolic");
+    button.add_css_class("flat");
+    bar.pack_start(&button);
+    let height = |widget: &gtk::Widget| widget.measure(gtk::Orientation::Vertical, -1).1;
+    let (bar, tool) = (height(bar.upcast_ref()), height(button.upcast_ref()));
+    [
+        ("toolbar-size", bar),
+        ("toolbar-md-size", bar),
+        ("toolbar-sm-size", bar),
+        ("tool-size", tool),
+    ]
+}
+
 fn palette() -> BTreeMap<String, String> {
     let mut all = BTreeMap::new();
     if adw::StyleManager::default().is_dark() == IS_DARK.get()
@@ -96,6 +114,10 @@ fn palette() -> BTreeMap<String, String> {
         let colors = named.chain(mixed);
         all.extend(colors.map(|(ours, color)| (ours.to_owned(), hex(color))));
     }
+    let sizes = bar_sizes().into_iter().filter(|(_, size)| *size > 0);
+    all.extend(sizes.map(|(name, size)| (name.to_owned(), size.to_string())));
+    let icons = gtk::Settings::default().and_then(|s| s.gtk_icon_theme_name());
+    all.extend(icons.map(|name| ("icon-theme".to_owned(), name.into())));
     let font = gtk::Settings::default().and_then(|s| s.gtk_font_name());
     if let Some(font) = font {
         let font = gtk::pango::FontDescription::from_string(&font);

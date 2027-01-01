@@ -403,6 +403,9 @@ impl Icons {
                 let count = others.iter().take_while(|n| n.starts_with("mime:")).count();
                 all = names_joined(name, &others[..count]);
                 rest = &others[count..];
+            } else if name.starts_with("sf:") {
+                // Themes of others only know those.
+                all = names_joined(name, others);
             }
             if let Some(found) = self.picture((all, size, has_accent, shown.themes.clone())) {
                 return Some(found);
@@ -517,7 +520,15 @@ fn all_of(props: &[Prop], apps: Vec<String>) -> Answer {
 fn picture(props: &[Prop], tint: Option<Tint>) -> Answer {
     let size = get(props, "size").and_then(|s| s.parse().ok());
     let size = size.unwrap_or(256u32).clamp(8, LARGEST);
-    let mut names = names_of(get(props, "name").unwrap_or_default()).into_iter();
+    let names = names_of(get(props, "name").unwrap_or_default()).into_iter();
+    let all: Vec<String> = names.collect();
+    let mut names = all
+        .iter()
+        .enumerate()
+        .map(|(i, n)| match n.starts_with("sf:") {
+            true => names_joined(n, &all[i + 1..]),
+            false => n.clone(),
+        });
     let Some(mut picture) = names.find_map(|n| icons::by_name(&n, size)) else {
         return error("no-such-icon");
     };

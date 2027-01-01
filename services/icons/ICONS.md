@@ -87,7 +87,10 @@ People choose icons for two things in the settings, which are in the [`appearanc
 
 - An icon theme can be any that is installed. Whatever it doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at
   a time, and then in the usual ones. The theme Nudge has its own order.
-- Symbols that a theme doesn't have are those of Nudge.
+- A symbol theme can be any that is installed, too, such as Adwaita or Breeze. All symbols have one color then. These themes don't know `sf:` names,
+  so the `fd:` names that come after one count first, and then those that mean the same (`same_icons`), each as `<name>-symbolic` or an action.
+  Apps in GTK and Qt take the theme of the system for both, unless someone has chosen another one.
+- Symbols that a theme doesn't have are those of Nudge, in one color if the theme isn't ours.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
   (`same_icons` in `libs/kit`).
 - `assets/nudge/fetch.sh` gets the flat ones to `assets/nudge/flat`. Our theme Paper recommends `NudgeFlat` and `NudgeMonochrome`, with apps on flat circles.

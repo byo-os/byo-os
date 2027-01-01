@@ -1749,6 +1749,15 @@ impl Themes {
     /// The look of the platform, with what it says itself about how it is now, in the props of `native-widgets`
     pub fn platform(&self, around: &[Prop]) -> Option<Theme> {
         let mut theme = self.platform.clone()?;
+        // Any that is installed there, for both
+        let icons = byo_kit::props::get(around, "icon-theme");
+        if let Some(icons) =
+            icons.filter(|i| !i.is_empty() && !i.contains('/') && !i.starts_with('.'))
+        {
+            let all = ["icon-theme", "symbol-theme"];
+            theme.structure.retain(|p| !all.contains(&p.key()));
+            theme.structure.extend(all.map(|key| val(key, icons)));
+        }
         let scheme = byo_kit::props::get(around, "color-scheme");
         for (name, palette) in SCHEMES.into_iter().zip(&mut theme.palettes) {
             let Some(palette) = palette else {
@@ -1842,8 +1851,14 @@ mod tests {
                 val("surface", "#123456"),
                 val("font", "Cantarell"),
                 val("types", "button"),
+                val("icon-theme", "Papirus"),
             ];
             let shown = themes.platform(&around).unwrap();
+            let mut props = vec![val("icon-theme", "Nudge"), val("symbol-theme", "Nudge")];
+            shown.apply(&mut props, &["icon-theme".to_owned()]);
+            let get = |key: &str| byo_kit::props::get(&props, key);
+            assert_eq!(get("icon-theme"), Some("Nudge"), "someone has chosen that");
+            assert_eq!(get("symbol-theme"), Some("Papirus"));
             let [light, dark] = shown.palettes.map(Option::unwrap);
             assert_eq!(dark["surface"], "#123456");
             assert_ne!(light["surface"], "#123456");
