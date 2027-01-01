@@ -123,7 +123,8 @@ impl Areas {
                     areas.push(area(Dither::Noise, known.photo.clone()));
                 }
                 // With few colors, a pattern looks better in something that small.
-                Look::Gradient(_) | Look::Shadow(_) if paper.screen() == Screen::Indexed => {
+                // The light on bubbles, and what is seen through them, are gradients, too.
+                look if is_slow(look) && paper.screen() == Screen::Indexed => {
                     areas.push(area(Dither::Noise, None));
                 }
                 _ => {
@@ -165,6 +166,15 @@ impl Areas {
     }
 }
 
+/// Whether colors change so slowly from one pixel to the next that one would see steps
+fn is_slow(look: &Look) -> bool {
+    match look {
+        Look::Gradient(_) | Look::Shadow(_) | Look::Relief(_) | Look::Splash(_) => true,
+        Look::Group(group) => group.backdrop.is_some(),
+        _ => false,
+    }
+}
+
 fn flatten<'a>(
     items: &'a [Item],
     inside: &dyn Fn(u64) -> Option<&'a [Item]>,
@@ -183,6 +193,11 @@ fn flatten<'a>(
             all.push(Found { item, by, clip });
             continue;
         };
+        // What is in it is on top of its glass.
+        let is_glass = is_slow(&item.look);
+        if is_glass {
+            all.push(Found { item, by, clip });
+        }
         let at = at + item.place.translation;
         let is_whole = (at - at.round()).abs().max_element() < 1e-3;
         if is_whole && item.place.matrix2.abs_diff_eq(Mat2::IDENTITY, 1e-5) {
@@ -195,7 +210,7 @@ fn flatten<'a>(
                 depth + 1,
                 all,
             );
-        } else {
+        } else if !is_glass {
             all.push(Found { item, by, clip });
         }
     }
