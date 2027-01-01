@@ -203,7 +203,6 @@ msgstr "이해하지 못했습니다."
 msgid "Do you speak English?"
 msgstr "한국어를 할 줄 아세요?"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "조금 더 천천히 다시 말씀해 주시겠어요?"

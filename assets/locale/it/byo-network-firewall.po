@@ -36,7 +36,6 @@ msgstr "Consentire a “{name}” di connettersi a {to}?"
 msgid "Once"
 msgstr "Una volta"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Fino al riavvio"

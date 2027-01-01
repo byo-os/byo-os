@@ -63,7 +63,6 @@ msgstr "Uitgeschakeld"
 msgid "Switch"
 msgstr "Schakelaar"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Staat aan het begin aan."
@@ -177,7 +176,6 @@ msgstr "Leeg"
 msgid "Your name"
 msgstr "Je naam"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Niemand kan dit wijzigen"

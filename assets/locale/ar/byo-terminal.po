@@ -168,7 +168,6 @@ msgstr "المجلد الرئيسي"
 msgid "Shell"
 msgstr "Shell"
 
-#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "ينطبق على علامات التبويب الجديدة"

@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "תאריך יצירה"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "בשימוש של"
@@ -308,7 +307,6 @@ msgstr "מעבד"
 msgid "Driver"
 msgstr "מנהל התקן"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "תת־רשת"
@@ -707,7 +705,6 @@ msgstr "לא ניתן היה לפתוח את הדפדפן: {error}"
 msgid "Unhealthy"
 msgstr "לא תקינה"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -924,7 +921,6 @@ msgstr "לפי האימג׳"
 msgid "Allow connections from other devices"
 msgstr "לאפשר חיבורים ממכשירים אחרים"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "אחד בכל שורה"

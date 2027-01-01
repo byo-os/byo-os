@@ -203,7 +203,6 @@ msgstr "मुझे समझ नहीं आया।"
 msgid "Do you speak English?"
 msgstr "क्या आप हिन्दी बोलते हैं?"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "क्या आप इसे थोड़ा धीरे-धीरे फिर से बोल सकते हैं?"

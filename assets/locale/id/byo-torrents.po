@@ -125,7 +125,6 @@ msgstr "Diunduh"
 msgid "Uploaded"
 msgstr "Diunggah"
 
-#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, rasio {ratio}"
@@ -138,7 +137,6 @@ msgstr "Kecepatan"
 msgid "Down {down}, up {up}"
 msgstr "Unduh {down}, unggah {up}"
 
-#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} tersambung, {sending} mengirim, {receiving} menerima"

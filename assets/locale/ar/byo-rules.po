@@ -143,7 +143,6 @@ msgstr "ملف التعريف \"{name}\""
 msgid "Running"
 msgstr "قيد التشغيل"
 
-#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "لا يعمل"

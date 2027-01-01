@@ -32,6 +32,8 @@ impl Test {
         t.send("!resize 0 body width=1080 height=700");
         let out = t.send("+icons icons:all version=1 theme=Nudge");
         t.answer(&out, "set=sf", &format!("themes=Nudge text=\"{SYMBOLS}\""));
+        t.answer(&out, "set=md", r#"themes="" text="""#);
+        t.answer(&out, "set=fluent", r#"themes="" text="""#);
         let theme = format!("themes=\"Nudge\\nAdwaita\" text=\"{THEME}\"");
         t.answer(&out, "set=fd", &theme);
         t.answer(
@@ -221,7 +223,14 @@ fn what_the_daemon_says_can_be_missing() {
     assert!(!out.contains("+grid-view"));
     // One that knows no lists yet
     let out = t.send("+icons icons:all version=1 theme=Nudge");
-    for set in ["set=sf", "set=fd", "set=mime", "set=app"] {
+    for set in [
+        "set=sf",
+        "set=md",
+        "set=fluent",
+        "set=fd",
+        "set=mime",
+        "set=app",
+    ] {
         t.answer(&out, set, "error=unhandled");
     }
     assert_eq!(t.app.choice, Choice::all());

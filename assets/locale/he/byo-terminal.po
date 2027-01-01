@@ -165,7 +165,6 @@ msgstr "תיקיית הבית"
 msgid "Shell"
 msgstr "מעטפת"
 
-#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "חל על כרטיסיות חדשות"

@@ -126,7 +126,6 @@ msgstr "Geladen"
 msgid "Uploaded"
 msgstr "Hochgeladen"
 
-#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, Verhältnis {ratio}"
@@ -139,7 +138,6 @@ msgstr "Geschwindigkeit"
 msgid "Down {down}, up {up}"
 msgstr "Download {down}, Upload {up}"
 
-#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} verbunden, {sending} senden, {receiving} empfangen"

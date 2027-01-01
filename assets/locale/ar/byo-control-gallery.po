@@ -63,7 +63,6 @@ msgstr "معطل"
 msgid "Switch"
 msgstr "مفتاح تبديل"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "يكون مُشغَّلاً في البداية."
@@ -177,7 +176,6 @@ msgstr "فارغ"
 msgid "Your name"
 msgstr "اسمك"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "لا يمكن لأحد تغييره"

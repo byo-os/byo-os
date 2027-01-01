@@ -663,7 +663,6 @@ msgstr "رياضة"
 msgid "Swimming"
 msgstr "سباحة"
 
-#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "ملعب أطفال"

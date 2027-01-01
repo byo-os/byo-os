@@ -126,7 +126,6 @@ msgstr "Hämtat"
 msgid "Uploaded"
 msgstr "Uppskickat"
 
-#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, förhållande {ratio}"
@@ -139,7 +138,6 @@ msgstr "Hastighet"
 msgid "Down {down}, up {up}"
 msgstr "Ned {down}, upp {up}"
 
-#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} anslutna, {sending} skickar, {receiving} tar emot"

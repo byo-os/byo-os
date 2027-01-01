@@ -270,7 +270,6 @@ msgstr "新日程"
 msgid "Duration"
 msgstr "时长"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "不适用于全天日程"

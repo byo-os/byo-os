@@ -219,7 +219,6 @@ msgstr "花园"
 msgid "Repairs"
 msgstr "维修"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "财务"

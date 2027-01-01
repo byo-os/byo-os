@@ -816,8 +816,8 @@ impl Field {
         }
         let shape = match self.editor.is_multiline {
             true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
-            // Arabic and Hebrew begin at the right.
-            true => "break-words w-full text-start",
+            // Arabic and Hebrew begin at the right, whatever the language of everything else is.
+            true => "break-words w-full text-auto",
             false => "whitespace-nowrap shrink-0",
         };
         for (i, paragraph) in wanted.iter().enumerate() {

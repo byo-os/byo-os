@@ -4098,12 +4098,10 @@ msgstr "Aprender palavras novas"
 msgid "Words stay on this device"
 msgstr "As palavras permanecem neste dispositivo"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Prima a barra de espaços duas vezes para inserir um ponto final"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Utiliza aspas e travessões tipográficos"
@@ -4827,7 +4825,6 @@ msgstr "As respetivas definições serão eliminadas."
 msgid "Forget"
 msgstr "Esquecer"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Necessitará da palavra-passe para voltar a aceder a esta rede."
@@ -5854,7 +5851,6 @@ msgstr "4 a 16 algarismos"
 msgid "Pattern"
 msgstr "Padrão"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Menos seguro do que um PIN"

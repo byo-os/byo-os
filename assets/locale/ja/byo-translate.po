@@ -203,7 +203,6 @@ msgstr "わかりません。"
 msgid "Do you speak English?"
 msgstr "日本語を話せますか？"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "もう一度、もう少しゆっくり言っていただけますか？"

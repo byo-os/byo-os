@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "생성일"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "사용 중인 컨테이너"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "드라이버"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "서브넷"
@@ -703,7 +701,6 @@ msgstr "브라우저를 열 수 없습니다: {error}"
 msgid "Unhealthy"
 msgstr "비정상"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -904,7 +901,6 @@ msgstr "이미지의 기본값"
 msgid "Allow connections from other devices"
 msgstr "다른 기기에서의 연결 허용"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "한 줄에 하나씩"

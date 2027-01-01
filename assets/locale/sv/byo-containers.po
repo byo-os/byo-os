@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "Skapad"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Används av"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "Drivrutin"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Delnät"
@@ -705,7 +703,6 @@ msgstr "Det gick inte att öppna webbläsaren: {error}"
 msgid "Unhealthy"
 msgstr "Fungerar inte som den ska"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -914,7 +911,6 @@ msgstr "Avbildens eget"
 msgid "Allow connections from other devices"
 msgstr "Tillåt anslutningar från andra enheter"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "En per rad"

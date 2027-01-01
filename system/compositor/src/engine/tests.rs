@@ -403,6 +403,30 @@ fn what_the_platform_has_put_somewhere() {
 }
 
 #[test]
+fn the_platform_has_something_before_others() {
+    let mut host = Host::new();
+    host.window(
+        "+view a:bar class=\"w-full h-10 flex-row items-center px-4 pt-2\" { \
+            +view a:row class=\"flex-1 h-6 flex-row\" }",
+    );
+    let node = host.find("a:row").id;
+    let [x, y, width, height] = host.find("a:row").rect;
+    host.engine.input(Input::Room { node, start: 90.0 });
+    host.settle();
+    let with = [x + 90.0, y, width - 90.0, height];
+    assert_eq!(host.find("a:row").rect, with);
+    // All else is still up to our layout.
+    host.send("@view a:bar class=\"w-full h-12 flex-row items-center px-4 pt-4\"");
+    assert_eq!(
+        host.find("a:row").rect,
+        [x + 90.0, 20.0, width - 90.0, height]
+    );
+    host.engine.input(Input::Room { node, start: 0.0 });
+    host.settle();
+    assert_eq!(host.find("a:row").rect, [x, 20.0, width, height]);
+}
+
+#[test]
 fn windows_change() {
     let mut host = Host::new();
     host.window("");
@@ -445,6 +469,27 @@ fn something_in_a_widget_makes_it_no_smaller() {
     assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
     host.send("@native a:one { +view a:other class=\"absolute inset-0\" }");
     assert_eq!(host.find("a:one").rect, [0.0, 0.0, 40.0, 24.0]);
+}
+
+#[test]
+fn platforms_get_names_of_icons_that_they_know() {
+    let mut host = Host::new();
+    host.window(
+        "+native a:one widget=button icon='md:arrow_back' { } \
+         +native a:two widget=select icons='fluent:Add\n\nsf:star'",
+    );
+    let said = |id: &str, name: &str| match &host.find(id).look {
+        Look::Widget(widget) => widget.props[name].clone(),
+        other => panic!("{other:?}"),
+    };
+    assert_eq!(
+        said("a:one", "icon"),
+        "md:arrow_back sf:arrow.left fd:go-previous"
+    );
+    let icons = said("a:two", "icons");
+    let lines: Vec<&str> = icons.split('\n').collect();
+    assert!(lines[0].starts_with("fluent:Add sf:plus"), "{icons}");
+    assert_eq!(lines[1..], ["", "sf:star"]);
 }
 
 /// The daemon draws it in another way from now on, and what is in it comes along.

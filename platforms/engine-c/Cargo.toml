@@ -8,7 +8,8 @@ license.workspace = true
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [dependencies]
-byo-compositor = { path = "../../system/compositor" }
+# Hosts draw with their platform, and have its windows.
+byo-compositor = { path = "../../system/compositor", default-features = false }
 serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true

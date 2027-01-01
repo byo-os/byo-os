@@ -143,7 +143,6 @@ msgstr "Профіль «{name}»"
 msgid "Running"
 msgstr "Виконується"
 
-#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "Не запущено"

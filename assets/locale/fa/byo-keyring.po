@@ -185,7 +185,6 @@ msgstr "گروه"
 msgid "Secret"
 msgstr "مقدار محرمانه"
 
-#. A placeholder in a field for a value that is hidden, such as a PIN
 #: apps/keyring/src/draw.rs
 msgid "Value"
 msgstr "مقدار"

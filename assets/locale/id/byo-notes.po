@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "Folder"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Tidak Ada Catatan"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "Gaya"
 
@@ -318,10 +323,6 @@ msgstr "Hanya catatan yang telah dihapus yang dapat dihapus permanen."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Folder ini tidak dapat dihapus."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "Tidak Ada Catatan"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

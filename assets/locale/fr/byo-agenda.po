@@ -271,7 +271,6 @@ msgstr "Nouveaux événements"
 msgid "Duration"
 msgstr "Durée"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Hors événements d’une journée entière"

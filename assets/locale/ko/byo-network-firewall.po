@@ -36,7 +36,6 @@ msgstr "‘{name}’ 프로그램이 {to}에 연결하도록 허용하겠습니�
 msgid "Once"
 msgstr "한 번"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "다시 시작할 때까지"

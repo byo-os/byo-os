@@ -219,7 +219,6 @@ msgstr "Kebun"
 msgid "Repairs"
 msgstr "Perbaikan"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Uang"

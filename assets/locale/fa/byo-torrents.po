@@ -126,7 +126,6 @@ msgstr "بارگیری‌شده"
 msgid "Uploaded"
 msgstr "بارگذاری‌شده"
 
-#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}، نسبت {ratio}"
@@ -139,7 +138,6 @@ msgstr "سرعت"
 msgid "Down {down}, up {up}"
 msgstr "بارگیری {down}، بارگذاری {up}"
 
-#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} متصل، {sending} در حال فرستادن، {receiving} در حال دریافت"

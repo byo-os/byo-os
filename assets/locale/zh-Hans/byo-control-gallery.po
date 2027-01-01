@@ -63,7 +63,6 @@ msgstr "已停用"
 msgid "Switch"
 msgstr "开关"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "初始状态为打开。"
@@ -177,7 +176,6 @@ msgstr "空"
 msgid "Your name"
 msgstr "你的名字"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "无法更改"

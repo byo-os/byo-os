@@ -270,7 +270,6 @@ msgstr "새 이벤트"
 msgid "Duration"
 msgstr "길이"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "하루 종일 이벤트에는 적용되지 않습니다"

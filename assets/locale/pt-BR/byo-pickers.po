@@ -537,7 +537,6 @@ msgctxt "shape"
 msgid "Original"
 msgstr "Original"
 
-#. A picture keeps the shape it has
 #: services/pickers/src/images.rs
 msgid "Square"
 msgstr "Quadrado"

@@ -269,7 +269,6 @@ msgstr ""
 msgid "Duration"
 msgstr ""
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr ""

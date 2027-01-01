@@ -2887,12 +2887,12 @@ fn moving_where_text_changes_its_direction() {
     send(
         &mut app,
         "+view v width=300 height=200 class=\"flex-col items-stretch\" {
-            +text a class=\"text-sm text-start\" content=\"abc אבג def\" marks=\"2-6 bg-selected\"
-            +text b class=\"text-sm text-start\" content=\"אבג abc דה\"
+            +text a class=\"text-sm text-auto\" content=\"abc אבג def\" marks=\"2-6 bg-selected\"
+            +text b class=\"text-sm text-auto\" content=\"אבג abc דה\"
         }
         +view r width=300 height=200 class=\"flex-col items-stretch dir-rtl\" {
-            +text c class=\"text-sm text-start\" content=\"abc אבג\"
-            +text d class=\"text-sm text-start\" content=\"12\"
+            +text c class=\"text-sm text-auto\" content=\"abc אבג\"
+            +text d class=\"text-sm text-auto\" content=\"12\"
         }",
     );
     for _ in 0..60 {

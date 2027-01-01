@@ -830,7 +830,6 @@ msgid "Output and input"
 msgstr "เอาต์พุตและอินพุต"
 
 #. For sound, such as loudspeakers
-#. For sound, such as a microphone
 #: apps/device-info/src/mac.rs
 #: apps/device-info/src/objects.rs
 msgid "Output"

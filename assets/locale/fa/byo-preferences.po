@@ -4098,12 +4098,10 @@ msgstr "یادگیری واژه‌های جدید"
 msgid "Words stay on this device"
 msgstr "واژه‌ها روی این دستگاه می‌مانند"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "برای درج نقطه، کلید فاصله را دو بار بزنید"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "از گیومه‌ها و خط تیره‌های حروف‌نگاری استفاده می‌کند"
@@ -4827,7 +4825,6 @@ msgstr "تنظیمات آن حذف می‌شوند."
 msgid "Forget"
 msgstr "فراموش کردن"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "برای پیوستن دوباره به این شبکه به گذرواژه نیاز خواهید داشت."
@@ -5854,7 +5851,6 @@ msgstr "۴ تا ۱۶ رقم"
 msgid "Pattern"
 msgstr "الگو"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "امنیت کمتر از پین"

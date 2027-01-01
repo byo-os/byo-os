@@ -126,7 +126,6 @@ msgstr "डाउनलोड किया गया"
 msgid "Uploaded"
 msgstr "अपलोड किया गया"
 
-#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}, अनुपात {ratio}"
@@ -139,7 +138,6 @@ msgstr "गति"
 msgid "Down {down}, up {up}"
 msgstr "डाउन {down}, अप {up}"
 
-#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} कनेक्टेड, {sending} भेज रहे हैं, {receiving} प्राप्त कर रहे हैं"

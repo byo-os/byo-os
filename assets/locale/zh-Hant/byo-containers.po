@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "建立時間"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "使用者"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "驅動程式"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "子網路"
@@ -703,7 +701,6 @@ msgstr "無法打開瀏覽器：{error}"
 msgid "Unhealthy"
 msgstr "狀況不佳"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -904,7 +901,6 @@ msgstr "使用映像檔的設定"
 msgid "Allow connections from other devices"
 msgstr "允許來自其他裝置的連線"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "每行一個"

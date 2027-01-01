@@ -191,7 +191,6 @@ msgstr "hdr brighter than white xdr edr wide gamut colors colours videos"
 msgid "Their size and color can’t be changed"
 msgstr "Their size and colour can’t be changed"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Press the space bar twice to insert a full stop"

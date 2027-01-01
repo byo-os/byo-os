@@ -4086,12 +4086,10 @@ msgstr "เรียนรู้คำใหม่"
 msgid "Words stay on this device"
 msgstr "คำจะอยู่บนอุปกรณ์เครื่องนี้เท่านั้น"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "กดแป้นเว้นวรรคสองครั้งเพื่อแทรกเครื่องหมายจุด"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "ใช้เครื่องหมายคำพูดและขีดแบบงานพิมพ์"
@@ -4814,7 +4812,6 @@ msgstr "การตั้งค่าของเครือข่ายนี
 msgid "Forget"
 msgstr "ลืม"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "คุณจะต้องใช้รหัสผ่านเพื่อเข้าร่วมเครือข่ายนี้อีกครั้ง"
@@ -5841,7 +5838,6 @@ msgstr "ตัวเลข 4 ถึง 16 หลัก"
 msgid "Pattern"
 msgstr "รูปแบบการลาก"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "ปลอดภัยน้อยกว่า PIN"

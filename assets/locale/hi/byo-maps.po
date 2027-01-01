@@ -659,7 +659,6 @@ msgstr "खेलकूद"
 msgid "Swimming"
 msgstr "तैराकी"
 
-#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "खेल का मैदान"

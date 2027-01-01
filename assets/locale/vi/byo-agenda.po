@@ -270,7 +270,6 @@ msgstr "Sự kiện mới"
 msgid "Duration"
 msgstr "Thời lượng"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Không áp dụng cho sự kiện cả ngày"

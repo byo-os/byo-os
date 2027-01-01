@@ -63,7 +63,6 @@ msgstr "מושבת"
 msgid "Switch"
 msgstr "מתג"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "הוא פעיל בהתחלה."
@@ -177,7 +176,6 @@ msgstr "ריק"
 msgid "Your name"
 msgstr "השם שלכם"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "אף אחד לא יכול לשנות זאת"

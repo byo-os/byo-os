@@ -36,7 +36,13 @@ const STRUCTURE: [(&str, &[&str]); 41] = [
     // The last one is for the looks of platforms: what there is on macOS, iOS and Windows
     (
         "symbol-theme",
-        &["Nudge", "NudgeFlat", "NudgeMonochrome", "System"],
+        &[
+            "Nudge",
+            "NudgeFlat",
+            "NudgeMonochrome",
+            "Material",
+            "System",
+        ],
     ),
     // The first one is without tiles behind them.
     ("app-icon-shape", &["none", "rounded", "squircle", "circle"]),
@@ -1783,8 +1789,10 @@ impl Themes {
             for prop in around {
                 // Its colors are only those of the scheme that it has now.
                 let is_of_both = !COLORS.contains(&prop.key());
+                // Most only say it in `appearance`, where people could have chosen it.
+                let has_accent = palette.contains_key("accent");
                 if let Prop::Value { key, value } = prop
-                    && **key != *"accent"
+                    && (**key != *"accent" || has_accent)
                     && (is_of_both || scheme == Some(name))
                     && check(key, value).is_ok()
                 {
@@ -1851,11 +1859,13 @@ mod tests {
 
     #[test]
     fn looks_of_platforms() {
-        for name in ["gtk", "qt", "win32", "winui", "macos", "ios"] {
-            let path = format!(
-                "{}/../../platforms/{name}/look.toml",
-                env!("CARGO_MANIFEST_DIR")
-            );
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../platforms");
+        let all = std::fs::read_dir(folder).unwrap().flatten();
+        let all = all.filter(|e| e.path().join("look.toml").is_file());
+        let names: Vec<String> = all.map(|e| e.file_name().into_string().unwrap()).collect();
+        assert!(names.len() >= 7, "{names:?}");
+        for name in names {
+            let path = format!("{folder}/{name}/look.toml");
             let (_, theme) = read_theme(Path::new(&path), None).unwrap();
             assert!(theme.mistakes.is_empty(), "{name}: {:?}", theme.mistakes);
             let themes = Themes {
@@ -1866,6 +1876,7 @@ mod tests {
                 val("color-scheme", "dark"),
                 val("theme", "platform"),
                 val("surface", "#123456"),
+                val("accent", "#654321"),
                 val("font", "Cantarell"),
                 val("types", "button"),
                 val("icon-theme", "Papirus"),
@@ -1879,6 +1890,8 @@ mod tests {
             let [light, dark] = shown.palettes.map(Option::unwrap);
             assert_eq!(dark["surface"], "#123456");
             assert_ne!(light["surface"], "#123456");
+            // That of the theme counts more than the one in `appearance`, so it can't stay as it was.
+            assert!(dark.get("accent").is_none_or(|a| a == "#654321"), "{name}");
             assert_eq!(
                 (&*light["font"], &*dark["font"]),
                 ("Cantarell", "Cantarell")

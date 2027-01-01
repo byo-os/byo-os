@@ -291,7 +291,6 @@ msgctxt "remarks"
 msgid "Notes"
 msgstr "टिप्पणियाँ"
 
-#. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
 msgctxt "button"
 msgid "Email"

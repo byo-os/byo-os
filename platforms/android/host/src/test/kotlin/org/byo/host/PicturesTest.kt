@@ -130,9 +130,10 @@ class PicturesTest {
     private fun controls(): String {
         val made = Made(411, 891)
         val options = "options" to "a=One\nb=Two\nc=Three"
-        made.widget("toolbar", listOf(0, 0, 411, 56), "title" to "Controls", "back" to "").let { bar ->
-            val row = made.nothing(listOf(12, 0, 387, 56), bar)
-            made.widget("button", listOf(347, 8, 40, 40), "toolbar" to "", "icon" to "sf:magnifyingglass", "label" to "Find", parent = row)
+        // The bar is higher than what is in it, as on a phone, where it goes on below the clock.
+        made.widget("toolbar", listOf(0, 0, 411, 110), "title" to "Controls", "back" to "").let { bar ->
+            val row = made.nothing(listOf(148, 0, 251, 56), bar)
+            made.widget("button", listOf(211, 8, 40, 40), "toolbar" to "", "icon" to "sf:magnifyingglass", "label" to "Find", parent = row)
         }
         made.widget("button", listOf(20, 70, 80, 40), "label" to "Save", "variant" to "primary")
         made.widget("button", listOf(110, 70, 90, 40), "label" to "Cancel")
@@ -182,10 +183,9 @@ class PicturesTest {
     }
 
     @Test
-    fun saysWhereTheRowIs() {
+    fun saysHowMuchSpaceTheTitleNeeds() {
         show("bar", false, controls())
-        val place = said.told.map { it.toString() }.last { "\"place\",\"node\":3," in it }
-        val at = JSONObject(place).getJSONArray("at")
-        assertTrue(place, at.getDouble(0) > 12 + 40 + 60)
+        val room = said.told.map { it.toString() }.last { "\"room\",\"node\":3," in it }
+        assertTrue(room, JSONObject(room).getDouble("start") > 40 + 60)
     }
 }

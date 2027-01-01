@@ -219,7 +219,6 @@ msgstr "Сад"
 msgid "Repairs"
 msgstr "Ремонт"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Деньги"

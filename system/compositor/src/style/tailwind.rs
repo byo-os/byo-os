@@ -72,14 +72,9 @@ fn sided(class: &str, around: Around) -> Cow<'_, str> {
         ("rounded-es", "rounded-bl", "rounded-br"),
         ("rounded-ee", "rounded-br", "rounded-bl"),
     ];
-    // `text-start` isn't one of them: it depends on the letters in the text, not on the layout.
-    if class == "text-end" {
-        return if around.is_rtl() {
-            "text-left"
-        } else {
-            "text-right"
-        }
-        .into();
+    if class == "text-start" || class == "text-end" {
+        let is_left = (class == "text-start") != around.is_rtl();
+        return if is_left { "text-left" } else { "text-right" }.into();
     }
     let plain = class.strip_prefix('-').unwrap_or(class);
     let sign = &class[..class.len() - plain.len()];
@@ -199,8 +194,9 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.text_align = Some(ByoTextAlign::Right);
             return;
         }
-        // Where one begins to read it, which is at the right in Arabic or Hebrew
-        "text-start" => {
+        // Where one begins to read each paragraph, which is at the right in Arabic or Hebrew. `text-start` is about the view, see
+        // `sided`.
+        "text-auto" => {
             props.text_align = Some(ByoTextAlign::Start);
             return;
         }
@@ -2313,16 +2309,11 @@ mod tests {
             applicable(classes, around, |class| all.push(class.to_owned()));
             all.join(" ")
         };
-        let classes = "ps-4 -ms-2 end-0 border-s rounded-e-lg rounded-ss-md text-end rtl:p-1 pl-2 rounded-sm border-slate-500 me-auto start translate-start-4 -translate-start-full";
-        let ltr = "pl-4 -ml-2 right-0 border-l rounded-r-lg rounded-tl-md text-right pl-2 rounded-sm border-slate-500 mr-auto left translate-x-4 -translate-x-full";
-        let rtl = "pr-4 -mr-2 left-0 border-r rounded-l-lg rounded-tr-md text-left p-1 pl-2 rounded-sm border-slate-500 ml-auto right -translate-x-4 translate-x-full";
+        let classes = "ps-4 -ms-2 end-0 border-s rounded-e-lg rounded-ss-md text-start rtl:p-1 pl-2 rounded-sm border-slate-500 me-auto start translate-start-4 -translate-start-full";
+        let ltr = "pl-4 -ml-2 right-0 border-l rounded-r-lg rounded-tl-md text-left pl-2 rounded-sm border-slate-500 mr-auto left translate-x-4 -translate-x-full";
+        let rtl = "pr-4 -mr-2 left-0 border-r rounded-l-lg rounded-tr-md text-right p-1 pl-2 rounded-sm border-slate-500 ml-auto right -translate-x-4 translate-x-full";
         assert_eq!(of(classes, Around::NOTHING), ltr);
         assert_eq!(of(classes, crate::style::breakpoint::RTL), rtl);
-        // What someone writes begins where its letters say.
-        assert_eq!(
-            of("text-start", crate::style::breakpoint::RTL),
-            "text-start"
-        );
     }
 
     fn assert_color_approx(actual: Color, expected: Color) {

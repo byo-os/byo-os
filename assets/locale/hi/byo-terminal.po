@@ -164,7 +164,6 @@ msgstr "होम फ़ोल्डर"
 msgid "Shell"
 msgstr "शेल"
 
-#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "नए टैब पर लागू होता है"

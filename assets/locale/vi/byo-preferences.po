@@ -4086,12 +4086,10 @@ msgstr "Học từ mới"
 msgid "Words stay on this device"
 msgstr "Các từ được giữ lại trên thiết bị này"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Nhấn phím cách hai lần để chèn dấu chấm"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Dùng dấu ngoặc kép và dấu gạch ngang kiểu in ấn"
@@ -4814,7 +4812,6 @@ msgstr "Các cài đặt của mục này sẽ bị xóa."
 msgid "Forget"
 msgstr "Quên"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Bạn sẽ cần mật khẩu để kết nối lại mạng này."
@@ -5841,7 +5838,6 @@ msgstr "4 đến 16 chữ số"
 msgid "Pattern"
 msgstr "Hình mở khóa"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Kém an toàn hơn mã PIN"

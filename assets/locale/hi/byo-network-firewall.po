@@ -36,7 +36,6 @@ msgstr "“{name}” को {to} से कनेक्ट करने की �
 msgid "Once"
 msgstr "एक बार"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "रीस्टार्ट होने तक"

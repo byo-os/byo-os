@@ -660,7 +660,6 @@ msgstr "ספורט"
 msgid "Swimming"
 msgstr "שחייה"
 
-#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "גן שעשועים"

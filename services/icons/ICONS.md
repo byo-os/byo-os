@@ -25,6 +25,8 @@ The same name means different things in different sets, so there are prefixes:
 | Prefix | What | Example |
 |---|---|---|
 | `sf:` | names of SF Symbols | `sf:list.bullet.indent` |
+| `md:` | names of Material Symbols, those of Android | `md:arrow_back` |
+| `fluent:` | names of Segoe Fluent Icons, those of Windows and WinUI | `fluent:ChevronDown` |
 | `fd:` | names of freedesktop.org, in the icon theme that people have chosen, or in others | `fd:go-previous` |
 | `mime:` | a kind of files. There always is one | `mime:image/png`, `mime:inode/directory;role=music` |
 | `app:` | an app: the ID of its `application` object | `app:org_gnome_Calculator` |
@@ -33,6 +35,11 @@ The same name means different things in different sets, so there are prefixes:
 
 - Symbols that mean a direction, such as `sf:chevron.left`, are mirrored in views from right to left. Put `dir-ltr` around one that is about a place.
 - Not every computer has all sets, so give an `fd:` name after an `sf:` one.
+- It doesn't matter which of `sf:`, `md:` and `fluent:` a program uses: all work with every theme and on every platform. `libs/symbols` (`byo-symbols`) knows
+  which mean the same, from `assets/symbols/material.txt` and `fluent.txt`, and `spelled_out` adds these: `md:arrow_back` becomes
+  `md:arrow_back sf:arrow.left fd:go-previous`. The engine for other platforms does so, too, so that their widgets find one. Both sets can have `.fill` at the
+  end if there is an area instead of lines, such as `md:star.fill`. All names that there are, are in `assets/symbols/names`.
+- Symbols that only one library has are in a folder inside that of each size: `material/<name>` and `fluent/<name>`.
 - `mime:` names next to each other are one: they are looked for in the same theme before the next, because icons
   of files should look alike.
 - If there is nothing for any of the names, what is inside is shown, such as
@@ -94,12 +101,12 @@ People choose icons for two things in the settings, which are in the [`appearanc
 | | For | Names | Ours |
 |---|---|---|---|
 | `icon-theme` | apps, files and folders | `app:`, `mime:`, and `fd:` for those | `Nudge`, `NudgeFlat` |
-| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome`, `Material` |
+| `symbol-theme` | what is in toolbars, buttons and sidebars | `sf:`, `md:`, `fluent:`, and `fd:` for actions, such as `fd:edit-copy` | `Nudge`, `NudgeFlat`, `NudgeMonochrome`, `Material` |
 
 - An icon theme can be any that is installed. Whatever it doesn't have is looked for in those that it `Inherits` in its `index.theme`, one icon at
   a time, and then in the usual ones. The theme Nudge has its own order.
 - A symbol theme can be any that is installed, too, such as Adwaita or Breeze. All symbols have one color then. These themes don't know `sf:` names,
-  so the `fd:` names that come after one count first, and then those that mean the same (`same_icons`), each as `<name>-symbolic` or an action.
+  so the `fd:` names that come after one count first, and then those that mean the same (`byo-symbols`), each as `<name>-symbolic` or an action.
   Apps in GTK and Qt take the theme of the system for both, unless someone has chosen another one.
 - On macOS and iOS, `symbol-theme=System` has the SF Symbols of the system, which that draws for us (`sf_symbols` in `libs/kit`). Apps there use it in the look
   of the platform. None of them are in our files, as Apple only allows them on its own systems. On Windows, it has those of the font `Segoe Fluent Icons`
@@ -108,7 +115,7 @@ People choose icons for two things in the settings, which are in the [`appearanc
   `make.py` there makes the files.
 - Symbols that a theme doesn't have are those of Nudge, in one color if the theme isn't ours.
 - If the icon theme isn't ours, and has the action that an `fd:` name means, that is shown. Otherwise it is the symbol that means the same
-  (`same_icons` in `libs/kit`).
+  (`byo-symbols`).
 - `assets/nudge/fetch.sh` gets the flat ones to `assets/nudge/flat`. Our theme Paper recommends `NudgeFlat` and `NudgeMonochrome`, with apps on flat circles.
 
 ### Symbols in one color
@@ -141,7 +148,7 @@ The `version` changes if there may be others than before: with the theme, and wi
 
 | Request | Props | Answer |
 |---|---|---|
-| `?icons` | `set`: `sf`, `fd`, `mime` or `app`. `inline` for those who can't open files of this computer | `count`, `themes`, and the list as `text`, or in the file `path` if it has more than 64 KB |
+| `?icons` | `set`: `sf`, `md`, `fluent`, `fd`, `mime` or `app`. Those of `md` and `fluent` are the names that there is a picture for. `inline` for those who can't open files of this computer | `count`, `themes`, and the list as `text`, or in the file `path` if it has more than 64 KB |
 | `?icon` | `name`, as in the prop of an `icon` | where the first one that there is comes from: `name` and `file`. `found` is what the file is called, which can be the start of the name only, and `theme` where it is. `files` has all by that name, one per line: the size and theme, a tab and the path. For symbols, `same` are other names for the same picture |
 | `?picture` | `name`, `size` in pixels (256, up to 1024), and `accent` | a PNG in the file `path`, or in base64 as `data` with `inline`. `width` and `height` are how large it really is, as pictures aren't made larger |
 

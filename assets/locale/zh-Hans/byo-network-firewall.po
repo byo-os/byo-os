@@ -36,7 +36,6 @@ msgstr "允许“{name}”连接到 {to}？"
 msgid "Once"
 msgstr "一次"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "直到重新启动"

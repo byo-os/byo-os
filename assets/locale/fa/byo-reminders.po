@@ -219,7 +219,6 @@ msgstr "باغچه"
 msgid "Repairs"
 msgstr "تعمیرات"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "پول"

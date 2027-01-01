@@ -219,7 +219,6 @@ msgstr "Trädgård"
 msgid "Repairs"
 msgstr "Reparationer"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Pengar"

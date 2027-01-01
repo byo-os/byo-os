@@ -1384,6 +1384,12 @@ impl Sidebars {
         true
     }
 
+    /// Those that there is only space for one page of
+    pub fn paged(&self) -> HashSet<String> {
+        let paged = self.sides.iter().filter(|(_, side)| side.page().is_some());
+        paged.map(|(id, _)| id.clone()).collect()
+    }
+
     /// What toolbars have at their start, for those that say which one it is. Of several in each other, the innermost
     /// that has something counts.
     pub fn heads(&self) -> HashMap<String, Head> {

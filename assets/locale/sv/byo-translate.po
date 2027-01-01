@@ -203,7 +203,6 @@ msgstr "Jag förstår inte."
 msgid "Do you speak English?"
 msgstr "Talar du svenska?"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "Kan du säga det igen lite långsammare, tack?"

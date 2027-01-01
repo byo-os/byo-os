@@ -1202,7 +1202,8 @@ See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
 
 ### Icons
 
-Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes.
+Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes. Names can also be those of Android (`md:arrow_back`) and
+Windows (`fluent:Back`), which work everywhere, too.
 `byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. People choose those of apps and files
 (`mime:`, `app:`) and symbols (`sf:`) separately. The `icon` of an `application` is such a name (`app:…`), never a picture, as
 people can have all apps on tiles of one shape: draw it with `Page::any_icon`. Symbols can have the color of the text around them, so on a dark color of your own they need `class="text-white"`. See

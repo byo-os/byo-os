@@ -203,7 +203,6 @@ msgstr "我听不懂。"
 msgid "Do you speak English?"
 msgstr "你会说中文吗？"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "请再用中文慢一点说一遍，好吗？"

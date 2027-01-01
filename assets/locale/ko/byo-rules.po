@@ -143,7 +143,6 @@ msgstr "‘{name}’ 프로필"
 msgid "Running"
 msgstr "실행 중"
 
-#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "실행 중이 아님"

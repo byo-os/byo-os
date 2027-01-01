@@ -4086,12 +4086,10 @@ msgstr "Pelajari kata baru"
 msgid "Words stay on this device"
 msgstr "Kata-kata tetap ada di perangkat ini"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Tekan bar spasi dua kali untuk menyisipkan titik"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Menggunakan tanda kutip dan tanda pisah tipografis"
@@ -4814,7 +4812,6 @@ msgstr "Pengaturannya akan dihapus."
 msgid "Forget"
 msgstr "Lupakan"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Anda akan memerlukan kata sandi untuk bergabung ke jaringan ini lagi."
@@ -5841,7 +5838,6 @@ msgstr "4 hingga 16 angka"
 msgid "Pattern"
 msgstr "Pola"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Kurang aman dibandingkan PIN"

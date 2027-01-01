@@ -163,7 +163,6 @@ msgstr "โฟลเดอร์บ้าน"
 msgid "Shell"
 msgstr "เชลล์"
 
-#. The program that reads commands, such as bash
 #: apps/terminal/src/settings.rs
 msgid "Applies to new tabs"
 msgstr "มีผลกับแท็บใหม่"

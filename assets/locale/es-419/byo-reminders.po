@@ -219,7 +219,6 @@ msgstr "Jardín"
 msgid "Repairs"
 msgstr "Reparaciones"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Dinero"

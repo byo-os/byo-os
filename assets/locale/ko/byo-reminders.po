@@ -219,7 +219,6 @@ msgstr "정원"
 msgid "Repairs"
 msgstr "수리"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "돈"

@@ -14,7 +14,8 @@ path = "src/main.rs"
 required-features = ["gtk"]
 
 [dependencies]
-byo-compositor = { path = "../../system/compositor" }
+# Hosts draw with their platform, and have its windows.
+byo-compositor = { path = "../../system/compositor", default-features = false }
 ttf-parser = { version = "0.25", features = ["gvar-alloc"] }
 # The versions of the two belong together.
 adw = { package = "libadwaita", version = "0.8", features = ["v1_5"], optional = true }

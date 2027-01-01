@@ -36,7 +36,6 @@ msgstr "Vill du tillåta att ”{name}” ansluter till {to}?"
 msgid "Once"
 msgstr "En gång"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Fram till omstart"

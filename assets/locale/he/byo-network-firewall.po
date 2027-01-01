@@ -36,7 +36,6 @@ msgstr "לאפשר ל-״{name}״ להתחבר אל {to}?"
 msgid "Once"
 msgstr "פעם אחת"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "עד ההפעלה מחדש"

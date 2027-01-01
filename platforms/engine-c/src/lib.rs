@@ -17,6 +17,11 @@ use tracing::{error, warn};
 use session::guarded;
 pub use session::{Session, asked, sized};
 
+/// The activities of `android-activity` start this, but nobody uses them. Without it, the system doesn't load the library.
+#[cfg(target_os = "android")]
+#[unsafe(no_mangle)]
+fn android_main(_: android_activity::AndroidApp) {}
+
 #[repr(C)]
 #[derive(Clone, Copy, Debug)]
 pub struct ByoMeasured {

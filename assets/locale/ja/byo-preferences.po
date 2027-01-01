@@ -4086,12 +4086,10 @@ msgstr "新しい単語を学習"
 msgid "Words stay on this device"
 msgstr "単語はこのデバイスに保管されます"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "スペースバーを2回押すとピリオドを入力します"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "組版用の引用符とダッシュを使います"
@@ -4814,7 +4812,6 @@ msgstr "設定は削除されます。"
 msgid "Forget"
 msgstr "設定を削除"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "このネットワークにもう一度接続するには、パスワードが必要です。"
@@ -5841,7 +5838,6 @@ msgstr "4〜16桁の数字"
 msgid "Pattern"
 msgstr "パターン"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PINほど安全ではありません"

@@ -659,7 +659,6 @@ msgstr "Spor"
 msgid "Swimming"
 msgstr "Yüzme"
 
-#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "Oyun alanı"

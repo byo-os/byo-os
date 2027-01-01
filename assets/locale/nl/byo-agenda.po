@@ -271,7 +271,6 @@ msgstr "Nieuwe activiteiten"
 msgid "Duration"
 msgstr "Duur"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "Niet voor activiteiten die de hele dag duren"

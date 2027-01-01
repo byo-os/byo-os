@@ -36,7 +36,6 @@ msgstr "อนุญาตให้ “{name}” เชื่อมต่อก�
 msgid "Once"
 msgstr "ครั้งเดียว"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "จนกว่าจะเริ่มระบบใหม่"

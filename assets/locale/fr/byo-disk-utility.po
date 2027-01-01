@@ -131,7 +131,6 @@ msgstr "Espace libre"
 msgid "Used"
 msgstr "Utilisé"
 
-#. Space on a disk that isn’t free
 #: apps/disk-utility/src/draw.rs
 msgid "Available"
 msgstr "Disponible"

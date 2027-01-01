@@ -36,7 +36,6 @@ msgstr "Pozwolić „{name}” połączyć się z {to}?"
 msgid "Once"
 msgstr "Jeden raz"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Do ponownego uruchomienia"

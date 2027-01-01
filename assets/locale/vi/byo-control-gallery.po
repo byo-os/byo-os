@@ -63,7 +63,6 @@ msgstr "Đã tắt"
 msgid "Switch"
 msgstr "Công tắc"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Ban đầu được bật."
@@ -177,7 +176,6 @@ msgstr "Trống"
 msgid "Your name"
 msgstr "Tên của bạn"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Không ai có thể thay đổi"

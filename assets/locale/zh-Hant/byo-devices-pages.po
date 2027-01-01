@@ -654,7 +654,6 @@ msgctxt "state"
 msgid "Set"
 msgstr "已設定"
 
-#. There is a passphrase; the other state is “Not set”
 #: services/devices/pages/src/draw/account.rs
 msgid "Not set"
 msgstr "未設定"

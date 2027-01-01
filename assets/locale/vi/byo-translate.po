@@ -203,7 +203,6 @@ msgstr "Tôi không hiểu."
 msgid "Do you speak English?"
 msgstr "Bạn có nói được tiếng Việt không?"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "Bạn có thể nói lại chậm hơn được không?"

@@ -63,7 +63,6 @@ msgstr "ปิดใช้งานอยู่"
 msgid "Switch"
 msgstr "สวิตช์"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "เปิดอยู่ตั้งแต่เริ่ม"
@@ -177,7 +176,6 @@ msgstr "ว่างเปล่า"
 msgid "Your name"
 msgstr "ชื่อของคุณ"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "เปลี่ยนไม่ได้"

@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "Ngày tạo"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Được dùng bởi"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "Trình điều khiển"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Mạng con"
@@ -703,7 +701,6 @@ msgstr "Không thể mở trình duyệt: {error}"
 msgid "Unhealthy"
 msgstr "Không ổn định"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -904,7 +901,6 @@ msgstr "Theo ảnh đĩa"
 msgid "Allow connections from other devices"
 msgstr "Cho phép kết nối từ các thiết bị khác"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "Mỗi dòng một mục"

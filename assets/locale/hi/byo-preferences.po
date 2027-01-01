@@ -4098,12 +4098,10 @@ msgstr "नए शब्द सीखें"
 msgid "Words stay on this device"
 msgstr "शब्द इसी डिवाइस पर रहते हैं"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "पूर्ण विराम डालने के लिए स्पेस बार दो बार दबाएँ"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "टाइपोग्राफ़िक उद्धरण चिह्न और डैश का उपयोग करता है"
@@ -4827,7 +4825,6 @@ msgstr "इसकी सेटिंग्ज़ डिलीट हो जा�
 msgid "Forget"
 msgstr "भूल जाएँ"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "इस नेटवर्क से फिर कनेक्ट करने के लिए आपको पासवर्ड चाहिए होगा।"
@@ -5854,7 +5851,6 @@ msgstr "4 से 16 अंक"
 msgid "Pattern"
 msgstr "पैटर्न"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PIN से कम सुरक्षित"

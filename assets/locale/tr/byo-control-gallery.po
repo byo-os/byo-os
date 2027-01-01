@@ -63,7 +63,6 @@ msgstr "Etkin değil"
 msgid "Switch"
 msgstr "Anahtar"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "Başlangıçta açıktır."
@@ -177,7 +176,6 @@ msgstr "Boş"
 msgid "Your name"
 msgstr "Adınız"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "Bunu kimse değiştiremez"

@@ -270,7 +270,6 @@ msgstr "新行程"
 msgid "Duration"
 msgstr "時間長度"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "不適用於整日行程"

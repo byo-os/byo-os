@@ -4098,12 +4098,10 @@ msgstr "Yeni sözcükleri öğren"
 msgid "Words stay on this device"
 msgstr "Sözcükler bu aygıtta kalır"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Nokta eklemek için boşluk tuşuna iki kez basın"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Tipografik tırnak ve tire kullanır"
@@ -4827,7 +4825,6 @@ msgstr "Ayarları silinecek."
 msgid "Forget"
 msgstr "Unut"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Bu ağa yeniden katılmak için parola gerekir."
@@ -5854,7 +5851,6 @@ msgstr "4 - 16 rakam"
 msgid "Pattern"
 msgstr "Desen"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "PIN’den daha az güvenli"

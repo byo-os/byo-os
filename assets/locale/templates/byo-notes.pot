@@ -130,6 +130,11 @@ msgid "Folders"
 msgstr ""
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr ""
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr ""
 
@@ -315,10 +320,6 @@ msgstr ""
 
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
-msgstr ""
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
 msgstr ""
 
 #: apps/notes/src/widgets.rs

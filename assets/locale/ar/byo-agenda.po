@@ -275,7 +275,6 @@ msgstr "الأحداث الجديدة"
 msgid "Duration"
 msgstr "المدة"
 
-#. When to be reminded of an event
 #: apps/agenda/src/settings.rs
 msgid "Not for all-day events"
 msgstr "لا ينطبق على أحداث اليوم الكامل"

@@ -4110,12 +4110,10 @@ msgstr "Запам’ятовувати нові слова"
 msgid "Words stay on this device"
 msgstr "Слова залишаються на цьому пристрої"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Двічі натисніть пробіл, щоб вставити крапку"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Використовує типографські лапки й тире"
@@ -4840,7 +4838,6 @@ msgstr "Параметри буде видалено."
 msgid "Forget"
 msgstr "Забути"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Щоб знову під’єднатися до цієї мережі, знадобиться пароль."
@@ -5867,7 +5864,6 @@ msgstr "Від 4 до 16 цифр"
 msgid "Pattern"
 msgstr "Графічний ключ"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Менш безпечно, ніж PIN-код"

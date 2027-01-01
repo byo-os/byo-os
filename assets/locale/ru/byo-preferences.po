@@ -4110,12 +4110,10 @@ msgstr "Запоминать новые слова"
 msgid "Words stay on this device"
 msgstr "Слова остаются на этом устройстве"
 
-#. Pressing the space bar twice writes a period (.)
 #: apps/preferences/src/screen_keys.rs
 msgid "Press the space bar twice to insert a period"
 msgstr "Двойное нажатие пробела вставляет точку"
 
-#. Turns straight quotes into curly ones and two hyphens into a dash
 #: apps/preferences/src/screen_keys.rs
 msgid "Uses typographic quotes and dashes"
 msgstr "Использует типографские кавычки и тире"
@@ -4840,7 +4838,6 @@ msgstr "Настройки будут удалены."
 msgid "Forget"
 msgstr "Забыть"
 
-#. Removes a saved Wi-Fi network
 #: apps/preferences/src/sheet.rs
 msgid "You’ll need the password to join this network again."
 msgstr "Чтобы снова подключиться к этой сети, понадобится пароль."
@@ -5867,7 +5864,6 @@ msgstr "От 4 до 16 цифр"
 msgid "Pattern"
 msgstr "Графический ключ"
 
-#. What someone draws with a finger to unlock the screen
 #: apps/preferences/src/unlock.rs
 msgid "Less safe than a PIN"
 msgstr "Менее безопасно, чем PIN-код"

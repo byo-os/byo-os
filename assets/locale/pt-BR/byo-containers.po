@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "Criação"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "Usado por"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "Driver"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "Sub-rede"
@@ -705,7 +703,6 @@ msgstr "Não foi possível abrir o navegador: {error}"
 msgid "Unhealthy"
 msgstr "Com problemas"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -914,7 +911,6 @@ msgstr "O da imagem"
 msgid "Allow connections from other devices"
 msgstr "Permitir conexões de outros dispositivos"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "Um por linha"

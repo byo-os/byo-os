@@ -203,7 +203,6 @@ msgstr "متوجه نمی‌شوم."
 msgid "Do you speak English?"
 msgstr "فارسی صحبت می‌کنید؟"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "می‌شود لطفاً آن را آهسته‌تر تکرار کنید؟"

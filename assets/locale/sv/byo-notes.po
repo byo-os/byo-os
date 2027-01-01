@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "Mappar"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "Inga anteckningar"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "Stil"
 
@@ -318,10 +323,6 @@ msgstr "Endast raderade anteckningar kan raderas permanent."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Mappen kan inte raderas."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "Inga anteckningar"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"

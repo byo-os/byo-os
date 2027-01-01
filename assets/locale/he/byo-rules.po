@@ -143,7 +143,6 @@ msgstr "הפרופיל ״{name}״"
 msgid "Running"
 msgstr "פועל"
 
-#. The state of a program
 #: apps/rules/src/draw.rs
 msgid "Not running"
 msgstr "לא פועל"

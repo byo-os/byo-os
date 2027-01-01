@@ -36,7 +36,6 @@ msgstr "Izinkan “{name}” menyambung ke {to}?"
 msgid "Once"
 msgstr "Sekali"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "Hingga dimulai ulang"

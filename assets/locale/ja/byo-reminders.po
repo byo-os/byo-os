@@ -219,7 +219,6 @@ msgstr "庭"
 msgid "Repairs"
 msgstr "修理"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "お金"

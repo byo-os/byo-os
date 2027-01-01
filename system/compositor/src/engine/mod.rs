@@ -41,7 +41,7 @@ use crate::events::config::EventSubscriptions;
 use crate::events::seat::{SEAT, Seats};
 use crate::io::{ByoBatch, Source, StdoutEmitter};
 use crate::native::{
-    self, Ask, Asked, Measures, Placed, Surroundings, Types, WindowOf, WindowProps,
+    self, Ask, Asked, Measures, Placed, Room, Surroundings, Types, WindowOf, WindowProps,
 };
 use crate::props::view::ViewProps;
 use crate::tree::ByoNode;
@@ -358,6 +358,27 @@ impl Engine {
                             view.set_changed();
                         }
                     }
+                }
+                return;
+            }
+            Input::Room { node, start } => {
+                let entity = Entity::try_from_bits(node);
+                let entity = entity.and_then(|e| self.app.world_mut().get_entity_mut(e).ok());
+                let Some(mut entity) = entity.filter(|e| e.contains::<Node>()) else {
+                    return;
+                };
+                let new = Room(if start.is_finite() {
+                    start.max(0.0)
+                } else {
+                    0.0
+                });
+                if new.0 > 0.0 {
+                    entity.insert(new);
+                } else if entity.take::<Room>().is_some()
+                    && let Some(mut view) = entity.get_mut::<ViewProps>()
+                {
+                    // Its classes count again.
+                    view.set_changed();
                 }
                 return;
             }

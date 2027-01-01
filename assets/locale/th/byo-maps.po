@@ -658,7 +658,6 @@ msgstr "กีฬา"
 msgid "Swimming"
 msgstr "สระว่ายน้ำ"
 
-#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "สนามเด็กเล่น"

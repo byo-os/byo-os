@@ -219,7 +219,6 @@ msgstr "Vườn"
 msgid "Repairs"
 msgstr "Sửa chữa"
 
-#. An icon for a list of reminders
 #: apps/reminders/src/draw.rs
 msgid "Money"
 msgstr "Tiền"

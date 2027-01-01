@@ -288,7 +288,6 @@ msgctxt "date"
 msgid "Created"
 msgstr "बनाया गया"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Used by"
 msgstr "इनके उपयोग में"
@@ -308,7 +307,6 @@ msgstr "CPU"
 msgid "Driver"
 msgstr "ड्राइवर"
 
-#. Software for a kind of network, not a person
 #: apps/containers/src/draw.rs
 msgid "Subnet"
 msgstr "सबनेट"
@@ -705,7 +703,6 @@ msgstr "ब्राउज़र नहीं खोला जा सका: {er
 msgid "Unhealthy"
 msgstr "ठीक नहीं"
 
-#. The container says that it has a problem
 #: apps/containers/src/model.rs
 msgctxt "state"
 msgid "Starting"
@@ -914,7 +911,6 @@ msgstr "इमेज वाला"
 msgid "Allow connections from other devices"
 msgstr "दूसरे डिवाइस से कनेक्शन की अनुमति दें"
 
-#. Storage of containers, not loudness
 #: apps/containers/src/sheets.rs
 msgid "One per line"
 msgstr "हर पंक्ति में एक"

@@ -48,6 +48,7 @@ mod mac {
     use std::ptr::null;
 
     use byo_kit::icons::Picture;
+    use byo_kit::tr;
 
     /// The colors in memory are red, green, blue and alpha.
     const RGBA: u32 = 1 | 4 << 12;

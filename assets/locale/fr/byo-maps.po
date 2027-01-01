@@ -659,7 +659,6 @@ msgstr "Sport"
 msgid "Swimming"
 msgstr "Piscine"
 
-#. A swimming pool on the map
 #: apps/maps/src/style.rs
 msgid "Playground"
 msgstr "Aire de jeux"

@@ -203,7 +203,6 @@ msgstr "Ik begrijp het niet."
 msgid "Do you speak English?"
 msgstr "Spreek je Nederlands?"
 
-#. Use your own language instead of English.
 #: apps/translate/src/words.rs
 msgid "Could you say that again more slowly, please?"
 msgstr "Kun je dat wat langzamer herhalen?"

@@ -125,7 +125,6 @@ msgstr "已下载"
 msgid "Uploaded"
 msgstr "已上传"
 
-#. A label before how much was sent to others
 #: apps/torrents/src/draw.rs
 msgid "{size}, ratio {ratio}"
 msgstr "{size}，分享率 {ratio}"
@@ -138,7 +137,6 @@ msgstr "速度"
 msgid "Down {down}, up {up}"
 msgstr "下载 {down}，上传 {up}"
 
-#. Computers of others that share the same torrent
 #: apps/torrents/src/draw.rs
 msgid "{connected} connected, {sending} sending, {receiving} receiving"
 msgstr "{connected} 个已连接，{sending} 个正在发送，{receiving} 个正在接收"

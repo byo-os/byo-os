@@ -63,7 +63,6 @@ msgstr "비활성화됨"
 msgid "Switch"
 msgstr "스위치"
 
-#. A control that is on or off
 #: apps/gallery/src/draw.rs
 msgid "It is on at the start."
 msgstr "처음에는 켜져 있습니다."
@@ -177,7 +176,6 @@ msgstr "비어 있음"
 msgid "Your name"
 msgstr "이름"
 
-#. An example of a button or checkbox that can’t be used
 #: apps/gallery/src/draw.rs
 msgid "Nobody can change it"
 msgstr "변경할 수 없음"

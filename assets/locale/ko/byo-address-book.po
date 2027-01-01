@@ -288,7 +288,6 @@ msgctxt "remarks"
 msgid "Notes"
 msgstr "메모"
 
-#. The verb, on a button: call this phone number
 #: apps/contacts/src/draw.rs
 msgctxt "button"
 msgid "Email"

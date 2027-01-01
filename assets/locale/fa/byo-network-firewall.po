@@ -36,7 +36,6 @@ msgstr "به «{name}» اجازهٔ اتصال به {to} داده شود؟"
 msgid "Once"
 msgstr "یک بار"
 
-#. How long an answer counts: only this time
 #: services/network-firewall/src/ask.rs
 msgid "Until restart"
 msgstr "تا راه‌اندازی دوباره"

@@ -132,6 +132,11 @@ msgid "Folders"
 msgstr "Carpetas"
 
 #: apps/notes/src/draw.rs
+#: apps/notes/src/widgets.rs
+msgid "No Notes"
+msgstr "No hay notas"
+
+#: apps/notes/src/draw.rs
 msgid "Style"
 msgstr "Estilo"
 
@@ -318,10 +323,6 @@ msgstr "Solo se pueden eliminar definitivamente las notas ya eliminadas."
 #: apps/notes/src/store.rs
 msgid "This folder can’t be deleted."
 msgstr "Esta carpeta no se puede eliminar."
-
-#: apps/notes/src/widgets.rs
-msgid "No Notes"
-msgstr "No hay notas"
 
 #: apps/notes/src/widgets.rs
 msgid "Newest Note"
